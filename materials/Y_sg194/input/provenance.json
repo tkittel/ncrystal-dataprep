@@ -54,6 +54,14 @@
   "terms": "CC-BY-4.0",
   "url": "https://github.com/IAEA-NDS/exfor_json/blob/main/json/218/21842.json"
  },
+ "jennings1960_table1.csv": {
+  "doi": "10.1063/1.1731516",
+  "note": "values transcribed from the table",
+  "origin": "L. D. Jennings, R. E. Miller and F. H. Spedding, J. Chem. Phys. 33 (1960) 1849",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1063/1.1731516"
+ },
  "materialsproject.md": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "made by ncdataprep mpsearch (search across materials)",
@@ -69,5 +77,13 @@
   "retrieved": "2026-12-27",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-112"
+ },
+ "tsang1985_table7.csv": {
+  "doi": "10.1103/PhysRevB.31.235",
+  "note": "values transcribed from the table",
+  "origin": "T.-W. E. Tsang, K. A. Gschneidner, F. A. Schmidt and D. K. Thome, Phys. Rev. B 31 (1985) 235, erratum Phys. Rev. B 31 (1985) 6095",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.31.235"
  }
 }

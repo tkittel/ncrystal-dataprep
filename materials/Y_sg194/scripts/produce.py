@@ -62,6 +62,13 @@ P. H. Dederichs, pp. 167-169, https://doi.org/10.1007/10201666_50) of:
 Its mean squared displacement at 295K is 0.0112Aa^2 (B=0.88Aa^2), 8% above
 the value recommended in [1] (B=0.82(2)Aa^2).
 
+The curve has somewhat too many low energy phonons: from 15 to 30K its
+heat capacity is 9 to 14% above that measured in [2] less the electronic
+part of [3], 3.8% from 30 to 60K and 2.6% from 60 to 100K (still 5.3, 2.1
+and 1.1% if the enhancement of the electronic part measured at low
+temperatures were gone), which a harmonic heat capacity can not exceed.
+Its Debye temperature at 0K is 232K, against 244.4(5)K measured in [3].
+
 The site (-6m2) allows different displacements in the basal plane and
 along c. They are taken as isotropic (no uij): [1] recommends values 4%
 smaller along c.
@@ -70,6 +77,14 @@ References:
  [1]: N. Gopi Krishna and D. B. Sirdeshmukh, "Compilation of temperature
       factors of hexagonal close packed elements", Acta Cryst. A54 (1998)
       513, https://doi.org/10.1107/S0108767398004176
+ [2]: L. D. Jennings, R. E. Miller and F. H. Spedding, "Lattice heat
+      capacity of the rare earths. Heat capacities of yttrium and lutetium
+      from 15-350 K", J. Chem. Phys. 33 (1960) 1849,
+      https://doi.org/10.1063/1.1731516
+ [3]: T.-W. E. Tsang, K. A. Gschneidner, F. A. Schmidt and D. K. Thome,
+      "Low-temperature heat capacity of electrotransport-purified
+      scandium, yttrium, gadolinium, and lutetium", Phys. Rev. B 31 (1985)
+      235, https://doi.org/10.1103/PhysRevB.31.235
 """
 
 def main():

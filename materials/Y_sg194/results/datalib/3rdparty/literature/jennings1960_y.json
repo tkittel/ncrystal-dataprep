@@ -1,0 +1,19 @@
+{
+ "id": "jennings1960_y",
+ "reference": {
+  "authors": ["L.D.Jennings", "R.E.Miller", "F.H.Spedding"],
+  "title": "Lattice heat capacity of the rare earths. Heat capacities of yttrium and lutetium from 15-350 K",
+  "publication": "Journal of Chemical Physics 33 (1960) 1849-1852",
+  "year": 1960,
+  "doi": "10.1063/1.1731516"
+ },
+ "origin": "Heat capacity of yttrium from 15 to 340 K, smoothed values of Table I of the publication from adiabatic calorimetry (the measured points are not printed), corrected for 0.44% Ta and 0.97% yttrium oxyfluoride in the sample (net 0 to 0.6% of Cp). Stated error at most about 0.3% above 30 K, precision 0.3% at 20 K and 2% at 15 K.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [15.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 273.15, 280.0, 298.15, 300.0, 320.0, 340.0],
+   "cp_J_per_K_mol": [0.79, 1.89, 5.29, 8.95, 12.19, 14.8, 16.84, 18.43, 19.71, 20.71, 22.14, 23.17, 23.98, 24.63, 25.1, 25.46, 25.78, 26.05, 26.24, 26.31, 26.52, 26.54, 26.74, 26.92]
+  }
+ ]
+}

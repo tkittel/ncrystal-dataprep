@@ -60,11 +60,14 @@ software from Figure 1 of:
 
 It is the phonon density of states of an embedded atom potential of Zr
 (no. 2 of M. I. Mendelev and G. J. Ackland, Phil. Mag. Lett. 87 (2007) 349,
-https://doi.org/10.1080/09500830701191393), and is somewhat too soft: at
-100K its heat capacity, 19.15J/(K mol), is 2.9% above Cp of NIST-JANAF,
-which a harmonic heat capacity can not exceed. Its mean squared
-displacement at 293K is 0.00767Aa^2 (B=0.606Aa^2), 6% above that of the
-model of V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
+https://doi.org/10.1080/09500830701191393), and is too soft: its heat
+capacity is above Cp measured by G. B. Skinner and H. L. Johnston, J. Am.
+Chem. Soc. 73 (1951) 4549, https://doi.org/10.1021/ja01154a016 (electronic
+part included) by 10% from 30 to 60K and 5% from 60 to 100K, and 2.9%
+above Cp of NIST-JANAF at 100K, which a harmonic heat capacity can not
+exceed. Its mean squared displacement at 293K is 0.00767Aa^2
+(B=0.606Aa^2), 6% above that of the model of V. F. Sears and S. A.
+Shelley, Acta Cryst. A47 (1991) 441,
 https://doi.org/10.1107/S0108767391002970, fitted to the phonon spectrum
 from the dispersion measured by C. Stassis et al., Phys. Rev. B 18 (1978)
 2632, https://doi.org/10.1103/PhysRevB.18.2632.

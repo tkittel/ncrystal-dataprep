@@ -1,0 +1,19 @@
+{
+ "id": "skinner1951_zr",
+ "reference": {
+  "authors": ["G.B.Skinner", "H.L.Johnston"],
+  "title": "Low temperature heat capacities of inorganic solids. VIII. Heat capacity of zirconium from 14 to 300 K",
+  "publication": "Journal of the American Chemical Society 73 (1951) 4549-4550",
+  "year": 1951,
+  "doi": "10.1021/ja01154a016"
+ },
+ "origin": "Heat capacity of zirconium measured by adiabatic calorimetry from 14 to 298 K, all points of Table I of the publication (cal/(K mol), multiplied by 4.184 J/cal: the calorie is not defined there), on a sample with 0.67 mole% Fe, for which Cp was corrected (at most 0.3%). Only two points above 60 K deviate by more than 0.3% from a smooth curve.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [14.38, 16.51, 18.86, 20.93, 23.06, 25.46, 27.98, 31.07, 34.07, 37.55, 41.43, 44.97, 48.52, 53.59, 58.91, 64.62, 70.33, 76.04, 82.86, 89.22, 95.48, 101.97, 108.61, 115.03, 122.09, 128.7, 135.5, 142.59, 149.94, 157.56, 165.96, 173.99, 183.07, 191.77, 199.9, 208.14, 215.0, 221.1, 227.4, 234.19, 239.89, 245.0, 250.43, 255.74, 261.35, 265.96, 270.3, 274.16, 278.18, 282.0, 286.07, 290.11, 293.81, 298.23],
+   "cp_J_per_K_mol": [0.3975, 0.6276, 0.8703, 1.2887, 1.6945, 2.184, 2.707, 3.5104, 4.3932, 5.5271, 6.7404, 7.7822, 8.8199, 10.188, 11.711, 13.0624, 14.2256, 15.259, 16.4013, 17.2757, 18.1084, 18.8782, 19.5811, 20.1418, 20.6815, 21.0664, 21.4304, 21.8196, 22.171, 22.5225, 22.8237, 23.0538, 23.3425, 23.6229, 23.8655, 24.012, 24.2003, 24.3216, 24.4011, 24.4178, 24.6605, 24.5559, 24.7358, 24.8069, 24.9492, 24.9659, 25.058, 25.0831, 25.0538, 24.9952, 25.0663, 25.104, 25.1291, 25.1207]
+  }
+ ]
+}

@@ -23,11 +23,13 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared,
-# the VDOS curve, msd against measured Debye-Waller factors, total cross
+# the VDOS curve, msd against measured Debye-Waller factors, heat capacity
+# and entropy against the calorimetry of Jennings et al. 1960, total cross
 # sections against EXFOR, and the effect of the anisotropic displacements
 # measured. Also the files for ncrystal-datalib. NIST-JANAF has no Y, and
 # the Materials Project no phonons of Y.
 
+import csv
 
 import NCrystal as NC
 import numpy as np
@@ -45,6 +47,23 @@ krishna = { 'T' : 295, 'Ba' : 0.83, 'Bc' : 0.80, 'B' : 0.82, 'dB' : 0.02 }
 # M, nu_m THz, T_m K, f_-2, f_2), fitted to the phonon spectrum of Sinha
 # et al. 1970.
 sears = ( 88.906, 4.76, 228, 3.454, 0.503 )
+# Heat capacity. Jennings et al. 1960 (input/jennings1960_table1.csv): the
+# smoothed Cp and S of Table I from 15 K (the lowest measured temperature,
+# below extrapolated). Tsang et al. 1985 (input/tsang1985_table7.csv): gamma
+# (J/(K^2 mol)) and the Debye temperature at 0 K (K), fitted from 1 to 20
+# K, and (p. 242) the total enhancement lambda_total = 0.74 of gamma (0.44
+# from spin fluctuations, 0.30 from phonons). gamma0 = gamma/(1 +
+# lambda_total): the electronic heat capacity lies between gamma0 T and
+# gamma T where the enhancement fades (from 20 K, above the fit of gamma).
+# Rows are compared in the ranges (K) below, the entropy at the
+# temperatures (K) below.
+jennings_tmin = 15
+lambda_total = 0.74
+hc_ranges = ( ( 15, 20 ), ( 20, 30 ), ( 30, 60 ), ( 60, 100 ), ( 100, 200 ),
+              ( 200, 340 ) )
+hc_s_at = ( 20, 50, 100, 298.15 )
+jennings_doi = '10.1063/1.1731516'
+tsang_doi = '10.1103/PhysRevB.31.235'
 exfor_sets = ( ( '11886007', 'Rustad et al. 1954' ),
                ( '11634004', 'Schmunk et al. 1960' ),
                ( '11788005', 'Seth et al. 1958' ),
@@ -52,6 +71,27 @@ exfor_sets = ( ( '11886007', 'Rustad et al. 1954' ),
 
 def data_file():
     return matutils.subdir( 'results' ) / fn
+
+def table( name ):
+    # Rows (dicts) of a CSV file in input/, comment lines left out.
+    with ( matutils.subdir( 'input' ) / name ).open() as f:
+        return list( csv.DictReader( r for r in f if not r.startswith( '#' ) ) )
+
+def tsang():
+    # gamma (J/(K^2 mol)) and the Debye temperature at 0 K (K) with its
+    # error, of Table VII (this study).
+    r = next( r for r in table( 'tsang1985_table7.csv' )
+              if r['reference'] == 'this study' )
+    th, dth = r['theta_D_K'].split( '+-' )
+    return ( 1e-3 * float( r['gamma_mJ_per_K2_mol'].split( '+-' )[0] ),
+             float( th ), float( dth ) )
+
+def jennings():
+    # T (K), Cp and S (J/(K mol)) of Table I from jennings_tmin.
+    rows = [ r for r in table( 'jennings1960_table1.csv' )
+             if float( r['T_K'] ) >= jennings_tmin ]
+    return tuple( np.array( [ float( r[k] ) for r in rows ] )
+                  for k in ( 'T_K', 'Cp', 'S' ) )
 
 def kept():
     return compare.old( 'Landolt-Boernstein, kept' )
@@ -135,6 +175,84 @@ def plot_msd( plt ):
            f'Shelley {sears_b( krishna["T"] ):.4f} Aa^2; B_c/B_a '
            f'{krishna["Bc"] / krishna["Ba"]:.3f}' )
 
+def plot_heat( plt ):
+    # Cv of the curve against Cp - gamma T and Cp - gamma0 T of Jennings et
+    # al. (mean per range), entropy against S - gamma T and S - gamma0 T,
+    # Debye temperatures at 0 K and from Cv. Printed as rows of tables in
+    # markdown, and plotted.
+    gamma, th0, dth0 = tsang()
+    gamma0 = gamma / ( 1 + lambda_total )
+    T, cp, S = jennings()
+    E, g = compare.full_vdos( data_file() )
+    cv = np.array( [ compare.cv( E, g, t ) for t in T ] )
+    print( f'Debye temperature at 0K: curve {compare.theta0( E, g ):.1f}K, '
+           f'Tsang et al. {th0}+-{dth0}K, gamma {1e3 * gamma:.3f}, gamma0 '
+           f'{1e3 * gamma0:.3f} mJ/(K^2 mol)' )
+    print( '| electronic part | ' + ' | '.join(
+        f'Cv {lo}-{hi}K' for lo, hi in hc_ranges ) + ' | ' + ' | '.join(
+            f'S {t:g}K' for t in hc_s_at ) + ' |' )
+    res = {}
+    for lbl, gm in ( ( 'gamma T', gamma ), ( 'gamma0 T', gamma0 ) ):
+        r = cv / ( cp - gm * T ) - 1
+        rr = [ r[m].mean() for m in compare.in_ranges( T, hc_ranges ) ]
+        rs = [ compare.entropy( E, g, t ) / ( S[t == T][0] - gm * t ) - 1
+               for t in hc_s_at ]
+        print( f'| {lbl} | ' + ' | '.join( f'{100 * x:+.1f}%'
+                                          for x in ( *rr, *rs ) ) + ' |' )
+        print( f'{lbl}: Cv/(Cp - electronic)-1 at', ' '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, r, strict = True ) ) )
+        res[lbl] = r
+    for t in ( 15, 20, 30, 40, 60, 100 ):
+        k = t == T
+        print( f'Debye temperature from Cv at {t}K: curve '
+               f'{compare.debye_from_cv( [ t ], cv[k] )[0]:.0f}K, Cp - gamma T '
+               f'{compare.debye_from_cv( [ t ], cp[k] - gamma * t )[0]:.0f}K,'
+               ' Cp - gamma0 T '
+               f'{compare.debye_from_cv( [ t ], cp[k] - gamma0 * t )[0]:.0f}K' )
+    # gamma0 T only from 20 K, above the range of the fit of gamma.
+    kk = { 'gamma T' : T >= 0, 'gamma0 T' : T >= 20 }
+    Tc = np.geomspace( 1, 340, 80 )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.4 ), sharex = True,
+                             layout = 'constrained' )
+    axs[0].plot( Tc, compare.debye_from_cv(
+        Tc, [ compare.cv( E, g, t ) for t in Tc ] ), label = kept(),
+                 **compare.style( kept() ) )
+    for ( lbl, gm ), mk, txt in zip( ( ( 'gamma T', gamma ),
+                                       ( 'gamma0 T', gamma0 ) ), ( 'o', 's' ),
+                                     ( 'gamma T', 'gamma T/(1 + lambda)' ),
+                                     strict = True ):
+        k = kk[lbl] & ( T <= 120 )
+        axs[0].plot( T[k], compare.debye_from_cv( T[k], cp[k] - gm * T[k] ),
+                     mk, color = 'k', ms = 3, mfc = 'none',
+                     label = compare.measured(
+                         f'Jennings et al. 1960, Cp - {txt}' ) )
+    axs[0].errorbar( [ 1.5 ], [ th0 ], [ dth0 ], fmt = 'D', color = 'k',
+                     ms = 4, label = compare.measured(
+                         'Tsang et al. 1985, at 0 K (fit 1 to 20 K)' ) )
+    axs[0].set_ylim( 180, 260 )
+    axs[0].set_ylabel( 'Debye temperature\nfrom Cv [K]' )
+    axs[0].legend( frameon = False, fontsize = 6.5 )
+    for ( lbl, r ), mk in zip( res.items(), ( 'o', 's' ), strict = True ):
+        axs[1].plot( T[kk[lbl]], 100 * r[kk[lbl]], mk, color = 'k', ms = 3,
+                     mfc = 'none', label = f'electronic part {lbl}' )
+        axs[2].plot( T[kk[lbl]], 100 * ( np.array(
+            [ compare.entropy( E, g, t ) for t in T[kk[lbl]] ] )
+                                         / ( S[kk[lbl]] - ( gamma if lbl ==
+                                             'gamma T' else gamma0 )
+                                             * T[kk[lbl]] ) - 1 ),
+                     mk + '-', color = 'k', ms = 3, mfc = 'none', lw = 0.5 )
+    axs[1].set_ylabel( 'Cv against\nCp less electronic [%]' )
+    axs[1].set_ylim( -10, 20 )
+    axs[1].legend( frameon = False, fontsize = 6.5 )
+    axs[2].set_ylabel( 'S against S\nless electronic [%]' )
+    axs[2].set_ylim( -10, 20 )
+    axs[2].set_xscale( 'log' )
+    axs[2].set_xlim( 1, 400 )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    for ax in axs[1:]:
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+    plots.save( fig, 'heatcapacity.svg' )
+
 def uij_effect():
     # Bragg and total cross sections at 293.15K with the uij shape measured,
     # against the isotropic file (NCrystal scales the shape to the msd).
@@ -197,8 +315,8 @@ def ref( authors, title, publication, year, doi ):
              'publication' : publication, 'year' : year, 'doi' : doi }
 
 validation = """
-# Validation of Y_sg194.ncmat against measured total cross sections and
-# Debye-Waller factors.
+# Validation of Y_sg194.ncmat against measured total cross sections, heat
+# capacities and Debye-Waller factors.
 
 [[plot]]
 kind = "total_xs"
@@ -225,6 +343,45 @@ exfor = "21842022"
 exfor = "11788005"
 
 [[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Smoothed heat capacity of Jennings et al. 1960 from 15 K (stated \
+error at most 0.3% above 30 K, precision 0.3% at 20 K and 2% at 15 K), less \
+the electronic part. Tsang et al. 1985 found gamma = 7.878(4) mJ/(K^2 mol) \
+from 1 to 20 K, enhanced by a factor 1 + lambda = 1.74. The enhancement need \
+not hold at higher temperatures, so gamma is taken from gamma/1.74 to gamma. \
+Y_sg194.ncmat is above Cp less the electronic part by 9 to 14% from 15 to 30 \
+K, 3.8% from 30 to 60 K and 2.6% from 60 to 100 K with gamma T, and by 5.3%, \
+2.1% and 1.1% even with gamma T/1.74. A harmonic Cv can not exceed Cp, so \
+the curve has too many low energy phonons. Its Debye temperature at 0 K is \
+232 K, against 244.4(5) K of Tsang et al. 1985 (Cv 17% too high in the T^3 \
+limit). Above 100 K the curve lies between the two limits."
+xmin = 15
+xmax = 340
+
+[[plot.data]]
+literature = "jennings1960_y"
+gamma = [{g0:.4e}, {g:.4e}]
+gamma_reference = "{tsang}"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy of Jennings et al. 1960 (44.48 J/(K mol) at 298.15 K, \
+within 0.25 J/(K mol)), less the electronic part as for the heat capacity. \
+Y_sg194.ncmat is 4.2% above S - gamma T at 50 K and 3.1% at 100 K. At 298 K \
+it is 1.9% above S - gamma T and 0.5% below S - gamma T/1.74."
+xmin = 15
+xmax = 340
+
+[[plot.data]]
+literature = "jennings1960_y_entropy"
+gamma = [{g0:.4e}, {g:.4e}]
+gamma_reference = "{tsang}"
+
+[[plot]]
 kind = "msd"
 title = "displacements"
 cfg = [""]
@@ -239,8 +396,30 @@ literature = "gopikrishna1998_y"
 element = "Y"
 """
 
+JENNINGS = ref( [ 'L.D.Jennings', 'R.E.Miller', 'F.H.Spedding' ],
+                'Lattice heat capacity of the rare earths. Heat capacities of'
+                ' yttrium and lutetium from 15-350 K', 'Journal of Chemical'
+                ' Physics 33 (1960) 1849-1852', 1960, jennings_doi )
+
 def datalib():
-    compare.export_validation( fn, validation )
+    gamma = tsang()[0]
+    compare.export_validation( fn, validation.format(
+        g = gamma, g0 = gamma / ( 1 + lambda_total ), tsang = tsang_doi ) )
+    T, cp, S = jennings()
+    compare.export_literature(
+        'jennings1960_y', JENNINGS,
+        'Heat capacity of yttrium from 15 to 340 K, smoothed values of Table I'
+        ' of the publication from adiabatic calorimetry (the measured points'
+        ' are not printed), corrected for 0.44% Ta and 0.97% yttrium'
+        ' oxyfluoride in the sample (net 0 to 0.6% of Cp). Stated error at'
+        ' most about 0.3% above 30 K, precision 0.3% at 20 K and 2% at 15 K.',
+        'heat_capacity', [ { 'temperatures_K' : T, 'cp_J_per_K_mol' : cp } ] )
+    compare.export_literature(
+        'jennings1960_y_entropy', JENNINGS,
+        'Entropy of yttrium from 15 to 340 K, Table I of the publication (from'
+        ' the smoothed heat capacity, extrapolated below about 13 K), error at'
+        ' room temperature at most 0.25 J/(K mol).',
+        'entropy', [ { 'temperatures_K' : T, 's_J_per_K_mol' : S } ] )
     compare.export_literature(
         'gopikrishna1998_y', ref( [ 'N.Gopi Krishna', 'D.B.Sirdeshmukh' ],
                                   'Compilation of temperature factors of '
@@ -267,6 +446,7 @@ def main():
     plot_structures( plt )
     plot_vdos( plt )
     plot_msd( plt )
+    plot_heat( plt )
     uij_effect()
     plot_xs_exfor( plt )
     datalib()

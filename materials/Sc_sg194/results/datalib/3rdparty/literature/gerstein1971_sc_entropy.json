@@ -1,0 +1,19 @@
+{
+ "id": "gerstein1971_sc_entropy",
+ "reference": {
+  "authors": ["B.C.Gerstein", "W.A.Taylor", "W.D.Schickell", "F.H.Spedding"],
+  "title": "Heat capacity of scandium from 6 to 350 K",
+  "publication": "Journal of Chemical Physics 54 (1971) 4723-4728",
+  "year": 1971,
+  "doi": "10.1063/1.1674747"
+ },
+ "origin": "Entropy of scandium from 10 to 350 K, Table I of the publication (from the smoothed heat capacity, extrapolated below 6 K).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [10.0, 15.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 273.15, 280.0, 298.15, 300.0, 320.0, 340.0, 350.0],
+   "s_J_per_K_mol": [0.106, 0.194, 0.327, 0.799, 1.633, 2.795, 4.208, 5.781, 7.433, 9.115, 10.79, 14.03, 17.08, 19.91, 22.54, 24.97, 27.24, 29.35, 31.33, 32.56, 33.19, 34.78, 34.94, 36.6, 38.17, 38.93]
+  }
+ ]
+}

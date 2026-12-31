@@ -1,0 +1,20 @@
+# Tsang, Gschneidner, Schmidt and Thome, Phys. Rev. B 31 (1985) 235, Table
+# VII (p. 239): electronic heat capacity coefficient gamma (mJ/(K^2 mol))
+# and Debye temperature at 0 K (K) of electrotransport purified yttrium
+# (this study, fit C/T = gamma + beta T^2, 1 to 20 K), then the other
+# results listed there (reference numbers of the publication, a: from
+# elastic constants, b: from neutron scattering). Estimated error limit of
+# the intrinsic values +-2% (p. 243). Electron-phonon coupling (p. 242):
+# the recommended enhancement factors of yttrium are lambda_total = 0.74
+# and lambda_spin = 0.44, with lambda_e-ph = 0.30 (gamma = gamma_0 (1 +
+# lambda_total)).
+block,gamma_mJ_per_K2_mol,theta_D_K,reference
+this study,7.878+-0.004,244.4+-0.5,this study
+other,8.2+-0.1,248+-3,23
+other,8.75+-1,276,24
+other,9.4,232,25
+other,10.5,330,26
+other,10,235,27
+other,10.2,300+-10,15
+other,,258 (a),28
+other,,245 (b),29

@@ -1,0 +1,19 @@
+{
+ "id": "jennings1960_y_entropy",
+ "reference": {
+  "authors": ["L.D.Jennings", "R.E.Miller", "F.H.Spedding"],
+  "title": "Lattice heat capacity of the rare earths. Heat capacities of yttrium and lutetium from 15-350 K",
+  "publication": "Journal of Chemical Physics 33 (1960) 1849-1852",
+  "year": 1960,
+  "doi": "10.1063/1.1731516"
+ },
+ "origin": "Entropy of yttrium from 15 to 340 K, Table I of the publication (from the smoothed heat capacity, extrapolated below about 13 K), error at room temperature at most 0.25 J/(K mol).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [15.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 273.15, 280.0, 298.15, 300.0, 320.0, 340.0],
+   "s_J_per_K_mol": [0.322, 0.693, 2.063, 4.121, 6.478, 8.953, 11.398, 13.757, 16.006, 18.136, 22.054, 25.541, 28.686, 31.547, 34.169, 36.577, 38.805, 40.88, 42.169, 42.82, 44.476, 44.643, 46.362, 47.989]
+  }
+ ]
+}

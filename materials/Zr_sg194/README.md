@@ -16,10 +16,11 @@ Changes of `results/Zr_sg194.ncmat` against Zr_sg194.ncmat of NCrystal
   density of states of the embedded atom potential no. 2 of Mendelev and
   Ackland, Phil. Mag. Lett. 87 (2007) 349 (Fig. 1 of Crocombette et al.
   2015).
-- The deficit with numbers: Cv at 100K 19.15 J/(K mol), 2.8% above Cp of
-  NIST-JANAF (18.62, with the electronic part), msd at 293K 6% above the
-  Sears and Shelley 1991 model of the dispersion measured by Stassis et
-  al. 1978. Why the site is isotropic. Lines within 80 characters.
+- The deficit with numbers: Cv 10% above the Cp measured by Skinner and
+  Johnston 1951 from 30 to 60K and 5% from 60 to 100K, 2.9% above Cp of
+  NIST-JANAF at 100K (both with the electronic part), msd at 293K 6% above
+  the Sears and Shelley 1991 model of the dispersion measured by Stassis
+  et al. 1978. Why the site is isotropic. Lines within 80 characters.
 
 ## Review
 
@@ -42,10 +43,72 @@ Triage found the VDOS too soft, confirmed here:
 - No measured uij of Zr found (not in Gopi Krishna and Sirdeshmukh
   1998). No uij.
 
+## Dynamics: heat capacity below 100K
+
+The heat capacity check of the review rested on NIST-JANAF, an evaluation
+from 100K. The calorimetry of G. B. Skinner and H. L. Johnston, J. Am.
+Chem. Soc. 73 (1951) 4549 (Table I, 54 points from 14 to 298K, Table II
+smoothed with the entropy) tests the curves below 100K. Sample with 0.67
+mole% Fe (Cp corrected, at most 0.3%), 0.15% C, O not analysed. Only two
+points above 60K are more than 0.3% off a smooth curve. The calorie is not
+defined in the paper: 4.184 J is used (the defined calorie, which turns
+its S(298.16K) = 9.29(4) cal/(K mol) into the 38.87 J/(K mol) of
+NIST-JANAF). Table II is within 0.26% of NIST-JANAF in Cp and 0.1% in S at 100
+to 298K (NIST-JANAF adopts these data from 200 to 300K, its notes say).
+
+No measured gamma of Zr is held (the low temperature papers that give it
+were not open). So Cv is compared with Cp itself, an upper bound of the
+lattice part: a Cv above Cp is a lower bound of the error whatever gamma
+is. Cp - Cv is negligible below about 100K. Curves: the file and the
+phonons of mp-131 (54 imaginary modes, see Review). Mean of Cv/Cp - 1 per
+range of the points, entropy against Table II, Debye temperature at 0K
+from the E^2 law below the curves (no measured value held: Skinner and
+Johnston assumed 242K below 14K):
+
+| VDOS | theta0 | 14-20K | 20-25K | 25-30K | 30-60K | 60-100K | 100-150K | 150-200K | 200-300K | S 25K | S 50K | S 100K | S 298K |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NCrystal 4.4.6 (Crocombette et al. 2015) | 278K | -13.6% | -4.7% | +6.2% | +9.9% | +5.0% | +0.8% | -1.6% | -3.6% | -10.0% | +6.4% | +5.9% | +1.2% |
+| mp-131 | 124K | +118% | +85% | +70% | +32.7% | +9.4% | +2.3% | -0.9% | -3.3% | +98% | +49% | +22.7% | +7.8% |
+
+Debye temperatures (K) from Cv, and from the measured Cp (electronic part
+not removed, which would raise them):
+
+| T [K] | 20.9 | 25.5 | 31.1 | 41.4 | 53.6 | 76.0 | 102.0 |
+|---|---|---|---|---|---|---|---|
+| Cp (Skinner and Johnston) | 239 | 242 | 247 | 246 | 251 | 252 | 248 |
+| NCrystal 4.4.6 | 245 | 239 | 236 | 235 | 235 | 236 | 237 |
+| mp-131 | 191 | 197 | 204 | 212 | 218 | 223 | 225 |
+
+![Heat capacity below 300K](results/plots/lowtemp.svg)
+
+- The file is above the measured Cp by 6% from 25 to 30K, 10% from 30 to
+  60K and 5% from 60 to 100K, far beyond the stated scatter of the points
+  (0.3% above 60K). A harmonic Cv can not exceed Cp, and removing the
+  electronic part would enlarge the excess: the curve has too many phonons
+  at low energy. Its entropy is 6.4% too high at 50K and 5.9% at 100K.
+- Below 25K the file is below Cp (14% from 14 to 20K): its E^2 law below
+  the grid (Debye temperature 278K) is stiffer than the rest of the curve.
+  Without gamma this range can not be judged: at 15K an electronic part of
+  a few mJ/(K^2 mol) times T is about 10% of Cp.
+- mp-131 is far too soft below 100K (33% above Cp from 30 to 60K), as its
+  imaginary modes suggest. Not usable.
+- Above 150K Cv is below Cp, where the electronic part, Cp - Cv and
+  anharmonicity add to Cp: not a test.
+
+What these data change: the excess at 100K against NIST-JANAF (2.9%) was
+the tail of a larger one, up to 12% at 30 to 35K. The conclusion stands
+(the curve is too soft) and is stronger. No candidate is better, so the
+curve is kept with the fault stated in the header, and the choice of a
+different VDOS goes to `open.json`.
+
 ## Sources
 
 COD 9008523 (CC0), mp-131 structure and force constants (CC BY 4.0),
-NIST-JANAF Zr-002, EXFOR (see `input/provenance.json`).
+NIST-JANAF Zr-002, EXFOR (see `input/provenance.json`). Tables I and II
+of Skinner and Johnston 1951 transcribed in `scripts/fetch.py`
+(`input/skinner1951_table*.csv`), rows checked against the page. The
+notes of NIST-JANAF Zr-002 were read for the sources of its low
+temperature values.
 
 ## Validation data (`results/datalib/`)
 
@@ -55,13 +118,31 @@ NIST-JANAF Zr-002, EXFOR (see `input/provenance.json`).
   1970 on request (within 1.2%). Below the Bragg cut-off: Palevsky 1955
   (11782006) +10% at 300K, +26% at 120K, +40% at 1039K (median,
   `plots/xs_cold.svg`). 14225003 (zirconia) stays out.
-- Heat capacity and entropy: NIST-JANAF Zr-002, electronic part not
-  removed (no evaluated gamma at hand).
+- Heat capacity and entropy: Skinner and Johnston 1951 (points from 14K,
+  entropy of Table II from 25K) and NIST-JANAF Zr-002 from 100K,
+  electronic part not removed (no measured gamma held).
 - Missing: a measured Debye-Waller factor of Zr.
 
 ## Open issues
 
-The VDOS should be replaced by one from the measured force constants of
-Stassis et al. 1978 (or own DFPT), which needs a re-evaluation of the
-dynamics outside this header update. Not raised in `open.json`: the
-header update needs no decision.
+The VDOS should be replaced by one from the dispersion measured by
+Stassis et al. 1978 (not held, in `papers_wanted`) or an own DFT phonon
+calculation, judged against Skinner and Johnston 1951. Question in
+`open.json`.
+
+## References
+
+- G. B. Skinner and H. L. Johnston, "Low temperature heat capacities of
+  inorganic solids. VIII. Heat capacity of zirconium from 14 to 300 K",
+  J. Am. Chem. Soc. 73 (1951) 4549, https://doi.org/10.1021/ja01154a016
+- M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed., J. Phys. Chem.
+  Ref. Data Monograph 9 (1998), table Zr-002,
+  https://doi.org/10.18434/T42S31
+- J.-P. Crocombette, P. Notargiacomo and M.-C. Marinica, J. Phys.:
+  Condens. Matter 27 (2015) 165501,
+  https://doi.org/10.1088/0953-8984/27/16/165501
+- V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
+  https://doi.org/10.1107/S0108767391002970
+- C. Stassis, J. Zarestky, D. Arch, O. D. McMasters and B. N. Harmon,
+  Phys. Rev. B 18 (1978) 2632, https://doi.org/10.1103/PhysRevB.18.2632
+  (not held)

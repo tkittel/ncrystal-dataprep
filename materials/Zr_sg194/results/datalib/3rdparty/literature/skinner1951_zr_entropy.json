@@ -1,0 +1,19 @@
+{
+ "id": "skinner1951_zr_entropy",
+ "reference": {
+  "authors": ["G.B.Skinner", "H.L.Johnston"],
+  "title": "Low temperature heat capacities of inorganic solids. VIII. Heat capacity of zirconium from 14 to 300 K",
+  "publication": "Journal of the American Chemical Society 73 (1951) 4549-4550",
+  "year": 1951,
+  "doi": "10.1021/ja01154a016"
+ },
+ "origin": "Entropy of zirconium from 25 to 300 K, Table II of the publication (cal/(K mol), multiplied by 4.184 J/cal), from the smoothed heat capacity with a Debye T^3 law (theta = 242 K) below 14 K.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [25.0, 50.0, 75.0, 100.0, 125.0, 150.0, 175.0, 200.0, 225.0, 250.0, 275.0, 298.16, 300.0],
+   "s_J_per_K_mol": [0.7071, 4.2509, 9.2048, 14.0666, 18.4975, 22.4221, 25.9115, 29.0453, 31.8863, 34.4762, 36.8485, 38.8777, 39.0325]
+  }
+ ]
+}

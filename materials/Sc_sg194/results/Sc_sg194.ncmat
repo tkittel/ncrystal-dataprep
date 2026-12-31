@@ -34,6 +34,13 @@ NCMAT v8
 # (B=0.68(2)Aa^2) and 2% above the value recommended for 295K in [2]
 # (B=0.72(1)Aa^2).
 #
+# Its heat capacity is 7% above that measured in [3] (less the electronic
+# part of [4]) from 20 to 30K, and agrees with it from 30 to 350K within the
+# uncertainty of the electronic part. Its Debye temperature at 0K, 386K
+# (from the E^2 law below the first point of the curve), is above the
+# 345.3(1.0)K measured in [4]: below 10K its heat capacity is up to 28% too
+# low.
+#
 # The site (-6m2) allows different displacements in the basal plane and
 # along c. They are taken as isotropic (no uij): [1] measured them 13% larger
 # along c, [2] recommends 1% larger.
@@ -45,6 +52,13 @@ NCMAT v8
 #  [2]: N. Gopi Krishna and D. B. Sirdeshmukh, "Compilation of temperature
 #       factors of hexagonal close packed elements", Acta Cryst. A54 (1998)
 #       513, https://doi.org/10.1107/S0108767398004176
+#  [3]: B. C. Gerstein, W. A. Taylor, W. D. Schickell and F. H. Spedding,
+#       "Heat capacity of scandium from 6 to 350 K", J. Chem. Phys. 54
+#       (1971) 4723, https://doi.org/10.1063/1.1674747
+#  [4]: T.-W. E. Tsang, K. A. Gschneidner, F. A. Schmidt and D. K. Thome,
+#       "Low-temperature heat capacity of electrotransport-purified
+#       scandium, yttrium, gadolinium, and lutetium", Phys. Rev. B 31 (1985)
+#       235, https://doi.org/10.1103/PhysRevB.31.235
 #
 @CELL
   lengths 3.309 !! 5.2733

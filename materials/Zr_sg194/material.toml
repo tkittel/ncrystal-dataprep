@@ -4,6 +4,7 @@ quick = [ "produce.py", "plots.py" ]
 patchid = 61
 changelog = """Zr_sg194.ncmat: header updated (phase range, compatible \
 structure Materials Project mp-131, origin of the VDOS (embedded atom \
-potential of Mendelev and Ackland 2007), its deficit: heat capacity at \
-100K 2.8% above NIST-JANAF, msd 6% above a model from the measured \
+potential of Mendelev and Ackland 2007), its deficit: heat capacity 10% \
+above that measured by Skinner and Johnston 1951 from 30 to 60K and 2.9% \
+above NIST-JANAF at 100K, msd 6% above a model from the measured \
 dispersion, note on isotropic displacements). Data unchanged."""

@@ -272,8 +272,17 @@ from 30 to 40K, a wiggle the curves do not show. Desai (p. 968) lists
 measurements that deviate from his values below 80K: Bendick and
 Pepperhoff, Acta Metall. 30 (1982) 679,
 https://doi.org/10.1016/0001-6160(82)90117-1, "- 8 to 30 higher" below 80K
-(agreeing above), Schroder and MacInnes up to 26% below 140K. So part of
-the excess at 40 to 60K may come from the evaluation.
+(agreeing above), Schroder and MacInnes up to 26% below 140K.
+
+Bendick and Pepperhoff 1982 (read) measured from 320 to 1720K only (p.
+680, points in Fig. 1). The cp of alpha-iron of their Table 1 (p. 683) is
+their model (p. 681): a Debye curve of 430K plus 6.5 mJ/(K^2 mol) times T
+(electronic and anharmonic parts). This reproduces the printed values
+from 20 to 200K within the last digit (0.33, 1.80, 4.90, 8.66 J/(K mol) at
+20, 40, 60, 80K), 29, 16, 9 and 1.7% above Desai. So the deviation Desai
+lists is that of a model, not of calorimetry, and the paper says nothing
+about iron at 30 to 80K. The excess of the curve at 40 to 60K stands
+against Desai's evaluation, and no measurement held questions it.
 
 Spin waves: iron is ferromagnetic, and the heat capacity of its spin waves
 (proportional to T^1.5 at low temperatures) is part of the measured Cp.
@@ -301,10 +310,10 @@ only in figures), and phonon dispersion at low temperature (none found).
   temperatures: its heat capacity is up to 18% above the recommended Cp at
   40 to 60K, as are those of the force constants of Minkiewicz et al. and
   of Abou-Helal (room temperature). No force constants or phonons of iron
-  measured at low temperature were found. Whether the excess is real
-  depends on the calorimetry behind Desai 1986 at 30 to 80K (e.g. Bendick
-  and Pepperhoff 1982, not held). Stated in the header, question in
-  `open.json`.
+  measured at low temperature were found. Bendick and Pepperhoff 1982,
+  listed by Desai 1986 as deviating below 80K, has no measurements below
+  320K (its low temperature values are a Debye model of 430K). Stated in
+  the header, question in `open.json`.
 
 - Magnetic scattering is not modelled (Bragg 8% at (110), the excess below
   the cut-off at high temperature). A feature request for NCrystal rather

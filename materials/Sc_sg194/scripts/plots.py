@@ -23,11 +23,13 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared,
-# the VDOS curve, msd against measured Debye-Waller factors, total cross
+# the VDOS curve, msd against measured Debye-Waller factors, heat capacity
+# and entropy against the calorimetry of Gerstein et al. 1971, total cross
 # sections against EXFOR, and the effect of the anisotropic displacements
 # measured. Also the files for ncrystal-datalib. NIST-JANAF has no Sc, and
 # the Materials Project no phonons of Sc.
 
+import csv
 
 import NCrystal as NC
 import numpy as np
@@ -50,6 +52,24 @@ krishna = { 'T' : 295, 'Ba' : 0.72, 'Bc' : 0.73, 'B' : 0.72, 'dB' : 0.01 }
 # M, nu_m THz, T_m K, f_-2, f_2), fitted to the phonon spectrum of
 # Wakabayashi et al. 1971.
 sears = ( 44.956, 7.22, 347, 3.511, 0.506 )
+# Heat capacity. Gerstein et al. 1971 (input/gerstein1971_table*.csv): the
+# measured points of Table II, less the point of series 13 at 48.763 K (10%
+# below the other series, a misprint or an outlier), and the entropy of the
+# smoothed Table I. Tsang et al. 1985 (input/tsang1985_table6.csv): gamma
+# (J/(K^2 mol)) and the Debye temperature at 0 K (K) of all four samples,
+# fitted from 1 to 20 K, and (p. 242) the total enhancement lambda_total =
+# 1.90 of gamma (1.60 from spin fluctuations, 0.30 from phonons). gamma0 =
+# gamma/(1 + lambda_total): the electronic heat capacity lies between
+# gamma0 T and gamma T where the enhancement fades (temperatures above those
+# of the fit). Rows are compared in the ranges (K) below, the entropy at
+# the temperatures (K) below.
+gerstein_outlier = 48.763
+lambda_total = 1.90
+hc_ranges = ( ( 4, 10 ), ( 10, 20 ), ( 20, 30 ), ( 30, 60 ), ( 60, 100 ),
+              ( 100, 200 ), ( 200, 350 ) )
+hc_s_at = ( 20, 50, 100, 298.15 )
+gerstein_doi = '10.1063/1.1674747'
+tsang_doi = '10.1103/PhysRevB.31.235'
 exfor_sets = ( ( '10488003', 'Wilson 1967' ),
                ( '22241010', 'Koester et al. 1993' ),
                ( '10687003', 'Liou et al. 1978' ),
@@ -58,6 +78,37 @@ exfor_sets = ( ( '10488003', 'Wilson 1967' ),
 
 def data_file():
     return matutils.subdir( 'results' ) / fn
+
+def table( name ):
+    # Rows (dicts) of a CSV file in input/, comment lines left out.
+    with ( matutils.subdir( 'input' ) / name ).open() as f:
+        return list( csv.DictReader( r for r in f if not r.startswith( '#' ) ) )
+
+def value( text ):
+    # The value of a printed 'value+-error'.
+    return float( text.split( '+-' )[0] )
+
+def tsang():
+    # gamma (J/(K^2 mol)) and the Debye temperature at 0 K (K) with its
+    # error, of the fit to all four samples (Table VI, footnotes a, b).
+    r = next( r for r in table( 'tsang1985_table6.csv' )
+              if r['reference'] == 'a,b' )
+    th, dth = r['theta_D_K'].split( '+-' )
+    return 1e-3 * value( r['gamma_mJ_per_K2_mol'] ), float( th ), float( dth )
+
+def gerstein_points():
+    # T (K) and Cp (J/(K mol)) of Table II, without the outlier.
+    rows = [ ( float( r['T_K'] ), float( r['Cp'] ) )
+             for r in table( 'gerstein1971_table2.csv' )
+             if float( r['T_K'] ) != gerstein_outlier ]
+    T, cp = np.array( sorted( rows ) ).T
+    return T, cp
+
+def gerstein_smoothed():
+    # T (K), Cp and S (J/(K mol)) of Table I.
+    rows = table( 'gerstein1971_table1.csv' )
+    return tuple( np.array( [ float( r[k] ) for r in rows ] )
+                  for k in ( 'T_K', 'Cp', 'S' ) )
 
 def kept():
     return compare.old( 'Landolt-Boernstein, kept' )
@@ -151,6 +202,82 @@ def plot_vdos( plt ):
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'vdos.svg' )
 
+def plot_heat( plt ):
+    # Cv of the curve against Cp - gamma T and Cp - gamma0 T of the points of
+    # Gerstein et al. (mean per range), entropy against S - gamma T and S -
+    # gamma0 T of their Table I, Debye temperatures at 0 K and from Cv.
+    # Printed as rows of tables in markdown, and plotted.
+    gamma, th0, dth0 = tsang()
+    gamma0 = gamma / ( 1 + lambda_total )
+    T, cp = gerstein_points()
+    Ts, _, S = gerstein_smoothed()
+    E, g = compare.full_vdos( data_file() )
+    cv = np.array( [ compare.cv( E, g, t ) for t in T ] )
+    print( f'Debye temperature at 0K: curve {compare.theta0( E, g ):.1f}K, '
+           f'Tsang et al. {th0}+-{dth0}K, gamma {1e3 * gamma:.3f}, gamma0 '
+           f'{1e3 * gamma0:.3f} mJ/(K^2 mol)' )
+    print( '| electronic part | ' + ' | '.join(
+        f'Cv {lo}-{hi}K' for lo, hi in hc_ranges ) + ' | ' + ' | '.join(
+            f'S {t:g}K' for t in hc_s_at ) + ' |' )
+    res = {}
+    for lbl, gm in ( ( 'gamma T', gamma ), ( 'gamma0 T', gamma0 ) ):
+        r = cv / ( cp - gm * T ) - 1
+        rr = [ r[m].mean() for m in compare.in_ranges( T, hc_ranges ) ]
+        rs = [ compare.entropy( E, g, t ) / ( S[t == Ts][0] - gm * t ) - 1
+               for t in hc_s_at ]
+        print( f'| {lbl} | ' + ' | '.join( f'{100 * x:+.1f}%'
+                                          for x in ( *rr, *rs ) ) + ' |' )
+        res[lbl] = r
+    for t in ( 20, 30, 40, 60, 100, 200, 300 ):
+        k = np.argmin( abs( T - t ) )
+        th = [ compare.debye_from_cv( [ T[k] ], [ c ] )[0] for c in (
+            cv[k], cp[k] - gamma * T[k], cp[k] - gamma0 * T[k] ) ]
+        print( f'Debye temperature from Cv at {T[k]:.1f}K: curve '
+               f'{th[0]:.0f}K, Cp - gamma T {th[1]:.0f}K, Cp - gamma0 T '
+               f'{th[2]:.0f}K' )
+    # gamma0 T only from 20 K, above the range of the fit of gamma.
+    kk = { 'gamma T' : T >= 0, 'gamma0 T' : T >= 20 }
+    Tc = np.geomspace( 1, 350, 80 )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.4 ), sharex = True,
+                             layout = 'constrained' )
+    axs[0].plot( Tc, compare.debye_from_cv(
+        Tc, [ compare.cv( E, g, t ) for t in Tc ] ), label = kept(),
+                 **compare.style( kept() ) )
+    for gm, mk, lbl, lo in ( ( gamma, 'o', 'gamma T', 15 ),
+                             ( gamma0, 's', 'gamma T/(1 + lambda)', 20 ) ):
+        k = ( lo <= T ) & ( T <= 120 )
+        axs[0].plot( T[k], compare.debye_from_cv( T[k], cp[k] - gm * T[k] ),
+                     mk, color = 'k', ms = 2.5, mfc = 'none',
+                     label = compare.measured(
+                         f'Gerstein et al. 1971, Cp - {lbl}' ) )
+    axs[0].errorbar( [ 1.5 ], [ th0 ], [ dth0 ], fmt = 'D', color = 'k',
+                     ms = 4, label = compare.measured(
+                         'Tsang et al. 1985, at 0 K (fit 1 to 20 K)' ) )
+    axs[0].set_ylim( 250, 420 )
+    axs[0].set_ylabel( 'Debye temperature\nfrom Cv [K]' )
+    axs[0].legend( frameon = False, fontsize = 6.5 )
+    for ( lbl, r ), mk in zip( res.items(), ( 'o', 's' ), strict = True ):
+        axs[1].plot( T[kk[lbl]], 100 * r[kk[lbl]], mk, color = 'k', ms = 2.5,
+                     mfc = 'none',
+                     label = f'electronic part {lbl}' )
+    axs[1].set_ylabel( 'Cv against\nCp less electronic [%]' )
+    axs[1].set_ylim( -30, 30 )
+    axs[1].legend( frameon = False, fontsize = 6.5 )
+    for gm, mk, lo in ( ( gamma, 'o', 10 ), ( gamma0, 's', 20 ) ):
+        k = Ts >= lo
+        axs[2].plot( Ts[k], 100 * ( np.array( [ compare.entropy( E, g, t )
+                                                for t in Ts[k] ] )
+                                    / ( S[k] - gm * Ts[k] ) - 1 ), mk + '-',
+                     color = 'k', ms = 2.5, mfc = 'none', lw = 0.5 )
+    axs[2].set_ylabel( 'S against S of\nTable I less electronic [%]' )
+    axs[2].set_ylim( -30, 30 )
+    axs[2].set_xscale( 'log' )
+    axs[2].set_xlim( 1, 400 )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    for ax in axs[1:]:
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+    plots.save( fig, 'heatcapacity.svg' )
+
 def uij_effect():
     # Bragg and total cross sections at 293.15K with the uij shapes
     # measured, against the isotropic file (NCrystal scales the shape to the
@@ -217,8 +344,8 @@ def ref( authors, title, publication, year, doi ):
              'publication' : publication, 'year' : year, 'doi' : doi }
 
 validation = """
-# Validation of Sc_sg194.ncmat against measured total cross sections and
-# Debye-Waller factors.
+# Validation of Sc_sg194.ncmat against measured total cross sections, heat
+# capacities and Debye-Waller factors.
 
 [[plot]]
 kind = "total_xs"
@@ -252,6 +379,47 @@ exfor = "21280003"
 extra = true
 
 [[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Measured points of Gerstein et al. 1971 (accuracy 1% at 20 K, 0.2% \
+from 40 to 300 K, the point at 48.8 K, 10% below the other series, left \
+out), less the electronic part. Tsang et al. 1985 found gamma = 10.334(11) \
+mJ/(K^2 mol) from 1 to 20 K, enhanced by a factor 1 + lambda = 2.90 (mostly \
+spin fluctuations). The enhancement need not hold at higher temperatures, so \
+gamma is taken from gamma/2.90 to gamma: at 100 K this changes Cp - gamma T \
+by 4.3%, at 300 K by 9%, more than the differences tested. Sc_sg194.ncmat \
+is 7% above Cp - gamma T from 20 to 30 K, and from 30 to 350 K it lies \
+between the two limits (+1.8 to +4.5% against Cp - gamma T, -2.5 to -3.4% \
+against Cp - gamma T/2.90). Its Debye temperature at 0 K is 386 K, against \
+345.3(1.0) K of Tsang et al. 1985: below 10 K its Cv is up to 28% too \
+low."
+xmin = 10
+xmax = 350
+
+[[plot.data]]
+literature = "gerstein1971_sc"
+gamma = [{g0:.4e}, {g:.4e}]
+gamma_reference = "{tsang}"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "Entropy of the smoothed heat capacity of Gerstein et al. 1971 \
+(34.78(20) J/(K mol) at 298.15 K), less the electronic part as for the \
+heat capacity. Sc_sg194.ncmat is 2.9% above S - gamma T and 3.3% below S - \
+gamma T/2.90 at 298 K: the uncertain electronic part leaves the entropy \
+untested there."
+xmin = 10
+xmax = 350
+
+[[plot.data]]
+literature = "gerstein1971_sc_entropy"
+gamma = [{g0:.4e}, {g:.4e}]
+gamma_reference = "{tsang}"
+
+[[plot]]
 kind = "msd"
 title = "displacements"
 cfg = [""]
@@ -273,8 +441,32 @@ literature = "gopikrishna1998_sc"
 element = "Sc"
 """
 
+GERSTEIN = ref( [ 'B.C.Gerstein', 'W.A.Taylor', 'W.D.Schickell',
+                  'F.H.Spedding' ], 'Heat capacity of scandium from 6 to '
+                '350 K', 'Journal of Chemical Physics 54 (1971) 4723-4728',
+                1971, gerstein_doi )
+
 def datalib():
-    compare.export_validation( fn, validation )
+    gamma = tsang()[0]
+    compare.export_validation( fn, validation.format(
+        g = gamma, g0 = gamma / ( 1 + lambda_total ), tsang = tsang_doi ) )
+    T, cp = gerstein_points()
+    compare.export_literature(
+        'gerstein1971_sc', GERSTEIN,
+        'Heat capacity of scandium measured by adiabatic calorimetry from 4.5'
+        ' to 349 K, all points of Table II of the publication (14 series)'
+        f' except the one at {gerstein_outlier} K (5.554 J/(K mol)), 10% below'
+        ' the points of the other series around it. Sample of 0.10 at.%'
+        ' impurities (300 at. ppm Fe). Stated accuracy 0.2% from 40 to 300 K,'
+        ' 1% at 20 K, 2% at 10 K and 10% at 6 K.', 'heat_capacity',
+        [ { 'temperatures_K' : T, 'cp_J_per_K_mol' : cp } ] )
+    Ts, _, S = gerstein_smoothed()
+    k = Ts >= 10
+    compare.export_literature(
+        'gerstein1971_sc_entropy', GERSTEIN,
+        'Entropy of scandium from 10 to 350 K, Table I of the publication'
+        ' (from the smoothed heat capacity, extrapolated below 6 K).',
+        'entropy', [ { 'temperatures_K' : Ts[k], 's_J_per_K_mol' : S[k] } ] )
     compare.export_literature(
         'saw1983_sc', ref( [ 'C.K.Saw', 'B.J.Beaudry', 'C.Stassis' ],
                            'Location of deuterium in alpha-scandium',
@@ -314,6 +506,7 @@ def main():
     plot_structures( plt )
     plot_vdos( plt )
     plot_msd( plt )
+    plot_heat( plt )
     uij_effect()
     plot_xs_exfor( plt )
     datalib()

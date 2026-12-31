@@ -1,0 +1,25 @@
+# Tsang, Gschneidner, Schmidt and Thome, Phys. Rev. B 31 (1985) 235, Table
+# VI (p. 238): electronic heat capacity coefficient gamma (mJ/(K^2 mol)) and
+# Debye temperature at 0 K (K) of scandium, fitted as C/T = gamma + beta T^2
+# from 1 to 20 K, for four electrotransport purified samples (a: this study)
+# and for all four together (a, b), then the other results listed there
+# (reference numbers of the publication, c: from neutron diffraction). The
+# erratum (p. 6095) corrects only the abstract (354.3 to 345.3 K). Estimated
+# error limit of the intrinsic values +-2% (p. 243). Electron-phonon
+# coupling (p. 242): the recommended enhancement factors of scandium are
+# lambda_total = 1.90 and lambda_spin = 1.60, with lambda_e-ph = 0.30 (gamma
+# = gamma_0 (1 + lambda_total)).
+block,gamma_mJ_per_K2_mol,theta_D_K,T_range_K,Fe_at_ppm,reference
+this study,10.313+-0.008,344.7+-0.8,1-20,1.6,sample 1 (a)
+this study,10.354+-0.004,346.8+-0.4,1-20,0.5,sample 2 (a)
+this study,10.331+-0.005,347.9+-1.2,1-20,1.5,sample 3 (a)
+this study,10.320+-0.009,343.8+-1.2,1-20,2,sample 4 (a)
+this study,10.334+-0.011,345.3+-1.0,1-20,0.5->2,"a,b"
+other,11.3+-0.1,470+-80,1.7-4.2,56,15
+other,10.3,,,,16
+other,10.9+-0.1,344+-25,0.15-3,60,17
+other,10.66+-0.1,359+-4,1-23,80,18
+other,10.72+-0.3,425+-14,1.14-4.2,95,19
+other,10.72+-0.05,359+-9,0.5-4.2,40,20
+other,7.5+-0.8,218+-8,3-6,,21
+other,,349.4 (c),,,22

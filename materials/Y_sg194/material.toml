@@ -5,5 +5,7 @@ patchid = 60
 changelog = """Y_sg194.ncmat: header updated (phase range, structure \
 credited to Spedding et al. 1956, which Wyckoff 1963 reproduces, compatible \
 structures with addresses incl. Materials Project mp-112, section of \
-Landolt-Boernstein of the VDOS, msd against measured values, note on \
-isotropic displacements). Data unchanged."""
+Landolt-Boernstein of the VDOS, msd against measured values, note that \
+the VDOS has too many low energy phonons, with the heat capacity against \
+Jennings et al. 1960 and the Debye temperature at 0K against Tsang et al. \
+1985, note on isotropic displacements). Data unchanged."""

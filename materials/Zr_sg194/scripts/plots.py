@@ -25,9 +25,10 @@
 # Plots for the README: Bragg cross sections of the structures compared,
 # the VDOS curve against the phonons of the Materials Project, msd against
 # the model of Sears and Shelley, heat capacity and entropy against
-# NIST-JANAF and total cross sections against EXFOR. Also the files for
-# ncrystal-datalib.
+# NIST-JANAF and against the calorimetry of Skinner and Johnston 1951, and
+# total cross sections against EXFOR. Also the files for ncrystal-datalib.
 
+import csv
 import json
 
 import NCrystal as NC
@@ -44,6 +45,20 @@ tmax = 1135
 # M, nu_m THz, T_m K, f_-2, f_2), fitted to the phonon spectrum of Stassis
 # et al. 1978 (measured dispersion at room temperature).
 sears = ( 91.224, 6.29, 302, 4.136, 0.440 )
+# Heat capacity of Skinner and Johnston 1951 (input/skinner1951_table*.csv):
+# the measured points of Table I and the entropy of the smoothed Table II,
+# in calories of 4.184 J (the defined calorie: the publication does not say
+# which, and S(298.16 K) = 9.29 cal/(K mol) gives the 38.87 J/(K mol) of
+# NIST-JANAF with it). No measured gamma of Zr is held, so Cv is compared
+# with Cp itself: an upper bound of the lattice part, and a Cv above it is a
+# lower bound of the error whatever gamma is. Cp - Cv is negligible below
+# about 100 K. Rows are compared in the ranges (K) below, the entropy at
+# the temperatures (K) below.
+cal = 4.184
+skinner_doi = '10.1021/ja01154a016'
+hc_ranges = ( ( 14, 20 ), ( 20, 25 ), ( 25, 30 ), ( 30, 60 ), ( 60, 100 ),
+              ( 100, 150 ), ( 150, 200 ), ( 200, 300 ) )
+hc_s_at = ( 25, 50, 100, 200, 298.16 )
 exfor_sets = ( ( '30468008', 'Salama et al. 1973' ),
                ( '11635006', 'Joki et al. 1961' ),
                ( '21144003', 'Egelstaff 1952' ),
@@ -57,6 +72,24 @@ def data_file():
 
 def kept():
     return compare.old( 'Crocombette et al. 2015, kept' )
+
+def table( name ):
+    # Rows (dicts) of a CSV file in input/, comment lines left out.
+    with ( matutils.subdir( 'input' ) / name ).open() as f:
+        return list( csv.DictReader( r for r in f if not r.startswith( '#' ) ) )
+
+def skinner_points():
+    # T (K) and Cp (J/(K mol)) of Table I, sorted.
+    rows = sorted( ( float( r['T_K'] ), cal * float( r['Cp_cal'] ) )
+                   for r in table( 'skinner1951_table1.csv' ) )
+    return tuple( np.array( x ) for x in zip( *rows, strict = True ) )
+
+def skinner_smoothed():
+    # T (K), Cp and S (J/(K mol)) of Table II.
+    rows = table( 'skinner1951_table2.csv' )
+    return ( np.array( [ float( r['T_K'] ) for r in rows ] ),
+             *( cal * np.array( [ float( r[k] ) for r in rows ] )
+                for k in ( 'Cp_cal', 'S_cal' ) ) )
 
 def sears_b( T ):
     # Model B (Aa^2) of Sears and Shelley (eqs. 14 and 15), above 0.2 T_m.
@@ -167,6 +200,68 @@ def plot_cv():
                    f'{compare.entropy( E, g, t ):.2f}, S(JANAF) {s:.3f}, '
                    f'S/S(JANAF)-1 {compare.entropy( E, g, t ) / s - 1:+.3f}' )
 
+def plot_lowtemp( plt ):
+    # Cv of the curve and of mp-131 against the points of Skinner and
+    # Johnston (mean of Cv/Cp - 1 per range), entropy against their Table
+    # II, Debye temperatures at 0 K and from Cv and Cp. Printed as rows of
+    # tables in markdown, and plotted.
+    d, Em, gm = mp()
+    curves = ( ( kept(), compare.full_vdos( data_file() ) ),
+               ( compare.candidate( f'Materials Project mp-{mpid} '
+                                    f'({d["n_imaginary"]} imaginary modes)' ),
+                 ( Em, gm / np.trapezoid( gm, Em ) ) ) )
+    T, cp = skinner_points()
+    Ts, cps, S = skinner_smoothed()
+    jT, jcp, jS = compare.janaf( janaf_table, tmax = 300 )
+    for t in ( 100, 200, 298.15 ):
+        print( f'Skinner and Johnston Table II against NIST-JANAF at {t}K: '
+               f'Cp {np.interp( t, Ts, cps ) / jcp[jT == t][0] - 1:+.2%}, S '
+               f'{np.interp( t, Ts, S ) / jS[jT == t][0] - 1:+.2%}' )
+    print( '| VDOS | theta0 [K] | ' + ' | '.join(
+        f'Cv {lo}-{hi}K' for lo, hi in hc_ranges ) + ' | ' + ' | '.join(
+            f'S {t:g}K' for t in hc_s_at ) + ' |' )
+    res = []
+    for lbl, ( E, g ) in curves:
+        cv = np.array( [ compare.cv( E, g, t ) for t in T ] )
+        r = cv / cp - 1
+        rr = [ r[m].mean() for m in compare.in_ranges( T, hc_ranges ) ]
+        rs = [ compare.entropy( E, g, t ) / S[t == Ts][0] - 1
+               for t in hc_s_at ]
+        print( f'| {lbl} | {compare.theta0( E, g ):.0f} | ' + ' | '.join(
+            f'{100 * x:+.1f}%' for x in ( *rr, *rs ) ) + ' |' )
+        res.append( ( lbl, E, g, r ) )
+    for t in ( 20.93, 25.46, 31.07, 41.43, 53.59, 76.04, 101.97 ):
+        k = t == T
+        th = [ compare.debye_from_cv( [ t ], [ compare.cv( E, g, t ) ] )[0]
+               for _, E, g, _ in res ]
+        print( f'Debye temperature from Cv at {t}K: ' + ', '.join(
+            f'{lbl.split( ":" )[1].split( "(" )[0].strip()} {x:.0f}K'
+            for ( lbl, *_ ), x in zip( res, th, strict = True ) ) + ', Cp '
+            f'{compare.debye_from_cv( [ t ], cp[k] )[0]:.0f}K' )
+    Tc = np.geomspace( 10, 300, 60 )
+    k = T <= 120
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 6.0 ), sharex = True,
+                             layout = 'constrained' )
+    for ( lbl, E, g, r ), st in zip( res, compare.styles(
+            [ x[0] for x in res ] ), strict = True ):
+        axs[0].plot( Tc, compare.debye_from_cv(
+            Tc, [ compare.cv( E, g, t ) for t in Tc ] ), label = lbl, **st )
+        axs[1].plot( T, 100 * r, marker = 'o', ms = 2.5, **st )
+    axs[0].plot( T[k], compare.debye_from_cv( T[k], cp[k] ), 'ko', ms = 3,
+                 mfc = 'none', label = compare.measured(
+                     'Skinner and Johnston 1951, Cp (electronic part not '
+                     'removed)' ) )
+    axs[0].set_ylabel( 'Debye temperature\nfrom Cv [K]' )
+    axs[0].set_ylim( 150, 300 )
+    axs[0].legend( frameon = False, fontsize = 6.5 )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_ylabel( 'Cv against Cp [%]' )
+    axs[1].set_ylim( -30, 50 )
+    axs[1].set_xscale( 'log' )
+    axs[1].set_xlim( 10, 300 )
+    axs[1].set_xlabel( 'Temperature [K]' )
+    plots.save( fig, 'lowtemp.svg' )
+
 def plot_xs_exfor( plt ):
     m = NC.load( f'{data_file()};temp=293.15K' )
     def model( E ):
@@ -239,13 +334,13 @@ JANAF = ref( [ 'M.W.Chase' ], 'NIST-JANAF Thermochemical Tables, Fourth '
              'Physical and Chemical Reference Data, Monograph 9 (1998)', 1998,
              '10.18434/T42S31' )
 
-GAMMA_REASON = ( 'No evaluated electronic heat capacity coefficient of '
-                 'zirconium was at hand, so the values include the '
-                 'electronic part.' )
+GAMMA_REASON = ( 'No measured electronic heat capacity coefficient of '
+                 'zirconium is held, so the values include the electronic '
+                 'part.' )
 
 validation = f"""
 # Validation of Zr_sg194.ncmat against measured total cross sections and
-# evaluated heat capacities and entropies.
+# measured and evaluated heat capacities and entropies.
 
 [[plot]]
 kind = "total_xs"
@@ -304,13 +399,23 @@ extra_temperatures = [120, 1039]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF from 100 K, including the electronic part. \
-Zr_sg194.ncmat (from an embedded atom potential) is 2.8% above it at 100 K, \
-which a harmonic heat capacity without the electronic part can not be: the \
-phonon spectrum is too soft. Towards room temperature Cp exceeds the \
-harmonic Cv by thermal expansion and anharmonicity."
-xmin = 20
+comment = "Measured points of Skinner and Johnston 1951 (14 to 298 K, \
+corrected for 0.67 mole% Fe, calories of 4.184 J) and NIST-JANAF from 100 \
+K (which follows them from 200 to 300 K), both including the electronic \
+part. Zr_sg194.ncmat (from an embedded atom potential) is above the \
+measured Cp by 6% from 25 to 30 K, 10% from 30 to 60 K and 5% from 60 to \
+100 K, which a harmonic heat capacity without the electronic part can not \
+be: the phonon spectrum has too many low energy modes. Removing the \
+electronic part would only enlarge the excess. Below 25 K the curve is \
+below Cp, where the electronic part is a larger share of Cp. Above 150 K \
+Cp exceeds the harmonic Cv by the electronic part, thermal expansion and \
+anharmonicity."
+xmin = 14
 xmax = 600
+
+[[plot.data]]
+literature = "skinner1951_zr"
+gamma_reason = "{GAMMA_REASON}"
 
 [[plot.data]]
 literature = "janaf_zr002_zr"
@@ -320,19 +425,49 @@ gamma_reason = "{GAMMA_REASON}"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF, including the electronic part. Zr_sg194.ncmat is \
-6.0% above it at 100 K and 1.2% above at 298 K, which also points to a too \
-soft phonon spectrum."
+comment = "Entropy of the smoothed heat capacity of Skinner and Johnston \
+1951 (9.29(4) cal/(K mol) = 38.87 J/(K mol) at 298.16 K) and NIST-JANAF \
+(from 100 K, within 0.1% of it), both including the electronic part. \
+Zr_sg194.ncmat is 6.4% above at 50 K, 5.9% at 100 K and 1.2% at 298 K, \
+which also points to a too soft phonon spectrum."
 xmin = 20
 xmax = 600
+
+[[plot.data]]
+literature = "skinner1951_zr_entropy"
+gamma_reason = "{GAMMA_REASON}"
 
 [[plot.data]]
 literature = "janaf_zr002_zr_entropy"
 gamma_reason = "{GAMMA_REASON}"
 """
 
+SKINNER = ref( [ 'G.B.Skinner', 'H.L.Johnston' ], 'Low temperature heat '
+               'capacities of inorganic solids. VIII. Heat capacity of '
+               'zirconium from 14 to 300 K', 'Journal of the American '
+               'Chemical Society 73 (1951) 4549-4550', 1951, skinner_doi )
+
 def datalib():
     compare.export_validation( fn, validation )
+    T, cp = skinner_points()
+    compare.export_literature(
+        'skinner1951_zr', SKINNER,
+        'Heat capacity of zirconium measured by adiabatic calorimetry from 14'
+        ' to 298 K, all points of Table I of the publication (cal/(K mol),'
+        f' multiplied by {cal} J/cal: the calorie is not defined there), on a'
+        ' sample with 0.67 mole% Fe, for which Cp was corrected (at most'
+        ' 0.3%). Only two points above 60 K deviate by more than 0.3% from a'
+        ' smooth curve.', 'heat_capacity',
+        [ { 'temperatures_K' : T, 'cp_J_per_K_mol' : np.round( cp, 4 ) } ] )
+    Ts, _, S = skinner_smoothed()
+    k = Ts >= 25
+    compare.export_literature(
+        'skinner1951_zr_entropy', SKINNER,
+        'Entropy of zirconium from 25 to 300 K, Table II of the publication'
+        f' (cal/(K mol), multiplied by {cal} J/cal), from the smoothed heat'
+        ' capacity with a Debye T^3 law (theta = 242 K) below 14 K.',
+        'entropy', [ { 'temperatures_K' : Ts[k],
+                       's_J_per_K_mol' : np.round( S[k], 4 ) } ] )
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1100 )
     for ident, q, k, v, what in (
             ( 'janaf_zr002_zr', 'heat_capacity', 'cp_J_per_K_mol', cp,
@@ -358,6 +493,7 @@ def main():
     plot_vdos( plt )
     plot_msd( plt )
     plot_cv()
+    plot_lowtemp( plt )
     plot_xs_exfor( plt )
     plot_xs_cold( plt )
     datalib()
