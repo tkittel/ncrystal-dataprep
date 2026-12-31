@@ -28,7 +28,11 @@
   measured about 41.5K) and in entropy (+0.8% instead of +1.5% at
   298.15K), and matches the TDS-corrected msd of Ga of Xiong and Moss
   1997 (+0.9%, NCrystal 4.4.6 +7.1%), but its N msd is 7.6% below theirs
-  (NCrystal 4.4.6 -2.6%). The validation page is written for this file.
+  (NCrystal 4.4.6 -2.6%). The heat capacity of single crystals of Kremer
+  et al. 2005 (read off their Fig. 4, no table exists) confirms the
+  choice: the harmonic Cv of phonondb is 8 to 12% above the measured Cp
+  from 20 to 50 K, that of NCrystal 4.4.6 18 to 23% (digitisation
+  uncertainty below 0.1%). The validation page is written for this file.
 - Alternative: the VDOS of the Materials Project force constants and
   Born charges (pheasy), `output/GaN_sg186_GalliumNitride_mp.ncmat`, an
   extra data file on the validation page. It is closer to the phonon
@@ -36,11 +40,14 @@
   Gamma -3.2% and -2.8% against -5.1% and -4.8%) and to the entropy
   (+0.3%), but further from the sound velocities (Gamma-A LA -10.0%
   against -0.8%) and from the Debye temperature for T->0 (586K against
-  595K, elastic constants 652K).
+  595K, elastic constants 652K). Against Kremer et al. it is about 1 point
+  closer than phonondb from 20 to 100 K, which does not decide between
+  them.
 - All calculations are 2-3% below the measured phonon frequencies (Ruf et
-  al. 2001) and up to 11% (phonondb) or 13% (Materials Project) below the
-  sound velocities of Polian et al. 1996. No candidate agrees with all
-  measurements.
+  al. 2001), up to 11% (phonondb) or 13% (Materials Project) below the
+  sound velocities of Polian et al. 1996, and their heat capacity is
+  above that of Kremer et al. (too soft at low energies). No candidate
+  agrees with all measurements.
 - No measured total cross sections of GaN were found in EXFOR.
 
 ## Review of the existing file
@@ -105,11 +112,25 @@ Theory Comput. 16 (2020) 5212).
   film has a=3.192, c=5.192 Aa, stacking fault probabilities of 0.2% and
   u=0.3730, against 0.377 in the single crystal, which they attribute
   most probably to strain.
-- Kremer et al. 2005 (text): the measured maximum of Cp/T^3 lies 1.5K
-  above that of their calculation at about 40K. Their heat capacities,
-  those of Danilchenko et al. 2006 and Sedmidubsky et al. 2009 below 300K
-  are in figures only, so no heat capacity plot is made. NIST-JANAF has no
-  GaN table.
+- Heat capacities below 300K exist in figures only: Kremer et al. 2005
+  (single crystals, relaxation calorimetry 20 to 300K, Fig. 4), Danilchenko
+  et al. 2006 (single crystals, heat flow 20 to 300K and adiabatic
+  calorimetry 5 to 70K, Figs. 1 and 2) and Sedmidubsky et al. 2009
+  (sintered powder, only S(298.15K) tabulated). The text of the first two
+  was read: neither has a table. Zieborak-Tomaszkiewicz et al. 2007 was not
+  available. The figures of the arXiv versions of Kremer et al.
+  (cond-mat/0503522v1) and Danilchenko et al. (cond-mat/0604270v2) are
+  vector graphics: the marker centres were extracted from the PDF by a
+  script (`input/kremer2005_fig4.csv`, `input/danilchenko2006_fig1.csv`,
+  `input/danilchenko2006_fig2.csv`, method and calibration in their
+  headers, provenance in `scripts/fetch.py`). Kremer et al.: 597 points of
+  the main panel (20 to 300K) and 138 of the inset (20 to 80K), which
+  agree within 0.3% (rms). Axis residuals 0.05K and 0.01 uJ/(K^4 mol), so
+  the digitisation is good to 0.1% below 100K and 0.8% at 300K.
+  Danilchenko et al.: the triangles of Fig. 1 are read as the centres of
+  their bounding boxes (their centroids are 2.5K higher, which changes the
+  values by up to 4% above 50K), Fig. 2 has circles. NIST-JANAF has no GaN
+  table.
 - EXFOR search (`ncdataprep exfor`): `'GAN\b|GA-N\b|GALL.*NITR'` (one false
   hit, 31504002), `'31-GA-CMP'` and `'7-N-CMP'` (none): no total cross
   section of GaN. The epithermal totals of elemental Ga and of N2 gas
@@ -146,7 +167,7 @@ and find Ga almost isotropic.
 | NCrystal 4.4.6 (phonondb 2015 + OCLIMAX) | 0.00371, 0.00420 | 33.16 (+1.5%) | 39.0K | 540K |
 | proposed: phonondb mp-804 (PBEsol, LO-TO) | 0.00349, 0.00398 | 32.92 (+0.8%) | 40.8K | 595K |
 | Materials Project mp-804 (pheasy, Born charges) | 0.00348, 0.00399 | 32.78 (+0.3%) | 40.9K | 586K |
-| measured | Ga 0.00346, N 0.00431 (Xiong and Moss), 0.00437(15), 0.00547(61) (Schulz and Thiemann, Ueq) | 32.67 (Sedmidubsky et al., Cp accuracy claimed within 3%) | about 41.5K (Kremer et al.) | 652K (elastic constants of Polian et al.) |
+| measured | Ga 0.00346, N 0.00431 (Xiong and Moss), 0.00437(15), 0.00547(61) (Schulz and Thiemann, Ueq) | 32.67 (Sedmidubsky et al., Cp accuracy claimed within 3%), 31.72 (Kremer et al., read off Fig. 4) | 41.4K (Kremer et al., read off Fig. 4) | 652K (elastic constants of Polian et al.) |
 
 Against Xiong and Moss: NCrystal 4.4.6 Ga +7.1%, N -2.6%, phonondb +0.9%
 and -7.6%, Materials Project +0.5% and -7.3%. Against Schulz and Thiemann
@@ -178,6 +199,57 @@ calculations of phonondb and the Materials Project are below them.
 
 ![Phonon dispersion](results/plots/dispersion.svg)
 
+Heat capacity: harmonic Cv per mol of GaN against the Cp of Kremer et al.
+2005, means over the points read off their Fig. 4 (Cp - Cv is about 0.2%
+at 200K and 0.4% at 300K, estimated by Kremer et al. from the thermal
+expansion):
+
+| T range | digitisation | NCrystal 4.4.6 | phonondb (proposed) | Materials Project |
+| --- | --- | --- | --- | --- |
+| 20-30K | 0.05% | +23.4% | +7.5% | +6.9% |
+| 30-40K | 0.04% | +22.0% | +11.7% | +10.4% |
+| 40-50K | 0.03% | +17.7% | +10.7% | +9.4% |
+| 50-60K | 0.04% | +13.8% | +9.0% | +7.9% |
+| 60-80K | 0.04% | +10.3% | +7.3% | +6.5% |
+| 80-100K | 0.06% | +7.5% | +5.9% | +5.2% |
+| 100-150K | 0.1% | +4.6% | +4.1% | +3.6% |
+| 150-200K | 0.25% | +3.1% | +3.2% | +2.9% |
+| 200-250K | 0.4% | +2.0% | +2.3% | +2.0% |
+| 250-300K | 0.7% | +1.3% | +1.6% | +1.4% |
+
+Kremer et al. give no uncertainty below 300K (their DSC above it is
+within 1.5%, three runs differ by up to 2%), and note that the data of
+Leitner et al. lie up to 2% above theirs at 300K. Their points scatter
+by 0.3% (rms) about a smooth curve. The measured Cp/T^3 peaks at 29.0
+uJ/(K^4 mol) at 41.4K (Cv/T^3: NCrystal 4.4.6 39.0K, phonondb 40.8K,
+Materials Project 40.9K). Integrated with Cp/T^3 linear below 20K from
+the value of the elastic constants of Polian et al. at 0K (14.0
+uJ/(K^4 mol)), Kremer et al. give S(298.15K) = 31.72 J/(K mol GaN), 2.9%
+below Sedmidubsky et al. (32.67): the candidates are +4.5%, +3.8% and
++3.3% from it, and +1.5%, +0.8% and +0.3% from Sedmidubsky et al. The
+two measured entropies differ by about the accuracy claimed, so the
+entropy does not decide. Below 100K the heat capacity does: phonondb and
+the Materials Project are 10 to 16 points closer than NCrystal 4.4.6 at
+20 to 50K, far beyond the digitisation and the scatter, and the
+Materials Project is about 1 point closer than phonondb, which decides
+nothing. All three are too soft at low energies (Cv above Cp), so none
+agrees with the measurements. Above 150K the excess (1.3 to 3%) is of the
+size of the differences between measurements.
+
+Danilchenko et al. 2006 disagree with Kremer et al. and with the elastic
+constants. Their Fig. 2 (adiabatic calorimetry) gives Cp/T^3 of about 28
+uJ/(K^4 mol) below 15K, twice the T^3 limit of the elastic constants
+(14.0, their own Table I lists Debye temperatures of 563 to 657K from
+seven sets of elastic constants and 404K from one, against 365K from
+their fit of Cp), and +101%,
++58% and +27% from Kremer et al. at 20-30, 30-40 and 40-50K. Their Fig.
+1 gives +20 to +31% at 50-80K, +7 to +9% at 100-200K and +3 to +5% at
+200-300K (bounding box centres, centroids 1 to 11 points lower). They
+are above all candidates below 100K, so they are shown in the README plot
+only and left out of the validation page.
+
+![Heat capacity](results/plots/heatcapacity.svg)
+
 `scripts/produce.py` writes the proposed file (phonondb, emin 2 meV) to
 `output/GaN_sg186_GalliumNitride.ncmat` and
 `output/GaN_sg186_GalliumNitride_phonondb.ncmat`, and the Materials
@@ -193,14 +265,19 @@ section (without Bragg scattering) by up to 5.6% (at 1 Aa, 293.15K):
 ![Cross sections](results/plots/xs.svg)
 
 Delivered to ncrystal-datalib (`results/datalib/`, written by
-`scripts/plots.py`) for the proposed file as the data file: the entropy
+`scripts/plots.py`) for the proposed file as the data file: the heat
+capacity of Kremer et al. 2005 (read off their Fig. 4, main panel, 20 to
+200K: above, Cp - Cv is as large as the differences between the curves,
+and the comment says that the values were read off a figure), the entropy
 at 298.15K of Sedmidubsky et al., the msd of Ga and N against Schulz and
 Thiemann and Xiong and Moss, the phonon dispersion (Ruf et al., Polian et
 al., the branches of phonondb and of the Materials Project), and the phonon
 spectra (no measured spectrum in tables), with the Materials Project file
 as an extra data file, and the summary of `results/summary.md`. No total
-cross section plot (no data in EXFOR) and no heat capacity plot (no
-tabulated heat capacities).
+cross section plot (no data in EXFOR). The digitised points of Kremer et
+al. are shown because the comparison with the curves of NCrystal 4.4.6
+rests on them and no table exists. Those of Danilchenko et al. are left
+out (see Dynamics).
 
 ## Open issues
 
@@ -212,9 +289,12 @@ tabulated heat capacities).
   remains unresolved. N contributes little to the X-ray structure factors
   next to Ga, so its B is the less certain of the two, and the film is
   strained.
-- Measured heat capacities below 300K exist in figures only (Kremer et
-  al. 2005, vector graphics). An exact extraction of their Fig. 4 would
-  allow a heat capacity plot.
+- The heat capacities below 300K were read off figures (Kremer et al.
+  2005), see `open.json`. Zieborak-Tomaszkiewicz et al. 2007 (adiabatic
+  calorimetry, not open access) could check them, but is not needed for
+  the decision against the curves of NCrystal 4.4.6 (10 to 16 points at
+  20 to 50K). It would not decide between phonondb and the Materials
+  Project either (1 point).
 
 ## References
 
@@ -233,7 +313,10 @@ tabulated heat capacities).
 - D. Sedmidubsky et al., J. Therm. Anal. Calorim. 95 (2009) 403,
   https://doi.org/10.1007/s10973-008-9246-1
 - R. K. Kremer et al., Phys. Rev. B 72 (2005) 075209,
-  https://doi.org/10.1103/PhysRevB.72.075209
+  https://doi.org/10.1103/PhysRevB.72.075209, arXiv:cond-mat/0503522
+- B. A. Danilchenko, T. Paszkiewicz, S. Wolski, A. Jezowski and T.
+  Plackowski, Appl. Phys. Lett. 89 (2006) 061901,
+  https://doi.org/10.1063/1.2335373, arXiv:cond-mat/0604270
 - X. Xiong and S. C. Moss, J. Appl. Phys. 82 (1997) 2308,
   https://doi.org/10.1063/1.366038
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,

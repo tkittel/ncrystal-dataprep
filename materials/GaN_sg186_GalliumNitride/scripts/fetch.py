@@ -26,7 +26,9 @@
 # structures compared, the phonons of phonondb and the force constants of the
 # Materials Project (VDOS curves), and the EXFOR subentries of elemental Ga
 # and N at epithermal energies (scattering lengths). EXFOR has no cross
-# sections of GaN (see README.md).
+# sections of GaN (see README.md). Also the provenance of the heat
+# capacities digitised once from the figures of Kremer et al. 2005 and
+# Danilchenko et al. 2006 (see the headers of the files).
 
 from ncdataprep import fetch
 
@@ -120,6 +122,30 @@ def tables( p ):
                note = ( 'values transcribed from a table, checked against an'
                         ' independent transcription' ) ).write_text( text )
 
+def digitised( p ):
+    # Points digitised once from figures (see the headers of the files).
+    kremer = ( 'R. K. Kremer, M. Cardona, E. Schmitt, J. Blumm, S. K.'
+               ' Estreicher, M. Sanati, M. Bockowski, I. Grzegory, T. Suski'
+               ' and A. Jezowski, Phys. Rev. B 72 (2005) 075209' )
+    danilchenko = ( 'B. A. Danilchenko, T. Paszkiewicz, S. Wolski, A.'
+                    ' Jezowski and T. Plackowski, Appl. Phys. Lett. 89 (2006)'
+                    ' 061901' )
+    for fn, origin, doi, arxiv, fig in (
+            ( 'kremer2005_fig4.csv', kremer, '10.1103/PhysRevB.72.075209',
+              'cond-mat/0503522v1', 'Fig. 4' ),
+            ( 'danilchenko2006_fig1.csv', danilchenko, '10.1063/1.2335373',
+              'cond-mat/0604270v2', 'Fig. 1' ),
+            ( 'danilchenko2006_fig2.csv', danilchenko, '10.1063/1.2335373',
+              'cond-mat/0604270v2', 'Fig. 2' ) ):
+        f = p.add( fn, origin = origin, url = f'https://arxiv.org/abs/{arxiv}',
+                   doi = doi, terms = 'publication-values',
+                   retrieved = '2026-12-31', note = (
+                       f'points digitised from {fig} of the arXiv version'
+                       ' (marker centres extracted from the vector graphics'
+                       ' of the PDF by a script, not by eye), see the header'
+                       ' of the file' ) )
+        assert f.exists(), f
+
 def main():
     p = fetch.Provenance()
     fetch.upstream_ncmat( p, 'GaN_sg186_GalliumNitride.ncmat' )
@@ -139,6 +165,7 @@ def main():
     fetch.exfor( p, [ '30756002', '21953008', '13728002' ],
                  note = 'elemental Ga and N2 gas, epithermal' )
     tables( p )
+    digitised( p )
     p.write()
 
 if __name__ == '__main__':

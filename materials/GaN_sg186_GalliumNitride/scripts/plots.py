@@ -22,18 +22,19 @@
 ################################################################################
 
 
-# Plots for the README: Bragg cross sections of the structures compared,
-# VDOS curves (of the file of NCrystal 4.4.6, of phonondb, proposed, and of
-# the force constants of the Materials Project), msd against the X-ray
-# displacements of Schulz and Thiemann 1977 and Xiong and Moss 1997, the
-# phonon dispersion against Ruf et al. 2001 and the sound velocities of
-# Polian et al. 1996, and total cross sections of the file of NCrystal
-# 4.4.6, the file of results/ and the proposed file. Printed: the numbers
-# of the README (msd, entropy against Sedmidubsky et al. 2009, Debye
-# temperatures, phonon energies). Also the files for ncrystal-datalib, for
-# the proposed file (VDOS of phonondb) as the data file: validation plots,
-# the measured data, the branches of phonondb and of the Materials Project,
-# and the Materials Project data file.
+# Plots for the README: Bragg cross sections of the structures compared, VDOS
+# curves (of the file of NCrystal 4.4.6, of phonondb, proposed, and of the force
+# constants of the Materials Project), msd against the X-ray displacements of
+# Schulz and Thiemann 1977 and Xiong and Moss 1997, the phonon dispersion
+# against Ruf et al. 2001 and the sound velocities of Polian et al. 1996, the
+# heat capacity against Kremer et al. 2005 and Danilchenko et al. 2006 (read off
+# their figures), and total cross sections of the file of NCrystal 4.4.6, the
+# file of results/ and the proposed file. Printed: the numbers of the README
+# (msd, entropy against Sedmidubsky et al. 2009, heat capacity, Debye
+# temperatures, phonon energies). Also the files for ncrystal-datalib, for the
+# proposed file (VDOS of phonondb) as the data file: validation plots, the
+# measured data, the branches of phonondb and of the Materials Project, and the
+# Materials Project data file.
 
 import csv
 import functools
@@ -157,6 +158,184 @@ def sedmidubsky():
     # Entropy at 298.15 K (J/(K mol GaN)) of Sedmidubsky et al. 2009.
     return float( read_csv( 'sedmidubsky2009_table1.csv' )[0]
                   ['S298_J_per_K_mol'] )
+
+# Heat capacity of GaN single crystals of Kremer et al. 2005 (relaxation
+# calorimetry, 20 to 300 K) and of Danilchenko et al. 2006 (heat flow and
+# adiabatic calorimetry), read off the figures of their arXiv versions by a
+# script (input/, see the headers of the files). Kremer et al. give no
+# uncertainty below 300 K (1.5 to 2% for their DSC above). The digitisation
+# is good to 0.1% below 100 K and 0.8% at 300 K.
+KREMER = 'Kremer et al. 2005'
+DANILCHENKO = 'Danilchenko et al. 2006'
+# Temperature ranges (K) of the comparison in the README:
+kremer_ranges = ( ( 20, 30 ), ( 30, 40 ), ( 40, 50 ), ( 50, 60 ), ( 60, 80 ),
+                  ( 80, 100 ), ( 100, 150 ), ( 150, 200 ), ( 200, 250 ),
+                  ( 250, 300 ) )
+# Temperatures (K) of the comparisons in the summary and comments:
+kremer_at = ( 25, 30, 40, 60, 100, 200 )
+
+def kremer( panel = 'main' ):
+    # T (K) and Cp (J/(K mol GaN)) of a panel of Fig. 4 of Kremer et al.
+    # 2005 (main: 20 to 300 K, inset: 20 to 80 K), sorted by T.
+    r = sorted( ( float( x['T_K'] ), float( x['Cp_over_T3_uJ_per_K4_mol'] ) )
+                for x in read_csv( 'kremer2005_fig4.csv' )
+                if x['panel'] == panel )
+    T, c = np.array( r ).T
+    return T, 1e-6 * c * T**3
+
+def kremer_digitisation( T ):
+    # Uncertainty of the digitisation of Kremer et al. (relative): 0.01 of
+    # Cp/T^3 in the axis units, about 0.1% below 100 K and 0.8% at 300 K.
+    T = np.asarray( T )
+    return 0.01 / np.interp( T, *kremer_smooth() )
+
+@functools.cache
+def kremer_smooth():
+    # Cp/T^3 (uJ/(K^4 mol)) of Kremer et al. on a grid of T (K), smoothed
+    # by local quadratic fits over +-3 K.
+    T, C = kremer()
+    r = 1e6 * C / T**3
+    grid = np.linspace( T[0], T[-1], 300 )
+    out = []
+    for t in grid:
+        m = abs( T - t ) < 3
+        out.append( np.polyval( np.polyfit( T[m] - t, r[m], 2 ), 0 ) )
+    return grid, np.array( out )
+
+def danilchenko():
+    # T (K) and Cp (J/(K mol GaN)) of Danilchenko et al. 2006: their Fig. 1
+    # (heat flow and adiabatic calorimetry, 7 to 293 K) and Fig. 2 (Cp/T
+    # against T^2, adiabatic calorimetry below 50 K).
+    f1 = np.array( sorted( ( float( x['T_K'] ), float( x['Cp_J_per_K_mol'] ) )
+                           for x in read_csv( 'danilchenko2006_fig1.csv' ) )
+                   ).T
+    f2 = np.array( sorted(
+        ( np.sqrt( float( x['T2_K2'] ) ),
+          np.sqrt( float( x['T2_K2'] ) )
+          * float( x['Cp_over_T_J_per_K2_mol'] ) )
+        for x in read_csv( 'danilchenko2006_fig2.csv' )
+        if float( x['T2_K2'] ) > 0 ) ).T
+    return f1, f2
+
+def cv_mol( f, T ):
+    # Harmonic Cv per mol of GaN (2 atoms) of a data file.
+    return 2 * compare.cv_file( f, np.asarray( T, dtype = float ) )
+
+def kremer_entropy( tmax = 298.15 ):
+    # Entropy (J/(K mol GaN)) at tmax from the Cp of Kremer et al. (main
+    # panel, smoothed), with Cp/T^3 linear in T from the value of the
+    # elastic constants of Polian et al. at 0 K to the first point.
+    grid, r = kremer_smooth()
+    c0 = 12 * np.pi**4 / 5 * compare.R * 2 / debye_polian()**3 * 1e6
+    t_lo = np.linspace( 0, grid[0], 200 )
+    r_lo = c0 + ( r[0] - c0 ) * t_lo / grid[0]
+    m = grid <= tmax
+    tt = np.concatenate( ( t_lo, grid[m], [ tmax ] ) )
+    rr = np.concatenate( ( r_lo, r[m], [ np.interp( tmax, grid, r ) ] ) )
+    return 1e-6 * float( np.trapezoid( rr * tt**2, tt ) )
+
+# Cp - Cv = alpha_v^2 B V T as estimated by Kremer et al. 2005 (Eqs. 6 and
+# 7): volume expansion coefficient fitted above 200 K to the X-ray data of
+# Wang and Reeber (1/K, T in K), B = 202.4 GPa, V = 13.76e-6 m3/mol.
+def cp_minus_cv( T ):
+    T = np.asarray( T, dtype = float )
+    av = 15.59e-6 * ( 1 - 0.25e5 / T**2 + 0.50e9 / T**4 )
+    return av**2 * 202.4e9 * 13.76e-6 * T
+
+def plot_heat_capacity():
+    # Cv/T^3 of the VDOS candidates against Cp/T^3 of Kremer et al. 2005
+    # and Danilchenko et al. 2006, with the limit for T -> 0 of the
+    # elastic constants of Polian et al. 1996, and Cv/Cp-1 against Kremer
+    # et al. (band: the uncertainty of the digitisation).
+    plt = plots.plt()
+    T, C = kremer()
+    Ti, Ci = kremer( 'inset' )
+    ( T1, C1 ), ( T2, C2 ) = danilchenko()
+    Tc = np.linspace( 2, 300, 600 )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 6.4 ),
+                             layout = 'constrained' )
+    labels = [ lbl for lbl, _ in vdos_files() ]
+    for ( lbl, f ), st in zip( vdos_files(), compare.styles( labels ),
+                               strict = True ):
+        axs[0].plot( Tc, 1e6 * cv_mol( f, Tc ) / Tc**3, label = f'Cv, {lbl}',
+                     **st )
+        axs[1].plot( T, 100 * ( cv_mol( f, T ) / C - 1 ), label = lbl,
+                     **st )
+    meas = compare.measured( f'{KREMER} (read off Fig. 4)' )
+    axs[0].plot( T, 1e6 * C / T**3, 'o', ms = 2, label = f'Cp, {meas}',
+                 **compare.style( meas ) )
+    axs[0].plot( Ti, 1e6 * Ci / Ti**3, 's', ms = 2, mfc = 'none',
+                 color = 'k', label = f'Cp, {KREMER}, inset of Fig. 4' )
+    axs[0].plot( T1, 1e6 * C1 / T1**3, '^', ms = 1.5, color = 'C2',
+                 label = f'Cp, {DANILCHENKO}, Fig. 1 (not used, see README)' )
+    axs[0].plot( T2, 1e6 * C2 / T2**3, 'v', ms = 1.5, color = 'C4',
+                 label = f'Cp, {DANILCHENKO}, Fig. 2 (not used)' )
+    th = debye_polian()
+    axs[0].plot( [ 0, 12 ], [ 12 * np.pi**4 / 5 * compare.R * 2 / th**3 * 1e6 ]
+                 * 2, 'k-', lw = 2, label = 'T -> 0, elastic constants of'
+                 f' Polian et al. 1996 ({th:.0f} K)' )
+    axs[0].set_xlim( 0, 300 )
+    axs[0].set_ylim( 0, 55 )
+    axs[0].set_ylabel( 'C / T^3 [uJ/(K^4 mol GaN)]' )
+    axs[1].fill_between( T, -100 * kremer_digitisation( T ),
+                         100 * kremer_digitisation( T ), color = '0.8',
+                         label = f'digitisation uncertainty of {KREMER}' )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_xscale( 'log' )
+    axs[1].set_xticks( [ 20, 30, 50, 100, 200, 300 ],
+                       [ '20', '30', '50', '100', '200', '300' ] )
+    axs[1].set_xlim( 19, 310 )
+    axs[1].set_ylabel( f'Cv / Cp - 1 against {KREMER} [%]' )
+    for ax in axs:
+        ax.set_xlabel( 'Temperature [K]' )
+        ax.legend( frameon = False, fontsize = 6.5 )
+    plots.save( fig, 'heatcapacity.svg' )
+
+def heat_capacity_numbers():
+    # The heat capacity comparisons of the README, printed.
+    T, C = kremer()
+    Ti, Ci = kremer( 'inset' )
+    grid, r = kremer_smooth()
+    d = Ci / np.interp( Ti, grid, 1e-6 * r * grid**3 ) - 1
+    print( f'{KREMER}: inset against main panel {100 * d.mean():+.2f}% (rms'
+           f' {100 * np.sqrt( np.mean( d**2 ) ):.2f}%), maximum of Cp/T^3'
+           f' {r.max():.1f} uJ/(K^4 mol) at {grid[np.argmax( r )]:.1f} K,'
+           f' S(298.15K) {kremer_entropy():.2f} J/(K mol GaN)'
+           f' ({rel( kremer_entropy(), sedmidubsky(), 1 )} from Sedmidubsky'
+           ' et al.)' )
+    print( 'digitisation uncertainty: ' + ', '.join(
+        f'{t} K {100 * kremer_digitisation( t ):.2f}%'
+        for t in ( *kremer_at, 300 ) ) )
+    t, c = T, C
+    for lbl, f in vdos_files():
+        x = cv_mol( f, t ) / c - 1
+        print( f'{lbl}: Cv/Cp-1 against {KREMER}, means: ' + ', '.join(
+            f'{a}-{b} K {100 * x[( t >= a ) & ( t < b )].mean():+.1f}%'
+            for a, b in kremer_ranges ) )
+        g = cv_mol( f, kremer_at ) / ( 1e-6 * np.interp( kremer_at, grid, r )
+                                       * np.array( kremer_at )**3 ) - 1
+        se = 2 * compare.entropy_file( f, [ 298.15 ] )[0]
+        print( '  at ' + ', '.join( f'{t} K {100 * v:+.1f}%' for t, v in zip(
+            kremer_at, g, strict = True ) ) + f'; S(298.15K) {se:.2f}'
+            f' ({rel( se, kremer_entropy(), 1 )} from {KREMER})' )
+    ( T1, C1 ), ( T2, C2 ) = danilchenko()
+    # (Fig. 1 also with the centroids of the triangles, 2.5 K higher than
+    # the centres of their bounding boxes, see the header of the file)
+    for lbl, tt, cc in ( ( 'Fig. 1', T1, C1 ),
+                         ( 'Fig. 1, centroids', T1 + 2.5, C1 ),
+                         ( 'Fig. 2', T2, C2 ) ):
+        m = ( tt >= grid[0] ) & ( tt <= grid[-1] )
+        x = cc[m] / ( 1e-6 * np.interp( tt[m], grid, r ) * tt[m]**3 ) - 1
+        print( f'{DANILCHENKO}, {lbl} against {KREMER}: ' + ', '.join(
+            f'{a}-{b} K {100 * x[( tt[m] >= a ) & ( tt[m] < b )].mean():+.0f}%'
+            for a, b in kremer_ranges
+            if np.any( ( tt[m] >= a ) & ( tt[m] < b ) ) ) )
+    lo = T2 < 15
+    print( f'{DANILCHENKO}, Fig. 2: mean Cp/T^3 below 15 K'
+           f' {1e6 * np.mean( C2[lo] / T2[lo]**3 ):.1f} uJ/(K^4 mol),'
+           ' elastic constants'
+           f' {12 * np.pi**4 / 5 * compare.R * 2 / debye_polian()**3 * 1e6:.1f}'
+           )
 
 def files():
     # The file of NCrystal 4.4.6, that of results/ (u corrected, VDOS of
@@ -565,6 +744,17 @@ def validation():
         return ', '.join( f'{100 * x[k]:+.1f}%' for k in ( 'E1(LO)',
                                                             'A1(LO)' ) )
     th_p, th_m, th_e = debye_curves( fp ), debye_curves( fm ), debye_polian()
+    tk, ck = kremer()
+    def over( ff, a, b ):
+        # Mean Cv/Cp-1 against Kremer et al. from a to b K.
+        sel = ( tk >= a ) & ( tk < b )
+        return 100 * float( np.mean( cv_mol( ff, tk[sel] ) / ck[sel] - 1 ) )
+    cp_ranges = ( ( 20, 30 ), ( 30, 50 ), ( 50, 100 ), ( 100, 200 ) )
+    def over_text( ff ):
+        return ', '.join( f'{over( ff, a, b ):+.0f}% at {a} to {b} K'
+                          for a, b in cp_ranges )
+    fo = files()[1][1]
+    Sk = kremer_entropy()
     reason = (
         'VDOS from the phonon calculation of mp-804 by the Materials Project'
         ' (force constants fitted with pheasy, with its Born charges). Against'
@@ -578,7 +768,9 @@ def validation():
         f' by {signed( dvm )} (data file {signed( dvp )}), in the order of'
         ' the phonon dispersion plot, and its Debye temperature for T -> 0'
         f' is {th_m:.0f} K (data file {th_p:.0f} K, elastic constants'
-        f' {th_e:.0f} K). Its entropy at 298.15 K is'
+        f' {th_e:.0f} K). Its harmonic Cv is above the Cp of {KREMER} (read'
+        f' off their figure) by {over_text( fm )} (data file'
+        f' {over_text( fp )}). Its entropy at 298.15 K is'
         f' {rel( Sm, S, 1 )} from that of Sedmidubsky et al. 2009 (data file'
         f' {rel( Sp, S, 1 )}), its mean squared displacements at {ROOM:g} K'
         f' {m["m"]["Ga"]:.5f} (Ga) and {m["m"]["N"]:.5f} Aa^2 (N).' )
@@ -588,14 +780,41 @@ def validation():
         ' sintered powder sample (accuracy claimed not to exceed 3%),'
         ' integrated by the authors (Table 1 of the publication, no'
         f' uncertainty given): {S} J/(K mol GaN). The data'
-        f' file gives {Sp:.2f} J/(K mol GaN) ({rel( Sp, S, 1 )}). The'
-        ' measured heat capacities of GaN below room temperature are'
-        ' published in figures only. In those of Kremer et al. 2005 the'
-        ' maximum of Cp/T^3 lies 1.5 K above that of their ab initio'
-        ' calculation, which is at about 40 K. The data file has it at'
-        f' {tmax_cv_t3( fp ):.1f} K. Its Debye temperature for T -> 0 is'
-        f' {th_p:.0f} K, while the elastic constants of Polian et al. 1996'
-        f' give {th_e:.0f} K.' )
+        f' file gives {Sp:.2f} J/(K mol GaN) ({rel( Sp, S, 1 )}). The Cp of'
+        f' single crystals of {KREMER} (read off their Fig. 4, see the heat'
+        ' capacity plot), with Cp/T^3 taken as linear from the value of the'
+        ' elastic constants at 0 K to their first point at 20 K, gives'
+        f' {Sk:.2f} J/(K mol GaN), {rel( Sk, S, 1 )} from Sedmidubsky et al.:'
+        ' the two measurements differ by about their stated accuracy. The'
+        f' data file is {rel( Sp, Sk, 1 )} from that value.' )
+    t_hi = ( 200, 300 )
+    def cp_smooth( t ):
+        grid, r = kremer_smooth()
+        return 1e-6 * np.interp( t, grid, r ) * t**3
+    cp_comment = (
+        f'Cp of GaN single crystals (grown at high nitrogen pressure) of'
+        f' {KREMER}, measured by relaxation calorimetry (PPMS) from 20 to'
+        ' 300 K, read off Fig. 4 of the publication (arXiv version, vector'
+        ' graphics) by a script, as no table of the values was found: 597'
+        ' points of the main panel. The digitisation is good to 0.1% below'
+        ' 100 K and 0.8% at 300 K. No uncertainty is given below 300 K (their'
+        ' DSC above it is within 1.5 to 2%), the points scatter by 0.4%. The'
+        f' harmonic Cv of the data file is above the measured Cp by'
+        f' {over_text( fp )}: its modes below about 20 meV are too soft.'
+        f' Curves made with OCLIMAX from the 2015 version of phonondb are'
+        f' softer: {over_text( fo )}. The maximum of the measured Cp/T^3 is'
+        f' at {kremer_smooth()[0][np.argmax( kremer_smooth()[1] )]:.1f} K,'
+        f' that of the data file at {tmax_cv_t3( fp ):.1f} K. Its Debye'
+        f' temperature for T -> 0 is {th_p:.0f} K, while the elastic'
+        f' constants of Polian et al. 1996 give {th_e:.0f} K. Cp - Cv,'
+        f' estimated by {KREMER} from the thermal expansion, is '
+        + ' and '.join( f'{100 * cp_minus_cv( t ) / cp_smooth( t ):.1f}% at'
+                        f' {t} K' for t in t_hi )
+        + ', as large as the differences between the curves there, so the'
+        ' plot stops at 200 K. The heat capacities of Danilchenko et al. 2006'
+        ' (figures only) are left out: below 50 K they are 30 to 100% above'
+        f' those of {KREMER}, and twice the T^3 limit of the elastic'
+        ' constants near 10 K.' )
     def msd_comment( el ):
         sv, se = s[el]
         sch = schulz()[el]
@@ -669,16 +888,29 @@ element = "{el}"
     no_data = ( 'The measured phonon spectra of GaN (inelastic neutron'
                 ' scattering on powder) are published in figures only.' )
     return f"""\
-# Validation of {fn} against the entropy
-# from calorimetry, the displacements of Ga and N from X-ray
-# diffraction, and the phonon frequencies from inelastic X-ray, Raman
-# and Brillouin scattering.
+# Validation of {fn} against the heat
+# capacity (read off a figure) and the entropy from calorimetry, the
+# displacements of Ga and N from X-ray diffraction, and the phonon
+# frequencies from inelastic X-ray, Raman and Brillouin scattering.
 
 [[datafile]]
 file = "{fn_mp}"
 label = "Materials Project (pheasy)"
 reason = {q( reason )}
 extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = 200
+
+[[plot.data]]
+literature = "kremer2005_gan"
+divide_by = 2
+gamma = [0, 0]
 
 [[plot]]
 kind = "entropy"
@@ -731,12 +963,35 @@ def sites_ratio( key, el ):
     return u[2] / u[0]
 
 def datalib():
-    # Files for ncrystal-datalib: validation plots, the data of Sedmidubsky
-    # et al. 2009, Schulz and Thiemann 1977, Xiong and Moss 1997, Ruf et
-    # al. 2001 and Polian et al. 1996, the branches of phonondb and of the
-    # Materials Project, and the Materials Project data file.
+    # Files for ncrystal-datalib: validation plots, the data of Kremer et al.
+    # 2005 (read off a figure), Sedmidubsky et al. 2009, Schulz and Thiemann
+    # 1977, Xiong and Moss 1997, Ruf et al. 2001 and Polian et al. 1996, the
+    # branches of phonondb and of the Materials Project, and the Materials
+    # Project data file.
     compare.export_validation( fn, validation() )
     compare.export_datafile( fn_mp )
+    tk, ck = kremer()
+    compare.export_literature(
+        'kremer2005_gan', ref(
+            [ 'R.K.Kremer', 'M.Cardona', 'E.Schmitt', 'J.Blumm',
+              'S.K.Estreicher', 'M.Sanati', 'M.Bockowski', 'I.Grzegory',
+              'T.Suski', 'A.Jezowski' ], 'Heat capacity of alpha-GaN:'
+            ' Isotope effects', 'Physical Review B 72 (2005) 075209', 2005,
+            '10.1103/PhysRevB.72.075209' ),
+        'Heat capacity Cp of wurtzite GaN single crystals (grown at high'
+        ' nitrogen pressure, highly conductive from oxygen donors) per mol of'
+        ' GaN, measured by relaxation calorimetry (PPMS) from 20 to 300 K.'
+        ' Read off the main panel of Fig. 4 (Cp/T^3, multiplied by T^3) of'
+        ' the arXiv version of the publication (arXiv:cond-mat/0503522v1),'
+        ' which gives no table. The digitisation is good to 0.1% below 100 K'
+        ' and 0.8% at 300 K (0.01 uJ/(K^4 mol) in Cp/T^3), and agrees with'
+        ' the inset of the figure (20 to 80 K) within 0.3% (rms). No'
+        ' uncertainty is given below 300 K.', 'heat_capacity',
+        [ { 'temperatures_K' : tk, 'cp_J_per_K_mol' : [
+            float( f'{x:.5g}' ) for x in ck ] } ],
+        internal_note = 'Marker centres extracted from the vector graphics'
+        ' of the PDF by a script, see input/kremer2005_fig4.csv of the'
+        ' GaN_sg186_GalliumNitride material.' )
     S = sedmidubsky()
     compare.export_literature(
         'sedmidubsky2009_gan_entropy', ref(
@@ -881,7 +1136,9 @@ def main():
     plot_msd()
     plot_xs()
     plot_dispersion()
+    plot_heat_capacity()
     numbers()
+    heat_capacity_numbers()
     datalib()
 
 if __name__ == '__main__':
