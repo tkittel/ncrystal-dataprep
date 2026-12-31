@@ -1,0 +1,19 @@
+{
+ "id": "hassan1984_sodalite_cl",
+ "reference": {
+  "authors": ["I.Hassan", "H.D.Grundy"],
+  "title": "The crystal structures of sodalite-group minerals",
+  "publication": "Acta Crystallographica B 40 (1984) 6-13",
+  "year": 1984,
+  "doi": "10.1107/S0108768184001683"
+ },
+ "origin": "Mean squared displacement (Ueq) of Cl in natural sodalite (Princess Mine, Bancroft, Ontario), from single crystal X-ray diffraction (Mo K-alpha, 157 observed reflections, R = 0.017) at room temperature (not stated, taken as 293 K), Table 1 of the publication (no uncertainties given).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.0249]
+  }
+ ]
+}

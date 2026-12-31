@@ -26,14 +26,20 @@
   `output/Na4Si3Al3O12Cl_sg218_Sodalite.ncmat` (same structure and uij).
   The curves of NCrystal 4.4.6 have too much weight at low energies, from
   their smearing and a grid starting at 4.5 meV: msd at 293K 18-32%
-  larger. The measured displacements (two room temperature refinements)
-  agree with the phonondb curves. msd at 293K from
-  0.0194/0.0077/0.0073/0.0128/0.0275 to
+  larger. The heat capacity of an anhydrous natural sample (Komada et al.
+  1995) decides it: the harmonic Cv of the curves of NCrystal 4.4.6 is
+  +30% above the measured Cp from 15 to 30K and +11% from 60 to 120K,
+  that of the phonondb curves -2.5% and +3.0%, and the entropy at
+  298.15K +6.5% and +1.2%. The measured displacements (neutron and X-ray,
+  four room temperature refinements) lie on both sides of the two sets.
+  msd at 293K from 0.0194/0.0077/0.0073/0.0128/0.0275 to
   0.0165/0.0060/0.0055/0.0103/0.0226 Aa^2 (Na/Al/Si/O/Cl). A decision for
   the maintainer. The validation page is written for the proposed file.
-- **Heat capacity** of a synthetic, hydrous sample (Schliesser et al.
-  2017, 1.9-303K, 12 wt% water): an upper bound of that of anhydrous
-  sodalite. The harmonic Cv of the curves of NCrystal 4.4.6 is above it
+- **Heat capacity** of a natural anhydrous sample (Komada et al. 1995,
+  15-345K adiabatic, to 1000K smoothed): see above. Of a synthetic,
+  hydrous sample (Schliesser et al. 2017, 1.9-303K, 12 wt% water, 17 to
+  24% above Komada et al. per formula): an upper bound of that of
+  anhydrous sodalite. The harmonic Cv of the curves of NCrystal 4.4.6 is above it
   from 4.2 to 31K, by up to 23% at 8K (uncertainty 2%), which rules them
   out at low energies. The proposed curves stay below it everywhere (-39%
   at 10K, -22% at 20K, -13% at 100K), which the water allows but does not
@@ -72,6 +78,45 @@ Confirmed:
   Cp column within 0.2% from 40K (trapezoids on its grid). The ThermoML
   archive of NIST TRC holds only the NaReO4 data of the publication, and
   nothing of Komada et al. 1995.
+- N. Komada et al., J. Chem. Thermodyn. 27 (1995) 1119 (read): heat
+  capacity of natural sodalite from Mont Saint-Hilaire
+  (Na7.99K0.01Al6.00Si5.96Fe0.04O23.98Cl1.96(SO4)0.02, M = 970.67 g/mol,
+  a = 8.875(18) Aa, no water apart from NaCl(aq) fluid inclusions of about
+  1e-3 by volume, 3e-3 acmite). Adiabatic calorimetry from 15.83 to 344.85
+  K (Table 1, 198 points, massic, the inclusions not subtracted), DSC from
+  340 to 1000 K (Table 2) and smoothed functions from 0 to 1000 K (Table
+  5, the inclusions subtracted, the values at 5 and 10 K extrapolated):
+  Cp(298.15 K) = 97.70 R and S(298.15 K) = 101.9 R per formula.
+  Transcribed in `input/komada1995_table1.csv`, `..._table2.csv` and
+  `..._table5.csv`. The melting of the inclusions gives an anomaly from
+  225 to 265 K (Tables 3 and 4), so the points of Table 1 in that range
+  are left out. Adiabatic and DSC values differ by about 1.7% near 340 K
+  (Table 5 follows the adiabatic ones). The text (p. 1129) gives the
+  enthalpy of dissolution as 58.93e3 R K, the abstract 58.98e3, which
+  0.5052 J/mg times M / R confirms.
+- R. K. McMullan et al., Acta Cryst. B 52 (1996) 616 (read): single
+  crystal neutron diffraction of natural sodalite (Litchfield, Maine) from
+  295 to 1200 K, anisotropic U and cells (Tables 1, 3, 7). The 295 K
+  column of Table 3 is in `input/mcmullan1996_table3_295K.csv`: Ueq Na
+  0.0208(6), Al 0.0069(4), Si 0.0065(3), O 0.0111(2), Cl 0.0257(5) Aa^2.
+  The authors read some static disorder of Na and Cl from the positive 0 K
+  intercepts of their linear fits (Table 7b). In the publication, U11(Cl)
+  at 700 K is 0.0690(5) Aa^2 in Table 3 but 0.0590(10) in Table 7(a), and
+  the second row labelled U1(Na) in Table 7(b) is U3(Na) (text, p. 625).
+  COD 2101556 has its positions but no displacements.
+- I. Hassan and H. D. Grundy, Acta Cryst. B 40 (1984) 6 (read): single
+  crystal X-ray refinement of natural sodalite (Bancroft, Ontario, R =
+  0.017 on 157 observed reflections) at room temperature, Ueq in Table 1
+  (`input/hassan1984_table1.csv`): Na 0.0198, Cl 0.0249, Si 0.0079, Al
+  0.0081, O 0.0122 Aa^2, no esds. COD 1000028, cited for it, has a =
+  8.875 Aa (Table 1: 8.882(1)), other positions and no displacements, and
+  its distances do not match those of the paper (Table 2).
+- I. Hassan et al., Am. Mineral. 89 (2004) 359 (read, COD 9003318 and
+  9003323): Uiso from 301 to 1255 K (Table 2). At 301 to 331 K U(O) is
+  below U(Al/Si) (0.0024 against 0.0051 Aa^2 at 301 K), against the text
+  (p. 362) and a fifth of the single crystal values: the framework Uiso
+  near room temperature are not usable (powder data to sin(theta)/lambda
+  0.46 only).
 - No NIST-JANAF table for sodalite.
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''
   --emax 0`): `'SODALITE|NA4'`, `'SODAL|NA-AL-SI|ALUMINOSILICATE|ZEOLITE'`,
@@ -90,7 +135,7 @@ their own uij shapes, where given, and the dynamics of `results/`):
 | COD 2101556 (McMullan et al. 1996, neutron) | 8.882 | 0.92% |
 | `results/` (uij of phonondb) | 8.880679 | 0.94% |
 | COD 9003318 (Hassan et al. 2004, 301K) | 8.88696 | 1.02% |
-| COD 1000028 (Hassan and Grundy 1984) | 8.875 | 1.13% |
+| COD 1000028 (cites Hassan and Grundy 1984, see Sources) | 8.875 | 1.13% |
 | COD 1011185 (Pauling 1930) | 8.87 | 1.43% |
 | mp-23145 (DFT) | 8.8666 | 1.59% |
 | COD 9003323 (Hassan et al. 2004, 543K) | 8.91423 | 1.95% |
@@ -149,26 +194,69 @@ to 20 meV:
 
 ![VDOS](results/plots/vdos.svg)
 
-Measured Uiso/Ueq at room temperature:
+Measured Uiso/Ueq at room temperature (Aa^2), single crystal neutron
+(McMullan et al. 1996, 295K), single crystal X-ray (Hassan and Grundy
+1984) and synchrotron powder (Antao et al. 2008, Hassan et al. 2004),
+against the msd of the curves at 295K (293K for the others, within 1%):
 
-| | COD 9013320 (Antao et al. 2008) | COD 9003318 (Hassan et al. 2004) | proposed | NCrystal 4.4.6 |
-| --- | --- | --- | --- | --- |
-| Na | 0.0181 | 0.0177 | 0.0165 | 0.0194 Aa^2 |
-| Al | 0.0049 | 0.0051 | 0.0060 | 0.0077 Aa^2 |
-| Si | 0.0048 | 0.0051 | 0.0055 | 0.0073 Aa^2 |
-| O | 0.0106 | 0.0024 | 0.0103 | 0.0128 Aa^2 |
-| Cl | 0.0247 | 0.0240 | 0.0226 | 0.0275 Aa^2 |
+| | McMullan 1996 | Hassan 1984 | Antao 2008 | Hassan 2004 | proposed | NCrystal 4.4.6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Na | 0.0208(6) | 0.0198 | 0.0181 | 0.0177 | 0.0166 | 0.0195 |
+| Al | 0.0069(4) | 0.0081 | 0.0049 | 0.0051 | 0.0060 | 0.0077 |
+| Si | 0.0065(3) | 0.0079 | 0.0048 | 0.0051 | 0.0056 | 0.0074 |
+| O | 0.0111(2) | 0.0122 | 0.0106 | 0.0024 | 0.0103 | 0.0128 |
+| Cl | 0.0257(5) | 0.0249 | 0.0247 | 0.0240 | 0.0227 | 0.0277 |
 
-Al, Si and O (Antao) are well below NCrystal 4.4.6 and close to the
-phonondb curves. Na and Cl lie between the two. (O of COD 9003318 is
-implausibly small.) The phonondb curves are proposed, in
+Against the neutron Ueq the proposed curves are -20% (Na), -13% (Al),
+-14% (Si), -7% (O) and -12% (Cl), those of NCrystal 4.4.6 -6%, +11%,
++13%, +16% and +8%. Against Hassan and Grundy: -17%, -26%, -30%, -16%,
+-9% and -2%, -6%, -7%, +5%, +10%. Against Antao et al.: -9%, +22%, +15%,
+-3%, -9% and +7%, +56%, +52%, +20%, +11%. The four refinements spread by
+up to 65% (Al), more than the two sets of curves differ, and the single
+crystal values lie between them or above both. Na and Cl carry some
+static disorder (McMullan et al.), so their Ueq bound the msd from above.
+(O of COD 9003318 is implausibly small.) The displacements do not decide
+between the curves, the heat capacity does (below). The phonondb curves
+are proposed, in
 `output/Na4Si3Al3O12Cl_sg218_Sodalite.ncmat` (structure and uij of
 `results/`). `results/` keeps the curves of NCrystal 4.4.6, and its header
 says that they are too soft, with these numbers.
 
 ![msd](results/plots/msd.svg)
 
-**Heat capacity.** Schliesser et al. 2017 measured synthetic Cl-sodalite
+**Heat capacity of an anhydrous sample.** Komada et al. 1995 measured
+natural sodalite with no water apart from fluid inclusions (see Sources),
+by adiabatic calorimetry from 15.8 to 345K. Harmonic Cv against their Cp
+per atom (46 atoms per formula), at the points of Table 1 without those
+from 225 to 265K (inclusion anomaly), mean (range) per interval, and
+against the smoothed values of Table 5:
+
+| T [K] | NCrystal 4.4.6 | proposed | MP mp-23145 (total) |
+| --- | --- | --- | --- |
+| 15-30 (13 points) | +29.8% (+22.9 to +37.6) | -2.5% (-7.1 to +0.3) | +3.0% (+1.2 to +5.8) |
+| 30-60 (13) | +18.3% (+15.0 to +22.9) | +2.2% (+1.1 to +3.4) | +0.9% (+0.4 to +1.7) |
+| 60-120 (23) | +11.0% (+7.5 to +14.0) | +3.0% (+2.3 to +3.7) | -0.1% (-0.9 to +0.6) |
+| 120-225 (23) | +4.4% (+2.3 to +7.3) | +1.1% (+0.1 to +2.5) | -1.7% (-2.4 to -0.8) |
+| 265-345 (51) | -0.7% (-2.0 to +0.4) | -2.1% (-3.2 to -1.3) | -3.4% (-4.2 to -2.9) |
+| 500 (Table 5) | -1.7% | -2.3% | -2.9% |
+| 1000 (Table 5) | -9.7% | -9.9% | -10.0% |
+| S at 20 (Table 5) | +35.5% | -11.9% | +9.5% |
+| S at 50 | +21.7% | +0.8% | +1.9% |
+| S at 298.15 | +6.5% | +1.2% | -1.2% |
+
+Debye temperatures from Cv at 15, 20, 25 and 30K: measured 388, 374,
+371, 378K, proposed 401, 377, 372, 376K, NCrystal 4.4.6 349, 341, 343,
+351K. Cp - Cv is not subtracted (no bulk modulus of sodalite among the
+sources), but it only lowers Cv/Cp - 1. So the curves of NCrystal 4.4.6
+have far too many low-energy modes (+30% in Cv at 15 to 30K), and the
+proposed curves follow the measurement within 3.7% from 20 to 345K,
+slightly soft from 40 to 120K and stiff below 20K. The total DOS of the
+Materials Project follows it best from 30 to 225K, but has spurious
+weight below 11K (Schliesser et al., below) and no partial densities.
+
+![Heat capacity of an anhydrous sample](results/plots/heatcapacity_komada.svg)
+
+**Heat capacity of a hydrous sample.** Schliesser et al. 2017 measured synthetic Cl-sodalite
 (hydrothermal, from zeolite 4A with NaOH and NaCl) by relaxation
 calorimetry (PPMS, 11 mg of powder pressed with 23.5 mg of copper, whose
 heat capacity is subtracted) from 1.9 to 303K, uncertainty 2% below 10K
@@ -191,7 +279,9 @@ therefore an upper bound of the heat capacity of anhydrous sodalite: a
 harmonic Cv above them is wrong, one below them is not tested. (Had the
 water left the sample in the vacuum of the calorimeter, the molar mass
 with water would understate the moles of sodalite, and the tabulated Cp
-would be 14% too high: still an upper bound.)
+would be 14% too high: still an upper bound.) Per formula
+Na8Al6Si6O24Cl2 its values are 17 to 24% above those of Komada et al.
+from 15 to 300K (outside the anomaly of each).
 
 | T [K] | NCrystal 4.4.6 | proposed | MP mp-23145 (total) |
 | --- | --- | --- | --- |
@@ -229,9 +319,7 @@ so the website plots end at 60K.
 
 ## Validation
 
-No NIST-JANAF table and no measured cross sections (EXFOR). The heat
-capacity of Komada et al. 1995 (J. Chem. Thermodyn. 27, 1119, 15-1000K)
-is not open access and was not read. Total cross
+No NIST-JANAF table and no measured cross sections (EXFOR). Total cross
 sections of NCrystal 4.4.6, `results/` and the proposed file at 293.15
 and 77K: with the proposed curves the Bragg cross sections change by 3.4%
 on average (0.5-7 Aa, 293.15K), the total cross section of the powder by
@@ -242,11 +330,15 @@ and -1.0% at 4 Aa:
 
 Delivered to ncrystal-datalib (`results/datalib/`, written by
 `scripts/plots.py`, for the proposed file as the data file): plots of the
+heat capacity (10-350K, Table 1 without 225-265K) and entropy (10-1000K,
+Table 5) against Komada et al. 1995, divided by 46, of the
 heat capacity and entropy against Schliesser et al. 2017 (2-60K, divided
 by 46, the comments saying that the values are upper bounds because of
 the water, and why the plots end at 60K), of the msd of each element
-against the Ueq and Uiso of Antao et al. 2008 (room temperature) and
-Hassan et al. 2004 (301 and 543K, COD 9003318 and 9003323), and of the
+against the Ueq of McMullan et al. 1996 (neutron, 295K), Hassan and
+Grundy 1984 (X-ray, room temperature, taken as 293K), the Ueq and Uiso of
+Antao et al. 2008 (room temperature) and Hassan et al. 2004 (301 and
+543K, COD 9003318 and 9003323), and of the
 phonon spectra, and the summary of `results/summary.md`. The curves of
 NCrystal 4.4.6 (with the uij of `results/`, as
 `Na4Si3Al3O12Cl_sg218_Sodalite_oclimax.ncmat`, written by
@@ -258,13 +350,14 @@ constrained to be equal).
 
 ## Open issues
 
-- Proposed VDOS curves of phonondb, based on the measured displacements
-  and on the heat capacity of Schliesser et al. 2017, which rules out the
-  curves of NCrystal 4.4.6 at low energies but, as its sample held water,
-  can not test the proposed ones: a decision for the maintainer. The heat
-  capacity of Komada et al. 1995 (15-1000K, not open access, sample not
-  known here) could test them, but the choice does not depend on it, so it
-  is not asked for.
+- Proposed VDOS curves of phonondb, based on the heat capacity of the
+  anhydrous sample of Komada et al. 1995, which they follow within 3.7%
+  from 20 to 345K while those of NCrystal 4.4.6 are up to 38% above it:
+  a decision for the maintainer.
+- The four room temperature refinements spread more than the curves
+  differ. The neutron U of McMullan et al. from 500 to 1200K (Table 3)
+  and their linear fits (Table 7b) would test the temperature dependence
+  of the msd. They are not used.
 - Other files with curves of the same origin (phonondb of 2018 with
   OCLIMAX, grids starting at a few meV) may have the same low energy
   excess. For YAG, MgAl2O4 and BeF2 it is smaller (msd 8-17% above
@@ -278,9 +371,10 @@ constrained to be equal).
   https://doi.org/10.2138/am-2004-2-315, COD 9003318 and 9003323, and the
   melting point.
 - R. K. McMullan, S. Ghose, N. Haga, V. Schomaker, Acta Cryst. B 52, 616
-  (1996), https://doi.org/10.1107/S0108768196004132, COD 2101556.
+  (1996), https://doi.org/10.1107/S0108768196004132, COD 2101556, and
+  the Ueq at 295 K.
 - I. Hassan, H. D. Grundy, Acta Cryst. B 40, 6 (1984),
-  https://doi.org/10.1107/S0108768184001683, COD 1000028.
+  https://doi.org/10.1107/S0108768184001683, COD 1000028, and the Ueq.
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-23145,
@@ -290,4 +384,4 @@ constrained to be equal).
   https://doi.org/10.1016/j.jct.2017.05.035
 - N. Komada, E. F. Westrum, B. S. Hemingway, M. Yu. Zolotov, Y. V.
   Semenov, I. L. Khodakovsky, L. M. Anovitz, J. Chem. Thermodyn. 27, 1119
-  (1995), https://doi.org/10.1006/jcht.1995.0116 (not read).
+  (1995), https://doi.org/10.1006/jcht.1995.0116

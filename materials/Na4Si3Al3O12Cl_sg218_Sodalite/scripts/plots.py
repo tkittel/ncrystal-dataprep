@@ -26,12 +26,14 @@
 # Plots for the README: Bragg cross sections of the structures compared and
 # with and without uij, VDOS curves (of NCrystal 4.4.6, of phonondb and of
 # the Materials Project), msd against the measured displacements, heat
-# capacity and entropy against those of Schliesser et al. 2017, and total
+# capacity and entropy against those of Komada et al. 1995 and of
+# Schliesser et al. 2017, and total
 # cross sections of the file of NCrystal 4.4.6, that of results/ and the
 # proposed one. Also a check of the uij orientation with independent
 # structure factors, and the files for ncrystal-datalib (for the proposed
 # file): validation plots, the measured displacements and heat capacities.
 
+import csv
 import json
 
 import NCrystal as NC
@@ -88,6 +90,143 @@ def hassan():
 
 measured = { 'COD 9013320' : cif_uiso( 'cod_9013320.cif' ),
              'COD 9003318' : cif_uiso( 'cod_9003318.cif' ) }
+
+def csv_rows( name ):
+    # Rows of a CSV file of input/ (comment lines skipped) as dicts.
+    lines = [ ln for ln in ( matutils.subdir( 'input' ) / name ).read_text()
+              .splitlines() if ln and not ln.startswith( '#' ) ]
+    return list( csv.DictReader( lines ) )
+
+def mcmullan():
+    # Ueq (Aa^2) and esd at 295 K of McMullan et al. 1996 (neutron, Table 3),
+    # from U11, U22 and U33 (the others fixed by the site symmetry).
+    out = {}
+    for r in csv_rows( 'mcmullan1996_table3_295K.csv' ):
+        u = [ r[k] or r['U22'] or r['U11'] for k in ( 'U11', 'U22', 'U33' ) ]
+        e = [ r[k] or r['e22'] or r['e11'] for k in ( 'e11', 'e22', 'e33' ) ]
+        if r['atom'] == 'Na' or r['atom'] == 'Cl':
+            u, e = [ r['U11'] ] * 3, [ r['e11'] ] * 3
+        out[r['atom']] = ( 1e-4 * sum( map( float, u ) ) / 3,
+                           1e-4 * sum( map( float, e ) ) / 3 )
+    return out
+
+def hassan1984():
+    # Ueq (Aa^2) of Hassan and Grundy 1984 (X-ray, room temperature).
+    return { r['atom'] : 1e-4 * float( r['Ueq (A^2 x 10^4)'] )
+             for r in csv_rows( 'hassan1984_table1.csv' ) }
+
+# Heat capacity of Komada et al. 1995 (natural, anhydrous sodalite, M =
+# 970.67 g/mol for 46 atoms): measured points (Table 1, adiabatic, 15.83 to
+# 344.85 K) without those from 225 to 265 K, where the melting of the
+# fluid inclusions adds to them, and the smoothed functions of Table 5
+# (inclusions subtracted, from 15 K, the values at 5 and 10 K being
+# extrapolated).
+KOMADA = compare.measured( 'Komada et al. 1995 (anhydrous sample)' )
+KOMADA_M = 970.67
+ANOMALY = ( 225, 265 )
+
+def komada_points():
+    # T and Cp per mol of the sample formula (Table 1), the anomaly left
+    # out, sorted by temperature.
+    r = [ ( float( x['T/K'] ), float( x['cp/(J K^-1 g^-1)'] ) * KOMADA_M )
+          for x in csv_rows( 'komada1995_table1.csv' ) ]
+    r = sorted( v for v in r if not ANOMALY[0] <= v[0] <= ANOMALY[1] )
+    return np.array( [ v[0] for v in r ] ), np.array( [ v[1] for v in r ] )
+
+def komada_smoothed():
+    # T, Cp and S per mol of the sample formula (Table 5), from 15 K.
+    R = 8.31451
+    r = [ x for x in csv_rows( 'komada1995_table5.csv' )
+          if float( x['T/K'] ) >= 15 ]
+    return ( np.array( [ float( x['T/K'] ) for x in r ] ),
+             R * np.array( [ float( x['Cp,m/R'] ) for x in r ] ),
+             R * np.array( [ float( x['S/R'] ) for x in r ] ) )
+
+def komada_numbers():
+    # {label: (Cv/Cp-1 at the points of Table 1, Cv/Cp-1 and S/S-1 at the
+    # temperatures of Table 5)} of the curves, per atom.
+    T1, c1 = komada_points()
+    T5, c5, s5 = komada_smoothed()
+    return T1, T5, { lbl : ( cv( T1 ) * NATOMS / c1 - 1,
+                             cv( T5 ) * NATOMS / c5 - 1,
+                             s( T5 ) * NATOMS / s5 - 1 )
+                     for lbl, cv, s in thermo_curves() }
+
+KOMADA_RANGES = ( ( 15, 30 ), ( 30, 60 ), ( 60, 120 ), ( 120, 225 ),
+                  ( 265, 345 ) )
+
+def komada_ranges( T1, d ):
+    # Mean, lowest and highest Cv/Cp-1 at the points of Table 1 by range.
+    out = []
+    for lo, hi in KOMADA_RANGES:
+        m = ( lo <= T1 ) & ( hi > T1 )
+        out.append( ( lo, hi, d[m].mean(), d[m].min(), d[m].max() ) )
+    return out
+
+def plot_komada():
+    plt = plots.plt()
+    T1, c1 = komada_points()
+    T5, c5, _ = komada_smoothed()
+    _, _, dev = komada_numbers()
+    Tc = np.geomspace( 10, 1000, 150 )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.0 ), sharex = True,
+                             layout = 'constrained' )
+    curves = thermo_curves()
+    for ( lbl, cv, _ ), st in zip( curves, compare.styles(
+            [ c[0] for c in curves ] ), strict = True ):
+        axs[0].plot( Tc, cv( Tc ), label = f'Cv, {lbl}', **st )
+        axs[1].plot( T1, 100 * dev[lbl][0], marker = 'o', ms = 2, **st )
+        axs[1].plot( T5[T5 > 345], 100 * dev[lbl][1][T5 > 345], ls = ':',
+                     marker = 's', ms = 2,
+                     **{ k : v for k, v in st.items() if k != 'ls' } )
+        axs[2].plot( T5, 100 * dev[lbl][2], marker = 'o', ms = 2, **st )
+    axs[0].plot( T1, c1 / NATOMS, 'ko', ms = 2.5, mfc = 'none',
+                 label = f'Cp, {KOMADA}, Table 1' )
+    axs[0].plot( T5[T5 > 345], c5[T5 > 345] / NATOMS, 'ks', ms = 2.5,
+                 mfc = 'none', label = 'Cp, Komada et al. 1995, Table 5' )
+    axs[0].set_yscale( 'log' )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[0].set_title( 'Sodalite, measured values per atom (46 atoms per'
+                      ' formula), points from 225 to 265 K left out',
+                      fontsize = 9 )
+    axs[0].legend( frameon = False, fontsize = 6.5 )
+    axs[1].set_ylabel( 'Cv / Cp(measured) - 1 [%]' )
+    axs[1].set_ylim( -15, 40 )
+    axs[2].set_ylabel( 'S / S(measured) - 1 [%]' )
+    axs[2].set_ylim( -30, 40 )
+    for ax in axs[1:]:
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+    axs[2].set_xscale( 'log' )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    axs[2].set_xlim( 10, 1000 )
+    plots.save( fig, 'heatcapacity_komada.svg' )
+    print( f'Komada et al. 1995: {len( T1 )} points of Table 1 used (those'
+           f' from {ANOMALY[0]} to {ANOMALY[1]} K left out)' )
+    for lbl, ( d1, d5, ds ) in dev.items():
+        print( f'{lbl} against Komada et al.: Cv/Cp-1 (Table 1) ' + ', '.join(
+            f'{lo}-{hi}K mean {100 * m:+.1f}% ({100 * a:+.1f} to'
+            f' {100 * b:+.1f}%)' for lo, hi, m, a, b in komada_ranges(
+                T1, d1 ) ) )
+        print( '  Cv/Cp-1 (Table 5) ' + ', '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T5, d5, strict = True )
+            if t in ( 15, 20, 30, 50, 100, 200, 298.15, 500, 1000 ) ) )
+        print( '  S/S-1 (Table 5) ' + ', '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T5, ds, strict = True )
+            if t in ( 15, 20, 30, 50, 100, 200, 298.15, 1000 ) ) )
+    low = T5 <= 30
+    print( 'Debye temperatures from Cv at ' + ', '.join(
+        f'{t:g}' for t in T5[low] ) + ' K: Komada et al. ' + ', '.join(
+            f'{v:.0f}' for v in compare.debye_from_cv(
+                T5[low], c5[low] / NATOMS ) ) + ' K; ' + '; '.join(
+            f'{lbl} ' + ', '.join( f'{v:.0f}' for v in compare.debye_from_cv(
+                T5[low], cv( T5[low] ) ) ) for lbl, cv, _ in thermo_curves() ) )
+    T6, cp6, _ = measured_cp()
+    sel = ( T6 > 15 ) & ( T6 < 300 ) & ( ( T6 < 180 ) | ( T6 > 290 ) )
+    r = cp6[sel] / np.interp( T6[sel], T5, c5 )
+    print( 'Schliesser et al. 2017 (hydrous sample) against Komada et al.'
+           ' (Table 5), per formula Na8Al6Si6O24Cl2:'
+           f' {100 * ( r.min() - 1 ):+.0f} to {100 * ( r.max() - 1 ):+.0f}%'
+           ' from 15 to 300 K' )
 
 # Heat capacity and entropy of Schliesser et al. 2017 (input/, from its
 # Tables 6 and 13), per mol of Na8.04Al6.06Si5.94O24Cl1.92.7.33H2O (the
@@ -349,15 +488,35 @@ def msd_at( f, t ):
 
 def plot_msd():
     ph = phonondb()['elements']
+    mc = { e : v[0] for e, v in mcmullan().items() }
     review.plot_msd(
         vdos_files(), elements,
-        [ ( compare.measured( 'Antao et al. 2008, COD 9013320 (Ueq)' ),
+        [ ( compare.measured( 'McMullan et al. 1996 (neutron, Ueq)' ), 295.0,
+            mc ),
+          ( compare.measured( 'Hassan and Grundy 1984 (X-ray, Ueq)' ), 293.0,
+            hassan1984() ),
+          ( compare.measured( 'Antao et al. 2008, COD 9013320 (Ueq)' ),
             refinements['cod_9013320.cif'], measured['COD 9013320'] ),
           ( compare.measured( 'Hassan et al. 2004, COD 9003318 (Uiso)' ),
             refinements['cod_9003318.cif'], measured['COD 9003318'] ) ],
         [ ( 'phonondb (phonopy)', 293,
             { e : v['msd'] for e, v in ph.items() } ) ], tmin = 10,
         tmax = 1500 )
+
+def print_msd():
+    # msd of the curves against the measured Ueq at room temperature.
+    sets = ( ( 'McMullan et al. 1996', 295.0,
+               { e : v[0] for e, v in mcmullan().items() } ),
+             ( 'Hassan and Grundy 1984', 293.0, hassan1984() ),
+             ( 'Antao et al. 2008', 293.0, cif_uiso( 'cod_9013320.cif' ) ) )
+    for lbl, f in vdos_files():
+        for name, t, u in sets:
+            m = msd_at( f, t )
+            print( f'{lbl}, msd at {t:g} K against {name}: ' + ', '.join(
+                f'{e} {m[e]:.5f} ({rel( m[e], u[e] )})' for e in elements ) )
+    print( 'McMullan et al. 1996, Ueq at 295 K: ' + ', '.join(
+        f'{e} {v:.4f}({1e4 * ev:.0f})' for e, ( v, ev ) in
+        mcmullan().items() ) )
 
 def plot_xs():
     # Total cross sections of the file of NCrystal 4.4.6, that of results/
@@ -389,9 +548,21 @@ def validation():
     z = msd_at( f, 1 )
     def at( t ):
         return msd_at( f, t )
-    intro = ( 'Ueq or Uiso from Rietveld refinements of synchrotron X-ray'
-              ' powder diffraction: Antao et al. 2008 (COD 9013320, sodalite'
-              ' from Bancroft, Ontario, room temperature, taken as 293 K)' )
+    mc = mcmullan()
+    hg = hassan1984()
+    def single( e ):
+        return (
+            'Ueq from single crystal neutron diffraction at 295 K, McMullan'
+            f' et al. 1996 (Table 3): {mc[e][0]:.4f}({1e4 * mc[e][1]:.0f})'
+            f' Aa^2, {fn} gives {at( 295 )[e]:.4f} Aa^2'
+            f' ({rel( at( 295 )[e], mc[e][0] )}). Ueq from single crystal'
+            ' X-ray diffraction at room temperature (not stated, taken as'
+            f' 293 K), Hassan and Grundy 1984 (Table 1): {hg[e]:.4f} Aa^2'
+            f' ({rel( at( 293 )[e], hg[e] )}). ' )
+    intro = ( 'Further Ueq or Uiso from Rietveld refinements of synchrotron'
+              ' X-ray powder diffraction: Antao et al. 2008 (COD 9013320,'
+              ' sodalite from Bancroft, Ontario, room temperature, taken as'
+              ' 293 K)' )
     def antao_text( e ):
         return ( f' {antao[e]:.4f} Aa^2. {fn} gives {at( 293 )[e]:.4f} Aa^2'
                  f' at 293 K ({rel( at( 293 )[e], antao[e] )}).' )
@@ -423,9 +594,12 @@ def validation():
             f' refinements ({h301[e]:.4f} Aa^2 at 301 K and {h543[e]:.4f}'
             ' Aa^2 at 543 K), as if constrained to be equal.' )
         assert h301['Al'] == h301['Si'] and h543['Al'] == h543['Si']
+    msd_comment = { e : single( e ) + c for e, c in msd_comment.items() }
     def data( e ):
-        out = ( f'[[plot.data]]\nliterature = "antao2008_sodalite_'
-                f'{e.lower()}"\nelement = "{e}"\n\n' )
+        out = ''.join(
+            f'[[plot.data]]\nliterature = "{k}_sodalite_{e.lower()}"\n'
+            f'element = "{e}"\n\n' for k in ( 'mcmullan1996', 'hassan1984',
+                                              'antao2008' ) )
         if e in h:
             out += ( f'[[plot.data]]\nliterature = "hassan2004_sodalite_'
                      f'{e.lower()}"\nelement = "{e}"\n\n' )
@@ -442,10 +616,12 @@ xmax = 1000
 {data( e )}''' for e in elements )
     return f'''\
 # Validation of {fn} against the displacements of
-# its atoms from synchrotron X-ray diffraction on powders, and the heat
-# capacity of a hydrous synthetic sample.
+# its atoms from single crystal neutron and X-ray diffraction and from
+# synchrotron X-ray diffraction on powders, the heat capacity and entropy of
+# a natural anhydrous sample, and those of a hydrous synthetic sample.
 
 {datafile_text()}
+{komada_text()}
 {thermo_text()}
 {plots_msd}[[plot]]
 kind = "vdos"
@@ -476,6 +652,8 @@ def datafile_text():
     T6 = measured_cp()[0]
     a = above( T6, dev[OLD][0] )
     antao = cif_uiso( 'cod_9013320.cif' )
+    T1, _, kdev = komada_numbers()
+    kr, kp = ( komada_ranges( T1, kdev[lbl][0] ) for lbl in ( OLD, PROP ) )
     def msd_rel( f ):
         m = msd_at( f, 293 )
         return ', '.join( f'{rel( m[e], antao[e] )} ({e})' for e in elements )
@@ -490,7 +668,10 @@ def datafile_text():
         f' {fn} is below it at all temperatures). Their mean squared'
         ' displacements at 293 K are off from the Ueq of Antao et al. 2008 by'
         f' {msd_rel( matutils.subdir( "output" ) / fn_oclimax )} ({fn}:'
-        f' {msd_rel( files()[2][1] )}).' )
+        f' {msd_rel( files()[2][1] )}). Against the heat capacity of the'
+        ' natural anhydrous sample of Komada et al. 1995 their Cv is'
+        f' {pc( kr[0][2] )} on average from 15 to 30 K and {pc( kr[2][2] )}'
+        f' from 60 to 120 K ({fn}: {pc( kp[0][2] )} and {pc( kp[2][2] )}).' )
     return f'''\
 [[datafile]]
 file = "{fn_oclimax}"
@@ -498,6 +679,94 @@ label = "phonondb 2018 (PBEsol), OCLIMAX"
 reason = {q( reason )}
 extra = true
 '''
+
+def komada_text():
+    # The heat capacity and entropy plots against Komada et al. 1995.
+    T1, T5, dev = komada_numbers()
+    rng = { lbl : komada_ranges( T1, d[0] ) for lbl, d in dev.items() }
+    def ranges( lbl ):
+        return ', '.join( f'{pc( m )} from {lo} to {hi} K'
+                          for lo, hi, m, _, _ in rng[lbl] )
+    def s_at( lbl, t ):
+        return pc( dev[lbl][2][np.isclose( T5, t )][0] )
+    sample = (
+        'natural sodalite from Mont Saint-Hilaire of Komada et al. 1995'
+        ' (Na7.99K0.01Al6.00Si5.96Fe0.04O23.98Cl1.96(SO4)0.02, M = 970.67'
+        ' g/mol, with about 1e-3 by volume of NaCl(aq) fluid inclusions),'
+        ' per atom (the values per formula divided by 46)' )
+    cp_comment = (
+        'Heat capacity Cp of ' + sample + ', measured by adiabatic'
+        ' calorimetry from 15.8 to 345 K (Table 1), without the points from'
+        f' {ANOMALY[0]} to {ANOMALY[1]} K, where the melting of the'
+        ' inclusions adds to them. The harmonic Cv of'
+        f' {fn} is on average {ranges( PROP )} from them. The VDOS curves'
+        ' calculated with OCLIMAX from phonondb of 2018 (grid from 4.5 meV)'
+        f' are {ranges( OLD )}: far too much weight at low energies, as'
+        ' Cp - Cv, not subtracted, only makes them worse.' )
+    s_comment = (
+        'Entropy S(T) - S(0) of ' + sample + ', smoothed values with the'
+        ' contribution of the inclusions subtracted (Table 5). The harmonic'
+        f' entropy of {fn} is {s_at( PROP, 20 )} from them at 20 K,'
+        f' {s_at( PROP, 50 )} at 50 K, {s_at( PROP, 298.15 )} at 298.15 K'
+        f' and {s_at( PROP, 1000 )} at 1000 K. That of the VDOS curves'
+        f' calculated with OCLIMAX is {s_at( OLD, 20 )} at 20 K,'
+        f' {s_at( OLD, 50 )} at 50 K and {s_at( OLD, 298.15 )} at'
+        ' 298.15 K.' )
+    data = '''
+[[plot.data]]
+literature = "{}"
+divide_by = 46
+gamma = [0, 0]
+'''
+    return f'''\
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity (anhydrous natural sample)"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 10
+xmax = 350
+{data.format( 'komada1995_sodalite' )}
+[[plot]]
+kind = "entropy"
+title = "entropy (anhydrous natural sample)"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 10
+xmax = 1000
+{data.format( 'komada1995_sodalite_entropy' )}'''
+
+def export_komada():
+    ref = { 'authors' : [ 'N.Komada', 'E.F.Westrum', 'B.S.Hemingway',
+                          'M.Yu.Zolotov', 'Y.V.Semenov', 'I.L.Khodakovsky',
+                          'L.M.Anovitz' ],
+            'title' : 'Thermodynamic properties of sodalite at temperatures'
+            ' from 15 K to 1000 K', 'publication' : 'The Journal of Chemical'
+            ' Thermodynamics 27 (1995) 1119-1132', 'year' : 1995,
+            'doi' : '10.1006/jcht.1995.0116' }
+    sample = (
+        ' of natural sodalite from Mont Saint-Hilaire per mol of'
+        ' Na7.99K0.01Al6.00Si5.96Fe0.04O23.98Cl1.96(SO4)0.02 (M = 970.67'
+        ' g/mol, 46 atoms), with NaCl(aq) fluid inclusions (about 1e-3 by'
+        ' volume) and acmite (3e-3).' )
+    T1, c1 = komada_points()
+    compare.export_literature(
+        'komada1995_sodalite', ref, 'Heat capacity Cp' + sample
+        + ' Measured by adiabatic calorimetry from 15.83 to 344.85 K, Table 1'
+        ' of the publication (massic values times 970.67 g/mol), without'
+        f' the points from {ANOMALY[0]} to {ANOMALY[1]} K, where the melting'
+        ' of the inclusions adds to the values.', 'heat_capacity',
+        [ { 'temperatures_K' : list( T1 ),
+            'cp_J_per_K_mol' : [ float( f'{x:.5g}' ) for x in c1 ] } ] )
+    T5, _, s5 = komada_smoothed()
+    compare.export_literature(
+        'komada1995_sodalite_entropy', ref, 'Entropy S(T) - S(0)' + sample
+        + ' Smoothed values from the measured heat capacity with the'
+        ' contribution of the inclusions subtracted, from 15 to 1000 K,'
+        ' Table 5 of the publication (S/R times R = 8.31451 J/(K mol)).',
+        'entropy', [ { 'temperatures_K' : list( T5 ),
+                       's_J_per_K_mol' : [ float( f'{x:.5g}' )
+                                           for x in s5 ] } ] )
 
 def thermo_text():
     # The heat capacity and entropy plots.
@@ -547,7 +816,7 @@ gamma = [0, 0]
     return f'''\
 [[plot]]
 kind = "heat_capacity"
-title = "heat capacity"
+title = "heat capacity (hydrous synthetic sample)"
 cfg = [""]
 comment = {q( cp_comment )}
 xmin = 2
@@ -555,7 +824,7 @@ xmax = 60
 {data.format( 'schliesser2017_cl_sodalite' )}
 [[plot]]
 kind = "entropy"
-title = "entropy"
+title = "entropy (hydrous synthetic sample)"
 cfg = [""]
 comment = {q( s_comment )}
 xmin = 2
@@ -607,6 +876,37 @@ def datalib():
     compare.export_validation( fn, validation() )
     compare.export_datafile( fn_oclimax )
     export_schliesser()
+    export_komada()
+    mref = { 'authors' : [ 'R.K.McMullan', 'S.Ghose', 'N.Haga',
+                           'V.Schomaker' ], 'title' : 'Sodalite,'
+             ' Na4Si3Al3O12Cl: structure and ionic mobility at high'
+             ' temperatures by neutron diffraction', 'publication' : 'Acta'
+             ' Crystallographica B 52 (1996) 616-627', 'year' : 1996,
+             'doi' : '10.1107/S0108768196004132' }
+    for e, ( u, ue ) in mcmullan().items():
+        compare.export_literature(
+            f'mcmullan1996_sodalite_{e.lower()}', mref, 'Mean squared'
+            f' displacement (Ueq, one third of the trace of U) of {e} in'
+            ' natural sodalite (Litchfield, Maine), from single crystal'
+            ' neutron diffraction at 295 K, Table 3 of the publication.'
+            ' The authors read some static disorder of Na and Cl from the'
+            ' temperature dependence.', 'msd',
+            [ { 'temperatures_K' : [ 295.0 ], 'msd_AA2' : [ round( u, 5 ) ],
+                'msd_err_AA2' : [ round( ue, 5 ) ] } ] )
+    gref = { 'authors' : [ 'I.Hassan', 'H.D.Grundy' ], 'title' : 'The'
+             ' crystal structures of sodalite-group minerals',
+             'publication' : 'Acta Crystallographica B 40 (1984) 6-13',
+             'year' : 1984, 'doi' : '10.1107/S0108768184001683' }
+    for e, u in hassan1984().items():
+        compare.export_literature(
+            f'hassan1984_sodalite_{e.lower()}', gref, 'Mean squared'
+            f' displacement (Ueq) of {e} in natural sodalite (Princess Mine,'
+            ' Bancroft, Ontario), from single crystal X-ray diffraction'
+            ' (Mo K-alpha, 157 observed reflections, R = 0.017) at room'
+            ' temperature (not stated, taken as 293 K), Table 1 of the'
+            ' publication (no uncertainties given).', 'msd',
+            [ { 'temperatures_K' : [ 293.0 ],
+                'msd_AA2' : [ round( u, 5 ) ] } ] )
     aref = { 'authors' : [ 'S.M.Antao', 'I.Hassan', 'J.Wang', 'P.L.Lee',
                            'B.H.Toby' ], 'title' : 'State-of-the-art'
              ' high-resolution powder X-ray diffraction (HRPXRD) illustrated'
@@ -671,6 +971,8 @@ def main():
     plot_vdos( plt )
     plot_msd()
     plot_heatcapacity()
+    plot_komada()
+    print_msd()
     plot_xs()
     datalib()
     summary()

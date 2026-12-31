@@ -27,7 +27,9 @@
 # structures compared (with measured displacements), the phonons of
 # phonondb and of the Materials Project, and the heat capacity and entropy
 # of Schliesser et al. 2017, transcribed from its tables (the ThermoML
-# archive of NIST TRC has only its NaReO4 data). NIST-JANAF has no table of
+# archive of NIST TRC has only its NaReO4 data). Also (MORE_TABLES) the heat
+# capacity of Komada et al. 1995, the Ueq of Hassan and Grundy 1984 and the
+# neutron U of McMullan et al. 1996 at 295 K. NIST-JANAF has no table of
 # sodalite, and EXFOR no measurements of it (see README.md).
 
 from ncdataprep import fetch
@@ -243,6 +245,389 @@ def tables( p ):
                    ' https://www.osti.gov/biblio/1361348), which may differ'
                    ' from the published version' ) ).write_text( text )
 
+KOMADA = ( '10.1006/jcht.1995.0116',
+           'N. Komada, E. F. Westrum Jr., B. S. Hemingway, M. Yu. Zolotov,'
+           ' Y. V. Semenov, I. L. Khodakovsky and L. M. Anovitz, J. Chem.'
+           ' Thermodyn. 27 (1995) 1119' )
+HASSAN = ( '10.1107/S0108768184001683',
+           'I. Hassan and H. D. Grundy, Acta Cryst. B 40 (1984) 6' )
+MCMULLAN = ( '10.1107/S0108768196004132',
+             'R. K. McMullan, S. Ghose, N. Haga and V. Schomaker, Acta'
+             ' Cryst. B 52 (1996) 616' )
+
+# Further tables of publications, transcribed as printed (see the headers).
+
+MORE_TABLES = {
+    'komada1995_table1.csv' : ( *KOMADA, '''\
+# N. Komada et al., J. Chem. Thermodyn. 27 (1995) 1119, Table 1 (p. 1123):
+# measured massic heat capacity cp (J/(K g)) of sodalite by adiabatic
+# calorimetry, 15.83 to 344.85 K, series I to XI in the order printed, as
+# measured (the inclusions not subtracted, their melting gives the anomaly
+# from 225 to 265 K). Footnotes: a not included in the fit for the curvature
+# correction, b no curvature correction, c not included in the fit for
+# smoothing. IPTS-48 above 90.18 K. Natural sodalite from Mont
+# Saint-Hilaire, Na7.99K0.01(Al6.00Si5.96Fe0.04O23.98)Cl1.96(SO4)0.02,
+# M = 970.67 g/mol (46 atoms per formula), with NaCl(aq) fluid inclusions
+# (about 1e-3 by volume) and acmite (3e-3).
+series,T/K,cp/(J K^-1 g^-1),footnotes,unsure
+I,118.22,0.4271,,0
+I,123.26,0.4435,,0
+I,128.31,0.4606,,0
+I,133.37,0.4771,,0
+I,138.44,0.4933,,0
+I,143.51,0.5085,,0
+I,148.61,0.5230,,0
+I,153.70,0.5385,,0
+I,158.80,0.5526,,0
+I,163.91,0.5662,,0
+I,169.02,0.5799,,0
+I,174.14,0.5936,,0
+I,179.27,0.6073,,0
+I,184.39,0.6209,,0
+I,189.53,0.6330,,0
+I,194.66,0.6444,,0
+I,199.81,0.6538,,0
+I,204.97,0.6618,a,0
+I,210.12,0.6749,,0
+I,215.26,0.6869,,0
+I,220.41,0.6971,,0
+I,225.56,0.7087,,0
+I,230.71,0.7187,,0
+I,235.86,0.7312,"a,b,c",0
+I,240.99,0.7461,"a,b,c",0
+II,220.67,0.6967,,0
+II,226.27,0.7095,,0
+II,232.43,0.7238,"a,b,c",0
+II,238.60,0.7359,"a,b,c",0
+II,244.76,0.7552,"a,b,c",0
+II,250.87,0.7909,"a,b,c",0
+II,257.05,0.7754,"a,b,c",0
+II,263.28,0.7829,,0
+II,269.46,0.7942,,0
+II,275.62,0.8057,,0
+II,281.78,0.8177,,0
+II,294.09,0.8372,,0
+II,300.26,0.8433,,0
+II,306.41,0.8490,,0
+II,312.59,0.8589,,0
+II,318.76,0.8687,,0
+II,324.94,0.8773,,0
+II,331.11,0.8861,,0
+II,337.29,0.8923,a,0
+II,343.39,0.9061,,0
+III,238.05,0.7330,"a,b,c",0
+III,242.65,0.7516,"a,b,c",0
+III,245.74,0.7601,"a,b,c",0
+III,247.80,0.7812,"a,b,c",0
+III,249.84,0.8011,"a,b,c",0
+III,251.92,0.7793,"a,b,c",0
+III,254.01,0.7783,"a,b,c",0
+III,258.17,0.7760,"a,b,c",0
+III,264.39,0.7851,,0
+III,270.57,0.7963,,0
+III,276.75,0.8075,,0
+III,282.93,0.8207,,0
+III,289.12,0.8309,,0
+III,295.32,0.8374,,0
+III,301.52,0.8458,,0
+III,307.72,0.8538,,0
+III,313.91,0.8612,,0
+III,320.10,0.8722,,0
+III,326.28,0.8816,,0
+III,332.47,0.8903,,0
+III,338.66,0.8989,,0
+III,344.85,0.9091,,0
+IV,226.71,0.7115,,0
+IV,231.78,0.7219,"a,b,c",0
+IV,236.92,0.7320,"a,b,c",0
+IV,241.05,0.7396,"a,b,c",0
+IV,243.63,0.7443,"a,b,c",0
+IV,245.18,0.7531,"a,b,c",0
+IV,248.29,0.7565,"a,b,c",0
+IV,251.39,0.7653,"a,b,c",0
+IV,252.95,0.7639,"a,b,c",0
+IV,256.57,0.7706,"a,b,c",0
+IV,261.74,0.7788,,0
+V,238.67,0.7377,"a,b,c",0
+V,239.71,0.7358,"a,b,c",0
+V,243.31,0.7490,"a,b,c",0
+V,246.91,0.7568,"a,b,c",0
+V,247.94,0.7678,"a,b,c",0
+V,251.55,0.7813,"a,b,c",0
+V,257.76,0.7741,"a,b,c",0
+V,261.40,0.7774,,0
+V,262.43,0.7796,,0
+V,266.05,0.7884,,0
+V,272.25,0.7989,,0
+V,278.43,0.8094,,0
+V,284.10,0.8211,,0
+V,289.27,0.8297,,0
+V,294.43,0.8365,,0
+V,299.60,0.8427,,0
+V,304.78,0.8485,,0
+V,309.95,0.8557,,0
+VI,240.10,0.7413,"a,b,c",0
+VI,243.19,0.7476,"a,b,c",0
+VI,245.51,0.7574,"a,b,c",0
+VI,247.07,0.7592,"a,b,c",0
+VI,248.62,0.7656,"a,b,c",0
+VI,250.17,0.7739,"a,b,c",0
+VI,251.72,0.7759,"a,b,c",0
+VI,253.28,0.7754,"a,b,c",0
+VI,254.84,0.7704,"a,b,c",0
+VI,256.39,0.7714,"a,b,c",0
+VI,257.95,0.7746,"a,b,c",0
+VI,261.32,0.7790,,0
+VII,226.57,0.7105,,0
+VII,230.09,0.7158,,0
+VII,235.25,0.7269,"a,b,c",0
+VII,240.40,0.7415,"a,b,c",0
+VII,244.51,0.7491,"a,b,c",0
+VII,246.84,0.7596,"a,b,c",0
+VII,248.38,0.7714,"a,b,c",0
+VII,249.93,0.7813,"a,b,c",0
+VII,251.48,0.7800,"a,b,c",0
+VII,253.05,0.7671,"a,b,c",0
+VII,254.61,0.7702,"a,b,c",0
+VII,256.17,0.7701,"a,b,c",0
+VII,260.04,0.7762,,0
+VII,266.24,0.7872,,0
+VII,272.42,0.7967,,0
+VII,278.61,0.8088,,0
+VII,283.76,0.8188,,0
+VII,286.60,0.8235,,0
+VII,288.15,0.8274,,0
+VII,289.70,0.8285,,0
+VII,291.26,0.8296,,0
+VII,294.62,0.8347,,0
+VII,300.31,0.8418,,0
+VII,306.51,0.8511,,0
+VII,312.70,0.8583,,0
+VII,318.88,0.8678,,0
+VII,325.07,0.8755,,0
+VII,331.25,0.8840,,0
+VII,337.45,0.8926,,0
+VII,343.65,0.9019,,0
+VIII,70.74,0.2365,,0
+VIII,74.02,0.2512,,0
+VIII,77.65,0.2681,,0
+VIII,81.47,0.2860,,0
+VIII,85.47,0.3049,,0
+VIII,89.70,0.3222,,0
+VIII,94.14,0.3388,,0
+VIII,98.82,0.3565,,0
+VIII,103.53,0.3739,,0
+VIII,108.34,0.3918,,0
+VIII,113.34,0.4098,,0
+VIII,118.37,0.4270,,0
+VIII,123.40,0.4442,,0
+VIII,128.45,0.4610,,0
+IX,60.71,0.1902,,0
+IX,63.50,0.2040,,0
+IX,66.59,0.2187,,0
+IX,69.83,0.2328,,0
+IX,73.25,0.2478,,0
+IX,76.83,0.2640,,0
+IX,80.60,0.2820,,0
+X,15.83,0.00637,,0
+X,16.76,0.00778,,0
+X,17.66,0.00920,,0
+X,18.64,0.0112,,0
+X,19.70,0.0134,,0
+X,20.76,0.0160,,0
+X,21.83,0.0188,,0
+X,22.92,0.0219,,0
+X,24.13,0.0256,,0
+X,25.47,0.0299,,0
+X,26.82,0.0345,,0
+X,28.18,0.0392,,0
+X,29.55,0.0446,,0
+X,31.15,0.0506,,0
+X,32.96,0.0581,,0
+X,34.77,0.0660,,0
+X,36.61,0.0743,,0
+X,38.46,0.0825,,0
+X,40.54,0.0924,,0
+X,42.85,0.1033,,0
+X,45.18,0.1146,,0
+X,47.52,0.1261,,0
+X,49.89,0.1373,,0
+X,52.30,0.1490,,0
+X,54.80,0.1616,,0
+X,57.43,0.1737,,0
+X,60.20,0.1879,,0
+X,63.10,0.2022,,0
+X,66.16,0.2167,,0
+XI,230.50,0.7184,,0
+XI,235.57,0.7313,"a,b,c",0
+XI,240.70,0.7454,"a,b,c",0
+XI,244.30,0.7535,"a,b,c",0
+XI,246.37,0.7651,"a,b,c",0
+XI,248.42,0.7864,"a,b,c",0
+XI,250.48,0.7970,"a,b,c",0
+XI,252.56,0.7756,"a,b,c",0
+XI,254.65,0.7702,"a,b,c",0
+XI,256.73,0.7741,"a,b,c",0
+''' ),
+    'komada1995_table2.csv' : ( *KOMADA, '''\
+# N. Komada et al., J. Chem. Thermodyn. 27 (1995) 1119, Table 2 (p. 1124):
+# measured massic heat capacity cp (J/(K g)) of sodalite by DSC (23.55 mg),
+# 340 to 1000 K, series in the order printed. Footnote a: not included in
+# the fit for smoothing (Eq. 1, standard deviation 0.51%). Natural sodalite
+# from Mont Saint-Hilaire,
+# Na7.99K0.01(Al6.00Si5.96Fe0.04O23.98)Cl1.96(SO4)0.02, M = 970.67 g/mol (46
+# atoms per formula), with NaCl(aq) fluid inclusions (about 1e-3 by volume)
+# and acmite (3e-3).
+series,T/K,cp/(J K^-1 g^-1),footnotes,unsure
+I,340.2,0.8844,,0
+I,360.2,0.9138,,0
+I,380.1,0.9385,,0
+I,400.1,0.9615,,0
+II,340.2,0.8848,,0
+II,360.2,0.9107,,0
+II,380.1,0.9349,,0
+II,400.1,0.9563,,0
+II,420.1,0.9776,,0
+III,449.9,0.9904,,0
+III,454.9,0.9951,,0
+III,479.9,1.010,,0
+III,499.8,1.024,,0
+III,509.8,1.028,,0
+III,517.3,1.030,,0
+IV,519.8,1.039,,0
+IV,539.7,1.050,,0
+IV,559.7,1.061,,0
+IV,579.6,1.072,,0
+IV,598.6,1.088,,0
+V,519.8,1.034,,0
+V,539.7,1.048,,0
+V,559.7,1.056,,0
+V,579.6,1.068,,0
+V,599.6,1.080,,0
+V,619.5,1.090,,0
+V,639.5,1.101,,0
+V,648.5,1.112,,0
+VI,519.8,1.041,,0
+VI,539.7,1.055,,0
+VI,559.7,1.068,,0
+VI,579.6,1.081,,0
+VI,598.6,1.092,,0
+VII,659.4,1.105,,0
+VII,679.4,1.117,,0
+VII,699.3,1.118,,0
+VII,719.3,1.123,,0
+VII,739.3,1.134,,0
+VII,748.2,1.140,,0
+VIII,798.1,1.157,,0
+IX,819.1,1.178,,0
+IX,829.0,1.184,,0
+IX,839.0,1.188,,0
+IX,848.0,1.189,,0
+X,819.1,1.172,,0
+X,829.0,1.178,,0
+X,839.0,1.189,,0
+X,848.0,1.190,,0
+XI,868.9,1.190,,0
+XI,888.9,1.200,,0
+XI,897.9,1.201,,0
+XII,947.8,1.232,,0
+XIII,997.5,1.243,,0
+XIV,539.7,1.041,a,0
+XIV,558.7,1.059,,0
+''' ),
+    'komada1995_table5.csv' : ( *KOMADA, '''\
+# N. Komada et al., J. Chem. Thermodyn. 27 (1995) 1119, Table 5 (p. 1129):
+# smoothed molar thermodynamic functions of sodalite, Cp/R, S/R, H/(R K) and
+# Phi/R (R = 8.31451 J/(K mol)) per mol of the sample formula, 0 to 1000 K,
+# with the contributions of the inclusions subtracted (p. 1128) and not
+# adjusted to the end member. The values at 5 and 10 K are printed in
+# parentheses (extrapolated). Natural sodalite from Mont Saint-Hilaire,
+# Na7.99K0.01(Al6.00Si5.96Fe0.04O23.98)Cl1.96(SO4)0.02, M = 970.67 g/mol (46
+# atoms per formula), with NaCl(aq) fluid inclusions (about 1e-3 by volume)
+# and acmite (3e-3).
+T/K,"Cp,m/R",S/R,H/(R K),Phi/R,unsure
+0,0,0,0,0,0
+5,(0.02),(0.01),(0.02),(0.00),0
+10,(0.16),(0.05),(0.39),(0.01),0
+15,0.62,0.19,2.14,0.05,0
+20,1.64,0.49,7.49,0.11,0
+25,3.29,1.02,19.58,0.24,0
+30,5.37,1.80,41.08,0.43,0
+40,10.45,4.02,119.4,1.03,0
+50,16.07,6.95,251.9,1.91,0
+60,21.77,10.38,441.0,3.03,0
+70,27.23,14.15,686.2,4.35,0
+80,32.52,18.14,985.2,5.82,0
+90,37.54,22.26,1336,7.42,0
+100,42.15,26.46,1735,9.11,0
+120,50.44,34.89,2662,12.71,0
+140,58.01,43.24,3748,16.47,0
+160,64.83,51.44,4977,20.33,0
+180,70.97,59.44,6336,24.24,0
+200,76.40,67.20,7811,28.15,0
+220,81.20,74.71,9388,32.04,0
+240,85.92,81.98,11060,35.90,0
+260,90.18,89.03,12820,39.72,0
+280,94.53,95.87,14670,43.49,0
+298.15,97.70,101.9,16410,46.86,0
+300,97.97,102.5,16600,47.20,0
+320,101.2,108.9,18590,50.86,0
+350,106.4,118.2,21700,56.24,0
+400,111.0,132.7,27110,64.90,0
+450,115.9,146.1,32780,73.18,0
+500,119.9,158.5,38680,81.10,0
+550,123.3,170.1,44770,88.66,0
+600,126.4,180.9,51010,95.94,0
+650,129.0,191.1,57390,102.9,0
+700,131.4,200.8,63900,109.5,0
+750,133.7,209.9,70530,115.9,0
+800,136.0,218.6,77270,122.1,0
+850,138.4,226.9,84130,128.0,0
+900,140.8,235.0,91110,133.7,0
+950,143.3,242.6,98220,139.3,0
+1000,146.1,250.0,105500,144.6,0
+''' ),
+    'hassan1984_table1.csv' : ( *HASSAN, '''\
+# I. Hassan and H. D. Grundy, Acta Cryst. B 40 (1984) 6, Table 1 (p. 9):
+# positions and Ueq (1e-4 Aa^2, one third of the trace of U) of natural
+# sodalite from the Princess Mine, Bancroft, Ontario, single crystal X-ray
+# (Mo K-alpha, 157 observed reflections, R = 0.017), P-43n, a = 8.882(1) Aa.
+# The temperature is not stated (room temperature). Esds of Ueq are not
+# given, the anisotropic U only deposited. Errors in units of the last
+# digits, as printed.
+atom,occupancy,site,x,x err,y,y err,z,z err,Ueq (A^2 x 10^4),unsure
+Na,1.0,8(e),0.1778,2,0.1778,,0.1778,,198,0
+Cl,1.0,2(a),0,,0,,0,,249,0
+Si,1.0,6(c),1/4,,1/2,,0,,79,0
+Al,1.0,6(d),1/4,,0,,1/2,,81,0
+O,1.0,24(i),0.1390,3,0.1494,3,0.4383,2,122,0
+''' ),
+    'mcmullan1996_table3_295K.csv' : ( *MCMULLAN, '''\
+# R. K. McMullan, S. Ghose, N. Haga and V. Schomaker, Acta Cryst. B 52
+# (1996) 616, Table 3 (p. 620), column 295 K: anisotropic displacements U
+# (1e-4 Aa^2) of natural sodalite from Litchfield, Maine (crystal S1),
+# single crystal neutron diffraction (about 1.05 Aa), P-43n, a = 8.882(1) Aa
+# (Table 1). Na and Cl refined with third and fourth order terms, O with
+# third order terms, Si and Al harmonic. Site symmetry fixes the others: Na
+# U22 = U33 = U11, U13 = U23 = U12, Si and Al U33 = U22 and no off-diagonal
+# terms, Cl isotropic. In this table Si is on 6(d) at (1/4,0,1/2) and Al on
+# 6(c) at (1/4,1/2,0). Errors in units of the last digit, as printed (eij
+# the error of Uij). Read from the page image.
+atom,U11,e11,U22,e22,U33,e33,U12,e12,U13,e13,U23,e23,unsure
+O,111,2,111,2,111,2,9,2,50,1,0,2,0
+Na,208,6,,,,,12,8,,,,,0
+Si,59,4,68,3,,,,,,,,,0
+Al,67,5,70,3,,,,,,,,,0
+Cl,257,5,,,,,,,,,,,0
+''' ),
+}
+
+def more_tables( p ):
+    for fn, ( doi, origin, text ) in MORE_TABLES.items():
+        p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
+               terms = 'publication-values',
+               note = 'values transcribed from the table' ).write_text( text )
+
 def main():
     p = fetch.Provenance()
     fetch.upstream_ncmat( p, 'Na4Si3Al3O12Cl_sg218_Sodalite.ncmat' )
@@ -260,6 +645,7 @@ def main():
     fetch.mp_phonon_dos( p, 23145, note = ( 'DFT (VASP, pheasy), at its '
                                             'relaxed cell' ) )
     tables( p )
+    more_tables( p )
     p.write()
 
 if __name__ == '__main__':

@@ -1,23 +1,50 @@
 summary = """
-Sodalite (Na4Si3Al3O12Cl, cubic), which melts at about 1352K. The structure is the synchrotron powder refinement of Antao et al. (2008) of natural sodalite from Bancroft, Ontario. The VDOS curves and the shapes of the anisotropic displacements of Na, Si and O come from the PBEsol phonon calculation of phonondb (mp-23145, without imaginary modes). The displacements of Al are nearly isotropic, and the Cl site is cubic.
+Sodalite (Na4Si3Al3O12Cl, cubic), which melts at about 1352K. The structure is the synchrotron powder refinement of Antao et al. (2008) of natural sodalite from Bancroft, Ontario. The VDOS curves and the uij shapes of Na, Si and O come from the PBEsol phonons of phonondb (mp-23145). Al is nearly isotropic, the Cl site cubic.
 
-The mean squared displacements at 293K are within 9% of the Ueq of Antao et al. for Na, O and Cl, and 22% (Al) and 15% (Si) above them. The measured heat capacity of a synthetic sample with 12 wt% water (Schliesser et al. 2017) is an upper bound, and that of the file stays below it. VDOS curves made with OCLIMAX from phonondb of 2018, which start at 4.5meV, exceed it by up to 23% at 8K, and give 18 to 32% larger displacements at 293K. No measured total cross sections of sodalite were found.
+The harmonic Cv is within 3.7% of the heat capacity of anhydrous natural sodalite (Komada et al. 1995) from 20 to 345K, and the entropy at 298.15K 1.2% above it. VDOS curves made with OCLIMAX from phonondb of 2018, which start at 4.5meV, are 23 to 38% above it from 15 to 30K. The msd at 295K are 7 to 20% below the neutron Ueq of McMullan et al. (1996), and four room temperature refinements differ by up to 65%. No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of Na4Si3Al3O12Cl_sg218_Sodalite.ncmat against the displacements of
-# its atoms from synchrotron X-ray diffraction on powders, and the heat
-# capacity of a hydrous synthetic sample.
+# its atoms from single crystal neutron and X-ray diffraction and from
+# synchrotron X-ray diffraction on powders, the heat capacity and entropy of
+# a natural anhydrous sample, and those of a hydrous synthetic sample.
 
 [[datafile]]
 file = "Na4Si3Al3O12Cl_sg218_Sodalite_oclimax.ncmat"
 label = "phonondb 2018 (PBEsol), OCLIMAX"
-reason = "VDOS curves calculated by K. Ramic with OCLIMAX from the files of the phonondb calculation of mp-23145 (PBEsol) of its version of 2018. Their grid starts at 4.5 meV, and NCrystal extends them below as E^2, so they have more weight at low energies. Their harmonic heat capacity is above the measured one of Schliesser et al. 2017 from 4.2 to 31 K, by up to 23% at 8 K, which a harmonic heat capacity can not be (that of Na4Si3Al3O12Cl_sg218_Sodalite.ncmat is below it at all temperatures). Their mean squared displacements at 293 K are off from the Ueq of Antao et al. 2008 by +7% (Na), +56% (Al), +52% (Si), +20% (O), +11% (Cl) (Na4Si3Al3O12Cl_sg218_Sodalite.ncmat: -9% (Na), +22% (Al), +15% (Si), -3% (O), -9% (Cl))."
+reason = "VDOS curves calculated by K. Ramic with OCLIMAX from the files of the phonondb calculation of mp-23145 (PBEsol) of its version of 2018. Their grid starts at 4.5 meV, and NCrystal extends them below as E^2, so they have more weight at low energies. Their harmonic heat capacity is above the measured one of Schliesser et al. 2017 from 4.2 to 31 K, by up to 23% at 8 K, which a harmonic heat capacity can not be (that of Na4Si3Al3O12Cl_sg218_Sodalite.ncmat is below it at all temperatures). Their mean squared displacements at 293 K are off from the Ueq of Antao et al. 2008 by +7% (Na), +56% (Al), +52% (Si), +20% (O), +11% (Cl) (Na4Si3Al3O12Cl_sg218_Sodalite.ncmat: -9% (Na), +22% (Al), +15% (Si), -3% (O), -9% (Cl)). Against the heat capacity of the natural anhydrous sample of Komada et al. 1995 their Cv is +30% on average from 15 to 30 K and +11% from 60 to 120 K (Na4Si3Al3O12Cl_sg218_Sodalite.ncmat: -2.5% and +3.0%)."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
-title = "heat capacity"
+title = "heat capacity (anhydrous natural sample)"
+cfg = [""]
+comment = "Heat capacity Cp of natural sodalite from Mont Saint-Hilaire of Komada et al. 1995 (Na7.99K0.01Al6.00Si5.96Fe0.04O23.98Cl1.96(SO4)0.02, M = 970.67 g/mol, with about 1e-3 by volume of NaCl(aq) fluid inclusions), per atom (the values per formula divided by 46), measured by adiabatic calorimetry from 15.8 to 345 K (Table 1), without the points from 225 to 265 K, where the melting of the inclusions adds to them. The harmonic Cv of Na4Si3Al3O12Cl_sg218_Sodalite.ncmat is on average -2.5% from 15 to 30 K, +2.2% from 30 to 60 K, +3.0% from 60 to 120 K, +1.1% from 120 to 225 K, -2.1% from 265 to 345 K from them. The VDOS curves calculated with OCLIMAX from phonondb of 2018 (grid from 4.5 meV) are +30% from 15 to 30 K, +18% from 30 to 60 K, +11% from 60 to 120 K, +4.4% from 120 to 225 K, -0.7% from 265 to 345 K: far too much weight at low energies, as Cp - Cv, not subtracted, only makes them worse."
+xmin = 10
+xmax = 350
+
+[[plot.data]]
+literature = "komada1995_sodalite"
+divide_by = 46
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy (anhydrous natural sample)"
+cfg = [""]
+comment = "Entropy S(T) - S(0) of natural sodalite from Mont Saint-Hilaire of Komada et al. 1995 (Na7.99K0.01Al6.00Si5.96Fe0.04O23.98Cl1.96(SO4)0.02, M = 970.67 g/mol, with about 1e-3 by volume of NaCl(aq) fluid inclusions), per atom (the values per formula divided by 46), smoothed values with the contribution of the inclusions subtracted (Table 5). The harmonic entropy of Na4Si3Al3O12Cl_sg218_Sodalite.ncmat is -12% from them at 20 K, +0.8% at 50 K, +1.2% at 298.15 K and -1.8% at 1000 K. That of the VDOS curves calculated with OCLIMAX is +36% at 20 K, +22% at 50 K and +6.5% at 298.15 K."
+xmin = 10
+xmax = 1000
+
+[[plot.data]]
+literature = "komada1995_sodalite_entropy"
+divide_by = 46
+gamma = [0, 0]
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity (hydrous synthetic sample)"
 cfg = [""]
 comment = "Heat capacity Cp of synthetic Cl-sodalite (Na8.04Al6.06Si5.94O24Cl1.92, a = 8.8816 Aa) of Schliesser et al. 2017, per atom of Na8Al6Si6O24Cl2 (the values per formula unit divided by 46). The sample held 7.33 H2O per formula unit (12 wt%, by thermogravimetry), which adds an unknown part to the measured values: they are upper bounds of those of anhydrous sodalite, and a harmonic Cv above them is wrong. Measured by relaxation calorimetry from 1.9 to 303 K, with uncertainties of 2% below 10 K and 1% above (95% confidence). The harmonic Cv of Na4Si3Al3O12Cl_sg218_Sodalite.ncmat is below them at all temperatures: -39% at 10 K, -22% at 20 K, -13% at 100 K and -19% at 300 K. The VDOS curves calculated with OCLIMAX from phonondb of 2018 (grid from 4.5 meV) give a Cv above them from 4.2 to 31 K, by up to 23% at 8 K: too much weight at the lowest phonon energies. At low temperatures Cp - Cv is negligible. Above about 40 K the water, thermal expansion, anharmonicity and a broad transition of the sample from 188 to 303 K (peak at 229 K, not characterised) add more and more to the measured values, so the plot ends at 60 K."
 xmin = 2
@@ -30,7 +57,7 @@ gamma = [0, 0]
 
 [[plot]]
 kind = "entropy"
-title = "entropy"
+title = "entropy (hydrous synthetic sample)"
 cfg = [""]
 comment = "Entropy S(T) - S(0) from the measured heat capacity (smoothed values, uncertainties 2% below 10 K and 1% above) of synthetic Cl-sodalite (Na8.04Al6.06Si5.94O24Cl1.92, a = 8.8816 Aa) of Schliesser et al. 2017, per atom of Na8Al6Si6O24Cl2 (the values per formula unit divided by 46). The sample held 7.33 H2O per formula unit (12 wt%, by thermogravimetry), which adds an unknown part to the measured values: they are upper bounds of those of anhydrous sodalite. The harmonic entropy of Na4Si3Al3O12Cl_sg218_Sodalite.ncmat is below them: -50% at 10 K, -29% at 20 K and -15% at 298.15 K (measured 1012.3 J/(K mol) per formula unit). That of the VDOS curves calculated with OCLIMAX from phonondb of 2018 is above them from 8 to 50 K, by +14% at 10 K and +9.9% at 20 K."
 xmin = 2
@@ -45,9 +72,17 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Na"
 cfg = [""]
-comment = "Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K), and Hassan et al. 2004 (COD 9003318 and 9003323, 301 and 543 K): 0.0181, 0.0177, 0.0347 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0165, 0.0169, 0.0298 Aa^2 (-9%, -4%, -14%)."
+comment = "Ueq from single crystal neutron diffraction at 295 K, McMullan et al. 1996 (Table 3): 0.0208(6) Aa^2, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0166 Aa^2 (-20%). Ueq from single crystal X-ray diffraction at room temperature (not stated, taken as 293 K), Hassan and Grundy 1984 (Table 1): 0.0198 Aa^2 (-17%). Further Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K), and Hassan et al. 2004 (COD 9003318 and 9003323, 301 and 543 K): 0.0181, 0.0177, 0.0347 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0165, 0.0169, 0.0298 Aa^2 (-9%, -4%, -14%)."
 xmin = 5
 xmax = 1000
+
+[[plot.data]]
+literature = "mcmullan1996_sodalite_na"
+element = "Na"
+
+[[plot.data]]
+literature = "hassan1984_sodalite_na"
+element = "Na"
 
 [[plot.data]]
 literature = "antao2008_sodalite_na"
@@ -61,9 +96,17 @@ element = "Na"
 kind = "msd"
 title = "displacements of Al"
 cfg = [""]
-comment = "Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K): 0.0049 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0060 Aa^2 at 293 K (+22%). The values of Hassan et al. 2004 are left out: Al and Si have the same Uiso in each of its refinements (0.0051 Aa^2 at 301 K and 0.0090 Aa^2 at 543 K), as if constrained to be equal."
+comment = "Ueq from single crystal neutron diffraction at 295 K, McMullan et al. 1996 (Table 3): 0.0069(4) Aa^2, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0060 Aa^2 (-13%). Ueq from single crystal X-ray diffraction at room temperature (not stated, taken as 293 K), Hassan and Grundy 1984 (Table 1): 0.0081 Aa^2 (-26%). Further Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K): 0.0049 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0060 Aa^2 at 293 K (+22%). The values of Hassan et al. 2004 are left out: Al and Si have the same Uiso in each of its refinements (0.0051 Aa^2 at 301 K and 0.0090 Aa^2 at 543 K), as if constrained to be equal."
 xmin = 5
 xmax = 1000
+
+[[plot.data]]
+literature = "mcmullan1996_sodalite_al"
+element = "Al"
+
+[[plot.data]]
+literature = "hassan1984_sodalite_al"
+element = "Al"
 
 [[plot.data]]
 literature = "antao2008_sodalite_al"
@@ -73,9 +116,17 @@ element = "Al"
 kind = "msd"
 title = "displacements of Si"
 cfg = [""]
-comment = "Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K): 0.0048 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0055 Aa^2 at 293 K (+15%). The values of Hassan et al. 2004 are left out: Al and Si have the same Uiso in each of its refinements (0.0051 Aa^2 at 301 K and 0.0090 Aa^2 at 543 K), as if constrained to be equal."
+comment = "Ueq from single crystal neutron diffraction at 295 K, McMullan et al. 1996 (Table 3): 0.0065(3) Aa^2, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0056 Aa^2 (-14%). Ueq from single crystal X-ray diffraction at room temperature (not stated, taken as 293 K), Hassan and Grundy 1984 (Table 1): 0.0079 Aa^2 (-30%). Further Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K): 0.0048 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0055 Aa^2 at 293 K (+15%). The values of Hassan et al. 2004 are left out: Al and Si have the same Uiso in each of its refinements (0.0051 Aa^2 at 301 K and 0.0090 Aa^2 at 543 K), as if constrained to be equal."
 xmin = 5
 xmax = 1000
+
+[[plot.data]]
+literature = "mcmullan1996_sodalite_si"
+element = "Si"
+
+[[plot.data]]
+literature = "hassan1984_sodalite_si"
+element = "Si"
 
 [[plot.data]]
 literature = "antao2008_sodalite_si"
@@ -85,9 +136,17 @@ element = "Si"
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K): 0.0106 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0103 Aa^2 at 293 K (-3%). The Uiso of O of Hassan et al. 2004 at 301 K, 0.0024 Aa^2, is below the zero-point motion of O in the phonon spectrum (0.0036 Aa^2), so the values of O of that study are left out."
+comment = "Ueq from single crystal neutron diffraction at 295 K, McMullan et al. 1996 (Table 3): 0.0111(2) Aa^2, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0103 Aa^2 (-7%). Ueq from single crystal X-ray diffraction at room temperature (not stated, taken as 293 K), Hassan and Grundy 1984 (Table 1): 0.0122 Aa^2 (-16%). Further Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K): 0.0106 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0103 Aa^2 at 293 K (-3%). The Uiso of O of Hassan et al. 2004 at 301 K, 0.0024 Aa^2, is below the zero-point motion of O in the phonon spectrum (0.0036 Aa^2), so the values of O of that study are left out."
 xmin = 5
 xmax = 1000
+
+[[plot.data]]
+literature = "mcmullan1996_sodalite_o"
+element = "O"
+
+[[plot.data]]
+literature = "hassan1984_sodalite_o"
+element = "O"
 
 [[plot.data]]
 literature = "antao2008_sodalite_o"
@@ -97,9 +156,17 @@ element = "O"
 kind = "msd"
 title = "displacements of Cl"
 cfg = [""]
-comment = "Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K), and Hassan et al. 2004 (COD 9003318, 301 K, Cl is not in the entry at 543 K): 0.0247 and 0.0240 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0225 and 0.0231 Aa^2 (-9% and -4%)."
+comment = "Ueq from single crystal neutron diffraction at 295 K, McMullan et al. 1996 (Table 3): 0.0257(5) Aa^2, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0227 Aa^2 (-12%). Ueq from single crystal X-ray diffraction at room temperature (not stated, taken as 293 K), Hassan and Grundy 1984 (Table 1): 0.0249 Aa^2 (-9%). Further Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K), and Hassan et al. 2004 (COD 9003318, 301 K, Cl is not in the entry at 543 K): 0.0247 and 0.0240 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0225 and 0.0231 Aa^2 (-9% and -4%)."
 xmin = 5
 xmax = 1000
+
+[[plot.data]]
+literature = "mcmullan1996_sodalite_cl"
+element = "Cl"
+
+[[plot.data]]
+literature = "hassan1984_sodalite_cl"
+element = "Cl"
 
 [[plot.data]]
 literature = "antao2008_sodalite_cl"

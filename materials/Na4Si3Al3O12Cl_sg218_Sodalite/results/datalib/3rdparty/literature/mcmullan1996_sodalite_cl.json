@@ -1,0 +1,20 @@
+{
+ "id": "mcmullan1996_sodalite_cl",
+ "reference": {
+  "authors": ["R.K.McMullan", "S.Ghose", "N.Haga", "V.Schomaker"],
+  "title": "Sodalite, Na4Si3Al3O12Cl: structure and ionic mobility at high temperatures by neutron diffraction",
+  "publication": "Acta Crystallographica B 52 (1996) 616-627",
+  "year": 1996,
+  "doi": "10.1107/S0108768196004132"
+ },
+ "origin": "Mean squared displacement (Ueq, one third of the trace of U) of Cl in natural sodalite (Litchfield, Maine), from single crystal neutron diffraction at 295 K, Table 3 of the publication. The authors read some static disorder of Na and Cl from the temperature dependence.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [295.0],
+   "msd_AA2": [0.0257],
+   "msd_err_AA2": [0.0005]
+  }
+ ]
+}

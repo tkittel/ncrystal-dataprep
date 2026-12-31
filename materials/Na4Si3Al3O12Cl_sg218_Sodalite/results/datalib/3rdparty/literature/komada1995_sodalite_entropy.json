@@ -1,0 +1,19 @@
+{
+ "id": "komada1995_sodalite_entropy",
+ "reference": {
+  "authors": ["N.Komada", "E.F.Westrum", "B.S.Hemingway", "M.Yu.Zolotov", "Y.V.Semenov", "I.L.Khodakovsky", "L.M.Anovitz"],
+  "title": "Thermodynamic properties of sodalite at temperatures from 15 K to 1000 K",
+  "publication": "The Journal of Chemical Thermodynamics 27 (1995) 1119-1132",
+  "year": 1995,
+  "doi": "10.1006/jcht.1995.0116"
+ },
+ "origin": "Entropy S(T) - S(0) of natural sodalite from Mont Saint-Hilaire per mol of Na7.99K0.01Al6.00Si5.96Fe0.04O23.98Cl1.96(SO4)0.02 (M = 970.67 g/mol, 46 atoms), with NaCl(aq) fluid inclusions (about 1e-3 by volume) and acmite (3e-3). Smoothed values from the measured heat capacity with the contribution of the inclusions subtracted, from 15 to 1000 K, Table 5 of the publication (S/R times R = 8.31451 J/(K mol)).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 298.15, 300.0, 320.0, 350.0, 400.0, 450.0, 500.0, 550.0, 600.0, 650.0, 700.0, 750.0, 800.0, 850.0, 900.0, 950.0, 1000.0],
+   "s_J_per_K_mol": [1.5798, 4.0741, 8.4808, 14.966, 33.424, 57.786, 86.305, 117.65, 150.83, 185.08, 220.0, 290.09, 359.52, 427.7, 494.21, 558.74, 621.18, 681.62, 740.24, 797.11, 847.25, 852.24, 905.45, 982.78, 1103.3, 1214.7, 1317.8, 1414.3, 1504.1, 1588.9, 1669.6, 1745.2, 1817.6, 1886.6, 1953.9, 2017.1, 2078.6]
+  }
+ ]
+}
