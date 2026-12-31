@@ -29,6 +29,18 @@
   measured phonon dispersion: neither is better than the curve, which they
   confirm (see Dynamics). None is proposed: `results/` keeps the curve of
   NCrystal 4.4.6. The question of a new VDOS stays in `open.json`.
+- Phonon spectra of 57Fe measured by nuclear resonant inelastic X-ray
+  scattering from 30 to 1180K (Mauger et al. 2014, entropies and force
+  constants tabulated in the Supplemental Material): the force constants
+  fitted at 30 to 130K give 2 to 10% above Desai at 40 to 60K, those at 298
+  to 300K 9 to 17% (the curve 14 to 18%). So the phonons are stiffer at low
+  temperatures, which explains part of the excess only. A third candidate
+  from the fit at 30K (`output/Fe_sg229_Iron-alpha_mauger30K.ncmat`, extra
+  data file on the validation page) is 2 to 6% above at 40 to 60K but 10 to
+  13% below at 15 to 30K, with a Debye temperature at 0K of 500K: not
+  proposed. Their entropies from 510 to 1180K imply phonon energies 3 to 23%
+  below those of the curve (msd 19% larger at 773K, 33% at 1000K), now in
+  the header.
 
 ## Review of the existing file
 
@@ -88,11 +100,26 @@ ENDF/B-VIII without a reference, the "five decimals" comment.
   branches of both sets of force constants confirm (within 0.9 to 2.6% rms
   per branch). Probably the data of B. N. Brockhouse, H. E. Abou-Helal and
   E. D. Hallman, Solid State Commun. 5 (1967) 211 (not open).
+- L. Mauger, M. S. Lucas, J. A. Munoz, S. J. Tracy, M. Kresch, Y. Xiao,
+  P. Chow and B. Fultz, "Nonharmonic phonons in alpha-iron at high
+  temperatures", Phys. Rev. B 90 (2014) 064303,
+  https://doi.org/10.1103/PhysRevB.90.064303: phonon spectra of a 25 um
+  foil of 95% 57Fe by nuclear resonant inelastic X-ray scattering (2.3 meV
+  resolution, the spectra below 4 meV extrapolated where the elastic peak
+  was removed, temperatures within +-20K, p. 2), 30 to 1180K, in figures
+  only. Its Supplemental Material tabulates the vibrational entropy of each
+  spectrum (Table I, p. 1) and the force constants fitted to it: first and
+  second neighbours with the third to fifth fixed to those of Minkiewicz et
+  al. (Table II, p. 2, the fits of the paper), or the first four neighbours
+  (Table III, p. 3), 38 temperatures (the text says 39), two rows at 300K,
+  no errors. Transcribed into `input/mauger2014_table*.csv` (rows checked
+  against the page). The caption of Table II gives the fixed 4XZ as 0.0007
+  N/m, Dornes et al. 2019 0.007 N/m for the same constant of Minkiewicz et
+  al. (no effect at this size).
 - Other force constants of alpha-iron, not used: Klotz and Braden, Phys.
-  Rev. Lett. 85 (2000) 3209 (not open), Mauger et al., Phys. Rev. B 90
-  (2014) 064303 (open, constants only in a figure), J. Neuhaus et al., Phys.
-  Rev. B 89 (2014) 184302 (open, from 773K up). No force constants at low
-  temperature were found.
+  Rev. Lett. 85 (2000) 3209 (not open), J. Neuhaus et al., Phys. Rev. B 89
+  (2014) 184302 (open, from 773K up). No phonon dispersion measured at low
+  temperature was found.
 - T. S. Toellner, M. Y. Hu, W. Sturhahn, K. Quast and E. E. Alp, Appl.
   Phys. Lett. 71 (1997) 2112, https://doi.org/10.1063/1.120448 (title and
   authors checked with Crossref).
@@ -189,6 +216,85 @@ Decision: neither candidate agrees with the measurements better than the
 curve, and the one of Minkiewicz et al. essentially is the curve, so the
 curve is kept (as the process asks, to avoid churn), with both candidates
 shown on the validation page as extra data files.
+
+### Phonon spectra of Mauger et al. 2014
+
+The energies of the spectra of Mauger et al. are those of 57Fe: with the
+same force constants, those of natural iron are higher by the square root
+of the mass ratio, 0.95 m(57Fe) + 0.05 m(Fe) against m(Fe) (0.9%). The
+entropies of Table I are compared with the curves with their energies so
+lowered, the force constants of Tables II and III are used with the mass of
+natural iron.
+
+Entropy of the curves against that of the measured spectra (S/S-1, and
+for 298K and above the change of the phonon energies it implies,
+negative: the measured ones are lower):
+
+| T [K] | 30 | 50 | 130 | 298 | 299 | 300 | 300 | 510 | 773 | 1000 | 1180 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| NCrystal 4.4.6, S | +19.1% | +6.3% | +2.0% | -0.4% | -1.1% | -1.2% | -0.5% | -2.9% | -4.3% | -6.2% | -8.9% |
+| NCrystal 4.4.6, energies | | | | -0.4% | -1.1% | -1.3% | -0.5% | -4.6% | -8.8% | -14.4% | -23.0% |
+| Minkiewicz et al., S | +17.1% | +6.3% | +2.2% | -0.2% | -0.9% | -1.1% | -0.3% | -2.8% | -4.2% | -6.1% | -8.8% |
+| Abou-Helal, S | +9.7% | +4.0% | +2.3% | -0.1% | -0.8% | -1.0% | -0.2% | -2.7% | -4.2% | -6.1% | -8.8% |
+
+S at 30K is printed with two digits (0.020 k_B), and a temperature 20K off
+changes it by a factor of 3, so the rows at 30 and 50K weigh little. The
+curve has 2.0% too much entropy at 130K, and the entropy of Desai implies
+1.7% higher phonon energies at 100 to 200K: both say the curve is too soft
+when cold. At 298 to 300K the four spectra are within 0.4 to 1.2% of the
+curve (spread 1.4%). From 510K on the measured spectra soften far beyond
+the harmonic curve, most at and above the Curie point (1042K). With the
+energies of the curve scaled as the entropy implies (`compare.scaled_msd`)
+the msd is 10% larger at 510K, 19% at 773K, 33% at 1000K and 58% at 1180K.
+The file is harmonic, so this is stated in its header.
+
+Fits of Table II (first and second neighbours) and Table III (first four
+neighbours) up to 300K: Cv against Desai less gamma T and Cp - Cv, Debye
+temperature at 0K, entropy of the fit (mass of 57Fe) against that of the
+measured spectrum, msd at 293.15K, mean energy, and the branches against
+the 56 phonons of Abou-Helal (room temperature):
+
+| Table | T [K] | Cv/Cv-1, 40 to 60K | 20K | 100K | theta(0) | S/S-1 | msd 293K [Aa^2] | mean energy [meV] | branches rms (mean) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| II | 30 | +2.4 to +6.4% | -11.6% | -1.6% | 496K | +0.0% | 0.00395 | 28.05 | 4.3% (+3.9%) |
+| II | 50 | +6.7 to +10.0% | -7.0% | -0.4% | 479K | -2.9% | 0.00405 | 27.82 | 3.3% (+2.9%) |
+| II | 130 | +6.0 to +9.6% | -8.0% | -0.4% | 481K | -2.2% | 0.00403 | 27.82 | 3.4% (+2.9%) |
+| II | 298 | +9.1 to +12.4% | -5.3% | +0.7% | 479K | -1.7% | 0.00410 | 27.57 | 3.0% (+1.9%) |
+| II | 299 | +12.2 to +15.8% | -0.8% | +1.9% | 460K | -1.5% | 0.00420 | 27.32 | 2.3% (+0.9%) |
+| II | 300 | +11.0 to +14.2% | -3.4% | +1.4% | 490K | -2.1% | 0.00415 | 27.43 | 3.1% (+1.3%) |
+| II | 300 | +13.4 to +17.1% | +0.4% | +2.6% | 456K | -0.5% | 0.00423 | 27.18 | 1.8% (+0.5%) |
+| III | 30 | -0.4 to +4.7% | -18.3% | -1.8% | 540K | -6.6% | 0.00387 | 28.11 | 5.0% (+4.1%) |
+| III | 50 | +4.6 to +8.8% | -13.0% | -0.5% | 498K | -5.4% | 0.00398 | 27.83 | 3.7% (+3.2%) |
+| III | 130 | +7.0 to +10.3% | -5.5% | -0.1% | 491K | -1.8% | 0.00407 | 27.76 | 3.4% (+2.5%) |
+| III | 298 to 300 | +9.4 to +17.4% | -5.3 to +3.2% | +0.9 to +2.7% | 458 to 486K | -1.6 to -1.2% | 0.00411 to 0.00427 | 27.16 to 27.55 | 2.5 to 3.9% |
+
+The four fits at room temperature scatter by 4 to 5% in Cv at 40 to 60K
+and by 34K in the Debye temperature at 0K, a guide to the uncertainty of
+fits to a spectrum of 2.3 meV resolution. Their mean is close to the curve
+(Cv +9 to +17% at 40 to 60K, branches 0.5 to 1.9% above the measured
+phonons). The fits at 30 to 130K are stiffer (mean energies 27.8 to 28.1
+meV against 27.2 to 27.6), and bring the excess at 40 to 60K down to 2 to
+10% (-0.4 to +4.7% for Table III at 30K), but not to zero, while their Cv
+falls 5.5 to 18% below Desai at 20K and their Debye temperatures at
+0K (479 to 540K) are far above 465(3)K. The low energies are the least
+reliable part of these fits (extrapolated below 4 meV), so they test the
+curve at 40 to 100K, not below. The fits do not reproduce the entropy of
+their own spectra exactly (0 to 6.6% low).
+
+Candidate `output/Fe_sg229_Iron-alpha_mauger30K.ncmat` from the fit at 30K
+(Table II), on a 128^3 mesh: Debye temperature at 0K 500K, Cv against Desai
+-10.4 to -13.3% at 15 to 30K (uncertainty 2.0 to 4.1%), +2.4 to +6.4% at 40
+to 60K, -1.6 to +0.5% at 70 to 100K, entropy -14.2% (20K), -1.8% (50K),
++0.2% (100K), -1.3% (200K) against Desai less gamma T (uncertainty 10, 2.6,
+1.9, 1.7%). Its entropy fits Desai from 50 to 200K, the curve's is 2.8 to
+12% too high there, but its Cv is outside the uncertainties below 60K on
+both sides, and its msd at 293K is 10.6% below Butt et al. (3.7 standard
+deviations). It is shown as an extra data file, not proposed.
+
+Decision: the curve is kept. No candidate agrees with Desai within its
+uncertainty at 15 to 100K. The NRIXS data show that iron stiffens on
+cooling, so a curve for room temperature can not fit both ends, and the
+curve fits where iron is used.
 
 ![msd](results/plots/msd.svg)
 
@@ -299,21 +405,28 @@ al. 2023, the resonances from 174 eV), heat capacity and entropy (Desai
 Sears and Shelley), phonon dispersion (Abou-Helal 1967 at room
 temperature, all 56 points, with the branches of the force constants of
 Minkiewicz et al. and, on request, of Abou-Helal), and the two candidates
-from force constants as extra data files. Missing: a measured phonon
-spectrum (Mauger et al., Phys. Rev. B 90 (2014) 064303,
-https://doi.org/10.1103/PhysRevB.90.064303, measured it from 300 to 1500K,
-only in figures), and phonon dispersion at low temperature (none found).
+from force constants as extra data files. The candidate from the force constants of Mauger et al. 2014 at
+30K is a third extra data file. Missing: a measured phonon spectrum (Mauger
+et al. 2014 measured that of 57Fe from 30 to 1180K, only in figures, and
+another isotope), their entropies (57Fe, in the README only), and phonon
+dispersion at low temperature (none found).
 
 ## Open issues
 
 - The VDOS curve has too many phonons below about 20 meV for low
   temperatures: its heat capacity is up to 18% above the recommended Cp at
   40 to 60K, as are those of the force constants of Minkiewicz et al. and
-  of Abou-Helal (room temperature). No force constants or phonons of iron
-  measured at low temperature were found. Bendick and Pepperhoff 1982,
+  of Abou-Helal (room temperature). The force constants that Mauger et al.
+  2014 fitted to phonon spectra measured at 30 to 130K remove part of it
+  (2 to 10% left), and fail below 30K. Bendick and Pepperhoff 1982,
   listed by Desai 1986 as deviating below 80K, has no measurements below
   320K (its low temperature values are a Debye model of 430K). Stated in
   the header, question in `open.json`.
+- The file is harmonic: the measured spectra soften by 3 to 23% from 510 to
+  1180K (Mauger et al. 2014), so its msd is too small at high temperatures
+  (19% at 773K, 33% at 1000K). Stated in the header. A curve for high
+  temperatures would need temperature dependent VDOS, which NCMAT does not
+  have.
 
 - Magnetic scattering is not modelled (Bragg 8% at (110), the excess below
   the cut-off at high temperature). A feature request for NCrystal rather

@@ -60,12 +60,19 @@ NCMAT v8
 # for low temperatures. The spectra of the force constants fitted to the phonons
 # measured at room temperature by Minkiewicz et al. (as quoted in [6]) and by
 # Abou-Helal [7] give the same excess, within 0.6% and 0.9% at 40 to 60K, so it
-# does not come from the digitisation: either the phonons are stiffer at low
-# temperatures, or the recommended Cp is too low there ([4] lists measurements
-# deviating from it by up to 30% below 80K). Its Debye temperature at 0K is 458K
-# (465(3)K [4], and 466K from the force constants of Minkiewicz et al.). The
-# entropy [4] less the electronic part implies phonon energies 1.7 to 1.9%
-# higher than those of the curve at 100 to 200K, and 0.9% higher at 298K.
+# does not come from the digitisation. The force constants fitted to the phonon
+# spectra measured by nuclear resonant scattering at 30 to 130K [9] give an
+# excess of 2 to 10% at 40 to 60K, those at 298 to 300K of 9 to 17%: the phonons
+# are stiffer at low temperatures, which explains part of the excess only. Its
+# Debye temperature at 0K is 458K (465(3)K [4], and 466K from the force
+# constants of Minkiewicz et al.). The entropy [4] less the electronic part
+# implies phonon energies 1.7 to 1.9% higher than those of the curve at 100 to
+# 200K, and 0.9% higher at 298K.
+#
+# The entropies of the phonon spectra measured from 510 to 1180K [9] imply
+# phonon energies 3 to 23% below those of the curve, which is harmonic: with its
+# energies so scaled, the mean squared displacement is 19% larger at 773K and
+# 33% at 1000K.
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #
@@ -93,6 +100,10 @@ NCMAT v8
 #  [8]: C. G. Shull, "Recent magnetic structure studies by neutron
 #       diffraction", J. Phys. Radium 20 (1959) 169,
 #       https://doi.org/10.1051/jphysrad:01959002002-3016900
+#  [9]: L. Mauger, M. S. Lucas, J. A. Munoz, S. J. Tracy, M. Kresch, Y. Xiao,
+#       P. Chow and B. Fultz, "Nonharmonic phonons in alpha-iron at high
+#       temperatures", Phys. Rev. B 90 (2014) 064303,
+#       https://doi.org/10.1103/PhysRevB.90.064303 (Supplemental Material)
 #
 @CELL
   #a0=1.602e-8*T**2+2.059e-5*T+2.860 at T=300 (to four decimals),

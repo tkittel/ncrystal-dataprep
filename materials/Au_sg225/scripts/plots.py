@@ -26,14 +26,18 @@
 # Plots for the README: Bragg cross sections of the structures compared, the
 # VDOS curve (with the phonons of the Materials Project), the msd against the
 # measured Debye-Waller factor, heat capacity and entropy against the
-# assessment of Arblaster 2016, and total cross sections against EXFOR. Also
-# the files for ncrystal-datalib: validation plots and data from
-# publications.
+# assessment of Arblaster 2016, the phonon branches of the force constants
+# of Lynn et al. 1973 against their measured phonons, and total cross
+# sections against EXFOR. Also the files for ncrystal-datalib: validation
+# plots and data from publications.
+
+import csv
+import functools
 
 import NCrystal as NC
 import numpy as np
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import bvk, compare, matutils, plots
 
 fn = 'Au_sg225.ncmat'
 el = 'Au'
@@ -76,6 +80,194 @@ exfor_extra = [ '21178004', '40109005', '11762005', '11198003', '20105007',
 
 def data_file():
     return matutils.subdir( 'results' ) / fn
+
+mass = NC.atomDB( el ).averageMassAMU()
+THZ = 4.135667696 # meV per THz
+
+# Table III of Lynn et al. 1973: neighbour n (units a/2), and the component
+# of each constant in the matrix ((alpha1, beta3, beta2), (beta3, alpha2,
+# beta1), (beta2, beta1, alpha3)). For neighbour 1 alpha2 is printed for the
+# zz element (xx = yy by symmetry). Constants in 10^3 dyn/cm = N/m.
+neighbour = { '1' : ( 1, 1, 0 ), '2' : ( 2, 0, 0 ), '3' : ( 2, 1, 1 ),
+              '4' : ( 2, 2, 0 ), '5' : ( 3, 1, 0 ) }
+component = { 'alpha1' : 'xx', 'alpha2' : 'yy', 'alpha3' : 'zz',
+              'beta1' : 'yz', 'beta2' : 'xz', 'beta3' : 'xy' }
+lbl_m1 = compare.candidate( 'force constants M1 of Lynn et al. 1973 (296K),'
+                            ' calculated here' )
+lbl_m2 = compare.candidate( 'force constants M2 of Lynn et al. 1973 (296K),'
+                            ' calculated here' )
+
+def table( name ):
+    # Rows of a CSV table in input/ (comment lines skipped), as dicts.
+    lines = ( matutils.subdir( 'input' ) / name ).read_text().splitlines()
+    return list( csv.DictReader( r for r in lines
+                                 if not r.startswith( '#' ) ) )
+
+def shells( key ):
+    # Force constant matrices (N/m) of model M1 or M2 of Table III, as
+    # springs (the sign of the table, checked by the branches against the
+    # measured phonons). All printed constants are used.
+    c = {}
+    for r in table( 'lynn1973_table3.csv' ):
+        if r[key] == '':
+            continue
+        k = component[r['constant']]
+        if r['neighbour'] == '1' and r['constant'] == 'alpha2':
+            k = 'zz'
+        c.setdefault( r['neighbour'], {} )[k] = float( r[key] )
+    return [ bvk.shell( neighbour[n], **v ) for n, v in c.items() ]
+
+@functools.cache
+def model_curve( key ):
+    # VDOS of a model (jittered 128^3 mesh, bins of Emax/200) as a full
+    # curve, and its msd at 293.15K.
+    Ew = bvk.mesh_energies( shells( key ), mass, 'fcc', 128, 16, 4 )
+    E, g = bvk.curve( Ew )
+    return compare.full_curve( ( E[0], E[-1] ), g ), bvk.msd( Ew, mass,
+                                                              293.15 )
+
+# Directions of the dispersion: start, direction (units 2pi/a), end of x,
+# and branches with their polarisation (a vector, or the lower or upper of
+# the two branches mixing x and y along X-W-X).
+directions = {
+    'Gamma-X' : ( ( 0, 0, 0 ), ( 1, 0, 0 ), 1.0,
+                  ( ( 'L', ( 1, 0, 0 ) ), ( 'T', ( 0, 1, 0 ) ) ) ),
+    'Gamma-K-X' : ( ( 0, 0, 0 ), ( 1, 1, 0 ), 1.0,
+                    ( ( 'L', ( 1, 1, 0 ) ), ( 'T1', ( 1, -1, 0 ) ),
+                      ( 'T2', ( 0, 0, 1 ) ) ) ),
+    'Gamma-L' : ( ( 0, 0, 0 ), ( 1, 1, 1 ), 0.5,
+                  ( ( 'L', ( 1, 1, 1 ) ), ( 'T', ( 1, -1, 0 ) ) ) ),
+    'X-W-X' : ( ( 1, 0, 0 ), ( 0, 1, 0 ), 1.0,
+                ( ( 'Lambda', 'lower' ), ( 'Pi', 'upper' ),
+                  ( 'T001', ( 0, 0, 1 ) ) ) ) }
+# Directions of Table I. [10z] of Lynn et al. is (1,x,0) here: pi the upper
+# and Lambda the lower branch mixing x and y.
+lynn_dirs = { '[00z]' : 'Gamma-X', '[zz0]' : 'Gamma-K-X',
+              '[zzz]' : 'Gamma-L', '[10z]' : 'X-W-X' }
+
+def branches( shells, name, x ):
+    # Frequencies (THz) of the branches of force constants along a direction
+    # at x: {label: array}.
+    q0, v, _, pol = directions[name]
+    rs, phis = bvk.neighbours( shells )
+    q = np.asarray( q0, dtype = float ) + np.outer( x, v )
+    w = 1.0 - np.cos( np.pi * q @ rs.T )
+    D = np.einsum( 'qn,nij->qij', w, phis ) / ( mass * bvk.AMU )
+    blk = np.linalg.eigvalsh( D[:, :2, :2] )
+    res = {}
+    for lbl, p in pol:
+        if isinstance( p, str ):
+            lam = blk[:, int( p == 'upper' )]
+        else:
+            e = np.array( p, dtype = float ) / np.linalg.norm( p )
+            De = D @ e
+            lam = De @ e
+            assert np.allclose( De, np.outer( lam, e ),
+                                atol = 1e-9 * abs( D ).max() )
+        res[lbl] = bvk.HBAR * np.sqrt( np.clip( lam, 0, None ) ) / bvk.MEV / THZ
+    return res
+
+def lynn():
+    # Phonons of Table I: {(direction, branch): (x, nu, err)} (THz).
+    res = {}
+    for r in table( 'lynn1973_table1.csv' ):
+        b = r['branch']
+        i = b.index( '[' )
+        k = ( lynn_dirs[b[i:]], { 'pi' : 'Pi' }.get( b[:i], b[:i] ) )
+        res.setdefault( k, [] ).append(
+            [ float( r[c] ) for c in ( 'zeta', 'nu', 'err' ) ] )
+    return { k : tuple( np.array( v ).T ) for k, v in res.items() }
+
+def dispersion_numbers():
+    # calculated/measured-1 of M1 and M2 against Table I: rms, mean, chi^2
+    # per point with the printed errors, and the rms per branch (all
+    # points, and from x=0.15, where the resolution matters less).
+    for key in ( 'M1', 'M2' ):
+        sh = shells( key )
+        r, chi, hi = {}, [], []
+        for k, ( x, y, dy ) in lynn().items():
+            c = branches( sh, k[0], x )[k[1]]
+            r[k] = c / y - 1
+            chi.append( ( c - y ) / dy )
+            hi.append( r[k][x >= 0.15] )
+        a, chi, hi = ( np.concatenate( v ) for v in ( list( r.values() ),
+                                                      chi, hi ) )
+        print( f'{key} against Table I: rms {np.sqrt( ( a**2 ).mean() ):.1%}'
+               f' mean {a.mean():+.1%} ({len( a )} points), chi^2 per point'
+               f' {( chi**2 ).mean():.2f}, rms from x=0.15'
+               f' {np.sqrt( ( hi**2 ).mean() ):.1%} ({len( hi )} points);',
+               ' '.join( f'{k[0]} {k[1]} {np.sqrt( ( v**2 ).mean() ):.1%}'
+                         for k, v in r.items() ) )
+
+def plot_dispersion( plt ):
+    # Branches of M1 and M2 against the phonons of Table I.
+    lbls = [ lbl_m1, lbl_m2 ]
+    fig, axs = plt.subplots( 1, 4, figsize = ( 8.4, 4.2 ), sharey = True,
+                             layout = 'constrained',
+                             width_ratios = ( 1.0, 1.0, 0.6, 1.0 ) )
+    data = lynn()
+    for ax, ( name, ( _, _, xmax, _ ) ) in zip( axs, directions.items(),
+                                                strict = True ):
+        x = np.linspace( 0, xmax, 201 )
+        for ( lbl, key ), st in zip( ( ( lbl_m1, 'M1' ), ( lbl_m2, 'M2' ) ),
+                                     compare.styles( lbls ), strict = True ):
+            for i, y in enumerate( branches( shells( key ), name,
+                                             x ).values() ):
+                ax.plot( x, y, label = lbl if i == 0 else None, **st )
+        first = True
+        for ( n, _ ), ( xm, y, dy ) in data.items():
+            if n == name:
+                ax.errorbar( xm, y, dy, fmt = 'o', ms = 2.5, color = 'k',
+                             mfc = 'none', mew = 0.7, elinewidth = 0.6,
+                             label = compare.measured( 'Lynn et al. 1973,'
+                                                       ' 296 K' )
+                             if first else None )
+                first = False
+        ax.set_title( name, loc = 'left', fontsize = 9 )
+        ax.set_xlim( 0, xmax )
+        ax.set_xlabel( 'x' )
+    axs[0].set_ylabel( 'Phonon frequency [THz]' )
+    axs[0].set_ylim( 0, 5 )
+    fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower '
+                'center', ncols = 2, frameon = False, fontsize = 7 )
+    plots.save( fig, 'dispersion.svg' )
+
+def spectrum_numbers():
+    # The curve of the file against the spectra of M1 and M2: entropy, Debye
+    # temperature at 0K, mean energy, msd at 293.15K, and the heat capacity
+    # and entropy of each against Arblaster less gamma T.
+    T = np.asarray( arb_T, dtype = float )
+    g = arblaster['gamma'] * T
+    cvm, sm = np.asarray( arb_cp ) - g, np.asarray( arb_S ) - g
+    c0 = compare.full_vdos( data_file() )
+    m0 = NC.createInfo( f'{data_file()};temp=293.15K' ).atominfos[0].msd
+    for lbl, ( c, msd ) in ( ( label(), ( c0, m0 ) ),
+                             ( lbl_m1, model_curve( 'M1' ) ),
+                             ( lbl_m2, model_curve( 'M2' ) ) ):
+        E, gg = c
+        dm = msd / ( butt[0] / ( 8 * np.pi**2 ) ) - 1
+        print( f'{lbl}: Debye temperature at 0K {compare.theta0( *c ):.1f}K,'
+               f' mean energy {1e3 * np.trapezoid( E * gg, E ):.2f} meV,'
+               f' cut-off {1e3 * E[gg > 0][-1]:.2f} meV, msd at 293.15K'
+               f' {msd:.5f} Aa^2 ({dm:+.1%} against Butt et al.)' )
+        sel = [ i for i, t in enumerate( T )
+                if t in ( 5, 10, 15, 20, 30, 50, 100, 200, 298.15 ) ]
+        print( '  Cv/(Cp - gamma T) - 1:', ', '.join(
+            f'{T[i]:g}K {compare.cv( *c, T[i] ) / cvm[i] - 1:+.1%}'
+            for i in sel ) )
+        de = [ ( compare.entropy( *c, T[i] ) - sm[i] ) / ( 3 * compare.R )
+               for i in sel ]
+        print( '  phonon energies from the entropy (positive: measured'
+               ' higher):', ', '.join(
+                   f'{T[i]:g}K {x:+.1%}' for i, x in zip( sel, de,
+                                                          strict = True )
+                   if T[i] >= 10 ) )
+        if lbl != label():
+            ts = ( 5, 10, 20, 50, 100, 298.15 )
+            r = [ compare.entropy( *c0, t ) / compare.entropy( *c, t ) - 1
+                  for t in ts ]
+            print( '  entropy of the file against it:', ', '.join(
+                f'{t:g}K {x:+.2%}' for t, x in zip( ts, r, strict = True ) ) )
 
 def label():
     return compare.old( 'Table 4 of Landolt-Boernstein (Lynn et al. 1973), '
@@ -212,8 +404,9 @@ def plot_xs_exfor( plt ):
     plots.save( fig, 'xs_exfor.svg' )
 
 validation = """
-# Validation of Au_sg225.ncmat against measured total cross sections and
-# Debye-Waller factor, and assessed heat capacities and entropies.
+# Validation of Au_sg225.ncmat against measured total cross sections,
+# Debye-Waller factor and phonon dispersion, and assessed heat capacities
+# and entropies.
 
 [[plot]]
 kind = "total_xs"
@@ -279,6 +472,44 @@ xmax = 1337
 [[plot.data]]
 literature = "butt1988_au"
 element = "Au"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L", "X-W-X"]
+direction_vectors = { "Gamma-X" = [1, 0, 0], "Gamma-K-X" = [1, 1, 0], \
+"Gamma-L" = [1, 1, 1] }
+comment = "Measured by Lynn et al. 1973 at 296 K (triple axis), against the \
+branches of their force constants: the fourth neighbour general model M1 \
+(within 3.0% rms, 1.6% from x = 0.15, where the resolution matters less, \
+and within the printed errors) and the fifth neighbour mixed model M2 (on \
+request, 3.3% rms). The curve of Au_sg225.ncmat is the spectrum of M1 above \
+3.1 meV (entropy within 0.2% from 50 to 298 K), extended as E^2 below."
+
+[[plot.data]]
+literature = "lynn1973_au"
+
+[[plot.data]]
+literature = "lynn1973_au_m1"
+line = true
+line_reason = "Each branch is computed from the force constants at steps \
+of 0.01 in x, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation where \
+symmetry fixes it (checked as eigenvectors of the dynamical matrix): L \
+along the wave vector, T across it (two equal branches along Gamma-X and \
+Gamma-L), T1 along [1,-1,0] and T2 along [0,0,1] for Gamma-K-X. Along X-W-X \
+(1,x,0) the branch polarised along [0,0,1] is T001, and the other two mix \
+[1,0,0] and [0,1,0]: Lambda the lower and Pi the upper, the labels of Lynn \
+et al. matched by the energies (within 0.5% rms)."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "lynn1973_au_m2"
+line = true
+line_reason = "Each branch is computed from the force constants at steps \
+of 0.01 in x, smooth by construction."
+branch_reason = "As for M1."
+extra = true
 """
 
 def ref( authors, title, publication, year, doi = None, url = None ):
@@ -323,6 +554,42 @@ def datalib():
         'debye_waller_b', [ { 'temperatures_K' : [ 293.0 ],
                               'b_AA2' : [ butt[0] ],
                               'b_err_AA2' : [ butt[1] ] } ] )
+    export_dispersion()
+
+def export_dispersion():
+    # Phonons of Table I of Lynn et al. and the branches of M1 and M2.
+    lref = ref( [ 'J.W.Lynn', 'H.G.Smith', 'R.M.Nicklow' ], 'Lattice'
+                ' dynamics of gold', 'Physical Review B 8 (1973) 3493-3499',
+                1973, '10.1103/PhysRevB.8.3493' )
+    compare.export_literature(
+        'lynn1973_au', lref, 'Phonon frequencies of gold at 296 K measured'
+        ' by inelastic neutron scattering (triple axis), Table I of the'
+        ' publication, with the errors printed (from the reproducibility,'
+        ' no more than one standard deviation, no resolution corrections),'
+        ' along [0,0,z] (Gamma-X), [z,z,0] (Gamma-K-X), [z,z,z] (Gamma-L)'
+        ' and [1,0,z] (X-W-X), z in units of 2 pi/a.', 'dispersion',
+        [ { 'temperature_K' : 296.0, 'direction' : n, 'branch' : b,
+            'xi' : x.tolist(), 'frequency_THz' : y.tolist(),
+            'frequency_err_THz' : dy.tolist() }
+          for ( n, b ), ( x, y, dy ) in lynn().items() ] )
+    for key, what in ( ( 'M1', 'fourth neighbour general model M1' ),
+                       ( 'M2', 'fifth neighbour mixed axially symmetric'
+                         ' model M2' ) ):
+        series = []
+        for name, ( _, _, xmax, _ ) in directions.items():
+            x = np.round( np.arange( round( 100 * xmax ) + 1 ) / 100, 2 )
+            br = branches( shells( key ), name, x )
+            series += [ { 'temperature_K' : 296.0, 'direction' : name,
+                          'branch' : lbl, 'xi' : [ float( v ) for v in x ],
+                          'frequency_THz' : [ float( f'{v:.4g}' )
+                                              for v in y ] }
+                        for lbl, y in br.items() ]
+        compare.export_literature(
+            f'lynn1973_au_{key.lower()}', lref, 'Phonon branches of gold'
+            f' calculated from the force constants of the {what} (Table III'
+            ' of the publication) fitted to the phonons measured at 296 K,'
+            ' along Gamma-X, Gamma-K-X, Gamma-L and X-W-X, at steps of 0.01'
+            ' in x.', 'dispersion', series, calculated = True )
 
 def summary():
     for t in ( 293.15, 100, 20 ):
@@ -340,6 +607,9 @@ def main():
     plot_vdos( plt )
     plot_msd( plt )
     plot_thermo()
+    plot_dispersion( plt )
+    dispersion_numbers()
+    spectrum_numbers()
     plot_xs_exfor( plt )
     datalib()
     summary()

@@ -36,7 +36,7 @@ import csv
 import NCrystal as NC
 import numpy as np
 import produce
-from produce import fn_abou, fn_mink, mass
+from produce import fn_abou, fn_maug, fn_mink, key_maug, mass
 
 from ncdataprep import bvk, compare, matutils, plots
 
@@ -50,6 +50,7 @@ lbl_mink = compare.candidate( 'force constants of Minkiewicz et al. 1967 as'
                               ' temperature)' )
 lbl_abou = compare.candidate( 'force constants of Abou-Helal 1967 (room'
                               ' temperature)' )
+lbl_maug = compare.candidate( 'force constants of Mauger et al. 2014 (30 K)' )
 THZ = 4.135667696 # meV per THz
 thesis_url = ( 'https://macsphere.mcmaster.ca/bitstream/11375/13146/1/'
                'fulltext.pdf' )
@@ -141,7 +142,8 @@ def files():
     # first.
     out = matutils.subdir( 'output' )
     return ( ( lbl_old, matutils.subdir( 'input' ) / fn ),
-             ( lbl_mink, out / fn_mink ), ( lbl_abou, out / fn_abou ) )
+             ( lbl_mink, out / fn_mink ), ( lbl_abou, out / fn_abou ),
+             ( lbl_maug, out / fn_maug ) )
 
 def styled():
     return zip( files(), compare.styles( [ lb for lb, _ in files() ] ),
@@ -232,6 +234,75 @@ def lattice( T, cp ):
 def cv_of( E, g, T ):
     return np.array( [ compare.cv( E, g, t ) for t in np.atleast_1d( T ) ] )
 
+# Mauger et al. 2014 measured a foil of 95% 57Fe: its phonon energies are
+# those of natural iron times m57 (same force constants).
+m57 = np.sqrt( mass / ( 0.95 * NC.atomDB( 'Fe57' ).averageMassAMU()
+                        + 0.05 * mass ) )
+
+def mauger_s():
+    # T (K) and vibrational entropy (J/(K mol)) of the phonon spectra of
+    # Mauger et al. (Table I of the Supplemental Material).
+    r = table( 'mauger2014_table1.csv' )
+    return ( np.array( [ float( x['T_K'] ) for x in r ] ),
+             compare.R * np.array( [ float( x['S_vib_kB'] ) for x in r ] ) )
+
+def mauger_numbers():
+    # The curves against the entropies of Mauger et al. (energies of 57Fe),
+    # and the fits of Tables II and III up to 300K: Cv against the lattice
+    # part of Desai, Debye temperature at 0K, their entropy (57Fe) against
+    # that of the measured spectrum, msd at 293.15K and the branches against
+    # the phonons of Abou-Helal.
+    tm, sm = mauger_s()
+    print( 'Entropy against Mauger et al. 2014 (57Fe), S/S-1 and phonon'
+           ' energies implied (high temperature limit):' )
+    for lbl, f in files():
+        E, g = compare.full_vdos( f )
+        sc = np.array( [ compare.entropy( E * m57, g, t ) for t in tm ] )
+        d = compare.softening( E * m57, g, tm, sm )
+        print( f'  {lbl}:', ', '.join( f'{t:g}K {100 * ( a / b - 1 ):+.1f}%'
+                                      f' {100 * x:+.1f}%' for t, a, b, x in
+                                      zip( tm, sc, sm, d, strict = True ) ) )
+        if lbl == lbl_old:
+            k = np.isin( tm, ( 510, 773, 1000, 1180 ) )
+            m0 = compare.scaled_msd( f, tm[k], np.ones( k.sum() ) )
+            m1 = compare.scaled_msd( f, tm[k], np.exp( d[k] ) )
+            print( '  msd (Aa^2) of the curve and with its energies scaled as'
+                   ' the entropy implies:', ', '.join(
+                       f'{t:g}K {a:.5f} {b:.5f} ({b / a - 1:+.0%})' for t, a, b
+                       in zip( tm[k], m0, m1, strict = True ) ) )
+    T, cp = desai_cp()
+    cvm, _ = lattice( T, cp )
+    k = ( T >= 40 ) & ( T <= 60 )
+    meas = abouhelal()
+    print( 'Fits of Mauger et al. 2014: table, T, Cv/Cv(Desai)-1 at 40 to 60K,'
+           ' 20K, 80K, 100K, Debye temperature at 0K, S (57Fe) / S(measured)'
+           ' - 1, msd at 293.15K, mean energy, branches against Abou-Helal'
+           ' (rms, mean):' )
+    for t in ( 2, 3 ):
+        for i, row in enumerate( produce.mauger_rows( t ) ):
+            tt = float( row['T_K'] )
+            if tt > 300:
+                continue
+            key = f'mauger{t}_{i}'
+            Ew = produce.model( key )
+            x, g = bvk.vdos( Ew, 0.1 )
+            x, g = np.concatenate( ( [ 0.0 ], x ) ), np.concatenate(
+                ( [ 0.0 ], g ) )
+            r = cv_of( x, g, T ) / cvm - 1
+            s = compare.entropy( x * m57, g, tt ) / sm[i] - 1
+            a = np.concatenate( [
+                branches( produce.shells( key ), n, xm )[b] / THZ / y - 1
+                for ( n, b ), ( xm, y, _ ) in meas.items() ] )
+            print( f'  {t} {tt:g}K {100 * r[k].min():+.1f} to'
+                   f' {100 * r[k].max():+.1f}%, {100 * r[T == 20][0]:+.1f}%,'
+                   f' {100 * r[T == 80][0]:+.1f}%,'
+                   f' {100 * r[T == 100][0]:+.1f}%,'
+                   f' {compare.theta0( x, g ):.0f}K, {100 * s:+.1f}%,'
+                   f' {bvk.msd( Ew, mass, 293.15 ):.5f} Aa^2,'
+                   f' {1e3 * np.trapezoid( x * g, x ):.2f} meV,'
+                   f' {100 * np.sqrt( ( a**2 ).mean() ):.1f}%'
+                   f' {100 * a.mean():+.1f}%' )
+
 def thermo_numbers( f ):
     # Cv of the curve against the lattice part of the Cp of Desai: mean
     # Cv/Cv(measured)-1, its range, the mean uncertainty and the mean share
@@ -299,6 +370,12 @@ def plot_thermo( plt ):
         axs[2].plot( Tj, 100 * n['janaf'][2], 's', ms = 3, mfc = 'none',
                      color = st['color'], label = 'from NIST-JANAF'
                      if lbl == lbl_old else None )
+        tm, sm = mauger_s()
+        k = tm <= 300
+        axs[2].plot( tm[k], 100 * compare.softening( E * m57, g, tm[k],
+                                                     sm[k] ), 'D', ms = 3,
+                     mfc = 'none', color = st['color'], label = 'from Mauger'
+                     ' et al. 2014 (57Fe, NRIXS)' if lbl == lbl_old else None )
     axs[0].plot( T, 1e3 * cvm / T**3, 'ko', ms = 3, label = compare.measured(
         f'{desai_src}, Cp - gamma T - (Cp - Cv)' ) )
     axs[0].plot( Tj, 1e3 * cvj / Tj**3, 'ks', ms = 3, mfc = 'none',
@@ -475,7 +552,8 @@ def branches( shells, name, x ):
 def models():
     # Label and key of produce.shells of each candidate with force
     # constants.
-    return ( ( lbl_mink, 'minkiewicz' ), ( lbl_abou, 'abouhelal' ) )
+    return ( ( lbl_mink, 'minkiewicz' ), ( lbl_abou, 'abouhelal' ),
+             ( lbl_maug, key_maug ) )
 
 def plot_dispersion( plt ):
     # Branches of the force constants against the frequencies measured by
@@ -605,6 +683,21 @@ displacement at 293 K 2.3% smaller than that of Fe_sg229_Iron-alpha.ncmat, \
 5.0% below the measured B of Butt et al. 1988."
 extra = true
 
+[[datafile]]
+file = "Fe_sg229_Iron-alpha_mauger30K.ncmat"
+label = "force constants of Mauger et al., 30 K"
+reason = "Phonon spectrum of the force constants that Mauger et al. 2014 \
+fitted to the spectrum of 57Fe they measured by nuclear resonant inelastic \
+X-ray scattering at 30 K (first and second neighbours, the others fixed to \
+those of Minkiewicz et al. 1967). Phonons 3.2% stiffer on average than those \
+of Fe_sg229_Iron-alpha.ncmat. Its heat capacity is 2 to 6% above the \
+measured one at 40 to 60 K (14 to 18% for Fe_sg229_Iron-alpha.ncmat), but \
+10 to 13% below it at 15 to 30 K, and its Debye temperature at 0 K is 500 K \
+(465(3) K of Desai 1986). Its branches are 3.9% above the phonons measured \
+at room temperature on average, and its mean squared displacement at 293 K \
+is 10.6% below the measured one, as expected for phonons of 30 K."
+extra = true
+
 [[plot]]
 kind = "total_xs"
 title = "thermal neutrons"
@@ -714,10 +807,12 @@ lattice part. At 298 K the curve is 4.2% below Cp - gamma T, where Cp - Cv \
 (1.7%, from the thermal expansion and bulk modulus) and the magnetic part \
 add to Cp. The spectra of the force constants fitted to the phonons \
 measured at room temperature by Minkiewicz et al. 1967 and by Abou-Helal \
-1967 (on request) give the same excess at 40 to 60 K, within 0.6 and 0.9%: \
-either the phonons of iron are stiffer at low temperatures, or the \
-evaluation is too low there (Desai 1986 lists measurements deviating from \
-it by up to 30% below 80 K)."
+1967 (on request) give the same excess at 40 to 60 K, within 0.6 and 0.9%. \
+Force constants that Mauger et al. 2014 fitted to phonon spectra measured \
+at 30 to 130 K give 2 to 10% at 40 to 60 K, those at 298 to 300 K 9 to 17%: \
+the phonons of iron are stiffer at low temperatures, which explains part of \
+the excess only. The spectrum of the fit at 30 K (on request) is 2 to 6% \
+above at 40 to 60 K, but 10 to 13% below at 15 to 30 K."
 xmin = 1
 xmax = 300
 
@@ -743,7 +838,11 @@ entropy of Fe_sg229_Iron-alpha.ncmat is 12% too high at 50 K and 8% at 100 \
 K (uncertainty about 2%). The entropies of Desai 1986 imply phonon energies \
 1.7 to 1.9% higher than those of the curve at 100 to 200 K and 0.9% higher \
 at 298 K, those of NIST-JANAF 1.1% higher at 100 to 200 K and equal at 298 K \
-(the magnetic part of the entropy is not separated)."
+(the magnetic part of the entropy is not separated). The phonon spectra of \
+57Fe measured by Mauger et al. 2014 (not shown, another isotope) give \
+entropies 6% (50 K) and 2% (130 K) lower than the curve with the mass of \
+57Fe, and within 1.2% at 298 to 300 K. Their spectra from 510 to 1180 K \
+imply phonon energies 3 to 23% below those of the curve, which is harmonic."
 xmin = 2
 xmax = 300
 
@@ -991,7 +1090,7 @@ def datalib():
     export_thermo()
     export_dw()
     export_dispersion()
-    for f in ( fn_mink, fn_abou ):
+    for f in ( fn_mink, fn_abou, fn_maug ):
         compare.export_datafile( f )
 
 def main():
@@ -1001,6 +1100,7 @@ def main():
     plot_thermo( plt )
     plot_msd( plt )
     plot_dispersion( plt )
+    mauger_numbers()
     exfor_ratios()
     summary()
     datalib()

@@ -62,11 +62,14 @@ The VDOS curve is Table 4 (0.75 to 4.65THz) of:
 calculated from the force constants (fourth neighbour general model) fitted
 to the phonons measured at 296K by J. W. Lynn, H. G. Smith and R. M.
 Nicklow, Phys. Rev. B 8 (1973) 3493. NCrystal extends it below 0.75THz as
-E^2. Its harmonic heat capacity is within 1.7% of the assessed calorimetric
-one less the electronic part from 10 to 100K, and the entropy implies phonon
-energies within 0.8% of it up to 298K [1]. Its mean squared displacement at
-293K, 0.0078Aa^2, is 8% above the 0.0072(5)Aa^2 measured by X-ray
-diffraction (B=0.57(4)Aa^2 [2], 1.2 standard deviations).
+E^2. Above, it is the spectrum of those force constants (Table III there,
+entropy within 0.2% from 50 to 298K), whose branches are within 3.0% (rms)
+of the measured phonons (Table I there). Its harmonic heat capacity is
+within 1.7% of the assessed calorimetric one less the electronic part from
+10 to 100K, and the entropy implies phonon energies within 0.8% of it up to
+298K [1]. Its mean squared displacement at 293K, 0.0078Aa^2, is 8% above the
+0.0072(5)Aa^2 measured by X-ray diffraction (B=0.57(4)Aa^2 [2], 1.2 standard
+deviations).
 
 The site is cubic (m-3m), so its displacements are isotropic (no uij).
 

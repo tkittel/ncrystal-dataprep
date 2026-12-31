@@ -1,12 +1,13 @@
 summary = """
-Gold in its fcc structure (Wyckoff 1963, COD 9008463, a=4.07825Aa), stable from 0 to 1337K. The site is cubic, so displacements are isotropic. The VDOS is Table 4 of Landolt-Boernstein (1981), calculated from force constants fitted to phonons measured at 296K (Lynn et al. 1973). Its heat capacity is within 1.7% of the calorimetric values selected by Arblaster (2016), less the electronic part, from 10 to 100K, and the entropy implies phonon energies within 0.8% up to 298K. The mean squared displacement at 293K, 0.0078Aa^2, is 8% above the 0.0072(5)Aa^2 measured by X-ray diffraction (1.2 standard deviations). Materials Project phonons (mp-81, DFT) are 7% softer and give 0.0093Aa^2.
+Gold in its fcc structure (Wyckoff 1963, COD 9008463, a=4.07825Aa), stable from 0 to 1337K. The site is cubic, so displacements are isotropic. The VDOS is Table 4 of Landolt-Boernstein (1981), the spectrum of force constants fitted to phonons measured at 296K by Lynn et al. (1973), with branches within 3% of them. Its heat capacity is within 1.7% of the calorimetric values selected by Arblaster (2016), less the electronic part, from 10 to 100K, and the entropy implies phonon energies within 0.8% up to 298K. The mean squared displacement at 293K, 0.0078Aa^2, is 8% above the 0.0072(5)Aa^2 measured by X-ray diffraction (1.2 standard deviations). Materials Project phonons (mp-81, DFT) are 7% softer.
 
 Absorption makes 90 to 100% of the total cross section below 0.1eV, where the measurements are 0 to 2% below the curve. Absorption is taken as 1/v, so the resonance of Au-197 at 4.9eV is missing: measured totals are 6 to 18% higher at 0.3 to 1eV, and up to twice the curve at 1 to 3eV.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of Au_sg225.ncmat against measured total cross sections and
-# Debye-Waller factor, and assessed heat capacities and entropies.
+# Validation of Au_sg225.ncmat against measured total cross sections,
+# Debye-Waller factor and phonon dispersion, and assessed heat capacities
+# and entropies.
 
 [[plot]]
 kind = "total_xs"
@@ -109,3 +110,27 @@ xmax = 1337
 [[plot.data]]
 literature = "butt1988_au"
 element = "Au"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L", "X-W-X"]
+direction_vectors = { "Gamma-X" = [1, 0, 0], "Gamma-K-X" = [1, 1, 0], "Gamma-L" = [1, 1, 1] }
+comment = "Measured by Lynn et al. 1973 at 296 K (triple axis), against the branches of their force constants: the fourth neighbour general model M1 (within 3.0% rms, 1.6% from x = 0.15, where the resolution matters less, and within the printed errors) and the fifth neighbour mixed model M2 (on request, 3.3% rms). The curve of Au_sg225.ncmat is the spectrum of M1 above 3.1 meV (entropy within 0.2% from 50 to 298 K), extended as E^2 below."
+
+[[plot.data]]
+literature = "lynn1973_au"
+
+[[plot.data]]
+literature = "lynn1973_au_m1"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in x, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation where symmetry fixes it (checked as eigenvectors of the dynamical matrix): L along the wave vector, T across it (two equal branches along Gamma-X and Gamma-L), T1 along [1,-1,0] and T2 along [0,0,1] for Gamma-K-X. Along X-W-X (1,x,0) the branch polarised along [0,0,1] is T001, and the other two mix [1,0,0] and [0,1,0]: Lambda the lower and Pi the upper, the labels of Lynn et al. matched by the energies (within 0.5% rms)."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "lynn1973_au_m2"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in x, smooth by construction."
+branch_reason = "As for M1."
+extra = true

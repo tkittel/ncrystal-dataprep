@@ -1,0 +1,303 @@
+{
+ "id": "miiller1971_pd",
+ "reference": {
+  "authors": ["A.P.Miiller", "B.N.Brockhouse"],
+  "title": "Crystal dynamics and electronic specific heats of palladium and copper",
+  "publication": "Canadian Journal of Physics 49 (1971) 704-723",
+  "year": 1971,
+  "doi": "10.1139/p71-087"
+ },
+ "origin": "Phonon frequencies of palladium at 120, 296, 673 and 853 K measured by inelastic neutron scattering (triple axis), Table 3 of the publication, with the errors printed (about twice standard deviations, p. 707), along [0,0,z] (Gamma-X), [0,z,z] (Gamma-K-X), [z,z,z] (Gamma-L) and [0,z,1] (X-W-X), z in units of 2 pi/a, with the branch labels printed there. Left out as probable misprints: 3.44 THz at [0,0.8,1] Lambda, 120 K (4.44 at 296 K, 4.53 from the force constants at 120 K) and 2.75 THz at [0,0.15,0.15] L, 120 K (2.46 at 296 K, 2.56 from the force constants at 120 K).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 120.0,
+   "direction": "Gamma-X",
+   "branch": "T",
+   "xi": [0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [0.67, 1.31, 1.64, 1.97, 2.6, 3.205, 3.73, 4.135, 4.44, 4.58, 4.64],
+   "frequency_err_THz": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.03, 0.04, 0.05, 0.05]
+  },
+  {
+   "temperature_K": 120.0,
+   "direction": "Gamma-X",
+   "branch": "L",
+   "xi": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [2.24, 3.19, 4.06, 4.84, 5.56, 6.09, 6.48, 6.72, 6.72],
+   "frequency_err_THz": [0.06, 0.04, 0.07, 0.05, 0.05, 0.09, 0.09, 0.1, 0.12]
+  },
+  {
+   "temperature_K": 120.0,
+   "direction": "Gamma-L",
+   "branch": "T",
+   "xi": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+   "frequency_THz": [1.28, 1.64, 2.04, 2.46, 2.85, 3.1, 3.28, 3.34],
+   "frequency_err_THz": [0.04, 0.05, 0.05, 0.05, 0.05, 0.04, 0.04, 0.04]
+  },
+  {
+   "temperature_K": 120.0,
+   "direction": "Gamma-L",
+   "branch": "L",
+   "xi": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+   "frequency_THz": [2.18, 3.18, 4.11, 4.92, 5.64, 6.12, 6.59, 6.87, 7.02],
+   "frequency_err_THz": [0.07, 0.07, 0.07, 0.05, 0.04, 0.09, 0.1, 0.1, 0.11]
+  },
+  {
+   "temperature_K": 120.0,
+   "direction": "Gamma-K-X",
+   "branch": "T2",
+   "xi": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+   "frequency_THz": [1.83, 2.76, 3.62, 4.49, 5.28, 5.94, 6.38, 6.66],
+   "frequency_err_THz": [0.05, 0.02, 0.03, 0.03, 0.04, 0.07, 0.08, 0.1]
+  },
+  {
+   "temperature_K": 120.0,
+   "direction": "Gamma-K-X",
+   "branch": "T1",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+   "frequency_THz": [0.59, 1.09, 1.47, 2.07, 2.835, 3.45, 3.99, 4.35, 4.62],
+   "frequency_err_THz": [0.02, 0.02, 0.05, 0.04, 0.03, 0.03, 0.04, 0.04, 0.07]
+  },
+  {
+   "temperature_K": 120.0,
+   "direction": "Gamma-K-X",
+   "branch": "L",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+   "frequency_THz": [1.72, 3.37, 4.67, 5.6, 5.92, 5.88, 5.47, 5.04, 4.69],
+   "frequency_err_THz": [0.06, 0.06, 0.04, 0.04, 0.1, 0.11, 0.11, 0.11, 0.1]
+  },
+  {
+   "temperature_K": 120.0,
+   "direction": "X-W-X",
+   "branch": "Lambda",
+   "xi": [0.5, 0.6, 0.7, 0.9],
+   "frequency_THz": [4.25, 4.26, 4.36, 4.62],
+   "frequency_err_THz": [0.06, 0.08, 0.07, 0.05]
+  },
+  {
+   "temperature_K": 120.0,
+   "direction": "X-W-X",
+   "branch": "Pi",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+   "frequency_THz": [6.66, 6.53, 6.28, 6.01, 5.69, 5.42, 5.08, 4.86, 4.69],
+   "frequency_err_THz": [0.08, 0.09, 0.09, 0.07, 0.06, 0.06, 0.05, 0.04, 0.06]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "Gamma-X",
+   "branch": "T",
+   "xi": [0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.9, 1.0],
+   "frequency_THz": [0.66, 1.29, 1.63, 1.93, 2.555, 3.16, 3.65, 4.1, 4.28, 4.36, 4.54, 4.56],
+   "frequency_err_THz": [0.04, 0.03, 0.02, 0.03, 0.03, 0.03, 0.03, 0.05, 0.06, 0.04, 0.06, 0.06]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "Gamma-X",
+   "branch": "L",
+   "xi": [0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [1.18, 2.21, 2.72, 3.15, 4.01, 4.78, 5.48, 6.06, 6.39, 6.66, 6.7],
+   "frequency_err_THz": [0.06, 0.03, 0.06, 0.05, 0.06, 0.06, 0.07, 0.07, 0.09, 0.09, 0.09]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "Gamma-L",
+   "branch": "T",
+   "xi": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+   "frequency_THz": [0.84, 1.22, 1.59, 2.01, 2.42, 2.76, 3.02, 3.18, 3.21],
+   "frequency_err_THz": [0.03, 0.03, 0.04, 0.04, 0.04, 0.04, 0.05, 0.07, 0.08]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "Gamma-L",
+   "branch": "L",
+   "xi": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+   "frequency_THz": [2.13, 3.12, 4.0, 4.84, 5.55, 6.16, 6.65, 6.85, 6.86],
+   "frequency_err_THz": [0.07, 0.09, 0.11, 0.1, 0.13, 0.12, 0.13, 0.1, 0.13]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "Gamma-K-X",
+   "branch": "T2",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.9],
+   "frequency_THz": [0.88, 1.84, 2.7, 3.56, 4.43, 5.15, 5.8, 6.05, 6.32, 6.64],
+   "frequency_err_THz": [0.02, 0.02, 0.03, 0.03, 0.04, 0.05, 0.06, 0.07, 0.07, 0.1]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "Gamma-K-X",
+   "branch": "T1",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.875, 0.9],
+   "frequency_THz": [0.575, 1.055, 1.475, 2.135, 2.835, 3.42, 3.9, 4.09, 4.29, 4.44, 4.47],
+   "frequency_err_THz": [0.02, 0.02, 0.03, 0.03, 0.03, 0.03, 0.04, 0.04, 0.04, 0.07, 0.04]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "Gamma-K-X",
+   "branch": "L",
+   "xi": [0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.875, 0.9],
+   "frequency_THz": [1.64, 2.46, 3.23, 4.58, 5.48, 5.85, 5.75, 5.41, 5.22, 4.96, 4.72, 4.63],
+   "frequency_err_THz": [0.06, 0.06, 0.05, 0.04, 0.05, 0.1, 0.08, 0.07, 0.1, 0.11, 0.08, 0.08]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "X-W-X",
+   "branch": "Lambda",
+   "xi": [0.5, 0.6, 0.7, 0.75, 0.8, 0.9],
+   "frequency_THz": [4.2, 4.22, 4.29, 4.35, 4.44, 4.53],
+   "frequency_err_THz": [0.06, 0.07, 0.06, 0.09, 0.05, 0.06]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "X-W-X",
+   "branch": "Pi",
+   "xi": [0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.9],
+   "frequency_THz": [6.67, 6.51, 6.37, 6.27, 5.94, 5.56, 5.26, 4.98, 4.86, 4.74, 4.62],
+   "frequency_err_THz": [0.06, 0.09, 0.08, 0.06, 0.03, 0.07, 0.06, 0.05, 0.06, 0.06, 0.08]
+  },
+  {
+   "temperature_K": 673.0,
+   "direction": "Gamma-X",
+   "branch": "T",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [0.635, 1.25, 1.9, 2.47, 3.01, 3.53, 3.93, 4.23, 4.35, 4.4],
+   "frequency_err_THz": [0.02, 0.02, 0.03, 0.03, 0.05, 0.04, 0.03, 0.07, 0.09, 0.05]
+  },
+  {
+   "temperature_K": 673.0,
+   "direction": "Gamma-X",
+   "branch": "L",
+   "xi": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [2.12, 3.06, 3.93, 4.65, 5.34, 5.86, 6.14, 6.36, 6.47],
+   "frequency_err_THz": [0.04, 0.04, 0.05, 0.06, 0.11, 0.1, 0.11, 0.11, 0.08]
+  },
+  {
+   "temperature_K": 673.0,
+   "direction": "Gamma-L",
+   "branch": "T",
+   "xi": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+   "frequency_THz": [1.2, 1.57, 1.95, 2.26, 2.58, 2.82, 2.95, 2.96],
+   "frequency_err_THz": [0.06, 0.06, 0.06, 0.05, 0.07, 0.07, 0.08, 0.1]
+  },
+  {
+   "temperature_K": 673.0,
+   "direction": "Gamma-L",
+   "branch": "L",
+   "xi": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+   "frequency_THz": [2.07, 2.97, 3.92, 4.73, 5.46, 6.02, 6.4, 6.62, 6.63],
+   "frequency_err_THz": [0.08, 0.09, 0.07, 0.08, 0.08, 0.08, 0.09, 0.11, 0.13]
+  },
+  {
+   "temperature_K": 673.0,
+   "direction": "Gamma-K-X",
+   "branch": "T2",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+   "frequency_THz": [0.92, 1.78, 2.67, 3.52, 4.32, 5.0, 5.65, 6.08, 6.3],
+   "frequency_err_THz": [0.02, 0.02, 0.03, 0.03, 0.03, 0.03, 0.08, 0.09, 0.1]
+  },
+  {
+   "temperature_K": 673.0,
+   "direction": "Gamma-K-X",
+   "branch": "T1",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.9],
+   "frequency_THz": [0.56, 1.025, 1.56, 2.14, 2.79, 3.34, 3.77, 3.95, 4.17, 4.39],
+   "frequency_err_THz": [0.02, 0.02, 0.03, 0.03, 0.03, 0.04, 0.06, 0.05, 0.06, 0.1]
+  },
+  {
+   "temperature_K": 673.0,
+   "direction": "Gamma-K-X",
+   "branch": "L",
+   "xi": [0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.9],
+   "frequency_THz": [2.41, 3.19, 4.47, 5.34, 5.73, 5.64, 5.05, 4.92, 4.78, 4.54],
+   "frequency_err_THz": [0.05, 0.05, 0.06, 0.05, 0.1, 0.1, 0.09, 0.1, 0.1, 0.08]
+  },
+  {
+   "temperature_K": 673.0,
+   "direction": "X-W-X",
+   "branch": "Lambda",
+   "xi": [0.5, 0.6, 0.7, 0.8, 0.9],
+   "frequency_THz": [4.07, 4.11, 4.16, 4.34, 4.39],
+   "frequency_err_THz": [0.06, 0.08, 0.06, 0.08, 0.05]
+  },
+  {
+   "temperature_K": 673.0,
+   "direction": "X-W-X",
+   "branch": "Pi",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+   "frequency_THz": [6.42, 6.23, 6.01, 5.69, 5.36, 5.08, 4.79, 4.62, 4.43],
+   "frequency_err_THz": [0.08, 0.12, 0.05, 0.06, 0.07, 0.06, 0.04, 0.09, 0.05]
+  },
+  {
+   "temperature_K": 853.0,
+   "direction": "Gamma-X",
+   "branch": "T",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [0.62, 1.24, 1.83, 2.42, 2.96, 3.45, 3.79, 4.07, 4.27, 4.31],
+   "frequency_err_THz": [0.02, 0.03, 0.04, 0.03, 0.04, 0.04, 0.04, 0.05, 0.04, 0.1]
+  },
+  {
+   "temperature_K": 853.0,
+   "direction": "Gamma-X",
+   "branch": "L",
+   "xi": [0.2, 0.3, 0.4, 0.5, 0.6, 0.8],
+   "frequency_THz": [2.05, 3.05, 3.86, 4.63, 5.29, 6.04],
+   "frequency_err_THz": [0.06, 0.05, 0.05, 0.05, 0.08, 0.12]
+  },
+  {
+   "temperature_K": 853.0,
+   "direction": "Gamma-L",
+   "branch": "T",
+   "xi": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+   "frequency_THz": [1.09, 1.54, 1.87, 2.18, 2.44, 2.75, 2.87, 2.9],
+   "frequency_err_THz": [0.07, 0.07, 0.06, 0.07, 0.06, 0.06, 0.06, 0.06]
+  },
+  {
+   "temperature_K": 853.0,
+   "direction": "Gamma-L",
+   "branch": "L",
+   "xi": [0.1, 0.15, 0.2, 0.25, 0.3, 0.4],
+   "frequency_THz": [2.03, 3.05, 3.89, 4.66, 5.42, 6.25],
+   "frequency_err_THz": [0.09, 0.07, 0.07, 0.08, 0.07, 0.1]
+  },
+  {
+   "temperature_K": 853.0,
+   "direction": "Gamma-K-X",
+   "branch": "T2",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6],
+   "frequency_THz": [0.91, 1.76, 2.63, 3.49, 4.23, 4.95],
+   "frequency_err_THz": [0.02, 0.03, 0.04, 0.03, 0.04, 0.04]
+  },
+  {
+   "temperature_K": 853.0,
+   "direction": "Gamma-K-X",
+   "branch": "T1",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+   "frequency_THz": [0.525, 1.005, 1.525, 2.13, 2.71, 3.2, 3.63, 3.97, 4.2],
+   "frequency_err_THz": [0.02, 0.02, 0.03, 0.03, 0.03, 0.04, 0.04, 0.05, 0.05]
+  },
+  {
+   "temperature_K": 853.0,
+   "direction": "Gamma-K-X",
+   "branch": "L",
+   "xi": [0.1, 0.15, 0.2, 0.3, 0.4],
+   "frequency_THz": [1.62, 2.38, 3.16, 4.43, 5.27],
+   "frequency_err_THz": [0.07, 0.08, 0.06, 0.05, 0.07]
+  },
+  {
+   "temperature_K": 853.0,
+   "direction": "X-W-X",
+   "branch": "Lambda",
+   "xi": [0.5, 0.6, 0.7, 0.8, 0.9],
+   "frequency_THz": [3.99, 4.0, 4.08, 4.2, 4.26],
+   "frequency_err_THz": [0.06, 0.05, 0.07, 0.06, 0.05]
+  },
+  {
+   "temperature_K": 853.0,
+   "direction": "X-W-X",
+   "branch": "Pi",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+   "frequency_THz": [6.25, 6.14, 5.89, 5.59, 5.18, 4.98, 4.69, 4.46, 4.34],
+   "frequency_err_THz": [0.1, 0.08, 0.07, 0.09, 0.08, 0.04, 0.05, 0.05, 0.06]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 diff --git a/data/Fe_sg229_Iron-alpha.ncmat b/data/Fe_sg229_Iron-alpha.ncmat
-index 696cf98..360eec5 100644
+index 696cf98..376294d 100644
 --- a/data/Fe_sg229_Iron-alpha.ncmat
 +++ b/data/Fe_sg229_Iron-alpha.ncmat
 @@ -1,18 +1,28 @@
@@ -38,7 +38,7 @@ index 696cf98..360eec5 100644
  #
  # This crystal structure is also compatible with structure obtained from:
  #
-@@ -20,29 +30,56 @@ NCMAT v8
+@@ -20,29 +30,71 @@ NCMAT v8
  #    https://www.crystallography.net/cod/9006588.html
  #    https://www.crystallography.net/cod/9013414.html
  #    https://www.crystallography.net/cod/9013463.html
@@ -72,12 +72,21 @@ index 696cf98..360eec5 100644
 +# Nilsson): the two are roughly compatible in shape, and the curve of
 +# Minkiewicz et al. is more detailed.
 +#
-+# The mean squared displacement of the curve at 293K, 0.00431Aa^2
-+# (B=0.340Aa^2), is 2.8% below the measured B=0.35(1)Aa^2 [3]. The measured
-+# entropy [1] less the electronic part (gamma=4.98mJ/(K^2 mol) at low
-+# temperatures [4]) implies phonon energies 1.1 to 1.2% higher than those of
-+# the curve at 100 to 200K, and equal to them at 298K, ignoring the magnetic
-+# part of the entropy.
++# The mean squared displacement of the curve at 293K, 0.00431Aa^2 (B=0.340Aa^2),
++# is 2.8% below the measured B=0.35(1)Aa^2 [3]. Its harmonic heat capacity is 14
++# to 18% above the recommended Cp [4] less the electronic part
++# (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, 5% at 80K and 2.6% at 100K, far
++# beyond the uncertainty of 1.7% stated there: the curve has too many phonons
++# below about 20meV for low temperatures. The spectra of the force constants
++# fitted to the phonons measured at room temperature by Minkiewicz et al. (as
++# quoted in [6]) and by Abou-Helal [7] give the same excess, within 0.6% and
++# 0.9% at 40 to 60K, so it does not come from the digitisation: either the
++# phonons are stiffer at low temperatures, or the recommended Cp is too low
++# there ([4] lists measurements deviating from it by up to 30% below 80K). Its
++# Debye temperature at 0K is 458K (465(3)K [4], and 466K from the force
++# constants of Minkiewicz et al.). The entropy [4] less the electronic part
++# implies phonon energies 1.7 to 1.9% higher than those of the curve at 100 to
++# 200K, and 0.9% higher at 298K.
 +#
 +# The site is cubic (m-3m), so its displacements are isotropic (no uij).
 +#
@@ -90,12 +99,18 @@ index 696cf98..360eec5 100644
 +#  [3]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
 +#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
 +#       396, https://doi.org/10.1107/S0108767387011929
-+#  [4]: C. Kittel, "Introduction to Solid State Physics", 8th edition,
-+#       Wiley (2005), chapter 6, table 2
++#  [4]: P. D. Desai, "Thermodynamic Properties of Iron and Silicon",
++#       J. Phys. Chem. Ref. Data 15 (1986) 967,
++#       https://doi.org/10.1063/1.555761
 +#  [5]: D. A. Brown et al., "ENDF/B-VIII.0: The 8th Major Release of the
 +#       Nuclear Reaction Data Library with CIELO-project Cross Sections, New
 +#       Standards and Thermal Scattering Data", Nucl. Data Sheets 148 (2018)
 +#       1, https://doi.org/10.1016/j.nds.2018.02.001
++#  [6]: C. Dornes et al., "The ultrafast Einstein-de Haas effect", Nature 565
++#       (2019) 209, https://doi.org/10.1038/s41586-018-0822-7
++#  [7]: H. E. Abou-Helal, "Neutron scattering studies of lattice vibrations
++#       in b.c.c. metals", M.Sc. thesis, McMaster University (1967),
++#       https://macsphere.mcmaster.ca/bitstream/11375/13146/1/fulltext.pdf
  #
  @CELL
 -  #Value calculated (to five decimals) as a0=1.602e-8*T**2+2.059e-5*T+2.860 with T=300
@@ -105,3 +120,16 @@ index 696cf98..360eec5 100644
    cubic 2.8676
  @SPACEGROUP
    229
+diff --git a/tests/scripts/clibrowse.log b/tests/scripts/clibrowse.log
+index 2a9828c..47ab5ce 100644
+--- a/tests/scripts/clibrowse.log
++++ b/tests/scripts/clibrowse.log
+@@ -440,7 +440,7 @@ lazlau: relative paths disabled again
+ ============= CLI >>browse state=liquid H<< =============
+   -> 2 lines of output
+ ============= CLI >>browse -s metal<< =============
+-  -> 27 lines of output
++  -> 29 lines of output
+ ============= CLI >>browse -x Al_sg225.ncmat<< =============
+   -> 8 lines of output
+ ============= CLI >>browse sg=225<< =============

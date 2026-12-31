@@ -37,7 +37,11 @@ NCMAT v8
 # The phonons are about 1% too soft when cold: from 2 to 60K the harmonic
 # heat capacity of the curve is 2.6 to 4.3% above the measured one [2] and
 # the copper reference equation [3] (less the electronic part). The entropy
-# measured at 298K [2] implies phonon energies within 0.1% of it.
+# measured at 298K [2] implies phonon energies within 0.1% of it. The force
+# constants fitted in the same publication to the phonons measured at 49K give
+# a heat capacity within 0.6% of the measured one from 30 to 100K, and 0.8 to
+# 2.7% below the reference equation from 2 to 25K, but phonon energies 1.1%
+# too high at 298K by the entropy.
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #

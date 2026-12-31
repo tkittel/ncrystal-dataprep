@@ -1,7 +1,7 @@
 summary = """
-Alpha-iron (bcc), stable from 0 to 1184K, with the lattice parameter at 300K of Seki and Nagata 2005 (a=2.8676Aa). The VDOS was digitised from the spectrum of the force constants fitted by Minkiewicz et al. 1967 to the phonons measured at room temperature, and agrees with it (msd within 0.5%). Its msd at 293K is 2.8% below the measured B=0.35(1)Aa^2, but its heat capacity is 14 to 18% above the evaluated one of Desai 1986 at 40 to 60K, as is that of the force constants of Abou-Helal 1967: either the phonons are stiffer at low temperatures or the evaluation is too low there. Can be used to model low-carbon steel.
+Alpha-iron (bcc), stable from 0 to 1184K, with the lattice parameter at 300K of Seki and Nagata 2005 (a=2.8676Aa). The VDOS was digitised from the spectrum of the force constants fitted by Minkiewicz et al. 1967 to phonons measured at room temperature. Its msd at 293K is 2.8% below the measured B=0.35(1)Aa^2. Its heat capacity is 14 to 18% above the evaluation of Desai 1986 at 40 to 60K. Force constants fitted to phonon spectra measured at 30K (Mauger et al. 2014) leave 2 to 6% there, but fall 10 to 13% below at 15 to 30K. From 510 to 1180K those spectra soften by 3 to 23%, so the msd of this harmonic file is too small there (by 19% at 773K). Can be used to model low-carbon steel.
 
-Iron is ferromagnetic up to 1042K. Magnetic scattering is not modelled: the magnetic Bragg scattering adds about 8% to the (110) peak for unpolarised neutrons, and below the Bragg cut-off the measured cross section is 12 to 19% higher than the calculated one from 1023 to 1143K (Palevsky and Hughes 1953, Sato et al. 2023).
+Iron is ferromagnetic up to 1042K. Magnetic scattering is not modelled: the magnetic Bragg scattering adds about 8% to the (110) peak, and below the Bragg cut-off measured cross sections are 12 to 19% higher than calculated from 1023 to 1143K (Palevsky and Hughes 1953, Sato et al. 2023).
 """
 summary_ncrystal = "4.4.7"
 
@@ -19,6 +19,12 @@ extra = true
 file = "Fe_sg229_Iron-alpha_abouhelal.ncmat"
 label = "force constants of Abou-Helal"
 reason = "Phonon spectrum of the fifth neighbour force constants that Abou-Helal 1967 fitted to the phonons he measured at room temperature (within 1.6% rms of them, those of Minkiewicz et al. 2.2%): heat capacity as far above the measured one at 40 to 60 K (15 to 18%), a Debye temperature at 0 K of 490 K (465(3) K of Desai 1986), and a mean squared displacement at 293 K 2.3% smaller than that of Fe_sg229_Iron-alpha.ncmat, 5.0% below the measured B of Butt et al. 1988."
+extra = true
+
+[[datafile]]
+file = "Fe_sg229_Iron-alpha_mauger30K.ncmat"
+label = "force constants of Mauger et al., 30 K"
+reason = "Phonon spectrum of the force constants that Mauger et al. 2014 fitted to the spectrum of 57Fe they measured by nuclear resonant inelastic X-ray scattering at 30 K (first and second neighbours, the others fixed to those of Minkiewicz et al. 1967). Phonons 3.2% stiffer on average than those of Fe_sg229_Iron-alpha.ncmat. Its heat capacity is 2 to 6% above the measured one at 40 to 60 K (14 to 18% for Fe_sg229_Iron-alpha.ncmat), but 10 to 13% below it at 15 to 30 K, and its Debye temperature at 0 K is 500 K (465(3) K of Desai 1986). Its branches are 3.9% above the phonons measured at room temperature on average, and its mean squared displacement at 293 K is 10.6% below the measured one, as expected for phonons of 30 K."
 extra = true
 
 [[plot]]
@@ -91,7 +97,7 @@ exfor = "11732002"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Recommended heat capacities of Desai 1986 (an evaluation of calorimetry, 1 to 298 K, uncertainty 3% below 10 K and 1.5% above) and of NIST-JANAF (from 100 K, on request), less the electronic part (gamma = 4.942(110) mJ/(K^2 mol), Desai 1986). The spin-wave heat capacity of iron is not separated in these values (below 5 K Desai gives gamma T + beta T^3) and is left in. Fe_sg229_Iron-alpha.ncmat is 14 to 18% above Cp - gamma T at 40 to 60 K, 5% at 80 K and 2.6% at 100 K, far beyond the uncertainty (1.7%). A harmonic Cv can not exceed Cp, so the curve has too many phonons below about 20 meV. Its Debye temperature at 0 K is 458 K, against 465(3) K of Desai 1986. Below 15 K the uncertainty of gamma is too large to judge the lattice part. At 298 K the curve is 4.2% below Cp - gamma T, where Cp - Cv (1.7%, from the thermal expansion and bulk modulus) and the magnetic part add to Cp. The spectra of the force constants fitted to the phonons measured at room temperature by Minkiewicz et al. 1967 and by Abou-Helal 1967 (on request) give the same excess at 40 to 60 K, within 0.6 and 0.9%: either the phonons of iron are stiffer at low temperatures, or the evaluation is too low there (Desai 1986 lists measurements deviating from it by up to 30% below 80 K)."
+comment = "Recommended heat capacities of Desai 1986 (an evaluation of calorimetry, 1 to 298 K, uncertainty 3% below 10 K and 1.5% above) and of NIST-JANAF (from 100 K, on request), less the electronic part (gamma = 4.942(110) mJ/(K^2 mol), Desai 1986). The spin-wave heat capacity of iron is not separated in these values (below 5 K Desai gives gamma T + beta T^3) and is left in. Fe_sg229_Iron-alpha.ncmat is 14 to 18% above Cp - gamma T at 40 to 60 K, 5% at 80 K and 2.6% at 100 K, far beyond the uncertainty (1.7%). A harmonic Cv can not exceed Cp, so the curve has too many phonons below about 20 meV. Its Debye temperature at 0 K is 458 K, against 465(3) K of Desai 1986. Below 15 K the uncertainty of gamma is too large to judge the lattice part. At 298 K the curve is 4.2% below Cp - gamma T, where Cp - Cv (1.7%, from the thermal expansion and bulk modulus) and the magnetic part add to Cp. The spectra of the force constants fitted to the phonons measured at room temperature by Minkiewicz et al. 1967 and by Abou-Helal 1967 (on request) give the same excess at 40 to 60 K, within 0.6 and 0.9%. Force constants that Mauger et al. 2014 fitted to phonon spectra measured at 30 to 130 K give 2 to 10% at 40 to 60 K, those at 298 to 300 K 9 to 17%: the phonons of iron are stiffer at low temperatures, which explains part of the excess only. The spectrum of the fit at 30 K (on request) is 2 to 6% above at 40 to 60 K, but 10 to 13% below at 15 to 30 K."
 xmin = 1
 xmax = 300
 
@@ -110,7 +116,7 @@ gamma_reference = "10.1063/1.555761"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropies integrated from the heat capacities of Desai 1986 (27.088 J/(K mol) at 298.15 K, 27.085(80) printed there) and of NIST-JANAF (on request, 0.9% higher at 298.15 K), less the electronic part. The entropy of Fe_sg229_Iron-alpha.ncmat is 12% too high at 50 K and 8% at 100 K (uncertainty about 2%). The entropies of Desai 1986 imply phonon energies 1.7 to 1.9% higher than those of the curve at 100 to 200 K and 0.9% higher at 298 K, those of NIST-JANAF 1.1% higher at 100 to 200 K and equal at 298 K (the magnetic part of the entropy is not separated)."
+comment = "Entropies integrated from the heat capacities of Desai 1986 (27.088 J/(K mol) at 298.15 K, 27.085(80) printed there) and of NIST-JANAF (on request, 0.9% higher at 298.15 K), less the electronic part. The entropy of Fe_sg229_Iron-alpha.ncmat is 12% too high at 50 K and 8% at 100 K (uncertainty about 2%). The entropies of Desai 1986 imply phonon energies 1.7 to 1.9% higher than those of the curve at 100 to 200 K and 0.9% higher at 298 K, those of NIST-JANAF 1.1% higher at 100 to 200 K and equal at 298 K (the magnetic part of the entropy is not separated). The phonon spectra of 57Fe measured by Mauger et al. 2014 (not shown, another isotope) give entropies 6% (50 K) and 2% (130 K) lower than the curve with the mass of 57Fe, and within 1.2% at 298 to 300 K. Their spectra from 510 to 1180 K imply phonon energies 3 to 23% below those of the curve, which is harmonic."
 xmin = 2
 xmax = 300
 

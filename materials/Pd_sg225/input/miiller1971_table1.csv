@@ -1,0 +1,26 @@
+# Miiller and Brockhouse, Can. J. Phys. 49 (1971) 704,
+# Table 1 (p. 706): properties of Pd and Cu from the literature (footnotes
+# a to c), the lattice constant of the Pd specimen at 296K measured
+# (footnote d). gamma printed in cal mole^-1 (deg K)^2, meant (deg K)^-2.
+element,quantity,value,uncertainty,unit,T_K,footnote
+Pd,atomic mass,106.4,,a.m.u.,,
+Cu,atomic mass,63.54,,a.m.u.,,
+Pd,lattice constant,3.8830,,A,120,
+Pd,lattice constant,3.8902,,A,296,
+Pd,lattice constant,3.8904,,A,296,d
+Pd,lattice constant,3.9088,,A,673,
+Pd,lattice constant,3.9184,,A,853,
+Cu,lattice constant,3.6147,,A,296,
+Cu,lattice constant,3.6258,,A,473,
+Cu,lattice constant,3.6392,,A,673,
+Pd,C11,2.308,,10^12 dyn/cm^2,120,
+Pd,C11,2.270,,10^12 dyn/cm^2,296,
+Cu,C11,1.685,,10^12 dyn/cm^2,296,
+Pd,C12,1.762,,10^12 dyn/cm^2,120,
+Pd,C12,1.759,,10^12 dyn/cm^2,296,
+Cu,C12,1.215,,10^12 dyn/cm^2,296,
+Pd,C44,0.700,,10^12 dyn/cm^2,120,
+Pd,C44,0.717,,10^12 dyn/cm^2,296,
+Cu,C44,0.755,,10^12 dyn/cm^2,296,
+Pd,gamma,22.51e-4,0.05e-4,cal mole^-1 (deg K)^2,,
+Cu,gamma,1.64e-4,0.01e-4,cal mole^-1 (deg K)^2,,

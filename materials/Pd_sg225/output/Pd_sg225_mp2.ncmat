@@ -1,0 +1,71 @@
+NCMAT v8
+#
+# Palladium (Pd, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1828K.
+#
+# The structure is that of Pd_sg225.ncmat (Wyckoff 1963, COD 9008478,
+# a=3.8898Aa).
+#
+# The VDOS curve was calculated for NCrystal from the force constants (eighth
+# neighbour Born-von Karman model MP2, Table 6) fitted to the phonons of
+# palladium measured at 296K in [1].
+#
+# Its branches are within 1.6% (rms) of the phonons measured at 296K in [1]. Its
+# mean squared displacement at 293K is 0.00568Aa^2, 0.3% below the 0.0057(8)Aa^2
+# measured by diffraction (B=0.45(6)Aa^2 [2]). Its Debye temperature at 0K is
+# 272K (274.5(2.5)K selected from heat capacities [3]). Against the evaluated
+# heat capacity of [4] less the electronic part (gamma=9.40mJ/(K^2 mol) [3]),
+# its heat capacity is 0.2% below to 2.1% above from 5 to 20K and 2.1 to 5.3%
+# above from 20 to 60K.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# References:
+#  [1]: A. P. Miiller and B. N. Brockhouse, "Crystal dynamics and electronic
+#       specific heats of palladium and copper", Can. J. Phys. 49 (1971) 704,
+#       https://doi.org/10.1139/p71-087
+#  [2]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
+#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
+#       396, https://doi.org/10.1107/S0108767387011929
+#  [3]: G. T. Furukawa, M. L. Reilly and J. S. Gallagher, J. Phys. Chem.
+#       Ref. Data 3 (1974) 163, https://doi.org/10.1063/1.3253137
+#  [4]: J. W. Arblaster, Johnson Matthey Technol. Rev. 62 (2018) 48,
+#       https://doi.org/10.1595/205651318X696648
+#
+@CELL
+  cubic 3.8898
+@SPACEGROUP
+  225
+@ATOMSITES
+  Pd 0 0 0
+@DYNINFO
+  element Pd
+  fraction 1
+  type vdos
+  vdos_egrid 0.00021525940822015 0.028773007565427
+  vdos_density .01117971 .02962796 .06036351 .09840221 .1454401 .2033807
+     .2721203 .3515205 .4387776 .5379067 .6478001 .7682502 .9010222 1.043728
+     1.196575 1.362782 1.536224 1.731228 1.928102 2.1545 2.363003 2.60996 2.877477
+     3.103563 3.401816 3.669194 4.005001 4.300311 4.58908 4.957561 5.224247
+     5.600688 5.939194 6.324531 6.724993 7.030583 7.48151 7.854801 8.199884
+     8.493914 8.990424 9.267806 9.829664 10.27349 10.67441 11.02766 11.43525
+     11.81235 12.29439 12.89349 13.08438 13.70643 14.05708 14.5512 15.0889
+     15.60542 15.95725 16.65811 16.93608 17.72925 18.24954 18.37771 19.2707
+     20.01026 20.42408 21.13193 21.75564 22.36682 22.92387 23.85705 24.51104
+     24.97931 26.13453 26.81701 27.50987 28.28774 29.66776 30.51022 31.125
+     32.45694 33.66612 34.46555 36.14459 37.2664 38.78812 40.15793 41.87372
+     43.81428 45.94379 48.20701 50.91295 54.35329 59.4314 65.34519 66.24043
+     66.92395 68.16667 69.13639 70.05351 70.58283 71.82208 72.57092 73.22287
+     74.60445 75.29212 76.04206 76.6186 77.40391 78.00509 78.73689 79.18204
+     79.83171 80.22435 80.37394 80.61615 81.05102 80.68749 80.93684 80.84162
+     75.66777 69.72407 66.39276 63.42706 60.90595 59.04496 57.00703 55.39608
+     53.77447 52.06989 50.68541 48.83906 47.37261 46.58623 45.70348 44.71441
+     44.07976 43.17597 42.48483 41.82471 40.85779 40.05922 39.07346 38.57505
+     37.36889 36.80512 35.77728 34.95213 34.21337 33.09803 31.9262 31.10991
+     29.87606 28.66214 27.6343 26.32956 24.84983 23.30474 21.59131 19.64417
+     17.44782 18.8611 23.73338 27.91009 32.2319 36.70876 41.61427 47.53654
+     55.22541 65.9679 68.40348 69.96518 72.52149 74.41657 76.79899 78.4205 80.7708
+     82.63598 84.51112 86.67203 88.89717 85.42488 69.2242 60.49088 54.82225
+     49.43494 45.02564 41.36506 37.62031 34.22666 31.01687 27.44601 23.70015
+     19.27091 15.14736 13.4738 11.70498 9.722401 7.45517 3.978453 0

@@ -1,0 +1,76 @@
+NCMAT v8
+#
+# Copper (Cu, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1358K.
+#
+# The structure is that of Cu_sg225.ncmat (Wyckoff 1963, COD 9008468,
+# a=3.61496Aa).
+#
+# The VDOS curve was calculated for NCrystal from the force constants (sixth
+# neighbour axially symmetric Born-von Karman model, Table II) fitted to the
+# phonons of copper measured at 49K in [1].
+#
+# Its branches are within 1.2% (rms) of the phonons measured at 49K in [1]. Its
+# Debye temperature at 0K is 345K (344.5K from the copper reference equation
+# [2]). Against the heat capacity measured by adiabatic calorimetry [3], less
+# the electronic part (gamma=0.69434mJ/(K^2 mol) [2]) and Cp - Cv, its heat
+# capacity is 1.7% below at 16 to 30K, 0.4% above at 30 to 60K and 0.6% above at
+# 60 to 100K, and 0.8 to 2.7% below the reference equation from 2 to 25K. The
+# phonons are stiffer than at room temperature: its mean squared displacement at
+# 293K is 0.00668Aa^2, 7.5% below the 0.0072(1)Aa^2 measured by diffraction
+# (B=0.57(1)Aa^2 [4]), and the entropy measured at 298K [3] implies phonon
+# energies 1.1% lower.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# References:
+#  [1]: R. M. Nicklow, G. Gilat, H. G. Smith, L. J. Raubenheimer and M. K.
+#       Wilkinson, "Phonon frequencies in copper at 49 and 298K", Phys. Rev.
+#       164 (1967) 922, https://doi.org/10.1103/PhysRev.164.922
+#  [2]: G. K. White and S. J. Collocott, "Heat capacity of reference
+#       materials: Cu and W", J. Phys. Chem. Ref. Data 13 (1984) 1251,
+#       https://doi.org/10.1063/1.555728
+#  [3]: R. Stevens and J. Boerio-Goates, "Heat capacity of copper on the
+#       ITS-90 temperature scale using adiabatic calorimetry", J. Chem.
+#       Thermodyn. 36 (2004) 857, https://doi.org/10.1016/j.jct.2004.06.008
+#  [4]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
+#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
+#       396, https://doi.org/10.1107/S0108767387011929
+#
+@CELL
+  cubic 3.61496
+@SPACEGROUP
+  225
+@ATOMSITES
+  Cu 0 0 0
+@DYNINFO
+  element Cu
+  fraction 1
+  type vdos
+  vdos_egrid 0.00022623023835179 0.03023944185969
+  vdos_density .005993919 .01666441 .03138574 .05282553 .07752574 .110624
+     .1457971 .1861079 .2343886 .2838549 .3429048 .4044578 .4691394 .5424167
+     .6184604 .701552 .7910326 .8818965 .9824428 1.081013 1.189826 1.305225
+     1.416179 1.543928 1.669175 1.802325 1.958332 2.092964 2.238037 2.386732
+     2.568394 2.678392 2.930038 3.094278 3.247189 3.478646 3.618944 3.835845
+     4.064173 4.269811 4.515331 4.723373 4.977126 5.189186 5.49975 5.689052
+     6.087351 6.221885 6.451169 6.823023 7.143203 7.465228 7.748589 8.086587
+     8.5167 8.887368 9.158181 9.439697 10.04433 10.34017 10.65228 11.08845
+     11.62201 12.24785 12.53701 12.8312 13.73371 14.10386 14.69277 15.19294
+     15.94807 16.36178 17.27796 17.94902 18.69049 19.24868 20.14279 20.82294
+     21.92997 23.1031 23.74692 24.87391 25.9644 27.06857 28.89665 29.82083
+     31.39496 33.28749 35.42554 37.48083 40.26524 44.56969 50.65935 51.02742
+     51.5234 51.72515 52.46194 53.21263 53.51051 53.71467 54.17765 54.5878
+     55.37126 55.79107 55.89892 56.70797 57.01916 57.44703 58.01636 57.93801
+     58.9054 59.00256 59.40734 60.22278 60.21981 60.69508 61.42005 61.52464
+     61.94004 62.05468 62.58359 63.267 63.36712 63.8986 64.18795 64.58918 64.68891
+     64.92112 65.70376 66.0327 66.2055 66.38789 66.7714 67.27558 66.49173 59.64209
+     57.14009 54.17765 52.10573 49.56483 46.33154 45.82252 46.23353 46.008
+     45.75929 45.80777 45.93107 45.48844 45.27872 45.08165 44.84031 44.40295
+     44.05412 43.3027 42.87378 42.21616 41.59753 40.68698 39.60676 38.82057
+     37.60124 35.90133 34.4238 32.6164 30.89015 28.06155 24.92522 21.16393
+     21.51698 24.54688 30.60877 36.59478 43.2205 50.98862 61.79296 75.68831
+     79.61189 83.22668 87.12075 90.99902 94.48313 98.54898 101.9425 105.6985
+     102.3598 81.38978 71.27362 63.15878 57.28026 51.66099 47.03026 42.39005
+     37.90475 33.56489 29.13861 24.40776 19.08148 11.51781 5.423245 0

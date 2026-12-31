@@ -1,0 +1,11 @@
+# Miiller and Brockhouse, Can. J. Phys. 49 (1971) 704,
+# Table 8 (p. 716): mean frequency ratio G(T) = <nu_T/nu_296> of Pd and Cu,
+# N_r ratios, sigma_s and sigma_m standard deviations of a ratio and of the
+# mean, Delta_s and Delta_m those predicted from the errors.
+Substance,T_K,G,N_r,sigma_s,sigma_m,Delta_s,Delta_m
+Pd,120,1.0161,92,0.0132,0.0014,0.0332,0.0035
+Pd,673,0.9683,90,0.0195,0.0022,0.0356,0.0040
+Pd,853,0.9492,64,0.0267,0.0033,0.0382,0.0048
+Cu,49,1.0133,65,0.0151,0.0019,0.0416,0.0052
+Cu,473,0.9822,37,0.0079,0.0013,0.0301,0.0050
+Cu,673,0.9616,53,0.0126,0.0017,0.0317,0.0044

@@ -45,6 +45,8 @@ from ncdataprep import bvk, matutils
 fn = 'Fe_sg229_Iron-alpha.ncmat'
 fn_mink = 'Fe_sg229_Iron-alpha_minkiewicz.ncmat'
 fn_abou = 'Fe_sg229_Iron-alpha_abouhelal.ncmat'
+fn_maug = 'Fe_sg229_Iron-alpha_mauger30K.ncmat'
+key_maug = 'mauger2_0' # Table II of Mauger et al., 30K
 a = 2.8676
 mass = 55.845
 
@@ -54,6 +56,14 @@ neighbour = { '111' : ( 1, 1, 1 ), '200' : ( 2, 0, 0 ), '220' : ( 2, 2, 0 ),
               '311' : ( 3, 1, 1 ), '222' : ( 2, 2, 2 ) }
 fc_tables = { 'minkiewicz' : ( 'dornes2019_edt1.csv', 1.0 ),
               'abouhelal' : ( 'abouhelal1967_table5.csv', 10.0 ) }
+# Mauger et al. 2014 (Tables II and III of the Supplemental Material):
+# columns nXY of neighbour n (1: 111, 2: 200, 3: 220, 4: 311), and the
+# values fixed in the fits of Table II (caption, N/m).
+mauger_n = { '1' : '111', '2' : '200', '3' : '220', '4' : '311' }
+mauger_fixed = { '220' : { 'xx' : 0.92, 'xy' : 0.69, 'zz' : -0.57 },
+                 '311' : { 'xx' : -0.12, 'xz' : 0.0007, 'yy' : 0.03,
+                           'yz' : 0.520 },
+                 '222' : { 'xx' : -0.29, 'xy' : 0.32 } }
 
 def table( name ):
     # Rows of a CSV table in input/ (comment lines skipped), as dicts.
@@ -61,15 +71,35 @@ def table( name ):
     return list( csv.DictReader( r for r in lines
                                  if not r.startswith( '#' ) ) )
 
+def mauger( row ):
+    # Force constants {neighbour: {component: N/m}} of a row of Table II or
+    # III of Mauger et al., with the fixed ones of the captions.
+    out = { n : dict( c ) for n, c in mauger_fixed.items() }
+    fitted = {}
+    for k, v in row.items():
+        if k != 'T_K':
+            fitted.setdefault( mauger_n[k[0]], {} )[k[1:].lower()] = float( v )
+    out.update( fitted )
+    return out
+
+def mauger_rows( t ):
+    # Rows of Table II (t=2) or III (t=3) of Mauger et al.
+    return table( f'mauger2014_table{t}.csv' )
+
 def shells( key ):
-    # Force constant matrices (N/m) of the model 'minkiewicz' or
-    # 'abouhelal', as springs (positive for a stiff first shell, the sign
-    # of the tables, checked by the branches against the measured phonons).
-    name, unit = fc_tables[key]
-    out = {}
-    for r in table( name ):
-        out.setdefault( r['neighbour'], {} )[r['component']] = (
-            unit * float( r['value'] ) )
+    # Force constant matrices (N/m) of the model 'minkiewicz', 'abouhelal'
+    # or 'mauger<t>_<i>' (row i of Table t of Mauger et al.), as springs
+    # (positive for a stiff first shell, the sign of the tables, checked by
+    # the branches against the measured phonons).
+    if key.startswith( 'mauger' ):
+        t, i = key[6:].split( '_' )
+        out = mauger( mauger_rows( int( t ) )[int( i )] )
+    else:
+        name, unit = fc_tables[key]
+        out = {}
+        for r in table( name ):
+            out.setdefault( r['neighbour'], {} )[r['component']] = (
+                unit * float( r['value'] ) )
     return [ bvk.shell( neighbour[n], **c ) for n, c in out.items() ]
 
 @functools.cache
@@ -149,12 +179,26 @@ phonons below about 20meV for low temperatures. The spectra of the force
 constants fitted to the phonons measured at room temperature by Minkiewicz
 et al. (as quoted in [6]) and by Abou-Helal [7] give the same excess, within
 {dc_mink} and {dc_abou} at 40 to 60K, so it does not come from the
-digitisation: either the phonons are stiffer at low temperatures, or the
-recommended Cp is too low there ([4] lists measurements deviating from it
-by up to 30% below 80K). Its Debye temperature at 0K is 458K (465(3)K [4], and
-{th_mink}K from the force constants of Minkiewicz et al.). The entropy [4]
-less the electronic part implies phonon energies 1.7 to 1.9% higher than
-those of the curve at 100 to 200K, and 0.9% higher at 298K.
+digitisation. The force constants fitted to the phonon spectra measured by
+nuclear resonant scattering at 30 to 130K [9] give an excess of {c_low} at
+40 to 60K, those at 298 to 300K of {c_rt}: the phonons are stiffer at low
+temperatures, which explains part of the excess only. Its Debye temperature
+at 0K is 458K (465(3)K [4], and {th_mink}K from the force constants of
+Minkiewicz et al.). The entropy [4] less the electronic part implies phonon
+energies 1.7 to 1.9% higher than those of the curve at 100 to 200K, and 0.9%
+higher at 298K.
+
+The entropies of the phonon spectra measured from 510 to 1180K [9] imply
+phonon energies {soft} below those of the curve, which is harmonic: with its
+energies so scaled, the mean squared displacement is {dmsd773} larger at
+773K and {dmsd1000} at 1000K.
+"""
+
+mauger_ref = """
+ [{n}]: L. Mauger, M. S. Lucas, J. A. Munoz, S. J. Tracy, M. Kresch, Y. Xiao,
+      P. Chow and B. Fultz, "Nonharmonic phonons in alpha-iron at high
+      temperatures", Phys. Rev. B 90 (2014) 064303,
+      https://doi.org/10.1103/PhysRevB.90.064303 (Supplemental Material)
 """
 
 refs_old = """
@@ -182,7 +226,7 @@ References:
  [8]: C. G. Shull, "Recent magnetic structure studies by neutron
       diffraction", J. Phys. Radium 20 (1959) 169,
       https://doi.org/10.1051/jphysrad:01959002002-3016900
-"""
+""" + mauger_ref.format( n = 9 ).lstrip( '\n' )
 
 refs_fc = """
 References:
@@ -203,6 +247,27 @@ References:
  [6]: C. G. Shull, "Recent magnetic structure studies by neutron
       diffraction", J. Phys. Radium 20 (1959) 169,
       https://doi.org/10.1051/jphysrad:01959002002-3016900
+"""
+
+
+vdos_maug = """
+The VDOS curve was calculated for NCrystal from the force constants that
+Mauger et al. [7] fitted to the phonon spectrum of bcc 57Fe measured by
+nuclear resonant inelastic X-ray scattering at 30K (first and second
+neighbours, Table II of the Supplemental Material, the third to fifth fixed
+to the room temperature values of Minkiewicz et al. 1967 given there).
+"""
+
+vdos_maug_note = """
+It is a low temperature candidate. Its harmonic heat capacity is {c4060}
+above the recommended Cp [4] less the electronic part (gamma=4.942mJ/(K^2
+mol) [4]) at 40 to 60K, against 14 to 18% for the curve digitised from
+Figure 5 of Minkiewicz et al. (Fe_sg229_Iron-alpha.ncmat), but {c20} at
+20K, and its Debye temperature at 0K is {th0}K (465(3)K [4]). Its branches
+are within {rms}% (rms) of the phonon frequencies measured at room
+temperature in [5] ({mean} on average). The mean squared displacement at
+293K is {msd}Aa^2, {dmsd} below the measured B=0.35(1)Aa^2 [3], as expected
+for phonons of 30K.
 """
 
 vdos_mink = """
@@ -245,17 +310,28 @@ Debye temperature at 0K is {th0}K (465(3)K [4]).
 # Numbers quoted in the headers (printed by scripts/plots.py): for the
 # file of NCrystal 4.4.6, the largest difference of the heat capacity of
 # each model to that of the curve at 40 to 60K, and the Debye temperature at
-# 0K of the model of Minkiewicz et al. For each model, the rms of
-# calculated/measured-1 of the phonon frequencies of Abou-Helal (%), the
-# msd and B at 293K (Aa^2), the msd against that of Butt et al., Cv/Cv-1
-# against Desai at 40 to 60K and the Debye temperature at 0K (K).
-quoted_old = { 'dc_mink' : '0.6%', 'dc_abou' : '0.9%', 'th_mink' : '466' }
+# 0K of the model of Minkiewicz et al., Cv against Desai at 40 to 60K of
+# the fits of Mauger et al. (Table II) at 30 to 130K and at 298 to 300K, the
+# change of the phonon energies implied by their entropies at 510 to 1180K,
+# and the msd with the energies so changed at 773 and 1000K. For each model
+# (and the mean of the branches, and Cv at 20K, for that of Mauger et al. at
+# 30K), the rms of calculated/measured-1 of the phonon frequencies of
+# Abou-Helal (%), the msd and B at 293K (Aa^2), the msd against that of Butt
+# et al., Cv/Cv-1 against Desai at 40 to 60K and the Debye temperature at 0K
+# (K).
+quoted_old = { 'dc_mink' : '0.6%', 'dc_abou' : '0.9%', 'th_mink' : '466',
+               'c_low' : '2 to 10%', 'c_rt' : '9 to 17%', 'soft' : '3 to 23%',
+               'dmsd773' : '19%', 'dmsd1000' : '33%' }
 quoted = { 'minkiewicz' : { 'rms' : '2.2', 'msd' : '0.00429', 'b' : '0.339',
                             'dmsd' : '3.2%', 'c4060' : '14 to 19%',
                             'th0' : '466' },
            'abouhelal' : { 'rms' : '1.6', 'msd' : '0.00421', 'b' : '0.332',
                            'dmsd' : '5.0%', 'c4060' : '15 to 18%',
-                           'th0' : '490' } }
+                           'th0' : '490' },
+           key_maug : { 'rms' : '4.3', 'mean' : '3.9% higher',
+                        'msd' : '0.00396', 'dmsd' : '10.6%',
+                        'c4060' : '2 to 6%', 'c20' : '12% below it',
+                        'th0' : '500' } }
 
 def fill( text ):
     # Paragraphs refilled to 78 columns (80 in the data file).
@@ -293,12 +369,15 @@ def main():
     ) )
     matutils.write_ncmat_text( text, fn )
     # The candidates of the force constants.
-    for key, f, vdos in ( ( 'minkiewicz', fn_mink, vdos_mink ),
-                          ( 'abouhelal', fn_abou, vdos_abou ) ):
+    for key, f, vdos, note, refs in (
+            ( 'minkiewicz', fn_mink, vdos_mink, vdos_fc, refs_fc ),
+            ( 'abouhelal', fn_abou, vdos_abou, vdos_fc, refs_fc ),
+            ( key_maug, fn_maug, vdos_maug, vdos_maug_note,
+              refs_fc + mauger_ref.format( n = 7 ).lstrip( '\n' ) ) ):
         E, g = bvk.curve( model( key, 128 ) )
         comp = composer( header( vdos.strip( '\n' ) + '\n\n'
-                                 + fill( vdos_fc.format( **quoted[key] ) ),
-                                 refs_fc, 6 ) )
+                                 + fill( note.format( **quoted[key] ) ),
+                                 refs, 6 ) )
         comp.set_dyninfo_vdos( 'Fe', ( E[0], E[-1] ), g )
         matutils.write_ncmat( comp, f, where = 'output' )
 

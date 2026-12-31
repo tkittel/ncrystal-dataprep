@@ -1,12 +1,25 @@
 summary = """
-Palladium in its fcc structure (Wyckoff 1963, COD 9008478, a=3.8898Aa), stable from 0 to 1828K. The site is cubic, so displacements are isotropic. The VDOS is the 296K curve of Landolt-Boernstein (1981), from force constants fitted to phonons measured at 296K (Miiller and Brockhouse 1971), extended below 11.3meV as E^2. Its mean squared displacement at 293K, 0.0055Aa^2, is 3% below the 0.0057(8)Aa^2 of Butt et al. (1988). Its Debye temperature at 0K, 272K, matches the 274.5(2.5)K of Furukawa et al. (1974), and its heat capacity is within 6% of that of Arblaster (2018) less the electronic part.
+Palladium in its fcc structure (Wyckoff 1963, COD 9008478, a=3.8898Aa), stable from 0 to 1828K. The site is cubic, so displacements are isotropic. The VDOS is the curve of Landolt-Boernstein (1981) labelled 296K, extended below 11.3meV as E^2. It is the spectrum of the force constants that Miiller and Brockhouse (1971) fitted to phonons measured at 120K, 1.3% stiffer than at 296K. Its mean squared displacement at 293K, 0.0055Aa^2, is 3% below the 0.0057(8)Aa^2 of Butt et al. (1988), that of their 296K force constants 0.3%. Its Debye temperature at 0K, 272K, matches the 274.5(2.5)K of Furukawa et al. (1974), and its heat capacity is within 6% of that of Arblaster (2018) less the electronic part.
 
 Total cross sections from 2meV to 0.1eV agree within 3%. From 0.3 to 2.5eV the measurements disagree, from 15% below to 15% above the curve. The resonance near 2.9eV is missing (constant scattering lengths, 1/v absorption), where measured totals reach 2.8 times the curve.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of Pd_sg225.ncmat against measured total cross sections and
-# Debye-Waller factor, and evaluated heat capacities and entropies.
+# Validation of Pd_sg225.ncmat against measured total cross sections,
+# Debye-Waller factor and phonon dispersion, and evaluated heat capacities
+# and entropies.
+
+[[datafile]]
+file = "Pd_sg225_mp1.ncmat"
+label = "force constants MP1 (120 K)"
+reason = "Phonon spectrum of the eighth neighbour force constants MP1 that Miiller and Brockhouse 1971 fitted to the phonons they measured at 120 K (within 1.5% rms). Above about 20 K it is the spectrum of Pd_sg225.ncmat (entropy within 0.03% at 120 and 296 K). Below, its heat capacity is closer to the measured one (1.6 to 4.2% below at 5 to 10 K, within 1.6% at 10 to 20 K, against 2.3 to 5.8% below for Pd_sg225.ncmat), with a Debye temperature at 0 K of 277 K (274.5(2.5) K of Furukawa et al. 1974)."
+extra = true
+
+[[datafile]]
+file = "Pd_sg225_mp2.ncmat"
+label = "force constants MP2 (296 K)"
+reason = "Phonon spectrum of the eighth neighbour force constants MP2 that Miiller and Brockhouse 1971 fitted to the phonons they measured at 296 K (within 1.6% rms). Its phonons are 1.3% softer than those of Pd_sg225.ncmat (entropy at 296 K), its mean squared displacement at 293 K 2.9% larger, 0.3% below the measured one. Its heat capacity is 2 to 5% above the measured one less the electronic part from 20 to 100 K, as expected for phonons of room temperature."
+extra = true
 
 [[plot]]
 kind = "total_xs"
@@ -36,7 +49,7 @@ exfor = "30828003"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Selected heat capacity of Arblaster 2018 (an evaluation, based mainly on Boerstoel et al., Clusius and Schachinger and Mitacek and Aston), less the electronic part gamma T, with gamma = 9.40(9) mJ/(K^2 mol) and the Debye temperature at 0 K 274.5(2.5) K selected by Furukawa et al. 1974. The Debye temperature at 0 K of Pd_sg225.ncmat is 272 K. Its Cv is 2 to 6% below Cp - gamma T from 5 to 20 K, where gamma T is 79 to 19% of Cp, within 2.3% from 20 to 60 K, and 1.5 to 3.4% above from 60 to 298 K. The electronic heat capacity of palladium is enhanced by spin fluctuations at low temperatures and need not stay gamma T higher up, and Cp - Cv (no data held) also adds to Cp near room temperature, so the excess above 60 K does not show phonons too soft."
+comment = "Selected heat capacity of Arblaster 2018 (an evaluation, based mainly on Boerstoel et al., Clusius and Schachinger and Mitacek and Aston), less the electronic part gamma T, with gamma = 9.40(9) mJ/(K^2 mol) and the Debye temperature at 0 K 274.5(2.5) K selected by Furukawa et al. 1974. The Debye temperature at 0 K of Pd_sg225.ncmat is 272 K. Its Cv is 2 to 6% below Cp - gamma T from 5 to 20 K, where gamma T is 79 to 19% of Cp, within 2.3% from 20 to 60 K, and 1.5 to 3.4% above from 60 to 298 K. The spectrum of the force constants fitted at 120 K by Miiller and Brockhouse 1971 (on request) is the same above 20 K, and closer below (within 1.6% at 10 to 20 K). That of 296 K (on request) is 2 to 5% above from 20 to 100 K. Cp - Cv (0.3% at 60 K, 2.9% at 300 K, from Table 10 of Miiller and Brockhouse) is not removed: with it, and gamma T, the curve exceeds Cp by 2.9% at 100 K and 5.6% at 298 K, so the electronic heat capacity of palladium, enhanced by spin fluctuations at low temperatures, falls below gamma T higher up, and the excess above 60 K does not show phonons too soft."
 xmin = 5
 xmax = 300
 
@@ -50,7 +63,7 @@ gamma_reason = "The electronic heat capacity coefficient selected by Furukawa et
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Selected entropy of Arblaster 2018 (37.638 J/(K mol) at 298.15 K) less gamma T as for the heat capacity. Pd_sg225.ncmat is 4.6% below at 20 K, within 1.7% from 50 to 200 K and 1.9% above at 298 K."
+comment = "Selected entropy of Arblaster 2018 (37.638 J/(K mol) at 298.15 K) less gamma T as for the heat capacity. Pd_sg225.ncmat is 4.6% below at 20 K, within 1.7% from 50 to 200 K and 1.9% above at 298 K. Against the lattice entropy of Miiller and Brockhouse 1971 from their spectrum at 296 K (Table 9, not shown, a calculation from measured phonons) it is 0.9% low at 296 K (phonons 1.3% too stiff), 2.0% at 673 K and 2.5% at 853 K: the curve is harmonic."
 xmin = 5
 xmax = 300
 
@@ -64,10 +77,37 @@ gamma_reason = "The electronic heat capacity coefficient selected by Furukawa et
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Butt et al. 1988 recommend B = 0.45(6) Aa^2 at 293 K, the mean of X-ray diffraction measurements, a mean squared displacement of 0.0057(8) Aa^2. Pd_sg225.ncmat gives 0.0055 Aa^2, 3% less."
+comment = "Butt et al. 1988 recommend B = 0.45(6) Aa^2 at 293 K, the mean of X-ray diffraction measurements, a mean squared displacement of 0.0057(8) Aa^2. Pd_sg225.ncmat gives 0.0055 Aa^2, 3% less, the spectra of the force constants of Miiller and Brockhouse 1971 at 120 and 296 K (on request) 2.4 and 0.3% less."
 xmin = 2
 xmax = 1828
 
 [[plot.data]]
 literature = "butt1988_pd"
 element = "Pd"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L", "X-W-X"]
+direction_vectors = { "Gamma-X" = [1, 0, 0], "Gamma-K-X" = [1, 1, 0], "Gamma-L" = [1, 1, 1] }
+comment = "Measured by Miiller and Brockhouse 1971 at 120, 296, 673 and 853 K (triple axis), against the branches of their force constants at 120 K (MP1, within 1.5% rms of the points at 120 K) and 296 K (MP2, 1.6% at 296 K). The spectrum of Pd_sg225.ncmat is that of MP1 above about 4 meV: MP1 is 1.1% above the phonons at 296 K on average. Two values at 120 K are left out as misprints."
+
+[[plot.data]]
+literature = "miiller1971_pd"
+extra_temperatures = [673, 853]
+
+[[plot.data]]
+literature = "miiller1971_pd_mp1"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in x, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation where symmetry fixes it (checked as eigenvectors of the dynamical matrix): L along the wave vector, T across it (two equal branches along Gamma-X and Gamma-L), T1 along [1,-1,0] and T2 along [0,0,1] for Gamma-K-X. Along X-W-X (1,x,0) the branch polarised along [0,0,1] is T001, and the other two mix [1,0,0] and [0,1,0]: Lambda the lower and Pi the upper, the labels of Miiller and Brockhouse matched by the energies (within 0.6% rms)."
+vdos_of_datafile = "Pd_sg225_mp1.ncmat"
+extra = true
+
+[[plot.data]]
+literature = "miiller1971_pd_mp2"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in x, smooth by construction."
+branch_reason = "As for MP1."
+vdos_of_datafile = "Pd_sg225_mp2.ncmat"
+extra = true

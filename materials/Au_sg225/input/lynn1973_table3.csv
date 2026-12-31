@@ -1,0 +1,25 @@
+# J. W. Lynn, H. G. Smith and R. M. Nicklow, Phys. Rev. B 8 (1973) 3493,
+# Table III (p. 3496): force constants (10^3 dyn/cm) of the fourth neighbour
+# general model M1 and the fifth neighbour mixed axially symmetric model M2,
+# with their least-squares errors, the matrix of neighbour n ((alpha1,
+# beta3, beta2), (beta3, alpha2, beta1), (beta2, beta1, alpha3)), location
+# in units of a/2. For neighbour 1 (1,1,0) the constants are printed as
+# alpha1, alpha2 and beta3: alpha2 there is the zz element (alpha3 of the
+# matrix, as xx = yy by symmetry). Restrictions of M2 as printed.
+neighbour,location,constant,M1,M1_err,M2,M2_err,restriction
+1,(1 1 0),alpha1,16.43,0.09,16.61,0.10,
+1,(1 1 0),alpha2,-6.54,0.10,-6.65,0.15,
+1,(1 1 0),beta3,19.93,0.14,19.93,0.16,
+2,(2 0 0),alpha1,4.04,0.17,3.95,0.22,
+2,(2 0 0),alpha2,-1.27,0.11,-1.13,0.12,
+3,(2 1 1),alpha1,0.80,0.05,1.00,0.05,
+3,(2 1 1),alpha2,0.39,0.05,0.28,0.04,
+3,(2 1 1),beta1,0.16,0.06,0.24,,beta1=(alpha1-alpha2)/3
+3,(2 1 1),beta2,0.54,0.04,0.48,,beta2=2 beta1
+4,(2 2 0),alpha1,-0.75,0.05,-0.57,0.05,
+4,(2 2 0),alpha3,-0.14,0.09,-0.21,0.07,
+4,(2 2 0),beta3,-0.36,0.11,-0.36,,beta3=alpha1-alpha3
+5,(3 1 0),alpha1,,,-0.17,0.06,
+5,(3 1 0),alpha2,,,-0.02,0.03,
+5,(3 1 0),alpha3,,,0.00,,alpha3=(9 alpha2-alpha1)/8
+5,(3 1 0),beta3,,,-0.06,,beta3=3(alpha1-alpha2)/8
