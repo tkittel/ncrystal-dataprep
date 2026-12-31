@@ -30,10 +30,15 @@
 # the files for ncrystal-datalib: validation plots and data from
 # publications.
 
+import csv
+
 import NCrystal as NC
 import numpy as np
+import produce
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import bvk, compare, matutils, plots
+
+THZ = 4.135667696 # meV per THz
 
 fn = 'Pt_sg225.ncmat'
 el = 'Pt'
@@ -78,6 +83,120 @@ def data_file():
 def label():
     return compare.old( 'Fig. 3 of Landolt-Boernstein (Dutton et al. 1972, '
                         '90K), kept' )
+
+def bvk_file():
+    return matutils.subdir( 'output' ) / produce.fn_bvk
+
+def bvk_label():
+    return compare.candidate( 'Born-von Karman, 8 neighbours, Dutton et al.'
+                              ' 1972 (90K)' )
+
+def read_csv( name ):
+    lines = [ ln for ln in ( matutils.subdir( 'input' ) / name ).read_text()
+              .splitlines() if ln and not ln.startswith( '#' ) ]
+    return list( csv.DictReader( lines ) )
+
+# Wave vectors (units 2pi/a) of the directions of Dutton et al. 1972.
+directions = { '[00z]' : lambda z : ( 0, 0, z ), '[zzz]' : lambda z :
+               ( z, z, z ), '[0zz]' : lambda z : ( 0, z, z ),
+               '[1z0]' : lambda z : ( 1, z, 0 ), '(00z)' : lambda z :
+               ( 0, 0, z ), '(0zz)' : lambda z : ( 0, z, z ),
+               '(0z1)' : lambda z : ( 0, z, 1 ) }
+
+def dutton_points( table = 1 ):
+    # (branch, q, nu, err) of Table 1 and the T1 branch of Table 2 at 90 K
+    # (table 1), or Table 3 at 473 K (table 3).
+    if table == 3:
+        return [ ( r['branch'], directions[r['branch'][:5]](
+            float( r['zeta'] ) ), float( r['nu_THz'] ),
+                   float( r['nu_err_THz'] ) )
+                 for r in read_csv( 'dutton1972_table3.csv' ) ]
+    out = [ ( r['branch'], directions[r['branch'][:5]]( float( r['zeta'] ) ),
+              float( r['nu_THz'] ), float( r['nu_err_THz'] ) )
+            for r in read_csv( 'dutton1972_table1.csv' ) ]
+    return out + [ ( '[0zz]T1', ( 0, float( r['zeta'] ), float( r['zeta'] ) ),
+                     float( r['nu90_THz'] ), float( r['nu90_err_THz'] ) )
+                   for r in read_csv( 'dutton1972_table2.csv' )
+                   if r['nu90_THz'] ]
+
+def model_rms( model, table = 1 ):
+    # rms deviation (THz) of a model of Table 4 from the measured phonons
+    # (nearest branch), by branch and in all.
+    sh = produce.dutton_shells( model )
+    d = {}
+    for br, q, nu, _ in dutton_points( table ):
+        E = bvk.energies( sh, produce.mass, [ q ] )[0] / THZ
+        d.setdefault( br, [] ).append( float( np.min( np.abs( E - nu ) ) ) )
+    rms = lambda v: float( np.sqrt( np.mean( np.square( v ) ) ) ) # noqa: E731
+    every = [ x for v in d.values() for x in v ]
+    return { k : rms( v ) for k, v in d.items() }, rms( every )
+
+def bvk_numbers():
+    # The models of Table 4 of Dutton et al. 1972 against their phonons, the
+    # heat capacity of Furukawa et al. 1974 less gamma T and the msd of Butt
+    # et al. 1988.
+    T = np.asarray( furukawa_T, dtype = float )
+    cp = np.asarray( furukawa_cp ) - furukawa['gamma'] * T
+    at = [ 2, 4, 10, 20, 25, 50, 100, 200, 298.15 ]
+    sel = [ furukawa_T.index( t ) for t in at ]
+    print( 'Cv/(Cp-gamma T)-1 at ' + ', '.join( f'{t:g}' for t in at ) + ' K' )
+    dev = compare.cv_file( data_file(), T ) / cp - 1
+    th = compare.theta0( *compare.full_vdos( data_file() ) )
+    print( f'  {fn}: ' + ' '.join( f'{x:+.3f}' for x in dev[sel] )
+           + f', theta0 {th:.1f} K' )
+    for model in ( 'n4', 'n6', 'n8', 'n8_anomaly_removed' ):
+        Ew = produce.dutton_model( model )
+        x, g = bvk.vdos( Ew, 0.05 )
+        dev = np.array( [ compare.cv( x, g, t ) for t in T ] ) / cp - 1
+        br, tot = model_rms( model )
+        print( f'  model {model}: ' + ' '.join( f'{v:+.3f}' for v in dev[sel] )
+               + f', theta0 {compare.theta0( x, g ):.1f} K, msd at 293.15 K'
+               f' {bvk.msd( Ew, produce.mass, 293.15 ):.5f} Aa^2, phonons at'
+               f' 90 K rms {tot:.3f} THz (' + ', '.join(
+                   f'{k} {v:.3f}' for k, v in br.items() ) + '), at 473 K'
+               f' {model_rms( model, 3 )[1]:.3f} THz' )
+
+def plot_dispersion( plt ):
+    # Measured phonons (90 K, and 473 K) and the branches of the models with
+    # 6 and 8 neighbours of Dutton et al. 1972.
+    segs = ( ( 'Gamma-X', ( 0, 0, 0 ), ( 0, 0, 1 ), '[00z]' ),
+             ( 'X-W', ( 1, 0, 0 ), ( 1, 0.5, 0 ), '[1z0]' ),
+             ( 'Gamma-K-X', ( 0, 0, 0 ), ( 0, 1, 1 ), '[0zz]' ),
+             ( 'Gamma-L', ( 0, 0, 0 ), ( 0.5, 0.5, 0.5 ), '[zzz]' ) )
+    fig, axs = plt.subplots( 1, 4, figsize = ( 6.4, 3.6 ), sharey = True,
+                             layout = 'constrained',
+                             width_ratios = [ 1, 0.5, 1.41, 0.87 ] )
+    for ax, ( name, q0, q1, d ) in zip( axs, segs, strict = True ):
+        s = np.linspace( 0, 1, 101 )
+        q = np.array( q0 ) + s[:, None] * ( np.array( q1 ) - q0 )
+        z = s * ( q1[1] if d == '[1z0]' else 1 ) * ( 0.5 if d == '[zzz]'
+                                                    else 1 )
+        for model, ls in ( ( 'n6', '--' ), ( 'n8', '-' ) ):
+            ax.plot( z, bvk.energies( produce.dutton_shells( model ),
+                                      produce.mass, q ) / THZ, ls,
+                     color = 'C0' if model == 'n8' else 'C1', lw = 0.8 )
+        for table, mk in ( ( 1, 'o' ), ( 3, 's' ) ):
+            pts = [ p for p in dutton_points( table )
+                    if p[0][1:4] == d[1:4] and p[0][0] in '[(' ]
+            pts = [ p for p in pts if ( d == '[1z0]' ) == ( p[0][1:4] in
+                                                          ( '1z0', '0z1' ) ) ]
+            if pts:
+                zz = [ next( v for v in p[1] if 0 < v < 1 ) if d == '[1z0]'
+                       else max( p[1] ) for p in pts ]
+                ax.errorbar( zz, [ p[2] for p in pts ], [ p[3] for p in pts ],
+                             fmt = mk, ms = 3, color = 'k', mfc = 'none' )
+        ax.set_title( name, fontsize = 8 )
+        ax.set_xlabel( 'zeta' )
+    axs[0].set_ylabel( 'Frequency [THz]' )
+    axs[0].plot( [], [], '-', color = 'C0', label = 'BvK 8 neighbours' )
+    axs[0].plot( [], [], '--', color = 'C1', label = 'BvK 6 neighbours' )
+    axs[0].plot( [], [], 'o', color = 'k', mfc = 'none',
+                 label = compare.measured( 'Dutton et al. 1972, 90K' ) )
+    axs[0].plot( [], [], 's', color = 'k', mfc = 'none',
+                 label = compare.measured( '473K' ) )
+    fig.legend( loc = 'outside lower center', ncols = 4, frameon = False,
+                fontsize = 6 )
+    plots.save( fig, 'dispersion.svg' )
 
 def mp_curve():
     # Phonon DOS of the Materials Project as a VDOS curve on a uniform grid
@@ -129,7 +248,8 @@ def thermo():
     # 1974, electronic part removed (printed).
     T = np.asarray( furukawa_T, dtype = float )
     g = furukawa['gamma']
-    dev = compare.plot_thermo( [ ( label(), data_file() ) ], T,
+    dev = compare.plot_thermo( [ ( label(), data_file() ),
+                                 ( bvk_label(), bvk_file() ) ], T,
                                np.asarray( furukawa_cp ) - g * T,
                                np.asarray( furukawa_S ) - g * T,
                                'Furukawa et al. 1974, less gamma T', 300 )
@@ -155,9 +275,13 @@ def plot_msd( plt ):
     msd_f = [ NC.createInfo( f'{data_file()};temp={t}K' ).atominfos[0].msd
               for t in T ]
     msd_m = [ mp_material( t ).info.atominfos[0].msd for t in T ]
+    msd_b = [ NC.createInfo( f'{bvk_file()};temp={t}K' ).atominfos[0].msd
+              for t in T ]
     cl = compare.candidate( f'Materials Project mp-{mpid} (DFT)' )
-    for lbl, v, st in zip( ( label(), cl ), ( msd_f, msd_m ),
-                           compare.styles( [ label(), cl ] ), strict = True ):
+    bl = bvk_label()
+    for lbl, v, st in zip( ( label(), cl, bl ), ( msd_f, msd_m, msd_b ),
+                           compare.styles( [ label(), cl, bl ] ),
+                           strict = True ):
         ax.plot( T, v, label = lbl, **st )
     ts = np.array( [ 100, 200, 293, 400, 600, 800, 1000 ] )
     ax.plot( ts, sears_msd( ts ), 's', ms = 4, color = 'C0', mfc = 'none',
@@ -360,6 +484,8 @@ def main():
     plot_structures()
     plot_vdos( plt )
     thermo()
+    bvk_numbers()
+    plot_dispersion( plt )
     plot_msd( plt )
     plot_xs_exfor( plt )
     datalib()

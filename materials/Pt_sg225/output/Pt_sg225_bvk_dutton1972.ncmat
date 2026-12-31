@@ -1,0 +1,82 @@
+NCMAT v8
+#
+# Platinum (Pt, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 2041K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York, Cubic
+#     closest packed, ccp, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008480
+#    https://www.crystallography.net/cod/9008480.html
+#
+# That entry (also AMCSD 0011157) has a=3.9231Aa. Entry 9012957 (Owen and
+# Yates 1933) has 3.9158kX (3.9237Aa) at 18C.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9012957.html
+#    https://www.materialsproject.org/materials/mp-126
+#
+# The VDOS curve was calculated for NCrystal from the force constants of the
+# eighth neighbour Born-von Karman model fitted to the phonons measured by
+# inelastic neutron scattering at 90K, Table 4 of:
+#
+#    "Crystal dynamics of platinum by inelastic neutron scattering"
+#    D. H. Dutton, B. N. Brockhouse and A. P. Miiller
+#    Can. J. Phys. 50 (1972) 2915
+#    https://doi.org/10.1139/p72-385
+#
+# The phonons soften by about 2% from 90 to 473K. Its mean squared
+# displacement at 293K is 0.0044Aa^2, against 0.0041(3)Aa^2 measured by
+# X-ray diffraction (B=0.32(2)Aa^2 [1]).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# Scattering lengths are taken as constant, so the interference with the
+# resonance of Pt-195 at 11.9eV is missing: measured total cross sections are
+# 3 to 7% lower at 4.8 to 6.3eV and rise above them from 8eV.
+#
+# References:
+#  [1]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
+#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
+#       396, https://doi.org/10.1107/S0108767387011929
+#
+@CELL
+  cubic 3.9231
+@SPACEGROUP
+  225
+@ATOMSITES
+  Pt 0 0 0
+@DYNINFO
+  element Pt
+  fraction 1
+  type vdos
+  vdos_egrid 0.00018282415445372 0.02443749531198
+  vdos_density .01185753 .03262632 .06467305 .1047737 .1566474 .2202941 .2954602
+     .3742488 .473142 .5798236 .6944021 .8254025 .9675721 1.112616 1.284212
+     1.465769 1.647472 1.848917 2.071011 2.299298 2.540917 2.795829 3.080724
+     3.362817 3.65701 3.987415 4.321454 4.686381 5.031058 5.448173 5.826044
+     6.253543 6.715142 7.20019 7.63852 8.158887 8.698984 9.192255 9.846146
+     10.35997 10.99078 11.6235 12.21159 13.02567 13.58755 14.32497 15.01283
+     15.77684 16.54421 17.38217 18.11169 18.94301 19.66286 20.56974 21.29639
+     22.17072 23.15269 23.9 24.79421 25.62375 26.45044 27.43466 28.31564 29.17811
+     30.171 30.97391 32.02875 33.03543 33.84905 34.96588 35.8344 37.1911 38.01122
+     39.32187 40.49466 41.39344 42.73362 44.10206 45.36503 46.98508 48.23891
+     49.60039 51.55383 53.22957 55.0942 57.00567 59.27778 61.28874 64.11229
+     67.00505 70.21007 73.88822 78.47985 83.96116 91.54829 103.6906 131.7393
+     114.9227 98.84225 94.35333 91.47133 89.0968 87.66207 86.20453 85.52958
+     84.60623 84.12719 83.67642 83.37784 83.15877 82.18399 77.4345 74.42467
+     72.35326 70.91071 69.51738 68.40722 67.56693 66.56094 65.7592 64.9506
+     64.64703 63.74774 63.46731 62.66409 62.09831 61.65444 60.37788 58.03618
+     55.33308 53.01896 51.62484 50.29023 49.03289 47.85786 46.81228 45.64304
+     44.57659 43.69715 42.57544 41.56192 40.58125 39.60908 38.67207 37.37919
+     36.39697 35.14311 34.07511 32.93486 31.55658 30.15667 28.76178 27.17022
+     25.60106 23.70347 21.59413 19.08951 16.92376 18.67839 22.93106 26.61071
+     30.35914 33.72968 37.32432 40.89887 44.88841 48.88259 53.20674 58.50423
+     64.7967 75.40327 81.14086 84.14703 86.78573 89.98315 92.71381 95.72654
+     98.40968 101.4568 103.8598 106.8559 109.126 101.41 78.83949 67.25997 59.10276
+     52.41966 46.84087 41.99971 37.65816 33.533 29.78882 26.14588 22.52844 18.7576
+     14.2955 9.561758 7.217879 3.863961 0

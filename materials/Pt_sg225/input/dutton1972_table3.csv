@@ -1,0 +1,21 @@
+# D. H. Dutton, B. N. Brockhouse and A. P. Miiller, Can. J. Phys. 50 (1972)
+# 2915, Table 3 (p. 2919): phonon frequencies nu (THz) of platinum at 473 K
+# with their errors (mean ratio to 90 K 0.980(3), text).
+branch,zeta,nu_THz,nu_err_THz,unsure
+(00z)T,0.30,1.49,0.04,0
+(00z)T,0.60,2.87,0.04,0
+(00z)T,1.00,3.73,0.08,0
+(00z)L,0.30,2.74,0.05,0
+(00z)L,0.60,4.63,0.06,0
+(00z)L,1.00,5.65,0.07,0
+(0zz)T1,0.30,1.42,0.05,0
+(0zz)T1,0.60,2.77,0.05,0
+(0zz)T1,1.00,3.71,0.06,0
+(0zz)L,0.20,2.80,0.05,0
+(0zz)L,0.50,4.88,0.06,0
+(0zz)L,0.75,4.19,0.07,0
+(0z1)Lambda,0.30,3.44,0.07,0
+(0z1)Lambda,0.50,3.18,0.07,0
+(0z1)Pi,0.20,5.44,0.04,0
+(0z1)Pi,0.50,4.56,0.05,0
+(0z1)Pi,0.75,3.95,0.06,0

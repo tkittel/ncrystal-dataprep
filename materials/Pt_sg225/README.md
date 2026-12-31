@@ -58,8 +58,16 @@ Changes against Pt_sg225.ncmat of NCrystal 4.4.6:
   (1981) 117, https://doi.org/10.1007/10201666_33: Fig. 3 (source of the
   VDOS).
 - D. H. Dutton, B. N. Brockhouse and A. P. Miiller, Can. J. Phys. 50
-  (1972) 2915: the phonons and force constants behind the curve (not
-  read).
+  (1972) 2915, https://doi.org/10.1139/p72-385: phonons of a single
+  crystal by inelastic neutron scattering at 90 K (Table 1, and the T1
+  branch along [0zz] with its Kohn anomaly at 90, 296 and 473 K in Table
+  2), 17 phonons at 473 K (Table 3, mean ratio to 90 K 0.980(3)), and the
+  force constants of Born-von Karman models with 4, 6 and 8 neighbour
+  shells, and 8 shells with the T1 branch replaced by a smooth curve
+  ("anomaly removed"), fitted at 90 K (Table 4). In
+  `input/dutton1972_table*.csv` (two independent transcriptions, Table 4
+  checked against the page). The text calls Table 4 "Table 3" once (p.
+  2918).
 - G. T. Furukawa, M. L. Reilly and J. S. Gallagher, J. Phys. Chem. Ref.
   Data 3 (1974) 163, https://doi.org/10.1063/1.3253137: Table 10 (Cp and
   S, selected values), gamma 6.55(5) mJ/(K^2 mol) (p. 185).
@@ -75,9 +83,49 @@ uij. Unchanged.
 
 ## Dynamics
 
-Not re-evaluated. msd 0.000868, 0.001672 and 0.004396 Aa^2 at 20, 100 and
-293.15K. The curve is for 90K: the header states the softening of about 2%
-to 473K.
+msd 0.000868, 0.001672 and 0.004396 Aa^2 at 20, 100 and 293.15K. The
+curve is for 90K: the header states the softening of about 2% to 473K.
+
+The four models of Table 4 of Dutton et al. 1972 are computed here. Each
+is computed with `ncdataprep.bvk` (64^3 mesh), the
+8 neighbour model also as the data file
+`output/Pt_sg225_bvk_dutton1972.ncmat` (192^3 mesh). Against the phonons
+(nearest branch, 90 K: the 84 of Table 1 and the 16 of the T1 branch at
+90 K), the heat capacity of Furukawa et al. 1974 less gamma T, and Butt
+et al. 1988 (msd 0.00405(25) Aa^2 at 293 K):
+
+| | file | 4 neighbours | 6 | 8 | 8, anomaly removed |
+| --- | --- | --- | --- | --- | --- |
+| rms, phonons at 90 K [THz] | | 0.060 | 0.039 | 0.030 | 0.059 |
+| rms, T1 branch [THz] | | 0.032 | 0.028 | 0.030 | 0.120 |
+| rms, 473 K [THz] | | 0.116 | 0.104 | 0.096 | 0.103 |
+| Cv/(Cp-gamma T)-1, 2 K | +2.3% | -2.7% | -4.1% | -3.0% | -0.3% |
+| 4 K | +2.4% | -1.2% | -1.8% | -0.9% | +1.4% |
+| 10 K | +2.2% | +1.3% | +2.6% | +3.4% | +0.7% |
+| 20 K | +3.8% | +5.0% | +4.6% | +5.3% | -0.3% |
+| 25 K | +4.2% | +5.3% | +4.8% | +5.1% | +0.8% |
+| 50 K | +1.8% | +2.0% | +2.1% | +1.8% | +0.8% |
+| 100 K | +1.8% | +1.7% | +1.9% | +1.7% | +1.5% |
+| 298.15 K | +0.9% | +0.8% | +0.9% | +0.8% | +0.8% |
+| Debye temperature at 0 K [K] | 233.1 | 237.2 | 239.1 | 237.4 | 235.1 |
+| msd at 293.15 K [Aa^2] | 0.00440 | 0.00439 | 0.00439 | 0.00439 | 0.00431 |
+
+The file, digitised from the curve of the 6 neighbour model, and that
+model computed here differ below 10 K (Debye temperature at 0 K 233.1
+against 239.1 K): the digitised curve has more weight at the lowest
+energies. Above 50 K all models and the file agree within 0.3% in Cv and give the
+same msd (8% above Butt et al., 1.4 standard deviations). At 10 to 25 K
+the models fitted to the measured T1 branch are 3 to 5% above the
+measured Cp (stated uncertainty below 1%), like the file. Only the model
+without the Kohn anomaly agrees within 1.5% at all temperatures, but it
+misses the measured T1 branch by up to 0.21 THz (10%) at z = 0.35 to 0.55
+and by -0.06 THz (11%) at z = 0.1: its agreement in Cv comes from errors
+that compensate, so it is not a better VDOS. At 473 K all models are 0.1
+THz (2%) above the measured phonons, the softening stated in the header.
+The 8 neighbour model fits the phonons best, but is no closer to the
+measurements than the file. The file is kept (`open.json`).
+
+![Dispersion](results/plots/dispersion.svg)
 
 ## Validation
 
@@ -90,4 +138,6 @@ gamma T.
 
 ## Open issues
 
+- The VDOS curve of the file (digitised) or the exact one of the 8
+  neighbour model of Dutton et al. 1972: `open.json`.
 - Interference with the 11.9eV resonance missing (NCrystal feature).

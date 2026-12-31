@@ -1,4 +1,6 @@
 {
  "papers_wanted": [],
- "questions": []
+ "questions": [
+  "Pt_sg225.ncmat: keep its VDOS curve (digitised from Fig. 3 of the Landolt-Boernstein chapter, i.e. the sixth neighbour Born-von Karman model of Dutton et al., Can. J. Phys. 50 (1972) 2915, fitted to phonons at 90 K), or replace it by the curve computed exactly from the eighth neighbour model of the same paper (Table 4, output/Pt_sg225_bvk_dutton1972.ncmat)? The eighth neighbour model fits the measured phonons best (rms 0.030 THz over 100 phonons at 90 K, against 0.039 for six neighbours). Against the heat capacity of Furukawa et al. 1974 (J. Phys. Chem. Ref. Data 3, 163, Table 10) less gamma T (6.55 mJ/(K^2 mol)), file and eighth neighbour model: Cv/Cp-1 at 2 K +2.3% and -3.0%, 4 K +2.4% and -0.9%, 10 K +2.2% and +3.4%, 20 K +3.8% and +5.3%, 50 K +1.8% and +1.8%, 100 K +1.8% and +1.7%, 298.15 K +0.9% and +0.8% (stated uncertainty of Cp 1% at 1 K, 0.4% at 50 K, 0.3% at 300 K). msd at 293.15 K 0.00440 and 0.00439 Aa^2 (Butt et al. 1988: 0.00405(25)). The model of the same paper fitted with the Kohn anomaly of the T1 branch smoothed away agrees with the heat capacity within 1.5% from 2 to 298 K, but misses the measured T1 branch by up to 10%, so its agreement comes from compensating errors. Recommended: keep the curve of the file (no measurement favours the exact curve, and the file stays as it is apart from its header)."
+ ]
 }

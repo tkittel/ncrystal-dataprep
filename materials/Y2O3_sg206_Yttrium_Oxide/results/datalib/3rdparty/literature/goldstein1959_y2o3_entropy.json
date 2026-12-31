@@ -1,0 +1,19 @@
+{
+ "id": "goldstein1959_y2o3_entropy",
+ "reference": {
+  "authors": ["H.W.Goldstein", "E.F.Neilson", "P.N.Walsh", "D.White"],
+  "title": "The heat capacities of yttrium oxide (Y2O3), lanthanum oxide (La2O3) and neodymium oxide (Nd2O3) from 16 to 300 K",
+  "publication": "The Journal of Physical Chemistry 63 (1959) 1445-1449",
+  "year": 1959,
+  "doi": "10.1021/j150579a028"
+ },
+ "origin": "Entropy of cubic Y2O3 per mol of Y2O3, by adiabatic calorimetry on 60.868 g of powder (purity above 99.9%), in thermochemical calories (4.184 J) in the publication. Table II, from the smoothed Cp, with 0.112 cal/(K mol) from a Debye extrapolation below 16 K, S(298.16 K) to 0.07 cal/(K mol).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [16.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 298.16, 300.0],
+   "s_J_per_K_mol": [0.469, 0.807, 1.724, 3.169, 5.251, 7.812, 10.761, 14.046, 17.59, 21.33, 29.25, 37.51, 45.882, 54.237, 62.446, 70.429, 78.145, 85.6, 92.805, 99.132, 99.772]
+  }
+ ]
+}

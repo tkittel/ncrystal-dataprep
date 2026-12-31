@@ -129,9 +129,22 @@ not have (Crossref).
   digit against the page image (all 55 rows agree): second differences
   of Cp smooth, H(298.15K) from Cp within 0.03% of the table, Phi = S -
   H/T within 0.07% in every row. They are in `scripts/plots.py`.
-- V. V. Korshunov et al. 1983 and S. A. Aldzhanov 1989 (held): heat
-  capacities only in figures (in reduced units for Aldzhanov), not used
-  as Tyurin et al. tabulate the same range.
+- S. Jandl, J. L. Brebner and B. M. Powell, Phys. Rev. B 13 (1976) 686,
+  https://doi.org/10.1103/PhysRevB.13.686: inelastic neutron scattering
+  at 100K on a crystal of mostly the epsilon polytype, measured
+  dispersion only in figures, fitted by an axially symmetric Born-von
+  Karman model of five bonds. Table I (bonds) and Table II (force
+  constants, N/m), p. 688, in `input/jandl1976_table1.csv` and
+  `input/jandl1976_table2.csv` (two independent transcriptions, checked
+  against the page). Equilibrium conditions were not imposed (p. 688).
+  Their Debye temperature of the model is 187K as T goes to 0 (p. 690).
+- V. A. Korshunov, M. A. Aldzhanov, K. K. Mamedov and T. G. Kerimov, Phys.
+  Status Solidi B 119 (1983) K47, https://doi.org/10.1002/pssb.2221190160:
+  a VDOS inverted from the heat capacity of Mamedov et al. (figure only),
+  not a measurement, not used. M. A. Aldzhanov, Sov. J. Low Temp. Phys. 15
+  (1989) 41, https://doi.org/10.1063/10.0032099: heat capacities only in a
+  figure in reduced units, not used, as Tyurin et al. tabulate the same
+  range.
 
 ## Structure
 
@@ -217,6 +230,32 @@ entropy at 298.15K is 3.3% (phonopy) and 4.4% (OCLIMAX) above the
 evaluated 70.12 J/(K mol), as if the phonon energies were 4.7 and 6.1%
 too low on average.
 
+The force constants of Jandl et al. 1976, applied to the bonds of this
+structure (`scripts/produce.py`, 30x30x8 mesh, no imaginary modes), are
+a candidate independent of DFT, written for comparison to
+`output/GaSe_sg194_GalliumSelenide_bvk_jandl1976.ncmat`:
+
+| | Born-von Karman, Jandl et al. | phonopy (proposed) |
+| --- | --- | --- |
+| Cv/Cp - 1 at 20, 30, 50K | -21%, -17%, -10% | +23%, +15%, +6.3% |
+| at 70, 100, 200, 298K | -4.5%, -1.6%, -1.1%, -1.9% | +4.4%, +3.0%, +0.1%, -1.3% |
+| S at 298.15K against 70.12 J/(K mol) | -3.5% | +3.3% |
+| msd at 293K / Beq, Ga and Se | 0.70, 0.85 | 1.10, 1.12 |
+| theta0 of the curves, Ga and Se | 228K, 219K | 173K, 166K |
+
+The model is too stiff by about as much as the DFT curves are too soft:
+the measured heat capacity, entropy and Beq lie between the two. Its
+Cv is 10 to 21% below Cp from 20 to 50K, where Cp - Cv is negligible,
+and it gives Bragg intensities 12% higher at d=1Aa than the Beq. Its
+Debye temperature at 0K (215.8K from the sound velocities of the model,
+220 to 228K from the curves) is above the 187K that Jandl et al. give
+for the model on their cell. The bond lengths of their Table I (Ga-Ga
+2.388, Ga-Se 2.473Aa) differ from those of this structure (2.444, 2.453Aa)
+and the model is fitted to low branches along two directions only, so it
+is no better a candidate. At 15K all three candidates are about 20%
+higher relative to Cp than at 20K, which points at the lowest point of
+the smoothed table rather than at the curves.
+
 So the phonopy curves are closer to both measurements and are proposed:
 `output/GaSe_sg194_GalliumSelenide.ncmat`, the data file of the
 validation page, with the OCLIMAX curves as an extra data file
@@ -236,8 +275,8 @@ Written for the proposed file:
 - the OCLIMAX curves as an extra data file.
 
 Missing: total cross sections of GaSe (none in EXFOR, searched in the
-triage), phonon dispersion (Jandl, Brebner and Powell 1976, held, not
-read), and the Bragg changes, which no plot kind of the validation page
+triage), phonon dispersion (Jandl, Brebner and Powell 1976: measured
+branches only in figures), and the Bragg changes, which no plot kind of the validation page
 shows (a total_xs plot needs measured data).
 
 Total cross sections of the files of NCrystal 4.4.6 and the proposed file
@@ -251,5 +290,6 @@ at 293.15 and 20K:
   crystals). Question in `open.json`.
 - VDOS curves made with OCLIMAX (`results/`) or with phonopy (proposed),
   question in `open.json`. Both have a Cv above the measured Cp below
-  200K.
+  200K. The Born-von Karman model of Jandl et al. 1976 (in `output/`, not
+  adopted) is below it by up to 21%.
 

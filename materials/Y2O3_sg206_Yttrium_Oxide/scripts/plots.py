@@ -27,9 +27,11 @@
 # file, of phonondb), msd against the measured displacements, total cross
 # sections of the old and new file. Also a check of the uij orientation with
 # independent structure factors, and the files for ncrystal-datalib:
-# validation plots, the entropy of the NBS tables, the displacements of
-# Maslen et al. 1996 and the phonondb variant.
+# validation plots, the entropy of the NBS tables, the heat capacity and
+# entropy of Goldstein et al. 1959, the displacements of Maslen et al. 1996
+# and the phonondb variant.
 
+import csv
 import json
 
 import NCrystal as NC
@@ -61,6 +63,29 @@ maslen_uij = { '8b' : ( 0.0032, 0.0032, 0.0032, 0.00056, 0.00056, 0.00056 ),
 # al., J. Phys. Chem. Ref. Data 11 (1982), Supplement 2, Table 61), which do
 # not give their sources.
 nbs_s298 = 99.08
+
+# H. W. Goldstein, E. F. Neilson, P. N. Walsh and D. White, J. Phys. Chem. 63
+# (1959) 1445: Cp measured from 16 to 298 K (Table I), smoothed Cp and S
+# (Table II), per mol of Y2O3 in thermochemical calories, S(298.16 K) to
+# 0.07 cal/(K mol) (text, p. 1446).
+cal = 4.184
+goldstein_doi = '10.1021/j150579a028'
+goldstein_s_err = 0.07 * cal
+
+def read_csv( name ):
+    lines = [ ln for ln in ( matutils.subdir( 'input' ) / name ).read_text()
+              .splitlines() if ln and not ln.startswith( '#' ) ]
+    return list( csv.DictReader( lines ) )
+
+def goldstein( table = 1 ):
+    # Table I: (T, Cp); Table II: (T, Cp, S), J/(K mol of Y2O3).
+    rows = read_csv( f'goldstein1959_table{table}.csv' )
+    T = np.array( [ float( r['T_K'] ) for r in rows ] )
+    cp = cal * np.array( [ float( r['Cp_cal_per_K_mol'] ) for r in rows ] )
+    if table == 1:
+        return T, cp
+    return T, cp, cal * np.array( [ float( r['S_cal_per_K_mol'] )
+                                    for r in rows ] )
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
@@ -291,6 +316,34 @@ def thermo( f, T ):
              np.array( [ sum( n * compare.entropy( E, g, t ) for n, ( E, g )
                               in curves ) for t in T ] ) )
 
+ranges = ( ( 15, 27 ), ( 27, 60 ), ( 60, 120 ), ( 120, 200 ), ( 200, 300 ) )
+
+def thermo_numbers():
+    # Harmonic Cv of the candidates against the measured Cp of Goldstein et
+    # al. by range, and their entropy against the smoothed one (Table II).
+    T, cp = goldstein( 1 )
+    T2, _, S2 = goldstein( 2 )
+    out = {}
+    for lbl, f in dyn():
+        d = thermo( f, T )[0] / cp - 1
+        dr = { r : ( d[m].mean(), d[m].min(), d[m].max() ) for r in ranges
+               if ( m := ( r[0] <= T ) & ( r[1] > T ) ).any() }
+        ds = thermo( f, T2 )[1] / S2 - 1
+        out[lbl] = ( dr, dict( zip( T2, ds, strict = True ) ) )
+        print( f'{lbl}: Cv/Cp-1 (Goldstein et al. Table I) ' + ', '.join(
+            f'{a:g}-{b:g} K mean {v[0]:+.3f} ({v[1]:+.3f} to {v[2]:+.3f})'
+            for ( a, b ), v in dr.items() ) + '; S/S-1 (Table II) ' + ', '.join(
+                f'{t:g} K {v:+.3f}' for t, v in zip( T2, ds, strict = True )
+                if t in ( 30, 50, 100, 200, 298.16 ) ) )
+    return out
+
+def plot_thermo():
+    # Cv and entropy of the candidates against Goldstein et al. (Table II),
+    # per mol of atoms.
+    T2, cp2, S2 = goldstein( 2 )
+    compare.plot_thermo( dyn(), T2, cp2 / 5, S2 / 5,
+                         'Goldstein et al. 1959 (smoothed)', 300 )
+
 def plot_xs( plt ):
     # Total cross sections of the old and new file, at 293.15 and 77 K.
     wl = np.linspace( 0.3, 8.0, 1600 )
@@ -439,8 +492,32 @@ def validation():
         f' ({spct2( s / nbs_s298 - 1 )}), that of phonondb {spd:.2f}'
         f' ({spct2( spd / nbs_s298 - 1 )}): the evaluated entropy implies'
         f' phonon energies {implied( s, nbs_s298 )} those of {fn}, and'
-        f' {implied( spd, nbs_s298 )} those of phonondb. No measured heat'
-        f' capacity of {formula} is among the data used.' )
+        f' {implied( spd, nbs_s298 )} those of phonondb. The calorimetric'
+        ' entropy of Goldstein et al. 1959 (Table II, measured from 16 K) is'
+        f' {23.693 * cal:.2f} J/(K mol) at 298.16 K (uncertainty'
+        f' {goldstein_s_err:.2f}),'
+        ' within 0.05% of the NBS value. Below 100 K both curves are below'
+        ' the measured entropy, which includes the excess heat capacity'
+        ' below 30 K (see the heat capacity plot).' )
+    th = thermo_numbers()
+    ( df, _ ), ( dp, _ ) = ( th[lb] for lb, _ in dyn() )
+    r0 = ( 15, 27 )
+    rg = lambda d, r: f'{spct( d[r][1] )} to {spct( d[r][2] )}' # noqa: E731
+    cp_comment = (
+        'Cp measured by adiabatic calorimetry from 16 to 298 K by Goldstein'
+        ' et al. 1959 (Table I), with no electronic or magnetic part. Below'
+        ' 30 K the measured Cp flattens (0.345 cal/(K mol) at 16 K, 0.401 at'
+        ' 20.5 K, 0.801 at 30.9 K), far above a T^3 law from 30 K, which no'
+        ' phonon spectrum can give: both curves are'
+        f' {pct( max( df[r0][2], dp[r0][2] ) )} to'
+        f' {pct( min( df[r0][1], dp[r0][1] ) )} below it there. Cv/Cp'
+        f' - 1 of {fn} is {rg( df, ( 27, 60 ) )} from 30 to 56 K,'
+        f' {rg( df, ( 60, 120 ) )} from 60 to 119 K and'
+        f' {rg( df, ( 200, 300 ) )} from 200 to 298 K, that of phonondb'
+        f' {rg( dp, ( 27, 60 ) )}, {rg( dp, ( 60, 120 ) )} and'
+        f' {rg( dp, ( 200, 300 ) )}: phonondb is closer, but its harmonic Cv'
+        ' exceeds the measured Cp by 1 to 3.3% from 76 to 160 K, which it'
+        ' should not. The paper states no uncertainty of Cp.' )
     me, mepd = ( { e : mean_energy( g, e ) for e in ( el, 'O' ) }
                  for g in ( f, fpd ) )
     reason = (
@@ -489,8 +566,8 @@ literature = "maslen1996_{lo}_uij_{key.lower()}"
 '''
     return f'''\
 # Validation of {fn} against the entropy of the NBS
-# tables and the displacements of {el} and O from X-ray diffraction on a
-# single crystal.
+# tables, the heat capacity and entropy measured by calorimetry, and the
+# displacements of {el} and O from X-ray diffraction on a single crystal.
 
 [[datafile]]
 file = "{fn_phonondb}"
@@ -508,6 +585,24 @@ xmax = 400
 
 [[plot.data]]
 literature = "wagman1982_{lo}_entropy"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "goldstein1959_{lo}_entropy"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "goldstein1959_{lo}"
 divide_by = 5
 gamma = [0, 0]
 
@@ -552,6 +647,29 @@ def datalib():
     compare.export_validation( fn, validation() )
     compare.export_datafile( fn_phonondb )
     export_maslen()
+    gref = { 'authors' : [ 'H.W.Goldstein', 'E.F.Neilson', 'P.N.Walsh',
+                           'D.White' ], 'title' : 'The heat capacities of'
+             ' yttrium oxide (Y2O3), lanthanum oxide (La2O3) and neodymium'
+             ' oxide (Nd2O3) from 16 to 300 K', 'publication' : 'The Journal'
+             ' of Physical Chemistry 63 (1959) 1445-1449', 'year' : 1959,
+             'doi' : goldstein_doi }
+    how = ( f' of cubic {formula} per mol of {formula}, by adiabatic'
+            ' calorimetry on 60.868 g of powder (purity above 99.9%), in'
+            ' thermochemical calories (4.184 J) in the publication.' )
+    T, cp = goldstein( 1 )
+    compare.export_literature(
+        f'goldstein1959_{formula.lower()}', gref, 'Heat capacity Cp' + how
+        + ' Measured points of Table I.', 'heat_capacity',
+        [ { 'temperatures_K' : [ float( t ) for t in T ],
+            'cp_J_per_K_mol' : [ round( float( c ), 3 ) for c in cp ] } ] )
+    T2, _, S2 = goldstein( 2 )
+    compare.export_literature(
+        f'goldstein1959_{formula.lower()}_entropy', gref, 'Entropy' + how
+        + ' Table II, from the smoothed Cp, with 0.112 cal/(K mol) from a'
+        ' Debye extrapolation below 16 K, S(298.16 K) to 0.07 cal/(K mol).',
+        'entropy', [ { 'temperatures_K' : [ float( t ) for t in T2 ],
+                       's_J_per_K_mol' : [ round( float( v ), 3 )
+                                           for v in S2 ] } ] )
     compare.export_literature(
         f'wagman1982_{formula.lower()}_entropy', { 'authors' : [
             'D.D.Wagman', 'W.H.Evans', 'V.B.Parker', 'R.H.Schumm', 'I.Halow',
@@ -596,6 +714,7 @@ def main():
     check_uij()
     plot_vdos( plt )
     plot_msd()
+    plot_thermo()
     plot_xs( plt )
     datalib()
     summary()

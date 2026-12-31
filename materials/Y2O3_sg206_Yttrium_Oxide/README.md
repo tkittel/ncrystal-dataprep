@@ -17,8 +17,12 @@
   authors and DOIs, compatible entries).
 - VDOS curves unchanged (digitised from Bose et al. 2011), although
   phonondb differs (Y 9% softer): a decision for the maintainer. The
-  measured Ueq at 293K (Maslen et al. 1996) favour the file for Y (file
-  +19%, phonondb +30%) and phonondb for O (+18% against +10%).
+  calorimetry of Goldstein et al. 1959 favours phonondb (entropy at 298K
+  within 0.03%, file 3.2% low; heat capacity of the file 1.4 to 10% low
+  from 60 to 120K), but phonondb exceeds the measured Cp by 1 to 3.3%
+  from 76 to 160K. The measured Ueq at 293K (Maslen et al. 1996) favour
+  the file for Y (file +19%, phonondb +30%) and phonondb for O (+18%
+  against +10%).
 - The file name has an underscore in "Yttrium_Oxide" (already in
   FILE_NAMES.md). It is kept.
 
@@ -84,6 +88,14 @@ without authors' initials. It is rewritten in the style of
 - S. V. Ushakov et al., Chem. Mater. 36 (2024) 4868,
   doi:10.1021/acs.chemmater.4c00783 (accepted manuscript from NSF PAR):
   transition and melting temperatures of Y2O3 used for their calibration.
+- H. W. Goldstein, E. F. Neilson, P. N. Walsh and D. White, J. Phys.
+  Chem. 63 (1959) 1445, https://doi.org/10.1021/j150579a028: Cp of cubic
+  Y2O3 by adiabatic calorimetry from 16 to 298 K (Table I, 58 points),
+  smoothed Cp and the entropy from it (Table II), S(298.16 K) = 23.693(70)
+  cal/(K mol) = 99.13(29) J/(K mol), with 0.112 cal/(K mol) from a Debye
+  extrapolation below 16 K. No uncertainty of Cp is stated. In
+  `input/goldstein1959_table1.csv` and `input/goldstein1959_table2.csv`
+  (two independent transcriptions, rows checked against the page).
 - NIST-JANAF has no table of Y2O3 (nor of any Y compound), and Konings
   et al. 2014 (f-elements) do not cover it. Bose et al. compare with a
   JANAF curve above 300K, of the 1985 edition. The NBS tables (Wagman et
@@ -188,7 +200,42 @@ neutron powder), half the mean msd of either candidate (0.0048, 0.0047).
 The measured VDOS of Bose et al. (300K, inelastic neutron scattering) is
 only in a figure (Fig. 2), neutron-weighted and so about 80% from O, with
 no table or supplement. Fig. 8 has no heat capacity below 300K. The curves
-of the file are kept: no measurement decides.
+of the file are kept: the decision is the maintainer's.
+
+### Heat capacity
+
+Goldstein et al. 1959 measured Cp from 16 to 298 K (`thermo.svg`). Cv/Cp
+- 1 of the harmonic curves against the measured points (Table I), and S/S
+- 1 against their entropy (Table II):
+
+| | file (Bose et al.) | phonondb |
+| --- | --- | --- |
+| Cv/Cp-1, 16 to 26 K | -78 to -36% | -81 to -29% |
+| 31 to 41 K | -24 to -19% | -11 to -7% |
+| 44 to 56 K | -17 to -11% | -3.5 to +2.4% |
+| 66 to 119 K | -10 to -1.4% | +0.2 to +3.3% |
+| 125 to 200 K | -1.0 to +0.2% | +0.2 to +2.8% |
+| 207 to 298 K | -2.3 to 0.0% | -1.9 to +0.9% |
+| S/S-1, 50 K | -31.5% | -22.0% |
+| 100 K | -12.9% | -4.1% |
+| 200 K | -4.7% | -0.1% |
+| 298.16 K | -3.2% | 0.0% |
+| S(298.16 K) [J/(K mol)] | 95.96 | 99.10 |
+
+The measured S(298.16 K), 99.13(29) J/(K mol), is 11 standard deviations
+above the file and agrees with phonondb (and with the 99.08 of the NBS
+tables). Below 30 K the measured Cp flattens (0.345 cal/(K mol) at 16 K,
+0.801 at 30.9 K), far above a T^3 law: an excess no phonon spectrum gives
+(impurities of Gd, Dy and Ho oxides below 0.04% in all, or the
+calorimetry), which also lowers the entropy ratios below 100 K. From 44
+K phonondb is within 3.5% of the measurement, but from 76 to 160 K its
+harmonic Cv is 1 to 3.3% above Cp, which a harmonic Cv should not be
+(the paper states no uncertainty of Cp, and Cp - Cv is not known here).
+The file is at or below Cp everywhere, by 10% at 66 K and 2.6% at 100 K. So
+no candidate agrees within the measurement, phonondb is much closer, and
+the Ueq of Y (above) is the only measurement that favours the file.
+
+![Heat capacity and entropy](results/plots/thermo.svg)
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -229,18 +276,21 @@ averaged point (EXFOR 12634034). Y absorbs little (1.28 barn at 2200 m/s).
 Delivered to ncrystal-datalib (`results/datalib/`, written by
 `scripts/plots.py`): plots of the entropy against S(298.15K)=99.08
 J/(K mol) of the NBS tables (Wagman et al. 1982, Table 61, an evaluation
-without sources, shown as calculated: file 95.95, phonondb 99.09), of the
+without sources, shown as calculated: file 95.95, phonondb 99.09) and the
+calorimetric entropy of Goldstein et al. 1959 (Table II), of the heat
+capacity measured by Goldstein et al. (Table I), of the
 msd (Ueq) of Y and O and of the uij of the three sites against Maslen et
 al. 1996 (293K, without uncertainties), and of the phonon spectra, with the
 phonondb variant (`output/Y2O3_sg206_Yttrium_Oxide_phonondb.ncmat`) as an
-extra data file, and the summary of `results/summary.md`. No heat capacity
-plot: no measured Cp below 300K was found.
+extra data file, and the summary of `results/summary.md`.
 
 ## Open issues
 
 - VDOS of Bose et al. (file) or of phonondb: decision for the maintainer.
-  The measured Ueq of Maslen et al. do not decide (Y favours the file, O
-  phonondb). A calorimetric S(298K) would settle it (not asked for).
+  The calorimetry of Goldstein et al. 1959 favours phonondb (entropy at
+  298K, heat capacity from 44K), which however exceeds the measured Cp by
+  up to 3.3% from 76 to 160K. The measured Ueq of Maslen et al. do not
+  decide (Y favours the file, O phonondb).
   The measured neutron-weighted VDOS of Bose et al. (Fig. 2 only) could
   be digitised, but it mostly shows O, where the candidates differ less.
 - uij shapes from phonondb (used, as for the whole series) or the

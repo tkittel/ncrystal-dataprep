@@ -1,0 +1,132 @@
+NCMAT v8
+#
+# Gallium selenide (beta-GaSe, hexagonal, SG-194 / P6_3/mmc)
+#
+# Crystals of the epsilon polytype of GaSe decompose at 1194K into a melt
+# and gamma-GaSe [3]. The layers of GaSe (Se-Ga-Ga-Se) stack in several
+# polytypes, of which the beta polytype (2H) is described. Most grown
+# crystals are reported to be of the epsilon polytype (P-6m2), with the same
+# layers stacked otherwise.
+# With the layers of this file, the Bragg cross sections of epsilon differ
+# from those of this file by 3% on average from 0.5 to 16.5Aa at 293K,
+# but many of its peaks are several times stronger or weaker (e.g. 13 against
+# 53 barn at d=3.25Aa, 45 against 4 at d=3.18Aa), so this file does not
+# describe the diffraction peaks of epsilon crystals.
+#
+# Structure converted from:
+#
+#    "Affinement sur monocristal de la structure du polytype 2H du
+#     seleniure de gallium GaSe forme beta"
+#    Benazeth, S., Nguyen-Huy Dung, Guittard, M. and Laruelle, P.
+#    [Acta Crystallographica C 44, 1988]
+#    DOI: https://dx.doi.org/10.1107/S0108270187010102
+#
+# Single crystal X-ray diffraction at 293K: Ga at z=0.1736 and Se at
+# z=0.60151 (Ga-Ga 2.444Aa, Ga-Se 2.453Aa within a layer).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9008968.html
+#    https://www.materialsproject.org/materials/mp-1943
+#
+# The second is relaxed by DFT, with c 3.3% larger. Entry 1530863 of the
+# Crystallography Open Database (Tatarinova, Auleitner and Pinsker 1956,
+# electron diffraction) has Ga and Se swapped (Se-Se pairs at 2.32Aa).
+#
+# The VDOS curves were calculated from the axially symmetric Born-von Karman
+# model of Jandl et al. [5] (five bonds, force constants of Table II fitted to
+# the dispersion measured at 100K on a crystal of mostly the epsilon
+# polytype), applied to the bonds of this structure (mesh of 30x30x8 wave
+# vectors). The mean squared displacements they give at 293K (Ga 0.0092, Se
+# 0.0105Aa^2) are 0.70 (Ga) and 0.85 (Se) times those of the Beq measured by
+# Benazeth et al. (Ga 0.0132, Se 0.0123Aa^2), and Bragg intensities differ
+# from those of the measured values by +3% at d=2Aa and +12% at d=1Aa. For
+# comparison only (not adopted): its heat capacity is below the one measured
+# by Tyurin et al. [4] (epsilon polytype) by up to 21% from 20 to 50K.
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# phonopy [1] for 293K from the calculation of [2]: Ga and Se move about
+# 1.5 and 1.7 times more along c than normal to it. Only the shapes are
+# used, the magnitudes of the displacements follow from the VDOS curves.
+#
+# References:
+#  [1]: Togo, A. and Tanaka, I., "First principles phonon calculations in
+#       materials science", Scripta Materialia 108 (2015) 1,
+#       https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: phonondb of A. Togo, PBEsol calculation of GaSe (mp-1943), version
+#       of 2018-04-17, with the same force constants as:
+#      https://mdr.nims.go.jp/datasets/34b3f880-e8f4-4236-9073-ad313db19812
+#  [3]: Kosyakov, A. V., Nekrylov, I. N., Brezhnev, N. Yu., Malygina, E. N.
+#       and Zavrazhnov, A. Yu., "T-x diagram of the Ga-Se system from 48.0
+#       to 61.5 mol% Se by thermal analysis" (in Russian), Kondensirovannye
+#       Sredy i Mezhfaznye Granitsy 21 (2019) 519,
+#       https://doi.org/10.17308/kcmf.2019.21/2363
+#  [4]: Tyurin, A. V., Gavrichev, K. S., Khoroshilov, A. V. and Zlomanov, V.
+#       P., "Heat capacity and thermodynamic functions of GaSe from 300 to
+#       700 K", Inorganic Materials 50 (2014) 233,
+#       https://doi.org/10.1134/S0020168514030157 (smoothed values, below
+#       300K from adiabatic calorimetry of the same group, 2004)
+#  [5]: Jandl, S., Brebner, J. L. and Powell, B. M., "Lattice dynamics of
+#       GaSe", Physical Review B 13 (1976) 686,
+#       https://doi.org/10.1103/PhysRevB.13.686
+#
+@CELL
+  lengths 3.75 !! 15.995
+  angles 90 90 120
+@SPACEGROUP
+  194
+@ATOMSITES
+  Ga 1/3 2/3 .1736 uij 0.01225 0.01225 0.01868 0.006125 0 0
+  Se 1/3 2/3 .60151 uij 0.01107 0.01107 0.01869 0.005535 0 0
+@DYNINFO
+  element Ga
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.00028276673773031 0.037796487276619
+  vdos_density 0 .0006669185 .0003336741 .001000076 .001669039 .0006679797
+     .003340922 .004011387 .003676531 .004687248 .004691748 .01004376 .009751228
+     .01211275 .009433057 .0144735 .01753057 .01419322 .01829912 .02174402
+     .02882009 .02998716 .02763446 .02943169 .02981578 .02880563 .03173806
+     .03501498 .03193685 .03619049 .03846112 .03925984 .0390202 .0373005 .04639976
+     .04933458 .05096087 .04631732 .05848888 .06334321 .06913693 .0642101
+     .08928337 .07861229 .09320788 .09765425 .1088718 .1506053 .1611269 .1316064
+     .1196437 .1152684 .10633 .07406802 .06959218 .07118547 .05900087 .04951556
+     .05303907 .05736171 .04902675 .04046553 .04893724 .04746652 .04875682
+     .03930751 .04707165 .04200632 .04636961 .04248395 .0461602 .04208952
+     .04539727 .04632167 .0518787 .05057148 .05102716 .04356167 .0403294 .04166296
+     .04729057 .06397119 .06542108 .05925146 .04633472 .02728518 .01500734
+     .01408457 .01582233 .01316186 .01593048 .01704664 .01787448 .01934386
+     .02138471 .01585173 .005426659 .001478847 0r17 .004311204 .06374496 .07972379
+     .1264734 .09736159 .06469785 .06186378 .05403448 .04738185 .04868533
+     .03811922 .04189655 .03461324 .03703184 .03323041 .03426654 .03246177
+     .1544811 .3049858 .4294343 .2341338 .1457839 .1414357 .1732191 .2011165
+     .2553809 .6994402 .5939237 .2404983 0r10 .199922 .2963386 .434695 .3035671
+     .1468681 .1277714 .1296883 .1601189 .1908553 .2171045 .2966914 .6171875 1
+     .1456851 0r17 .03926434 .3411471 .5120956 .2937642 .226292 .1704201 .1642913
+     .126862 .1237179 .1084124 .1040235 .09562263 .0913269 .08036777 0
+@DYNINFO
+  element Se
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.00028276673773031 0.037796487276619
+  vdos_density 0 .0008793418 .0004394209 .001319364 .002196326 .0008781065
+     .004389341 .005264554 .004826509 .006133486 .006128248 .01314358 .01265627
+     .01570217 .0121988 .01874898 .0226409 .0182474 .02340193 .02767022 .03681784
+     .0379428 .03488662 .03693372 .03731445 .03600681 .03921596 .04367981
+     .03898454 .04479495 .0471188 .04701684 .04729582 .04350274 .056918 .05846864
+     .05988687 .05453038 .07347553 .07941452 .09088282 .08751184 .1154457 .1013766
+     .1183278 .1206024 .1290681 .1657545 .1775139 .1539294 .1421919 .1431459
+     .132027 .1306748 .1242952 .1356862 .1159284 .09799539 .1170737 .1228038
+     .1159496 .09362933 .1152259 .1210773 .1311653 .1007725 .1306435 .1249502
+     .1380837 .1285335 .153229 .138927 .1590843 .1737376 .1978994 .2076998
+     .2187594 .1976472 .1856806 .197374 .2330437 .3013787 .3270103 .3234304
+     .2813447 .2066609 .16052 .1715286 .2175217 .2156516 .2952149 .3618003
+     .4610081 .6546733 1 .795336 .2544596 .09513842 0r17 .008226979 .1178564
+     .1389923 .2070931 .1548854 .1001898 .09355472 .07948894 .06819265 .06833095
+     .052484 .0563653 .04580322 .04795481 .04244584 .04289537 .04002919 .1479967
+     .2617128 .3254592 .200146 .1432198 .134208 .1410845 .140067 .1439527 .4217554
+     .2457326 .06276234 0r10 .05701546 .07640362 .09498408 .07295587 .05172063
+     .04911588 .0468844 .04788493 .04770172 .04611922 .05529636 .1375196 .202665
+     .007565342 0r17 .0006512589 .006855174 .01315776 .009032178 .00810422
+     .006917646 .007429561 .006297815 .006646541 .006251254 .006393332 .006238723
+     .006272354 .005784474 0

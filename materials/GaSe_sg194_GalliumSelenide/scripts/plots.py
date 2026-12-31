@@ -44,6 +44,8 @@ NEW = compare.proposed( 'phonondb mp-1943 (PBEsol), phonopy' )
 OCL = compare.candidate( 'phonondb mp-1943 (PBEsol), OCLIMAX' )
 proposed = matutils.subdir( 'output' ) / fn
 oclimax = matutils.subdir( 'output' ) / produce.fn_oclimax
+JANDL = compare.candidate( 'Born-von Karman, Jandl et al. 1976' )
+jandl = matutils.subdir( 'output' ) / produce.fn_jandl
 
 # A. V. Tyurin, K. S. Gavrichev, A. V. Khoroshilov and V. P. Zlomanov,
 # Inorganic Materials 50 (2014) 233, table on p. 235: smoothed Cp and S
@@ -80,7 +82,7 @@ def files():
 
 def dyn():
     # (label, file) of the VDOS candidates.
-    return ( ( OCL, oclimax ), ( NEW, proposed ) )
+    return ( ( OCL, oclimax ), ( NEW, proposed ), ( JANDL, jandl ) )
 
 def epsilon( dynamics ):
     # The epsilon polytype built from the layers of the file (produce.py).
@@ -156,7 +158,7 @@ def bragg_dw():
     # structure) at 293.15K: the effect of their different msd.
     wl = np.linspace( 0.5, 16.5, 1601 )
     a, b = ( NC.load( f'{f};temp=293.15K;comp=bragg' ).scatter.xsect( wl = wl )
-             for _, f in dyn() )
+             for _, f in dyn()[:2] )
     k = b > 0
     print( 'Bragg cross section, OCLIMAX / phonopy curves - 1: mean '
            f'{np.mean( a[k] / b[k] - 1 ):+.3f}, at 1Aa '
@@ -185,6 +187,37 @@ def thermo():
                           in zip( T, dc, ds, strict = True )
                           if t in ( 15, 20, 30, 50, 70, 100, 150, 200,
                                     298.15, 500 ) ) )
+
+def theta0():
+    # Debye temperature at 0K of the curves (per element), against 187K of
+    # the model of Jandl et al. on their own cell (p. 690).
+    for lbl, f in dyn():
+        print( f'{lbl}: theta0 ' + ', '.join(
+            f'{el} {compare.theta0( *compare.full_vdos( f, el ) ):.1f}K'
+            for el in ( 'Ga', 'Se' ) ) )
+
+def jandl_sound():
+    # Debye temperature at 0K of the sound velocities of the model of Jandl
+    # et al. (slopes at |q| = 0.003/Aa, 3000 random directions) and the
+    # velocities (m/s) along c.
+    a, c = produce.cell['a'], produce.cell['c']
+    lat = np.array( [ [ a, 0, 0 ], [ -a / 2, a * np.sqrt( 3 ) / 2, 0 ],
+                      [ 0, 0, c ] ] )
+    m, terms = produce.jandl_terms()
+    d = np.random.default_rng( 1 ).normal( size = ( 3000, 3 ) )
+    d /= np.linalg.norm( d, axis = 1 )[:, None]
+    d[0] = ( 0, 0, 1 )
+    k = 0.003
+    v = np.array( [ np.sort( produce.jandl_modes(
+        lat @ ( k * u ) / ( 2 * np.pi ), m, terms )[0] )[:3]
+                    * produce.MEV * 1e3 / produce.HBAR / ( k * 1e10 )
+                    for u in d ] )
+    n = 8 / ( abs( np.linalg.det( lat ) ) * 1e-30 )
+    th = ( produce.HBAR / 1.380649e-23 * ( 6 * np.pi**2 * n )**( 1 / 3 )
+           * np.mean( v**-3.0 )**( -1 / 3 ) )
+    print( f'{JANDL}: Debye temperature at 0K of the sound velocities'
+           f' {th:.1f}K, velocities along c ' + ' '.join(
+               f'{x:.0f}' for x in v[0] ) + ' m/s' )
 
 def vdos():
     curves = [ ( lbl, { el : compare.full_vdos( f, el )
@@ -338,6 +371,8 @@ def main():
     vdos()
     msd()
     thermo()
+    theta0()
+    jandl_sound()
     review.summary( list( dyn() ), ( 'Ga', 'Se' ) )
     phonopy_summary()
     datalib()

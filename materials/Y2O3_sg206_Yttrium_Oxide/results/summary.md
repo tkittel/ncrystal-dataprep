@@ -1,14 +1,14 @@
-Yttrium oxide in its cubic C-type (bixbyite) structure, stable up to 2620K,
-where it turns into the hexagonal H-type. The cell (a=10.604Aa at 295K) and
-the atomic positions are those of the synchrotron powder study of Ferreira
-et al. (2006), confirmed by the single crystal refinement of Maslen et al.
-(1996). The VDOS curves of Y and O were digitised by T. Kittelmann from the
-first-principles curves of Bose et al. (2011). The anisotropic displacements
-have the shapes of the PBEsol phonons of phonondb (mp-2652).
+Yttrium oxide in its cubic C-type (bixbyite) structure, stable up to 2620K.
+The cell (a=10.604Aa at 295K) and positions are those of Ferreira et al.
+(2006), confirmed by Maslen et al. (1996). The VDOS curves were digitised
+from the first-principles curves of Bose et al. (2011), the anisotropic
+displacements have the shapes of phonondb (PBEsol, mp-2652).
 
-The harmonic entropy at 298.15K is 95.95 J/(K mol), 3.2% below the 99.08
-of the NBS tables (Wagman et al. 1982). The mean squared displacements at
-293K are 19% (Y) and 18% (O) above the X-ray Ueq of Maslen et al. No
-measured heat capacity was found. The total cross sections of Y2O3 were not
-compared with measurements: the only data is a single Maxwellian-averaged
-value.
+Against the calorimetry of Goldstein et al. (1959), the entropy at 298K is
+3.2% below the measured 99.13(29) J/(K mol), and the heat capacity 1.4 to
+10% low from 60 to 120K. The VDOS of phonondb fits the entropy within 0.03%
+and the heat capacity within 3.5% from 44K, but is up to 3.3% above it from
+76 to 160K. Neither explains the excess measured below 30K. The mean squared
+displacements at 293K are 19% (Y) and 18% (O) above the X-ray Ueq of Maslen
+et al. (phonondb 30% and 10%). The only total cross section data is a single
+Maxwellian-averaged value.

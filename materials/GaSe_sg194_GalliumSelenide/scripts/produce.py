@@ -33,6 +33,8 @@
 # are also written as output/GaSe_sg194_GalliumSelenide_oclimax.ncmat, for
 # the validation page.
 
+import csv
+import itertools
 import json
 
 import numpy as np
@@ -41,6 +43,7 @@ from ncdataprep import matutils, review
 
 fn = 'GaSe_sg194_GalliumSelenide.ncmat'
 fn_oclimax = 'GaSe_sg194_GalliumSelenide_oclimax.ncmat'
+fn_jandl = 'GaSe_sg194_GalliumSelenide_bvk_jandl1976.ncmat'
 spacegroup = 194
 # S. Benazeth, Nguyen-Huy Dung, M. Guittard and P. Laruelle, Acta Cryst. C 44
 # (1988) 234: cell (abstract), positions and Beq (Aa^2) on 4f (Table 1).
@@ -135,6 +138,25 @@ References:
       300K from adiabatic calorimetry of the same group, 2004)
 {oclimax}"""
 
+vdos_jandl = """
+The VDOS curves were calculated from the axially symmetric Born-von Karman
+model of Jandl et al. [5] (five bonds, force constants of Table II fitted to
+the dispersion measured at 100K on a crystal of mostly the epsilon
+polytype), applied to the bonds of this structure (mesh of {mesh} wave
+vectors). The mean squared displacements they give at 293K (Ga {mga}, Se
+{mse}Aa^2) are {rga} (Ga) and {rse} (Se) times those of the Beq measured by
+Benazeth et al. (Ga {bga}, Se {bse}Aa^2), and Bragg intensities differ
+from those of the measured values by {dwr1} at d=2Aa and {dwr2} at d=1Aa. For
+comparison only (not adopted): its heat capacity is below the one measured
+by Tyurin et al. [4] (epsilon polytype) by up to 21% from 20 to 50K.
+"""
+
+ref_jandl = """\
+ [5]: Jandl, S., Brebner, J. L. and Powell, B. M., "Lattice dynamics of
+      GaSe", Physical Review B 13 (1976) 686,
+      https://doi.org/10.1103/PhysRevB.13.686
+"""
+
 ref_oclimax = """\
  [5]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
@@ -217,9 +239,111 @@ def text( vdos, curves ):
                             rga = f'{float( m["Ga"] ) / b["Ga"]:.2f}',
                             rse = f'{float( m["Se"] ) / b["Se"]:.2f}',
                             bga = f'{b["Ga"]:.4f}', bse = f'{b["Se"]:.4f}',
-                            dw1 = dw( 2.0 ), dw2 = dw( 1.0 ) )
+                            dw1 = dw( 2.0 ), dw2 = dw( 1.0 ),
+                            dwr1 = f'{-float( dw( 2.0 )[:-1] ):+.0f}%',
+                            dwr2 = f'{-float( dw( 1.0 )[:-1] ):+.0f}%',
+                            mesh = '30x30x8' )
              + refs.format( oclimax = ref_oclimax if 'OCLIMAX' in vdos
-                            else '' ) )
+                            else ref_jandl if 'Jandl' in vdos else '' ) )
+
+def jandl_tables():
+    # Bonds (pair of elements, length in Aa) and force constants A and B
+    # (N/m) of Tables I and II of Jandl et al. 1976, by bond number.
+    def rows( f ):
+        lines = ( matutils.subdir( 'input' ) / f ).read_text().splitlines()
+        return list( csv.DictReader( x for x in lines
+                                     if not x.startswith( '#' ) ) )
+    bonds = { r['bond'] : ( set( r['pair'].split( '-' ) ), float( r['r_A'] ) )
+              for r in rows( 'jandl1976_table1.csv' ) }
+    return { k : ( *bonds[r['bond']], float( r['A_N_per_m'] ),
+                   float( r['B_N_per_m'] ) )
+             for k, r in ( ( r['bond'], r ) for r in rows(
+                 'jandl1976_table2.csv' ) ) }
+
+def jandl_atoms():
+    # Elements and fractional positions of the 4 Ga and 4 Se of the cell.
+    return [ ( el, np.array( p ) % 1 ) for el, ( z, _ ) in benazeth.items()
+             for p in ( ( 1 / 3, 2 / 3, z ), ( 2 / 3, 1 / 3, z + 0.5 ),
+                        ( 2 / 3, 1 / 3, -z ), ( 1 / 3, 2 / 3, 0.5 - z ) ) ]
+
+def jandl_pairs():
+    # (i, j, lattice vector, bond vector in Aa, bond number) of the bonds of
+    # Table I in this structure: pairs of the elements of a bond within 0.15
+    # Aa of its length. Se-Se pairs within a layer (3.75Aa, not in the
+    # model) are left out: bond 3 joins adjacent layers.
+    a, c = cell['a'], cell['c']
+    lat = np.array( [ [ a, 0, 0 ], [ -a / 2, a * np.sqrt( 3 ) / 2, 0 ],
+                      [ 0, 0, c ] ] )
+    atoms = jandl_atoms()
+    fc = jandl_tables()
+    res = []
+    for ( i, ( ei, pi ) ), ( j, ( ej, pj ) ) in itertools.product(
+            enumerate( atoms ), repeat = 2 ):
+        for R in itertools.product( range( -2, 3 ), repeat = 3 ):
+            d = ( pj + np.array( R ) - pi ) @ lat
+            r = np.linalg.norm( d )
+            for k, ( els, r0, _, _ ) in fc.items():
+                if ( { ei, ej } == els and ( ei == ej ) == ( len( els ) == 1 )
+                     and abs( r - r0 ) < 0.15
+                     and not ( k == '3' and abs( d[2] ) < 0.5 ) ):
+                    res.append( ( i, j, np.array( R ), d, k ) )
+    return res
+
+AMU, HBAR, MEV = 1.66053906660e-27, 1.054571817e-34, 1.602176634e-22
+
+def jandl_terms():
+    # Masses (u) of the 8 atoms and the terms (i, j, position of j relative
+    # to i in lattice units, force constant matrix in N/m) of the model.
+    import NCrystal as NC
+    atoms = jandl_atoms()
+    m = np.array( [ NC.atomDB( el ).averageMassAMU() for el, _ in atoms ] )
+    fc = jandl_tables()
+    terms = []
+    for i, j, R, d, k in jandl_pairs():
+        u = d / np.linalg.norm( d )
+        A, B = fc[k][2], fc[k][3]
+        phi = -( ( A - B ) * np.outer( u, u ) + B * np.eye( 3 ) )
+        terms.append( ( i, j, R + atoms[j][1] - atoms[i][1], phi ) )
+    return m, terms
+
+def jandl_modes( q, m, terms ):
+    # Mode energies (eV) and eigenvectors at q (reciprocal lattice units).
+    D = np.zeros( ( 24, 24 ), complex )
+    for i, j, dr, phi in terms:
+        D[3*i:3*i+3, 3*j:3*j+3] += phi * np.exp(
+            2j * np.pi * q @ dr ) / np.sqrt( m[i] * m[j] )
+        D[3*i:3*i+3, 3*i:3*i+3] -= phi / m[i]
+    w2, v = np.linalg.eigh( D )
+    return np.sqrt( np.abs( w2 ) / AMU ) * HBAR / MEV * 1e-3, v
+
+def jandl_mesh( n = ( 30, 30, 8 ) ):
+    # Mode energies (eV) and the weights of Ga and Se in each mode on a
+    # shifted mesh of n wave vectors.
+    atoms = jandl_atoms()
+    m, terms = jandl_terms()
+    rows = { el : [ 3 * a + x for a, ( e, _ ) in enumerate( atoms )
+                    if e == el for x in range( 3 ) ] for el in benazeth }
+    E, w = [], { el : [] for el in benazeth }
+    for idx in itertools.product( *( range( x ) for x in n ) ):
+        e, v = jandl_modes( ( np.array( idx ) + 0.5 ) / np.array( n ), m,
+                            terms )
+        E.append( e )
+        for el in benazeth:
+            w[el].append( ( np.abs( v[rows[el]] )**2 ).sum( axis = 0 ) )
+    return np.array( E ), { el : np.array( x ) for el, x in w.items() }
+
+def jandl_curves( npts = 200 ):
+    # VDOS curves of the model: histograms with bins of Emax/npts, without
+    # the first (NCrystal extends the curves as E^2).
+    E, w = jandl_mesh()
+    de = E.max() * ( 1 + 1e-9 ) / npts
+    edges = np.arange( 0.0, E.max() + de, de )
+    x = 0.5 * ( edges[1:] + edges[:-1] )
+    res = {}
+    for el, we in w.items():
+        h, _ = np.histogram( E, edges, weights = we )
+        res[el] = ( tuple( x[1:] ), list( h[1:] / h[1:].max() ) )
+    return res
 
 def main():
     comp = review.with_curves( composer( text( vdos_oclimax, old() ) ),
@@ -229,6 +353,10 @@ def main():
     cur = phonopy_curves()
     matutils.write_ncmat( review.with_curves(
         composer( text( vdos_phonopy, cur ) ), cur ), fn, where = 'output' )
+    cur = jandl_curves()
+    matutils.write_ncmat( review.with_curves(
+        composer( text( vdos_jandl, cur ) ), cur ), fn_jandl,
+                          where = 'output' )
 
 if __name__ == '__main__':
     main()
