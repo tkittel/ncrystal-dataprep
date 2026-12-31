@@ -1,7 +1,7 @@
 summary = """
 Sodalite (Na4Si3Al3O12Cl, cubic), which melts at about 1352K. The structure is the synchrotron powder refinement of Antao et al. (2008) of natural sodalite from Bancroft, Ontario. The VDOS curves and the uij shapes of Na, Si and O come from the PBEsol phonons of phonondb (mp-23145). Al is nearly isotropic, the Cl site cubic.
 
-The harmonic Cv is within 3.7% of the heat capacity of anhydrous natural sodalite (Komada et al. 1995) from 20 to 345K, and the entropy at 298.15K 1.2% above it. VDOS curves made with OCLIMAX from phonondb of 2018, which start at 4.5meV, are 23 to 38% above it from 15 to 30K. The msd at 295K are 7 to 20% below the neutron Ueq of McMullan et al. (1996), and four room temperature refinements differ by up to 65%. No measured total cross sections were found.
+The harmonic Cv is within 3.7% of the heat capacity of anhydrous natural sodalite (Komada et al. 1995) from 20 to 345K, and the entropy at 298.15K 1.2% above it. VDOS curves made with OCLIMAX from phonondb of 2018, which start at 4.5meV, are 23 to 38% above it from 15 to 30K. The msd at 295K are 7 to 20% below the neutron Ueq of McMullan et al. (1996), and four room temperature refinements differ by up to 65%. From 500 to 700K the msd of Al, Si and O are within 3% of the neutron values, while Na and Cl rise faster than the harmonic msd (anharmonic cage ions). No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -72,9 +72,9 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Na"
 cfg = [""]
-comment = "Ueq from single crystal neutron diffraction at 295 K, McMullan et al. 1996 (Table 3): 0.0208(6) Aa^2, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0166 Aa^2 (-20%). Ueq from single crystal X-ray diffraction at room temperature (not stated, taken as 293 K), Hassan and Grundy 1984 (Table 1): 0.0198 Aa^2 (-17%). Further Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K), and Hassan et al. 2004 (COD 9003318 and 9003323, 301 and 543 K): 0.0181, 0.0177, 0.0347 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0165, 0.0169, 0.0298 Aa^2 (-9%, -4%, -14%)."
+comment = "Ueq from single crystal neutron diffraction at 295 K, McMullan et al. 1996 (Table 3): 0.0208(6) Aa^2, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0166 Aa^2 (-20%). The same study from 500 to 1200 K (crystal S1 to 700 K, S2 above): the Ueq rise by 6.33e-5 Aa^2/K from 295 to 700 K, the msd of Na4Si3Al3O12Cl_sg218_Sodalite.ncmat by 5.34e-5 (+19% measured against calculated). Above 700 K the measured over the calculated values are 1.62 at 900 K: anharmonicity and thermal expansion, which the harmonic msd leaves out, raise the measured values. Left out: Na at 1200 K, whose principal values from Table 3 differ from those of Table 7(a). Ueq from single crystal X-ray diffraction at room temperature (not stated, taken as 293 K), Hassan and Grundy 1984 (Table 1): 0.0198 Aa^2 (-17%). Further Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K): 0.0181 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0165 Aa^2 at 293 K (-9%). Hassan et al. 2004 (Table 2, 301 to 1255 K): 0.0177 Aa^2 at 301 K, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0169 (-4%). Their values rise by 6.62e-5 Aa^2/K from 301 to 649 K, the msd of Na4Si3Al3O12Cl_sg218_Sodalite.ncmat by 5.33e-5, and at 1255 K they are 1.31 times the msd."
 xmin = 5
-xmax = 1000
+xmax = 1300
 
 [[plot.data]]
 literature = "mcmullan1996_sodalite_na"
@@ -96,9 +96,9 @@ element = "Na"
 kind = "msd"
 title = "displacements of Al"
 cfg = [""]
-comment = "Ueq from single crystal neutron diffraction at 295 K, McMullan et al. 1996 (Table 3): 0.0069(4) Aa^2, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0060 Aa^2 (-13%). Ueq from single crystal X-ray diffraction at room temperature (not stated, taken as 293 K), Hassan and Grundy 1984 (Table 1): 0.0081 Aa^2 (-26%). Further Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K): 0.0049 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0060 Aa^2 at 293 K (+22%). The values of Hassan et al. 2004 are left out: Al and Si have the same Uiso in each of its refinements (0.0051 Aa^2 at 301 K and 0.0090 Aa^2 at 543 K), as if constrained to be equal."
+comment = "Ueq from single crystal neutron diffraction at 295 K, McMullan et al. 1996 (Table 3): 0.0069(4) Aa^2, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0060 Aa^2 (-13%). The same study from 500 to 1200 K (crystal S1 to 700 K, S2 above): the Ueq rise by 1.50e-5 Aa^2/K from 295 to 700 K (the fits of Table 7(b) over all temperatures give 1.83e-5), the msd of Na4Si3Al3O12Cl_sg218_Sodalite.ncmat by 1.81e-5 (-17% measured against calculated). Above 700 K the measured over the calculated values are 1.09 at 900 K, 1.03 at 1200 K: anharmonicity and thermal expansion, which the harmonic msd leaves out, raise the measured values. Ueq from single crystal X-ray diffraction at room temperature (not stated, taken as 293 K), Hassan and Grundy 1984 (Table 1): 0.0081 Aa^2 (-26%). Further Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K): 0.0049 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0060 Aa^2 at 293 K (+22%). The values of Hassan et al. 2004 are left out: Al and Si have the same Uiso in each of its refinements (0.0051 Aa^2 at 301 K and 0.0090 Aa^2 at 543 K), as imposed."
 xmin = 5
-xmax = 1000
+xmax = 1300
 
 [[plot.data]]
 literature = "mcmullan1996_sodalite_al"
@@ -116,9 +116,9 @@ element = "Al"
 kind = "msd"
 title = "displacements of Si"
 cfg = [""]
-comment = "Ueq from single crystal neutron diffraction at 295 K, McMullan et al. 1996 (Table 3): 0.0065(3) Aa^2, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0056 Aa^2 (-14%). Ueq from single crystal X-ray diffraction at room temperature (not stated, taken as 293 K), Hassan and Grundy 1984 (Table 1): 0.0079 Aa^2 (-30%). Further Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K): 0.0048 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0055 Aa^2 at 293 K (+15%). The values of Hassan et al. 2004 are left out: Al and Si have the same Uiso in each of its refinements (0.0051 Aa^2 at 301 K and 0.0090 Aa^2 at 543 K), as if constrained to be equal."
+comment = "Ueq from single crystal neutron diffraction at 295 K, McMullan et al. 1996 (Table 3): 0.0065(3) Aa^2, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0056 Aa^2 (-14%). The same study from 500 to 1200 K (crystal S1 to 700 K, S2 above): the Ueq rise by 1.36e-5 Aa^2/K from 295 to 700 K (the fits of Table 7(b) over all temperatures give 1.80e-5), the msd of Na4Si3Al3O12Cl_sg218_Sodalite.ncmat by 1.69e-5 (-19% measured against calculated). Above 700 K the measured over the calculated values are 1.10 at 900 K, 1.11 at 1200 K: anharmonicity and thermal expansion, which the harmonic msd leaves out, raise the measured values. Ueq from single crystal X-ray diffraction at room temperature (not stated, taken as 293 K), Hassan and Grundy 1984 (Table 1): 0.0079 Aa^2 (-30%). Further Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K): 0.0048 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0055 Aa^2 at 293 K (+15%). The values of Hassan et al. 2004 are left out: Al and Si have the same Uiso in each of its refinements (0.0051 Aa^2 at 301 K and 0.0090 Aa^2 at 543 K), as imposed."
 xmin = 5
-xmax = 1000
+xmax = 1300
 
 [[plot.data]]
 literature = "mcmullan1996_sodalite_si"
@@ -136,9 +136,9 @@ element = "Si"
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Ueq from single crystal neutron diffraction at 295 K, McMullan et al. 1996 (Table 3): 0.0111(2) Aa^2, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0103 Aa^2 (-7%). Ueq from single crystal X-ray diffraction at room temperature (not stated, taken as 293 K), Hassan and Grundy 1984 (Table 1): 0.0122 Aa^2 (-16%). Further Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K): 0.0106 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0103 Aa^2 at 293 K (-3%). The Uiso of O of Hassan et al. 2004 at 301 K, 0.0024 Aa^2, is below the zero-point motion of O in the phonon spectrum (0.0036 Aa^2), so the values of O of that study are left out."
+comment = "Ueq from single crystal neutron diffraction at 295 K, McMullan et al. 1996 (Table 3): 0.0111(2) Aa^2, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0103 Aa^2 (-7%). The same study from 500 to 1200 K (crystal S1 to 700 K, S2 above): the Ueq rise by 2.86e-5 Aa^2/K from 295 to 700 K (the fits of Table 7(b) over all temperatures give 3.73e-5), the msd of Na4Si3Al3O12Cl_sg218_Sodalite.ncmat by 3.13e-5 (-9% measured against calculated). Above 700 K the measured over the calculated values are 1.15 at 900 K, 1.22 at 1200 K: anharmonicity and thermal expansion, which the harmonic msd leaves out, raise the measured values. Ueq from single crystal X-ray diffraction at room temperature (not stated, taken as 293 K), Hassan and Grundy 1984 (Table 1): 0.0122 Aa^2 (-16%). Further Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K): 0.0106 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0103 Aa^2 at 293 K (-3%). The Uiso of O of Hassan et al. 2004 at 301 K, 0.0024 Aa^2, is below the zero-point motion of O in the phonon spectrum (0.0036 Aa^2), so the values of O of that study are left out."
 xmin = 5
-xmax = 1000
+xmax = 1300
 
 [[plot.data]]
 literature = "mcmullan1996_sodalite_o"
@@ -156,9 +156,9 @@ element = "O"
 kind = "msd"
 title = "displacements of Cl"
 cfg = [""]
-comment = "Ueq from single crystal neutron diffraction at 295 K, McMullan et al. 1996 (Table 3): 0.0257(5) Aa^2, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0227 Aa^2 (-12%). Ueq from single crystal X-ray diffraction at room temperature (not stated, taken as 293 K), Hassan and Grundy 1984 (Table 1): 0.0249 Aa^2 (-9%). Further Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K), and Hassan et al. 2004 (COD 9003318, 301 K, Cl is not in the entry at 543 K): 0.0247 and 0.0240 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0225 and 0.0231 Aa^2 (-9% and -4%)."
+comment = "Ueq from single crystal neutron diffraction at 295 K, McMullan et al. 1996 (Table 3): 0.0257(5) Aa^2, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0227 Aa^2 (-12%). The same study from 500 to 1200 K (crystal S1 to 700 K, S2 above): the Ueq rise by 7.27e-5 Aa^2/K from 295 to 600 K, the msd of Na4Si3Al3O12Cl_sg218_Sodalite.ncmat by 7.50e-5 (-3% measured against calculated). Above 700 K the measured over the calculated values are 1.83 at 900 K, 2.16 at 1200 K: anharmonicity and thermal expansion, which the harmonic msd leaves out, raise the measured values. Left out: U11(Cl) at 700 K, printed 0.0690(5) Aa^2 in Table 3 but 0.0590(10) in Table 7(a). Ueq from single crystal X-ray diffraction at room temperature (not stated, taken as 293 K), Hassan and Grundy 1984 (Table 1): 0.0249 Aa^2 (-9%). Further Ueq or Uiso from Rietveld refinements of synchrotron X-ray powder diffraction: Antao et al. 2008 (COD 9013320, sodalite from Bancroft, Ontario, room temperature, taken as 293 K): 0.0247 Aa^2. Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0225 Aa^2 at 293 K (-9%). Hassan et al. 2004 (Table 2, 301 to 1255 K): 0.0240 Aa^2 at 301 K, Na4Si3Al3O12Cl_sg218_Sodalite.ncmat gives 0.0231 (-4%). Their values rise by 9.73e-5 Aa^2/K from 301 to 649 K, the msd of Na4Si3Al3O12Cl_sg218_Sodalite.ncmat by 7.50e-5, and at 1255 K they are 1.81 times the msd."
 xmin = 5
-xmax = 1000
+xmax = 1300
 
 [[plot.data]]
 literature = "mcmullan1996_sodalite_cl"

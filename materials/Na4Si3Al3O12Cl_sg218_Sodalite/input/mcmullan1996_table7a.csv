@@ -1,0 +1,29 @@
+# R. K. McMullan, S. Ghose, N. Haga and V. Schomaker, Acta Cryst. B 52
+# (1996) 616, Table 7(a) (p. 625): principal components of the msd (Aa^2)
+# computed from the Uij of Table 3, at 295 to 1200 K. U1(Al), U1(Si) along
+# the 4-fold axis (once), U3 twice. U1(Na) twice, U3(Na) along [111]
+# (once). flag: U1(Cl) at 700 K, 0.0590(10), against U11(Cl) = 690(5)
+# (1e-4 Aa^2) of Table 3. The esd of U1(Na) at 700 K is printed (1), out
+# of line with the others (probably 10).
+# Sample (pp. 616-618): natural sodalite from Litchfield, Maine (microprobe
+# Na 3.98, Si 3.06, Al 2.97, Cl 1.00), single crystal neutron diffraction
+# (about 1.05 Aa), P-43n, a = 8.882(1) Aa at 295 K (Table 1). Crystal S1
+# at 295 to 700 K, crystal S2 at 800 to 1200 K (S2 without absorption
+# correction). Na and Cl refined with third and fourth order terms, O with
+# third order terms (and fourth order from 700 K), Si and Al harmonic.
+# Occupancies of Na and Cl fixed at 1 below 1200 K. In these tables Si is
+# on 6(d) at (1/4,0,1/2) and Al on 6(c) at (1/4,1/2,0), with O at (x,y,z)
+# = (0.13925,0.43851,0.14954) at 295 K: the setting of COD 9013320 with y
+# and z exchanged. Errors (esd_ columns) in units of the last printed digit.
+# unsure: 0 read without doubt.
+parameter,295K,esd_295K,500K,esd_500K,600K,esd_600K,700K,esd_700K,900K,esd_900K,1200K,esd_1200K,flag,unsure
+U1(Al),0.0067,5,0.0092,7,0.0101,7,0.0118,6,0.0171,9,0.0205,11,,0
+U3(Al),0.0070,3,0.0100,4,0.0119,4,0.0136,4,0.0192,6,0.0252,6,,0
+U1(Si),0.0059,4,0.0081,5,0.0096,5,0.0110,5,0.0139,7,0.0209,9,,0
+U3(Si),0.0068,2,0.0098,3,0.0109,4,0.0126,5,0.0193,4,0.0251,5,,0
+U1(O),0.0060,1,0.0088,2,0.0103,2,0.0114,3,0.0161,2,0.0213,3,,0
+U2(O),0.0111,1,0.0167,2,0.0196,2,0.0228,3,0.0353,3,0.0549,4,,0
+U3(O),0.0161,2,0.0252,2,0.0293,3,0.0340,4,0.0498,4,0.0687,4,,0
+U1(Na),0.0195,5,0.0339,7,0.0391,8,0.0431,1,0.0692,17,0.0867,39,"700 K esd printed (1)",0
+U3(Na),0.0232,6,0.0345,8,0.0438,9,0.0522,10,0.0995,20,0.2267,20,,0
+U1(Cl),0.0257,5,0.0405,7,0.0479,7,0.0590,10,0.1247,16,0.1963,17,"700 K: 0.0590(10) against Table 3 U11(Cl) = 690(5)",0

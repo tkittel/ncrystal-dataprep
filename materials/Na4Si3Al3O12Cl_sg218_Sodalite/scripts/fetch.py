@@ -28,8 +28,9 @@
 # phonondb and of the Materials Project, and the heat capacity and entropy
 # of Schliesser et al. 2017, transcribed from its tables (the ThermoML
 # archive of NIST TRC has only its NaReO4 data). Also (MORE_TABLES) the heat
-# capacity of Komada et al. 1995, the Ueq of Hassan and Grundy 1984 and the
-# neutron U of McMullan et al. 1996 at 295 K. NIST-JANAF has no table of
+# capacity of Komada et al. 1995, the Ueq of Hassan and Grundy 1984, the
+# neutron U of McMullan et al. 1996 from 295 to 1200 K and the Uiso of
+# Hassan et al. 2004 from 301 to 1255 K. NIST-JANAF has no table of
 # sodalite, and EXFOR no measurements of it (see README.md).
 
 from ncdataprep import fetch
@@ -254,6 +255,22 @@ HASSAN = ( '10.1107/S0108768184001683',
 MCMULLAN = ( '10.1107/S0108768196004132',
              'R. K. McMullan, S. Ghose, N. Haga and V. Schomaker, Acta'
              ' Cryst. B 52 (1996) 616' )
+MCMULLAN_SAMPLE = '''\
+# Sample (pp. 616-618): natural sodalite from Litchfield, Maine (microprobe
+# Na 3.98, Si 3.06, Al 2.97, Cl 1.00), single crystal neutron diffraction
+# (about 1.05 Aa), P-43n, a = 8.882(1) Aa at 295 K (Table 1). Crystal S1
+# at 295 to 700 K, crystal S2 at 800 to 1200 K (S2 without absorption
+# correction). Na and Cl refined with third and fourth order terms, O with
+# third order terms (and fourth order from 700 K), Si and Al harmonic.
+# Occupancies of Na and Cl fixed at 1 below 1200 K. In these tables Si is
+# on 6(d) at (1/4,0,1/2) and Al on 6(c) at (1/4,1/2,0), with O at (x,y,z)
+# = (0.13925,0.43851,0.14954) at 295 K: the setting of COD 9013320 with y
+# and z exchanged. Errors (esd_ columns) in units of the last printed digit.
+# unsure: 0 read without doubt.
+'''
+HASSAN2004 = ( '10.2138/am-2004-2-315',
+               'I. Hassan, S. M. Antao and J. B. Parise, Am. Mineral. 89'
+               ' (2004) 359' )
 
 # Further tables of publications, transcribed as printed (see the headers).
 
@@ -602,23 +619,115 @@ Si,1.0,6(c),1/4,,1/2,,0,,79,0
 Al,1.0,6(d),1/4,,0,,1/2,,81,0
 O,1.0,24(i),0.1390,3,0.1494,3,0.4383,2,122,0
 ''' ),
-    'mcmullan1996_table3_295K.csv' : ( *MCMULLAN, '''\
+    'mcmullan1996_table3_uij.csv' : ( *MCMULLAN, '''\
 # R. K. McMullan, S. Ghose, N. Haga and V. Schomaker, Acta Cryst. B 52
-# (1996) 616, Table 3 (p. 620), column 295 K: anisotropic displacements U
-# (1e-4 Aa^2) of natural sodalite from Litchfield, Maine (crystal S1),
-# single crystal neutron diffraction (about 1.05 Aa), P-43n, a = 8.882(1) Aa
-# (Table 1). Na and Cl refined with third and fourth order terms, O with
-# third order terms, Si and Al harmonic. Site symmetry fixes the others: Na
-# U22 = U33 = U11, U13 = U23 = U12, Si and Al U33 = U22 and no off-diagonal
-# terms, Cl isotropic. In this table Si is on 6(d) at (1/4,0,1/2) and Al on
-# 6(c) at (1/4,1/2,0). Errors in units of the last digit, as printed (eij
-# the error of Uij). Read from the page image.
-atom,U11,e11,U22,e22,U33,e33,U12,e12,U13,e13,U23,e23,unsure
-O,111,2,111,2,111,2,9,2,50,1,0,2,0
-Na,208,6,,,,,12,8,,,,,0
-Si,59,4,68,3,,,,,,,,,0
-Al,67,5,70,3,,,,,,,,,0
-Cl,257,5,,,,,,,,,,,0
+# (1996) 616, Table 3 (p. 620): anisotropic displacements Uij (1e-4 Aa^2)
+# at 295, 500, 600, 700, 900 and 1200 K. Site symmetry fixes the others:
+# Na U22 = U33 = U11, U13 = U23 = U12, Si and Al U33 = U22 and no
+# off-diagonal terms, Cl isotropic. flag: U11(Cl) at 700 K is printed
+# 690(5), but Table 7(a) gives U1(Cl) = 0.0590(10) Aa^2 at 700 K (all
+# other temperatures agree), so one of them is a misprint. At 1200 K the
+# principal values of Na from U11 and U12 (0.0796 and 0.2206 Aa^2) differ
+# from those of Table 7(a) (0.0867 and 0.2267).
+''' + MCMULLAN_SAMPLE + '''\
+parameter,295K,esd_295K,500K,esd_500K,600K,esd_600K,700K,esd_700K,900K,\
+esd_900K,1200K,esd_1200K,flag,unsure
+U11(O),111,2,172,3,200,4,228,3,334,5,430,6,,0
+U22(O),111,2,168,2,197,2,229,2,355,2,556,4,,0
+U33(O),111,2,168,3,193,4,225,3,323,3,449,6,,0
+U12(O),9,2,12,3,14,3,16,3,23,4,35,4,,0
+U13(O),50,1,81,2,94,2,112,2,167,2,230,2,,0
+U23(O),0,2,4,3,6,3,4,3,7,4,18,4,,0
+U11(Na),208,6,341,10,407,10,462,9,793,18,1266,40,,0
+U12(Na),12,8,2,11,16,12,30,12,101,24,470,45,,0
+U11(Si),59,4,81,6,96,6,110,5,139,7,207,8,,0
+U22(Si)=U33,68,3,98,4,109,4,126,3,193,5,248,5,,0
+U11(Al),67,5,92,7,101,7,118,6,171,9,201,10,,0
+U22(Al)=U33,70,3,100,4,119,4,136,4,192,6,248,6,,0
+U11(Cl),257,5,405,7,479,7,690,5,1247,16,1963,17,"700 K: 690(5) as \
+printed, Table 7(a) U1(Cl) = 0.0590(10)",0
+''' ),
+    'mcmullan1996_table7a.csv' : ( *MCMULLAN, '''\
+# R. K. McMullan, S. Ghose, N. Haga and V. Schomaker, Acta Cryst. B 52
+# (1996) 616, Table 7(a) (p. 625): principal components of the msd (Aa^2)
+# computed from the Uij of Table 3, at 295 to 1200 K. U1(Al), U1(Si) along
+# the 4-fold axis (once), U3 twice. U1(Na) twice, U3(Na) along [111]
+# (once). flag: U1(Cl) at 700 K, 0.0590(10), against U11(Cl) = 690(5)
+# (1e-4 Aa^2) of Table 3. The esd of U1(Na) at 700 K is printed (1), out
+# of line with the others (probably 10).
+''' + MCMULLAN_SAMPLE + '''\
+parameter,295K,esd_295K,500K,esd_500K,600K,esd_600K,700K,esd_700K,900K,\
+esd_900K,1200K,esd_1200K,flag,unsure
+U1(Al),0.0067,5,0.0092,7,0.0101,7,0.0118,6,0.0171,9,0.0205,11,,0
+U3(Al),0.0070,3,0.0100,4,0.0119,4,0.0136,4,0.0192,6,0.0252,6,,0
+U1(Si),0.0059,4,0.0081,5,0.0096,5,0.0110,5,0.0139,7,0.0209,9,,0
+U3(Si),0.0068,2,0.0098,3,0.0109,4,0.0126,5,0.0193,4,0.0251,5,,0
+U1(O),0.0060,1,0.0088,2,0.0103,2,0.0114,3,0.0161,2,0.0213,3,,0
+U2(O),0.0111,1,0.0167,2,0.0196,2,0.0228,3,0.0353,3,0.0549,4,,0
+U3(O),0.0161,2,0.0252,2,0.0293,3,0.0340,4,0.0498,4,0.0687,4,,0
+U1(Na),0.0195,5,0.0339,7,0.0391,8,0.0431,1,0.0692,17,0.0867,39,"700 K \
+esd printed (1)",0
+U3(Na),0.0232,6,0.0345,8,0.0438,9,0.0522,10,0.0995,20,0.2267,20,,0
+U1(Cl),0.0257,5,0.0405,7,0.0479,7,0.0590,10,0.1247,16,0.1963,17,"700 K: \
+0.0590(10) against Table 3 U11(Cl) = 690(5)",0
+''' ),
+    'mcmullan1996_table7b.csv' : ( *MCMULLAN, '''\
+# R. K. McMullan, S. Ghose, N. Haga and V. Schomaker, Acta Cryst. B 52
+# (1996) 616, Table 7(b) (p. 625): least-squares fits of the msd of Table
+# 7(a) (all six temperatures) to U = A + B T, A in 1e-3 Aa^2, B in 1e-5
+# Aa^2/K, wR, the mean |U(obs) - U(calc)| (Aa^2) and its mean over sigma.
+# The ninth row is printed U1(Na) a second time: it is U3(Na) (text, p.
+# 625). flag: the last two rows, A = 14.9 and 23.3, reproduce the printed
+# mean |U(obs) - U(calc)| (0.0257 and 0.0200) only with a minus sign
+# (with the printed sign 0.0381 and 0.0387), although the text (p. 625)
+# quotes 0.0149 and 0.0233 Aa^2 at 0 K: these two fits are not used.
+''' + MCMULLAN_SAMPLE + '''\
+parameter,A_x1e3,esd_A,B_x1e5,esd_B,wR,mean_abs_Delta_A2,\
+mean_Delta_over_sigma,flag,unsure
+U1(Al),1.6,7,1.54,11,0.062,0.0007,0.9,,0
+U3(Al),0.6,4,1.98,6,0.051,0.0007,1.5,,0
+U1(Si),0.9,6,1.51,9,0.062,0.0007,1.1,,0
+U3(Si),0.5,3,1.94,5,0.075,0.0010,3.2,,0
+U1(O),1.0,3,1.63,3,0.045,0.0005,1.8,,0
+U2(O),-1.7,3,3.97,3,0.135,0.0031,11.4,,0
+U3(O),-2.6,4,5.59,4,0.061,0.0021,6.6,,0
+U1(Na),-0.9,9,6.8,2,0.072,0.0034,2.2,,0
+U1(Na),14.9,11,10.9,2,0.218,0.0257,16.1,"printed U1(Na), is U3(Na); A \
+reproduces the residual only as -14.9",0
+U1(Cl),23.3,10,13.4,1,0.276,0.0200,16.7,"A reproduces the residual only \
+as -23.3",0
+''' ),
+    'hassan2004_table2.csv' : ( *HASSAN2004, '''\
+# I. Hassan, S. M. Antao and J. B. Parise, Am. Mineral. 89 (2004) 359,
+# Table 2 (p. 361): positions and Uiso (1e-2 Aa^2) of natural sodalite
+# (Bancroft, Ontario) at 28 to 982 C (as printed, 301 to 1255 K), from
+# Rietveld refinements of synchrotron X-ray powder data (0.92007 Aa, NSLS
+# X7B), heated at about 9.5 C/min, occupancies fixed to the ideal formula,
+# U(Al) = U(Si) imposed. Printed with parameters as rows: here one row per
+# temperature. The first row (SC20) is the single crystal refinement at
+# 20 C of Hassan and Grundy 1984. Al at (1/4,0,1/2), Si at (1/4,1/2,0)
+# (footnote), Na at (x,x,x), Cl at (0,0,0). The esd of O y at 588 C is
+# printed (0), Na x at 982 C is printed 0.1868(2)) with a stray bracket.
+# Errors (esd_ columns) in units of the last printed digit. unsure: 0 read
+# without doubt.
+T_degC,U_AlSi_x100_A2,esd_U_AlSi_x100_A2,O_x,esd_O_x,O_y,esd_O_y,O_z,\
+esd_O_z,U_O_x100_A2,esd_U_O_x100_A2,Na_x,esd_Na_x,U_Na_x100_A2,\
+esd_U_Na_x100_A2,U_Cl_x100_A2,esd_U_Cl_x100_A2,unsure
+20 (SC20),0.79,5,0.1390,3,0.1494,3,0.4383,2,1.20,4,0.1778,2,1.96,5,2.47,5,0
+28,0.51,4,0.13974,1,0.15013,1,0.43895,1,0.24,5,0.1779,1,1.77,5,2.40,6,0
+43,0.491,34,0.13946,1,0.14984,1,0.43876,1,0.18,5,0.1781,1,1.66,5,2.38,6,0
+58,0.498,33,0.13979,1,0.15017,1,0.43908,1,0.26,4,0.1781,1,1.82,5,2.55,6,0
+104,0.604,35,0.14038,1,0.15074,1,0.43992,1,0.44,5,0.1782,1,2.28,6,3.11,7,0
+164,0.66,4,0.14064,1,0.15099,1,0.44052,1,0.57,5,0.1785,1,2.61,6,3.63,7,0
+270,0.90,4,0.14122,1,0.15155,1,0.44178,1,0.92,5,0.1788,2,3.47,7,4.65,8,0
+376,0.83,4,0.14165,1,0.15194,1,0.44303,1,1.04,6,0.1798,2,3.87,8,5.71,9,0
+482,1.16,4,0.14229,1,0.15255,1,0.44450,1,1.49,6,0.1800,2,4.97,8,7.00,10,0
+588,1.06,4,0.14272,1,0.15294,0,0.44612,1,1.71,6,0.1816,2,5.41,8,8.65,11,0
+694,1.22,4,0.14333,1,0.15351,1,0.44772,1,2.07,6,0.1822,2,6.31,9,10.16,12,0
+800,1.30,5,0.14369,1,0.15384,1,0.44922,1,2.38,7,0.1835,2,6.92,11,12.00,15,0
+906,1.50,5,0.14428,1,0.15438,1,0.45155,1,2.96,8,0.1854,2,8.13,12,14.98,18,0
+967,1.55,5,0.14471,1,0.15479,1,0.45286,1,3.24,8,0.1864,2,8.66,13,16.67,20,0
+982,1.64,6,0.14460,1,0.15467,1,0.45305,1,3.34,8,0.1868,2,8.92,14,17.17,21,0
 ''' ),
 }
 

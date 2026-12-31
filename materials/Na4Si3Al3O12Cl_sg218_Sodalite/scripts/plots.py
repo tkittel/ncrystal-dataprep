@@ -25,7 +25,8 @@
 
 # Plots for the README: Bragg cross sections of the structures compared and
 # with and without uij, VDOS curves (of NCrystal 4.4.6, of phonondb and of
-# the Materials Project), msd against the measured displacements, heat
+# the Materials Project), msd against the measured displacements (at room
+# temperature, and from 295 to 1255 K with their slopes), heat
 # capacity and entropy against those of Komada et al. 1995 and of
 # Schliesser et al. 2017, and total
 # cross sections of the file of NCrystal 4.4.6, that of results/ and the
@@ -75,17 +76,22 @@ def cif_uiso( name ):
     return out
 
 def hassan():
-    # {element: ([temperatures], [Uiso])} of Hassan et al. 2004, without O
-    # (its Uiso at 301K is below the zero-point motion of the curves), and
-    # without Al and Si (the same Uiso for both in each refinement, as if
-    # constrained to be equal). The entry at 543K has no Cl.
+    # {element: ([temperatures], [Uiso], [esd])} of Hassan et al. 2004
+    # (Table 2, 301 to 1255 K, without the single crystal row at 20 C),
+    # without O (its Uiso at 301K is below the zero-point motion of the
+    # curves), and without Al and Si (U(Al) = U(Si) imposed).
     out = {}
-    for name in ( 'cod_9003318.cif', 'cod_9003323.cif' ):
-        for e, u in cif_uiso( name ).items():
-            if e in ( 'Na', 'Cl' ):
-                t, v = out.setdefault( e, ( [], [] ) )
-                t.append( refinements[name] )
-                v.append( u )
+    for r in csv_rows( 'hassan2004_table2.csv' ):
+        if 'SC' in r['T_degC']:
+            continue
+        for e in ( 'Na', 'Cl' ):
+            k = f'U_{e}_x100_A2'
+            t, v, ev = out.setdefault( e, ( [], [], [] ) )
+            t.append( float( r['T_degC'] ) + 273.15 )
+            v.append( 1e-2 * float( r[k] ) )
+            # esd in units of the last printed digit
+            ev.append( 1e-2 * float( r[f'esd_{k}'] )
+                       * 10.0**-len( r[k].split( '.' )[1] ) )
     return out
 
 measured = { 'COD 9013320' : cif_uiso( 'cod_9013320.cif' ),
@@ -97,18 +103,69 @@ def csv_rows( name ):
               .splitlines() if ln and not ln.startswith( '#' ) ]
     return list( csv.DictReader( lines ) )
 
+# Temperatures (K) of McMullan et al. 1996, those of crystal S1, and the
+# values left out of the comparisons: U11(Cl) at 700 K (690(5) in Table 3,
+# 0.0590(10) in Table 7(a)) and Na at 1200 K (principal values of Table 3
+# and Table 7(a) differ).
+MC_T = ( 295, 500, 600, 700, 900, 1200 )
+MC_S1 = ( 295, 500, 600, 700 )
+MC_DOUBTFUL = { ( 'Cl', 700 ), ( 'Na', 1200 ) }
+
+def mcmullan_all():
+    # {T: {element: (Ueq, esd)}} (Aa^2) of McMullan et al. 1996 (neutron,
+    # Table 3) at all temperatures, from U11, U22 and U33 (the others fixed
+    # by the site symmetry: Na and Cl U22 = U33 = U11, Si and Al U33 = U22).
+    rows = { r['parameter'] : r for r in csv_rows(
+        'mcmullan1996_table3_uij.csv' ) }
+    diag = { 'O' : ( 'U11(O)', 'U22(O)', 'U33(O)' ),
+             'Na' : ( 'U11(Na)', ) * 3, 'Cl' : ( 'U11(Cl)', ) * 3,
+             'Si' : ( 'U11(Si)', 'U22(Si)=U33', 'U22(Si)=U33' ),
+             'Al' : ( 'U11(Al)', 'U22(Al)=U33', 'U22(Al)=U33' ) }
+    return { t : { e : ( 1e-4 * sum( float( rows[k][f'{t}K'] )
+                                     for k in ks ) / 3,
+                         1e-4 * sum( float( rows[k][f'esd_{t}K'] )
+                                     for k in ks ) / 3 )
+                   for e, ks in diag.items() } for t in MC_T }
+
 def mcmullan():
-    # Ueq (Aa^2) and esd at 295 K of McMullan et al. 1996 (neutron, Table 3),
-    # from U11, U22 and U33 (the others fixed by the site symmetry).
+    # {element: (Ueq, esd)} (Aa^2) at 295 K of McMullan et al. 1996.
+    return mcmullan_all()[295]
+
+def mcmullan_series( keep_doubtful = False ):
+    # {element: ([T], [Ueq], [esd])} of McMullan et al. 1996, without the
+    # values of MC_DOUBTFUL unless keep_doubtful.
+    d = mcmullan_all()
     out = {}
-    for r in csv_rows( 'mcmullan1996_table3_295K.csv' ):
-        u = [ r[k] or r['U22'] or r['U11'] for k in ( 'U11', 'U22', 'U33' ) ]
-        e = [ r[k] or r['e22'] or r['e11'] for k in ( 'e11', 'e22', 'e33' ) ]
-        if r['atom'] == 'Na' or r['atom'] == 'Cl':
-            u, e = [ r['U11'] ] * 3, [ r['e11'] ] * 3
-        out[r['atom']] = ( 1e-4 * sum( map( float, u ) ) / 3,
-                           1e-4 * sum( map( float, e ) ) / 3 )
+    for e in elements:
+        ts = [ t for t in MC_T if keep_doubtful
+               or ( e, t ) not in MC_DOUBTFUL ]
+        out[e] = ( ts, [ d[t][e][0] for t in ts ],
+                   [ d[t][e][1] for t in ts ] )
     return out
+
+def mcmullan_7a_ueq():
+    # {T: {element: Ueq}} from the principal values of Table 7(a): Al and Si
+    # (U1 + 2 U3)/3, Na (2 U1 + U3)/3, O the mean of three, Cl U1.
+    rows = { r['parameter'] : r for r in csv_rows(
+        'mcmullan1996_table7a.csv' ) }
+    def u( k, t ):
+        return float( rows[k][f'{t}K'] )
+    return { t : { 'Al' : ( u( 'U1(Al)', t ) + 2 * u( 'U3(Al)', t ) ) / 3,
+                   'Si' : ( u( 'U1(Si)', t ) + 2 * u( 'U3(Si)', t ) ) / 3,
+                   'O' : sum( u( f'U{i}(O)', t ) for i in ( 1, 2, 3 ) ) / 3,
+                   'Na' : ( 2 * u( 'U1(Na)', t ) + u( 'U3(Na)', t ) ) / 3,
+                   'Cl' : u( 'U1(Cl)', t ) } for t in MC_T }
+
+def mcmullan_7b_slopes():
+    # Slopes of Ueq (Aa^2/K) from the fits of Table 7(b) (all six
+    # temperatures) of the principal values, for Al, Si and O. The fits of
+    # U3(Na) and U1(Cl) are not used (their A reproduce the printed
+    # residuals only with a minus sign), so Na and Cl have none.
+    b = { r['parameter'] : 1e-5 * float( r['B_x1e5'] ) for r in csv_rows(
+        'mcmullan1996_table7b.csv' )[:8] }
+    return { 'Al' : ( b['U1(Al)'] + 2 * b['U3(Al)'] ) / 3,
+             'Si' : ( b['U1(Si)'] + 2 * b['U3(Si)'] ) / 3,
+             'O' : ( b['U1(O)'] + b['U2(O)'] + b['U3(O)'] ) / 3 }
 
 def hassan1984():
     # Ueq (Aa^2) of Hassan and Grundy 1984 (X-ray, room temperature).
@@ -518,6 +575,136 @@ def print_msd():
         f'{e} {v:.4f}({1e4 * ev:.0f})' for e, ( v, ev ) in
         mcmullan().items() ) )
 
+def fit_line( T, U ):
+    # Least-squares line U = A + B T: B, A and the standard error of B.
+    # (nan with 3 points or fewer).
+    T, U = np.asarray( T, dtype = float ), np.asarray( U, dtype = float )
+    if len( T ) <= 3:
+        b, a = np.polyfit( T, U, 1 )
+        return b, a, float( 'nan' )
+    ( b, a ), cov = np.polyfit( T, U, 1, cov = True )
+    return b, a, float( np.sqrt( cov[0, 0] ) )
+
+HASSAN_TMAX = 700.0
+
+def slope_numbers():
+    # Rise of the msd with temperature: slopes of the measured Ueq of
+    # McMullan et al. 1996 from 295 to 700 K (crystal S1, without the
+    # doubtful values), of the Uiso of Na and Cl of Hassan et al. 2004 up
+    # to HASSAN_TMAX, from Table 7(b) (Al, Si, O, all temperatures), and of
+    # the msd of the curves at the same temperatures, and the ratio of the
+    # measured Ueq of McMullan et al. to the msd of the curves at each
+    # temperature.
+    mc = mcmullan_series( keep_doubtful = True )
+    h = hassan()
+    b7 = mcmullan_7b_slopes()
+    out = {}
+    for e in elements:
+        t, u, _ = mc[e]
+        s1 = [ k for k, x in enumerate( t ) if x in MC_S1
+               and ( e, x ) not in MC_DOUBTFUL ]
+        d = { 'mc' : fit_line( [ t[k] for k in s1 ], [ u[k] for k in s1 ] ),
+              'mc_T' : [ t[k] for k in s1 ], 'b7' : b7.get( e ),
+              'curves' : {}, 'ratio' : {} }
+        if e in h:
+            th, uh, _ = h[e]
+            sel = [ k for k, x in enumerate( th ) if x <= HASSAN_TMAX ]
+            d['h'] = fit_line( [ th[k] for k in sel ], [ uh[k] for k in sel ] )
+            d['h_T'] = [ th[k] for k in sel ]
+        for lbl, f in vdos_files():
+            m = { x : msd_at( f, x )[e] for x in t }
+            c = { 'mc' : fit_line( d['mc_T'], [ m[x] for x in d['mc_T'] ] ) }
+            if 'h' in d:
+                c['h'] = fit_line( d['h_T'], [ msd_at( f, x )[e]
+                                               for x in d['h_T'] ] )
+            d['curves'][lbl] = c
+            d['ratio'][lbl] = [ ( x, v / m[x], ( e, x ) in MC_DOUBTFUL )
+                                for x, v in zip( t, u, strict = True ) ]
+        out[e] = d
+    return out
+
+def print_slopes():
+    n = slope_numbers()
+    ueq3, ueq7 = mcmullan_all(), mcmullan_7a_ueq()
+    def pair( t, e ):
+        return f'{e} {ueq3[t][e][0]:.4f}/{ueq7[t][e]:.4f}'
+    print( 'McMullan et al. 1996, Ueq of Table 3 against Table 7(a): '
+           + '; '.join( f'{t} K ' + ', '.join( pair( t, e )
+                                               for e in elements )
+                        for t in MC_T ) )
+    for e, d in n.items():
+        b, a, eb = d['mc']
+        line = ( f'{e}: slope of Ueq, McMullan et al. 1996 at'
+                 f' {d["mc_T"]} K: {1e5 * b:.2f}({1e5 * eb:.2f})e-5 Aa^2/K,'
+                 f' intercept {a:.4f} Aa^2' )
+        if d['b7'] is not None:
+            line += f', from Table 7(b) (all T) {1e5 * d["b7"]:.2f}e-5'
+        if 'h' in d:
+            line += ( f'; Hassan et al. 2004 at {d["h_T"][0]:.0f} to'
+                      f' {d["h_T"][-1]:.0f} K: {1e5 * d["h"][0]:.2f}'
+                      f'({1e5 * d["h"][2]:.2f})e-5, intercept'
+                      f' {d["h"][1]:.4f}' )
+        print( line )
+        for lbl, c in d['curves'].items():
+            print( f'  {lbl}: slope {1e5 * c["mc"][0]:.2f}e-5 (measured/'
+                   f'curve {b / c["mc"][0]:.2f}), intercept {c["mc"][1]:.4f}'
+                   + ( f'; at the temperatures of Hassan et al.'
+                       f' {1e5 * c["h"][0]:.2f}e-5 (measured/curve'
+                       f' {d["h"][0] / c["h"][0]:.2f})' if 'h' in c else '' )
+                   + '; Ueq/msd at ' + ', '.join(
+                       f'{x} K {r:.2f}' + ( ' (doubtful)' if q else '' )
+                       for x, r, q in d['ratio'][lbl] ) )
+
+def plot_msd_temperature():
+    # msd of the curves from 5 to 1300 K against the Ueq of McMullan et al.
+    # 1996 (295 to 1200 K, doubtful values open grey) and the Uiso of Na
+    # and Cl of Hassan et al. 2004 (301 to 1255 K).
+    plt = plots.plt()
+    T = np.linspace( 5, 1300, 60 )
+    fig, axs = plt.subplots( 2, 3, figsize = ( 6.4, 5.2 ),
+                             layout = 'constrained' )
+    axs = axs.ravel()
+    mc = mcmullan_series( keep_doubtful = True )
+    h = hassan()
+    files_ = vdos_files()
+    msd = [ [ msd_at( f, t ) for t in T ] for _, f in files_ ]
+    mmc = compare.measured( 'McMullan et al. 1996 (neutron, Ueq)' )
+    mh = compare.measured( 'Hassan et al. 2004 (X-ray powder, Uiso)' )
+    for ax, e in zip( axs, elements, strict = False ):
+        for ( lbl, _ ), m, st in zip( files_, msd, compare.styles(
+                [ lb_ for lb_, _ in files_ ] ), strict = True ):
+            ax.plot( T, [ v[e] for v in m ], label = lbl, **st )
+        t, u, eu = mc[e]
+        ok = [ ( e, x ) not in MC_DOUBTFUL for x in t ]
+        ax.errorbar( [ x for x, k in zip( t, ok, strict = True ) if k ],
+                     [ x for x, k in zip( u, ok, strict = True ) if k ],
+                     [ x for x, k in zip( eu, ok, strict = True ) if k ],
+                     fmt = 'o', ms = 4, mfc = 'none', color = 'k',
+                     label = mmc )
+        bad = [ k for k, x in enumerate( ok ) if not x ]
+        if bad:
+            ax.plot( [ t[k] for k in bad ], [ u[k] for k in bad ], 'o',
+                     ms = 4, mfc = 'none', color = '0.6',
+                     label = 'McMullan et al. 1996, doubtful (see README)' )
+        if e in h:
+            ax.errorbar( h[e][0], h[e][1], h[e][2], fmt = 'd', ms = 3.5,
+                         mfc = 'none', color = 'k', label = mh )
+        ax.set_title( e, loc = 'left' )
+        ax.set_xlim( 0, 1300 )
+        ax.set_ylim( 0, None )
+        ax.set_xlabel( 'Temperature [K]' )
+    axs[0].set_ylabel( 'msd [Aa^2]' )
+    axs[3].set_ylabel( 'msd [Aa^2]' )
+    hs, ls = [], []
+    for ax in axs[:5]:
+        for hh, ll in zip( *ax.get_legend_handles_labels(), strict = True ):
+            if ll not in ls:
+                hs.append( hh )
+                ls.append( ll )
+    axs[5].axis( 'off' )
+    axs[5].legend( hs, ls, loc = 'center', frameon = False, fontsize = 6 )
+    plots.save( fig, 'msd_temperature.svg' )
+
 def plot_xs():
     # Total cross sections of the file of NCrystal 4.4.6, that of results/
     # and the proposed one, at 293.15 and 77 K.
@@ -550,15 +737,36 @@ def validation():
         return msd_at( f, t )
     mc = mcmullan()
     hg = hassan1984()
+    sl = slope_numbers()
+    def ratios( e ):
+        return ', '.join( f'{r:.2f} at {x} K' for x, r, q in
+                          sl[e]['ratio'][PROP] if x > 700 and not q )
     def single( e ):
+        d = sl[e]
+        b = d['mc'][0]
+        c = d['curves'][PROP]['mc'][0]
+        b7 = ( '' if d['b7'] is None else ' (the fits of Table 7(b) over'
+               f' all temperatures give {1e5 * d["b7"]:.2f}e-5)' )
         return (
             'Ueq from single crystal neutron diffraction at 295 K, McMullan'
             f' et al. 1996 (Table 3): {mc[e][0]:.4f}({1e4 * mc[e][1]:.0f})'
             f' Aa^2, {fn} gives {at( 295 )[e]:.4f} Aa^2'
-            f' ({rel( at( 295 )[e], mc[e][0] )}). Ueq from single crystal'
-            ' X-ray diffraction at room temperature (not stated, taken as'
-            f' 293 K), Hassan and Grundy 1984 (Table 1): {hg[e]:.4f} Aa^2'
-            f' ({rel( at( 293 )[e], hg[e] )}). ' )
+            f' ({rel( at( 295 )[e], mc[e][0] )}). The same study from 500'
+            ' to 1200 K (crystal S1 to 700 K, S2 above): the Ueq rise by'
+            f' {1e5 * b:.2f}e-5 Aa^2/K from {d["mc_T"][0]} to'
+            f' {d["mc_T"][-1]} K{b7}, the msd of {fn} by {1e5 * c:.2f}e-5'
+            f' ({rel( b, c )} measured against calculated). Above 700 K the'
+            f' measured over the calculated values are {ratios( e )}:'
+            ' anharmonicity and thermal expansion, which the harmonic msd'
+            ' leaves out, raise the measured values.'
+            + { 'Cl' : ' Left out: U11(Cl) at 700 K, printed 0.0690(5)'
+                ' Aa^2 in Table 3 but 0.0590(10) in Table 7(a).',
+                'Na' : ' Left out: Na at 1200 K, whose principal values'
+                ' from Table 3 differ from those of Table 7(a).' }.get(
+                    e, '' )
+            + ' Ueq from single crystal X-ray diffraction at room temperature'
+            ' (not stated, taken as 293 K), Hassan and Grundy 1984 (Table 1):'
+            f' {hg[e]:.4f} Aa^2 ({rel( at( 293 )[e], hg[e] )}). ' )
     intro = ( 'Further Ueq or Uiso from Rietveld refinements of synchrotron'
               ' X-ray powder diffraction: Antao et al. 2008 (COD 9013320,'
               ' sodalite from Bancroft, Ontario, room temperature, taken as'
@@ -566,22 +774,21 @@ def validation():
     def antao_text( e ):
         return ( f' {antao[e]:.4f} Aa^2. {fn} gives {at( 293 )[e]:.4f} Aa^2'
                  f' at 293 K ({rel( at( 293 )[e], antao[e] )}).' )
+    def hassan_text( e ):
+        t, u, _ = h[e]
+        d = sl[e]
+        return (
+            f'{intro}:' + antao_text( e ) + ' Hassan et al. 2004 (Table 2,'
+            f' {t[0]:.0f} to {t[-1]:.0f} K):'
+            f' {u[0]:.4f} Aa^2 at {t[0]:.0f} K, {fn} gives'
+            f' {at( t[0] )[e]:.4f} ({rel( at( t[0] )[e], u[0] )}). Their'
+            f' values rise by {1e5 * d["h"][0]:.2f}e-5 Aa^2/K from'
+            f' {d["h_T"][0]:.0f} to {d["h_T"][-1]:.0f} K, the msd of {fn} by'
+            f' {1e5 * d["curves"][PROP]["h"][0]:.2f}e-5, and at'
+            f' {t[-1]:.0f} K they are {u[-1] / at( t[-1] )[e]:.2f} times'
+            ' the msd.' )
     msd_comment = {
-        'Na' : ( f'{intro}, and Hassan et al. 2004 (COD 9003318 and 9003323,'
-                 ' 301 and 543 K): ' + ', '.join(
-                     f'{u:.4f}' for u in [ antao['Na'], *h['Na'][1] ] )
-                 + f' Aa^2. {fn} gives ' + ', '.join(
-                     f'{at( t )["Na"]:.4f}' for t in [ 293, *h['Na'][0] ] )
-                 + ' Aa^2 (' + ', '.join(
-                     rel( at( t )['Na'], u ) for t, u in zip(
-                         [ 293, *h['Na'][0] ], [ antao['Na'], *h['Na'][1] ],
-                         strict = True ) ) + ').' ),
-        'Cl' : ( f'{intro}, and Hassan et al. 2004 (COD 9003318, 301 K, Cl is'
-                 ' not in the entry at 543 K): '
-                 f'{antao["Cl"]:.4f} and {h["Cl"][1][0]:.4f} Aa^2. {fn} gives'
-                 f' {at( 293 )["Cl"]:.4f} and {at( 301.15 )["Cl"]:.4f} Aa^2'
-                 f' ({rel( at( 293 )["Cl"], antao["Cl"] )} and'
-                 f' {rel( at( 301.15 )["Cl"], h["Cl"][1][0] )}).' ),
+        'Na' : hassan_text( 'Na' ), 'Cl' : hassan_text( 'Cl' ),
         'O' : ( f'{intro}:' + antao_text( 'O' ) + ' The Uiso of O of Hassan'
                 f' et al. 2004 at 301 K, {h301["O"]:.4f} Aa^2, is below the'
                 f' zero-point motion of O in the phonon spectrum'
@@ -592,7 +799,7 @@ def validation():
             f'{intro}:' + antao_text( e ) + ' The values of Hassan et al.'
             ' 2004 are left out: Al and Si have the same Uiso in each of its'
             f' refinements ({h301[e]:.4f} Aa^2 at 301 K and {h543[e]:.4f}'
-            ' Aa^2 at 543 K), as if constrained to be equal.' )
+            ' Aa^2 at 543 K), as imposed.' )
         assert h301['Al'] == h301['Si'] and h543['Al'] == h543['Si']
     msd_comment = { e : single( e ) + c for e, c in msd_comment.items() }
     def data( e ):
@@ -611,7 +818,7 @@ title = "displacements of {e}"
 cfg = [""]
 comment = {q( msd_comment[e] )}
 xmin = 5
-xmax = 1000
+xmax = 1300
 
 {data( e )}''' for e in elements )
     return f'''\
@@ -883,16 +1090,24 @@ def datalib():
              ' temperatures by neutron diffraction', 'publication' : 'Acta'
              ' Crystallographica B 52 (1996) 616-627', 'year' : 1996,
              'doi' : '10.1107/S0108768196004132' }
-    for e, ( u, ue ) in mcmullan().items():
+    left_out = {
+        'Cl' : ' The value at 700 K is left out: U11(Cl) is 0.0690(5) Aa^2'
+        ' in Table 3 but 0.0590(10) in Table 7(a).',
+        'Na' : ' The value at 1200 K is left out: the principal values of'
+        ' Na from Table 3 (0.0796 and 0.2206 Aa^2) differ from those of'
+        ' Table 7(a) (0.0867 and 0.2267).' }
+    for e, ( t, u, ue ) in mcmullan_series().items():
         compare.export_literature(
             f'mcmullan1996_sodalite_{e.lower()}', mref, 'Mean squared'
             f' displacement (Ueq, one third of the trace of U) of {e} in'
             ' natural sodalite (Litchfield, Maine), from single crystal'
-            ' neutron diffraction at 295 K, Table 3 of the publication.'
-            ' The authors read some static disorder of Na and Cl from the'
+            ' neutron diffraction at 295 to 1200 K (crystal S1 to 700 K,'
+            ' S2 above), Table 3 of the publication.' + left_out.get( e, '' )
+            + ' The authors read some static disorder of Na and Cl from the'
             ' temperature dependence.', 'msd',
-            [ { 'temperatures_K' : [ 295.0 ], 'msd_AA2' : [ round( u, 5 ) ],
-                'msd_err_AA2' : [ round( ue, 5 ) ] } ] )
+            [ { 'temperatures_K' : [ float( x ) for x in t ],
+                'msd_AA2' : [ round( x, 5 ) for x in u ],
+                'msd_err_AA2' : [ round( x, 5 ) for x in ue ] } ] )
     gref = { 'authors' : [ 'I.Hassan', 'H.D.Grundy' ], 'title' : 'The'
              ' crystal structures of sodalite-group minerals',
              'publication' : 'Acta Crystallographica B 40 (1984) 6-13',
@@ -929,16 +1144,16 @@ def datalib():
             ' CIF file, taken as 293 K), as given in COD entry 9013320'
             ' (without uncertainties).', 'msd',
             [ { 'temperatures_K' : [ 293.0 ], 'msd_AA2' : [ u ] } ] )
-    for e, ( t, u ) in hassan().items():
-        at = ( ' at 301 and 543 K, as given in COD entries 9003318 and'
-               ' 9003323' if len( t ) > 1 else ' at 301 K, as given in COD'
-               ' entry 9003318 (Cl is not in the entry at 543 K)' )
+    for e, ( t, u, ue ) in hassan().items():
         compare.export_literature(
             f'hassan2004_sodalite_{e.lower()}', href, 'Mean squared'
-            f' displacement (Uiso) of {e} in sodalite, from Rietveld'
-            ' refinements of synchrotron X-ray powder diffraction' + at
-            + ' (without uncertainties).', 'msd',
-            [ { 'temperatures_K' : t, 'msd_AA2' : u } ] )
+            f' displacement (Uiso) of {e} in natural sodalite (Bancroft,'
+            ' Ontario), from Rietveld refinements of synchrotron X-ray powder'
+            ' diffraction (0.92007 Aa) at 28 to 982 C (301 to 1255 K) during'
+            ' heating at about 9.5 C/min, Table 2 of the publication.',
+            'msd', [ { 'temperatures_K' : [ round( x, 2 ) for x in t ],
+                       'msd_AA2' : [ round( x, 6 ) for x in u ],
+                       'msd_err_AA2' : [ round( x, 6 ) for x in ue ] } ] )
 
 def summary():
     for lbl, f in files():
@@ -973,6 +1188,8 @@ def main():
     plot_heatcapacity()
     plot_komada()
     print_msd()
+    plot_msd_temperature()
+    print_slopes()
     plot_xs()
     datalib()
     summary()

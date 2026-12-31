@@ -35,6 +35,12 @@
   msd at 293K from 0.0194/0.0077/0.0073/0.0128/0.0275 to
   0.0165/0.0060/0.0055/0.0103/0.0226 Aa^2 (Na/Al/Si/O/Cl). A decision for
   the maintainer. The validation page is written for the proposed file.
+- **Displacements from 295 to 1255K** (neutron, McMullan et al. 1996, and
+  synchrotron powder, Hassan et al. 2004): the proposed curves meet the
+  Ueq of Al, Si and O within 3% from 500 to 700K, those of NCrystal 4.4.6
+  are 23 to 37% above. Na and Cl rise 1.2 to 1.3 times faster than the
+  proposed msd (as fast as that of NCrystal 4.4.6), as anharmonic cage
+  ions may: no evidence for softer harmonic curves.
 - **Heat capacity** of a natural anhydrous sample (Komada et al. 1995,
   15-345K adiabatic, to 1000K smoothed): see above. Of a synthetic,
   hydrous sample (Schliesser et al. 2017, 1.9-303K, 12 wt% water, 17 to
@@ -95,15 +101,29 @@ Confirmed:
   enthalpy of dissolution as 58.93e3 R K, the abstract 58.98e3, which
   0.5052 J/mg times M / R confirms.
 - R. K. McMullan et al., Acta Cryst. B 52 (1996) 616 (read): single
-  crystal neutron diffraction of natural sodalite (Litchfield, Maine) from
-  295 to 1200 K, anisotropic U and cells (Tables 1, 3, 7). The 295 K
-  column of Table 3 is in `input/mcmullan1996_table3_295K.csv`: Ueq Na
-  0.0208(6), Al 0.0069(4), Si 0.0065(3), O 0.0111(2), Cl 0.0257(5) Aa^2.
-  The authors read some static disorder of Na and Cl from the positive 0 K
-  intercepts of their linear fits (Table 7b). In the publication, U11(Cl)
-  at 700 K is 0.0690(5) Aa^2 in Table 3 but 0.0590(10) in Table 7(a), and
-  the second row labelled U1(Na) in Table 7(b) is U3(Na) (text, p. 625).
-  COD 2101556 has its positions but no displacements.
+  crystal neutron diffraction of natural sodalite (Litchfield, Maine) at
+  295, 500, 600 and 700 K (crystal S1) and 900 and 1200 K (crystal S2, no
+  absorption correction), anisotropic U and cells (Tables 1, 3, 7). The U
+  of Table 3, the principal msd of Table 7(a) and the fits U = A + B T of
+  Table 7(b) are in `input/mcmullan1996_table3_uij.csv`,
+  `..._table7a.csv` and `..._table7b.csv` (rows checked against the page).
+  Ueq at 295 K: Na 0.0208(6), Al 0.0069(4), Si 0.0065(3), O 0.0111(2), Cl
+  0.0257(5) Aa^2. The Ueq of Table 3 and of Table 7(a) agree within 0.0001
+  Aa^2 at all temperatures, except for two misprints or inconsistencies
+  of the publication, left out of all comparisons: U11(Cl) at 700 K is
+  0.0690(5) Aa^2 in Table 3 but 0.0590(10) in Table 7(a), and the
+  principal values of Na at 1200 K from Table 3 (0.0796 and 0.2206 Aa^2)
+  differ from those of Table 7(a) (0.0867 and 0.2267). In Table 7(b) the
+  second row labelled U1(Na) is U3(Na) (text, p. 625), and the last two
+  fits (U3(Na) and U1(Cl), A = 14.9 and 23.3e-3 Aa^2) reproduce the printed
+  mean |U(obs) - U(calc)| (0.0257 and 0.0200) only with a minus sign (with
+  the printed sign 0.0381 and 0.0387), although the text quotes them as
+  positive intercepts at 0 K, from which the authors read static disorder
+  of Na and Cl: these two fits are not used. The esd of U1(Na) at 700 K in
+  Table 7(a) is printed (1). In these tables Si is at (1/4,0,1/2) and Al at
+  (1/4,1/2,0), with O at (0.13925,0.43851,0.14954): the setting of COD
+  9013320 with y and z exchanged, so the sites are the same. COD 2101556
+  has its positions but no displacements.
 - I. Hassan and H. D. Grundy, Acta Cryst. B 40 (1984) 6 (read): single
   crystal X-ray refinement of natural sodalite (Bancroft, Ontario, R =
   0.017 on 157 observed reflections) at room temperature, Ueq in Table 1
@@ -112,11 +132,15 @@ Confirmed:
   8.875 Aa (Table 1: 8.882(1)), other positions and no displacements, and
   its distances do not match those of the paper (Table 2).
 - I. Hassan et al., Am. Mineral. 89 (2004) 359 (read, COD 9003318 and
-  9003323): Uiso from 301 to 1255 K (Table 2). At 301 to 331 K U(O) is
-  below U(Al/Si) (0.0024 against 0.0051 Aa^2 at 301 K), against the text
-  (p. 362) and a fifth of the single crystal values: the framework Uiso
-  near room temperature are not usable (powder data to sin(theta)/lambda
-  0.46 only).
+  9003323): Uiso at 14 temperatures from 28 to 982 C (301 to 1255 K)
+  during heating at about 9.5 C/min, U(Al) = U(Si) imposed (Table 2, in
+  `input/hassan2004_table2.csv`, rows checked against the page). Its Al
+  (1/4,0,1/2) and Si (1/4,1/2,0) are as in COD 9013320. At 301 to 331 K
+  U(O) is below U(Al/Si) (0.0024 against 0.0051 Aa^2 at 301 K), against
+  the text (p. 362) and a fifth of the single crystal values: the framework
+  Uiso are not usable (powder data to sin(theta)/lambda 0.46 only), so
+  only Na and Cl are compared. Printed misprints: the esd of O y at 588 C
+  is (0), and Na x at 982 C has a stray bracket.
 - No NIST-JANAF table for sodalite.
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''
   --emax 0`): `'SODALITE|NA4'`, `'SODAL|NA-AL-SI|ALUMINOSILICATE|ZEOLITE'`,
@@ -223,6 +247,62 @@ are proposed, in
 says that they are too soft, with these numbers.
 
 ![msd](results/plots/msd.svg)
+
+**Displacements from 295 to 1255K.** The rise of the msd with temperature
+is set by the lowest phonon energies, and is free of static disorder and
+of most systematic errors that shift a refinement as a whole. Slopes of
+the measured Ueq (least-squares lines, standard errors in brackets) and
+of the harmonic msd of the curves at the same temperatures, 1e-5 Aa^2/K
+(`scripts/plots.py`):
+
+| | McMullan 1996, 295-700K (S1) | McMullan 1996, Table 7(b) | Hassan 2004, 301-649K | proposed | NCrystal 4.4.6 |
+| --- | --- | --- | --- | --- | --- |
+| Na | 6.33(15) | | 6.62(40) | 5.34 | 6.33 |
+| Al | 1.50(5) | 1.83 | | 1.81 | 2.39 |
+| Si | 1.36(4) | 1.80 | | 1.69 | 2.29 |
+| O | 2.86(4) | 3.73 | | 3.13 | 3.98 |
+| Cl | 7.27 (295-600K) | | 9.73(20) | 7.50 | 9.18 |
+
+Table 7(b) fits the principal values over all six temperatures (its Ueq
+slope: U1 + 2 U3 over 3 for Al and Si, the mean for O). Measured Ueq of
+McMullan et al. over the msd of the curves:
+
+| T [K] | Na | Al | Si | O | Cl |
+| --- | --- | --- | --- | --- | --- |
+| 295 | 1.25 / 1.07 | 1.15 / 0.90 | 1.17 / 0.88 | 1.08 / 0.86 | 1.13 / 0.93 |
+| 500 | 1.24 / 1.05 | 1.01 / 0.78 | 1.03 / 0.77 | 1.02 / 0.81 | 1.06 / 0.87 |
+| 600 | 1.24 / 1.05 | 0.98 / 0.76 | 0.98 / 0.73 | 0.99 / 0.79 | 1.05 / 0.86 |
+| 700 | 1.21 / 1.02 | 0.98 / 0.75 | 0.97 / 0.73 | 0.99 / 0.78 | (1.30 / 1.06) |
+| 900 | 1.62 / 1.37 | 1.09 / 0.83 | 1.10 / 0.82 | 1.15 / 0.91 | 1.83 / 1.50 |
+| 1200 | (1.94 / 1.64) | 1.03 / 0.79 | 1.11 / 0.83 | 1.22 / 0.97 | 2.16 / 1.77 |
+
+Proposed / NCrystal 4.4.6, in brackets the values left out (see Sources).
+
+![msd from 295 to 1255K](results/plots/msd_temperature.svg)
+
+- Framework (Al, Si, O, harmonic refinements): the proposed curves meet
+  the neutron Ueq within 3% from 500 to 700K, and rise 9 to 24% faster
+  than them from 295 to 700K, but within 6% (Al, Si) of the slopes of
+  Table 7(b) over all temperatures. Those of NCrystal 4.4.6 rise 1.4 to
+  1.7 times as fast as the measured values and are 23 to 37% above them
+  from 500 to 700K. The neutron Ueq at 295K lie 8 to 17% above the
+  proposed curves, an offset that the slopes do not show (intercepts of
+  the lines 0.0024 to 0.0026 Aa^2 against 0.0006 to 0.0011 of the
+  curves). The framework rise favours the proposed curves.
+- Na and Cl (refined with third and fourth order terms): their measured
+  Ueq rise faster than the proposed curves (Na 1.19 and 1.24 times in the
+  two studies, Cl 1.30 times in Hassan et al.), and match the slopes of
+  the curves of NCrystal 4.4.6 (Na 1.00 and 1.05, Cl 1.06). Above 700K
+  they climb to 1.6 to 2.2 times the proposed msd. McMullan et al. suggest
+  that Na and Cl lie in shallow potential wells (p. 625), so anharmonicity and
+  thermal expansion, which a harmonic msd at fixed cell leaves out, raise
+  them. A steeper measured rise is therefore no evidence for softer
+  harmonic curves: the heat capacity at 15 to 30K (below), where these
+  modes count, rules out the extra low-energy weight of the curves of
+  NCrystal 4.4.6.
+
+So the displacements at high temperature support the proposal for the
+framework atoms and do not decide for Na and Cl.
 
 **Heat capacity of an anhydrous sample.** Komada et al. 1995 measured
 natural sodalite with no water apart from fluid inclusions (see Sources),
@@ -337,8 +417,10 @@ by 46, the comments saying that the values are upper bounds because of
 the water, and why the plots end at 60K), of the msd of each element
 against the Ueq of McMullan et al. 1996 (neutron, 295K), Hassan and
 Grundy 1984 (X-ray, room temperature, taken as 293K), the Ueq and Uiso of
-Antao et al. 2008 (room temperature) and Hassan et al. 2004 (301 and
-543K, COD 9003318 and 9003323), and of the
+Antao et al. 2008 (room temperature), the Ueq of McMullan et al. 1996 at
+all six temperatures (295 to 1200K, without U11(Cl) at 700K and Na at
+1200K) and the Uiso of Na and Cl of Hassan et al. 2004 (Table 2, 301 to
+1255K), with the slopes in the comments (plots to 1300K), and of the
 phonon spectra, and the summary of `results/summary.md`. The curves of
 NCrystal 4.4.6 (with the uij of `results/`, as
 `Na4Si3Al3O12Cl_sg218_Sodalite_oclimax.ncmat`, written by
@@ -355,9 +437,10 @@ constrained to be equal).
   from 20 to 345K while those of NCrystal 4.4.6 are up to 38% above it:
   a decision for the maintainer.
 - The four room temperature refinements spread more than the curves
-  differ. The neutron U of McMullan et al. from 500 to 1200K (Table 3)
-  and their linear fits (Table 7b) would test the temperature dependence
-  of the msd. They are not used.
+  differ. The rise of the msd from 295 to 700K (McMullan et al. 1996)
+  favours the proposed curves for Al, Si and O. Na and Cl rise 1.2 to 1.3
+  times faster than the proposed curves, as anharmonic cage ions may:
+  harmonic curves can not show it.
 - Other files with curves of the same origin (phonondb of 2018 with
   OCLIMAX, grids starting at a few meV) may have the same low energy
   excess. For YAG, MgAl2O4 and BeF2 it is smaller (msd 8-17% above
@@ -368,11 +451,11 @@ constrained to be equal).
 - S. M. Antao, I. Hassan, J. Wang, P. L. Lee, B. H. Toby, Can. Mineral.
   46, 1501 (2008), https://doi.org/10.3749/canmin.46.5.1501
 - I. Hassan, S. M. Antao, J. B. Parise, Am. Mineral. 89, 359 (2004),
-  https://doi.org/10.2138/am-2004-2-315, COD 9003318 and 9003323, and the
-  melting point.
+  https://doi.org/10.2138/am-2004-2-315, COD 9003318 and 9003323, the
+  melting point, and the Uiso from 301 to 1255 K.
 - R. K. McMullan, S. Ghose, N. Haga, V. Schomaker, Acta Cryst. B 52, 616
   (1996), https://doi.org/10.1107/S0108768196004132, COD 2101556, and
-  the Ueq at 295 K.
+  the U from 295 to 1200 K.
 - I. Hassan, H. D. Grundy, Acta Cryst. B 40, 6 (1984),
   https://doi.org/10.1107/S0108768184001683, COD 1000028, and the Ueq.
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,

@@ -9,5 +9,7 @@ sodalite (Komada et al. 1995) from 20 to 345K, and the entropy at 298.15K
 1.2% above it. VDOS curves made with OCLIMAX from phonondb of 2018, which
 start at 4.5meV, are 23 to 38% above it from 15 to 30K. The msd at 295K
 are 7 to 20% below the neutron Ueq of McMullan et al. (1996), and four
-room temperature refinements differ by up to 65%. No measured total cross
+room temperature refinements differ by up to 65%. From 500 to 700K the
+msd of Al, Si and O are within 3% of the neutron values, while Na and Cl
+rise faster than the harmonic msd (anharmonic cage ions). No measured total cross
 sections were found.

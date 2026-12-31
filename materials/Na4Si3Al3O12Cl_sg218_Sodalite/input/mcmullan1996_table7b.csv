@@ -1,0 +1,31 @@
+# R. K. McMullan, S. Ghose, N. Haga and V. Schomaker, Acta Cryst. B 52
+# (1996) 616, Table 7(b) (p. 625): least-squares fits of the msd of Table
+# 7(a) (all six temperatures) to U = A + B T, A in 1e-3 Aa^2, B in 1e-5
+# Aa^2/K, wR, the mean |U(obs) - U(calc)| (Aa^2) and its mean over sigma.
+# The ninth row is printed U1(Na) a second time: it is U3(Na) (text, p.
+# 625). flag: the last two rows, A = 14.9 and 23.3, reproduce the printed
+# mean |U(obs) - U(calc)| (0.0257 and 0.0200) only with a minus sign
+# (with the printed sign 0.0381 and 0.0387), although the text (p. 625)
+# quotes 0.0149 and 0.0233 Aa^2 at 0 K: these two fits are not used.
+# Sample (pp. 616-618): natural sodalite from Litchfield, Maine (microprobe
+# Na 3.98, Si 3.06, Al 2.97, Cl 1.00), single crystal neutron diffraction
+# (about 1.05 Aa), P-43n, a = 8.882(1) Aa at 295 K (Table 1). Crystal S1
+# at 295 to 700 K, crystal S2 at 800 to 1200 K (S2 without absorption
+# correction). Na and Cl refined with third and fourth order terms, O with
+# third order terms (and fourth order from 700 K), Si and Al harmonic.
+# Occupancies of Na and Cl fixed at 1 below 1200 K. In these tables Si is
+# on 6(d) at (1/4,0,1/2) and Al on 6(c) at (1/4,1/2,0), with O at (x,y,z)
+# = (0.13925,0.43851,0.14954) at 295 K: the setting of COD 9013320 with y
+# and z exchanged. Errors (esd_ columns) in units of the last printed digit.
+# unsure: 0 read without doubt.
+parameter,A_x1e3,esd_A,B_x1e5,esd_B,wR,mean_abs_Delta_A2,mean_Delta_over_sigma,flag,unsure
+U1(Al),1.6,7,1.54,11,0.062,0.0007,0.9,,0
+U3(Al),0.6,4,1.98,6,0.051,0.0007,1.5,,0
+U1(Si),0.9,6,1.51,9,0.062,0.0007,1.1,,0
+U3(Si),0.5,3,1.94,5,0.075,0.0010,3.2,,0
+U1(O),1.0,3,1.63,3,0.045,0.0005,1.8,,0
+U2(O),-1.7,3,3.97,3,0.135,0.0031,11.4,,0
+U3(O),-2.6,4,5.59,4,0.061,0.0021,6.6,,0
+U1(Na),-0.9,9,6.8,2,0.072,0.0034,2.2,,0
+U1(Na),14.9,11,10.9,2,0.218,0.0257,16.1,"printed U1(Na), is U3(Na); A reproduces the residual only as -14.9",0
+U1(Cl),23.3,10,13.4,1,0.276,0.0200,16.7,"A reproduces the residual only as -23.3",0
