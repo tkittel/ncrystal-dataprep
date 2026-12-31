@@ -80,6 +80,38 @@ B- (F),0.91,0.01
 B mean,0.91,0.01
 Theta_K,426,2
 ''' ),
+    'sharma1975_text.csv' : ( '10.1107/S0567739475000307', (
+        'V. C. Sharma, Acta Cryst. A31 (1975) 157, erratum to Acta Cryst.'
+        ' A30 (1974) 299' ), 'values transcribed from the text', '''\
+# V. C. Sharma, Acta Cryst. A30 (1974) 299, https://doi.org/10.1107/
+# S0567739474000659, as corrected by the erratum Acta Cryst. A31 (1975)
+# 157, https://doi.org/10.1107/S0567739475000307 (values in the text):
+# isotropic temperature factors B (Aa^2) of Na and F in NaF from X-ray
+# diffraction (Mo Ka, 61 independent reflections up to sin(theta) = 0.94)
+# on a sphere (radius about 0.10 mm) ground from a single crystal at room
+# temperature (not stated further, taken as 293 K), corrected for
+# extinction (Zachariasen) and thermal diffuse scattering (Cooper and
+# Rouse), R 0.0135 (1974, p. 300). The erratum replaces the B of 1974 (Na
+# 0.860(10), F 0.880(50) Aa^2) and the rms displacements, now 0.184(2) and
+# 0.186(5) Aa, sqrt(3 B/(8 pi^2)). Esd in the last digits in brackets.
+element,B_AA2
+Na,0.893(21)
+F,0.912(54)
+''' ),
+    'lowndes1969_naf.csv' : ( '10.1098/rspa.1969.0021', (
+        'R. P. Lowndes and D. H. Martin, Proc. R. Soc. Lond. A 308 (1969)'
+        ' 473' ), 'values transcribed from Tables 2, 3 and 6', '''\
+# Lowndes and Martin, Proc. R. Soc. Lond. A 308 (1969) 473, NaF: static
+# dielectric constant eps0 (Table 2, p. 481, capacitance of single
+# crystals, accurate to better than 0.5%), transverse optic frequency
+# omega0 (cm^-1) from the transmission minimum of thin evaporated films
+# (Table 3, p. 482, uncertainty about 0.5%) and high frequency dielectric
+# constant eps_inf (Table 6, p. 483, from the refractive indices of their
+# Table 4, measured at 4 K and 290 K), at 2 K and 290 K.
+T_K,eps0,omega_TO_invcm,eps_inf
+2,4.73,262,1.75
+290,5.08,246.5,1.74
+''' ),
     'birch1979_table1a.csv' : ( '10.1071/PH790463', (
         'J. A. Birch, J. G. Collins and G. K. White, Aust. J. Phys. 32'
         ' (1979) 463' ), 'values transcribed from the table', '''\

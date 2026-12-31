@@ -1,0 +1,14 @@
+# V. C. Sharma, Acta Cryst. A30 (1974) 299, https://doi.org/10.1107/
+# S0567739474000659, as corrected by the erratum Acta Cryst. A31 (1975)
+# 157, https://doi.org/10.1107/S0567739475000307 (values in the text):
+# isotropic temperature factors B (Aa^2) of Na and F in NaF from X-ray
+# diffraction (Mo Ka, 61 independent reflections up to sin(theta) = 0.94)
+# on a sphere (radius about 0.10 mm) ground from a single crystal at room
+# temperature (not stated further, taken as 293 K), corrected for
+# extinction (Zachariasen) and thermal diffuse scattering (Cooper and
+# Rouse), R 0.0135 (1974, p. 300). The erratum replaces the B of 1974 (Na
+# 0.860(10), F 0.880(50) Aa^2) and the rms displacements, now 0.184(2) and
+# 0.186(5) Aa, sqrt(3 B/(8 pi^2)). Esd in the last digits in brackets.
+element,B_AA2
+Na,0.893(21)
+F,0.912(54)

@@ -1,0 +1,20 @@
+{
+ "id": "sharma1975_naf_f",
+ "reference": {
+  "authors": ["V.C.Sharma"],
+  "title": "The root-mean-square vibrational displacements of sodium and fluorine ions in sodium fluoride: erratum",
+  "publication": "Acta Crystallographica A31 (1975) 157",
+  "year": 1975,
+  "doi": "10.1107/S0567739475000307"
+ },
+ "origin": "Isotropic temperature factor B of F in NaF from X-ray diffraction (Mo Ka, 61 independent reflections) on a sphere ground from a single crystal at room temperature (taken as 293 K), corrected for extinction and thermal diffuse scattering, published in Acta Crystallographica A30 (1974) 299 (doi 10.1107/S0567739474000659) and corrected in this erratum (the values of 1974, B_Na 0.860 and B_F 0.880 Aa^2, are replaced).",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [0.912],
+   "b_err_AA2": [0.054]
+  }
+ ]
+}

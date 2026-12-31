@@ -14,8 +14,9 @@
   sites are isotropic (no uij). F listed at (1/2,1/2,1/2) as in the CIF.
 - VDOS curves unchanged (checked against phonondb, JANAF heat capacities
   and entropies, the heat capacity below 20K of Birch et al. 1979, the
-  X-ray displacements of Howard and Jones 1977, the values recommended by
-  Butt et al. 1993, the Uiso of a CIF file, the measured phonon
+  X-ray displacements of Howard and Jones 1977 and of Sharma 1974 as
+  corrected in 1975, the values recommended by Butt et al. 1993, the
+  infrared TO frequencies of Lowndes and Martin 1969, the Uiso of a CIF file, the measured phonon
   frequencies and the shell model of Buyers 1967).
 - **Proposed, not applied**: the VDOS of phonondb mp-682 in the NIMS
   repository (`output/NaF_sg225_SodiumFlouride.ncmat`, also as
@@ -23,7 +24,9 @@
   whose msd at 293K agrees with the X-ray value of Howard and Jones 1977
   (within 0.4%, the file is 6-10% above it, the shell model 5% below) and
   with that recommended by Butt et al. 1993 (within 0.8%, the file 5-9%
-  above, the shell model 5% below), with the LO branch up to 50 meV (the
+  above, the shell model 5% below) and with that of Sharma 1974 as
+  corrected in 1975 (within 1.8%, the file 5-11% above, the shell model
+  4-6% below), with the LO branch up to 50 meV (the
   file ends at 43.2 meV), and an entropy within 1.8% of NIST-JANAF in
   phonon energy (file 2.2-3.0%). Its weak point: its acoustic modes are
   too soft, so Cv is 14% above the Cp measured from 2 to 20K by Birch et
@@ -33,7 +36,7 @@
 - Alternative: the VDOS of the shell model of Buyers 1967, which
   reproduces the measured frequencies best (LO top 52.3 meV), fits the
   JANAF entropy best and the heat capacity below 20K within 1.2% on
-  average (Debye temperature 489K), but has msd 5% below both measured
+  average (Debye temperature 489K), but has msd 4-6% below the measured
   values (`output/NaF_sg225_SodiumFlouride_buyers.ncmat`). The file is
   45 to 48% above the heat capacity below 20K.
 - The file name misspells Fluoride (listed in FILE_NAMES.md).
@@ -98,6 +101,13 @@ longer exists.
 - N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49 (1993) 171:
   recommended B of Na and F at 293K and their sources (Table 1, row NaF),
   in `input/butt1993_table1_naf.csv`.
+- V. C. Sharma, Acta Cryst. A30 (1974) 299, and its erratum, Acta Cryst.
+  A31 (1975) 157: B of Na and F from X-ray diffraction on a single crystal
+  at room temperature, as corrected by the erratum (text), in
+  `input/sharma1975_text.csv`.
+- R. P. Lowndes and D. H. Martin 1969, Tables 2, 3 and 6: eps0, TO
+  frequency (infrared transmission of thin films) and eps_inf of NaF at 2
+  and 290 K (`input/lowndes1969_naf.csv`).
 - J. A. Birch, J. G. Collins and G. K. White, Aust. J. Phys. 32 (1979)
   463: Cp of a single crystal from 2.3 to 20 K (Table 1(a), 57 points),
   in `input/birch1979_table1a.csv`, the limiting Debye temperature
@@ -205,7 +215,22 @@ Merisalo 1966, Pathak and Trivedi 1974, Sharma 1974 and Howard and Jones
 thermal diffuse scattering. It is not independent of Howard and Jones,
 and agrees with their value (0.905). As msd, 0.01153(13) Aa^2: file
 +8.9% (Na) and +5.3% (F), phonondb -0.1% and -0.8%, shell model -5.4%
-and -5.6%. phonondb remains the only candidate within the uncertainties. The lattice parameter of their crystal, 4.630 Aa at 20C (p.
+and -5.6%. phonondb remains the only candidate within the uncertainties.
+
+Sharma 1974 (X-ray diffraction, Mo Ka, 61 reflections, on a sphere
+ground from a single crystal at room temperature, taken as 293K,
+corrected for extinction and thermal diffuse scattering) gives B of Na
+and F, which an erratum (Sharma 1975) corrects to 0.893(21) and
+0.912(54) Aa^2 (from 0.860(10) and 0.880(50)). As msd, 0.01131(27) and
+0.01155(68) Aa^2: file +11.0% (4.7 sigma) and +5.0%, phonondb +1.8% (0.7
+sigma) and -1.0%, shell model -3.6% (1.5 sigma) and -5.8%. The corrected
+values agree with Howard and Jones and Butt et al. within 1.5%, and again
+only phonondb is within the uncertainties. The values of 1974 (msd
+0.01092 and 0.01116 Aa^2) are superseded: comparisons made with them
+(the file about 15% above for Na) no longer hold. Butt et al. cite
+Sharma 1974, whether with the corrected values is not known.
+
+The lattice parameter of the crystal of Howard and Jones, 4.630 Aa at 20C (p.
 778, not used), is 0.09% below that of the file (4.634 Aa at 29.6C). The
 only other measured displacements found with numbers are
 the Uiso at 300K of COD 1562978 (Shirako et al. 2012, synchrotron powder,
@@ -239,6 +264,26 @@ velocities), as its TA frequency at X (4.19 THz against 4.39(4)
 measured, -4.6%) shows. The curves of the file start at 13.5 meV and
 NCrystal extends them as E^2 below: 45 to 48% too high. Harrison et al.
 1968 found 466(5) K below 15 K, which Birch et al. set out to recheck.
+
+Lowndes and Martin 1969 measured the TO frequency by infrared
+transmission of thin films (0.5%), and eps0 and eps_inf (Tables 2, 3 and
+6). The LO frequency follows from the Lyddane-Sachs-Teller relation,
+omega_LO = omega_TO sqrt(eps0/eps_inf) (about 0.6%). Against the
+candidates (THz):
+
+| | 290 K | 2 K | shell model | phonondb | file |
+| --- | --- | --- | --- | --- | --- |
+| TO | 7.390 | 7.855 | 7.427 (+0.5%, -5.4%) | 7.344 (-0.6%, -6.5%) | no force constants |
+| LO (Lyddane-Sachs-Teller) | 12.627 | 12.913 | 12.435 (-1.5%, -3.7%) | 12.100 (-4.2%, -6.3%) | no LO-TO splitting, top 10.46 (-17.2%, -19.0%) |
+
+(Differences against 290 K, then 2 K.) At room temperature the infrared
+values agree with the neutron ones of Buyers (TO 7.51(8), LO 12.65(35)
+THz) within 1.6% (TO, 1.5 standard deviations of Buyers) and 0.2% (LO).
+The TO frequency falls by 5.9% from 2 to 290 K. Both calculations match
+the 290 K TO frequency within 0.6%. phonondb is 4.2% low in LO (its
+eps_inf, 1.88, is 8% above the measured 1.74), the shell model 1.5%.
+The curves of the file end 17% below the LO frequency. This confirms the
+comparison with Buyers and changes no conclusion.
 
 The curves of the file are kept. Proposed, not applied: the phonondb
 curves (`output/NaF_sg225_SodiumFlouride.ncmat`), as their msd
@@ -289,8 +334,10 @@ the entropy up to 1200K, of the phonon dispersion (the frequencies of
 Buyers on the symmetry directions, against the branches of phonondb, tied
 to the data file, and of the shell model, with the modes named by their
 polarisation, the LA mode at (0.988,0.988,0) taken as the higher of the
-two polarised along the wave vector), of the msd of Na and of F against
-Bbar of Howard and Jones 1977 and the B recommended by Butt et al. 1993,
+two polarised along the wave vector, and the TO and LO frequencies of
+Lowndes and Martin 1969 at 2 and 290 K), of the msd of Na and of F against
+Bbar of Howard and Jones 1977, the B of Sharma 1974 as corrected in 1975
+and the B recommended by Butt et al. 1993,
 and of the phonon spectra, with the shell
 model as an extra data file, and the summary of `results/summary.md`. The
 file of NCrystal 4.4.6 is not shipped: the comments and the summary give
@@ -301,11 +348,12 @@ refinement of NaNiF3 samples, and the uncertainties are 40 to 60%.
 
 ## Open issues
 
-- Displacements only at room temperature: Howard and Jones 1977 (X-ray)
-  and the value Butt et al. 1993 recommend from four studies (Howard and
-  Jones among them), which agree. The other studies (Meisalo and Merisalo
-  1966, powder, Bbar 1.08 +- 0.07 Aa^2 as cited by Howard and Jones,
-  Pathak and Trivedi 1974, Sharma 1974 and 1975) were not read.
+- Displacements only at room temperature: Howard and Jones 1977 (X-ray),
+  Sharma 1974 as corrected in 1975 (X-ray) and the value Butt et al. 1993
+  recommend from four studies (both among them), which agree within 1.5%.
+  The other studies (Meisalo and Merisalo 1966, powder, Bbar 1.08 +- 0.07
+  Aa^2 as cited by Howard and Jones, Pathak and Trivedi 1974) were not
+  read.
 - Keep the curves of the file or take those of phonondb (proposed) or of
   the shell model of Buyers 1967: a choice for the maintainer (see
   `open.json`). No candidate agrees with all measurements: phonondb is
@@ -328,6 +376,11 @@ refinement of NaNiF3 samples, and the uncertainties are 40 to 60%.
   https://doi.org/10.1107/S0108767392006974
 - C. J. Howard and R. D. G. Jones, Acta Cryst. A33, 776 (1977),
   https://doi.org/10.1107/S0567739477001922
+- V. C. Sharma, Acta Cryst. A30, 299 (1974),
+  https://doi.org/10.1107/S0567739474000659, and erratum, Acta Cryst. A31,
+  157 (1975), https://doi.org/10.1107/S0567739475000307
+- R. P. Lowndes and D. H. Martin, Proc. R. Soc. Lond. A 308, 473 (1969),
+  https://doi.org/10.1098/rspa.1969.0021
 - Y. Shirako et al., J. Solid State Chem. 191, 167 (2012),
   https://doi.org/10.1016/j.jssc.2012.03.004
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,

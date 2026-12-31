@@ -25,15 +25,17 @@
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
 # curves (of the file of NCrystal 4.4.6, of phonondb, proposed, and of the
 # shell model of Buyers 1967), msd against the B of Howard and Jones 1977,
-# those recommended by Butt et al. 1993 and the Uiso of a CIF file, heat
+# of Sharma 1974 (corrected in 1975), those recommended by Butt et al. 1993
+# and the Uiso of a CIF file, heat
 # capacity below 25 K against Birch et al. 1979, heat capacity and entropy
 # against NIST-JANAF, and total cross sections of the file of NCrystal
 # 4.4.6, the file of results/ and the proposed file. Also phonon
 # frequencies against the measured ones, and the files for ncrystal-datalib,
 # for the proposed file (VDOS of phonondb) as the data file: validation
 # plots, the data of NIST-JANAF, Birch et al. 1979, Buyers 1967, Howard and
-# Jones 1977 and Butt et al. 1993, the branches of the shell model and of
-# phonondb, and the shell model data file.
+# Jones 1977, Sharma 1975, Butt et al. 1993 and Lowndes and Martin 1969, the
+# branches of the shell model and of phonondb, and the shell model data
+# file. Also the TO and LO frequencies against those of Lowndes and Martin.
 
 import csv
 import functools
@@ -115,6 +117,44 @@ def butt():
     r = { x['quantity'] : ( float( x['value'] ), float( x['esd'] ) )
           for x in table( 'butt1993_table1_naf.csv' ) }
     return { 'Na' : r['B+ (Na)'], 'F' : r['B- (F)'] }
+
+def sharma():
+    # {element: (B, esd)} in Aa^2 of Sharma 1974 as corrected by the erratum
+    # of 1975 (X-ray, single crystal, room temperature).
+    return { r['element'] : value( r['B_AA2'] )
+             for r in table( 'sharma1975_text.csv' ) }
+
+# R. P. Lowndes and D. H. Martin, Proc. R. Soc. Lond. A 308 (1969) 473
+# (input/lowndes1969_naf.csv): eps0, TO frequency (cm^-1, infrared) and
+# eps_inf at 2 and 290 K. The LO frequency follows from the
+# Lyddane-Sachs-Teller relation, omega_LO = omega_TO sqrt(eps0/eps_inf).
+INVCM = 0.0299792458 # THz per cm^-1
+
+def lowndes():
+    return { int( r['T_K'] ) : { k : float( v ) for k, v in r.items() }
+             for r in table( 'lowndes1969_naf.csv' ) }
+
+def lowndes_modes():
+    # {T: (TO, LO)} in THz, LO from the Lyddane-Sachs-Teller relation.
+    return { t : ( r['omega_TO_invcm'] * INVCM, r['omega_TO_invcm'] * INVCM
+                   * np.sqrt( r['eps0'] / r['eps_inf'] ) )
+             for t, r in lowndes().items() }
+
+def lowndes_numbers():
+    # TO and LO frequencies (THz, LO as the limit along [100]) of the shell
+    # model and of phonondb, against those of Lowndes and Martin per
+    # temperature, and the top of the curves of the file of NCrystal 4.4.6
+    # (no LO-TO splitting) against the LO frequency.
+    lw = lowndes_modes()
+    g = {}
+    for key in ( 'buyers', 'phonondb' ):
+        f = modes( key, np.array( [ [ 0.0, 0, 0 ], [ 1e-4, 0, 0 ] ] ) )[0]
+        g[key] = ( float( f[0][3] ), float( f[1][5] ) )
+    top = compare.full_vdos( files()[1][1], 'Na' )[0][-1] / 4.135667696e-3
+    rel = { t : { **{ k : ( v[0] / to - 1, v[1] / lo - 1 )
+                      for k, v in g.items() }, 'file top' : top / lo - 1 }
+            for t, ( to, lo ) in lw.items() }
+    return lw, g, top, rel
 
 # Birch et al. 1979: limiting Debye temperatures at 0 K (K) from Cp and
 # from the elastic constants at 4 K of Lewis et al. (1967), Table 2, and the
@@ -295,6 +335,12 @@ def plot_msd( plt ):
                      ms = 3, color = 'k', label = compare.measured(
                          'Howard and Jones 1977 (X-ray, mean B/(8 pi^2),'
                          ' 95% limits)' ) if last else None )
+        bs, es = sharma()[el]
+        ax.errorbar( [ 295 ], [ bs * B2MSD ], es * B2MSD, fmt = '^',
+                     ms = 3, color = 'k', mfc = 'none', label =
+                     compare.measured( 'Sharma 1974, corrected 1975 (X-ray,'
+                                       ' room temperature)' )
+                     if last else None )
         bt, et = butt()[el]
         ax.errorbar( [ 293 ], [ bt * B2MSD ], et * B2MSD, fmt = 'd',
                      ms = 4, color = 'k', mfc = 'none', label =
@@ -315,6 +361,13 @@ def plot_msd( plt ):
                 for e in elements }
         print( f'{lbl}: msd at 293K against Butt et al. ' + ', '.join(
             f'{e} {m[e]:.5f} ({dev[e]:+.1f}%)' for e in elements ) )
+        print( f'{lbl}: msd at 293K against Sharma (corrected) ' + ', '.join(
+            f'{e} {100 * ( m[e] / ( b * B2MSD ) - 1 ):+.1f}%'
+            f' ({( m[e] - b * B2MSD ) / ( u * B2MSD ):+.1f} sigma)'
+            for e, ( b, u ) in sharma().items() ) )
+    print( 'Sharma 1975, msd B/(8 pi^2): ' + ', '.join(
+        f'{e} {b * B2MSD:.5f}({1e5 * u * B2MSD:.0f})'
+        for e, ( b, u ) in sharma().items() ) + ' Aa^2' )
 
 def plot_thermo():
     T, cp, S = compare.janaf( janaf_table, tmin = 50 )
@@ -355,6 +408,16 @@ def frequencies():
              for k, m in zip( keys, table5_model, strict = True ) ]
     print( 'Table V: model of Buyers against ours: max difference '
            f'{max( map( abs, near ) ):.3f} THz' )
+    lw, g, top, rel = lowndes_numbers()
+    mev = 4.135667696
+    for t, ( to, lo ) in lw.items():
+        print( f'Lowndes and Martin, {t} K: TO {to:.3f} THz ({to * mev:.2f}'
+               f' meV), LO (Lyddane-Sachs-Teller) {lo:.3f} THz'
+               f' ({lo * mev:.2f} meV). ' + ', '.join(
+                   f'{k} TO {g[k][0]:.3f} ({100 * rel[t][k][0]:+.1f}%) LO'
+                   f' {g[k][1]:.3f} ({100 * rel[t][k][1]:+.1f}%)'
+                   for k in g ) + f'; top of the curves of NCrystal 4.4.6'
+               f' {top:.3f} THz ({100 * rel[t]["file top"]:+.1f}%)' )
 
 def plot_xs( plt ):
     # Total cross sections of the file of NCrystal 4.4.6, that of results/
@@ -550,7 +613,7 @@ def validation( b ):
            for k in b }
     e_old = compare.full_vdos( files()[1][1], 'Na' )[0]
     smaller = pct( cell_phonondb() / a - 1 )
-    hj, bt = howard(), butt()
+    hj, bt, sh = howard(), butt(), sharma()
     lt = dict( zip( ( 'o', 'p', 's' ), lowtemp_numbers().values(),
                     strict = True ) )
     def ltr( k ):
@@ -597,7 +660,15 @@ def validation( b ):
             f' scattering), or {bt[el][0] * B2MSD:.5f} Aa^2: {fn}'
             f' {rel1( msd["p"][el], bt[el][0] * B2MSD )}, the shell model'
             f' {rel1( msd["s"][el], bt[el][0] * B2MSD )}, the OCLIMAX curves'
-            f' {rel1( msd["o"][el], bt[el][0] * B2MSD )}.' )
+            f' {rel1( msd["o"][el], bt[el][0] * B2MSD )}. Sharma 1974 (X-ray'
+            ' diffraction on a sphere ground from a single crystal at room'
+            ' temperature, taken as 293 K, corrected for extinction and'
+            ' thermal diffuse scattering), with the values corrected by the'
+            f' erratum of 1975: B = {sh[el][0]:.3f}({1e3 * sh[el][1]:.0f})'
+            f' Aa^2, or {sh[el][0] * B2MSD:.5f}({1e5 * sh[el][1] * B2MSD:.0f})'
+            f' Aa^2: {fn} {rel1( msd["p"][el], sh[el][0] * B2MSD )}, the'
+            f' shell model {rel1( msd["s"][el], sh[el][0] * B2MSD )}, the'
+            f' OCLIMAX curves {rel1( msd["o"][el], sh[el][0] * B2MSD )}.' )
     reason_sm = (
         'VDOS of the shell model VI of Buyers 1967 (Table III of the'
         ' publication), fitted to his phonon dispersion of NaF measured by'
@@ -645,6 +716,22 @@ def validation( b ):
     d_txt = ', and for '.join(
         f'{lbl} {signed( x[2] for x in devs[k] )}' for lbl, k in (
             ( fn, 'phonondb' ), ( 'the shell model', 'buyers' ) ) )
+    lw, _, top, lrel = lowndes_numbers()
+    r290 = lrel[290]
+    def updown( x ):
+        return f'{pct( x )} {"above" if x > 0 else "below"}'
+    disp_comment_lowndes = (
+        ' The transverse optic frequency at the zone centre measured by'
+        ' infrared transmission (Lowndes and Martin 1969) is'
+        f' {lw[290][0]:.2f} THz at 290 K and {lw[2][0]:.2f} THz at 2 K, and'
+        ' the LO frequency from the Lyddane-Sachs-Teller relation with their'
+        f' dielectric constants {lw[290][1]:.2f} and {lw[2][1]:.2f} THz. At'
+        f' 290 K {fn} (phonondb) is {updown( r290["phonondb"][0] )} in TO and'
+        f' {updown( r290["phonondb"][1] )} in LO, the shell model'
+        f' {updown( r290["buyers"][0] )} and {updown( r290["buyers"][1] )}.'
+        f' {OCLIMAX[0].upper()}{OCLIMAX[1:]} has no LO-TO splitting and ends'
+        f' at {top:.2f} THz, {pct( r290["file top"] )} below that LO'
+        ' frequency.' )
     disp_comment = (
         'Phonon frequencies of NaF at room temperature measured by Buyers'
         ' 1967 (inelastic neutron scattering on a single crystal): those'
@@ -663,7 +750,7 @@ def validation( b ):
         f' and {low_la["buyers"]:.2f} THz in the shell model). The phonondb'
         ' calculation is made at its relaxed cell, with a lattice parameter'
         f' {smaller} smaller than measured, the shell model at a = 4.62 Aa.'
-        ).replace( '{d_txt}', d_txt )
+        ).replace( '{d_txt}', d_txt ) + disp_comment_lowndes
     msd2 = max( d['max_second_difference'] for x in b.values()
                 for d in x.values() )
     line_reason = (
@@ -693,6 +780,10 @@ xmax = 1200
 
 [[plot.data]]
 literature = "howard1977_naf"
+element = "{el}"
+
+[[plot.data]]
+literature = "sharma1975_naf_{el.lower()}"
 element = "{el}"
 
 [[plot.data]]
@@ -762,6 +853,9 @@ comment = {q( disp_comment )}
 
 [[plot.data]]
 literature = "buyers1967_naf"
+
+[[plot.data]]
+literature = "lowndes1969_naf"
 
 [[plot.data]]
 literature = "togo_phonondb_mp682_naf"
@@ -876,6 +970,52 @@ def datalib():
         ' is not determined, so the value stands for both elements.',
         'debye_waller_b', [ { 'temperatures_K' : [ 293.0 ], 'b_AA2' : [ bb ],
                               'b_err_AA2' : [ round( eb, 5 ) ] } ] )
+    sh = sharma()
+    for el in elements:
+        compare.export_literature(
+            f'sharma1975_naf_{el.lower()}', ref(
+                [ 'V.C.Sharma' ], 'The root-mean-square vibrational'
+                ' displacements of sodium and fluorine ions in sodium'
+                ' fluoride: erratum', 'Acta Crystallographica A31 (1975) 157',
+                1975, '10.1107/S0567739475000307' ),
+            f'Isotropic temperature factor B of {el} in NaF from X-ray'
+            ' diffraction (Mo Ka, 61 independent reflections) on a sphere'
+            ' ground from a single crystal at room temperature (taken as'
+            ' 293 K), corrected for extinction and thermal diffuse'
+            ' scattering, published in Acta Crystallographica A30 (1974) 299'
+            ' (doi 10.1107/S0567739474000659) and corrected in this erratum'
+            ' (the values of 1974, B_Na 0.860 and B_F 0.880 Aa^2, are'
+            ' replaced).', 'debye_waller_b',
+            [ { 'temperatures_K' : [ 293.0 ], 'b_AA2' : [ sh[el][0] ],
+                'b_err_AA2' : [ sh[el][1] ] } ] )
+    lr = lowndes()
+    compare.export_literature(
+        'lowndes1969_naf', ref(
+            [ 'R.P.Lowndes', 'D.H.Martin' ], 'Dielectric dispersion and the'
+            ' structures of ionic lattices', 'Proceedings of the Royal'
+            ' Society of London A 308 (1969) 473-496', 1969,
+            '10.1098/rspa.1969.0021' ),
+        'Optic frequencies of NaF at the zone centre at 2 and 290 K: TO from'
+        ' the minimum of the infrared transmission of thin films (Table 3 of'
+        ' the publication, uncertainty about 0.5%), LO from the'
+        ' Lyddane-Sachs-Teller relation omega_LO = omega_TO'
+        ' sqrt(eps0/eps_inf), with the static dielectric constant eps0 of'
+        ' single crystals (Table 2, better than 0.5%) and the high frequency'
+        ' one eps_inf from refractive indices (Table 6), uncertainty about'
+        ' 0.6%.', 'dispersion', [
+            s for t, r in lr.items() for s in (
+                { 'temperature_K' : float( t ), 'direction' : 'Gamma',
+                  'branch' : 'TO', 'xi' : [ 0.0 ],
+                  'wavenumber_invcm' : [ r['omega_TO_invcm'] ],
+                  'wavenumber_err_invcm' : [ round(
+                      0.005 * r['omega_TO_invcm'], 1 ) ], 'method' : 'IR' },
+                { 'temperature_K' : float( t ), 'direction' : 'Gamma',
+                  'branch' : 'LO', 'xi' : [ 0.0 ], 'wavenumber_invcm' : [
+                      round( r['omega_TO_invcm'] * np.sqrt(
+                          r['eps0'] / r['eps_inf'] ), 1 ) ],
+                  'wavenumber_err_invcm' : [ round(
+                      0.006 * r['omega_TO_invcm'] * np.sqrt(
+                          r['eps0'] / r['eps_inf'] ), 1 ) ] } ) ] )
     bt = butt()
     for el in elements:
         compare.export_literature(
