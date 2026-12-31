@@ -1,4 +1,6 @@
 {
  "papers_wanted": [],
- "questions": []
+ "questions": [
+  "Cu_sg225.ncmat keeps the VDOS curve of NCrystal 4.4.6 (Nicklow et al. 1967, Phys. Rev. 164, 922: force constants fitted to the phonons measured at 298K), with a new header only, which states the heat capacity problem below. Tested against the adiabatic calorimetry of Stevens and Boerio-Goates 2004 (J. Chem. Thermodyn. 36, 857, 99.999% copper, a calorimetric reference, uncertainty 0.2% from 30K at 95%), with gamma T (0.69434 mJ/(K^2 mol)) and Cp - Cv (White and Collocott 1984) removed, its harmonic Cv is 3.2% high at 30 to 60K, 1.9% at 60 to 100K and 0.8% at 100 to 200K, and 2.8 to 4.3% above the copper reference equation from 2 to 15K (phonons about 1% too soft when cold), while the measured entropy implies phonon energies 0.8% higher at 100K and 0.1% lower at 298K. The only other candidate, Materials Project mp-30 (DFT), is 2.4% low at 30 to 60K and 13% high at 10K, its entropy implies phonons 2.7% too stiff at 298K, and its msd at 293K is 10% below the 0.0072(1) Aa^2 measured (Butt et al. 1988), against 5% for the file. Keep the curve of Nicklow et al., best at room temperature where copper is mostly used, with its Cv 3% high below 60K?"
+ ]
 }

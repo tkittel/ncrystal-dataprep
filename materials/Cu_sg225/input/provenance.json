@@ -6,6 +6,15 @@
   "terms": "Apache-2.0",
   "url": "https://github.com/mctools/ncrystal"
  },
+ "bissengaliyeva2011_thermoml.json": {
+  "doi": "10.1021/je100658y",
+  "licence_stated_at": "https://www.nist.gov/open/license",
+  "note": "Bissengaliyeva et al., J. Chem. Eng. Data 56 (2011) 195, copper (99.995%) as a calibration substance, vacuum adiabatic calorimetry: data set 1 the measured Cp (293 points, 4.34 to 323.56 K), 2 to 4 the smoothed Cp, enthalpy and entropy (5 to 320 K), with expanded uncertainties (95%) evaluated by NIST TRC. Data sets 5 on are of benzoic acid and heptane. Listed at https://trc.nist.gov/ThermoML/10.1021/je100658y.html, which gives the licence https://www.nist.gov/open/license: works of NIST employees are not subject to copyright in the US, and elsewhere NIST grants the right to publish and distribute them, with acknowledgement of NIST as the source.",
+  "origin": "ThermoML archive of NIST TRC",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://trc.nist.gov/ThermoML/10.1021/je100658y.json"
+ },
  "cod_5000216.cif": {
   "licence_stated_at": "https://www.crystallography.net/cod/",
   "note": "Swanson and Tatge 1953, NBS Circular 539 (printed as volume 359)",
@@ -29,6 +38,15 @@
   "retrieved": "2026-12-27",
   "terms": "CC0-1.0",
   "url": "https://www.crystallography.net/cod/9013014.html"
+ },
+ "dai2016_thermoml.json": {
+  "doi": "10.1016/j.jct.2015.08.031",
+  "licence_stated_at": "https://www.nist.gov/open/license",
+  "note": "Dai et al., J. Chem. Thermodyn. 92 (2016) 60, copper (99.9999%), relaxation calorimetry (method RELAXCAL in the file): data set 6 the measured Cp (80 points, 1.93 to 398.65 K), with expanded uncertainties (95%) evaluated by NIST TRC. The other data sets are of other substances. Listed at https://trc.nist.gov/ThermoML/10.1016/j.jct.2015.08.031.html, which gives the licence https://www.nist.gov/open/license: works of NIST employees are not subject to copyright in the US, and elsewhere NIST grants the right to publish and distribute them, with acknowledgement of NIST as the source.",
+  "origin": "ThermoML archive of NIST TRC",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://trc.nist.gov/ThermoML/10.1016/j.jct.2015.08.031.json"
  },
  "exfor_11791002.json": {
   "doi": "10.1016/j.nds.2014.07.065",
@@ -157,5 +175,14 @@
   "retrieved": "2026-12-27",
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-30"
+ },
+ "stevens2004_thermoml.json": {
+  "doi": "10.1016/j.jct.2004.06.008",
+  "licence_stated_at": "https://www.nist.gov/open/license",
+  "note": "Stevens and Boerio-Goates, J. Chem. Thermodyn. 36 (2004) 857, copper (99.999%), adiabatic calorimetry on ITS-90: the measured Cp (113 points, 6.56 to 397.62 K), with expanded uncertainties (95%) evaluated by NIST TRC. Listed at https://trc.nist.gov/ThermoML/10.1016/j.jct.2004.06.008.html, which gives the licence https://www.nist.gov/open/license: works of NIST employees are not subject to copyright in the US, and elsewhere NIST grants the right to publish and distribute them, with acknowledgement of NIST as the source.",
+  "origin": "ThermoML archive of NIST TRC",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://trc.nist.gov/ThermoML/10.1016/j.jct.2004.06.008.json"
  }
 }

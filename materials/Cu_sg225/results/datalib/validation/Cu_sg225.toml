@@ -1,12 +1,12 @@
 summary = """
-Copper in its fcc structure (Wyckoff 1963, COD 9008468, a=3.61496Aa), stable from 0 to 1358K. The site is cubic, so displacements are isotropic. The VDOS was digitised from Nicklow et al. (1967): a calculation from force constants fitted to phonons measured at 298K. Its mean squared displacement at 293K, 0.0069Aa^2, is 5% below the 0.0072(1)Aa^2 recommended by Butt et al. (1988). Against NIST-JANAF, less the electronic part, its heat capacity is 0.8% high at 100K, and the entropy implies phonon energies within 1.1% from 100 to 400K. Materials Project phonons (mp-30, DFT) give 0.0065Aa^2.
+Copper in its fcc structure (Wyckoff 1963, COD 9008468, a=3.61496Aa), stable up to 1358K. The cubic site has isotropic displacements. The VDOS was digitised from Nicklow et al. (1967): a calculation from force constants fitted to phonons measured at 298K. Its mean squared displacement at 293K, 0.0069Aa^2, is 5% below the 0.0072(1)Aa^2 recommended by Butt et al. (1988). Against the calorimetry of Stevens and Boerio-Goates (2004), less the electronic part, its heat capacity is 3 to 4% high from 2 to 60K (phonons 1% too soft when cold), and the entropy implies phonon energies within 0.9% from 50 to 390K. Materials Project phonons (mp-30, DFT) give 0.0065Aa^2, and by the entropy they are 2.7% too stiff at 298K.
 
-Total cross sections of polycrystals agree within the spread of the measurements, between 5% below and 3% above the curve from 0.02 to 10eV, and within 2% below the Bragg cut-off at 4.7meV, at 300 and 77K. Single crystals of Harvey et al. (1982) are 0 to 17% above the curve without Bragg diffraction, their powder 9% above from 0.1 to 10eV.
+Total cross sections of polycrystals lie between 5% below and 3% above the curve from 0.02 to 10eV, and within 2% below the Bragg cut-off (4.7meV), at 300 and 77K. Single crystals of Harvey et al. (1982) are 0 to 17% above the curve without Bragg diffraction, their powder 9% above.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of Cu_sg225.ncmat against measured total cross sections and
-# Debye-Waller factor, and evaluated heat capacities and entropies.
+# Validation of Cu_sg225.ncmat against measured total cross sections,
+# heat capacities, entropies and Debye-Waller factor.
 
 [[plot]]
 kind = "total_xs"
@@ -72,12 +72,23 @@ note = "single crystal"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table Cu-001 (an evaluation), less the electronic part. At 100 K Cv of Cu_sg225.ncmat is 0.8% above Cp: its phonons (298 K) are slightly too soft there. Above, Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (by 2.6% at 298 K and 5.6% at 600 K), so the entropy tests the phonons there."
+comment = "Adiabatic calorimetry of Stevens and Boerio-Goates 2004 (99.999% Cu, from 16 K, with uncertainties of 95% evaluated by NIST TRC, 0.2% from 30 K) and of Bissengaliyeva et al. 2011, relaxation calorimetry of Dai et al. 2016 on request, less the electronic part. The harmonic Cv of Cu_sg225.ncmat (phonons fitted at 298 K) is above the measured heat capacity, less Cp - Cv, by 3.2% at 30 to 60 K (where Cp - Cv is below 0.2%) and 1.9% at 60 to 100 K, and 4.2% and 3.2% above the copper reference equation (Osborne et al. 1967, a fit to measurements within 0.4%) at 4 and 10 K: its phonons are about 1% too soft at low temperatures (Cv can not exceed Cp, so the excess is a lower bound of the error). The phonons of Materials Project mp-30 (DFT, not shown) give -2.4% at 30 to 60 K and +12.7% at 10 K. The plot ends at 150 K: above, Cp - Cv (1.2% at 150 K and 2.9% at 300 K, from the expansion data evaluated by White and Collocott 1984) is larger than the differences between these curves, and the entropy tests the phonons there. The 10 points of Stevens and Boerio-Goates 2004 below 16 K are left out: they are 1 to 28% above the reference equation, which the other sets follow within 2%."
 xmin = 2
-xmax = 800
+xmax = 150
 
 [[plot.data]]
-literature = "janaf_cu001_cu"
+literature = "stevens2004_cu"
+gamma = [6.87e-04, 7.01e-04]
+gamma_reference = "10.1063/1.555728"
+
+[[plot.data]]
+literature = "bissengaliyeva2011_cu"
+gamma = [6.87e-04, 7.01e-04]
+gamma_reference = "10.1063/1.555728"
+
+[[plot.data]]
+literature = "dai2016_cu"
+extra = true
 gamma = [6.87e-04, 7.01e-04]
 gamma_reference = "10.1063/1.555728"
 
@@ -85,9 +96,14 @@ gamma_reference = "10.1063/1.555728"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy at a temperature tests the mean phonon energies there: NIST-JANAF, less the electronic part, implies phonon energies within 1.1% of those of Cu_sg225.ncmat from 100 to 400 K (0.2% at 298 K), and 2.9% lower at 600 K, where the phonons soften."
+comment = "Entropy of Bissengaliyeva et al. 2011 (smoothed from their calorimetry, 5 to 320 K) and of NIST-JANAF table Cu-001 (an evaluation, to 800 K), less the electronic part. The entropy at a temperature tests the mean phonon energies there. Integrated from the Cp of Stevens and Boerio-Goates 2004 (uncertainty 0.2%), it implies phonon energies +0.8%, +0.6%, -0.1% from those of Cu_sg225.ncmat at 100, 200 and 298 K, and -0.8%, -1.8%, -2.7% from those of Materials Project mp-30 (DFT, not shown), which are too stiff at room temperature. NIST-JANAF implies phonon energies -2.9% from those of Cu_sg225.ncmat at 600 K, where the phonons soften."
 xmin = 5
 xmax = 800
+
+[[plot.data]]
+literature = "bissengaliyeva2011_cu_entropy"
+gamma = [6.87e-04, 7.01e-04]
+gamma_reference = "10.1063/1.555728"
 
 [[plot.data]]
 literature = "janaf_cu001_cu_entropy"

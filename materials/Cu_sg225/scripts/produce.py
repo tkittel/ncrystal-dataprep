@@ -66,6 +66,10 @@ model) fitted to the phonons measured at 298K. Its mean squared
 displacement at 293K, 0.0069Aa^2, is 5% below the 0.0072(1)Aa^2 measured by
 diffraction (B=0.57(1)Aa^2 [1]). The entropy of NIST-JANAF at 298K (table
 Cu-001, less the electronic part) implies phonon energies within 0.2% of it.
+The phonons are about 1% too soft when cold: from 2 to 60K the harmonic
+heat capacity of the curve is 2.6 to 4.3% above the measured one [2] and
+the copper reference equation [3] (less the electronic part). The entropy
+measured at 298K [2] implies phonon energies within 0.1% of it.
 
 The site is cubic (m-3m), so its displacements are isotropic (no uij).
 
@@ -73,6 +77,12 @@ References:
  [1]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
       396, https://doi.org/10.1107/S0108767387011929
+ [2]: R. Stevens and J. Boerio-Goates, "Heat capacity of copper on the
+      ITS-90 temperature scale using adiabatic calorimetry", J. Chem.
+      Thermodyn. 36 (2004) 857, https://doi.org/10.1016/j.jct.2004.06.008
+ [3]: G. K. White and S. J. Collocott, "Heat capacity of reference
+      materials: Cu and W", J. Phys. Chem. Ref. Data 13 (1984) 1251,
+      https://doi.org/10.1063/1.555728
 """
 
 def main():

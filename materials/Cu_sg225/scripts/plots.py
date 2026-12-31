@@ -25,9 +25,12 @@
 
 # Plots for the README: Bragg cross sections of the structures compared, the
 # VDOS curve (with the phonons of the Materials Project), the msd against the
-# measured Debye-Waller factor, heat capacity and entropy against NIST-JANAF,
-# and total cross sections against EXFOR. Also the files for
-# ncrystal-datalib: validation plots and data from publications.
+# measured Debye-Waller factor, heat capacity and entropy against NIST-JANAF
+# and against calorimetry (Stevens and Boerio-Goates 2004, Bissengaliyeva et
+# al. 2011, Dai et al. 2016), and total cross sections against EXFOR. Also the
+# files for ncrystal-datalib: validation plots and data from publications.
+
+import json
 
 import NCrystal as NC
 import numpy as np
@@ -50,10 +53,38 @@ butt = ( 0.57, 0.01 )
 sears = ( 63.546, 7.29, 350, 3.737, 0.479 )
 
 # G. K. White and S. J. Collocott, J. Phys. Chem. Ref. Data 13 (1984) 1251,
-# Eq. (1): electronic heat capacity coefficient of Cu, 0.69434 mJ/(K^2 mol)
-# (range used: +-1%).
-gamma = 0.69434e-3
+# Eq. (1): the copper reference equation of Osborne et al. 1967, Cp = sum of
+# A_i T^(2i-1) mJ/(K mol) from 1 to 25K (standard deviation 0.4%), with A_1
+# the electronic heat capacity coefficient gamma (range used: +-1%).
+refeq = ( 6.9434e-1, 4.7548e-2, 1.6314e-6, 9.4786e-8, -1.3639e-10,
+          5.3898e-14 )
+gamma = 1e-3 * refeq[0]
 gamma_range = [ 6.87e-4, 7.01e-4 ]
+# Same publication, Table 2: Cp - Cv from the measured expansion and bulk
+# modulus. It follows the Nernst-Lindemann form Cp - Cv = A Cp^2 T, with A
+# from 3.8e-6 to 4.0e-6 mol/J between 100 and 500K (Cv is rounded to 0.01
+# J/(K mol) there, too coarse below).
+nl_a = 3.9e-6
+
+# Calorimetry from the ThermoML archive of NIST TRC: the measured Cp, with
+# expanded uncertainties (95%) evaluated there. Stevens and Boerio-Goates 2004
+# (adiabatic, 99.999% Cu) is the main set. Its 10 points below ste_tmin (6.56
+# to 14.81K) are left out: they are 1 to 28% above the copper reference
+# equation, which the points of Bissengaliyeva et al. 2011 (adiabatic) and
+# Dai et al. 2016 (relaxation) follow within about 2%. The latter two also
+# show below 16K, and Bissengaliyeva et al. give smoothed entropies.
+STE = 'Stevens and Boerio-Goates 2004'
+BIS = 'Bissengaliyeva et al. 2011'
+DAI = 'Dai et al. 2016'
+ste_tmin = 16.0
+# Comparisons: ranges (K) of the measured Cp of Stevens and Boerio-Goates,
+# the range of those of the others below ste_tmin, temperatures (K) against
+# the reference equation and the entropy.
+cp_ranges = ( ( 16, 30 ), ( 30, 60 ), ( 60, 100 ), ( 100, 200 ),
+              ( 200, 300 ), ( 300, 400 ) )
+low_range = ( 6, ste_tmin )
+ref_at = ( 2, 4, 6, 10, 15, 20, 25 )
+s_at = ( 50, 100, 200, 298.15, 390 )
 
 # EXFOR subentries shown on the validation page (and in xs_exfor.svg), then
 # those shown on request.
@@ -165,6 +196,175 @@ def plot_thermo():
                ', '.join( f'{t:g}K {c:+.3f} {100 * s:+.1f}%' for t, c, s
                           in zip( T, dc, ds, strict = True ) ) )
 
+def thermoml( name, n ):
+    # Data set n of input/<name>_thermoml.json: T (K), value and expanded
+    # uncertainty (95%).
+    d = json.loads( ( matutils.subdir( 'input' )
+                      / f'{name}_thermoml.json' ).read_text() )
+    p = next( p for p in d['PureOrMixtureData']
+              if p['nPureOrMixtureDataNumber'] == n )
+    return np.array( [ ( v['VariableValue'][0]['nVarValue'],
+                         v['PropertyValue'][0]['nPropValue'],
+                         v['PropertyValue'][0]['CombinedUncertainty']
+                         ['nCombExpandUncertValue'] )
+                       for v in p['NumValues'] ] ).T
+
+def measured_cp():
+    # The measured Cp used: {label: (T, Cp, uncertainty)}.
+    t, cp, u = thermoml( 'stevens2004', 1 )
+    sel = t >= ste_tmin
+    return { STE : ( t[sel], cp[sel], u[sel] ),
+             BIS : thermoml( 'bissengaliyeva2011', 1 ),
+             DAI : thermoml( 'dai2016', 6 ) }
+
+def refeq_cp( T ):
+    return 1e-3 * sum( a * np.asarray( T )**( 2 * i + 1 )
+                       for i, a in enumerate( refeq ) )
+
+def refeq_s( T ):
+    return 1e-3 * sum( a * np.asarray( T )**( 2 * i + 1 ) / ( 2 * i + 1 )
+                       for i, a in enumerate( refeq ) )
+
+def lattice_cv( T, cp, u ):
+    # Measured Cp as the harmonic Cv of the lattice: less Cp - Cv (nl_a) and
+    # gamma T, with its relative uncertainty (that of Cp and of gamma).
+    cv = cp - nl_a * cp**2 * T - gamma * T
+    return cv, np.hypot( u, 0.01 * gamma * T ) / cv
+
+def stevens_s():
+    # Entropy from the measured Cp of Stevens and Boerio-Goates (trapezoids of
+    # Cp/T), from that of the reference equation at the first point (0.08
+    # J/(K mol)), with its uncertainty for fully correlated errors of Cp.
+    t, cp, u = measured_cp()[STE]
+    acc = lambda y: np.concatenate( ( [ 0.0 ], np.cumsum( # noqa: E731
+        0.5 * ( y[1:] + y[:-1] ) * np.diff( t ) ) ) )
+    s0 = refeq_s( t[0] )
+    return t, s0 + acc( cp / t ), 0.004 * s0 + acc( u / t )
+
+def thermo_curves():
+    # The VDOS curves compared with the calorimetry: (label, (E, g)).
+    Em, gm, _ = mp_curve()
+    return ( ( label(), compare.full_vdos( data_file() ) ),
+             ( compare.candidate( f'Materials Project mp-{mpid} (DFT)' ),
+               compare.full_curve( ( Em[0], Em[-1] ), gm ) ) )
+
+def cv_of( c, T ):
+    return np.array( [ compare.cv( *c, t ) for t in T ] )
+
+def s_of( c, T ):
+    return np.array( [ compare.entropy( *c, t ) for t in T ] )
+
+def numbers():
+    # Per curve of thermo_curves(): Cv against the reference equation less
+    # gamma T at ref_at, the mean Cv/Cv(measured)-1 over the points of
+    # Stevens and Boerio-Goates in cp_ranges and over those of
+    # Bissengaliyeva et al. and Dai et al. in low_range, and the entropy
+    # against that of Stevens and Boerio-Goates less gamma T at s_at (S/S-1,
+    # and the change of the phonon energies it implies, positive where the
+    # measured entropy is lower), with the uncertainties.
+    m = measured_cp()
+    t, cp, u = m[STE]
+    cvm, ucv = lattice_cv( t, cp, u )
+    ranges = [ ( t >= lo ) & ( t < hi ) for lo, hi in cp_ranges ]
+    low = {}
+    for k in ( BIS, DAI ):
+        tk, ck, uk = m[k]
+        sel = ( tk >= low_range[0] ) & ( tk < low_range[1] )
+        low[k] = ( tk[sel], *lattice_cv( tk[sel], ck[sel], uk[sel] ) )
+    ts, S, us = stevens_s()
+    at = np.asarray( s_at )
+    sm = np.interp( at, ts, S ) - gamma * at
+    rt = np.asarray( ref_at, dtype = float )
+    out = {}
+    for lbl, c in thermo_curves():
+        r = cv_of( c, t ) / cvm - 1
+        sc = s_of( c, at )
+        out[lbl] = {
+            'ref' : cv_of( c, rt ) / ( refeq_cp( rt ) - gamma * rt ) - 1,
+            'ste' : [ r[x].mean() for x in ranges ],
+            'low' : { k : ( cv_of( c, tk ) / cvk - 1 ).mean()
+                      for k, ( tk, cvk, _ ) in low.items() },
+            's' : sc / sm - 1,
+            'dlnE' : ( sc - sm ) / ( 3 * compare.R ) }
+    unc = { 'ste' : [ ucv[x].mean() for x in ranges ],
+            'low' : { k : uk.mean() for k, ( _, _, uk ) in low.items() },
+            's' : np.interp( at, ts, us ) / sm }
+    return out, unc
+
+def plot_calorimetry( plt ):
+    # Cv of the curves against the measured Cp as lattice Cv (Cp - Cv and
+    # gamma T removed): Cv/T^3, Cv/Cv(measured)-1 (band: uncertainty of
+    # Stevens and Boerio-Goates), and the phonon energies implied by the
+    # entropy of Stevens and Boerio-Goates and of Bissengaliyeva et al.
+    m = measured_cp()
+    curves = thermo_curves()
+    sts = compare.styles( [ lb for lb, _ in curves ] )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.4 ), sharex = True,
+                             layout = 'constrained' )
+    Tc = np.geomspace( 2, 400, 200 )
+    for ( lbl, c ), st in zip( curves, sts, strict = True ):
+        axs[0].plot( Tc, 1e3 * cv_of( c, Tc ) / Tc**3, label = lbl, **st )
+    tr = np.geomspace( 1, 25, 60 )
+    axs[0].plot( tr, 1e3 * ( refeq_cp( tr ) - gamma * tr ) / tr**3, ':',
+                 color = 'k', lw = 1.2, label = 'copper reference equation'
+                 ' (Osborne et al. 1967), less gamma T' )
+    marks = { STE : 'o', BIS : 'x', DAI : '^' }
+    for k, ( t, cp, u ) in m.items():
+        cv, ucv = lattice_cv( t, cp, u )
+        meas = compare.measured( k )
+        axs[0].plot( t, 1e3 * cv / t**3, marks[k], ms = 3, mfc = 'none',
+                     color = 'k', label = meas )
+        for ( _, c ), st in zip( curves, sts, strict = True ):
+            axs[1].plot( t, 100 * ( cv_of( c, t ) / cv - 1 ), marks[k],
+                         ms = 3, mfc = 'none', color = st['color'] )
+    t, cp, u = m[STE]
+    _, ucv = lattice_cv( t, cp, u )
+    axs[1].fill_between( t, -100 * ucv, 100 * ucv, color = '0.85',
+                         label = f'uncertainty of {STE} (95%)' )
+    for ( lbl, c ), st in zip( curves, sts, strict = True ):
+        axs[1].plot( tr, 100 * ( cv_of( c, tr ) / ( refeq_cp( tr )
+                                                    - gamma * tr ) - 1 ),
+                     label = f'{lbl}, against the reference equation', **st )
+    ts, S, us = stevens_s()
+    tb, Sb, _ = thermoml( 'bissengaliyeva2011', 4 )
+    for ( lbl, c ), st in zip( curves, sts, strict = True ):
+        for k, ( tk, sk ), mk in ( ( STE, ( ts, S ), 'o' ),
+                                   ( BIS, ( tb, Sb ), 'x' ) ):
+            tt, ss = tk[tk >= 20], sk[tk >= 20]
+            axs[2].plot( tt, 100 * ( s_of( c, tt ) - ss + gamma * tt )
+                         / ( 3 * compare.R ), mk, ms = 3, mfc = 'none',
+                         color = st['color'], label = f'{lbl}, {k}' )
+    sel = ts >= 20
+    du = 100 * us[sel] / ( 3 * compare.R )
+    axs[2].fill_between( ts[sel], -du, du, color = '0.85',
+                         label = f'uncertainty of {STE} (95%)' )
+    axs[0].set_ylim( 0, None )
+    axs[0].set_ylabel( 'Cv / T^3 of the lattice\n[mJ/(K^4 mol)]' )
+    axs[1].set_ylabel( 'Cv / Cv(measured) - 1 [%]' )
+    axs[1].set_ylim( -15, 15 )
+    axs[2].set_ylabel( 'Phonon energies\nfrom entropy [%]' )
+    axs[2].set_ylim( -4, 2 )
+    axs[2].set_xscale( 'log' )
+    axs[2].set_xlim( 2, 400 )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    for ax in axs[1:]:
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+    for ax in axs:
+        ax.legend( frameon = False, fontsize = 6 )
+    plots.save( fig, 'calorimetry.svg' )
+
+def pct( x ):
+    # A relative difference as a percentage, without sign.
+    return f'{100 * abs( x ):.1f}%'
+
+def spct( x ):
+    # A relative difference as a percentage, with sign.
+    return f'{100 * x:+.1f}%'
+
+def q( text ):
+    # A text as a TOML string (on one line).
+    return json.dumps( text, ensure_ascii = False )
+
 def plot_xs_exfor( plt ):
     m = NC.load( f'{data_file()};temp=293.15K' )
     xs = lambda E: m.scatter.xsect( ekin = E ) + m.absorption.xsect( # noqa
@@ -207,10 +407,7 @@ def plot_xs_exfor( plt ):
                    f'{lo:g}-{hi:g} eV {np.median( r[sel] ):.3f}'
                    for lo, hi, sel in bands if sel.any() ) )
 
-validation = """
-# Validation of Cu_sg225.ncmat against measured total cross sections and
-# Debye-Waller factor, and evaluated heat capacities and entropies.
-
+validation_xs = """
 [[plot]]
 kind = "total_xs"
 title = "polycrystals"
@@ -245,39 +442,99 @@ xmin = 3e-3
 xmax = 2
 
 """ + ''.join( f'[[plot.data]]\nexfor = "{s}"\nnote = "single crystal"\n\n'
-               for s in exfor_single ) + """\
-[[plot]]
+               for s in exfor_single )
+
+def validation():
+    n, unc = numbers()
+    f = n[label()]
+    mp = next( v for k, v in n.items() if k != label() )
+    rng = { r : k for k, r in enumerate( cp_ranges ) }
+    ra = { t : k for k, t in enumerate( ref_at ) }
+    sa = { t : k for k, t in enumerate( s_at ) }
+    t, cp, _ = measured_cp()[STE]
+    cpcv = lambda x: nl_a * np.interp( x, t, cp ) * x # noqa: E731
+    T, _, S = compare.janaf( janaf_table, tmax = 800 )
+    j600 = ( s_of( thermo_curves()[0][1], [ 600 ] )[0]
+             - S[T == 600][0] + gamma * 600 ) / ( 3 * compare.R )
+    cp_comment = (
+        f'Adiabatic calorimetry of {STE} (99.999% Cu, from 16 K, with'
+        ' uncertainties of 95% evaluated by NIST TRC,'
+        f' {pct( unc["ste"][rng[( 30, 60 )]] )} from 30 K) and of {BIS},'
+        f' relaxation calorimetry of {DAI} on request, less the electronic'
+        f' part. The harmonic Cv of {fn} (phonons fitted at 298 K) is above'
+        ' the measured heat capacity, less Cp - Cv, by'
+        f' {pct( f["ste"][rng[( 30, 60 )]] )} at 30 to 60 K (where Cp - Cv'
+        f' is below {pct( cpcv( 60 ) )}) and'
+        f' {pct( f["ste"][rng[( 60, 100 )]] )} at 60 to 100 K, and'
+        f' {pct( f["ref"][ra[4]] )} and {pct( f["ref"][ra[10]] )} above the'
+        ' copper reference equation (Osborne et al. 1967, a fit to'
+        ' measurements within 0.4%) at 4 and 10 K: its phonons are about 1%'
+        ' too soft at low temperatures (Cv can not exceed Cp, so the excess'
+        ' is a lower bound of the error). The phonons of Materials Project'
+        f' mp-30 (DFT, not shown) give {spct( mp["ste"][rng[( 30, 60 )]] )}'
+        f' at 30 to 60 K and {spct( mp["ref"][ra[10]] )} at 10 K. The plot'
+        ' ends at 150'
+        f' K: above, Cp - Cv ({pct( cpcv( 150 ) )} at 150 K and'
+        f' {pct( cpcv( 300 ) )} at 300 K, from the expansion data evaluated'
+        ' by White and Collocott 1984) is larger than the differences'
+        ' between these curves, and the entropy tests the phonons there.'
+        f' The 10 points of {STE} below 16 K are left out: they are 1 to 28%'
+        ' above the reference equation, which the other sets follow within'
+        ' 2%.' )
+    dl = lambda d: ', '.join( spct( d['dlnE'][sa[x]] ) # noqa: E731
+                              for x in ( 100, 200, 298.15 ) )
+    s_comment = (
+        f'Entropy of {BIS} (smoothed from their calorimetry, 5 to 320 K) and'
+        ' of NIST-JANAF table Cu-001 (an evaluation, to 800 K), less the'
+        ' electronic part. The entropy at a temperature tests the mean'
+        ' phonon energies there. Integrated from the Cp of'
+        f' {STE} (uncertainty {pct( unc["s"][sa[298.15]] )}), it implies'
+        f' phonon energies {dl( f )} from those of {fn} at 100, 200 and 298'
+        f' K, and {dl( mp )} from those of Materials Project mp-30 (DFT, not'
+        ' shown), which are too stiff at room temperature. NIST-JANAF'
+        f' implies phonon energies {spct( j600 )} from those of {fn} at'
+        ' 600 K, where the phonons soften.' )
+    g = 'gamma = [6.87e-04, 7.01e-04]\ngamma_reference = "10.1063/1.555728"'
+    return f"""\
+# Validation of {fn} against measured total cross sections,
+# heat capacities, entropies and Debye-Waller factor.
+
+{validation_xs.lstrip()}[[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table Cu-001 (an evaluation), less the electronic part. \
-At 100 K Cv of Cu_sg225.ncmat is 0.8% above Cp: its phonons (298 K) are \
-slightly too soft there. Above, Cp exceeds the harmonic Cv by thermal \
-expansion and anharmonicity (by 2.6% at 298 K and 5.6% at 600 K), so the \
-entropy tests the phonons there."
+comment = {q( cp_comment )}
 xmin = 2
-xmax = 800
+xmax = 150
 
 [[plot.data]]
-literature = "janaf_cu001_cu"
-gamma = [6.87e-04, 7.01e-04]
-gamma_reference = "10.1063/1.555728"
+literature = "stevens2004_cu"
+{g}
+
+[[plot.data]]
+literature = "bissengaliyeva2011_cu"
+{g}
+
+[[plot.data]]
+literature = "dai2016_cu"
+extra = true
+{g}
 
 [[plot]]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy at a temperature tests the mean phonon energies there: \
-NIST-JANAF, less the electronic part, implies phonon energies within 1.1% of \
-those of Cu_sg225.ncmat from 100 to 400 K (0.2% at 298 K), and 2.9% lower at \
-600 K, where the phonons soften."
+comment = {q( s_comment )}
 xmin = 5
 xmax = 800
 
 [[plot.data]]
+literature = "bissengaliyeva2011_cu_entropy"
+{g}
+
+[[plot.data]]
 literature = "janaf_cu001_cu_entropy"
-gamma = [6.87e-04, 7.01e-04]
-gamma_reference = "10.1063/1.555728"
+{g}
 
 [[plot]]
 kind = "msd"
@@ -285,7 +542,7 @@ title = "displacements"
 cfg = [""]
 comment = "Butt et al. 1988 recommend B = 0.57(1) Aa^2 at 293 K, the mean of \
 diffraction measurements corrected for thermal diffuse scattering, a mean \
-squared displacement of 0.0072(1) Aa^2. Cu_sg225.ncmat gives 0.0069 Aa^2, 5% \
+squared displacement of 0.0072(1) Aa^2. {fn} gives 0.0069 Aa^2, 5% \
 less."
 xmin = 2
 xmax = 1358
@@ -307,24 +564,76 @@ def ref( authors, title, publication, year, doi = None, url = None ):
 def datalib():
     # Files for ncrystal-datalib: validation plots and data from
     # publications.
-    compare.export_validation( fn, validation.lstrip( '\n' ) )
+    compare.export_validation( fn, validation() )
     jref = ref( [ 'M.W.Chase' ], 'NIST-JANAF Thermochemical Tables, Fourth'
                 ' Edition, table Cu-001 (copper)', 'Journal of Physical and'
                 ' Chemical Reference Data, Monograph 9 (1998)', 1998,
                 '10.18434/T42S31' )
-    T, cp, S = compare.janaf( janaf_table, tmax = 800 )
-    origin = ( ' of crystalline copper from 100 to 800 K, from table Cu-001'
-               ' of NIST-JANAF, including the electronic part. An'
-               ' evaluation, so shown as calculated.' )
+    T, _, S = compare.janaf( janaf_table, tmax = 800 )
     compare.export_literature(
-        'janaf_cu001_cu', jref, 'Heat capacity Cp' + origin,
-        'heat_capacity', [ { 'temperatures_K' : T.tolist(),
-                             'cp_J_per_K_mol' : cp.tolist() } ],
-        calculated = True )
+        'janaf_cu001_cu_entropy', jref, 'Entropy of crystalline copper from'
+        ' 100 to 800 K, from table Cu-001 of NIST-JANAF, including the'
+        ' electronic part. An evaluation, so shown as calculated.',
+        'entropy', [ { 'temperatures_K' : T.tolist(),
+                       's_J_per_K_mol' : S.tolist() } ], calculated = True )
+    nist = 'https://www.nist.gov/open/license'
+    src = lambda doi: ( # noqa: E731
+        ' from the ThermoML file of the publication in the ThermoML archive'
+        ' of NIST TRC'
+        f' (https://trc.nist.gov/ThermoML/{doi}.json), with the expanded'
+        ' uncertainties (95%) evaluated there, including the electronic'
+        ' part.' )
+    m = measured_cp()
+    ser = lambda k: [ { 'temperatures_K' : m[k][0], # noqa: E731
+                        'cp_J_per_K_mol' : m[k][1],
+                        'cp_err_J_per_K_mol' : m[k][2] } ]
+    doi = '10.1016/j.jct.2004.06.008'
     compare.export_literature(
-        'janaf_cu001_cu_entropy', jref, 'Entropy' + origin, 'entropy',
-        [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
-        calculated = True )
+        'stevens2004_cu', ref( [ 'R.Stevens', 'J.Boerio-Goates' ],
+                               'Heat capacity of copper on the ITS-90'
+                               ' temperature scale using adiabatic'
+                               ' calorimetry', 'The Journal of Chemical'
+                               ' Thermodynamics 36 (2004) 857-863', 2004,
+                               doi ),
+        'Heat capacity Cp of copper (99.999%), measured by adiabatic'
+        f' calorimetry from {m[STE][0][0]:g} to {m[STE][0][-1]:g} K,'
+        + src( doi ) + ' The 10 points below 16 K (6.56 to 14.81'
+        ' K) are left out: they are 1 to 28% above the copper reference'
+        ' equation (Osborne et al. 1967, as given by White and Collocott'
+        ' 1984), which other measurements (Bissengaliyeva et al. 2011, Dai'
+        ' et al. 2016) follow within about 2%.', 'heat_capacity',
+        ser( STE ), stated_at = nist )
+    doi = '10.1021/je100658y'
+    bref = ref( [ 'M.R.Bissengaliyeva', 'D.B.Gogol', 'S.T.Taymasova',
+                  'N.S.Bekturganov' ], 'Measurement of heat capacity by'
+                ' adiabatic calorimetry and calculation of thermodynamic'
+                ' functions of standard substances: copper, benzoic acid,'
+                ' and heptane (for calibration of an adiabatic calorimeter)',
+                'Journal of Chemical & Engineering Data 56 (2011) 195-204',
+                2011, doi )
+    compare.export_literature(
+        'bissengaliyeva2011_cu', bref, 'Heat capacity Cp of copper'
+        ' (99.995%), measured by vacuum adiabatic calorimetry from 4.34 to'
+        ' 323.56 K (data set 1),' + src( doi ), 'heat_capacity', ser( BIS ),
+        stated_at = nist )
+    tb, Sb, ub = thermoml( 'bissengaliyeva2011', 4 )
+    compare.export_literature(
+        'bissengaliyeva2011_cu_entropy', bref, 'Entropy of copper'
+        ' (99.995%), the smoothed values of the publication (data set 4)'
+        ' from its adiabatic calorimetry, 5 to 320 K,' + src( doi ),
+        'entropy', [ { 'temperatures_K' : tb, 's_J_per_K_mol' : Sb,
+                       's_err_J_per_K_mol' : ub } ], stated_at = nist )
+    doi = '10.1016/j.jct.2015.08.031'
+    compare.export_literature(
+        'dai2016_cu', ref( [ 'R.Dai', 'S.Zhang', 'N.Yin', 'Z.-C.Tan',
+                             'Q.Shi' ], 'Low-temperature heat capacity and'
+                           ' standard thermodynamic functions of'
+                           ' beta-D-(-)-arabinose (C5H10O5)', 'The Journal'
+                           ' of Chemical Thermodynamics 92 (2016) 60-65',
+                           2016, doi ),
+        'Heat capacity Cp of copper (99.9999%), measured by relaxation'
+        ' calorimetry from 1.93 to 398.65 K (data set 6),' + src( doi ),
+        'heat_capacity', ser( DAI ), stated_at = nist )
     compare.export_literature(
         'butt1988_cu', ref( [ 'N.M.Butt', 'J.Bashir', 'B.T.M.Willis',
                               'G.Heger' ], 'Compilation of temperature'
@@ -346,6 +655,33 @@ def summary():
                f'{a.debyeTemperature:.1f}K' )
     E, g = compare.full_vdos( data_file() )
     print( f'mean phonon energy {1e3 * np.trapezoid( E * g, E ):.2f} meV' )
+    n, unc = numbers()
+    ts, S, _ = stevens_s()
+    tb, Sb, _ = thermoml( 'bissengaliyeva2011', 4 )
+    print( f'Entropy integrated from {STE} against the smoothed one of {BIS}:',
+           ', '.join( f'{t:g}K {spct( np.interp( t, ts, S ) / s - 1 )}'
+                      for t, s in zip( tb, Sb, strict = True )
+                      if t in ( 50, 100, 200, 298.15 ) ) )
+    T, cp, Sj = compare.janaf( janaf_table, tmax = 300 )
+    t, cps, _ = measured_cp()[STE]
+    print( f'{STE} against NIST-JANAF, Cp and S:', ', '.join(
+        f'{x:g}K {spct( np.interp( x, t, cps ) / c - 1 )}'
+        f' {spct( np.interp( x, ts, S ) / y - 1 )}'
+        for x, c, y in zip( T, cp, Sj, strict = True ) ) )
+    for lbl, d in n.items():
+        print( f'{lbl}:' )
+        print( '  Cv/Cv-1 against the reference equation: ' + ', '.join(
+            f'{t:g}K {spct( x )}' for t, x in zip( ref_at, d['ref'],
+                                                    strict = True ) ) )
+        print( f'  against {STE}: ' + ', '.join(
+            f'{lo}-{hi}K {spct( x )} ({pct( e )})' for ( lo, hi ), x, e
+            in zip( cp_ranges, d['ste'], unc['ste'], strict = True ) ) )
+        print( f'  {low_range[0]:g}-{low_range[1]:g}K: ' + ', '.join(
+            f'{k} {spct( x )} ({pct( unc["low"][k] )})'
+            for k, x in d['low'].items() ) )
+        print( '  entropy S/S-1 and phonon energies from it: ' + ', '.join(
+            f'{t:g}K {spct( s )} ({pct( e )}) {spct( x )}' for t, s, e, x
+            in zip( s_at, d['s'], unc['s'], d['dlnE'], strict = True ) ) )
 
 def main():
     plt = plots.plt()
@@ -353,6 +689,7 @@ def main():
     plot_vdos( plt )
     plot_msd( plt )
     plot_thermo()
+    plot_calorimetry( plt )
     plot_xs_exfor( plt )
     datalib()
     summary()
