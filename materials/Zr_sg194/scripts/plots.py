@@ -102,7 +102,7 @@ def plot_vdos( plt ):
     d, Em, gm = mp()
     curves = ( ( kept(), compare.full_vdos( data_file() ) ),
                ( compare.candidate(
-                   f'Materials Project mp-{mpid} (PBE, phonopy, '
+                   f'Materials Project mp-{mpid} (DFT, phonopy, '
                    f'{d["n_imaginary"]} imaginary modes on the mesh)' ),
                  ( Em, gm ) ) )
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
@@ -254,9 +254,9 @@ extra_cfg = ["bragg=0"]
 comment = "Joki et al. 1961 agree within 3% (median) from 3 meV to 10 eV, \
 Malik et al. 1970 and Koester et al. 1981 (shown on request) within 1.2%. \
 Egelstaff 1952 is 4 to 10% above from 0.15 to 8 eV. Salama et al. 1973 \
-scatter by up to 30% (5% errors stated). Rapeanu et al. 1973 are within 10% \
-from 3.5 to 5.5 meV, but scatter from 12% to 250% above below the last Bragg \
-edge (2.61 meV)."
+scatter mostly within 30%, 8 of 200 points to 33% below and 86% above (5% \
+errors stated). Rapeanu et al. 1973 are within 10% from 3.5 to 5.5 meV, \
+but scatter from 16% to 250% above below the last Bragg edge (2.61 meV)."
 xmin = 1e-3
 xmax = 10
 

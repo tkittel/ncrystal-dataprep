@@ -24,10 +24,10 @@
 
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
 # curves (of the file, phonondb and Materials Project), heat capacity and
-# entropy against Robie and Hemingway (1995), and total cross sections of
-# the old and new file and of the phonondb variant. Also the files for
-# ncrystal-datalib: validation plots, the data of Robie and Hemingway and the
-# phonondb variant.
+# entropy against Robie and Hemingway (1995), and total cross sections of the
+# file of NCrystal 4.4.6, the proposed file and the phonondb variant. Also the
+# files for ncrystal-datalib: validation plots, the data of Robie and
+# Hemingway and the phonondb variant.
 
 import json
 
@@ -48,10 +48,12 @@ rh_S = ( 58.70, 58.98, 72.53, 83.50, 92.71, 100.66, 107.66, 113.92, 119.57,
          124.74, 129.49, 133.90 )
 
 def files():
-    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'new file', matutils.subdir( 'results' ) / fn ),
-             ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn_phonondb ) )
+    return ( ( compare.old( 'Jumpertz 1955, a=5.4145' ),
+               matutils.subdir( 'input' ) / fn ),
+             ( compare.proposed( 'Skinner 1961, a=5.4093' ),
+               matutils.subdir( 'results' ) / fn ),
+             ( compare.candidate( 'VDOS of phonondb mp-10695 (PBEsol)' ),
+               matutils.subdir( 'output' ) / fn_phonondb ) )
 
 def read_curves():
     f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
@@ -64,8 +66,9 @@ def plot_structures( plt ):
     new = NC.load( f'{matutils.subdir( "results" ) / fn};temp=293.15K'
                    ';comp=bragg' )
     cif = lambda n: plots.bragg_from_cif( inp / n, new.info ) # noqa: E731
-    curves = [ ( 'new file, COD 9000107 (Skinner 1961, a=5.4093)', new, '-' ),
-               ( 'old file, COD 1100043 (Jumpertz 1955, a=5.4145)',
+    curves = [ ( 'COD 9000107 (Skinner 1961, a=5.4093), proposed', new,
+                 '-' ),
+               ( 'COD 1100043 (Jumpertz 1955, a=5.4145), NCrystal 4.4.6',
                  cif( 'cod_1100043.cif' ), '-' ),
                ( 'COD 1538617 (Juza 1956, a=5.404)', cif( 'cod_1538617.cif' ),
                  ':' ),
@@ -91,8 +94,8 @@ def plot_vdos( plt ):
         Ef, gf = compare.full_vdos( f, el )
         ax.plot( 1e3 * Ef, gf / 1e3, lw = 1, label = 'file (phonondb 2018 '
                  'and OCLIMAX, Ramic)' )
-        ax.plot( 1e3 * E, ph[el] / 1e3, lw = 1, label = 'phonondb (PBEsol, '
-                 'current version)' )
+        ax.plot( 1e3 * E, ph[el] / 1e3, lw = 1, label = 'phonondb mp-10695 '
+                 '(PBEsol, version of NIMS MDR)' )
         ax.set_ylabel( 'VDOS [1/meV]' )
         ax.set_title( el, loc = 'left' )
         ax.set_ylim( 0, None )
@@ -116,8 +119,8 @@ def plot_thermo():
                           if t in ( 298.15, 500, 800, 1300 ) ) )
 
 def plot_xs( plt ):
-    # Total cross sections of the old and new file (and the phonondb
-    # variant), at 293.15 and 77 K.
+    # Total cross sections of the file of NCrystal 4.4.6, the proposed file
+    # and the phonondb variant, at 293.15 and 77 K.
     wl = np.linspace( 0.3, 8.0, 800 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
                              layout = 'constrained' )

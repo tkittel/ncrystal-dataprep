@@ -55,7 +55,7 @@ None: YBa2Cu3O7 is not in the standard library of NCrystal 4.4.6.
 - COD 1008353: F. Beech et al., Phys. Rev. B 35 (1987) 8778, neutron
   powder of YBa2Cu3O7 (no displacements in the CIF). Compatible
   structure.
-- mp-20674 (CC BY 4.0): Materials Project entry (GGA), relaxed volume 2.9%
+- mp-20674 (CC BY 4.0): Materials Project entry (DFT), relaxed volume 2.9%
   above the measured one, energy above hull 0.031 eV/atom. Compatible
   structure. No phonons, and none in phonondb.
 - P. Schweiss et al., Phys. Rev. B 49 (1994) 1387, Tables I and II
@@ -105,7 +105,7 @@ None: YBa2Cu3O7 is not in the standard library of NCrystal 4.4.6.
 | COD 1000030 with O1 occupancy 0.91 | same | 173.43 | 6.365 | 0.41% |
 | COD 1008649 (X-ray, O6.88) | 3.81840 3.88570 11.70100 | 173.61 | 6.353 | 0.69% |
 | COD 1008353 (neutron, O7) | 3.81980 3.88490 11.67620 | 173.27 | 6.385 | 0.47% |
-| mp-20674 (relaxed, GGA) | 3.84467 3.92615 11.82366 | 178.48 | 6.198 | 2.78% |
+| mp-20674 (relaxed, DFT) | 3.84467 3.92615 11.82366 | 178.48 | 6.198 | 2.78% |
 
 The refinements agree within 0.2% in volume and 0.7% in Bragg cross
 sections. COD 1000030 is the one with neutrons and X-rays together, a and
@@ -431,4 +431,5 @@ per site.
 - I. Batatia et al., arXiv:2401.00096 (MACE-MP-0, and the MACE foundation
   models), https://github.com/ACEsuit/mace-mp
 - L. Barroso-Luque et al., arXiv:2410.12771 (OMat24).
-- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1 (phonopy).
+- A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1,
+  https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonopy).

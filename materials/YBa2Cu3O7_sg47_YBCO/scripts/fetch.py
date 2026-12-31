@@ -39,7 +39,7 @@ def main():
                                         'YBa2Cu3O6.877, uij compared' ) )
     fetch.cod_cif( p, 1008353, note = ( 'Beech et al. 1987, neutron powder,'
                                         ' YBa2Cu3O7, compared' ) )
-    fetch.mp_cif( p, 20674, note = 'DFT (GGA), compared' )
+    fetch.mp_cif( p, 20674, note = 'DFT, compared' )
     fetch.exfor( p, [ '13731002' ], note = ( 'Mook 1990, total cross section'
                                              ' of YBa2Cu3O7 per Cu atom' ) )
     p.add( 'schweiss1994_table1.csv',

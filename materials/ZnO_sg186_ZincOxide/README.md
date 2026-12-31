@@ -16,20 +16,21 @@
   `matutils.ANISO_THRESHOLD`).
 - VDOS curves unchanged. They are about 4% too soft against the measured
   entropy, and the msd of Zn is 28-33% above the X-ray displacements.
-  The current phonondb is not better. Noted as an open issue.
+  The later phonondb entry (PBEsol, with Born charges) is not better.
+  Noted as an open issue.
 - No measured total cross sections of ZnO were found in EXFOR.
 
 ## Review of the existing file
 
-The old file cites model 2-c "at T = 473 K" of Kihara and Donnay (Can.
-Mineral. 23 (1985) 647, COD 9004179). The same paper has the structure at
-293K (COD 9004178), in agreement with the other room temperature
-structures:
+The file of NCrystal 4.4.6 cites model 2-c "at T = 473 K" of Kihara and
+Donnay (Can. Mineral. 23 (1985) 647, COD 9004179). The same paper has the
+structure at 293K (COD 9004178), in agreement with the other room
+temperature structures:
 
 | Source | T | a [Aa] | c [Aa] | z(O) |
 | --- | --- | --- | --- | --- |
-| COD 9004179 (Kihara and Donnay 1985, old file) | 473K | 3.2533 | 5.2073 | 0.382 |
-| COD 9004178 (Kihara and Donnay 1985, new file) | 293K | 3.2494 | 5.2038 | 0.3821 |
+| COD 9004179 (Kihara and Donnay 1985, NCrystal 4.4.6) | 473K | 3.2533 | 5.2073 | 0.382 |
+| COD 9004178 (Kihara and Donnay 1985, proposed) | 293K | 3.2494 | 5.2038 | 0.3821 |
 | COD 2300112 (Sowa and Ahsbahs 2006, single crystal) | 293K | 3.2494(2) | 5.2054(2) | 0.3823(10) |
 | COD 2300450 (Schreyer et al. 2014, powder) | 298K | 3.249308(18) | 5.205709(38) | 0.3790(6) |
 | NBS Circular 539 vol. II (1953) | 26C | 3.249 | 5.205 | |
@@ -76,7 +77,7 @@ Sowa and Ahsbahs agrees (U11 0.0068, U33 0.0061 for Zn).
 ## Dynamics
 
 The VDOS curves of the file (phonondb of 2018 and OCLIMAX, by K. Ramic)
-against the current phonondb entry (no imaginary modes) and the total DOS
+against the later phonondb entry (no imaginary modes) and the total DOS
 of the Materials Project:
 
 ![VDOS](results/plots/vdos.svg)
@@ -121,8 +122,8 @@ curves clearly wrong, so they are kept. The phonondb variant is in
 
 ## Validation
 
-Old and new file, and the phonondb variant, at 293.15 and 77K: the Bragg
-edges move slightly:
+The file of NCrystal 4.4.6, the proposed file and the phonondb variant,
+at 293.15 and 77K: the Bragg edges move slightly:
 
 ![Cross sections](results/plots/xs.svg)
 
@@ -154,6 +155,10 @@ not shown.
   https://doi.org/10.1107/S1600576714003379
 - R. A. Robie and B. S. Hemingway, U.S. Geological Survey Bulletin 2131
   (1995), https://doi.org/10.3133/b2131
+- E. H. Kisi and M. M. Elcombe, Acta Cryst. C45 (1989) 1867,
+  https://doi.org/10.1107/S0108270189004269 (not read)
+- J. Albertsson, S. C. Abrahams and A. Kvick, Acta Cryst. B45 (1989) 34,
+  https://doi.org/10.1107/S0108768188010109 (not read)
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-2133,

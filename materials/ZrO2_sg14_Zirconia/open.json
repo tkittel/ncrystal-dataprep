@@ -1,6 +1,6 @@
 {
  "papers_wanted": [],
  "questions": [
-  "ZrO2, Mg2SiO4: VDOS kept, but the current phonondb curves fit the measured entropy better (ZrO2 at 298.15K: 2.0% against 5.3%, Mg2SiO4: 1.1% against 2.7%). In `output/`."
+  "ZrO2_sg14_Zirconia.ncmat: keep the VDOS curves of NCrystal 4.4.6 (phonondb of 2018 with OCLIMAX) or take those of the later phonondb entry mp-2858 (PBEsol, with Born charges, output/ZrO2_sg14_Zirconia_phonondb.ncmat)? Against NIST-JANAF O-052 the harmonic entropy at 298.15K is 5.3% above (phonondb 2.0%) and the harmonic Cv at 100K 7.7% above Cp (phonondb 2.9%). The msd at 295K are 20% (Zr) and 6% (O) below the Uiso of the neutron powder refinement of Howard et al. 1988 (phonondb 28% and 15%), which can include static disorder. Proposed: keep the curves, as the two disagree in opposite directions and the difference is small."
  ]
 }

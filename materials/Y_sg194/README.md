@@ -44,8 +44,10 @@ COD 9010984, 9008521 (CC0), mp-112 (CC BY 4.0), EXFOR (see
 
 - Total cross sections: Schmunk et al. 1960 (11634004), Rustad et al.
   1954 (11886007), Koester et al. 1981 (21842022), Seth et al. 1958
-  (11788005). Within 1% (median) from 4 meV to 1 eV. Below the Bragg
-  cut-off (2.05 meV) Rustad et al. are 12 to 17% above.
+  (11788005). Rustad et al. and Schmunk et al. agree within 1% (median)
+  from 4 meV to 1 eV, Seth et al. are 3% below from 0.5 to 10 eV,
+  Koester et al. 1% above at 1.26 and 5.19 eV. Below the Bragg cut-off
+  (2.05 meV) Rustad et al. are 12 to 17% above.
 - Debye-Waller factor: Gopi Krishna and Sirdeshmukh 1998.
 - Missing: Cp and entropy (Arblaster 2013 low temperature tables of Y,
   or Jennings et al. 1960, to transcribe, gamma 7.851 mJ/(K^2 mol)).

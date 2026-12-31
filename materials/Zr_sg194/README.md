@@ -63,5 +63,5 @@ NIST-JANAF Zr-002, EXFOR (see `input/provenance.json`).
 
 The VDOS should be replaced by one from the measured force constants of
 Stassis et al. 1978 (or own DFPT), which needs a re-evaluation of the
-dynamics outside this pass. Not raised in `open.json`: no decision is
-needed now.
+dynamics outside this header update. Not raised in `open.json`: the
+header update needs no decision.

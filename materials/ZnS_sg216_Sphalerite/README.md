@@ -9,7 +9,7 @@
   edge (111) from 6.252 to 6.246 Aa).
 - Header: cell source, dead phonondb address replaced, OCLIMAX authors
   corrected, tool name dropped, note that both sites are cubic.
-- VDOS curves unchanged, though about 1% softer than the current
+- VDOS curves unchanged, though about 1% softer than the later
   phonondb entry: the calorimetry of Gurevich et al. 2016 (Thermochim.
   Acta 641, 14, https://doi.org/10.1016/j.tca.2016.08.006) favours the
   phonondb curves (Cv at 50 K: file +5.6%, phonondb +2.3%, uncertainty
@@ -18,15 +18,15 @@
 
 ## Review of the existing file
 
-The old file cites Jumpertz (Z. Elektrochem. 59 (1955) 419, COD 1100043),
-a=5.4145(90) Aa. Its uncertainty (0.17%) is large. Precision
-measurements give 5.406-5.409 Aa:
+The file of NCrystal 4.4.6 cites Jumpertz (Z. Elektrochem. 59 (1955) 419,
+COD 1100043), a=5.4145(90) Aa. Its uncertainty (0.17%) is large.
+Precision measurements give 5.406-5.409 Aa:
 
 | Source | a [Aa] |
 | --- | --- |
-| COD 1100043 (Jumpertz 1955, old file) | 5.4145(90) |
+| COD 1100043 (Jumpertz 1955, NCrystal 4.4.6) | 5.4145(90) |
 | COD 1538617 (Juza, Rabenau and Pascher 1956) | 5.404 |
-| COD 9000107 (Skinner 1961, pure synthetic, 25C, new file) | 5.4093(2) |
+| COD 9000107 (Skinner 1961, pure synthetic, 25C, proposed) | 5.4093(2) |
 | NBS Circular 539 vol. II (1953), 26C, 0.01-0.1% Cu | 5.4060 |
 | Robie and Hemingway 1995, molar volume 23.83 cm3 | 5.4094 |
 | mp-10695 (Materials Project) | 5.3874 |
@@ -67,7 +67,7 @@ Both sites are cubic (-43m): displacements are isotropic, no uij.
 ## Dynamics
 
 The VDOS curves of the file (phonondb of 2018 and OCLIMAX, by K. Ramic)
-against the current phonondb entry (analysed with phonopy,
+against the later phonondb entry (analysed with phonopy,
 `scripts/phonons.py`, no imaginary modes) and the total DOS of the
 Materials Project:
 
@@ -98,8 +98,8 @@ Debye-Waller factors (Moss et al. 1980) were not read.
 
 ## Validation
 
-Old and new file, and the phonondb variant, at 293.15 and 77K: only the
-Bragg edges move:
+The file of NCrystal 4.4.6, the proposed file and the phonondb variant,
+at 293.15 and 77K: only the Bragg edges move:
 
 ![Cross sections](results/plots/xs.svg)
 
@@ -115,6 +115,9 @@ yet, so it is not shown.
 
 ## Open issues
 
+- Question in `open.json`: the curves of NCrystal 4.4.6 or those of the
+  later phonondb entry, which the calorimetry of Gurevich et al. 2016
+  favours.
 - Measured displacements (Moss, McMullan and Koetzle 1980) to check the
   msd of the curves (not read).
 
@@ -125,6 +128,10 @@ yet, so it is not shown.
   https://doi.org/10.1002/bbpc.19550590520 (COD 1100043)
 - R. A. Robie and B. S. Hemingway, U.S. Geological Survey Bulletin 2131
   (1995), https://doi.org/10.3133/b2131
+- V. M. Gurevich et al., Thermochim. Acta 641 (2016) 14,
+  https://doi.org/10.1016/j.tca.2016.08.006
+- S. C. Moss, R. K. McMullan and T. F. Koetzle, J. Chem. Phys. 73 (1980)
+  495, https://doi.org/10.1063/1.439845 (not read)
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-10695,

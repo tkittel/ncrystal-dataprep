@@ -2,20 +2,21 @@
 
 ## Summary
 
-- **Cell and citation replaced**: the old file cited Whittle et al. 2006
-  (COD 1528984), a study of cesium tungstate pyrochlores in which ZrO2 is
-  a by-phase. Its positions are exactly those of the neutron refinement of
-  Howard et al. 1988 (COD 9016714), with a slightly different cell. The new
-  file has Howard's cell and positions and cites it: a=5.1505, b=5.2116,
-  c=5.3173 Aa, beta=99.23 (P2_1/c, 14:b1). Volume +0.19%, density from
-  5.8203 to 5.8094 g/cm3. Bragg cross sections change by 0.34% on average.
+- **Cell and citation replaced**: the file of NCrystal 4.4.6 cited Whittle
+  et al. 2006 (COD 1528984), a study of cesium tungstate pyrochlores in
+  which ZrO2 is a by-phase. Its positions are exactly those of the neutron
+  refinement of Howard et al. 1988 (COD 9016714), with a slightly
+  different cell. The proposed file has Howard's cell and positions and
+  cites it: a=5.1505, b=5.2116, c=5.3173 Aa, beta=99.23 (P2_1/c, 14:b1).
+  Volume +0.19%, density from 5.8203 to 5.8094 g/cm3. Bragg cross sections
+  change by 0.34% on average.
 - **uij added** for all 3 sites (Zr anisotropy 0.14, O1 1.24, O2 0.24),
   shapes at 293K from the PBEsol calculation of phonondb (mp-2858).
 - **Header**: mineral name, phase range (to about 1440-1480K, was 1443K),
   compatible entries (Suzuki-Muresan et al. 2010 added), dead phonondb
   address, tool name and OCLIMAX authors fixed.
 - VDOS curves unchanged. Their entropy at 298.15K is 5.3% above the
-  measured one (the current phonondb curves 2.0%), a decision for the
+  measured one (the later phonondb curves 2.0%), a decision for the
   maintainer, but the msd at 293K is below the displacements of Howard et
   al.
 
@@ -24,12 +25,12 @@
 | Source | a, b, c [Aa], beta | V [Aa^3] | Density | Zr-O [Aa] | Bragg, mean diff. to COD 9016714 |
 | --- | --- | --- | --- | --- | --- |
 | COD 9016714 (Howard et al. 1988, neutron powder) | 5.1505 5.2116 5.3173 99.23 | 140.88 | 5.809 | 2.052-2.267 | |
-| COD 1528984 (Whittle et al. 2006), old file | 5.1462 5.2082 5.3155 99.249 | 140.62 | 5.820 | 2.051-2.265 | 0.34% |
+| COD 1528984 (Whittle et al. 2006), NCrystal 4.4.6 | 5.1462 5.2082 5.3155 99.249 | 140.62 | 5.820 | 2.051-2.265 | 0.34% |
 | COD 2300296 (Suzuki-Muresan et al. 2010, 298K) | 5.1477 5.2096 5.3164 99.215 | 140.73 | 5.816 | 2.037-2.261 | 0.57% |
 | COD 9007485 (Smith and Newkirk 1965) | 5.145 5.2075 5.3107 99.23 | 140.49 | | | (refused) |
 | mp-2858 (relaxed) | 5.154 5.2281 5.3297 99.437 | 141.67 | 5.777 | 2.056-2.264 | 0.79% |
 | phonondb mp-2858 (PBEsol) | 5.1305 5.2157 5.2962 99.578 | 139.73 | | | |
-| new file | 5.1505 5.2116 5.3173 99.23 | 140.88 | 5.809 | 2.052-2.267 | 0.32% (0.00% without uij) |
+| proposed file | 5.1505 5.2116 5.3173 99.23 | 140.88 | 5.809 | 2.052-2.267 | 0.32% (0.00% without uij) |
 
 The review finding is confirmed: COD 1528984 has the positions of Howard
 et al. to all digits, with a cell 0.19% smaller in volume, apparently
@@ -41,11 +42,12 @@ Aa^3) are 0.1-0.3% smaller than Howard's: small, and within the spread
 of the measurements. COD 9007485 cannot be loaded (U22 of Zr is
 negative, see UPSTREAM_ERRORS.md), so it is not listed as compatible.
 
-The old phase range (0 to 1443K, i.e. 1170C, a common value for the
-start of the monoclinic to tetragonal transition on heating) is close to
-the 1478K of NIST-JANAF (table O-052). The transition is martensitic with
-a wide hysteresis (Wang et al. 2006 give an equilibrium temperature of
-1367K). The header now says "about 1440-1480K".
+The phase range of NCrystal 4.4.6 (0 to 1443K, i.e. 1170C, a common value
+for the start of the monoclinic to tetragonal transition on heating) is
+close to the 1478K of NIST-JANAF (table O-052). The transition is
+martensitic with a wide hysteresis (Wang et al. 2006 give an equilibrium
+temperature of 1367K). The header of the proposed file says "about
+1440-1480K".
 
 ## Sources
 
@@ -53,7 +55,7 @@ a wide hysteresis (Wang et al. 2006 give an equilibrium temperature of
   44, 116 (1988). Neutron powder, room temperature. Cell and positions
   used.
 - COD 1528984: K. R. Whittle et al., J. Solid State Chem. 179, 512 (2006).
-  Old file, compared.
+  File of NCrystal 4.4.6, compared.
 - COD 2300296: T. Suzuki-Muresan et al., J. Appl. Cryst. 43, 1092
   (2010), X-ray powder, 298K. Compared.
 - COD 9007485: D. K. Smith, H. W. Newkirk, Acta Cryst. 18, 983 (1965).
@@ -94,12 +96,12 @@ the VDOS), from phonopy at 293K, as eigenvalues (msd per principal axis):
 | O2 | 0.00378 0.00468 0.00482 | 0.24 |
 
 They change the Bragg cross section by 0.32% on average.
-`compare.check_uij` (d>0.8 Aa, 546 hkl) agrees to 1e-12. Negating the
-off-diagonal uij of O gives deviations of 4e2.
+An independent sum over the sites and uij (d>0.8 Aa, 521 hkl) agrees to
+7e-14. Negating the off-diagonal uij of O gives deviations of 1.5.
 
 ## Dynamics
 
-| | old file | phonondb curve | phonopy | MP | measured |
+| | NCrystal 4.4.6 | phonondb curve | phonopy | MP | measured |
 | --- | --- | --- | --- | --- | --- |
 | msd Zr at 293K [Aa^2] | 0.00332 | 0.00298 | 0.00288 | | 0.00418 (Howard, Uiso) |
 | msd O at 293K [Aa^2] | 0.00598 | 0.00540 | 0.00530 | | 0.00640 (mean of O1, O2) |
@@ -107,7 +109,7 @@ off-diagonal uij of O gives deviations of 4e2.
 | S at 298.15K [J/(K mol atoms)] | 17.68 | 17.12 | | 17.13 | 16.79 (JANAF) |
 
 The phonopy column uses a 17x15x15 mesh and is 2 to 3% low: converged it
-is 0.00297 (Zr) and 0.00539 (O) Aa^2, so the old file is 11 to 12% above.
+is 0.00297 (Zr) and 0.00539 (O) Aa^2, so the file is 11 to 12% above.
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -117,16 +119,17 @@ is 0.00297 (Zr) and 0.00539 (O) Aa^2, so the old file is 11 to 12% above.
 
 The curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic) are
 too soft: their entropy is 6.9% and 5.3% above JANAF at 200 and 298.15K,
-and their heat capacity 7.7% above Cp at 100K. The current phonondb
-curves give 2.2%, 2.0% and 2.9%. On the other hand Howard's Uiso (from powder data, which can
-include static disorder) are 7-26% above the msd of the file. The difference is
-small, so the curves are kept. `output/ZrO2_sg14_Zirconia_phonondb.ncmat`
+and their heat capacity 7.7% above Cp at 100K. The later phonondb
+curves give 2.2%, 2.0% and 2.9%. On the other hand Howard's Uiso (from
+powder data, which can include static disorder) are 7-26% above the msd
+of the file. The difference is small, so the curves are kept.
+`output/ZrO2_sg14_Zirconia_phonondb.ncmat`
 has the phonondb curves instead, for comparison.
 
 ## Validation
 
-No usable measured cross sections (see Sources). Old and new file at
-293.15 and 77K:
+No usable measured cross sections (see Sources). The file of NCrystal
+4.4.6 and the proposed file at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
@@ -142,12 +145,12 @@ the summary of `results/summary.md`.
 
 ## Open issues
 
-- VDOS curves of the file or of the current phonondb entry (3% apart in
-  phonon energy): for the maintainer, low priority.
+- VDOS curves of the file or of the later phonondb entry (2.3% apart in
+  the phonon energies implied by the entropy at 298.15K): question in
+  `open.json`, low priority.
 - At 77K and 20K NCrystal warns that the uij shape of O (O1:
   largest/smallest msd 3.32 at 293K) is only reproduced up to 2.93 and
-  2.29 by the VDOS: the shapes are
-  for 293K. Harmless, as for Y2SiO5.
+  2.29 by the VDOS: the shapes are for 293K. Harmless, as for Y2SiO5.
 - How Whittle et al. obtained the ZrO2 structure (not read).
 
 ## References

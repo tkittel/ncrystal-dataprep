@@ -24,11 +24,11 @@
 # Plots for the README: Bragg cross sections of the structures compared (also
 # without uij), Zr-O distances, VDOS curves (of the file, of phonondb and of
 # the Materials Project), heat capacity and entropy against NIST-JANAF, msd
-# against the measured displacements, and total cross sections of the old
-# and new file. Also a check of the uij orientation with independent
-# structure factors, and the files for ncrystal-datalib: validation plots,
-# the heat capacity and entropy of NIST-JANAF, the displacements of Howard et
-# al. 1988 and the phonondb variant.
+# against the measured displacements, and total cross sections of the file of
+# NCrystal 4.4.6 and the proposed file. Also a check of the uij orientation
+# with independent structure factors, and the files for ncrystal-datalib:
+# validation plots, the heat capacity and entropy of NIST-JANAF, the
+# displacements of Howard et al. 1988 and the phonondb variant.
 
 import json
 
@@ -59,10 +59,12 @@ measured = ( ( 'Howard et al. 1988', 295, { 'Zr' : 0.00418, 'O' : 0.00640 } ),
              )
 
 def files():
-    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'new file', matutils.subdir( 'results' ) / fn ),
-             ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn_phonondb ) )
+    return ( ( compare.old( 'Whittle et al. 2006' ),
+               matutils.subdir( 'input' ) / fn ),
+             ( compare.proposed( 'Howard et al. 1988' ),
+               matutils.subdir( 'results' ) / fn ),
+             ( compare.candidate( 'VDOS of phonondb mp-2858 (PBEsol)' ),
+               matutils.subdir( 'output' ) / fn_phonondb ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -78,21 +80,22 @@ def phonondb():
                        .read_text() )
 
 def without_uij():
-    # The new file without uij (isotropic displacements).
+    # The proposed file without uij (isotropic displacements).
     new = NC.createInfo( str( matutils.subdir( 'results' ) / fn ) )
     c = produce.composer( '', with_uij = False )
     c.transfer_dyninfo_objects( new, strict = True )
     return NC.directLoad( c.create_ncmat(), 'temp=293.15K;comp=bragg' )
 
 def structures():
-    # (label, loaded material, line style) of the new and old file and of
-    # the CIF files, all with the dynamics of the new file.
+    # (label, loaded material, line style) of the proposed file, that of
+    # NCrystal 4.4.6 and the CIF files, all with the dynamics of the
+    # proposed file.
     inp = matutils.subdir( 'input' )
     new = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
-    out = [ ( 'new file', new, '-' ),
-            ( 'new file without uij', without_uij(), '-.' ),
-            ( f'old file, {old_label}', load( inp / fn, ';comp=bragg' ),
-              '-' ) ]
+    out = [ ( 'proposed file', new, '-' ),
+            ( 'proposed file without uij', without_uij(), '-.' ),
+            ( f'NCrystal 4.4.6, {old_label}',
+              load( inp / fn, ';comp=bragg' ), '-' ) ]
     for lbl, f in cifs:
         out.append( ( lbl, plots.bragg_from_cif( inp / f, new.info ),
                       '--' if f.startswith( 'mp-' ) else ':' ) )
@@ -137,8 +140,8 @@ def plot_structures( plt, structs ):
     plots.save( fig, 'structures.svg' )
 
 def check_uij():
-    # Structure factors of the new file against an independent sum over the
-    # listed sites and uij (operations of spglib), also with the
+    # Structure factors of the proposed file against an independent sum over
+    # the listed sites and uij (operations of spglib), also with the
     # off-diagonal uij of all O negated (to show that the check is
     # sensitive to them).
     f = matutils.subdir( 'results' ) / fn
@@ -162,8 +165,8 @@ def plot_vdos( plt ):
         Ef, gf = compare.full_vdos( f, e )
         ax.plot( 1e3 * Ef, gf / 1e3, lw = 1,
                  label = 'file (phonondb 2018 and OCLIMAX, Ramic)' )
-        ax.plot( 1e3 * E, ph[e] / 1e3, lw = 1, label = 'phonondb (PBEsol, '
-                 'current version)' )
+        ax.plot( 1e3 * E, ph[e] / 1e3, lw = 1, label = 'phonondb mp-2858 '
+                 '(PBEsol, version of NIMS MDR)' )
         tot_file = tot_file + fractions[e] * np.interp( E, Ef, gf,
                                                         right = 0.0 )
         tot_ph = tot_ph + fractions[e] * ph[e]
@@ -210,7 +213,8 @@ def plot_msd( plt ):
     plots.save( fig, 'msd.svg' )
 
 def plot_xs( plt ):
-    # Total cross sections of the old and new file, at 293.15 and 77 K.
+    # Total cross sections of the file of NCrystal 4.4.6 and the proposed
+    # file, at 293.15 and 77 K.
     wl = np.linspace( 0.3, 8.0, 771 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
                              layout = 'constrained' )

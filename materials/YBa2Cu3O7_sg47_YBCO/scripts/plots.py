@@ -83,7 +83,7 @@ def structures():
                       'cod_1008649.cif' ),
                     ( 'COD 1008353 (Beech 1987, neutron, O7)',
                       'cod_1008353.cif' ),
-                    ( 'mp-20674 (relaxed, GGA)', 'mp-20674.cif' ) ):
+                    ( 'mp-20674 (relaxed, DFT)', 'mp-20674.cif' ) ):
         res.append( ( lbl, plots.bragg_from_cif( inp / f, prop.info ),
                       '--' if f.startswith( 'mp-' ) else ':' ) )
     for lbl, m, _ in res:
@@ -722,7 +722,7 @@ extra = true
         'Measured on a sintered ceramic of nominal composition YBa2Cu3O6.9'
         ' (Robie and Hemingway 1994, per formula unit, divided by its 12.9'
         ' atoms). The curves are per atom of YBa2Cu3O7. From 100 to 300 K'
-        f' the proposed curve is {pc( p["cp"][( 100, 300 )], 1 )} from the'
+        f' {fn} is {pc( p["cp"][( 100, 300 )], 1 )} from the'
         ' measured values on average, and'
         f' {" to ".join( pc( x, 1 ) for x in p["cpg"] )} with the'
         ' electronic heat capacity of the metal subtracted (gamma 9 to 10'
@@ -732,7 +732,7 @@ extra = true
         ' Cv must be below Cp - gamma T by that term. Below Tc = 88 K the'
         ' electronic part is that of a superconductor, smaller than gamma T.'
         ' The jump at Tc and the anomalies near 58 and 68 K that the authors'
-        ' found are not phonons. From 20 to 50 K the proposed curve is'
+        f' found are not phonons. From 20 to 50 K {fn} is'
         f' {pc( p["cp"][( 20, 50 )], 1 )} from the measured values, the'
         ' candidates ' + ', '.join(
             f'{pc( cands[m]["cp"][( 20, 50 )], 1 )} ({labels[m]})'
