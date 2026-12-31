@@ -52,11 +52,46 @@ cifs = ( ( 'COD 9012701 (Boher 1985, X-ray powder)', 'cod_9012701.cif' ),
          ( 'mp-19921 (relaxed)', 'mp-19921.cif' ) )
 ref_index = 3
 bonds = ( ( 'Pb', 'O', 4 ), )
-# Ueq (Aa^2) of the neutron refinement (COD 9012697). The Uiso of the X-ray
-# refinements (COD 9012700 and 9012701) are not measured: Boher et al. fixed
-# them (p. 345).
-measured = ( ( 'Boher 1985, neutron (Ueq)', 300,
-               { 'Pb' : 0.0185, 'O' : 0.0236 } ), )
+def table_rows( f ):
+    # Rows (dicts) of a CSV file of input/ (comments left out).
+    import csv
+    return list( csv.DictReader(
+        line for line in ( matutils.subdir( 'input' ) / f ).read_text()
+        .splitlines() if not line.startswith( '#' ) ) )
+
+B2U = 1 / ( 8 * np.pi**2 )
+neutron_temps = ( 300, 2, 30, 77 )
+
+def boher_table2():
+    # Neutron refinements of Boher et al. 1985 (Tableau II): {T: {element:
+    # (U11, U33, error of U11, error of U33)}} in Aa^2 (U = B/(8 pi^2), U22 =
+    # U11), and {T: (a, c)} of the tetragonal cell (a from the mean of a
+    # and b of Cmma over sqrt(2)).
+    r = { x['quantity'] : x for x in table_rows(
+        'boher1985_table2_neutron.csv' ) }
+    col = { 2 : ( '2 K', 'sd_2K' ), 30 : ( '30 K (a)', 'sd_30K' ),
+            77 : ( '77 K (a)', 'sd_77K' ), 300 : ( '300 K (b)', 'sd_300K' ) }
+    u, cell = {}, {}
+    for t, ( c, e ) in col.items():
+        u[t] = { el : tuple( B2U * float( r[f'{el} {k}'][x] )
+                             for x in ( c, e ) for k in ( 'B11', 'B33' ) )
+                 for el in elements }
+        cell[t] = ( ( float( r['a (A)'][c] ) + float( r['b (A)'][c] ) )
+                    / ( 2 * np.sqrt( 2 ) ), float( r['c (A)'][c] ) )
+    return u, cell
+
+def ueq( v ):
+    # Ueq and its error of (U11, U33, errors) (U22 = U11, errors taken as
+    # independent).
+    return ( ( 2 * v[0] + v[1] ) / 3,
+             np.sqrt( 4 * v[2]**2 + v[3]**2 ) / 3 )
+
+# Ueq (Aa^2) of the neutron refinements, the first at 300 K. The isotropic B
+# of the X-ray refinements (Tableau I, COD 9012700 and 9012701) are not
+# measured: Boher et al. fixed them (p. 345).
+measured = tuple( ( f'Boher 1985, neutron, {t} K (Ueq)', t,
+                    { el : ueq( v )[0] for el, v in boher_table2()[0][t]
+                      .items() } ) for t in neutron_temps )
 # Calorie of King (1958) in J, molar mass of PbO used there (g/mol), and the
 # temperature ranges (K) of the comparisons with his measured Cp.
 CAL = 4.1840
@@ -237,10 +272,10 @@ def plot_msd( plt ):
             ax.plot( T, [ v[e] for v in m ], label = lbl, **st )
         ax.plot( [ 293 ], [ ph[e]['msd'] ], 'x', color = 'k', ms = 5,
                  label = 'phonopy msd from phonondb force constants' )
-        for ( lbl, t, u ), mk in zip( measured, 'odv^', strict = False ):
-            ax.plot( [ t ], [ u[e] ], mk, ms = 5, mfc = 'none',
-                     color = 'k',
-                     label = compare.measured( lbl ) )
+        ax.plot( [ t for _, t, _ in measured ],
+                 [ u[e] for _, _, u in measured ], 'o', ms = 5, mfc = 'none',
+                 color = 'k', label = compare.measured(
+                     'Boher 1985, neutron, 2 to 300 K (Ueq)' ) )
         ax.set_title( e, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, T[-1] )
@@ -385,27 +420,46 @@ def tensor( u ):
     return np.array( [ [ u[0], u[3], u[4] ], [ u[3], u[1], u[5] ],
                        [ u[4], u[5], u[2] ] ] )
 
-def boher_neutron():
+def boher_neutron( t = 300 ):
     # {element: (uij, Ueq)} of the neutron refinement of Boher et al. 1985 at
-    # 300K (COD 9012697, in Cmma with a and b along the diagonals of the
-    # tetragonal cell). With U11 = U22 and U12 = U13 = U23 = 0 (checked) the
-    # tensors are the same in P4/nmm. Checked to be positive definite.
-    lines = ( matutils.subdir( 'input' ) / 'cod_9012697.cif'
-              ).read_text().splitlines()
-    i = lines.index( '_atom_site_aniso_label' )
-    cols = []
-    while lines[i].startswith( '_' ):
-        cols.append( lines[i].removeprefix( '_atom_site_aniso_' ) )
-        i += 1
+    # t (Tableau II, in Cmma with a and b along the diagonals of the
+    # tetragonal cell). With U11 = U22 and U12 = U13 = U23 = 0 the tensors
+    # are the same in P4/nmm. At 300 K they agree with COD 9012697.
+    return { el : ( [ v[0], v[0], v[1], 0, 0, 0 ], ueq( v )[0] )
+             for el, v in boher_table2()[0][t].items() }
+
+def boher_numbers():
+    # msd of the candidates against the neutron Ueq at all temperatures,
+    # the rise from 77 to 300 K, and the cells of the neutron and X-ray
+    # refinements against that of the data file. Returns {label: {T:
+    # {element: msd}}}.
+    u, cell = boher_table2()
     out = {}
-    while i < len( lines ) and lines[i].strip() and lines[i] != 'loop_':
-        v = dict( zip( cols, lines[i].split(), strict = True ) )
-        u = [ float( v[f'U_{c}'] ) for c in ( '11', '22', '33', '12', '13',
-                                               '23' ) ]
-        assert u[0] == u[1] and u[3:] == [ 0, 0, 0 ]
-        assert np.linalg.eigvalsh( tensor( u ) ).min() > 0
-        out[v['label']] = ( u, sum( u[:3] ) / 3 )
-        i += 1
+    for lbl, f in dyn():
+        out[lbl] = { t : msd_at( f, t ) for t in sorted( u ) }
+        print( f'{lbl}: msd / neutron Ueq at ' + ', '.join(
+            f'{t}K ' + ' '.join( f'{e} {out[lbl][t][e]:.4f}/'
+                                 f'{ueq( u[t][e] )[0]:.4f}'
+                                 f'({1e4 * ueq( u[t][e] )[1]:.0f})'
+                                 for e in elements ) for t in sorted( u ) ) )
+        print( '  rise 77 to 300K: ' + ', '.join(
+            f'{e} {out[lbl][300][e] - out[lbl][77][e]:.4f} (measured'
+            f' {ueq( u[300][e] )[0] - ueq( u[77][e] )[0]:.4f}), 2 to 77K'
+            f' {out[lbl][77][e] - out[lbl][2][e]:.4f} (measured'
+            f' {ueq( u[77][e] )[0] - ueq( u[2][e] )[0]:.4f})'
+            for e in elements ) )
+    print( 'Neutron U33/U11: ' + ', '.join(
+        f'{t}K ' + ' '.join( f'{e} {u[t][e][1] / u[t][e][0]:.2f}'
+                             for e in elements ) for t in sorted( u ) ) )
+    a0, c0 = produce.cell["a"], produce.cell["c"]
+    print( f'Cells against the data file (a={a0}, c={c0}): neutron '
+           + ', '.join(
+        f'{t}K a {x:.4f} ({x / a0 - 1:+.2%}) c {y:.4f} ({y / c0 - 1:+.2%})'
+        for t, ( x, y ) in cell.items() ) )
+    print( 'X-ray: ' + ', '.join(
+        f'{r["T_K"]}K a {r["a"]} ({float( r["a"] ) / a0 - 1:+.2%}) c {r["c"]}'
+        f' ({float( r["c"] ) / c0 - 1:+.2%})'
+        for r in table_rows( 'boher1985_table1_xray.csv' ) ) )
     return out
 
 def file_uij( f, el, t ):
@@ -496,21 +550,35 @@ def validation():
         ' total: the difference lies below 51 K, where his extrapolation is'
         ' not measured. NIST-JANAF is'
         f' {spct( S298j / ke["S298.15"][0] - 1 )} from him at 298.15 K.' )
+    u2 = boher_table2()[0]
+    m2, mpd2 = msd_at( f, 2 ), msd_at( fpd, 2 )
+    def rise( g, el ):
+        return msd_at( g, tm )[el] - msd_at( g, 77 )[el]
     msd_comment = { el : (
         f'Ueq of {el} from the anisotropic displacements of Boher et al.'
-        f' 1985 (neutron diffraction at {tm} K, uncertainties not in the'
-        f' CIF): {h[el][1]:.4f} Aa^2. {fn} gives {m[el]:.4f} Aa^2 at'
-        f' {tm} K ({rel( m[el], h[el][1] )}), phonondb {mpd[el]:.4f} Aa^2'
-        f' ({rel( mpd[el], h[el][1] )}). The Uiso of the X-ray powder'
-        ' refinements of the same work are not measurements (they were'
-        ' fixed, p. 345), so they are not shown.' )
+        ' 1985 (neutron powder diffraction at 2, 30, 77 and 300 K):'
+        f' {h[el][1]:.4f}({1e4 * ueq( u2[tm][el] )[1]:.0f}) Aa^2 at'
+        f' {tm} K. {fn} gives {m[el]:.4f} Aa^2 there'
+        f' ({rel( m[el], h[el][1] )}), phonondb {mpd[el]:.4f} Aa^2'
+        f' ({rel( mpd[el], h[el][1] )}). At 2 K the measured'
+        f' {ueq( u2[2][el] )[0]:.4f} Aa^2 is far above the zero-point'
+        f' motion of both ({m2[el]:.4f} and {mpd2[el]:.4f} Aa^2), and from'
+        ' 77 to 300 K it rises by'
+        f' {ueq( u2[tm][el] )[0] - ueq( u2[77][el] )[0]:.4f} Aa^2, against'
+        f' {rise( f, el ):.4f} in {fn} and {rise( fpd, el ):.4f} in'
+        ' phonondb: below about 200 K alpha-PbO is slightly orthorhombic'
+        ' and modulated, and its refined displacements are not thermal'
+        ' alone. The Uiso of the X-ray powder refinements of the same work'
+        ' are not measurements (they were fixed, p. 345), so they are not'
+        ' shown.' )
         for el in elements }
     def uij_comment( el ):
         u, uf = h[el][0], file_uij( f, el, tm )
         an = lambda x: matutils.anisotropy( # noqa: E731
             np.linalg.eigvalsh( tensor( x ) ) )
-        return ( f'Boher et al. 1985 (neutron diffraction at {tm} K,'
-                 ' uncertainties not in the CIF). The curves have the shape'
+        return ( f'Boher et al. 1985 (neutron powder diffraction at 2, 30,'
+                 f' 77 and {tm} K, compared at {tm} K, in the tetragonal'
+                 ' phase). The curves have the shape'
                  f' of the uij of {el} in {fn}, scaled to the mean squared'
                  ' displacement of its phonon spectrum. At'
                  f' {tm} K they give U11 and U33 of {uf[0]:.4f} and'
@@ -634,28 +702,39 @@ def datalib():
                 ' transition structurale ferroelastique', 'Journal of Solid'
                 ' State Chemistry 57 (1985) 343-350', 1985,
                 '10.1016/0022-4596(85)90197-5' )
-    tm = measured[0][1]
-    how = ( f' from the refinement of neutron diffraction at {tm} K, as given'
-            ' in COD entry 9012697 (without uncertainties), in Cmma with a'
-            ' and b along the diagonals of the tetragonal cell, where U11 ='
-            ' U22 and U12 = U13 = U23 = 0, so that the tensors are the same'
-            ' in P4/nmm.' )
+    how = ( ' from the Rietveld refinements of neutron powder diffraction at'
+            ' 2, 30, 77 and 300 K (Tableau II of the publication, B11 = B22'
+            ' and B33 with their errors, as U = B/(8 pi^2), errors taken as'
+            ' independent), in Cmma with a and b along the diagonals of the'
+            ' tetragonal cell, where U11 = U22 and U12 = U13 = U23 = 0, so'
+            ' that the tensors are the same in P4/nmm. Below about 200 K'
+            ' alpha-PbO is slightly orthorhombic (and incommensurately'
+            ' modulated), and the displacements at 2 to 77 K are 2 to 5'
+            ' times the zero-point motion of the phonon spectra, rising far'
+            ' less with temperature: not thermal displacements alone.' )
     pos = { s[0] : [ round( x % 1, 4 ) for x in s[1:4] ]
             for s in produce.site_list() }
-    for el, ( u, ueq ) in boher_neutron().items():
+    u = boher_table2()[0]
+    T = sorted( u )
+    for el in elements:
         e = el.lower()
+        q = [ ueq( u[t][el] ) for t in T ]
         compare.export_literature(
             f'boher1985_pbo_neutron_{e}', bref, 'Mean squared displacement'
             f' (Ueq, the mean of U11, U22 and U33) of {el} in alpha-PbO'
-            + how, 'msd', [ { 'temperatures_K' : [ float( tm ) ],
-                              'msd_AA2' : [ round( ueq, 5 ) ] } ] )
+            + how, 'msd', [ { 'temperatures_K' : [ float( t ) for t in T ],
+                              'msd_AA2' : [ round( x, 5 ) for x, _ in q ],
+                              'msd_err_AA2' : [ round( x, 5 )
+                                                for _, x in q ] } ] )
         compare.export_literature(
             f'boher1985_pbo_uij_{e}', bref, 'Anisotropic displacements U11'
             f' and U33 of {el} in alpha-PbO (U22 = U11, the others 0 by'
             ' symmetry),' + how, 'uij',
             [ { 'site' : el, 'position' : pos[el], 'component' : k,
-                'temperatures_K' : [ float( tm ) ], 'uij_AA2' : [ x ] }
-              for k, x in ( ( 'U11', u[0] ), ( 'U33', u[2] ) ) ] )
+                'temperatures_K' : [ float( t ) for t in T ],
+                'uij_AA2' : [ round( u[t][el][i], 5 ) for t in T ],
+                'uij_err_AA2' : [ round( u[t][el][i + 2], 5 ) for t in T ] }
+              for i, k in enumerate( ( 'U11', 'U33' ) ) ] )
     T, cp = king()
     kref = ref( [ 'E.G.King' ], 'Low temperature heat capacities and'
                 ' entropies at 298.15 K of lead sesquioxide and red and yellow'
@@ -693,6 +772,7 @@ def main():
     plot_thermo()
     plot_king( plt )
     plot_msd( plt )
+    boher_numbers()
     plot_xs( plt )
     datalib()
     summary()

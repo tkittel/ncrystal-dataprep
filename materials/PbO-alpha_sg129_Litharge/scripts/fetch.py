@@ -36,6 +36,9 @@ from ncdataprep import fetch
 king = ( '10.1021/ja01543a014', 'E. G. King, J. Am. Chem. Soc. 80 (1958)'
          ' 2400' )
 
+boher = ( '10.1016/0022-4596(85)90197-5', 'P. Boher, P. Garnier, J. R.'
+          ' Gavarri and A. W. Hewat, J. Solid State Chem. 57 (1985) 343' )
+
 TABLES = {
     'king1958_table1_red.csv' : ( *king, '''\
 # E. G. King, J. Am. Chem. Soc. 80 (1958) 2400, Table I (p. 2400), red PbO
@@ -88,6 +91,49 @@ quantity,value,err
 S51 (extrap.),2.48,
 S298.15 - S51 (meas.),13.11,
 S298.15,15.6,0.2
+''' ),
+    'boher1985_table2_neutron.csv' : ( *boher, '''\
+# P. Boher, P. Garnier, J. R. Gavarri and A. W. Hewat, J. Solid State
+# Chem. 57 (1985) 343, Tableau II (p. 346): neutron powder refinements of
+# alpha-PbO (ILL D1A, 1.909 Aa) in Cmma (Pb 4g, O 4a, a and b along the
+# diagonals of the tetragonal cell) at 2, 30, 77 and 300 K: a, b, c (Aa), V
+# (Aa^3), z(Pb), B11 (= B22, constrained) and B33 of Pb and O (Aa^2),
+# profile parameters U, V, W and R factors (%), with the errors printed
+# (decimal commas as points). Counting time halved at 30 and 77 K. At 300 K
+# the group is P4/nmm (constraints imposed in Cmma). R(profil) from 47
+# reflections (a residue of beta-PbO removed).
+quantity,2 K,sd_2K,30 K (a),sd_30K,77 K (a),sd_77K,300 K (b),sd_300K,unsure
+a (A),5.6124,0.0004,5.6112,0.0008,5.6118,0.0008,5.6253,0.0001,0
+b (A),5.6089,0.0004,5.6091,0.0008,5.6114,0.0003,5.6253,0.0001,0
+c (A),4.9924,0.0001,4.9935,0.0001,4.9988,0.0001,5.0259,0.0001,0
+V (A^3),157.16,0.01,157.16,0.01,157.41,0.01,159.04,0.01,0
+z(Pb),0.2358,0.0003,0.2360,0.0005,0.2358,0.0002,0.2345,0.0002,0
+Pb B11,0.72,0.05,0.61,0.06,0.82,0.04,1.48,0.04,0
+Pb B33,0.24,0.06,0.28,0.09,0.45,0.05,1.42,0.05,0
+O B11,1.05,0.07,0.88,0.11,1.07,0.06,1.45,0.05,0
+O B33,0.89,0.11,0.78,0.14,1.10,0.09,2.70,0.10,0
+U,1848,60,1877,78,1827,48,1802,43,0
+V,-4479,141,-4587,185,-4472,112,-4541,96,0
+W,3877,74,3983,95,3856,58,3828,48,0
+R(profil) (%) (c),11.34,,11.80,,11.97,,9.64,,0
+R(nucleaire) (%),6.01,,5.42,,5.56,,3.25,,0
+''' ),
+    'boher1985_table1_xray.csv' : ( *boher, '''\
+# P. Boher, P. Garnier, J. R. Gavarri and A. W. Hewat, J. Solid State
+# Chem. 57 (1985) 343, Tableau I (p. 345): X-ray powder refinements of
+# alpha-PbO in P4/nmm: a, c (Aa) with errors, number of independent data,
+# z(Pb), the isotropic B of O and Pb (Aa^2, fixed, not refined, p. 345, O
+# printed above Pb) and R_x (%). "295 four" was measured in the furnace,
+# "295 cryostat" in the cryostat. Footnote b: refined without the
+# orthorhombic distortion (below 200 K).
+T_K,a,a_sd,c,c_sd,n_independent,z_Pb,z_sd,B_O,B_Pb,R_x,footnote,unsure
+77.6,3.9645,0.0008,4.9956,0.0008,22,0.2368,0.0006,0.6,0.4,4.4,b,0
+182,3.9634,0.0008,5.0088,0.0008,20,0.2364,0.0006,0.9,0.6,4.3,b,0
+295 cryostat,3.9744,0.0005,5.0220,0.0005,21,0.2351,0.0006,1.2,0.8,3.3,,0
+295 four,3.9744,0.0005,5.0219,0.0005,23,0.2356,0.0008,1.2,0.8,2.9,,0
+473,3.9854,0.0005,5.0435,0.0005,23,0.2355,0.0008,1.4,1.0,3.6,,0
+673,3.9998,0.0005,5.0654,0.0005,22,0.2342,0.0008,1.6,1.2,4.1,,0
+723,4.0039,0.0005,5.0712,0.0005,21,0.2336,0.0008,1.7,1.3,3.2,,0
 ''' ) }
 
 def tables( p ):

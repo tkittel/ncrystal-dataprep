@@ -27,12 +27,15 @@
 # from 15 to 300 K against Hu and Johnston (1951), msd against the measured
 # displacements, and total cross sections of the old and proposed file.
 # Also a check of the uij orientation with independent structure factors,
-# the elastic constants of the calculations against the measured ones, and
+# the elastic constants of the calculations against the measured ones, the
+# phonon dispersion against that measured by Beg and Shapiro (1976), and
 # the files for ncrystal-datalib: validation plots, the data of NIST-JANAF,
-# Hu and Johnston and Kirfel and Eichhorn 1990, and the variant with the
+# Hu and Johnston, Kirfel and Eichhorn 1990, Beg and Shapiro and Hallberg
+# and Hanson (1970), the calculated branches, and the variant with the
 # unscaled curves. All for the proposed data file
 # (output/), as final: results/ has the VDOS curves of NCrystal 4.4.6.
 
+import functools
 import json
 
 import NCrystal as NC
@@ -46,9 +49,24 @@ janaf_table = 'Cu-019'
 elements = ( 'Cu', 'O' )
 # Kirfel and Eichhorn 1990 (COD 9007497), room temperature: Ueq (Aa^2).
 kirfel_ueq = { 'Cu' : 0.0190, 'O' : 0.0188 }
-# Hallberg and Hanson 1970, elastic constants (GPa) as quoted in Table I of
-# Gupta et al. 2014.
-hallberg = { 'C11' : 121, 'C12' : 105, 'C44' : 10.9 }
+# Hallberg and Hanson 1970, elastic constants (GPa) by ultrasonic pulse echo
+# at 20 C (Table 1, p. 308, 1e12 dyn/cm2 = 100 GPa), and their low
+# temperature limits (abstract: Table 1 at -269 C), which Gupta et al. 2014
+# quote in their Table I. Debye temperature of the low temperature
+# constants: 181 K (p. 308).
+hallberg = { 'C11' : 116.5, 'C12' : 100.3, 'C44' : 12.14 }
+hallberg0 = { 'C11' : 121.1, 'C12' : 105.4, 'C44' : 10.93 }
+# Density (g/cm3) with which both converted their sound velocities to
+# elastic constants.
+rho_elastic = 6.07
+
+def beg_elastic():
+    # Beg and Shapiro 1976, Table III: elastic constants (GPa) at 20 C from
+    # the slopes of their acoustic branches (column II: c11, c12 and c44
+    # fitted).
+    return { r['constant'].upper() : 10 * float( r['II'] )
+             for r in produce.rows( 'beg1976_tableIII.csv' )
+             if r['constant'] in ( 'c11', 'c12', 'c44' ) }
 
 def files():
     out = matutils.subdir( 'output' )
@@ -374,7 +392,16 @@ def thermo_numbers():
                           / ( 3 * compare.R ) )
                         for _, f in files()[1:] ]
 
+def line_reason( key ):
+    d = max( float( np.abs( np.diff( b, 2, axis = 0 ) ).max() )
+             for b in bands( key ).values() )
+    return ( 'Branches at steps of 0.01 in xi, followed through crossings by'
+             ' eigenvector overlap (phonopy): the largest second difference'
+             f' along a branch is {d:.2f} meV, and the curves were checked by'
+             ' eye.' )
+
 def validation():
+    dn = dispersion_numbers( quiet = True )
     T, ( ( c, s ), ( cu, su ) ) = thermo_numbers()
     hn = list( hu_numbers().values() )
     def hr( i ):
@@ -405,9 +432,15 @@ def validation():
         f' {rel( m["O"], kirfel_ueq["O"] )}), and the entropy of NIST-JANAF'
         f' implies phonon energies {pct( su[at[298.15]] )} above its own at'
         ' 298.15 K. The elastic constant C44 of the force constants,'
-        f' {ce["C44"]:.1f} GPa, is far below the {hallberg["C44"]:g} GPa'
-        ' measured by Hallberg and Hanson 1970: the transverse acoustic'
-        ' modes are too soft.' )
+        f' {ce["C44"]:.1f} GPa, is far below the {hallberg["C44"]:.1f} GPa'
+        ' measured by Hallberg and Hanson 1970 at 20 C: the transverse'
+        ' acoustic modes are too soft. Against the phonon energies measured'
+        ' by Beg and Shapiro 1976 at room temperature, its acoustic branches'
+        f' are {pct( dn["mp"]["acoustic"][3] )} low on average (rms'
+        f' {dn["mp"]["acoustic"][2]:.2f} meV, {fn}'
+        f' {dn["scaled"]["acoustic"][2]:.2f} meV) and the optic branches'
+        f' from Gamma25 and Gamma12\' {pct( dn["mp"][kinds[1][0]][3] )} low'
+        f' ({fn}: {pct( dn["scaled"][kinds[1][0]][3] )} low).' )
     cp_comment = (
         'NIST-JANAF table Cu-019 (Cu2O, an evaluation of calorimetry). The'
         f' harmonic Cv of {fn} is {spct( c[at[100]] )},'
@@ -466,14 +499,58 @@ def validation():
         f' principal value, over their mean) is {an( uf ):.2f} in the curves'
         f' and {an( u ):.2f} measured.' )
     vdos_comment = (
-        'The measured elastic constants of Cu2O (Hallberg and Hanson 1970,'
-        ' as quoted by Gupta et al. 2014) are C11, C12 and C44 of'
+        'The measured elastic constants of Cu2O at 20 C (Hallberg and Hanson'
+        ' 1970) are C11, C12 and C44 of'
         f' {hallberg["C11"]:g}, {hallberg["C12"]:g} and'
-        f' {hallberg["C44"]:g} GPa, those of the force constants of the'
+        f' {hallberg["C44"]:.1f} GPa, those of the force constants of the'
         f' Materials Project {ce["C11"]:.0f}, {ce["C12"]:.0f} and'
         f' {ce["C44"]:.1f} GPa (from the acoustic slopes): with C44'
         ' too small, the transverse acoustic modes are too soft, and the'
-        f' energies of {fn} below 40 meV are scaled up.' )
+        f' energies of {fn} below 40 meV are scaled up. The measured phonon'
+        ' energies are in the plot of the phonon dispersion.' )
+    sn = sound_numbers( quiet = True )
+    v0 = sn[SND_REF][1]
+    def vr( lbl, waves ):
+        # Range of the velocities of waves (indices of sound_waves) against
+        # the measured ones, as percentages without sign.
+        r = sorted( abs( sn[lbl][1][i] / v0[i] - 1 ) for i in waves )
+        return ( f'{100 * r[0]:.0f}%' if f'{100 * r[0]:.0f}'
+                 == f'{100 * r[-1]:.0f}' else
+                 f'{100 * r[0]:.0f} to {100 * r[-1]:.0f}%' )
+    def kd( key ):
+        return ', '.join( pct( dn[key][k][3] ) + ( ' low' if dn[key][k][3] < 0
+                                                  else ' high' )
+                          for k, _ in kinds )
+    dvec = ( '{ "Gamma-X" = [0, 0, 1], "Gamma-M" = [1, 1, 0],'
+             ' "Gamma-R" = [1, 1, 1] }' )
+    disp_comment = (
+        'Phonon energies of a single crystal at room temperature (20 C) by'
+        ' inelastic neutron scattering (Beg and Shapiro 1976, Table I, the'
+        ' rows of [00z]TA beyond zeta 0.136 left out as misprinted), and'
+        ' sound velocities of the elastic constants measured at 20 C by'
+        ' Hallberg and Hanson 1970, against the branches of the force'
+        f' constants of the Materials Project (mp-361) with the map of'
+        f' energies of {fn} (below 20 meV scaled by'
+        f' {produce.scale():.3f}, linearly to no change at 40 meV) and'
+        ' without it. Each measured branch against the calculated branch'
+        ' from the same group of modes at Gamma nearest in rms: the'
+        ' acoustic branches, the optic branches from Gamma25 and Gamma12\''
+        f' and those from the lower Gamma15 are {kd( "scaled" )} on'
+        f' average in {fn} (rms {dn["scaled"]["acoustic"][2]:.1f},'
+        f' {dn["scaled"][kinds[1][0]][2]:.1f} and'
+        f' {dn["scaled"][kinds[2][0]][2]:.1f} meV), {kd( "mp" )} without'
+        f' the map (rms {dn["mp"]["acoustic"][2]:.1f},'
+        f' {dn["mp"][kinds[1][0]][2]:.1f} and'
+        f' {dn["mp"][kinds[2][0]][2]:.1f} meV). The map raises the optic'
+        ' modes of 18 to 30 meV by 2 to 3 meV, too much for the branches'
+        ' rising from Gamma15 at 18 meV (measured above about 25 meV near'
+        ' the zone boundary these are uncertain, the publication says).'
+        ' Near Gamma the transverse acoustic modes stay too soft: the sound'
+        ' waves of C44 (along [001], and along [110] polarised along [001])'
+        f' are {vr( LBL_SC, ( 1, 3 ) )} slower than measured in {fn},'
+        f' {vr( LBL_MP, ( 1, 3 ) )} without the map, while the longitudinal'
+        f' waves are {vr( LBL_SC, ( 0, 2, 5 ) )} and'
+        f' {vr( LBL_MP, ( 0, 2, 5 ) )} faster.' )
     plots_msd = ''.join( f'''\
 [[plot]]
 kind = "msd"
@@ -550,6 +627,32 @@ no_data_reason = {q( 'The measured phonon spectra of Cu2O (Gupta et al. 2014,'
                      ' Saunders et al. 2022, inelastic neutron scattering)'
                      ' are given only as figures, and are not among the'
                      ' data used.' )}
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-M", "Gamma-R"]
+direction_vectors = {dvec}
+comment = {q( disp_comment )}
+
+[[plot.data]]
+literature = "beg1976_cu2o"
+
+[[plot.data]]
+literature = "hallberg1970_cu2o_sound"
+
+[[plot.data]]
+literature = "materialsproject_mp361_cu2o_scaled"
+line = true
+line_reason = {q( line_reason( 'scaled' ) )}
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "materialsproject_mp361_cu2o"
+line = true
+line_reason = {q( line_reason( 'mp' ) )}
+vdos_of_datafile = "{fn_unscaled}"
+extra = true
 '''
 
 def ref( authors, title, publication, year, doi ):
@@ -619,6 +722,88 @@ def datalib():
             'component' : n, 'temperatures_K' : [ 293.0 ],
             'uij_AA2' : [ x ] } for n, x in ( ( 'U11', u[0] ),
                                                ( 'U12', u[3] ) ) ] )
+    export_dispersion()
+
+mp_ref = ref( [ 'A.Jain', 'S.P.Ong', 'G.Hautier', 'W.Chen', 'W.D.Richards',
+                'S.Dacek', 'S.Cholia', 'D.Gunter', 'D.Skinner', 'G.Ceder',
+                'K.A.Persson' ], 'Commentary: The Materials Project: A'
+              ' materials genome approach to accelerating materials'
+              ' innovation', 'APL Materials 1 (2013) 011002', 2013,
+              '10.1063/1.4812323' )
+mp_url = 'https://www.materialsproject.org/materials/mp-361'
+branch_text = (
+    ' along (0,0,xi) (Gamma-X), (xi,xi,0) (Gamma-M) and (xi,xi,xi)'
+    ' (Gamma-R) in units of 2 pi/a of the cubic cell, xi in steps of 0.01,'
+    ' one series per branch, followed through crossings by the overlap of'
+    ' the eigenvectors at neighbouring wave vectors.' )
+
+def export_dispersion():
+    # The phonon energies of Beg and Shapiro 1976, the sound velocities of
+    # the elastic constants of Hallberg and Hanson 1970 at 20 C, and the
+    # branches of the Materials Project with and without the map of
+    # energies of the proposed curves.
+    compare.export_literature(
+        'beg1976_cu2o', ref( [ 'M.M.Beg', 'S.M.Shapiro' ], 'Study of phonon'
+                             ' dispersion relations in cuprous oxide by'
+                             ' inelastic neutron scattering', 'Physical'
+                             ' Review B 13 (1976) 1728-1734', 1976,
+                             '10.1103/PhysRevB.13.1728' ),
+        'Phonon energies of a single crystal of Cu2O at 20 C (taken as 293'
+        ' K) by coherent inelastic neutron scattering (triple axis), with'
+        ' the errors printed, Table I of the publication, along [00zeta],'
+        ' [zeta zeta 0] and [zeta zeta zeta] (zeta in units of 2 pi/a, xi'
+        ' here), one series per branch with the labels printed (TA, LA, O'
+        ' and the representation, two blocks headed Sigma3 from Gamma15).'
+        ' The rows of [00zeta]TA at zeta 0.20 to 0.50 repeat those of'
+        ' [00zeta]LA, a misprint (the elastic constant c44 of the'
+        ' publication gives 2.9 meV at zeta 0.20, not 8.5), and are left'
+        ' out. The publication finds the energies above about 25 meV near'
+        ' the zone boundary uncertain.', 'dispersion',
+        [ { 'temperature_K' : 293.0, 'direction' : k[0],
+            'branch' : f'{k[1]} {k[2]}', 'xi' : z.tolist(),
+            'energy_meV' : e.tolist(), 'energy_err_meV' : de.tolist(),
+            'method' : 'neutron' } for k, ( _, z, e, de ) in beg().items() ] )
+    v = velocities( hallberg, rho_elastic )
+    compare.export_literature(
+        'hallberg1970_cu2o_sound', ref( [ 'J.Hallberg', 'R.C.Hanson' ], 'The'
+                                        ' elastic constants of cuprous'
+                                        ' oxide', 'physica status solidi 42'
+                                        ' (1970) 305-309', 1970,
+                                        '10.1002/pssb.19700420131' ),
+        'Sound velocities of Cu2O at 20 C (taken as 293 K) from the elastic'
+        ' constants measured by ultrasonic pulse echo on a single crystal'
+        ' (Table 1 of the publication: c11, c12, c44 ='
+        f' {hallberg["C11"]:g}, {hallberg["C12"]:g}, {hallberg["C44"]:g}'
+        ' GPa), as v = sqrt(C/rho) with the density of 6.07 g/cm^3 used'
+        ' there, along [001], [110] and [111], one series per wave, with'
+        ' the polarisation of the transverse waves along [110] in its'
+        ' label.', 'sound_velocity',
+        [ { 'temperature_K' : 293.0, 'direction' : d, 'branch' : br,
+            'velocity_m_per_s' : round( x ), 'method' : 'elastic constants' }
+          for ( d, br, _ ), x in zip( sound_waves, v, strict = True ) ] )
+    s = produce.scale()
+    for key, ident, text in (
+            ( 'mp', 'materialsproject_mp361_cu2o', 'Phonon branches of Cu2O'
+              ' calculated with phonopy from the force constants of the'
+              ' Materials Project (pheasy, with the non-analytic term from'
+              f' its Born charges, a = 4.231 Aa), entry mp-361, {mp_url},'
+              ' the calculation behind the phonon spectra of'
+              f' {fn_unscaled},' ),
+            ( 'scaled', 'materialsproject_mp361_cu2o_scaled', 'The phonon'
+              ' branches of materialsproject_mp361_cu2o with the map of'
+              ' energies which turns the phonon spectra of'
+              f' {fn_unscaled} into those of {fn}: energies E below 20 meV'
+              f' become {s:.3f} E, linearly to no change at 40 meV, higher'
+              ' ones are kept,' ) ):
+        b = bands( key )
+        compare.export_literature(
+            ident, mp_ref, text + branch_text, 'dispersion',
+            [ { 'direction' : d, 'xi' : XI.tolist(),
+                'energy_meV' : [ round( float( y ), 3 ) + 0.0
+                                 for y in b[d][:, j] ] }
+              for d in paths for j in range( b[d].shape[1] ) ],
+            calculated = True, terms = 'CC-BY-4.0',
+            stated_at = 'https://next-gen.materialsproject.org/about/terms' )
 
 def summary():
     for lbl, f in files():
@@ -681,7 +866,7 @@ def elastic( ph ):
 
 def elastic_check():
     inp = matutils.subdir( 'input' )
-    print( 'Hallberg and Hanson 1970 (Gupta et al. 2014, Table I): '
+    print( 'Hallberg and Hanson 1970, 20 C: '
            + ', '.join( f'{k} {v} GPa' for k, v in hallberg.items() ) )
     for lbl, ph in ( ( 'phonondb', phonons.load(
             inp / 'phonondb_mp-361_phonopy_params.yaml.xz' ) ),
@@ -690,6 +875,227 @@ def elastic_check():
         c = elastic( ph )
         print( f'{lbl}: ' + ', '.join( f'{k} {v:.1f} GPa'
                                        for k, v in sorted( c.items() ) ) )
+
+# ---------------------------------------------------------------- dispersion
+
+# Directions of Beg and Shapiro 1976 (Table I): name for ncrystal-datalib,
+# label in the table and direction (units of 2pi/a, zeta 0 to 0.5).
+paths = { 'Gamma-X' : ( '[00z]', ( 0, 0, 1 ) ),
+          'Gamma-M' : ( '[zz0]', ( 1, 1, 0 ) ),
+          'Gamma-R' : ( '[zzz]', ( 1, 1, 1 ) ) }
+# The branches (indices from the lowest at Gamma, as in all three
+# calculations) of each group of modes at Gamma: acoustic, Gamma25, Gamma12'
+# and the lower Gamma15 (the optic group of Table I).
+groups = { 'A' : ( 0, 1, 2 ), 'Gamma25' : ( 3, 4, 5 ),
+           "Gamma12'" : ( 6, 7 ), 'Gamma15' : ( 8, 9, 10 ) }
+XI = np.round( np.arange( 0, 0.5001, 0.01 ), 2 )
+LBL_PDB = 'phonondb mp-361 (PBEsol)'
+LBL_MP = 'Materials Project mp-361, not scaled'
+LBL_SC = 'Materials Project mp-361, scaled below 40 meV'
+calcs = ( ( 'phonondb', LBL_PDB ), ( 'mp', LBL_MP ), ( 'scaled', LBL_SC ) )
+
+def beg():
+    # Measured series of Table I of Beg and Shapiro 1976: {(path, branch,
+    # label): (group, zeta, energy, error)} (arrays), without the misprinted
+    # rows of [00z]TA (zeta 0.20 to 0.50, which repeat those of [00z]LA).
+    rev = { v[0] : k for k, v in paths.items() }
+    out = {}
+    for r in produce.rows( 'beg1976_tableI.csv' ):
+        d, br = r['direction'].split( ']' )
+        z = float( r['zeta'] )
+        if d == '[00z' and br == 'TA' and z > 0.15:
+            continue
+        g = ( 'A' if br in ( 'TA', 'LA' )
+              else r['symmetry_label'].split( 'from ' )[1].split()[0] )
+        k = ( rev[d + ']'], br, r['symmetry_label'] )
+        out.setdefault( k, [ g, [], [], [] ] )
+        for i, x in enumerate( ( z, r['omega (meV)'], r['omega_sd'] ) ):
+            out[k][i + 1].append( float( x ) )
+    return { k : ( g, *map( np.array, v ) )
+             for k, ( g, *v ) in out.items() }
+
+@functools.cache
+def phonopy_obj( key ):
+    inp = matutils.subdir( 'input' )
+    if key == 'phonondb':
+        return phonons.load( inp / 'phonondb_mp-361_phonopy_params.yaml.xz' )
+    return phonons.load_mp( inp / 'mp-361_force_constants.json.xz' )
+
+@functools.cache
+def bands( key ):
+    # Branches (meV) along paths at XI (1e-3 for zeta 0), followed through
+    # crossings by the overlap of the eigenvectors at neighbouring wave
+    # vectors (phonopy): {path: array (XI, branch)}. 'scaled': those of the
+    # Materials Project with the energies mapped as the proposed curves.
+    if key == 'scaled':
+        s = produce.scale()
+        return { k : 1e3 * phonons.warp( v / 1e3, s, produce.e1, produce.e2 )
+                 for k, v in bands( 'mp' ).items() }
+    ph = phonopy_obj( key )
+    out = {}
+    for name, ( _, d ) in paths.items():
+        ph.run_band_structure( [ np.outer( np.maximum( XI, 1e-3 ), d ) ],
+                               is_band_connection = True )
+        out[name] = ( np.array( ph.band_structure.frequencies[0] )
+                      * phonons.THZ2EV * 1e3 )
+    return out
+
+def matched( key ):
+    # Each measured series against the branch of its group nearest in rms:
+    # {series: (branch, calculated energies at its points)}.
+    b = bands( key )
+    out = {}
+    for k, ( g, z, e, _ ) in beg().items():
+        c = { i : np.interp( z, XI, b[k[0]][:, i] ) for i in groups[g] }
+        i = min( c, key = lambda j: np.mean( ( c[j] - e )**2 ) )
+        out[k] = ( i, c[i] )
+    return out
+
+def rms( d ):
+    return float( np.sqrt( np.mean( np.square( d ) ) ) )
+
+# Kinds of branches in the tables of the README.
+kinds = ( ( 'acoustic', ( 'A', ) ),
+          ( "optic from Gamma25 and Gamma12'", ( 'Gamma25', "Gamma12'" ) ),
+          ( 'optic from Gamma15', ( 'Gamma15', ) ) )
+
+def dispersion_numbers( quiet = False ):
+    # rms and mean of calculated - measured energies (meV) per series, per
+    # kind and in all, for each calculation. Returns {key: {kind or 'all':
+    # (n, mean, rms, mean relative)}}.
+    m = beg()
+    res = {}
+    print_ = ( lambda *_: None ) if quiet else print
+    for key, lbl in calcs:
+        mt = matched( key )
+        print_( f'{lbl}: against Beg and Shapiro 1976 (calculated - measured,'
+               ' meV), per series: n, mean, rms' )
+        for k, ( i, c ) in mt.items():
+            d = c - m[k][2]
+            print_( f'  {k[0]} {k[1]} {k[2]}: branch {i}, {len( d )}, '
+                   f'{d.mean():+.2f}, {rms( d ):.2f}' )
+        res[key] = {}
+        for kind, gs in ( *kinds, ( 'all', tuple( groups ) ) ):
+            ks = [ k for k in m if m[k][0] in gs ]
+            d = np.concatenate( [ mt[k][1] - m[k][2] for k in ks ] )
+            r = np.concatenate( [ mt[k][1] / m[k][2] - 1 for k in ks ] )
+            res[key][kind] = ( len( d ), float( d.mean() ), rms( d ),
+                               float( r.mean() ) )
+            print_( f'  {kind}: {len( d )} points, mean {d.mean():+.2f} meV'
+                   f' ({100 * r.mean():+.1f}%), rms {rms( d ):.2f} meV' )
+        g = bands( key )['Gamma-X'][0]
+        print_( '  at Gamma (meV): ' + ', '.join(
+            f'{n} {g[list( v )].mean():.2f}' for n, v in groups.items()
+            if n != 'A' ) + ' (measured 10.8, 13.0, 18.0)' )
+    return res
+
+def plot_dispersion( plt ):
+    m = beg()
+    fig, axs = plt.subplots( 1, 3, figsize = ( 7.2, 4.2 ), sharey = True,
+                             layout = 'constrained',
+                             width_ratios = [ 1, 1.41, 1.73 ] )
+    st = { 'phonondb' : { 'color' : 'C2', 'lw' : 0.8, 'ls' : ':' },
+           'mp' : { 'color' : 'C0', 'lw' : 0.8, 'ls' : '--' },
+           'scaled' : { 'color' : 'C3', 'lw' : 1.2 } }
+    lbls = { 'phonondb' : compare.candidate( LBL_PDB ),
+             'mp' : compare.candidate( LBL_MP ),
+             'scaled' : compare.proposed( LBL_SC ) }
+    for ax, ( name, ( dn, d ) ) in zip( axs, paths.items(), strict = True ):
+        w = np.linalg.norm( d )
+        for key, _ in calcs:
+            b = bands( key )[name]
+            for j in range( 11 ):
+                ax.plot( XI * w, b[:, j], label = lbls[key] if j == 0 else
+                         None, **st[key] )
+        first = True
+        for k, ( _, z, e, de ) in m.items():
+            if k[0] == name:
+                ax.errorbar( z * w, e, yerr = de, fmt = 'o', ms = 2.5,
+                             color = 'k', mfc = 'none', capsize = 1.2,
+                             lw = 0.6, label = compare.measured(
+                                 'Beg and Shapiro 1976, 293 K' )
+                             if first else None )
+                first = False
+        ax.set_title( f'{name} {dn}', loc = 'left', fontsize = 8 )
+        ax.set_xlim( 0, 0.5 * w )
+        ax.set_xlabel( '|q| a/2pi', fontsize = 7 )
+    axs[0].set_ylabel( 'Energy [meV]' )
+    axs[0].set_ylim( 0, 32 )
+    fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower'
+                ' center', ncols = 2, frameon = False, fontsize = 6 )
+    plots.save( fig, 'dispersion.svg' )
+
+# Sound waves: path, branch, direction of propagation and polarisation, and
+# the elastic constant rho v^2 as (C11, C12, C44) weights.
+sound_waves = (
+    ( 'Gamma-X', 'LA', ( 1, 0, 0 ) ),
+    ( 'Gamma-X', 'TA', ( 0, 0, 1 ) ),
+    ( 'Gamma-M', 'LA', ( .5, .5, 1 ) ),
+    ( 'Gamma-M', 'TA [001]', ( 0, 0, 1 ) ),
+    ( 'Gamma-M', 'TA [1-10]', ( .5, -.5, 0 ) ),
+    ( 'Gamma-R', 'LA', ( 1 / 3, 2 / 3, 4 / 3 ) ),
+    ( 'Gamma-R', 'TA', ( 1 / 3, -1 / 3, 1 / 3 ) ) )
+
+def velocities( c, rho ):
+    # Sound velocities (m/s) of sound_waves for elastic constants c (GPa)
+    # and density rho (g/cm3).
+    return [ float( np.sqrt( 1e9 * ( w[0] * c['C11'] + w[1] * c['C12']
+                                     + w[2] * c['C44'] ) / ( 1e3 * rho ) ) )
+             for _, _, w in sound_waves ]
+
+def debye_elastic( c, rho, n = 4000 ):
+    # Debye temperature (K) of the elastic constants c (GPa) at density rho
+    # (g/cm3), 6 atoms in the cell of a: the mean of 1/v^3 of the three waves
+    # over n directions (Christoffel equation, Fibonacci sphere).
+    i = np.arange( n ) + 0.5
+    z = 1 - 2 * i / n
+    p = np.pi * ( 1 + 5**0.5 ) * i
+    u = np.stack( [ np.sqrt( 1 - z * z ) * np.cos( p ),
+                    np.sqrt( 1 - z * z ) * np.sin( p ), z ], axis = 1 )
+    c11, c12, c44 = ( 1e9 * c[k] for k in ( 'C11', 'C12', 'C44' ) )
+    G = ( c12 + c44 ) * u[:,:,None] * u[:,None,:] + c44 * np.eye( 3 )[None]
+    G[:,np.arange( 3 ),np.arange( 3 )] += ( c11 - c12 - 2 * c44 ) * u**2
+    v = np.sqrt( np.linalg.eigvalsh( G ) / ( 1e3 * rho ) )
+    vm = ( 3 / np.mean( np.sum( v**-3, axis = 1 ) ) )**( 1 / 3 )
+    return float( 1.054571817e-34 * vm / 1.380649e-23
+                  * ( 6 * np.pi**2 * 6 / ( 1e-10 * a )**3 )**( 1 / 3 ) )
+
+def calc_elastic( key ):
+    # Elastic constants (GPa) and density (g/cm3) of a calculation, from its
+    # acoustic slopes. 'scaled': those of the Materials Project with the
+    # energies below 20 meV scaled (constants by the square of the factor).
+    ph = phonopy_obj( 'mp' if key == 'scaled' else key )
+    m = ph.primitive.masses.sum() * 1.66053907e-24
+    rho = m / ( abs( np.linalg.det( ph.primitive.cell ) ) * 1e-24 )
+    c = elastic( ph )
+    if key == 'scaled':
+        c = { k : v * produce.scale()**2 for k, v in c.items() }
+    return c, rho
+
+SND_REF = 'Hallberg and Hanson 1970, 20 C'
+
+def sound_numbers( quiet = False ):
+    # Sound velocities and Debye temperatures of the elastic constants: the
+    # measured ones and those of the calculations. Returns {label: (c,
+    # velocities, Debye temperature)}.
+    out = { SND_REF : ( hallberg, rho_elastic ),
+            'Hallberg and Hanson 1970, 4 K' : ( hallberg0, rho_elastic ),
+            'Beg and Shapiro 1976, 20 C' : ( beg_elastic(), rho_elastic ),
+            **{ lbl : calc_elastic( key ) for key, lbl in calcs } }
+    res = {}
+    ref = velocities( hallberg, rho_elastic )
+    for lbl, ( c, rho ) in out.items():
+        v = velocities( c, rho )
+        res[lbl] = ( c, v, debye_elastic( c, rho ) )
+        if quiet:
+            continue
+        print( f'{lbl}: ' + ', '.join( f'{k} {x:.1f}' for k, x in c.items()
+                                       if k in ( 'C11', 'C12', 'C44' ) )
+               + f' GPa, rho {rho:.3f} g/cm3, Debye temperature'
+               f' {res[lbl][2]:.0f} K, sound velocities / Hallberg 20 C: '
+               + ', '.join( f'{p} {b} {x / y:.2f}' for ( p, b, _ ), x, y
+                            in zip( sound_waves, v, ref, strict = True ) ) )
+    return res
 
 def main():
     plt = plots.plt()
@@ -705,6 +1111,9 @@ def main():
     summary()
     taper_check()
     elastic_check()
+    plot_dispersion( plt )
+    dispersion_numbers()
+    sound_numbers()
 
 if __name__ == '__main__':
     main()

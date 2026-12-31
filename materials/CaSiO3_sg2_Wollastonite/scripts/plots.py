@@ -40,6 +40,7 @@ from produce import (
     fn,
     ohashi,
     phonopy_results,
+    read_table,
     sites,
     softening,
     thermo_cp,
@@ -69,6 +70,54 @@ hesse_uij = {
             ( .0107, .0095, .0076, .0029, .0015, -.0018 ),
             ( .0124, .0097, .0074, -.0036, .0003, .0021 ),
             ( .0158, .0063, .0143, .0002, .0031, -.0006 ) ) }
+
+# Molar mass of CaSiO3 (g/mol), as printed in Table 13 of Krupka et al.
+# 1985, for the specific heats of their Table 7.
+molar_mass = 116.164
+# Temperature ranges (K) of the comparison with the measured points.
+RANGES = ( ( 5, 15 ), ( 15, 30 ), ( 30, 60 ), ( 60, 100 ), ( 100, 200 ),
+           ( 200, 300 ), ( 300, 390 ) )
+
+def krupka_measured():
+    # Temperatures (K) and Cp (J/(K mol CaSiO3)) of the measured points of
+    # Krupka et al. 1985, Table 7 (not corrected for impurities), sorted.
+    rows = sorted( ( float( r['T_K'] ), float( r['cp_J_per_g_K'] ) )
+                   for r in read_table( 'krupka1985_table7.csv' ) )
+    return ( np.array( [ t for t, _ in rows ] ),
+             molar_mass * np.array( [ c for _, c in rows ] ) )
+
+def cp_ranges( f ):
+    # Mean, lowest and highest Cv/Cp - 1 of a data file against the measured
+    # points in each of RANGES, and the number of points.
+    T, cp = krupka_measured()
+    r = 5 * compare.cv_file( f, T ) / cp - 1
+    return [ ( r[m].mean(), r[m].min(), r[m].max(), int( m.sum() ) )
+             for m in compare.in_ranges( T, RANGES ) ]
+
+def theta0_measured():
+    # Debye temperatures of Cp/T^3 of the measured points from 9.6 to 15.1 K
+    # (below, the points scatter by more than their 5% uncertainty at 5 K).
+    T, cp = krupka_measured()
+    m = ( T > 9.5 ) & ( T < 15.1 )
+    return compare.debye_from_t3( cp[m] / T[m]**3, 5 )
+
+def theta0_file( f ):
+    # Debye temperature at 0 K of a data file, from its Cv at 1 K.
+    return float( compare.debye_from_t3( compare.cv_file( f, [ 1.0 ] )[0]
+                                         * 5, 5 ) )
+
+def ohashi_u():
+    # Isotropic U = B/(8 pi^2) (Aa^2) per element of the sites of the two
+    # wollastonites of Ohashi and Finger 1978, Table 5: { sample : { element
+    # : [ U ] } }, samples Mn-WO and Fe-WO.
+    out = {}
+    for r in read_table( 'ohashi1978_table5.csv' ):
+        el = ( 'Ca' if r['site'].startswith( 'M' ) else
+               'Si' if r['site'].startswith( 'Si' ) else 'O' )
+        for k, smp in ( ( 'mn_B', 'Mn-WO' ), ( 'fe_B', 'Fe-WO' ) ):
+            out.setdefault( smp, {} ).setdefault( el, [] ).append(
+                float( r[k] ) / ( 8 * np.pi**2 ) )
+    return out
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
@@ -250,6 +299,11 @@ def plot_msd( plt ):
     for ax, e in zip( axs, elements(), strict = True ):
         ax.plot( [ 293 ] * len( hu[e] ), hu[e], 'r^', ms = 3,
                  label = 'Ueq of the sites, wollastonite-2M\n(Hesse 1984)' )
+        for ( smp, us ), mk in zip( ohashi_u().items(), ( 'bv', 'gv' ),
+                                    strict = True ):
+            ax.plot( [ 297 ], [ np.mean( us[e] ) ], mk, ms = 4, mfc = 'none',
+                     label = f'mean U of the sites, {smp}\n(Ohashi and'
+                     ' Finger 1978)' )
         ax.plot( [ 293 ], [ ph['elements'][e]['msd'] ], 'ks', ms = 4,
                  label = 'mp-4429 (phonopy)' )
         ax.set_title( e, loc = 'left' )
@@ -264,6 +318,15 @@ def plot_msd( plt ):
         print( f'{lbl}: msd at 293.15K ' + ', '.join(
             f'{e} {m[e]:.4f} ({m[e] / np.mean( hu[e] ) - 1:+.1%} to Hesse)'
             for e in elements() ) )
+    for smp, us in ohashi_u().items():
+        print( f'Ohashi and Finger 1978, {smp}, mean U: ' + ', '.join(
+            f'{e} {np.mean( us[e] ):.5f} ({min( us[e] ):.5f}-'
+            f'{max( us[e] ):.5f})' for e in elements() ) )
+        for lbl, f in files()[:2]:
+            m = msd_at( f, 293.15 )
+            print( f'  {lbl}: ' + ', '.join(
+                f'{e} {m[e] / np.mean( us[e] ) - 1:+.1%}'
+                for e in elements() ) )
     print( 'Hesse 1984, mean Ueq: ' + ', '.join(
         f'{e} {np.mean( hu[e] ):.4f} ({min( hu[e] ):.4f}-'
         f'{max( hu[e] ):.4f})' for e in elements() ) )
@@ -298,6 +361,10 @@ def q( text ):
     # A text as a TOML string (on one line).
     return json.dumps( text, ensure_ascii = False )
 
+def sgn( x ):
+    # A relative difference as a signed percentage with one decimal.
+    return f'{100 * x:+.1f}%'
+
 def rel( x, y ):
     # x against y, as a signed percentage.
     v = round( 100 * ( x / y - 1 ) )
@@ -322,6 +389,10 @@ def validation():
     mid = ( T >= 50 ) & ( T <= 1000 )
     hu = { e : np.mean( v ) for e, v in hesse_ueq().items() }
     m = msd_at( f, 293 )
+    cr = cp_ranges( f )
+    th0 = theta0_measured()
+    ou = { smp : { e : np.mean( v ) for e, v in us.items() }
+           for smp, us in ohashi_u().items() }
     cp_comment = (
         'Krupka et al. 1985 (adiabatic calorimetry on wollastonite from'
         ' Willsboro, New York, smoothed values). The harmonic Cv of'
@@ -331,7 +402,16 @@ def validation():
         ' the measurements. At higher temperatures Cp exceeds the harmonic'
         ' Cv by thermal expansion and anharmonicity (by'
         f' {pct( c[at[1000]] )} at 1000 K against Robie and Hemingway 1995),'
-        ' so the entropy tests the phonons there.' )
+        ' so the entropy tests the phonons there. Against the measured'
+        ' points of Krupka et al. (Table 7, not corrected for the'
+        ' impurities, which the smoothed values are, by up to 0.25%), the'
+        f' mean Cv/Cp-1 of {fn} is ' + ', '.join(
+            f'{sgn( r[0] )} from {lo} to {hi} K' for ( lo, hi ), r in
+            zip( RANGES, cr, strict = True ) ) + '. Cp/T^3 of the'
+        ' measured points from 9.6 to 15.1 K gives Debye temperatures of'
+        f' {th0.min():.0f} to {th0.max():.0f} K, while the curves of {fn}'
+        f' have {theta0_file( f ):.0f} K at 0 K: their lowest acoustic'
+        ' modes are too soft.' )
     s_comment = (
         'Krupka et al. 1985 up to 380 K, and Robie and Hemingway 1995 (an'
         ' evaluation of calorimetric data) from 400 to 1300 K. The entropy'
@@ -347,7 +427,15 @@ def validation():
     msd_comment = { e : (
         f'{hesse} {e} averaged over its sites ({len( hesse_uij[e] )}, all'
         f' of the same multiplicity): {hu[e]:.4f} Aa^2. {fn} gives'
-        f' {m[e]:.4f} Aa^2 at 293 K ({rel( m[e], hu[e] )}).' )
+        f' {m[e]:.4f} Aa^2 at 293 K ({rel( m[e], hu[e] )}). Ohashi and'
+        ' Finger 1978 refined isotropic B of two natural crystals of'
+        ' wollastonite-1A (X-ray, temperature not stated, taken as room'
+        ' temperature): mean U of the sites of'
+        f' {e} {ou["Mn-WO"][e]:.4f} Aa^2 (Mn-WO, {fn}'
+        f' {rel( m[e], ou["Mn-WO"][e] )}) and {ou["Fe-WO"][e]:.4f} Aa^2'
+        f' (Fe-WO, {rel( m[e], ou["Fe-WO"][e] )}). The two crystals differ'
+        ' by 20 to 25% for all elements, more than their composition'
+        ' explains.' )
         for e in elements() }
     plots_msd = ''.join( f'''\
 [[plot]]
@@ -361,6 +449,17 @@ xmax = 1400
 [[plot.data]]
 literature = "hesse1984_casio3_{e.lower()}"
 element = "{e}"
+
+[[plot.data]]
+literature = "ohashi1978_casio3_mnwo_{e.lower()}"
+element = "{e}"
+note = "wollastonite-1A, Mn-WO"
+
+[[plot.data]]
+literature = "ohashi1978_casio3_fewo_{e.lower()}"
+element = "{e}"
+note = "wollastonite-1A, Fe-WO"
+extra = true
 
 ''' for e in elements() )
     return f'''\
@@ -381,6 +480,13 @@ xmax = 400
 literature = "krupka1985_casio3"
 divide_by = 5
 gamma = [0, 0]
+
+[[plot.data]]
+literature = "krupka1985_casio3_measured"
+divide_by = 5
+gamma = [0, 0]
+note = "measured points"
+extra = true
 
 [[plot]]
 kind = "entropy"
@@ -432,6 +538,42 @@ def datalib():
         'krupka1985_casio3_entropy', kref, 'Entropy' + korigin, 'entropy',
         [ { 'temperatures_K' : [ r[0] for r in low ],
             's_J_per_K_mol' : [ r[2] for r in low ] } ] )
+    Tm, cpm = krupka_measured()
+    compare.export_literature(
+        'krupka1985_casio3_measured', kref, 'Heat capacity Cp of'
+        ' wollastonite (CaSiO3, from Willsboro, New York) per mol of CaSiO3,'
+        f' the {len( Tm )} measured points of Table 7 of the publication'
+        f' (adiabatic calorimetry, {Tm[0]:g} to {Tm[-1]:g} K), printed as'
+        f' specific heats in J/(g K) and multiplied here by {molar_mass}'
+        ' g/mol (Table 13). Not corrected for the impurities of the natural'
+        ' sample (the smoothed values of Table 13 are, by up to 0.25%).'
+        ' Uncertainty 5% at 5 K, 1% at 15 K and 0.15% from 25 to 380 K'
+        ' (p. 251).', 'heat_capacity',
+        [ { 'temperatures_K' : [ float( t ) for t in Tm ],
+            'cp_J_per_K_mol' : [ round( float( c ), 5 ) for c in cpm ] } ] )
+    oref = { 'authors' : [ 'Y.Ohashi', 'L.W.Finger' ], 'title' : 'The role'
+             ' of octahedral cations in pyroxenoid crystal chemistry. I.'
+             ' Bustamite, wollastonite, and the pectolite-schizolite-serandite'
+             ' series', 'publication' : 'American Mineralogist 63 (1978)'
+             ' 274-288', 'year' : 1978,
+             'url' : 'http://www.minsocam.org/ammin/AM63/AM63_274.pdf' }
+    for smp, us in ohashi_u().items():
+        what = ( 'Broken Hill, octahedral Ca0.961Mn0.034Fe0.005'
+                 if smp == 'Mn-WO' else
+                 'Scawt Hill, octahedral Ca0.949Mn0.005Fe0.036Mg0.010' )
+        for e, u in us.items():
+            compare.export_literature(
+                f'ohashi1978_casio3_{smp[:2].lower()}wo_{e.lower()}', oref,
+                f'Mean squared displacement U = B/(8 pi^2) of {e} in natural'
+                f' triclinic wollastonite (sample {smp}, {what}), averaged'
+                f' over its {len( u )} sites, from the isotropic B of the'
+                ' X-ray refinement on a single crystal in Table 5 of the'
+                ' publication (Mo Kalpha, temperature not stated, taken as'
+                ' 293 K). Errors of B printed once for all samples: 0.01 to'
+                ' 0.03 Aa^2 for Ca, 0.01 to 0.02 for Si and 0.04 to 0.07 for'
+                ' O.', 'msd',
+                [ { 'temperatures_K' : [ 293.0 ],
+                    'msd_AA2' : [ round( float( np.mean( u ) ), 5 ) ] } ] )
     rref = { 'authors' : [ 'R.A.Robie', 'B.S.Hemingway' ], 'title' :
              'Thermodynamic properties of minerals and related substances at'
              ' 298.15 K and 1 bar (10^5 pascals) pressure and at higher'
@@ -467,6 +609,17 @@ def summary():
         info = NC.createInfo( f'{f};temp=293.15K' )
         print( f'{lbl}: density {info.density:.4f} g/cm3' )
     d = phonopy_results()
+    for lbl, f in files()[:2]:
+        print( f'{lbl}: Cv/Cp-1 against the points of Table 7: ' + ', '.join(
+            f'{lo}-{hi}K {sgn( a )} ({sgn( b )} to {sgn( c )}, {n})'
+            for ( lo, hi ), ( a, b, c, n ) in zip( RANGES, cp_ranges( f ),
+                                                   strict = True ) )
+            + f', theta0 {theta0_file( f ):.0f} K' )
+    print( 'Debye temperatures of Cp/T^3, 9.6 to 15.1 K: ' + ', '.join(
+        f'{x:.0f}' for x in theta0_measured() ) )
+    T, cp = krupka_measured()
+    print( f'S(298.15K) of the points of Table 7: '
+           f'{compare.entropy_of_cp( T, cp )( 298.15 ):.2f} J/(K mol)' )
     print( f'mp-4429: mesh {d["mesh"]}, {d["n_imaginary"]} imaginary '
            f'frequencies (lowest {d["min_frequency_THz"]:.3f} THz)' )
     p = d['phonondb_mp-5733']

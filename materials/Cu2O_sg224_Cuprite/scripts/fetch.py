@@ -35,6 +35,9 @@ from ncdataprep import fetch
 hu = ( '10.1021/ja01154a017', 'J.-H. Hu and H. L. Johnston, J. Am. Chem.'
        ' Soc. 73 (1951) 4550' )
 
+beg = ( '10.1103/PhysRevB.13.1728', 'M. M. Beg and S. M. Shapiro, Phys.'
+        ' Rev. B 13 (1976) 1728' )
+
 TABLES = {
     'hu1951_table1.csv' : ( *hu, '''\
 # J.-H. Hu and H. L. Johnston, J. Am. Chem. Soc. 73 (1951) 4550, Table I
@@ -128,6 +131,166 @@ T_K,Cp,S,H_H0,H_H0_T,F_H0_T
 275,14.756,21.225,2693.1,9.7931,11.432
 298.16,15.210,22.436,3040.3,10.197,12.239
 300,15.242,22.530,3068.3,10.228,12.302
+''' ),
+    'beg1976_tableI.csv' : ( *beg, '''\
+# M. M. Beg and S. M. Shapiro, Phys. Rev. B 13 (1976) 1728, Table I (pp.
+# 1730-1731): mean phonon energies omega (meV) by inelastic neutron
+# scattering on a single crystal at 20 C (two slightly misoriented grains),
+# with their errors, along [00z] (zeta = aq/2pi), [zz0] (zeta = aq/2pi/sqrt2)
+# and [zzz] (zeta = aq/2pi/sqrt3), in the order printed. Two blocks are
+# headed "Sigma3 from Gamma15" (the second marked here). The rows of [00z]TA
+# at zeta 0.20 to 0.50 repeat those of [00z]LA (a misprint: c44 of Table III
+# gives 2.9 meV at zeta 0.20), so only its first row is used. [zzz]TA is
+# printed "from Gamma25", the acoustic modes come from Gamma15. Energies
+# above about 25 meV near the zone boundary are uncertain (p. 1731).
+direction,symmetry_label,zeta,omega (meV),omega_sd,unsure
+[00z]TA,Delta5 from Gamma15,0.136,2.0,0.1,0
+[00z]TA,Delta5 from Gamma15,0.20,8.5,0.1,0
+[00z]TA,Delta5 from Gamma15,0.340,11.7,0.1,0
+[00z]TA,Delta5 from Gamma15,0.475,13.0,0.1,0
+[00z]TA,Delta5 from Gamma15,0.50,13.3,0.1,0
+[00z]LA,Delta1 from Gamma15,0.136,6.2,0.1,0
+[00z]LA,Delta1 from Gamma15,0.20,8.5,0.1,0
+[00z]LA,Delta1 from Gamma15,0.340,11.7,0.1,0
+[00z]LA,Delta1 from Gamma15,0.475,13.0,0.1,0
+[00z]LA,Delta1 from Gamma15,0.50,13.3,0.1,0
+[00z]O,Delta5 from Gamma25,0.0,10.8,0.2,0
+[00z]O,Delta5 from Gamma25,0.068,10.6,0.2,0
+[00z]O,Delta5 from Gamma25,0.20,10.7,0.2,0
+[00z]O,Delta5 from Gamma25,0.272,10.8,0.2,0
+[00z]O,Delta5 from Gamma25,0.340,10.7,0.2,0
+[00z]O,Delta5 from Gamma25,0.410,11.1,0.3,0
+[00z]O,Delta5 from Gamma25,0.475,11.2,0.2,0
+[00z]O,Delta2' from Gamma12',0.0,13.0,0.4,0
+[00z]O,Delta2' from Gamma12',0.068,12.9,0.2,0
+[00z]O,Delta2' from Gamma12',0.20,12.8,0.2,0
+[00z]O,Delta2' from Gamma12',0.340,12.8,0.2,0
+[00z]O,Delta2' from Gamma12',0.475,12.8,0.2,0
+[00z]O,Delta2' from Gamma12',0.50,13.3,0.1,0
+[00z]O,Delta5 from Gamma15,0.0,18.0,0.1,0
+[00z]O,Delta5 from Gamma15,0.068,17.9,0.3,0
+[00z]O,Delta5 from Gamma15,0.136,18.0,0.1,0
+[00z]O,Delta5 from Gamma15,0.20,17.5,0.5,0
+[00z]O,Delta5 from Gamma15,0.272,17.5,0.5,0
+[00z]O,Delta5 from Gamma15,0.340,17.5,0.5,0
+[00z]O,Delta5 from Gamma15,0.475,18.0,1.0,0
+[00z]O,Delta1 from Gamma15,0.0,18.0,0.1,0
+[00z]O,Delta1 from Gamma15,0.20,20.0,0.2,0
+[00z]O,Delta1 from Gamma15,0.340,23.3,0.5,0
+[00z]O,Delta1 from Gamma15,0.475,26.6,0.8,0
+[zz0]TA,Sigma4 from Gamma15,0.096,1.6,0.1,0
+[zz0]TA,Sigma4 from Gamma15,0.192,3.1,0.1,0
+[zz0]TA,Sigma4 from Gamma15,0.240,3.9,0.1,0
+[zz0]TA,Sigma3 from Gamma15,0.096,2.0,0.1,0
+[zz0]TA,Sigma3 from Gamma15,0.144,2.9,0.1,0
+[zz0]TA,Sigma3 from Gamma15,0.192,3.9,0.1,0
+[zz0]TA,Sigma3 from Gamma15,0.240,4.9,0.1,0
+[zz0]TA,Sigma3 from Gamma15,0.288,6.0,0.1,0
+[zz0]TA,Sigma3 from Gamma15,0.408,6.5,0.1,0
+[zz0]TA,Sigma3 from Gamma15,0.432,6.7,0.1,0
+[zz0]TA,Sigma3 from Gamma15,0.480,6.4,0.1,0
+[zz0]TA,Sigma3 from Gamma15,0.50,6.3,0.1,0
+[zz0]LA,Sigma1 from Gamma15,0.096,6.0,0.2,0
+[zz0]LA,Sigma1 from Gamma15,0.144,9.0,0.1,0
+[zz0]LA,Sigma1 from Gamma15,0.192,10.2,0.1,0
+[zz0]LA,Sigma1 from Gamma15,0.240,11.1,0.1,0
+[zz0]LA,Sigma1 from Gamma15,0.360,12.2,0.1,0
+[zz0]LA,Sigma1 from Gamma15,0.384,12.0,0.1,0
+[zz0]LA,Sigma1 from Gamma15,0.480,12.2,0.2,0
+[zz0]O,Sigma1;Sigma4 from Gamma25,0.0,10.8,0.2,0
+[zz0]O,Sigma1;Sigma4 from Gamma25,0.048,11.0,0.2,0
+[zz0]O,Sigma1;Sigma4 from Gamma25,0.144,11.0,0.2,0
+[zz0]O,Sigma1;Sigma4 from Gamma25,0.240,11.0,0.1,0
+[zz0]O,Sigma1;Sigma4 from Gamma25,0.384,12.0,0.1,0
+[zz0]O,Sigma1;Sigma4 from Gamma25,0.480,12.4,0.1,0
+[zz0]O,Sigma3 from Gamma12',0.0,13.0,0.4,0
+[zz0]O,Sigma3 from Gamma12',0.048,13.4,0.1,0
+[zz0]O,Sigma3 from Gamma12',0.192,13.3,0.1,0
+[zz0]O,Sigma3 from Gamma12',0.336,13.2,0.1,0
+[zz0]O,Sigma3 from Gamma12',0.408,13.0,0.1,0
+[zz0]O,Sigma3 from Gamma12',0.480,12.4,0.1,0
+[zz0]O,Sigma3 from Gamma15,0.0,18.0,0.1,0
+[zz0]O,Sigma3 from Gamma15,0.048,17.4,0.1,0
+[zz0]O,Sigma3 from Gamma15,0.120,17.0,0.5,0
+[zz0]O,Sigma3 from Gamma15,0.144,17.0,0.5,0
+[zz0]O,Sigma3 from Gamma15,0.240,18.5,0.1,0
+[zz0]O,Sigma3 from Gamma15,0.288,19.2,0.2,0
+[zz0]O,Sigma3 from Gamma15,0.432,20.5,0.5,0
+[zz0]O,Sigma3 from Gamma15,0.480,19.5,0.5,0
+[zz0]O,Sigma3 from Gamma15 (second block),0.0,18.0,0.1,0
+[zz0]O,Sigma3 from Gamma15 (second block),0.144,19.5,0.2,0
+[zz0]O,Sigma3 from Gamma15 (second block),0.192,19.5,0.3,0
+[zz0]O,Sigma3 from Gamma15 (second block),0.240,21.2,0.2,0
+[zz0]O,Sigma3 from Gamma15 (second block),0.336,25.5,0.2,0
+[zz0]O,Sigma3 from Gamma15 (second block),0.384,27.2,1.0,0
+[zz0]O,Sigma3 from Gamma15 (second block),0.50,28.0,0.1,0
+[zzz]TA,Lambda3 from Gamma25,0.117,2.5,0.1,0
+[zzz]TA,Lambda3 from Gamma25,0.196,4.3,0.1,0
+[zzz]TA,Lambda3 from Gamma25,0.294,6.8,0.3,0
+[zzz]TA,Lambda3 from Gamma25,0.352,7.5,0.3,0
+[zzz]TA,Lambda3 from Gamma25,0.392,8.6,0.1,0
+[zzz]TA,Lambda3 from Gamma25,0.431,9.0,0.3,0
+[zzz]TA,Lambda3 from Gamma25,0.489,9.0,0.1,0
+[zzz]TA,Lambda3 from Gamma25,0.497,9.6,0.4,0
+[zzz]TA,Lambda3 from Gamma25,0.50,8.8,0.2,0
+[zzz]LA,Lambda1 from Gamma15,0.078,6.3,0.1,0
+[zzz]LA,Lambda1 from Gamma15,0.117,8.8,0.1,0
+[zzz]LA,Lambda1 from Gamma15,0.157,10.1,0.1,0
+[zzz]LA,Lambda1 from Gamma15,0.235,11.8,0.3,0
+[zzz]LA,Lambda1 from Gamma15,0.274,12.3,0.2,0
+[zzz]LA,Lambda1 from Gamma15,0.313,11.3,0.3,0
+[zzz]LA,Lambda1 from Gamma15,0.352,10.9,0.1,0
+[zzz]LA,Lambda1 from Gamma15,0.392,9.5,0.2,0
+[zzz]O,Lambda1;Lambda3 from Gamma25,0.0,10.8,0.2,0
+[zzz]O,Lambda1;Lambda3 from Gamma25,0.039,11.0,0.1,0
+[zzz]O,Lambda1;Lambda3 from Gamma25,0.157,11.2,0.1,0
+[zzz]O,Lambda1;Lambda3 from Gamma25,0.235,11.8,0.3,0
+[zzz]O,Lambda1;Lambda3 from Gamma25,0.274,12.3,0.2,0
+[zzz]O,Lambda1;Lambda3 from Gamma25,0.392,11.3,0.2,0
+[zzz]O,Lambda1;Lambda3 from Gamma25,0.431,10.8,0.3,0
+[zzz]O,Lambda1;Lambda3 from Gamma25,0.450,10.8,0.2,0
+[zzz]O,Lambda1;Lambda3 from Gamma25,0.489,10.6,0.2,0
+[zzz]O,Lambda1;Lambda3 from Gamma25,0.497,10.8,0.2,0
+[zzz]O,Lambda3 from Gamma12',0.0,13.0,0.4,0
+[zzz]O,Lambda3 from Gamma12',0.039,13.4,0.1,0
+[zzz]O,Lambda3 from Gamma12',0.157,13.2,0.1,0
+[zzz]O,Lambda3 from Gamma12',0.274,15.7,0.3,0
+[zzz]O,Lambda3 from Gamma12',0.352,16.0,0.2,0
+[zzz]O,Lambda3 from Gamma12',0.392,15.8,0.2,0
+[zzz]O,Lambda3 from Gamma12',0.431,16.2,0.1,0
+[zzz]O,Lambda3 from Gamma12',0.450,16.2,0.1,0
+[zzz]O,Lambda3 from Gamma12',0.489,16.1,0.1,0
+[zzz]O,Lambda3 from Gamma12',0.497,16.3,0.1,0
+[zzz]O,Lambda3 from Gamma15,0.0,18.0,0.1,0
+[zzz]O,Lambda3 from Gamma15,0.039,18.0,0.3,0
+[zzz]O,Lambda3 from Gamma15,0.078,18.3,0.1,0
+[zzz]O,Lambda3 from Gamma15,0.117,18.2,0.5,0
+[zzz]O,Lambda3 from Gamma15,0.176,17.0,1.0,0
+[zzz]O,Lambda3 from Gamma15,0.235,18.0,0.2,0
+[zzz]O,Lambda3 from Gamma15,0.274,17.6,0.3,0
+[zzz]O,Lambda3 from Gamma15,0.352,18.2,0.1,0
+[zzz]O,Lambda3 from Gamma15,0.392,17.5,0.2,0
+[zzz]O,Lambda3 from Gamma15,0.431,16.2,0.2,0
+[zzz]O,Lambda1 from Gamma15,0.078,18.3,0.1,0
+[zzz]O,Lambda1 from Gamma15,0.117,19.0,0.4,0
+[zzz]O,Lambda1 from Gamma15,0.176,19.7,0.4,0
+[zzz]O,Lambda1 from Gamma15,0.196,19.3,0.5,0
+[zzz]O,Lambda1 from Gamma15,0.235,20.5,0.6,0
+[zzz]O,Lambda1 from Gamma15,0.274,20.8,0.5,0
+[zzz]O,Lambda1 from Gamma15,0.392,23.5,0.5,0
+[zzz]O,Lambda1 from Gamma15,0.470,25.0,1.0,0
+''' ),
+    'beg1976_tableIII.csv' : ( *beg, '''\
+# M. M. Beg and S. M. Shapiro, Phys. Rev. B 13 (1976) 1728, Table III (p.
+# 1733): elastic constants of Cu2O at 20 C (1e11 dyn/cm2), density 6.07
+# g/cm3. II: from the acoustic slopes, c11, c12 and c44 fitted. III: the
+# same with c44 fixed (its error printed in parentheses). IV: by pulse echo
+# (their Ref. 21, Hallberg and Hanson 1970).
+constant,II,II_sd,III,III_sd,IV pulse-echo,IV_sd,unsure
+c11,12.61,0.12,12.61,0.12,11.65,0.50,0
+c12,10.86,1.14,10.53,1.17,10.0,0.4,0
+c44,1.36,0.04,1.30,0.04,1.21,0.03,0
+c11-c12,1.75,0.05,2.08,0.28,,,0
 ''' ) }
 
 def tables( p ):

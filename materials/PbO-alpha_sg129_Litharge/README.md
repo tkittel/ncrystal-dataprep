@@ -30,6 +30,12 @@
   1 to 2% above (too soft).
 - **Header**: the structure source is now called an X-ray powder
   refinement (was "single crystal X-ray").
+- **Neutron displacements from 2 to 300K** (Boher et al. 1985, Table II):
+  at 300K phonondb gives -2% (Pb) and -10% (O) from the measured Ueq,
+  NCrystal 4.4.6 +30% and +19%. At 2 to 77K the measured values are 2 to
+  5 times the zero-point motion of both curves and rise little with
+  temperature (low temperature phase, see Dynamics): they decide
+  nothing, so the proposal stands.
 
 ## Review of the existing file
 
@@ -66,8 +72,9 @@ reference.
 Review findings, checked: the msd of Pb in NCrystal 4.4.6 (0.0236 Aa^2) is
 1.37 times the phonopy value of phonondb (0.0172) and 1.27 times the
 neutron Ueq of Boher et al. (0.0185). The isotropic B of the X-ray
-refinements (Uiso Pb 0.0152, O 0.0101 in the CIF) were fixed, not refined
-(Boher et al., p. 345), so they are not compared.
+refinements (Uiso Pb 0.0152, O 0.0101 in the CIF, swapped against the
+paper) were fixed, not refined (Boher et al., p. 345), so they are not
+compared.
 
 ## Sources
 
@@ -75,8 +82,13 @@ refinements (Uiso Pb 0.0152, O 0.0101 in the CIF) were fixed, not refined
   W. Hewat, J. Solid State Chem. 57, 343 (1985), read. Structure from
   9012701 (X-ray powder, 295K, Table I). Displacements: neutron powder
   (300K, COD 9012697) Ueq Pb 0.0185, O 0.0236 Aa^2 (Pb nearly isotropic, O
-  U33 0.0342 against U11 0.0184). Table II (p. 346) also has the neutron
-  B at 2, 30 and 77K, not yet used. The X-ray B were fixed (p. 345).
+  U33 0.0342 against U11 0.0184). Tableau II (p. 346): neutron cells and
+  B11 (= B22) and B33 of Pb and O at 2, 30, 77 and 300K with errors, and
+  Tableau I (p. 345): X-ray cells from 77.6 to 723K, both in
+  `input/boher1985_table*.csv`, written by `scripts/fetch.py`. The X-ray
+  B were fixed (p. 345). COD 9012701 and 9012700 swap them: Tableau I
+  prints B 1.2 for O and 0.8 Aa^2 for Pb at 295K, the CIF files give Uiso
+  0.0152 (B 1.2) to Pb and 0.0101 (B 0.8) to O.
 - E. G. King, J. Am. Chem. Soc. 80 (1958) 2400: Table I (Cp of red PbO,
   29 points from 53.40 to 296.27K, cal/(K mol PbO), defined calorie 4.1840
   J, p. 2400) and Table II (entropies, p. 2401), in
@@ -142,6 +154,46 @@ temperature. The entropy implies phonon energies that fall by 12% from
 anharmonicity, which no harmonic curve can follow. The proposed file has
 the phonondb curves unscaled.
 
+### Displacements from 2 to 300K
+
+Boher et al. 1985 refined anisotropic B of Pb and O from neutron powder
+diffraction (ILL D1A) at 2, 30, 77 and 300K (Tableau II, Cmma with B11 =
+B22, Ueq here as (2 U11 + U33)/3 with U = B/(8 pi^2), its error from
+those of B11 and B33). msd of the curves (Aa^2, `boher_numbers` in
+`scripts/plots.py`):
+
+| T | Pb measured | Pb NCrystal 4.4.6 | Pb phonondb | O measured | O NCrystal 4.4.6 | O phonondb |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2K | 0.0071(5) | 0.0015 | 0.0014 | 0.0126(8) | 0.0042 | 0.0040 |
+| 30K | 0.0063(6) | 0.0029 | 0.0023 | 0.0107(11) | 0.0057 | 0.0049 |
+| 77K | 0.0088(4) | 0.0064 | 0.0049 | 0.0137(6) | 0.0092 | 0.0074 |
+| 300K | 0.0185(4) | 0.0241 | 0.0182 | 0.0236(6) | 0.0282 | 0.0213 |
+| rise 77 to 300K | 0.0097 | 0.0177 | 0.0133 | 0.0100 | 0.0190 | 0.0139 |
+| rise 2 to 77K | 0.0017 | 0.0049 | 0.0035 | 0.0011 | 0.0050 | 0.0034 |
+
+At 2K the measured values are 5 (Pb) and 3 (O) times the zero-point
+motion of both curves, which differ by less than 10% there. Below about
+208K alpha-PbO is slightly orthorhombic and incommensurately modulated
+(Moreau et al. 1989), and the refinements show it: U33/U11 of Pb falls
+from 0.96 at 300K to 0.33 at 2K, the "blocking" of the vibrations normal
+to the layers that Boher et al. describe (p. 349). The low temperature
+values thus hold static or modulation displacements and systematic
+errors, not thermal motion alone, and do not test the zero-point motion
+or the low energy modes. Only the 300K values, in the tetragonal phase,
+are a test: phonondb is within 1 standard error for Pb and 10% (4 errors)
+below for O, the curves of NCrystal 4.4.6 30% and 19% above. The rise
+from 77 to 300K, if the static part stayed the same, favours phonondb
+too (37 and 39% above the measured rise, NCrystal 4.4.6 82 and 90%).
+
+Cells: the neutron cells (tetragonal a from the mean of a and b of Cmma
+over sqrt 2) are 0.08% longer in a and c than the X-ray cell of the file
+at 300K (3.9777 and 5.0259 against 3.9744 and 5.0219 Aa). At 2K they are
+3.9673 and 4.9924 Aa (-0.18%, -0.59%). The X-ray cells (Tableau I) rise
+to 4.0039 and 5.0712 Aa at 723K (+0.74%, +0.98%). a hardly changes from
+77.6 to 182K (3.9645, 3.9634 Aa). The file keeps the X-ray cell at 295K:
+both refinements are of the same sample, and the X-ray one gives the
+positions (the neutron one is in Cmma).
+
 ### Heat capacity from 53 to 296K
 
 King 1958 measured Cp of red PbO by adiabatic calorimetry (29 points,
@@ -184,8 +236,8 @@ Delivered to ncrystal-datalib (`results/datalib/`, written by
 exceeds Cv of both candidates by more than they differ) and entropy (to
 762K) against NIST-JANAF O-005 and King 1958 (Cp from 53K, entropy at
 298.15K), of the msd (Ueq) and uij of Pb and O
-against the neutron refinement of Boher et al. 1985 at 300K (COD 9012697,
-no uncertainties in the CIF), and of
+against the neutron refinements of Boher et al. 1985 at 2, 30, 77 and
+300K (Tableau II, with errors), and of
 the phonon spectra, with the phonondb variant as an extra data file, and
 the summary of `results/summary.md`. No heat capacities below 51K and no
 measured phonon spectra are in `input/`, so they are not shown.
@@ -195,8 +247,9 @@ measured phonon spectra are in `input/`, so they are not shown.
 - Decision: replace the VDOS curves by those of phonondb at NIMS
   (`output/PbO-alpha_sg129_Litharge_phonondb.ncmat`, question in
   `open.json`).
-- The neutron B of Boher et al. 1985 at 2, 30 and 77K (Table II, p. 346)
-  are not yet transcribed: a test of the curves at low temperature.
+- The neutron B of Boher et al. 1985 at 2 to 77K are far above the
+  zero-point motion of all curves (low temperature phase): no measured
+  displacements test the curves below room temperature.
 - No measured heat capacity of red PbO below 51K, where the curves hold
   most of their excess entropy.
 

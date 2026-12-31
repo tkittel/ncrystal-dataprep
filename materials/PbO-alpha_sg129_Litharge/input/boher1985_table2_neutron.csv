@@ -1,0 +1,24 @@
+# P. Boher, P. Garnier, J. R. Gavarri and A. W. Hewat, J. Solid State
+# Chem. 57 (1985) 343, Tableau II (p. 346): neutron powder refinements of
+# alpha-PbO (ILL D1A, 1.909 Aa) in Cmma (Pb 4g, O 4a, a and b along the
+# diagonals of the tetragonal cell) at 2, 30, 77 and 300 K: a, b, c (Aa), V
+# (Aa^3), z(Pb), B11 (= B22, constrained) and B33 of Pb and O (Aa^2),
+# profile parameters U, V, W and R factors (%), with the errors printed
+# (decimal commas as points). Counting time halved at 30 and 77 K. At 300 K
+# the group is P4/nmm (constraints imposed in Cmma). R(profil) from 47
+# reflections (a residue of beta-PbO removed).
+quantity,2 K,sd_2K,30 K (a),sd_30K,77 K (a),sd_77K,300 K (b),sd_300K,unsure
+a (A),5.6124,0.0004,5.6112,0.0008,5.6118,0.0008,5.6253,0.0001,0
+b (A),5.6089,0.0004,5.6091,0.0008,5.6114,0.0003,5.6253,0.0001,0
+c (A),4.9924,0.0001,4.9935,0.0001,4.9988,0.0001,5.0259,0.0001,0
+V (A^3),157.16,0.01,157.16,0.01,157.41,0.01,159.04,0.01,0
+z(Pb),0.2358,0.0003,0.2360,0.0005,0.2358,0.0002,0.2345,0.0002,0
+Pb B11,0.72,0.05,0.61,0.06,0.82,0.04,1.48,0.04,0
+Pb B33,0.24,0.06,0.28,0.09,0.45,0.05,1.42,0.05,0
+O B11,1.05,0.07,0.88,0.11,1.07,0.06,1.45,0.05,0
+O B33,0.89,0.11,0.78,0.14,1.10,0.09,2.70,0.10,0
+U,1848,60,1877,78,1827,48,1802,43,0
+V,-4479,141,-4587,185,-4472,112,-4541,96,0
+W,3877,74,3983,95,3856,58,3828,48,0
+R(profil) (%) (c),11.34,,11.80,,11.97,,9.64,,0
+R(nucleaire) (%),6.01,,5.42,,5.56,,3.25,,0

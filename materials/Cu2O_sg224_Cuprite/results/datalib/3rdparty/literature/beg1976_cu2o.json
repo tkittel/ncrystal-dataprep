@@ -1,0 +1,186 @@
+{
+ "id": "beg1976_cu2o",
+ "reference": {
+  "authors": ["M.M.Beg", "S.M.Shapiro"],
+  "title": "Study of phonon dispersion relations in cuprous oxide by inelastic neutron scattering",
+  "publication": "Physical Review B 13 (1976) 1728-1734",
+  "year": 1976,
+  "doi": "10.1103/PhysRevB.13.1728"
+ },
+ "origin": "Phonon energies of a single crystal of Cu2O at 20 C (taken as 293 K) by coherent inelastic neutron scattering (triple axis), with the errors printed, Table I of the publication, along [00zeta], [zeta zeta 0] and [zeta zeta zeta] (zeta in units of 2 pi/a, xi here), one series per branch with the labels printed (TA, LA, O and the representation, two blocks headed Sigma3 from Gamma15). The rows of [00zeta]TA at zeta 0.20 to 0.50 repeat those of [00zeta]LA, a misprint (the elastic constant c44 of the publication gives 2.9 meV at zeta 0.20, not 8.5), and are left out. The publication finds the energies above about 25 meV near the zone boundary uncertain.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "TA Delta5 from Gamma15",
+   "xi": [0.136],
+   "energy_meV": [2.0],
+   "energy_err_meV": [0.1],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "LA Delta1 from Gamma15",
+   "xi": [0.136, 0.2, 0.34, 0.475, 0.5],
+   "energy_meV": [6.2, 8.5, 11.7, 13.0, 13.3],
+   "energy_err_meV": [0.1, 0.1, 0.1, 0.1, 0.1],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "O Delta5 from Gamma25",
+   "xi": [0.0, 0.068, 0.2, 0.272, 0.34, 0.41, 0.475],
+   "energy_meV": [10.8, 10.6, 10.7, 10.8, 10.7, 11.1, 11.2],
+   "energy_err_meV": [0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.2],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "O Delta2' from Gamma12'",
+   "xi": [0.0, 0.068, 0.2, 0.34, 0.475, 0.5],
+   "energy_meV": [13.0, 12.9, 12.8, 12.8, 12.8, 13.3],
+   "energy_err_meV": [0.4, 0.2, 0.2, 0.2, 0.2, 0.1],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "O Delta5 from Gamma15",
+   "xi": [0.0, 0.068, 0.136, 0.2, 0.272, 0.34, 0.475],
+   "energy_meV": [18.0, 17.9, 18.0, 17.5, 17.5, 17.5, 18.0],
+   "energy_err_meV": [0.1, 0.3, 0.1, 0.5, 0.5, 0.5, 1.0],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "O Delta1 from Gamma15",
+   "xi": [0.0, 0.2, 0.34, 0.475],
+   "energy_meV": [18.0, 20.0, 23.3, 26.6],
+   "energy_err_meV": [0.1, 0.2, 0.5, 0.8],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA Sigma4 from Gamma15",
+   "xi": [0.096, 0.192, 0.24],
+   "energy_meV": [1.6, 3.1, 3.9],
+   "energy_err_meV": [0.1, 0.1, 0.1],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA Sigma3 from Gamma15",
+   "xi": [0.096, 0.144, 0.192, 0.24, 0.288, 0.408, 0.432, 0.48, 0.5],
+   "energy_meV": [2.0, 2.9, 3.9, 4.9, 6.0, 6.5, 6.7, 6.4, 6.3],
+   "energy_err_meV": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "LA Sigma1 from Gamma15",
+   "xi": [0.096, 0.144, 0.192, 0.24, 0.36, 0.384, 0.48],
+   "energy_meV": [6.0, 9.0, 10.2, 11.1, 12.2, 12.0, 12.2],
+   "energy_err_meV": [0.2, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "O Sigma1;Sigma4 from Gamma25",
+   "xi": [0.0, 0.048, 0.144, 0.24, 0.384, 0.48],
+   "energy_meV": [10.8, 11.0, 11.0, 11.0, 12.0, 12.4],
+   "energy_err_meV": [0.2, 0.2, 0.2, 0.1, 0.1, 0.1],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "O Sigma3 from Gamma12'",
+   "xi": [0.0, 0.048, 0.192, 0.336, 0.408, 0.48],
+   "energy_meV": [13.0, 13.4, 13.3, 13.2, 13.0, 12.4],
+   "energy_err_meV": [0.4, 0.1, 0.1, 0.1, 0.1, 0.1],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "O Sigma3 from Gamma15",
+   "xi": [0.0, 0.048, 0.12, 0.144, 0.24, 0.288, 0.432, 0.48],
+   "energy_meV": [18.0, 17.4, 17.0, 17.0, 18.5, 19.2, 20.5, 19.5],
+   "energy_err_meV": [0.1, 0.1, 0.5, 0.5, 0.1, 0.2, 0.5, 0.5],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "O Sigma3 from Gamma15 (second block)",
+   "xi": [0.0, 0.144, 0.192, 0.24, 0.336, 0.384, 0.5],
+   "energy_meV": [18.0, 19.5, 19.5, 21.2, 25.5, 27.2, 28.0],
+   "energy_err_meV": [0.1, 0.2, 0.3, 0.2, 0.2, 1.0, 0.1],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-R",
+   "branch": "TA Lambda3 from Gamma25",
+   "xi": [0.117, 0.196, 0.294, 0.352, 0.392, 0.431, 0.489, 0.497, 0.5],
+   "energy_meV": [2.5, 4.3, 6.8, 7.5, 8.6, 9.0, 9.0, 9.6, 8.8],
+   "energy_err_meV": [0.1, 0.1, 0.3, 0.3, 0.1, 0.3, 0.1, 0.4, 0.2],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-R",
+   "branch": "LA Lambda1 from Gamma15",
+   "xi": [0.078, 0.117, 0.157, 0.235, 0.274, 0.313, 0.352, 0.392],
+   "energy_meV": [6.3, 8.8, 10.1, 11.8, 12.3, 11.3, 10.9, 9.5],
+   "energy_err_meV": [0.1, 0.1, 0.1, 0.3, 0.2, 0.3, 0.1, 0.2],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-R",
+   "branch": "O Lambda1;Lambda3 from Gamma25",
+   "xi": [0.0, 0.039, 0.157, 0.235, 0.274, 0.392, 0.431, 0.45, 0.489, 0.497],
+   "energy_meV": [10.8, 11.0, 11.2, 11.8, 12.3, 11.3, 10.8, 10.8, 10.6, 10.8],
+   "energy_err_meV": [0.2, 0.1, 0.1, 0.3, 0.2, 0.2, 0.3, 0.2, 0.2, 0.2],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-R",
+   "branch": "O Lambda3 from Gamma12'",
+   "xi": [0.0, 0.039, 0.157, 0.274, 0.352, 0.392, 0.431, 0.45, 0.489, 0.497],
+   "energy_meV": [13.0, 13.4, 13.2, 15.7, 16.0, 15.8, 16.2, 16.2, 16.1, 16.3],
+   "energy_err_meV": [0.4, 0.1, 0.1, 0.3, 0.2, 0.2, 0.1, 0.1, 0.1, 0.1],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-R",
+   "branch": "O Lambda3 from Gamma15",
+   "xi": [0.0, 0.039, 0.078, 0.117, 0.176, 0.235, 0.274, 0.352, 0.392, 0.431],
+   "energy_meV": [18.0, 18.0, 18.3, 18.2, 17.0, 18.0, 17.6, 18.2, 17.5, 16.2],
+   "energy_err_meV": [0.1, 0.3, 0.1, 0.5, 1.0, 0.2, 0.3, 0.1, 0.2, 0.2],
+   "method": "neutron"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-R",
+   "branch": "O Lambda1 from Gamma15",
+   "xi": [0.078, 0.117, 0.176, 0.196, 0.235, 0.274, 0.392, 0.47],
+   "energy_meV": [18.3, 19.0, 19.7, 19.3, 20.5, 20.8, 23.5, 25.0],
+   "energy_err_meV": [0.1, 0.4, 0.4, 0.5, 0.6, 0.5, 0.5, 1.0],
+   "method": "neutron"
+  }
+ ]
+}

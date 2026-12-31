@@ -25,10 +25,11 @@
 # Writes Mg2SiO4_sg62_MagnesiumSilicate.ncmat: structure of Fujino et al.
 # (1981, COD 9016385, single crystal X-ray) converted from Pbnm to Pnma, VDOS
 # curves of the earlier file, and shapes of the displacements (uij) from
-# phonondb (scripts/phonons.py). Also
-# output/Mg2SiO4_sg62_MagnesiumSilicate_phonondb.ncmat with the VDOS curves
-# of the later phonondb entry instead, a candidate shown on the validation
-# page.
+# phonondb (scripts/phonons.py). Also the proposal
+# output/Mg2SiO4_sg62_MagnesiumSilicate.ncmat, with the VDOS curves of the
+# later phonondb entry instead (closer to the measured heat capacity), and
+# output/Mg2SiO4_sg62_MagnesiumSilicate_oclimax.ncmat, a copy of the file
+# with the curves of the earlier file, shown on the validation page.
 
 import json
 
@@ -38,7 +39,7 @@ from phonons import cell, sites, spacegroup
 from ncdataprep import matutils, phonons
 
 fn = 'Mg2SiO4_sg62_MagnesiumSilicate.ncmat'
-fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
+fn_oclimax = fn.replace( '.ncmat', '_oclimax.ncmat' )
 
 header = """
 Forsterite (Mg2SiO4, magnesium orthosilicate, orthorhombic, SG-62 / Pnma)
@@ -135,13 +136,14 @@ def main():
         comp.set_dyninfo_vdos( di.atomData.displayLabel(),
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn )
+    matutils.write_ncmat( comp, fn_oclimax, where = 'output' )
     comp = composer( phonondb_header( text ) )
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     keys = curves.read_text().splitlines()[2].split()[3:]
     for el in ( 'Mg', 'Si', 'O' ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
             curves, keys.index( el ) + 1 ) )
-    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
+    matutils.write_ncmat( comp, fn, where = 'output' )
 
 if __name__ == '__main__':
     main()

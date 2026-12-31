@@ -1,0 +1,64 @@
+{
+ "id": "hallberg1970_cu2o_sound",
+ "reference": {
+  "authors": ["J.Hallberg", "R.C.Hanson"],
+  "title": "The elastic constants of cuprous oxide",
+  "publication": "physica status solidi 42 (1970) 305-309",
+  "year": 1970,
+  "doi": "10.1002/pssb.19700420131"
+ },
+ "origin": "Sound velocities of Cu2O at 20 C (taken as 293 K) from the elastic constants measured by ultrasonic pulse echo on a single crystal (Table 1 of the publication: c11, c12, c44 = 116.5, 100.3, 12.14 GPa), as v = sqrt(C/rho) with the density of 6.07 g/cm^3 used there, along [001], [110] and [111], one series per wave, with the polarisation of the transverse waves along [110] in its label.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "velocity_m_per_s": 4381,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "TA",
+   "velocity_m_per_s": 1414,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "LA",
+   "velocity_m_per_s": 4456,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 1414,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 1155,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-R",
+   "branch": "LA",
+   "velocity_m_per_s": 4481,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-R",
+   "branch": "TA",
+   "velocity_m_per_s": 1248,
+   "method": "elastic constants"
+  }
+ ]
+}

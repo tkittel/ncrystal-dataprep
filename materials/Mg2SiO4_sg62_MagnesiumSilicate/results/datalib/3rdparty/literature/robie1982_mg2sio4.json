@@ -1,0 +1,19 @@
+{
+ "id": "robie1982_mg2sio4",
+ "reference": {
+  "authors": ["R.A.Robie", "B.S.Hemingway", "H.Takei"],
+  "title": "Heat capacities and entropies of Mg2SiO4, Mn2SiO4, and Co2SiO4 between 5 and 380 K",
+  "publication": "American Mineralogist 67 (1982) 470-482",
+  "year": 1982,
+  "url": "http://www.minsocam.org/ammin/AM67/AM67_470.pdf"
+ },
+ "origin": "Heat capacity Cp of synthetic single crystals of forsterite (Mg2SiO4, Czochralski) per mol of Mg2SiO4, from 5 to 380 K, the smoothed values of Table 5 of the publication (adiabatic calorimetry).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 273.15, 280.0, 290.0, 298.15, 300.0, 310.0, 320.0, 330.0, 340.0, 350.0, 360.0, 370.0, 380.0],
+   "cp_J_per_K_mol": [0.0032, 0.0284, 0.106, 0.275, 0.57, 1.059, 1.809, 2.843, 4.171, 5.787, 9.804, 14.69, 20.2, 26.12, 32.26, 38.44, 44.55, 50.51, 56.27, 61.81, 67.12, 72.19, 77.02, 81.6, 85.95, 90.07, 93.98, 97.7, 101.3, 104.6, 107.8, 110.9, 111.8, 113.7, 116.4, 118.6, 119.1, 121.6, 124.0, 126.2, 128.3, 130.2, 132.1, 134.1, 135.8]
+  }
+ ]
+}

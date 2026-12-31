@@ -1,0 +1,16 @@
+# A. Kirfel, T. Lippmann, P. Blaha, K. Schwarz, D. F. Cox, K. M. Rosso and
+# G. V. Gibbs, Phys. Chem. Minerals 32 (2005) 301, Table 2 (p. 304), column
+# (HO, 0.7): diagonal displacements U11, U22, U33 (Aa^2, Pbnm axes, with
+# the errors in the last digit printed) of synthetic forsterite by
+# synchrotron X-ray diffraction on a single crystal (100.6 keV, room
+# temperature not stated, no correction for thermal diffuse scattering).
+# Multiplicities of the sites in Pbnm. The first row of O2 is labelled u12
+# in the table, but is U11. U23 of O3 is printed -0.01044(2) in this
+# column and -0.000146(2) in the MOD1 column (not used here).
+site,multiplicity,U11,U11_sd,U22,U22_sd,U33,U33_sd
+Mg1,4,0.00408,0.00003,0.00643,0.00003,0.00426,0.00002
+Mg2,4,0.00507,0.00003,0.00425,0.00003,0.00526,0.00003
+Si,4,0.00247,0.00003,0.00369,0.00004,0.00360,0.00003
+O1,4,0.00278,0.00003,0.00622,0.00004,0.00530,0.00004
+O2,4,0.00458,0.00004,0.00369,0.00004,0.00568,0.00004
+O3,8,0.00475,0.00003,0.00599,0.00003,0.00468,0.00003

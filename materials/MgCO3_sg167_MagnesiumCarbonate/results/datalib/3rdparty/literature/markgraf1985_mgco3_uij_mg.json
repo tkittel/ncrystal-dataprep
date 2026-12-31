@@ -7,7 +7,7 @@
   "year": 1985,
   "url": "http://www.minsocam.org/ammin/AM70/AM70_590.pdf"
  },
- "origin": "Anisotropic displacements of Mg in magnesite, from the refinements of X-ray diffraction (Mo Kalpha) on a single crystal at 24, 200, 300, 400 and 500 C, as given in COD entries 9000971 to 9000975 (no correction for extinction). Only the independent components: U22 = U11, U12 = U11/2 and U13 = U23 = 0 for Mg at 0,0,0.",
+ "origin": "Anisotropic displacements of Mg in magnesite, from the refinements of X-ray diffraction (Mo Kalpha) on a natural single crystal at 24, 200, 300, 400 and 500 C, without correction for extinction or absorption, as given in COD entries 9000971 to 9000975, which agree with the beta_ij of Table 4 of the publication converted with the cells of Table 1 within 0.00001 Aa^2. Errors from those of the beta_ij of Table 4, taken as independent (the error printed for beta11 of C at 500 C, 0.00006, is probably 0.0006). Only the independent components: U22 = U11, U12 = U11/2 and U13 = U23 = 0 for Mg at 0,0,0.",
  "terms": "publication-values",
  "quantity": "uij",
  "series": [
@@ -15,13 +15,15 @@
    "site": "Mg",
    "component": "U11",
    "temperatures_K": [297.15, 473.15, 573.15, 673.15, 773.15],
-   "uij_AA2": [0.00482, 0.00711, 0.00876, 0.01099, 0.01298]
+   "uij_AA2": [0.00482, 0.00711, 0.00876, 0.01099, 0.01298],
+   "uij_err_AA2": [0.00024, 0.00025, 0.00025, 0.00025, 0.00033]
   },
   {
    "site": "Mg",
    "component": "U33",
    "temperatures_K": [297.15, 473.15, 573.15, 673.15, 773.15],
-   "uij_AA2": [0.0064, 0.0092, 0.01143, 0.01393, 0.01799]
+   "uij_AA2": [0.0064, 0.0092, 0.01143, 0.01393, 0.01799],
+   "uij_err_AA2": [0.00034, 0.00034, 0.00035, 0.00035, 0.00023]
   }
  ]
 }

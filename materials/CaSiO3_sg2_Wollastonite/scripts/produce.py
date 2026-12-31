@@ -110,21 +110,28 @@ References:
       Crystallography Open Database entry 9011452
 """
 
-# K. M. Krupka et al., Am. Mineral. 70 (1985) 249, Table 13 (wollastonite,
-# smoothed Cp and S, J/(K mol CaSiO3), checked against the page image),
-# and R. A. Robie and B. S. Hemingway, USGS Bulletin 2131 (1995), p. 342
-# (wollastonite, Cp and S above 298.15K).
-thermo_T = [ 20, 30, 40, 50, 60, 70, 80, 90, 100, 120, 150, 200, 250,
-             298.15, 350, 380, 400, 500, 600, 700, 800, 900, 1000, 1100,
-             1200, 1300, 1400 ]
-thermo_cp = [ 0.622, 2.522, 5.713, 9.693, 14.14, 18.78, 23.43, 28.01,
-              32.44, 40.76, 51.65, 66.26, 77.66, 86.19, 93.49, 97.02,
-              99.33, 107.40, 112.94, 116.96, 120.02, 122.44, 124.42, 126.11,
-              127.60, 128.95, 130.22 ]
-thermo_S = [ 0.175, 0.737, 1.877, 3.568, 5.723, 8.249, 11.06, 14.09, 17.27,
-             23.93, 34.23, 51.19, 67.23, 81.69, 96.10, 103.93, 109.02,
-             132.12, 152.22, 169.94, 185.77, 200.05, 213.06, 225.00, 236.03,
-             246.30, 255.90 ]
+def read_table( name ):
+    # Rows of a CSV file of input/ (comment lines skipped) as dicts.
+    lines = [ ln for ln in ( matutils.subdir( 'input' ) / name ).read_text()
+              .splitlines() if ln and not ln.startswith( '#' ) ]
+    keys = lines[0].split( ',' )
+    return [ dict( zip( keys, ln.split( ',' ), strict = True ) )
+             for ln in lines[1:] ]
+
+# Cp and S (J/(K mol CaSiO3)) of K. M. Krupka et al., Am. Mineral. 70 (1985)
+# 249, Table 13 (smoothed, input/krupka1985_table13.csv) at the temperatures
+# below, and of R. A. Robie and B. S. Hemingway, USGS Bulletin 2131 (1995),
+# p. 342 (wollastonite, above 380K, typed in here).
+krupka_T = ( 20, 30, 40, 50, 60, 70, 80, 90, 100, 120, 150, 200, 250, 298.15,
+             350, 380 )
+_k13 = { float( r['T_K'] ) : ( float( r['Cp'] ), float( r['S'] ) )
+         for r in read_table( 'krupka1985_table13.csv' ) }
+thermo_T = [ *krupka_T, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300,
+             1400 ]
+thermo_cp = [ *( _k13[t][0] for t in krupka_T ), 99.33, 107.40, 112.94,
+              116.96, 120.02, 122.44, 124.42, 126.11, 127.60, 128.95, 130.22 ]
+thermo_S = [ *( _k13[t][1] for t in krupka_T ), 109.02, 132.12, 152.22,
+             169.94, 185.77, 200.05, 213.06, 225.00, 236.03, 246.30, 255.90 ]
 
 def elements():
     return ( 'Ca', 'Si', 'O' )

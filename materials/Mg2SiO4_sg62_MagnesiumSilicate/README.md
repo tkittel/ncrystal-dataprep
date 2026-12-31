@@ -18,9 +18,15 @@
   dead phonondb address, tool name and OCLIMAX authors fixed. The typo
   "orthorombic" reported in review is already fixed in the NCrystal
   sources used as input here.
-- VDOS curves unchanged. They are 2-3% too soft against the measured
-  entropy (the phonondb curves on NIMS MDR 1%), and the msd at 293K is within
-  2-6% of the displacements of Fujino et al.
+- VDOS curves unchanged in `results/`. **Proposed, not applied**
+  (`output/Mg2SiO4_sg62_MagnesiumSilicate.ncmat`): the same file with the
+  curves of the phonondb entry on NIMS MDR (mp-2895, PBEsol). Against the
+  measured heat capacity of Robie et al. 1982 the curves of the file are
+  +34.6%, +23.7% and +14.3% above Cp from 15 to 30, 30 to 60 and 60 to
+  100K, the phonondb curves +11.9%, +11.3% and +7.6%. Their Debye
+  temperature at 0K is 745K (file 680K, measured 768(15) K), and the
+  measured entropy implies phonon energies 1.7% above them at 298.15K
+  (file 3.3%). The validation page is written for the proposed file.
 
 ## Review of the existing file
 
@@ -58,10 +64,17 @@ NIST-JANAF has 2171K.
   "Materials Science of the Earth's Interior", ed. I. Sunagawa (1984), pp.
   191-231, 298K. Compared.
 - COD 9007377: A. Kirfel et al., Phys. Chem. Miner. 32, 301 (2005),
-  synchrotron single crystal. Not usable: U23 of O3 is -0.01044 Aa^2
-  with U22=0.00599 and U33=0.00468, which is not positive definite, so
-  NCrystal refuses the CIF (probably -0.00104, listed in
-  UPSTREAM_ERRORS.md). Its cell (289.5 Aa^3) agrees.
+  synchrotron single crystal (100.6 keV, room temperature, no correction
+  for thermal diffuse scattering). Not usable as a CIF: U23 of O3 is
+  -0.01044 Aa^2 with U22=0.00599 and U33=0.00468, which is not positive
+  definite, so NCrystal refuses it (listed in UPSTREAM_ERRORS.md). The
+  misprint is in the publication itself: Table 2 (p. 304) prints
+  -0.01044(2) in the high order refinement (HO, 0.7) and -0.000146(2) in
+  MOD1, while all other Uij of the two columns agree within a few per
+  cent. The first row of O2 there is labelled u12 but is U11. The
+  diagonal Uij of the high order refinement are in
+  `input/kirfel2005_table2.csv` (two readings of the page): Ueq averaged
+  by multiplicity Mg 0.00489, Si 0.00325, O 0.00492 Aa^2. Its cell (289.5 Aa^3) agrees.
 - mp-2895 (CC BY 4.0): CIF and phonon DOS.
 - phonondb mp-2895 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/0995462c-07bb-441d-8ce3-833074139ad0.
@@ -69,12 +82,19 @@ NIST-JANAF has 2171K.
   -z (with a shift), found by `phonons.match_setting`.
 - NIST-JANAF table Mg-028: Cp and S.
 - R. A. Robie, B. S. Hemingway, H. Takei, Am. Mineral. 67, 470 (1982), no
-  DOI: Cp of synthetic single crystals of forsterite by adiabatic
-  calorimetry, 5 to 380K. Abstract (p. 470): S(298.15K) = 94.11(10) J/(K
-  mol), Debye temperature at 0K 768(15) K from the Cp from 6.3 to 13.8K
-  (758K from the elastic constants). Its tables of measured points
-  (Table 2, p. 472) and smoothed values (Table 5, p. 475) are not yet
-  transcribed. Robie and Hemingway 1995 list the same entropy.
+  DOI (free at http://www.minsocam.org/ammin/AM67/AM67_470.pdf): Cp of
+  synthetic single crystals of forsterite by adiabatic calorimetry, 5 to
+  380K. Abstract (p. 470): S(298.15K) = 94.11(10) J/(K mol), Debye
+  temperature at 0K 768(15) K from the Cp from 6.3 to 13.8K (758K from
+  the elastic constants). The 87 measured points of Table 2 (p. 472, in
+  J/(g K) as in the column heads, while the caption says molar, times
+  140.694 g/mol) and the smoothed values of Table 5 (p. 475) are in
+  `input/`. The calorimeter is 88% of the measured heat capacity at 10K,
+  and the lowest points scatter as printed: 7.66K (0.000018 J/(g K)) is
+  below 6.23K (0.000037), and 17.22K (0.001004) about 15% below the trend
+  of its neighbours. The entropy of the measured points at 298.15K is
+  94.10 J/(K mol). Robie and Hemingway 1995 list the same entropy, while
+  NIST-JANAF has 95.14 J/(K mol).
 - M. Akaogi et al., Phys. Chem. Miner. 34, 169 (2007): no measurement of
   forsterite. Their S298 of forsterite (Table 6) is that of Robie et al.
   1982 and their Cp above 298K (Table 7) is taken from Jacobs and Oonk
@@ -122,6 +142,7 @@ off-diagonal uij of O gives deviations of up to 0.62.
 | msd Mg at 293K [Aa^2] | 0.00574 | 0.00536 | 0.00525 | | 0.00563 (Fujino), 0.00677 (Takeuchi) |
 | msd Si at 293K [Aa^2] | 0.00398 | 0.00367 | 0.00356 | | 0.00385, 0.00472 |
 | msd O at 293K [Aa^2] | 0.00563 | 0.00530 | 0.00519 | | 0.00530, 0.00659 |
+| Kirfel et al. 2005, Mg, Si, O [Aa^2] | | | | | 0.00489, 0.00325, 0.00492 |
 | mean energy Mg, Si, O [meV] | 38.8, 70.4, 60.1 | 39.6, 71.7, 61.0 | | | |
 | S at 298.15K [J/(K mol atoms)] | 14.26 | 13.86 | | 13.75 | 13.59 (JANAF), 13.44 (Robie 1982, R&H) |
 | Debye temperature at 0K [K] | 680 | 745 | | | 768(15) (Robie 1982, Cp 6.3-13.8K) |
@@ -131,7 +152,11 @@ The measured values are the means of Ueq over all atoms of an element
 The phonopy column uses the 9x13x17 mesh and is about 1.7% low: converged
 values (meshes 8x13x17 and 10x17x21 agree) are 0.00534, 0.00365 and
 0.00528 Aa^2.
-Kirfel et al. give 7-16% lower ones (temperature not stated).
+Kirfel et al. 2005 (synchrotron, no correction for thermal diffuse
+scattering, which lowers refined displacements) give 8 to 13% less than
+the phonondb curves and 14 to 22% less than those of the file. The three
+refinements spread by up to 45% (Si), so the msd do not decide between
+the curves.
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -143,16 +168,36 @@ The curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic) start
 at 15 meV and are extrapolated as E^2 below. They are 2-3% too soft
 against the JANAF entropy from 200 to 800K and give 11% too much heat
 capacity at 100K. The phonondb curves on NIMS MDR are closer (1% and 6%).
-Against the calorimetric Debye temperature of Robie et al. 1982 the file
-is 11% low (too soft at the lowest energies), the phonondb curves 3%
-low, within twice its uncertainty. Their entropy at 298.15K, which Robie
-and Hemingway 1995 list, is the one already compared (file +6.1%,
-phonondb +3.1%). The difference is small, and the msd of the file agrees
-best with Fujino et al., so the curves are kept for now. The measured
-points of Robie et al. from 5K (not yet transcribed) would test both
-curves below 100K, where NIST-JANAF gives no values.
-`output/Mg2SiO4_sg62_MagnesiumSilicate_phonondb.ncmat` has the phonondb
-curves instead, for comparison.
+
+Against the 87 measured points of Robie et al. 1982 (Table 2), mean
+Cv/Cp-1 in each range (lowest to highest, number of points):
+
+| K | curves of the file | phonondb (proposed) |
+| --- | --- | --- |
+| 5-15 | +124.5% (+38.6 to +672.0%, 9) | +71.4% (+6.6 to +486.2%, 9) |
+| 15-30 | +34.6% (+29.3 to +58.9%, 8) | +11.9% (+7.1 to +27.6%, 8) |
+| 30-60 | +23.7% (+18.9 to +28.4%, 8) | +11.3% (+9.1 to +12.4%, 8) |
+| 60-100 | +14.3% (+11.2 to +18.0%, 7) | +7.6% (+6.0 to +9.4%, 7) |
+| 100-200 | +6.6% (+4.0 to +10.5%, 20) | +3.6% (+2.1 to +5.7%, 20) |
+| 200-300 | +2.4% (+1.2 to +3.8%, 20) | +1.0% (+0.2 to +2.0%, 20) |
+| 300-385 | +0.4% (-0.2 to +1.0%, 15) | -0.4% (-0.9 to 0.0%, 15) |
+
+The points below 15K scatter (calorimeter 88% of the total at 10K).
+Cp/T^3 of the points from 8.4 to 13.8K gives Debye temperatures of 757 to
+792K (768(15) K stated), the phonondb curves have 745K at 0K, the curves
+of the file 680K. With Table 5 the entropy implies phonon energies +1.2%,
++2.7%, +3.3% above those of the file at 100, 200 and 298.15K, and +0.6%,
++1.4%, +1.7% above those of phonondb. No thermal expansion and bulk
+modulus were sourced for Cp-Cv, which is small below 300K.
+
+Both sets of curves are too soft (Cv above Cp below 300K), the phonondb
+curves by about half as much in every range. They are therefore
+proposed, in `output/Mg2SiO4_sg62_MagnesiumSilicate.ncmat` (the same
+structure and uij). Their msd are 5% below (Mg, Si) and equal to (O)
+those of Fujino et al., 20 to 22% below Takeuchi et al. and 8 to 13%
+above Kirfel et al.: within the spread of the refinements. Neither
+candidate agrees with the heat capacity within its uncertainty (0.2%
+above 30K), so the proposal is the better of two, not a match.
 
 ## Validation
 
@@ -161,26 +206,27 @@ No measured cross sections (EXFOR). Old and new file at 293.15 and 77K:
 ![Cross sections](results/plots/xs.svg)
 
 Delivered to ncrystal-datalib (`results/datalib/`, written by
-`scripts/plots.py`): plots of the heat capacity (to 600K: from there Cv is
-below Cp, and the two sets of curves differ by at most 0.3% up to 1000K)
-and entropy (to 2100K) against NIST-JANAF, of the msd of each element
-(Ueq averaged over its sites by multiplicity) against Fujino et al. 1981
-and Takeuchi et al. 1984 (single crystals, X-rays, room temperature), and
-of the phonon spectra, with the phonondb variant
-(`output/Mg2SiO4_sg62_MagnesiumSilicate_phonondb.ncmat`) as an extra data
-file, and the summary of `results/summary.md`. The publication of
+`scripts/plots.py`), for the proposed file as the data file: plots of the
+heat capacity (to 600K: from there Cv is below Cp, and the two sets of
+curves differ by at most 0.3% up to 1000K) against Robie et al. 1982
+(smoothed, with the measured points as extra data) and NIST-JANAF, of
+the entropy (to 2100K) against both, of the msd of each element (Ueq
+averaged over its sites by multiplicity) against Fujino et al. 1981,
+Takeuchi et al. 1984 and Kirfel et al. 2005 (single crystals, X-rays,
+room temperature), and of the phonon spectra, with the curves of the
+file (`output/Mg2SiO4_sg62_MagnesiumSilicate_oclimax.ncmat`, a copy of
+`results/`) as an extra data file, and the summary of
+`results/summary.md`. The publication of
 Takeuchi et al. is on crystallography at high temperatures, but only its
 COD entry at 298K is in `input/`.
 
 ## Open issues
 
-- VDOS curves of the file or of the phonondb entry on NIMS MDR (about 2%
-  apart in phonon energy): for the maintainer, low priority. The
-  phonondb curves are closer to the Debye temperature at 0K of Robie et
-  al. 1982 (745 against 768(15) K, file 680K).
-- The heat capacity of Robie et al. 1982 (Tables 2 and 5) is to be
-  transcribed and compared from 5 to 380K.
-- Kirfel et al. 2005 (UPSTREAM_ERRORS.md): paper not checked.
+- Proposed VDOS curves of phonondb (`output/`) or the curves of the
+  file: `open.json`. Both are too soft against Robie et al. 1982, the
+  phonondb curves half as much.
+- Kirfel et al. 2005 (UPSTREAM_ERRORS.md): the U23 of O3 is misprinted in
+  the publication itself (Table 2), the entry there should say so.
 - Melting point: 2163K (header) against 2171K (NIST-JANAF).
 
 ## References
@@ -193,10 +239,10 @@ COD entry at 298K is in `input/`.
   the Earth's Interior, ed. I. Sunagawa (1984), pp. 191-231, COD 9013093.
 - A. Kirfel, T. Lippmann, P. Blaha, K. Schwarz, D. F. Cox, K. M. Rosso
   and G. V. Gibbs, Phys. Chem. Miner. 32, 301 (2005),
-  https://doi.org/10.1007/s00269-005-0468-5, COD 9007377.
+  https://doi.org/10.1007/s00269-005-0468-5, COD 9007377, Table 2.
 - R. A. Robie, B. S. Hemingway, H. Takei, Heat capacities and entropies
   of Mg2SiO4, Mn2SiO4, and Co2SiO4 between 5 and 380 K, Am. Mineral. 67,
-  470 (1982).
+  470 (1982), Tables 2 and 5.
 - M. Akaogi, H. Takayama, H. Kojitani, H. Kawaji, T. Atake, Phys. Chem.
   Miner. 34, 169 (2007), https://doi.org/10.1007/s00269-006-0137-3
 - R. A. Robie, B. S. Hemingway, U.S. Geol. Surv. Bull. 2131 (1995),

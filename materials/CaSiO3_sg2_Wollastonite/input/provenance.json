@@ -30,6 +30,20 @@
   "terms": "CC0-1.0",
   "url": "https://www.crystallography.net/cod/9012890.html"
  },
+ "krupka1985_table13.csv": {
+  "note": "values transcribed from the table",
+  "origin": "K. M. Krupka, R. A. Robie, B. S. Hemingway, D. M. Kerrick and J. Ito, Am. Mineral. 70 (1985) 249",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://www.minsocam.org/ammin/AM70/AM70_249.pdf"
+ },
+ "krupka1985_table7.csv": {
+  "note": "values transcribed from the table",
+  "origin": "K. M. Krupka, R. A. Robie, B. S. Hemingway, D. M. Kerrick and J. Ito, Am. Mineral. 70 (1985) 249",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://www.minsocam.org/ammin/AM70/AM70_249.pdf"
+ },
  "mp-4429.cif": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "DFT",
@@ -47,12 +61,19 @@
   "url": "https://www.materialsproject.org/materials/mp-4429"
  },
  "mp-4429_force_constants.json.xz": {
-  "origin": "Materials Project phonons of mp-4429",
-  "url": "https://www.materialsproject.org/materials/mp-4429",
-  "terms": "CC-BY-4.0",
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "DFT (VASP, pheasy), at its relaxed cell, VDOS and uij used",
-  "retrieved": "2026-12-30"
+  "origin": "Materials Project phonons of mp-4429",
+  "retrieved": "2026-12-30",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-4429"
+ },
+ "ohashi1978_table5.csv": {
+  "note": "values transcribed from the table",
+  "origin": "Y. Ohashi and L. W. Finger, Am. Mineral. 63 (1978) 274",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://www.minsocam.org/ammin/AM63/AM63_274.pdf"
  },
  "phonondb_mp-5733_phonopy_params.yaml.xz": {
   "licence_stated_at": "https://mdr.nims.go.jp/datasets/11475495-e836-4aea-b16a-8d5295d27347",

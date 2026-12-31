@@ -1,0 +1,19 @@
+{
+ "id": "ohashi1978_casio3_fewo_si",
+ "reference": {
+  "authors": ["Y.Ohashi", "L.W.Finger"],
+  "title": "The role of octahedral cations in pyroxenoid crystal chemistry. I. Bustamite, wollastonite, and the pectolite-schizolite-serandite series",
+  "publication": "American Mineralogist 63 (1978) 274-288",
+  "year": 1978,
+  "url": "http://www.minsocam.org/ammin/AM63/AM63_274.pdf"
+ },
+ "origin": "Mean squared displacement U = B/(8 pi^2) of Si in natural triclinic wollastonite (sample Fe-WO, Scawt Hill, octahedral Ca0.949Mn0.005Fe0.036Mg0.010), averaged over its 3 sites, from the isotropic B of the X-ray refinement on a single crystal in Table 5 of the publication (Mo Kalpha, temperature not stated, taken as 293 K). Errors of B printed once for all samples: 0.01 to 0.03 Aa^2 for Ca, 0.01 to 0.02 for Si and 0.04 to 0.07 for O.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.00671]
+  }
+ ]
+}

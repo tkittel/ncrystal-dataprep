@@ -297,13 +297,20 @@ def plot_dispersion():
                      label = compare.measured(
                          'sound velocities, Sanchez-Valle 2011' )
                      if i == 0 else None )
+        if name == 'Gamma-D':
+            ax.plot( [ 0.5 ], [ stekiel_f ], 'ko', ms = 4, mfc = 'none',
+                     clip_on = False, zorder = 5,
+                     label = compare.measured( 'lowest energy at F,'
+                                               ' Stekiel 2019 (text)' ) )
         ax.set_title( name, loc = 'left' )
         ax.set_xlabel( 'xi (rhombohedral)' )
         ax.set_xlim( 0, 0.5 )
     axs[0].set_ylabel( 'Phonon energy [meV]' )
     axs[0].set_ylim( 0, 60 )
-    fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower'
-                ' center', ncols = 2, frameon = False, fontsize = 6 )
+    h, lb = axs[0].get_legend_handles_labels()
+    h2, lb2 = axs[2].get_legend_handles_labels()
+    fig.legend( h + h2[-1:], lb + lb2[-1:], loc = 'outside lower center',
+                ncols = 2, frameon = False, fontsize = 6 )
     plots.save( fig, 'dispersion.svg' )
 
 def plot_xs():
@@ -336,6 +343,139 @@ def summary():
             f'{el} {m[el] / ref[el] - 1:+.1%}' for el in elements )
             + '; Markgraf (297K) ' + ', '.join(
                 f'{el} {m2[el] / ref2[el] - 1:+.1%}' for el in elements ) )
+    mu, _, me = markgraf_uij()
+    for _, f, t in xray[1:]:
+        cel, _, u = cif_uij( f )
+        print( f'Markgraf Table 4 against COD {t:g}K: max |dU| '
+               + f'{max( np.abs( mu[t][el] - u[el] ).max() for el in u ):.6f},'
+               ' Ueq ' + ', '.join( f'{el} {review.ueq( cel, mu[t][el] ):.5f}'
+                                    f'({me[t][el]:.5f})' for el in elements ) )
+    v = markgraf_cells()[0]
+    t = sorted( v )
+    for i, w in ( ( 0, 'a' ), ( 1, 'c' ), ( 2, 'V' ) ):
+        mean = ( v[t[-1]][i] / v[t[0]][i] - 1 ) / ( t[-1] - t[0] )
+        print( f'Markgraf {w}: ' + ', '.join( f'{x:g}K {v[x][i]:g}'
+                                              for x in t )
+               + f', mean expansion {mean:.2e}/K' )
+    b1, s1, b2 = expansion()
+    print( f'volume expansion {b1:.2e}({s1:.0e})/K (24-200C), {b2:.2e}/K'
+           f' (200-400C), Reuss bulk modulus {bulk_reuss() / 1e9:.1f} GPa' )
+    r0 = rises( None )
+    for lbl, f in files():
+        r = rises( f )
+        print( f'{lbl}: msd rise 297-773K ' + ', '.join(
+            f'{el} {r[el]:.5f} ({r0[el] / r[el]:.2f})' for el in elements ) )
+    print( 'measured rise ' + ', '.join( f'{el} {r0[el]:.5f}'
+                                         for el in elements ) )
+    for k in ( 'mp', 'phonondb', 'mp_nonac', 'phonondb_nonac' ):
+        print( f'{k}: lowest energy at F {f_point( k ):.2f} meV'
+               f' ({f_point( k ) / stekiel_f - 1:+.1%})' )
+
+def markgraf_cells():
+    # Cells of Markgraf and Reeder 1985, Table 1: {T (K): (a, c, V)} and
+    # the errors {T: (a, c, V)}.
+    rows = read_csv( 'markgraf1985_table1.csv' )
+    return ( { r['T_C'] + 273.15 : ( r['a'], r['c'], r['V'] ) for r in rows },
+             { r['T_C'] + 273.15 : ( r['a_sd'], r['c_sd'], r['V_sd'] )
+               for r in rows } )
+
+def markgraf_uij():
+    # uij (CIF convention: U11, U22, U33, U12, U13, U23, Aa^2) and their
+    # errors per element and temperature (K) from the beta_ij of Markgraf
+    # and Reeder 1985, Table 4, with the cells of Table 1: U_ij = beta_ij /
+    # (2 pi^2 a*_i a*_j), a* = b* = 2/(sqrt(3) a), c* = 1/c. beta22 = beta11
+    # and beta12 = beta11/2 for Mg and C, beta12 = beta22/2 and beta13 =
+    # beta23/2 for O (site symmetry, beta13 is not printed). Also the errors
+    # of the Ueq (beta errors taken as independent).
+    cells = markgraf_cells()[0]
+    out, err, eerr = {}, {}, {}
+    for r in read_csv( 'markgraf1985_table4.csv' ):
+        t, el = r['T_C'] + 273.15, r['atom']
+        a, c, _ = cells[t]
+        cel = ( a, a, c, 90, 90, 120 )
+        def conv( b11, b22, b33, b23, el = el, a = a, c = c ):
+            if el == 'O':
+                b = ( b11, b22, b33, b22 / 2, b23 / 2, b23 )
+            else:
+                b = ( b11, b11, b33, b11 / 2, 0.0, 0.0 )
+            ra, rc = 2 / ( np.sqrt( 3 ) * a ), 1 / c
+            n = ( ra * ra, ra * ra, rc * rc, ra * ra, ra * rc, ra * rc )
+            return np.array( b ) / ( 2 * np.pi**2 * np.array( n ) )
+        val = [ r['b11'], r['b22'] if el == 'O' else 0.0, r['b33'],
+                r['b23'] if el == 'O' else 0.0 ]
+        sd = [ r['b11_sd'], r['b22_sd'] if el == 'O' else 0.0, r['b33_sd'],
+               r['b23_sd'] if el == 'O' else 0.0 ]
+        u0 = conv( *val )
+        du = [ conv( *[ v + ( s if i == k else 0 ) for i, ( v, s ) in
+                        enumerate( zip( val, sd, strict = True ) ) ] ) - u0
+               for k in range( 4 ) ]
+        out.setdefault( t, {} )[el] = u0
+        err.setdefault( t, {} )[el] = np.sqrt( np.sum( np.square( du ),
+                                                       axis = 0 ) )
+        eerr.setdefault( t, {} )[el] = float( np.sqrt( sum(
+            review.ueq( cel, d )**2 for d in du ) ) )
+    return out, err, eerr
+
+def expansion():
+    # Volume expansion coefficients (1/K) from the cells of Markgraf and
+    # Reeder 1985: 24 to 200 C (with its error from those of V) for room
+    # temperature, and 200 to 400 C for 600 K.
+    v, e = markgraf_cells()
+    t = sorted( v )
+    b1 = ( v[t[1]][2] / v[t[0]][2] - 1 ) / ( t[1] - t[0] )
+    s1 = np.hypot( e[t[1]][2], e[t[0]][2] ) / v[t[0]][2] / ( t[1] - t[0] )
+    b2 = ( v[t[3]][2] / v[t[1]][2] - 1 ) / ( t[3] - t[1] )
+    return b1, s1, b2
+
+def bulk_reuss():
+    # Reuss bound of the bulk modulus (Pa) of the elastic constants of
+    # Sanchez-Valle et al. 2011.
+    e = elastic()
+    c11, c33, c44, c12, c13, c14 = ( e[k][0] for k in (
+        'C11', 'C33', 'C44', 'C12', 'C13', 'C14' ) )
+    C = np.array( [ [ c11, c12, c13, c14, 0, 0 ],
+                    [ c12, c11, c13, -c14, 0, 0 ],
+                    [ c13, c13, c33, 0, 0, 0 ],
+                    [ c14, -c14, 0, c44, 0, 0 ],
+                    [ 0, 0, 0, 0, c44, c14 ],
+                    [ 0, 0, 0, 0, c14, ( c11 - c12 ) / 2 ] ] )
+    return 1e9 / np.linalg.inv( C )[:3, :3].sum()
+
+def cp_cv_fraction():
+    # (Cp - Cv)/Cp at room temperature (Hemingway et al. 1977) and at 600 K
+    # (Robie and Hemingway 1995) with the expansion() coefficients and the
+    # Reuss bulk modulus, in the cell of the proposed file.
+    b1, _, b2 = expansion()
+    T, cp, _ = hemingway()
+    T5, cp5, _ = robie1995()
+    tr = room()
+    f = out( fn )
+    return ( 5 * compare.cp_minus_cv( f, [ tr ], b1, bulk_reuss() )[0]
+             / cp[ list( T ).index( tr ) ],
+             5 * compare.cp_minus_cv( f, [ 600.0 ], b2, bulk_reuss() )[0]
+             / cp5[ list( T5 ).index( 600.0 ) ] )
+
+def f_point( key ):
+    # Lowest phonon energy (meV) at F, the end of Gamma-D (rhombohedral
+    # (1/2,0,1/2), equivalent to the hexagonal (1/2,0,2) of Stekiel et al.
+    # 2019).
+    b = phonopy( key )['bands']['Gamma-D']
+    return THZ * min( f[-1] for f in b['branches'] )
+
+# Lowest phonon energy at F measured by inelastic X-ray scattering at
+# ambient conditions (Stekiel et al. 2019, p. 5 of the article) and that of
+# their own calculation (CASTEP, Wu-Cohen GGA, same page), meV.
+stekiel_f = 22.4
+stekiel_f_dft = 21.1
+
+def rises( f ):
+    # msd rise (Aa^2) from 297 to 773 K per element of a data file, and that
+    # of the Ueq of Markgraf and Reeder 1985.
+    if f is None:
+        u = { t : ueq( g ) for _, g, t in xray }
+        return { el : u[773.15][el] - u[297.15][el] for el in elements }
+    m = [ review.msd_at( f, t ) for t in ( 297.15, 773.15 ) ]
+    return { el : m[1][el] - m[0][el] for el in elements }
 
 def cel_tuple():
     return tuple( cell[k] for k in ( 'a', 'b', 'c', 'alpha', 'beta',
@@ -465,6 +605,7 @@ def export_thermo():
         calculated = True )
 
 def export_displacements():
+    _, ue, me = markgraf_uij()
     for key, src, sel in ( ( 'maslen1995', 'maslen', ( 0, ) ),
                            ( 'markgraf1985', 'markgraf', ( 1, 2, 3, 4, 5 ) ) ):
         rows = [ xray[i] for i in sel ]
@@ -475,16 +616,24 @@ def export_displacements():
                     ' extinction), as given in COD entry 9007692' )
         else:
             how = ( 'from the refinements of X-ray diffraction (Mo Kalpha) on'
-                    ' a single crystal at 24, 200, 300, 400 and 500 C, as'
-                    ' given in COD entries 9000971 to 9000975 (no'
-                    ' correction for extinction)' )
+                    ' a natural single crystal at 24, 200, 300, 400 and 500'
+                    ' C, without correction for extinction or absorption,'
+                    ' as given in COD entries 9000971 to 9000975, which'
+                    ' agree with the beta_ij of Table 4 of the publication'
+                    ' converted with the cells of Table 1 within 0.00001'
+                    ' Aa^2. Errors from those of the beta_ij of Table 4,'
+                    ' taken as independent (the error printed for beta11'
+                    ' of C at 500 C, 0.00006, is probably 0.0006)' )
         for el in elements:
+            ser = { 'temperatures_K' : T, 'msd_AA2' : [
+                round( ueq( f )[el], 5 ) for _, f, _ in rows ] }
+            if src == 'markgraf':
+                ser['msd_err_AA2'] = [ round( me[t][el], 5 ) for t in T ]
             compare.export_literature(
                 f'{key}_mgco3_{el.lower()}', REF[src], 'Mean squared'
                 f' displacement (Ueq, the trace of the uij in cartesian axes'
                 f' over 3) of {el} in magnesite, ' + how + '.', 'msd',
-                [ { 'temperatures_K' : T, 'msd_AA2' : [
-                    round( ueq( f )[el], 5 ) for _, f, _ in rows ] } ] )
+                [ ser ] )
         for el, comps, rel in (
                 ( 'Mg', ( 'U11', 'U33' ), 'U22 = U11, U12 = U11/2 and U13 ='
                   ' U23 = 0 for Mg at 0,0,0' ),
@@ -497,6 +646,9 @@ def export_displacements():
                     'site' : el, 'component' : comp, 'temperatures_K' : T,
                     'uij_AA2' : [ cif_uij( f )[2][el][i]
                                   for _, f, _ in rows ] } )
+                if src == 'markgraf':
+                    series[-1]['uij_err_AA2'] = [
+                        round( float( ue[t][el][i] ), 5 ) for t in T ]
             compare.export_literature(
                 f'{key}_mgco3_uij_{el.lower()}', REF[src], 'Anisotropic'
                 f' displacements of {el} in magnesite, ' + how + '. Only the'
@@ -590,8 +742,20 @@ def numbers():
     T4, cp4, _ = robie1994()
     T5, _, S5 = robie1995()
     vel = velocity_table()
+    b1, _, b2 = expansion()
+    K = bulk_reuss()
+    tr = room()
+    cpr = cp[ list( T ).index( tr ) ]
+    cp6 = robie1995()[1][ list( T5 ).index( 600.0 ) ]
     n = {}
     for k, f in keys.items():
+        # Cv/(Cp - (Cp - Cv)) - 1 at room temperature (Hemingway et al.) and
+        # at 600 K (Robie and Hemingway 1995), per mol of MgCO3.
+        dcv = {}
+        for t, c, b in ( ( tr, cpr, b1 ), ( 600.0, cp6, b2 ) ):
+            dcv[t] = ( 5 * compare.cv_file( f, [ t ] )[0]
+                       / ( c - 5 * compare.cp_minus_cv( f, [ t ], b, K )[0] )
+                       - 1 )
         d = { 'cv' : { t : compare.cv_file( f, [ t ] )[0] * 5 / c - 1
                        for t, c in zip( T, cp, strict = True ) },
               'cv4' : { t : compare.cv_file( f, [ t ] )[0] * 5 / c - 1
@@ -602,7 +766,9 @@ def numbers():
                                     *zip( T, S, strict = True ) ) },
               's298' : 5 * compare.entropy_file( f, [ room() ] )[0],
               'msd' : { t : review.msd_at( f, t ) for _, _, t in xray },
-              'vel' : vel[k] }
+              'vel' : vel[k], 'dcv' : dcv,
+              'cv600' : 5 * compare.cv_file( f, [ 600.0 ] )[0] / cp6 - 1,
+              'rise' : rises( f ) }
         n[k] = d
     return n
 
@@ -617,6 +783,8 @@ def validation():
         return ', '.join( f'{pct( rel( d, 295.0, el ), 0 )} ({el})'
                           for el in elements )
     cd, th = debye_elastic( [ 20.0 ] )
+    b1, _, b2 = expansion()
+    cpcv = cp_cv_fraction()
     i20 = list( T ).index( 20.0 )
     tr = room()
     s298 = float( S[ list( T ).index( tr ) ] )
@@ -653,7 +821,15 @@ def validation():
         ' too soft at low energies. Below 20 K the measured Cp falls below'
         ' the Debye heat capacity of the elastic constants of Sanchez-Valle'
         f' et al. 2011 (Debye temperature {th:.0f} K, {cd[0]:.3f} against'
-        f' {cp[i20]:.3f} J/(K mol MgCO3) at 20 K).' )
+        f' {cp[i20]:.3f} J/(K mol MgCO3) at 20 K). Cp - Cv = T V beta^2 K,'
+        ' with the volume expansion of the cells of Markgraf and Reeder 1985'
+        f' ({b1 * 1e5:.2f}e-5/K from 24 to 200 C, {b2 * 1e5:.2f}e-5/K from'
+        ' 200 to 400 C) and the Reuss bulk modulus of the elastic constants'
+        f' ({bulk_reuss() / 1e9:.0f} GPa), is {pct( cpcv[0] )} of Cp at'
+        f' {tr:g} K and {pct( cpcv[1] )} at 600 K. Without it the Cv of'
+        f' {fn} is {pct( P["dcv"][tr] )} from the measured Cv at {tr:g} K'
+        f' and {pct( P["dcv"][600.0] )} at 600 K (Robie and Hemingway'
+        ' 1995).' )
     s_comment = (
         f'Hemingway et al. 1977 up to 380 K, with S({tr:g} K) ='
         f' {s298:.2f} J/(K mol MgCO3), and the evaluation of Robie and'
@@ -666,6 +842,7 @@ def validation():
         f' {pct( P["s"][1000.0] )} from those of {fn} at 298.15, 600 and'
         ' 1000 K, positive where the measured entropy is lower, as the'
         ' phonons soften with thermal expansion.' )
+    r0 = rises( None )
     def msd_comment( el ):
         return (
             f'Ueq of {el} from X-ray diffraction on single crystals:'
@@ -674,7 +851,13 @@ def validation():
             ' Aa^2 at 773 K (Markgraf and Reeder 1985, without correction'
             f' for extinction). {fn} gives {pct( rel( P, 295.0, el ), 0 )},'
             f' {pct( rel( P, 297.15, el ), 0 )} and'
-            f' {pct( rel( P, 773.15, el ), 0 )} from these.' )
+            f' {pct( rel( P, 773.15, el ), 0 )} from these. From 297 to 773'
+            f' K the measured Ueq rises by {r0[el]:.5f} Aa^2, the msd of'
+            f' {fn} by {P["rise"][el]:.5f} Aa^2 (phonondb'
+            f' {D["rise"][el]:.5f}, without the non-analytic term'
+            f' {A["rise"][el]:.5f}). The rise does not depend on static'
+            ' offsets such as extinction, while thermal expansion makes the'
+            ' measured rise larger than a harmonic one.' )
     lo = [ rel( d, 295.0, 'C' ) for d in n.values() ]
     c_note = ( ' The two refinements agree for C, while the three phonon'
                f' calculations shown give {pct( max( lo ), 0 )} to'
@@ -709,8 +892,16 @@ def validation():
         ' from the measured ones by ' + vrange( P['vel'] ) + f' for {fn},'
         ' ' + vrange( D['vel'] ) + ' for phonondb and ' + vrange( A['vel'] )
         + ' without the non-analytic term. The transverse waves along'
-        f' Gamma-A and Gamma-D are the slowest in {fn}. No measured phonon'
-        ' dispersion of magnesite is shown.' )
+        f' Gamma-A and Gamma-D are the slowest in {fn}. The only measured'
+        ' phonon dispersion of magnesite, by inelastic X-ray scattering'
+        ' (Stekiel et al. 2019), is given in a figure only, with the lowest'
+        f' energy at F (the end of Gamma-D) stated as {stekiel_f} meV. The'
+        f' lowest energy there is {f_point( proposed ):.1f} meV for {fn}'
+        f' ({pct( f_point( proposed ) / stekiel_f - 1 )}),'
+        f' {f_point( "phonondb" ):.1f} meV for phonondb'
+        f' ({pct( f_point( "phonondb" ) / stekiel_f - 1 )}) and'
+        f' {f_point( other ):.1f} meV without the non-analytic term'
+        f' ({pct( f_point( other ) / stekiel_f - 1 )}).' )
     uij_reason = ( 'A curve and a series of each data set shown for each'
                    ' of the four independent components of the uij of O.' )
     vecs = direction_vectors()

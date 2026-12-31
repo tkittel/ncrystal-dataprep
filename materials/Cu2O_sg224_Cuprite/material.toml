@@ -6,5 +6,7 @@ Cu added, header updated (phase range up to the melting point at 1517K, \
 note that the VDOS curves are too soft: mean squared displacements 1.8 \
 times the measured ones, heat capacity 38% above that measured from 14 to \
 20K). Proposed for the maintainer: VDOS curves from Materials Project \
-phonons with the energies below 20meV scaled up by 15%."""
+phonons with the energies below 20meV scaled up by 15%, which brings \
+the acoustic branches within 2% of the dispersion measured at room \
+temperature."""
 nctest_reason = "uij of Cu added for release 5.0.0"

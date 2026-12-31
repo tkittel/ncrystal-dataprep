@@ -1,0 +1,20 @@
+{
+ "id": "kirfel2005_mg2sio4_o",
+ "reference": {
+  "authors": ["A.Kirfel", "T.Lippmann", "P.Blaha", "K.Schwarz", "D.F.Cox", "K.M.Rosso", "G.V.Gibbs"],
+  "title": "Electron density distribution and bond critical point properties for forsterite, Mg2SiO4, determined with synchrotron single crystal X-ray diffraction data",
+  "publication": "Physics and Chemistry of Minerals 32 (2005) 301-313",
+  "year": 2005,
+  "doi": "10.1007/s00269-005-0468-5"
+ },
+ "origin": "Mean squared displacement (Ueq, (U11+U22+U33)/3) of O, averaged over its sites 4c, 4c and 8d by multiplicity, in synthetic forsterite (Czochralski sphere), from synchrotron X-ray diffraction (100.6 keV) on a single crystal at room temperature (not stated, taken as 293 K), the high order refinement (HO, 0.7) of Table 2 of the publication, without correction for thermal diffuse scattering. Errors from those printed for the Uij.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.004924],
+   "msd_err_AA2": [1.2e-05]
+  }
+ ]
+}

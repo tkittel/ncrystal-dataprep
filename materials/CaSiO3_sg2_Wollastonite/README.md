@@ -11,7 +11,10 @@
   reproduce the measured entropy (Krupka et al. 1985, Robie and Hemingway
   1995) to within 2.3% in phonon energy from 50 to 1400K, Cv within 1% of
   Cp from 250 to 380K, and the measured displacements of Ca and O within
-  2% (Si 10.5% below). The old Debye model, with the new structure, is
+  2% (Si 10.5% below) of wollastonite-2M, and all three within 4% of the
+  isotropic B of a crystal of wollastonite-1A (Ohashi and Finger 1978).
+  Their lowest acoustic modes are about 10% too soft (Cv 28% above Cp from
+  15 to 30K). The old Debye model, with the new structure, is
   kept in `output/` for comparison: a decision for the maintainer.
 - **uij added** for all 15 sites (anisotropy 0.14 to 1.31), shapes at
   293K from the same calculation.
@@ -75,9 +78,27 @@ heavy Ca the smallest msd. It matches the entropy only from 50 to 100K.
   "Low-temperature heat capacities and derived thermodynamic properties
   of anthophyllite, diopside, enstatite, bronzite, and wollastonite",
   Am. Mineral. 70 (1985) 249 (free at
-  http://www.minsocam.org/ammin/AM70/AM70_249.pdf): Table 13, Cp and S of
-  wollastonite (Willsboro, New York) from 5 to 380K, typed into
-  `scripts/produce.py` (20 to 380K), checked against the page image.
+  http://www.minsocam.org/ammin/AM70/AM70_249.pdf): Table 13 (p. 258),
+  smoothed Cp and S of wollastonite (Willsboro, New York) from 5 to 380K
+  (used from 20K), and Table 7 (p. 254), the 94 measured specific heats in
+  J/(g K) from 6.3 to 386.2K (series 3 to 12, times 116.164 g/mol, not
+  corrected for the impurities, which the smoothed values are by up to
+  0.25%), both in `input/`. Cp of Table 13 at 110K is printed 37.60
+  J/(K mol), while its neighbours, the entropy and the point of Table 7 at
+  110.49K (36.85) imply about 36.7: a misprint (the row is not used). The
+  point of Table 7 at 271.47K (0.7105 J/(g K)) is about 0.9% above the
+  trend of its neighbours (as printed). The entropy of the measured points
+  at 298.15K is 81.67 J/(K mol), against 81.69(12) stated.
+- Y. Ohashi and L. W. Finger, "The role of octahedral cations in
+  pyroxenoid crystal chemistry. I. Bustamite, wollastonite, and the
+  pectolite-schizolite-serandite series", Am. Mineral. 63 (1978) 274 (free
+  at http://www.minsocam.org/ammin/AM63/AM63_274.pdf): Table 5 (pp.
+  278-279), positions and isotropic B of two natural crystals of
+  wollastonite-1A by X-ray diffraction (Mo Ka, temperature not stated):
+  Mn-WO (Broken Hill, octahedral Ca0.961Mn0.034Fe0.005) and Fe-WO (Scawt
+  Hill, Ca0.949Mn0.005Fe0.036Mg0.010), in `input/`. The errors of B are
+  printed once for all samples (0.01 to 0.03 Aa^2 for Ca, 0.04 to 0.07 for
+  O). Used as a check of the msd.
 - R. A. Robie and B. S. Hemingway, U.S. Geological Survey Bulletin 2131
   (1995), https://doi.org/10.3133/b2131, p. 342: Cp and S of wollastonite
   from 298.15 to 1400K (pseudowollastonite above 1398K), typed into
@@ -155,7 +176,45 @@ change of the mean ln(E)):
 
 The curves are about 2% too soft near room temperature (as usual for
 these calculations), and Cv falls below Cp at high temperatures (Cp-Cv
-and anharmonicity). The msd of Ca and O agree with the displacements
+and anharmonicity, no thermal expansion and bulk modulus were sourced to
+separate them).
+
+Against the 94 measured points of Krupka et al. 1985 (Table 7), mean
+Cv/Cp-1 in each range (lowest to highest, number of points):
+
+| K | new file | old file (Debye 539K) |
+| --- | --- | --- |
+| 5-15 | +38.6% (+0.7 to +133.1%, 10) | +5.3% (-22.3 to +78.0%, 10) |
+| 15-30 | +27.9% (+17.9 to +37.9%, 8) | -20.2% (-32.9 to -3.9%, 8) |
+| 30-60 | +9.8% (+6.9 to +15.3%, 9) | -23.8% (-33.7 to -12.8%, 9) |
+| 60-100 | +5.5% (+4.6 to +6.7%, 8) | +8.5% (-8.2 to +22.5%, 8) |
+| 100-200 | +2.9% (+1.6 to +4.4%, 20) | +34.2% (+25.2 to +36.8%, 20) |
+| 200-300 | +0.5% (-0.9 to +1.5%, 21) | +28.6% (+23.6 to +34.3%, 21) |
+| 300-390 | -0.6% (-1.0 to -0.2%, 18) | +19.8% (+16.0 to +23.1%, 18) |
+
+The points below 9.5K scatter by up to 55% about the smoothed values (5%
+uncertainty at 5K as stated). Cp/T^3 of the points from 9.6 to 15.1K
+gives Debye temperatures of 508 to 548K (Robie 1988: 539K), the curves of
+the new file have 486K at 0K. Their lowest acoustic modes are about 10%
+too soft, which puts Cv 28% above Cp from 15 to 30K. This part of the
+spectrum holds little weight: above 100K Cv is within 4.4%, and the
+entropy within 2.3% in phonon energy from 50K on.
+
+The msd of the new file also agree with the isotropic displacements of
+wollastonite-1A itself (Ohashi and Finger 1978, Table 5), mean U =
+B/(8 pi^2) of the sites (Aa^2):
+
+| | Ca | Si | O |
+| --- | --- | --- | --- |
+| Mn-WO (Broken Hill) | 0.00718 | 0.00540 | 0.00971 |
+| Fe-WO (Scawt Hill) | 0.00891 | 0.00671 | 0.01213 |
+| new file at 293K | 0.0071 (-1.2%, -20.4%) | 0.0052 (-3.2%, -22.0%) | 0.0093 (-3.8%, -23.0%) |
+| old file at 293K | 0.0040 (-44.3%, -55.1%) | 0.0057 (+5.6%, -15.0%) | 0.0100 (+3.1%, -17.5%) |
+
+The two crystals differ by 20 to 25% for all elements, more than their
+few % of Mn or Fe explain, so the spread is a measure of the accuracy of
+such B. Mn-WO, the closer to CaSiO3, agrees with the new file within 4%,
+also for Si, which is 10.5% below the mean Ueq of wollastonite-2M. The msd of Ca and O agree with the displacements
 measured by Hesse 1984 in wollastonite-2M (mean Ueq of the sites, Ca
 -1.4%, O -1.6%), that of Si is 10.5% below (the three Si sites of Hesse
 spread only from 0.0057 to 0.0060 Aa^2):
@@ -192,15 +251,21 @@ Delivered to ncrystal-datalib (`results/datalib/`, written by
 al. 1985 and Robie and Hemingway 1995 (to 1300K, below the transition to
 pseudowollastonite), of the msd of each element against the mean Ueq of
 wollastonite-2M of Hesse 1984 (room temperature), and of the phonon
-spectra, and the summary of `results/summary.md`. The phonondb curves of
+spectra, and the summary of `results/summary.md`. The heat capacity plot
+also has the measured points of Table 7 (extra), the msd plots the mean U
+of the two wollastonite-1A crystals of Ohashi and Finger 1978 (Fe-WO
+extra). The phonondb curves of
 wollastonite-2M are not delivered (another polytype, many imaginary
 modes).
 
 ## Open issues
 
 - New VDOS curves or the old Debye model (`output/`): for the maintainer.
-- No displacements were found for wollastonite-1A itself (those of
-  wollastonite-2M are used as a check).
-- The msd of Si is 10.5% below the mean Ueq of Hesse 1984 (Ca and O
-  within 2%). With the force constants of 2026-12-13 without Born charges
-  it was 2.6% below.
+- Displacements of wollastonite-1A itself: only isotropic X-ray B of two
+  natural crystals (Ohashi and Finger 1978), which differ by 20 to 25%.
+  The msd of Si is 10.5% below the mean Ueq of wollastonite-2M (Hesse
+  1984) but 3.2% below that of the Mn-WO crystal of Ohashi and Finger.
+- The curves are about 10% too soft in the lowest acoustic modes (Debye
+  temperature 486K at 0K against 508 to 548K of Cp/T^3), so Cv is 28%
+  above Cp from 15 to 30K. Elastic constants of wollastonite would test
+  this.

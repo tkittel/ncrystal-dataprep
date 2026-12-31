@@ -1,7 +1,7 @@
 summary = """
-Litharge (alpha-PbO, tetragonal), stable up to 762K, where it turns into massicot, and slightly distorted below 208K. The structure is the single crystal X-ray refinement of Boher et al. (1985) at 295K. The anisotropic displacements have the shapes of the PBEsol phonons of phonondb (mp-19921), which match those of the neutron refinement of the same work (anisotropy 0.06 against 0.04 for Pb, 0.74 against 0.67 for O). The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files.
+Litharge (alpha-PbO, tetragonal), stable up to 762K, where it turns into massicot, and slightly distorted below 208K. The structure is the X-ray powder refinement of Boher et al. (1985) at 295K. The anisotropic displacements have the shapes of the phonons of phonondb (mp-19921), which match those of the neutron refinement of the same work. The VDOS curves were made by K. Ramic with OCLIMAX from phonondb.
 
-The curves start at 1.5meV, and their extension to lower energies has too many modes: the mean squared displacements at 300K are 30% (Pb) and 19% (O) above the neutron values, and the NIST-JANAF entropy implies phonon energies 5.5% higher at 298.15K. The later phonondb calculation, nearly the same above 2meV, gives displacements 2% and 10% below, and 2.6% by the entropy. Above 500K the measured Cp exceeds the harmonic Cv by more than 10%. No measured total cross sections of PbO were found.
+The curves start at 1.5meV, and their extension below has too many modes: the mean squared displacements at 300K are 30% (Pb) and 19% (O) above the neutron values, and the NIST-JANAF entropy implies phonon energies 5.5% higher at 298.15K. Their heat capacity is 1 to 2% above that measured by King (1958) from 53 to 100K. The later phonondb calculation, nearly the same above 2meV, gives displacements 2% and 10% below, 2.6% by the entropy, and Cp within 0.5% below 100K. Above 500K Cp exceeds the harmonic Cv by over 10%. No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -55,7 +55,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Pb"
 cfg = [""]
-comment = "Ueq of Pb from the anisotropic displacements of Boher et al. 1985 (neutron diffraction at 300 K, uncertainties not in the CIF): 0.0185 Aa^2. PbO-alpha_sg129_Litharge.ncmat gives 0.0241 Aa^2 at 300 K (+30%), phonondb 0.0182 Aa^2 (-2%). The Uiso of the X-ray powder refinements of the same work are not measurements (they were fixed, p. 345), so they are not shown."
+comment = "Ueq of Pb from the anisotropic displacements of Boher et al. 1985 (neutron powder diffraction at 2, 30, 77 and 300 K): 0.0185(4) Aa^2 at 300 K. PbO-alpha_sg129_Litharge.ncmat gives 0.0241 Aa^2 there (+30%), phonondb 0.0182 Aa^2 (-2%). At 2 K the measured 0.0071 Aa^2 is far above the zero-point motion of both (0.0015 and 0.0014 Aa^2), and from 77 to 300 K it rises by 0.0097 Aa^2, against 0.0177 in PbO-alpha_sg129_Litharge.ncmat and 0.0133 in phonondb: below about 200 K alpha-PbO is slightly orthorhombic and modulated, and its refined displacements are not thermal alone. The Uiso of the X-ray powder refinements of the same work are not measurements (they were fixed, p. 345), so they are not shown."
 xmin = 5
 xmax = 762
 
@@ -67,7 +67,7 @@ element = "Pb"
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Ueq of O from the anisotropic displacements of Boher et al. 1985 (neutron diffraction at 300 K, uncertainties not in the CIF): 0.0236 Aa^2. PbO-alpha_sg129_Litharge.ncmat gives 0.0282 Aa^2 at 300 K (+19%), phonondb 0.0213 Aa^2 (-10%). The Uiso of the X-ray powder refinements of the same work are not measurements (they were fixed, p. 345), so they are not shown."
+comment = "Ueq of O from the anisotropic displacements of Boher et al. 1985 (neutron powder diffraction at 2, 30, 77 and 300 K): 0.0236(6) Aa^2 at 300 K. PbO-alpha_sg129_Litharge.ncmat gives 0.0282 Aa^2 there (+19%), phonondb 0.0213 Aa^2 (-10%). At 2 K the measured 0.0126 Aa^2 is far above the zero-point motion of both (0.0042 and 0.0040 Aa^2), and from 77 to 300 K it rises by 0.0100 Aa^2, against 0.0190 in PbO-alpha_sg129_Litharge.ncmat and 0.0139 in phonondb: below about 200 K alpha-PbO is slightly orthorhombic and modulated, and its refined displacements are not thermal alone. The Uiso of the X-ray powder refinements of the same work are not measurements (they were fixed, p. 345), so they are not shown."
 xmin = 5
 xmax = 762
 
@@ -79,7 +79,7 @@ element = "O"
 kind = "uij"
 title = "anisotropic displacements of Pb"
 cfg = [""]
-comment = "Boher et al. 1985 (neutron diffraction at 300 K, uncertainties not in the CIF). The curves have the shape of the uij of Pb in PbO-alpha_sg129_Litharge.ncmat, scaled to the mean squared displacement of its phonon spectrum. At 300 K they give U11 and U33 of 0.0246 and 0.0231 Aa^2, measured 0.0187 and 0.0180 Aa^2 (U22 = U11, the others 0 by symmetry). The anisotropy (largest minus smallest principal value, over their mean) is 0.06 in the curves and 0.04 measured."
+comment = "Boher et al. 1985 (neutron powder diffraction at 2, 30, 77 and 300 K, compared at 300 K, in the tetragonal phase). The curves have the shape of the uij of Pb in PbO-alpha_sg129_Litharge.ncmat, scaled to the mean squared displacement of its phonon spectrum. At 300 K they give U11 and U33 of 0.0246 and 0.0231 Aa^2, measured 0.0187 and 0.0180 Aa^2 (U22 = U11, the others 0 by symmetry). The anisotropy (largest minus smallest principal value, over their mean) is 0.06 in the curves and 0.04 measured."
 xmin = 5
 xmax = 762
 
@@ -90,7 +90,7 @@ literature = "boher1985_pbo_uij_pb"
 kind = "uij"
 title = "anisotropic displacements of O"
 cfg = [""]
-comment = "Boher et al. 1985 (neutron diffraction at 300 K, uncertainties not in the CIF). The curves have the shape of the uij of O in PbO-alpha_sg129_Litharge.ncmat, scaled to the mean squared displacement of its phonon spectrum. At 300 K they give U11 and U33 of 0.0213 and 0.0421 Aa^2, measured 0.0184 and 0.0342 Aa^2 (U22 = U11, the others 0 by symmetry). The anisotropy (largest minus smallest principal value, over their mean) is 0.74 in the curves and 0.67 measured."
+comment = "Boher et al. 1985 (neutron powder diffraction at 2, 30, 77 and 300 K, compared at 300 K, in the tetragonal phase). The curves have the shape of the uij of O in PbO-alpha_sg129_Litharge.ncmat, scaled to the mean squared displacement of its phonon spectrum. At 300 K they give U11 and U33 of 0.0213 and 0.0421 Aa^2, measured 0.0184 and 0.0342 Aa^2 (U22 = U11, the others 0 by symmetry). The anisotropy (largest minus smallest principal value, over their mean) is 0.74 in the curves and 0.67 measured."
 xmin = 5
 xmax = 762
 

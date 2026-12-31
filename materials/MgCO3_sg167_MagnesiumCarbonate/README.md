@@ -81,8 +81,8 @@ has no table of MgCO3.
 | Source | T | a, c [Aa] | uij | used for |
 | --- | --- | --- | --- | --- |
 | Maslen et al. 1995 (COD 9007692), synchrotron, sphere, no significant extinction | 295K | 4.632, 15.007 (COD 15.002) | yes | structure, uij shapes, msd |
-| Markgraf and Reeder 1985 (COD 9000971-9000975), Mo Ka, no extinction correction | 297, 473, 573, 673, 773K | 4.635, 15.019 at 297K | yes | msd, uij |
-| Oh, Morikawa, Iwai and Aoki 1973 (COD 9000380), synthetic crystal | not stated | 4.637, 15.023 | yes | compared only |
+| Markgraf and Reeder 1985 (COD 9000971-9000975, Tables 1 and 4), natural crystal, Mo Ka, no extinction or absorption correction | 297, 473, 573, 673, 773K | 4.635, 15.019 at 297K | yes | msd, uij, cells |
+| K. D. Oh, Morikawa, Iwai and Aoki 1973 (COD 9000380), synthetic crystal | not stated | 4.637, 15.023 | yes | compared only |
 | Maslen et al. 1993 (COD 2101057) | room | 4.633, 15.023 | no | compatible |
 | Graf 1961 (COD 9000096), Ross 1997 (COD 9001849), Bromiley 2007 (COD 9010210) | room | 15.016-15.019 | no | not used |
 | mp-5348 (Materials Project) | DFT | 4.641, 14.887 | | compatible |
@@ -124,11 +124,28 @@ Measurements:
   compiled by Pennacchioni 2022 (Chen et al. 2006 differ more and have no
   chemical analysis).
 - Displacements: the CIF files above (uij as given in COD, no standard
-  uncertainties there).
-- No measured phonon dispersion, inelastic spectrum or neutron diffraction
-  displacements of magnesite were found in open sources (Stekiel et al.
-  2019 measured the dispersion by inelastic X-ray scattering: requested in
-  `open.json`). Raman and infrared frequencies at Gamma are in the
+  uncertainties there). For Markgraf and Reeder 1985 the beta_ij of Table
+  4 (p. 593, anisotropic refinements) with the cells of Table 1 (p. 591)
+  are in `input/`: converted to uij they agree with the COD entries within
+  0.00001 Aa^2 at all five temperatures, and give the errors of the Ueq
+  (0.0002 Aa^2 for Mg and O, 0.0003 to 0.0005 for C). The caption of Table
+  4 says Aa^2, but the values are the dimensionless beta_ij of its
+  footnote. Two printed oddities: beta11 of C at 500 C is 0.01360(6), an
+  error ten times smaller than all others (probably 0.0136(6)), and in the
+  rigid-body columns (not used) beta11 of Mg at 200 C is 0.0027(3), where
+  the anisotropic value 0.0087(3) and the neighbouring temperatures
+  suggest 0.0087. The crystal is natural magnesite from Brumado
+  (Mg0.984Mn0.008Fe0.007Ca0.001CO3).
+- Phonon dispersion: Stekiel, Girard, Nguyen-Thanh, Bosak, Milman and
+  Winkler 2019 measured the transverse acoustic branch along Gamma-F of
+  synthetic magnesite by inelastic X-ray scattering at ambient conditions
+  (Fig. 2, five points, figure only, no table). The text (p. 5) gives the
+  lowest energy at F as 22.4 meV, against 21.1 meV of their own
+  calculation (CASTEP, Wu-Cohen GGA). F is the end of Gamma-D here
+  (rhombohedral (1/2,0,1/2), hexagonal (1/2,0,2) in the paper). Only this
+  number is used, no points read off the figure.
+- No inelastic spectrum or neutron diffraction displacements of magnesite
+  were found. Raman and infrared frequencies at Gamma are in the
   literature, but no open tabulation was used.
 
 ## Structure
@@ -212,16 +229,72 @@ Robie and Hemingway 1995 the entropy implies phonon energies 1.5% and
 5.5% below those of the proposed curves at 600 and 1000K (thermal
 expansion, metastable above 680K).
 
+Cp - Cv = T V beta^2 K, with the volume expansion of the cells of
+Markgraf and Reeder 1985 (Table 1: 2.85(57)e-5/K from 24 to 200 C,
+3.92e-5/K from 200 to 400 C) and the Reuss bulk modulus of the elastic
+constants of Sanchez-Valle et al. 2011 (112 GPa), is 1.0% of Cp at
+298.15K and 2.7% at 600K. Cv/(Cp - (Cp - Cv)) - 1:
+
+| Candidate | 298.15K (Hemingway et al. 1977) | 600K (Robie and Hemingway 1995) |
+| --- | --- | --- |
+| NCrystal 4.4.6 | +1.4% (Cv/Cp-1 +0.4%) | -1.5% (-4.2%) |
+| Materials Project, Born charges (proposed) | -0.3% (-1.3%) | -2.1% (-4.7%) |
+| phonondb, Born charges | -0.0% (-1.0%) | -2.1% (-4.7%) |
+| Materials Project, no LO-TO term | -0.3% (-1.3%) | -2.1% (-4.7%) |
+
+With the Cp - Cv term the new candidates match the room temperature heat
+capacity within 0.3%. The error of the expansion coefficient (20%) makes
+that of Cp - Cv about 40%, so the term does not separate them.
+
 ![heat capacity](results/plots/heatcapacity.svg)
 
-Displacements (`plots/msd.svg`), msd/Ueq-1 of the data files:
+Displacements (`plots/msd.svg`), msd/Ueq-1 of the data files against
+Maslen et al. 1995 at 295K (Mg, C, O):
 
-| Candidate | Maslen 295K Mg, C, O | Markgraf 297K Mg, C, O | Markgraf 773K Mg, C, O |
+| Candidate | Maslen 295K |
+| --- | --- |
+| NCrystal 4.4.6 | -6%, -1%, +2% |
+| Materials Project, Born charges (proposed) | -12%, -15%, -11% |
+| phonondb, Born charges | -13%, -14%, -9% |
+| Materials Project, no LO-TO term | -18%, -21%, -16% |
+
+and against Markgraf and Reeder 1985 (Table 4, Mg, C, O):
+
+| Candidate | 24C (297K) | 200C (473K) | 300C (573K) | 400C (673K) | 500C (773K) |
+| --- | --- | --- | --- | --- | --- |
+| NCrystal 4.4.6 | +18%, -2%, +10% | +22%, +13%, +22% | +18%, +14%, +21% | +11%, +12%, +14% | +4%, +7%, +9% |
+| Materials Project, Born charges (proposed) | +10%, -15%, -4% | +14%, -4%, +5% | +10%, -3%, +4% | +3%, -5%, -2% | -4%, -9%, -6% |
+| phonondb, Born charges | +10%, -15%, -3% | +13%, -3%, +7% | +9%, -2%, +6% | +3%, -4%, 0% | -4%, -8%, -5% |
+| Materials Project, no LO-TO term | +3%, -22%, -10% | +6%, -12%, -1% | +2%, -11%, -2% | -4%, -13%, -8% | -11%, -17%, -12% |
+| Ueq measured [Aa^2] | 0.00535, 0.00577, 0.00688 | 0.00780, 0.00734, 0.00931 | 0.00965, 0.00859, 0.01123 | 0.01197, 0.01010, 0.01383 | 0.01465, 0.01204, 0.01660 |
+| error [Aa^2] | 0.00020, 0.00047, 0.00022 | 0.00020, 0.00036, 0.00022 | 0.00020, 0.00036, 0.00020 | 0.00020, 0.00036, 0.00023 | 0.00023, 0.00027, 0.00027 |
+
+The rise from 297 to 773K does not depend on static offsets such as
+extinction or bonding density, which are largely the same at all
+temperatures in one refinement (Aa^2, measured rise over calculated in brackets):
+
+| | Mg | C | O |
 | --- | --- | --- | --- |
-| NCrystal 4.4.6 | -6%, -1%, +2% | +18%, -2%, +10% | |
-| Materials Project, Born charges (proposed) | -12%, -15%, -11% | +10%, -15%, -4% | -4%, -9%, -6% |
-| phonondb, Born charges | -13%, -14%, -9% | +9%, -15%, -3% | |
-| Materials Project, no LO-TO term | -18%, -21%, -16% | +3%, -22%, -10% | |
+| Markgraf and Reeder (Ueq) | 0.00930 | 0.00627 | 0.00972 |
+| NCrystal 4.4.6 | 0.00892 (1.04) | 0.00725 (0.86) | 0.01047 (0.93) |
+| Materials Project, Born charges (proposed) | 0.00825 (1.13) | 0.00605 (1.04) | 0.00892 (1.09) |
+| phonondb, Born charges | 0.00819 (1.14) | 0.00611 (1.03) | 0.00907 (1.07) |
+| Materials Project, no LO-TO term | 0.00761 (1.22) | 0.00545 (1.15) | 0.00831 (1.17) |
+
+Thermal expansion softens the phonons, so the measured rise should be
+somewhat larger than a harmonic one: the entropy implies phonon energies
+1.5% below the proposed curves at 600K and 5.5% at 1000K, which raises
+the msd by about 3% and 11%. The proposed curves and
+phonondb (ratios 1.03 to 1.14) fit this, the curves without the
+non-analytic term (1.15 to 1.22) are too stiff, and those of the file
+(0.86 to 1.04) too soft for C and O.
+
+Cells of Markgraf and Reeder (Table 1): a from 4.635(2) to 4.650(1) Aa
+and c from 15.019(3) to 15.186(2) Aa between 24 and 500 C, mean linear
+expansion 6.8e-6/K along a and 2.34e-5/K along c, volume 3.76e-5/K. At
+24 C their cell is 0.06% (a) and 0.08% (c) above that of Maslen et al.
+used in the proposed file. The data file has one cell for all
+temperatures: at 773K its Bragg edges along c are 1.1% off.
 
 The two refinements at room temperature differ by 24% for Mg, 7% for O
 and 1% for C. Markgraf and Reeder did not correct for extinction, which
@@ -253,6 +326,15 @@ LA, Gamma-D TA1, TA2, LA:
 | Materials Project, no LO-TO term | -6 -6 0, +12 +17 +6, +6 +13 +6 % | 9% |
 | phonondb, no LO-TO term | -2 -2 +11, +4 +17 +7, +10 +23 +1 % | 11% |
 
+Lowest phonon energy at F (the end of Gamma-D) against 22.4 meV
+measured by Stekiel et al. 2019 (p. 5): Materials Project with Born
+charges (proposed) 20.6 meV (-8.0%), phonondb 21.1 meV (-5.7%, with or
+without the non-analytic term, the same as the 21.1 meV of the paper's
+own calculation), Materials Project without the term 20.8 meV (-7.2%).
+All calculations are too soft at F by 6 to 8%, in line with their heat
+capacity above Cp at low temperatures. One number does not separate the
+candidates: the measured branch is a figure only.
+
 ![dispersion](results/plots/dispersion.svg)
 
 Total cross sections of the file and the proposed one at 293.15 and 77K
@@ -272,16 +354,21 @@ fit the heat capacity best (within -4 to +5% from 20 to 100K) but give
 msd 3% above to 22% below the X-ray values and lack the LO-TO splitting. The
 curves of the file are far too soft by the heat capacity and entropy,
 although their msd match the X-ray values (by being too soft). The
+measurements added since (msd from 297 to 773K, Cp - Cv, the energy at F)
+do not change this: the proposed curves and phonondb rise with
+temperature as measured and both are 6 to 8% soft at F. The
 alternatives are on the validation page as extra data files.
 
 ## Open issues
 
 - Apply the proposed file (or keep the curves of the file with a header
   fix): `open.json`.
-- The low temperature heat capacity of all candidates is above Cp, and
-  the measured Ueq of C are about 15% above all calculations: a measured
-  dispersion (Stekiel et al. 2019, requested) or neutron displacements
-  would settle which part of the spectrum is wrong.
+- The low temperature heat capacity of all candidates is above Cp, the
+  lowest energy at F is 6 to 8% below the measured one, and the measured
+  Ueq of C at room temperature are about 15% above all calculations (while
+  their rise to 773K agrees within 4%): neutron displacements or a
+  tabulated dispersion would settle which part of the spectrum is wrong.
+  The dispersion of Stekiel et al. 2019 is a figure only.
 - The COD 9007692 cell (c=15.002 against 15.007 Aa in the paper), for
   UPSTREAM_ERRORS.md.
 
@@ -292,8 +379,8 @@ alternatives are on the validation page as extra data files.
   9007692.
 - S. A. Markgraf and R. J. Reeder, Am. Mineral. 70 (1985) 590, COD 9000971
   to 9000975.
-- H. Oh, H. Morikawa, S. Iwai and H. Aoki, Am. Mineral. 58 (1973) 1029, COD
-  9000380.
+- K. D. Oh, H. Morikawa, S. Iwai and H. Aoki, Am. Mineral. 58 (1973) 1029,
+  COD 9000380.
 - B. S. Hemingway, R. A. Robie, J. R. Fisher and W. H. Wilson, J. Research
   U.S. Geol. Survey 5 (1977) 797,
   https://pubs.usgs.gov/journal/1977/vol5issue6/report.pdf
@@ -307,8 +394,9 @@ alternatives are on the validation page as extra data files.
   L24315, https://doi.org/10.1029/2011GL049981
 - L. Pennacchioni, Elastic properties of carbonates, thesis, Frankfurt
   (2022), https://doi.org/10.21248/gups.70780
-- M. Stekiel et al., Phys. Rev. B 99 (2019) 054101,
-  https://doi.org/10.1103/PhysRevB.99.054101 (not read).
+- M. Stekiel, A. Girard, T. Nguyen-Thanh, A. Bosak, V. Milman and B.
+  Winkler, Phys. Rev. B 99 (2019) 054101,
+  https://doi.org/10.1103/PhysRevB.99.054101
 - A. Togo, phonondb, mp-5348,
   https://mdr.nims.go.jp/datasets/461961af-f73e-4665-9e6e-2c17a2b0bb4b
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1,

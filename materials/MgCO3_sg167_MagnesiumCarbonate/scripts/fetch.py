@@ -187,6 +187,77 @@ sanchezvalle = """\
 quantity,value,uncertainty
 """ + SANCHEZVALLE
 
+# S. A. Markgraf and R. J. Reeder, Am. Mineral. 70 (1985) 590.
+markgraf1 = """\
+# S. A. Markgraf and R. J. Reeder, Am. Mineral. 70 (1985) 590, Table 1 (p.
+# 591), magnesite rows (the calcite rows are left out): cell a, c (Aa) and
+# V (Aa^3) of a natural single crystal from Brumado
+# (Mg0.984Mn0.008Fe0.007Ca0.001CO3) at T (C), with the errors printed.
+""" + """mineral,T_C,a,a_sd,c,c_sd,V,V_sd,unsure
+Magnesite,24,4.635,0.002,15.019,0.003,279.3,0.2,0
+Magnesite,200,4.639,0.002,15.065,0.003,280.7,0.2,0
+Magnesite,300,4.642,0.002,15.096,0.003,281.6,0.2,0
+Magnesite,400,4.646,0.001,15.139,0.002,282.9,0.1,0
+Magnesite,500,4.650,0.001,15.186,0.002,284.3,0.1,0
+"""
+
+markgraf4 = """\
+# S. A. Markgraf and R. J. Reeder, Am. Mineral. 70 (1985) 590, Table 4 (p.
+# 593), magnesite block: x of O and the anisotropic displacement factors
+# beta_ij of the anisotropic refinements at T (C), with the errors printed
+# (the columns of the rigid-body refinements are left out). The values
+# are dimensionless beta_ij (exp(-(beta11 h^2 + ... + 2 beta23 kl))),
+# although the caption says Aa^2. beta12 and beta13 are not printed (fixed
+# by symmetry), nor beta22 of Mg and C (= beta11). Printed oddities: C
+# b11 at 500 C is 0.01360(6), with an error ten times smaller than the
+# others (probably 0.0136(6), unsure = 1), and in the rigid-body columns
+# Mg b11 at 200 C is 0.0027(3) (its anisotropic value 0.0087(3) and the
+# neighbours suggest 0.0087).
+""" + """T_C,atom,x_O,x_O_sd,b11,b11_sd,b22,b22_sd,b33,b33_sd,b23,b23_sd,unsure
+24,C,,,0.0071,0.0005,,,0.0005,0.0001,,,0
+24,O,0.2778,0.0002,0.0058,0.0004,0.0091,0.0004,0.00082,0.00004,-0.0003,0.0001,0
+24,Mg,,,0.0059,0.0003,,,0.00056,0.00003,,,0
+200,C,,,0.0089,0.0005,,,0.00065,0.00006,,,0
+200,O,0.2775,0.0002,0.0081,0.0004,0.0121,0.0004,0.00109,0.00004,-0.0004,0.0001,0
+200,Mg,,,0.0087,0.0003,,,0.00080,0.00003,,,0
+300,C,,,0.0104,0.0005,,,0.00076,0.00006,,,0
+300,O,0.2772,0.0002,0.0097,0.0004,0.0144,0.0004,0.00132,0.00003,-0.0006,0.0001,0
+300,Mg,,,0.0107,0.0003,,,0.00099,0.00003,,,0
+400,C,,,0.0121,0.0005,,,0.00090,0.00006,,,0
+400,O,0.2767,0.0002,0.0122,0.0004,0.0175,0.0005,0.00160,0.00004,-0.0007,0.0001,0
+400,Mg,,,0.0134,0.0003,,,0.00120,0.00003,,,0
+500,C,,,0.01360,0.00006,,,0.00118,0.00007,,,1
+500,O,0.2764,0.0002,0.0138,0.0004,0.0202,0.0006,0.00202,0.00005,-0.0008,0.0001,0
+500,Mg,,,0.0158,0.0004,,,0.00154,0.00002,,,0
+"""
+
+mar = ( 'S. A. Markgraf and R. J. Reeder, Am. Mineral. 70 (1985) 590', None,
+        'https://www.minsocam.org/ammin/AM70/AM70_590.pdf' )
+
+TABLES = {
+    'hemingway1977_table6.csv' : (
+        hemingway, 'B. S. Hemingway, R. A. Robie, J. R. Fisher and W. H.'
+        ' Wilson, J. Research U.S. Geol. Survey 5 (1977) 797', None,
+        'https://pubs.usgs.gov/journal/1977/vol5issue6/report.pdf' ),
+    'robie1994_table5.csv' : (
+        robie1994, 'R. A. Robie and B. S. Hemingway, U.S. Geol. Survey'
+        ' Open-File Report 94-223 (1994)', '10.3133/ofr94223', None ),
+    'robie1995_magnesite.csv' : (
+        robie1995, 'R. A. Robie and B. S. Hemingway, U.S. Geol. Survey'
+        ' Bulletin 2131 (1995)', '10.3133/b2131', None ),
+    'sanchezvalle2011_table1.csv' : (
+        sanchezvalle, 'C. Sanchez-Valle, S. Ghosh and A. D. Rosa, Geophys.'
+        ' Res. Lett. 38 (2011) L24315', '10.1029/2011GL049981', None ),
+    'markgraf1985_table1.csv' : ( markgraf1, *mar ),
+    'markgraf1985_table4.csv' : ( markgraf4, *mar ) }
+
+def tables( p ):
+    for fn, ( text, origin, doi, url ) in TABLES.items():
+        p.add( fn, origin = origin, url = url or f'https://doi.org/{doi}',
+               **( { 'doi' : doi } if doi else {} ),
+               terms = 'publication-values',
+               note = 'values transcribed from the table' ).write_text( text )
+
 def main():
     p = fetch.Provenance()
     fetch.upstream_ncmat( p, 'MgCO3_sg167_MagnesiumCarbonate.ncmat' )
@@ -212,24 +283,7 @@ def main():
                  ' temperature of MgCO3' )
     fetch.janaf( p, 'C-095', note = 'CO2 (gas), for the decomposition'
                  ' temperature of MgCO3' )
-    for fn, text, origin, doi, url in (
-            ( 'hemingway1977_table6.csv', hemingway, 'B. S. Hemingway, R. A.'
-              ' Robie, J. R. Fisher and W. H. Wilson, J. Research U.S. Geol.'
-              ' Survey 5 (1977) 797', None,
-              'https://pubs.usgs.gov/journal/1977/vol5issue6/report.pdf' ),
-            ( 'robie1994_table5.csv', robie1994, 'R. A. Robie and B. S.'
-              ' Hemingway, U.S. Geol. Survey Open-File Report 94-223 (1994)',
-              '10.3133/ofr94223', None ),
-            ( 'robie1995_magnesite.csv', robie1995, 'R. A. Robie and B. S.'
-              ' Hemingway, U.S. Geol. Survey Bulletin 2131 (1995)',
-              '10.3133/b2131', None ),
-            ( 'sanchezvalle2011_table1.csv', sanchezvalle, 'C.'
-              ' Sanchez-Valle, S. Ghosh and A. D. Rosa, Geophys. Res. Lett. 38'
-              ' (2011) L24315', '10.1029/2011GL049981', None ) ):
-        p.add( fn, origin = origin, url = url or f'https://doi.org/{doi}',
-               **( { 'doi' : doi } if doi else {} ),
-               terms = 'publication-values',
-               note = 'values transcribed from the table' ).write_text( text )
+    tables( p )
     p.write()
 
 if __name__ == '__main__':

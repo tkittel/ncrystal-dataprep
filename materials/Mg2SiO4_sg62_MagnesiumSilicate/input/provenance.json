@@ -46,6 +46,14 @@
   "terms": "publication-values",
   "url": "https://janaf.nist.gov/tables/Mg-028.txt"
  },
+ "kirfel2005_table2.csv": {
+  "doi": "10.1007/s00269-005-0468-5",
+  "note": "values transcribed from the table",
+  "origin": "A. Kirfel, T. Lippmann, P. Blaha, K. Schwarz, D. F. Cox, K. M. Rosso and G. V. Gibbs, Phys. Chem. Minerals 32 (2005) 301",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1007/s00269-005-0468-5"
+ },
  "mp-2895.cif": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "DFT",
@@ -69,5 +77,19 @@
   "retrieved": "2026-12-13",
   "terms": "CC-BY-4.0",
   "url": "https://mdr.nims.go.jp/datasets/0995462c-07bb-441d-8ce3-833074139ad0"
+ },
+ "robie1982_table2.csv": {
+  "note": "values transcribed from the table",
+  "origin": "R. A. Robie, B. S. Hemingway and H. Takei, Am. Mineral. 67 (1982) 470",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://www.minsocam.org/ammin/AM67/AM67_470.pdf"
+ },
+ "robie1982_table5.csv": {
+  "note": "values transcribed from the table",
+  "origin": "R. A. Robie, B. S. Hemingway and H. Takei, Am. Mineral. 67 (1982) 470",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://www.minsocam.org/ammin/AM67/AM67_470.pdf"
  }
 }

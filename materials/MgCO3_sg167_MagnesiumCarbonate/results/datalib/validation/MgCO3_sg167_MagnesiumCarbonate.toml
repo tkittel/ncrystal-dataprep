@@ -1,7 +1,7 @@
 summary = """
 Magnesite (MgCO3, trigonal, SG-167), stable up to about 680K, where it decomposes into MgO and CO2 under 1 bar of CO2. The structure is the synchrotron X-ray refinement of Maslen et al. (1995) at 295K, with its cell (a=4.632Aa, c=15.007Aa). The anisotropic displacements of all sites have the shape of that refinement. The VDOS curves come from the force constants of the Materials Project (mp-5348), with the non-analytic term from its Born charges.
 
-The harmonic heat capacity is within 2% of the calorimetry of Hemingway et al. (1977) from 100 to 300K, but 7% above it at 50K, and the entropy implies phonon energies within 0.3% of those of the curves. The phonondb curves (extra data file) are 13% and 4% above it at 50 and 100K. At room temperature the mean squared displacements are 15% below to 10% above those of two X-ray refinements. Transverse sound waves along two directions are up to 25% slower than those of the measured elastic constants. No measured total cross sections were found.
+The harmonic heat capacity is within 2% of the calorimetry of Hemingway et al. (1977) from 100 to 300K, but 7% above it at 50K (phonondb curves: 13%). The mean squared displacements are 15% below to 10% above those of two X-ray refinements at room temperature, and their rise to 773K is within 12% of the measured one. The lowest phonon energy at F is 8% below that measured by X-ray scattering. Transverse sound waves along two directions are up to 25% slower than those of the elastic constants. No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -25,7 +25,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Adiabatic calorimetry of synthetic magnesite by Hemingway et al. 1977 from 13 to 380 K, and on request of natural crystals by Robie and Hemingway 1994, whose Cp is +4.0% and +3.9% from that of the synthetic sample at 40 and 50 K and within 1% from 70 K on. The harmonic Cv of MgCO3_sg167_MagnesiumCarbonate.ncmat is +8.8%, +6.9%, +1.9% and -1.3% from the Cp of Hemingway et al. at 30, 50, 100 and 298.15 K, and +2.8% from that of Robie and Hemingway at 50 K. A harmonic Cv can not exceed Cp, so the curves are somewhat too soft at low energies. Below 20 K the measured Cp falls below the Debye heat capacity of the elastic constants of Sanchez-Valle et al. 2011 (Debye temperature 744 K, 0.189 against 0.169 J/(K mol MgCO3) at 20 K)."
+comment = "Adiabatic calorimetry of synthetic magnesite by Hemingway et al. 1977 from 13 to 380 K, and on request of natural crystals by Robie and Hemingway 1994, whose Cp is +4.0% and +3.9% from that of the synthetic sample at 40 and 50 K and within 1% from 70 K on. The harmonic Cv of MgCO3_sg167_MagnesiumCarbonate.ncmat is +8.8%, +6.9%, +1.9% and -1.3% from the Cp of Hemingway et al. at 30, 50, 100 and 298.15 K, and +2.8% from that of Robie and Hemingway at 50 K. A harmonic Cv can not exceed Cp, so the curves are somewhat too soft at low energies. Below 20 K the measured Cp falls below the Debye heat capacity of the elastic constants of Sanchez-Valle et al. 2011 (Debye temperature 744 K, 0.189 against 0.169 J/(K mol MgCO3) at 20 K). Cp - Cv = T V beta^2 K, with the volume expansion of the cells of Markgraf and Reeder 1985 (2.85e-5/K from 24 to 200 C, 3.92e-5/K from 200 to 400 C) and the Reuss bulk modulus of the elastic constants (112 GPa), is +1.0% of Cp at 298.15 K and +2.7% at 600 K. Without it the Cv of MgCO3_sg167_MagnesiumCarbonate.ncmat is -0.3% from the measured Cv at 298.15 K and -2.1% at 600 K (Robie and Hemingway 1995)."
 xmin = 5
 xmax = 380
 
@@ -63,7 +63,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Mg"
 cfg = [""]
-comment = "Ueq of Mg from X-ray diffraction on single crystals: 0.00666 Aa^2 at 295 K (Maslen et al. 1995, synchrotron), 0.00535 Aa^2 at 297 K and 0.01465 Aa^2 at 773 K (Markgraf and Reeder 1985, without correction for extinction). MgCO3_sg167_MagnesiumCarbonate.ncmat gives -12%, +10% and -4% from these. The two refinements at room temperature differ by +24% for Mg."
+comment = "Ueq of Mg from X-ray diffraction on single crystals: 0.00666 Aa^2 at 295 K (Maslen et al. 1995, synchrotron), 0.00535 Aa^2 at 297 K and 0.01465 Aa^2 at 773 K (Markgraf and Reeder 1985, without correction for extinction). MgCO3_sg167_MagnesiumCarbonate.ncmat gives -12%, +10% and -4% from these. From 297 to 773 K the measured Ueq rises by 0.00930 Aa^2, the msd of MgCO3_sg167_MagnesiumCarbonate.ncmat by 0.00825 Aa^2 (phonondb 0.00819, without the non-analytic term 0.00761). The rise does not depend on static offsets such as extinction, while thermal expansion makes the measured rise larger than a harmonic one. The two refinements at room temperature differ by +24% for Mg."
 xmin = 5
 xmax = 800
 
@@ -80,7 +80,7 @@ note = "no extinction correction"
 kind = "msd"
 title = "displacements of C"
 cfg = [""]
-comment = "Ueq of C from X-ray diffraction on single crystals: 0.00570 Aa^2 at 295 K (Maslen et al. 1995, synchrotron), 0.00577 Aa^2 at 297 K and 0.01204 Aa^2 at 773 K (Markgraf and Reeder 1985, without correction for extinction). MgCO3_sg167_MagnesiumCarbonate.ncmat gives -15%, -15% and -9% from these. The two refinements agree for C, while the three phonon calculations shown give -14% to -21% from the value of Maslen et al."
+comment = "Ueq of C from X-ray diffraction on single crystals: 0.00570 Aa^2 at 295 K (Maslen et al. 1995, synchrotron), 0.00577 Aa^2 at 297 K and 0.01204 Aa^2 at 773 K (Markgraf and Reeder 1985, without correction for extinction). MgCO3_sg167_MagnesiumCarbonate.ncmat gives -15%, -15% and -9% from these. From 297 to 773 K the measured Ueq rises by 0.00627 Aa^2, the msd of MgCO3_sg167_MagnesiumCarbonate.ncmat by 0.00605 Aa^2 (phonondb 0.00611, without the non-analytic term 0.00545). The rise does not depend on static offsets such as extinction, while thermal expansion makes the measured rise larger than a harmonic one. The two refinements agree for C, while the three phonon calculations shown give -14% to -21% from the value of Maslen et al."
 xmin = 5
 xmax = 800
 
@@ -97,7 +97,7 @@ note = "no extinction correction"
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Ueq of O from X-ray diffraction on single crystals: 0.00735 Aa^2 at 295 K (Maslen et al. 1995, synchrotron), 0.00688 Aa^2 at 297 K and 0.01660 Aa^2 at 773 K (Markgraf and Reeder 1985, without correction for extinction). MgCO3_sg167_MagnesiumCarbonate.ncmat gives -11%, -4% and -6% from these."
+comment = "Ueq of O from X-ray diffraction on single crystals: 0.00735 Aa^2 at 295 K (Maslen et al. 1995, synchrotron), 0.00688 Aa^2 at 297 K and 0.01660 Aa^2 at 773 K (Markgraf and Reeder 1985, without correction for extinction). MgCO3_sg167_MagnesiumCarbonate.ncmat gives -11%, -4% and -6% from these. From 297 to 773 K the measured Ueq rises by 0.00972 Aa^2, the msd of MgCO3_sg167_MagnesiumCarbonate.ncmat by 0.00892 Aa^2 (phonondb 0.00907, without the non-analytic term 0.00831). The rise does not depend on static offsets such as extinction, while thermal expansion makes the measured rise larger than a harmonic one."
 xmin = 5
 xmax = 800
 
@@ -153,7 +153,7 @@ kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-Z", "Gamma-A", "Gamma-D"]
 direction_vectors = { "Gamma-Z" = [0, 0, 3], "Gamma-A" = [-1, 1, 1], "Gamma-D" = [1, -1, 2] }
-comment = "Sound velocities from the elastic constants of Sanchez-Valle et al. 2011 (Brillouin spectroscopy at room temperature), against the branches of the calculations behind the phonon spectra of MgCO3_sg167_MagnesiumCarbonate.ncmat (Materials Project, with the non-analytic term), of MgCO3_sg167_MagnesiumCarbonate_phonondb.ncmat (phonondb) and of MgCO3_sg167_MagnesiumCarbonate_mp_nonac.ncmat (Materials Project, without it). xi is along the reciprocal vectors of the rhombohedral cell. The velocities of the acoustic branches near the zone centre differ from the measured ones by -25% to -1% for MgCO3_sg167_MagnesiumCarbonate.ncmat, -16% to +2% for phonondb and -6% to +17% without the non-analytic term. The transverse waves along Gamma-A and Gamma-D are the slowest in MgCO3_sg167_MagnesiumCarbonate.ncmat. No measured phonon dispersion of magnesite is shown."
+comment = "Sound velocities from the elastic constants of Sanchez-Valle et al. 2011 (Brillouin spectroscopy at room temperature), against the branches of the calculations behind the phonon spectra of MgCO3_sg167_MagnesiumCarbonate.ncmat (Materials Project, with the non-analytic term), of MgCO3_sg167_MagnesiumCarbonate_phonondb.ncmat (phonondb) and of MgCO3_sg167_MagnesiumCarbonate_mp_nonac.ncmat (Materials Project, without it). xi is along the reciprocal vectors of the rhombohedral cell. The velocities of the acoustic branches near the zone centre differ from the measured ones by -25% to -1% for MgCO3_sg167_MagnesiumCarbonate.ncmat, -16% to +2% for phonondb and -6% to +17% without the non-analytic term. The transverse waves along Gamma-A and Gamma-D are the slowest in MgCO3_sg167_MagnesiumCarbonate.ncmat. The only measured phonon dispersion of magnesite, by inelastic X-ray scattering (Stekiel et al. 2019), is given in a figure only, with the lowest energy at F (the end of Gamma-D) stated as 22.4 meV. The lowest energy there is 20.6 meV for MgCO3_sg167_MagnesiumCarbonate.ncmat (-8.0%), 21.1 meV for phonondb (-5.7%) and 20.8 meV without the non-analytic term (-7.2%)."
 
 [[plot.data]]
 literature = "sanchezvalle2011_mgco3_sound"

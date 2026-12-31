@@ -7,13 +7,14 @@
   "year": 1985,
   "url": "http://www.minsocam.org/ammin/AM70/AM70_590.pdf"
  },
- "origin": "Mean squared displacement (Ueq, the trace of the uij in cartesian axes over 3) of Mg in magnesite, from the refinements of X-ray diffraction (Mo Kalpha) on a single crystal at 24, 200, 300, 400 and 500 C, as given in COD entries 9000971 to 9000975 (no correction for extinction).",
+ "origin": "Mean squared displacement (Ueq, the trace of the uij in cartesian axes over 3) of Mg in magnesite, from the refinements of X-ray diffraction (Mo Kalpha) on a natural single crystal at 24, 200, 300, 400 and 500 C, without correction for extinction or absorption, as given in COD entries 9000971 to 9000975, which agree with the beta_ij of Table 4 of the publication converted with the cells of Table 1 within 0.00001 Aa^2. Errors from those of the beta_ij of Table 4, taken as independent (the error printed for beta11 of C at 500 C, 0.00006, is probably 0.0006).",
  "terms": "publication-values",
  "quantity": "msd",
  "series": [
   {
    "temperatures_K": [297.15, 473.15, 573.15, 673.15, 773.15],
-   "msd_AA2": [0.00535, 0.0078, 0.00965, 0.01197, 0.01465]
+   "msd_AA2": [0.00535, 0.0078, 0.00965, 0.01197, 0.01465],
+   "msd_err_AA2": [0.0002, 0.0002, 0.0002, 0.0002, 0.00023]
   }
  ]
 }

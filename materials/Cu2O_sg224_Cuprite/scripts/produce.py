@@ -108,13 +108,17 @@ curves reproduce the measured entropy at 298.15K [3]. From 100 to 500K
 the entropy is then within {sd} of [3] (instead of up to {sd0} too high),
 and the mean squared displacements at 293K are {m1c}Aa^2 (Cu) and
 {m1o}Aa^2 (O), instead of {m0c}Aa^2 and {m0o}Aa^2. X-ray diffraction [4]
-gives 0.0190Aa^2 and 0.0188Aa^2. The measured elastic constant C44
-(10.9GPa, as quoted in [5]) is also 4 times that of the force constants
-(2.7GPa), so the transverse acoustic modes of the calculation are too
-soft. The heat capacity measured from 15 to 300K [6], not used in the
-fit, confirms the scaling: the harmonic heat capacity of the curves is
-{hu1} from it on average from 20 to 50K and {hu2} from 50 to 100K,
-that of the unscaled curves {hu1u} and {hu2u}.
+gives 0.0190Aa^2 and 0.0188Aa^2. The elastic constant C44 measured at
+20C (12.1GPa [5]) is also 4.6 times that of the force constants (2.7GPa),
+so the transverse acoustic modes of the calculation are too soft. The heat
+capacity measured from 15 to 300K [6], not used in the fit, confirms the
+scaling: the harmonic heat capacity of the curves is {hu1} from it on
+average from 20 to 50K and {hu2} from 50 to 100K, that of the unscaled
+curves {hu1u} and {hu2u}. So do the phonon energies measured at room
+temperature [7]: the acoustic branches and the optic branches of 10 to
+16meV are {da} and {do} from them on average (unscaled {dau} and {dou}).
+The scaling also raises the optic branches of 18 to 30meV by about {dg},
+to {dg1} above the measured ones on average.
 
 The site of Cu (-3m) has U12=U13=U23<0: its displacements are smaller
 along the O-Cu-O axis [111], as found in [4]. Only the shape of the uij
@@ -130,14 +134,16 @@ References:
       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table Cu-019,
       https://doi.org/10.18434/T42S31
  [4]: The structure reference above.
- [5]: Gupta, M. K., Mittal, R., Chaplot, S. L. and Rols, S., "Phonons,
-      nature of bonding, and their relation to anomalous thermal expansion
-      behavior of M2O (M = Au, Ag, Cu)", Journal of Applied Physics 115
-      (2014) 093507, https://doi.org/10.1063/1.4867437
+ [5]: Hallberg, J. and Hanson, R. C., "The elastic constants of cuprous
+      oxide", physica status solidi 42 (1970) 305,
+      https://doi.org/10.1002/pssb.19700420131
  [6]: Hu, J.-H. and Johnston, H. L., "Low temperature heat capacities of
       inorganic solids. IX. Heat capacity and thermodynamic properties of
       cuprous oxide from 14 to 300 K", Journal of the American Chemical
       Society 73 (1951) 4550, https://doi.org/10.1021/ja01154a017
+ [7]: Beg, M. M. and Shapiro, S. M., "Study of phonon dispersion relations
+      in cuprous oxide by inelastic neutron scattering", Physical Review B
+      13 (1976) 1728, https://doi.org/10.1103/PhysRevB.13.1728
 """
 
 # The header of results/ (the VDOS curves of NCrystal 4.4.6), from the
@@ -193,11 +199,13 @@ Materials Project [2] (VASP and pheasy, with Born charges, at its relaxed
 cell a=4.231Aa). The mean squared displacements at 293K are {m0c}Aa^2 (Cu) and
 {m0o}Aa^2 (O), while X-ray diffraction [4] gives 0.0190Aa^2 and 0.0188Aa^2.
 From 100 to 500K the entropy is up to {sd0} higher than measured [3]. The
-measured elastic constant C44 (10.9GPa, as quoted in [5]) is 4 times that
-of the force constants (2.7GPa), so the transverse acoustic modes of the
+elastic constant C44 measured at 20C (12.1GPa [5]) is 4.6 times that of
+the force constants (2.7GPa), so the transverse acoustic modes of the
 calculation are too soft. The harmonic heat capacity of the curves is
 {hu0} and {hu1} above that measured [6] on average from 14 to 20K and from
-20 to 50K.
+20 to 50K. Its acoustic branches and optic branches of 10 to 16meV are
+{dau} and {dou} below the phonon energies measured at room temperature [7]
+on average.
 """
 
 def unscaled_header():
@@ -312,7 +320,18 @@ def main():
                  d[3] )
     h1 = means( with_curves( composer( '' ), s ) )
     hu_ = means( with_curves( composer( '' ), 1.0 ) )
-    comp = with_curves( composer( header.format(
+    import plots
+    dn = plots.dispersion_numbers( quiet = True )
+    k1, k2 = ( k for k, _ in plots.kinds[:2] )
+    def dpc( key, k, sign = True ):
+        x = dn[key][k][3]
+        return f'{100 * x:+.0f}%' if sign else f'{100 * abs( x ):.0f}%'
+    k3 = plots.kinds[2][0]
+    dk = { 'da' : dpc( 'scaled', k1 ), 'do' : dpc( 'scaled', k2 ),
+           'dau' : dpc( 'mp', k1 ), 'dou' : dpc( 'mp', k2 ),
+           'dg' : f'{dn["scaled"][k3][1] - dn["mp"][k3][1]:.0f}meV',
+           'dg1' : f'{dn["scaled"][k3][1]:.0f}meV' }
+    comp = with_curves( composer( header.format( **dk,
         scale = s, sd = f'{sdev:.1%}', sd0 = f'{sdev0:.0%}',
         m0c = f'{m0["Cu"]:.4f}', m0o = f'{m0["O"]:.4f}',
         m1c = f'{m1["Cu"]:.4f}', m1o = f'{m1["O"]:.4f}',
@@ -332,6 +351,7 @@ def main():
         hu1 = upc( ho[1] ), s298 = f'{100 * s298:.0f}%' ) ) )
     matutils.write_ncmat( comp, fn )
     comp = with_curves( composer( unscaled_header().format(
+        dau = dpc( 'mp', k1, False ), dou = dpc( 'mp', k2, False ),
         sd0 = f'{sdev0:.0%}', m0c = f'{m0["Cu"]:.4f}',
         m0o = f'{m0["O"]:.4f}', hu0 = upc( hu_[0] ),
         hu1 = upc( hu_[1] ) ) ), 1.0 )

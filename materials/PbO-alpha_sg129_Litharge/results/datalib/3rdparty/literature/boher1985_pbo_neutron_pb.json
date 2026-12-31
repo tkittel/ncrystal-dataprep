@@ -7,13 +7,14 @@
   "year": 1985,
   "doi": "10.1016/0022-4596(85)90197-5"
  },
- "origin": "Mean squared displacement (Ueq, the mean of U11, U22 and U33) of Pb in alpha-PbO from the refinement of neutron diffraction at 300 K, as given in COD entry 9012697 (without uncertainties), in Cmma with a and b along the diagonals of the tetragonal cell, where U11 = U22 and U12 = U13 = U23 = 0, so that the tensors are the same in P4/nmm.",
+ "origin": "Mean squared displacement (Ueq, the mean of U11, U22 and U33) of Pb in alpha-PbO from the Rietveld refinements of neutron powder diffraction at 2, 30, 77 and 300 K (Tableau II of the publication, B11 = B22 and B33 with their errors, as U = B/(8 pi^2), errors taken as independent), in Cmma with a and b along the diagonals of the tetragonal cell, where U11 = U22 and U12 = U13 = U23 = 0, so that the tensors are the same in P4/nmm. Below about 200 K alpha-PbO is slightly orthorhombic (and incommensurately modulated), and the displacements at 2 to 77 K are 2 to 5 times the zero-point motion of the phonon spectra, rising far less with temperature: not thermal displacements alone.",
  "terms": "publication-values",
  "quantity": "msd",
  "series": [
   {
-   "temperatures_K": [300.0],
-   "msd_AA2": [0.01849]
+   "temperatures_K": [2.0, 30.0, 77.0, 300.0],
+   "msd_AA2": [0.00709, 0.00633, 0.00882, 0.01849],
+   "msd_err_AA2": [0.00049, 0.00063, 0.0004, 0.0004]
   }
  ]
 }

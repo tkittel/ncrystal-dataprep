@@ -26,16 +26,18 @@
 # phonondb and of the Materials Project), heat capacity and entropy against
 # NIST-JANAF, msd against the measured displacements, and total cross
 # sections of the old and new file. Also a check of the uij orientation
-# with independent structure factors, and the files for ncrystal-datalib:
-# validation plots, the data of NIST-JANAF and of two refinements, and the
-# phonondb variant.
+# with independent structure factors, the comparison with the heat capacity
+# of Robie et al. 1982, and the files for ncrystal-datalib: validation
+# plots (for the proposal with the curves of phonondb), the data of Robie et
+# al. 1982, NIST-JANAF and two refinements, and the file with the curves of
+# NCrystal 4.4.6.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 import produce
-from produce import fn, fn_phonondb
+from produce import fn, fn_oclimax
 
 from ncdataprep import compare, matutils, plots
 
@@ -51,8 +53,9 @@ cifs = ( ( 'COD 9016385 (Fujino et al. 1981)', 'cod_9016385.cif' ),
          ( 'COD 9015658 (Yamazaki and Toraya 1999)', 'cod_9015658.cif' ),
          ( 'COD 9013093 (Takeuchi 1984)', 'cod_9013093.cif' ),
          ( 'mp-2895 (relaxed)', 'mp-2895.cif' ) )
-# COD 9007377 (Kirfel et al. 2005) is left out: NCrystal refuses its uij of
-# O3, which are not positive definite.
+# COD 9007377 (Kirfel et al. 2005) is left out of the structures: NCrystal
+# refuses its uij of O3, which are not positive definite (a misprint of the
+# publication, copied). Its Ueq are read from Table 2 (kirfel_ueq).
 ref_index = 3
 bonds = ( ( 'Si', 'O', 4 ), ( 'Mg', 'O', 6 ) )
 # Single crystal X-ray refinements with displacements, and their
@@ -111,16 +114,100 @@ def element_ueq( name ):
                    / sum( multiplicity[lbl] for lbl in lbls ) )
     return out
 
+def kirfel_ueq():
+    # Ueq = (U11+U22+U33)/3 (Aa^2) per element of Kirfel et al. 2005, Table 2
+    # (HO, 0.7), averaged over the sites by multiplicity, and their errors
+    # (those of the Uij taken as independent).
+    lines = [ ln for ln in ( matutils.subdir( 'input' )
+                             / 'kirfel2005_table2.csv' ).read_text()
+              .splitlines() if ln and not ln.startswith( '#' ) ]
+    keys = lines[0].split( ',' )
+    rows = [ dict( zip( keys, ln.split( ',' ), strict = True ) )
+             for ln in lines[1:] ]
+    u, e = {}, {}
+    for el in elements:
+        rs = [ r for r in rows if r['site'].rstrip( '123' ) == el ]
+        w = np.array( [ float( r['multiplicity'] ) for r in rs ] )
+        w = w / w.sum()
+        u[el] = float( sum( wi * sum( float( r[k] ) for k in
+                                      ( 'U11', 'U22', 'U33' ) ) / 3
+                            for wi, r in zip( w, rs, strict = True ) ) )
+        e[el] = float( np.sqrt( sum( ( wi / 3 * float( r[k + '_sd'] ) )**2
+                                     for wi, r in zip( w, rs, strict = True )
+                                     for k in ( 'U11', 'U22', 'U33' ) ) ) )
+    return u, e
+
 measured = ( ( 'Fujino et al. 1981', 293,
                element_ueq( 'cod_9016385.cif' ) ),
              ( 'Takeuchi et al. 1984', 298,
-               element_ueq( 'cod_9013093.cif' ) ) )
+               element_ueq( 'cod_9013093.cif' ) ),
+             ( 'Kirfel et al. 2005', 293, kirfel_ueq()[0] ) )
 
 def files():
-    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'new file', matutils.subdir( 'results' ) / fn ),
-             ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn_phonondb ) )
+    # The file of NCrystal 4.4.6, that of results/ (new structure, curves of
+    # the file) and the proposal (output/, curves of phonondb).
+    return ( ( compare.old( 'NCrystal 4.4.6' ),
+               matutils.subdir( 'input' ) / fn ),
+             ( compare.candidate( 'curves of the file (phonondb 2018,'
+                                  ' OCLIMAX), new structure' ),
+               matutils.subdir( 'results' ) / fn ),
+             ( compare.proposed( 'phonondb mp-2895 (PBEsol), new structure' ),
+               matutils.subdir( 'output' ) / fn ) )
+
+# Molar mass of Mg2SiO4 (g/mol) used by Robie et al. 1982 (p. 472), for the
+# specific heats of their Table 2.
+molar_mass = 140.694
+# Temperature ranges (K) of the comparison with the measured points.
+RANGES = ( ( 5, 15 ), ( 15, 30 ), ( 30, 60 ), ( 60, 100 ), ( 100, 200 ),
+           ( 200, 300 ), ( 300, 385 ) )
+
+def read_table( name ):
+    lines = [ ln for ln in ( matutils.subdir( 'input' ) / name ).read_text()
+              .splitlines() if ln and not ln.startswith( '#' ) ]
+    keys = lines[0].split( ',' )
+    return [ dict( zip( keys, ln.split( ',' ), strict = True ) )
+             for ln in lines[1:] ]
+
+def robie_measured():
+    # Temperatures (K) and Cp (J/(K mol Mg2SiO4)) of the measured points of
+    # Robie et al. 1982, Table 2, sorted.
+    rows = sorted( ( float( r['T_K'] ), float( r['cp_J_per_g_K'] ) )
+                   for r in read_table( 'robie1982_table2.csv' ) )
+    return ( np.array( [ t for t, _ in rows ] ),
+             molar_mass * np.array( [ c for _, c in rows ] ) )
+
+def robie_smoothed():
+    # Temperatures (K), Cp and S (J/(K mol Mg2SiO4)) of Robie et al. 1982,
+    # Table 5, sorted (with 273.15 and 298.15 K).
+    rows = sorted( ( float( r['T_K'] ), float( r['Cp'] ), float( r['S'] ) )
+                   for r in read_table( 'robie1982_table5.csv' ) )
+    return tuple( np.array( c ) for c in zip( *rows, strict = True ) )
+
+def cp_ranges( f ):
+    # Mean, lowest and highest Cv/Cp - 1 of a data file against the measured
+    # points in each of RANGES, and the number of points.
+    T, cp = robie_measured()
+    r = 7 * compare.cv_file( f, T ) / cp - 1
+    return [ ( r[m].mean(), r[m].min(), r[m].max(), int( m.sum() ) )
+             for m in compare.in_ranges( T, RANGES ) ]
+
+def robie_numbers( f ):
+    # Cv/Cp - 1 and the change of the phonon energies implied by the entropy
+    # (positive where the measured entropy is lower) of a data file against
+    # Table 5 of Robie et al. 1982, at the temperatures of the table.
+    T, cp, S = robie_smoothed()
+    return ( T, 7 * compare.cv_file( f, T ) / cp - 1,
+             ( 7 * compare.entropy_file( f, T ) - S ) / ( 7 * 3 * compare.R ) )
+
+def theta0_measured():
+    # Debye temperatures of Cp/T^3 of the measured points from 8.4 to 13.8 K
+    # (the three lowest points scatter: 7.66 K is printed below 6.23 K).
+    T, cp = robie_measured()
+    m = ( T > 8 ) & ( T < 14 )
+    return compare.debye_from_t3( cp[m] / T[m]**3, 7 )
+
+def theta0_file( f ):
+    return float( compare.debye_from_t3( compare.cv_file( f, [ 1.0 ] )[0] ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -291,6 +378,22 @@ def plot_xs( plt ):
 
 def summary():
     for lbl, f in files():
+        print( f'{lbl}: Cv/Cp-1 against the points of Robie et al. 1982: '
+               + ', '.join( f'{lo}-{hi}K {100 * a:+.1f}% ({100 * b:+.1f}% to'
+                            f' {100 * c:+.1f}%, {n})' for ( lo, hi ),
+                            ( a, b, c, n ) in zip( RANGES, cp_ranges( f ),
+                                                   strict = True ) ) )
+        T, c, d = robie_numbers( f )
+        print( '  against Table 5: ' + ', '.join(
+            f'{t:g}K Cv/Cp-1 {100 * x:+.1f}% dlnE {100 * y:+.2f}%'
+            for t, x, y in zip( T, c, d, strict = True )
+            if t in ( 20, 30, 50, 100, 200, 298.15, 380 ) ) )
+    print( 'Debye temperatures of Cp/T^3, 8.4 to 13.8 K: ' + ', '.join(
+        f'{x:.0f}' for x in theta0_measured() ) )
+    T, cp = robie_measured()
+    print( 'S(298.15K) of the points of Robie et al. 1982:'
+           f' {compare.entropy_of_cp( T, cp )( 298.15 ):.2f} J/(K mol)' )
+    for lbl, f in files():
         info = NC.createInfo( f'{f};temp=293.15K' )
         msd = ', '.join( f'{ai.atomData.displayLabel()} {ai.msd:.5f}'
                          for ai in info.atominfos )
@@ -368,41 +471,59 @@ def validation():
     T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
     at = { t : int( np.argmin( abs( T - t ) ) )
            for t in ( 100, 200, 298.15, 600, 1000, 2000 ) }
-    f, fpd = ( f for _, f in files()[1:] )
-    m, mpd = msd_at( f, 293 ), msd_at( fpd, 293 )
-    t0, t1 = crossing( T, c ), crossing( T, cpd )
+    fo, f = ( f for _, f in files()[1:] )
+    m, mo = msd_at( f, 293 ), msd_at( fo, 293 )
+    t0, t1 = crossing( T, cpd ), crossing( T, c )
     sel = ( T >= 600 ) & ( T <= 1000 )
     ue = { lbl : u for lbl, _, u in measured }
     fuj, tak = ue['Fujino et al. 1981'], ue['Takeuchi et al. 1984']
+    kir = ue['Kirfel et al. 2005']
+    rp, ro = cp_ranges( f ), cp_ranges( fo )
+    Tr, _, sr = robie_numbers( f )
+    sro = robie_numbers( fo )[2]
+    i298 = list( Tr ).index( 298.15 )
+    th = theta0_measured()
+    rng = lambda r: ', '.join( # noqa: E731
+        f'{sgn( x[0] )} from {lo} to {hi} K'
+        for ( lo, hi ), x in zip( RANGES[1:], r[1:], strict = True ) )
     reason = (
-        'VDOS from the later version of the PBEsol phonon calculation of'
-        ' phonondb (mp-2895, with Born charges) from which the curves of'
-        f' {fn} were made. The entropy of NIST-JANAF at 298.15 K implies'
-        f' phonon energies {pct( spd[at[298.15]] )} above its own, and'
-        f' {pct( s[at[298.15]] )} above those of {fn}. Its harmonic heat'
-        f' capacity is {pct( cpd[at[100]] )} above Cp at 100 K'
-        f' ({fn}: {pct( c[at[100]] )}). Its mean squared displacements at'
-        ' 293 K are ' + ', '.join( f'{mpd[e]:.5f} ({e})' for e in elements )
-        + ' Aa^2, ' + ', '.join( rel( mpd[e], fuj[e] ) for e in elements )
+        'The structure of the data file with the VDOS curves of the file in'
+        ' NCrystal 4.4.6 (phonondb of 2018 through OCLIMAX), the curves'
+        f' replaced by {fn}. Against the measured points of Robie et al.'
+        f' 1982 its mean Cv/Cp-1 is {rng( ro )} ({fn}: {rng( rp )}). The'
+        ' entropy of Robie et al. at 298.15 K implies phonon energies'
+        f' {pct( sro[i298] )} above its own ({fn}: {pct( sr[i298] )}), and'
+        f' its Debye temperature at 0 K is {theta0_file( fo ):.0f} K'
+        f' ({fn}: {theta0_file( f ):.0f} K, measured 768(15) K). Its mean'
+        ' squared displacements at 293 K are ' + ', '.join(
+            rel( mo[e], fuj[e] ) for e in elements )
         + ' from the Ueq of Fujino et al. 1981 (' + fn + ': ' + ', '.join(
             rel( m[e], fuj[e] ) for e in elements ) + ').' )
     cp_comment = (
-        'NIST-JANAF table Mg-028 (an evaluation of calorimetry). The harmonic'
-        f' Cv of {fn} is {pct( c[at[100]] )}, {pct( c[at[200]] )} and'
-        f' {pct( c[at[298.15]] )} above Cp at 100, 200 and 298.15 K, that of'
-        f' phonondb {pct( cpd[at[100]] )}, {pct( cpd[at[200]] )} and'
-        f' {pct( cpd[at[298.15]] )}. The harmonic Cv should stay below Cp,'
-        ' so both are too soft at 100 and 200 K. Cv falls below Cp above'
-        f' {t0:.0f} K ({fn}) and {t1:.0f} K (phonondb), as Cp exceeds the'
-        ' harmonic Cv by thermal expansion and anharmonicity, and the two'
-        f' differ by at most {pct( abs( c[sel] - cpd[sel] ).max() )} from'
-        ' 600 to 1000 K, so the plot ends at 600 K.' )
+        'Adiabatic calorimetry of synthetic single crystals by Robie et al.'
+        ' 1982 (measured points of Table 2 and smoothed values of Table 5,'
+        ' 5 to 380 K), and NIST-JANAF table Mg-028 (an evaluation, from 100'
+        f' K). The harmonic Cv of {fn} is on average {rng( rp )} from the'
+        ' measured points. The harmonic Cv should stay below Cp, so the'
+        ' curves are still somewhat too soft, but less than those of the'
+        f' file in NCrystal 4.4.6 ({rng( ro )}). Cp/T^3 of the points from'
+        f' 8.4 to 13.8 K gives Debye temperatures of {th.min():.0f} to'
+        f' {th.max():.0f} K (768(15) K stated), the curves'
+        f' {theta0_file( f ):.0f} K at 0 K. Against NIST-JANAF Cv falls'
+        f' below Cp above {t0:.0f} K ({t1:.0f} K for the curves of the'
+        ' file), as Cp exceeds the harmonic Cv by thermal expansion and'
+        ' anharmonicity, and the two sets of curves differ by at most'
+        f' {pct( abs( c[sel] - cpd[sel] ).max() )} from 600 to 1000 K, so'
+        ' the plot ends at 600 K.' )
     s_comment = (
-        'NIST-JANAF table Mg-028. The entropy implies phonon energies'
-        f' {pct( s[at[298.15]] )} above those of {fn} at 298.15 K and'
-        f' {pct( spd[at[298.15]] )} above those of phonondb, and'
-        f' {pct( s[at[2000]] )} and {pct( spd[at[2000]] )} below them at'
-        ' 2000 K, as the phonons soften with thermal expansion.' )
+        'Robie et al. 1982 (Table 5, S(298.15 K) = 94.11(10) J/(K mol)) up'
+        ' to 380 K, and NIST-JANAF table Mg-028 (95.14 J/(K mol) at 298.15'
+        ' K). The entropy of Robie et al. implies phonon energies'
+        f' {pct( sr[i298] )} above those of {fn} at 298.15 K'
+        f' ({pct( sro[i298] )} for the curves of the file), that of'
+        f' NIST-JANAF {pct( spd[at[298.15]] )} ({pct( s[at[298.15]] )}),'
+        f' and NIST-JANAF {pct( spd[at[2000]] )} below them at 2000 K, as the'
+        ' phonons soften with thermal expansion.' )
     def ueq_text( e ):
         return ( f'Fujino et al. 1981 {fuj[e]:.5f} and Takeuchi et al. 1984'
                  f' {tak[e]:.5f} Aa^2' )
@@ -410,15 +531,21 @@ def validation():
             'Si' : '', 'O' : ', averaged over its sites by multiplicity'
             ' (4c, 4c and 8d)' }
     msd_comment = { e : (
-        f'Ueq of {e}{avg[e]}, from two X-ray refinements of single crystals'
+        f'Ueq of {e}{avg[e]}, from X-ray refinements of single crystals'
         ' of forsterite: Fujino et al. 1981 (COD 9016385, synthetic, room'
         ' temperature, taken as 293 K) and Takeuchi et al. 1984 (COD 9013093,'
         f' 298 K, from the anisotropic displacements): {ueq_text( e )}. {fn}'
         f' gives {m[e]:.5f} Aa^2 at 293 K ({rel( m[e], fuj[e] )} and'
-        f' {rel( m[e], tak[e] )}), phonondb {mpd[e]:.5f} Aa^2'
-        f' ({rel( mpd[e], fuj[e] )} and {rel( mpd[e], tak[e] )}).' )
+        f' {rel( m[e], tak[e] )}), the curves of the file {mo[e]:.5f} Aa^2'
+        f' ({rel( mo[e], fuj[e] )} and {rel( mo[e], tak[e] )}). The two'
+        ' refinements differ by 17 to 23%. Kirfel et al. 2005 (synchrotron,'
+        ' 100.6 keV, room temperature, no correction for thermal diffuse'
+        ' scattering, which lowers refined displacements, Table 2, high'
+        f' order refinement) give {kir[e]:.5f} Aa^2: {fn}'
+        f' {rel( m[e], kir[e] )}, the curves of the file'
+        f' {rel( mo[e], kir[e] )}.' )
         for e in elements }
-    plots_msd = ''.join( f'''\
+    plots_msd = ''.join( f"""\
 [[plot]]
 kind = "msd"
 title = "displacements of {e}"
@@ -435,15 +562,20 @@ element = "{e}"
 literature = "takeuchi1984_mg2sio4_{e.lower()}"
 element = "{e}"
 
-''' for e in elements )
-    return f'''\
+[[plot.data]]
+literature = "kirfel2005_mg2sio4_{e.lower()}"
+element = "{e}"
+note = "no TDS correction"
+
+""" for e in elements )
+    return f"""\
 # Validation of {fn} against the heat capacity
-# and entropy of NIST-JANAF and the displacements of Mg, Si and O from two
-# X-ray refinements of single crystals.
+# and entropy of Robie et al. 1982 and NIST-JANAF and the displacements of
+# Mg, Si and O from two X-ray refinements of single crystals.
 
 [[datafile]]
-file = "{fn_phonondb}"
-label = "phonondb (PBEsol)"
+file = "{fn_oclimax}"
+label = "curves of NCrystal 4.4.6"
 reason = {q( reason )}
 extra = true
 
@@ -454,6 +586,18 @@ cfg = [""]
 comment = {q( cp_comment )}
 xmin = 5
 xmax = 600
+
+[[plot.data]]
+literature = "robie1982_mg2sio4"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "robie1982_mg2sio4_measured"
+divide_by = 7
+gamma = [0, 0]
+note = "measured points"
+extra = true
 
 [[plot.data]]
 literature = "janaf_mg028_mg2sio4"
@@ -469,6 +613,11 @@ xmin = 5
 xmax = 2100
 
 [[plot.data]]
+literature = "robie1982_mg2sio4_entropy"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot.data]]
 literature = "janaf_mg028_mg2sio4_entropy"
 divide_by = 7
 gamma = [0, 0]
@@ -478,14 +627,69 @@ kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
 no_data_reason = "No measured phonon spectrum of forsterite was found."
-'''
+"""
+
+def sgn( x ):
+    return f'{100 * x:+.1f}%'
 
 def datalib():
     # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF
     # and of two refinements, and the data file with the phonon spectra of
     # phonondb.
     compare.export_validation( fn, validation() )
-    compare.export_datafile( fn_phonondb )
+    compare.export_datafile( fn_oclimax )
+    rref = { 'authors' : [ 'R.A.Robie', 'B.S.Hemingway', 'H.Takei' ],
+             'title' : 'Heat capacities and entropies of Mg2SiO4, Mn2SiO4,'
+             ' and Co2SiO4 between 5 and 380 K', 'publication' : 'American'
+             ' Mineralogist 67 (1982) 470-482', 'year' : 1982,
+             'url' : 'http://www.minsocam.org/ammin/AM67/AM67_470.pdf' }
+    Ts, cps, Ss = robie_smoothed()
+    rorigin = ( ' of synthetic single crystals of forsterite (Mg2SiO4,'
+                ' Czochralski) per mol of Mg2SiO4, from 5 to 380 K, the'
+                ' smoothed values of Table 5 of the publication (adiabatic'
+                ' calorimetry).' )
+    compare.export_literature(
+        'robie1982_mg2sio4', rref, 'Heat capacity Cp' + rorigin,
+        'heat_capacity', [ { 'temperatures_K' : Ts.tolist(),
+                             'cp_J_per_K_mol' : cps.tolist() } ] )
+    compare.export_literature(
+        'robie1982_mg2sio4_entropy', rref, 'Entropy' + rorigin, 'entropy',
+        [ { 'temperatures_K' : Ts.tolist(), 's_J_per_K_mol' : Ss.tolist() } ] )
+    ku, ke = kirfel_ueq()
+    kref = { 'authors' : [ 'A.Kirfel', 'T.Lippmann', 'P.Blaha', 'K.Schwarz',
+                           'D.F.Cox', 'K.M.Rosso', 'G.V.Gibbs' ],
+             'title' : 'Electron density distribution and bond critical point'
+             ' properties for forsterite, Mg2SiO4, determined with synchrotron'
+             ' single crystal X-ray diffraction data', 'publication' :
+             'Physics and Chemistry of Minerals 32 (2005) 301-313',
+             'year' : 2005, 'doi' : '10.1007/s00269-005-0468-5' }
+    kwhat = { 'Mg' : 'Mg, averaged over its sites 4a and 4c by multiplicity',
+              'Si' : 'Si', 'O' : 'O, averaged over its sites 4c, 4c and 8d'
+              ' by multiplicity' }
+    for e in elements:
+        compare.export_literature(
+            f'kirfel2005_mg2sio4_{e.lower()}', kref, 'Mean squared'
+            f' displacement (Ueq, (U11+U22+U33)/3) of {kwhat[e]}, in'
+            ' synthetic forsterite (Czochralski sphere), from synchrotron'
+            ' X-ray diffraction (100.6 keV) on a single crystal at room'
+            ' temperature (not stated, taken as 293 K), the high order'
+            ' refinement (HO, 0.7) of Table 2 of the publication, without'
+            ' correction for thermal diffuse scattering. Errors from those'
+            ' printed for the Uij.', 'msd',
+            [ { 'temperatures_K' : [ 293.0 ],
+                'msd_AA2' : [ round( ku[e], 6 ) ],
+                'msd_err_AA2' : [ round( ke[e], 6 ) ] } ] )
+    Tm, cpm = robie_measured()
+    compare.export_literature(
+        'robie1982_mg2sio4_measured', rref, 'Heat capacity Cp of synthetic'
+        ' single crystals of forsterite (Mg2SiO4) per mol of Mg2SiO4, the'
+        f' {len( Tm )} measured points of Table 2 of the publication'
+        f' (adiabatic calorimetry, {Tm[0]:g} to {Tm[-1]:g} K), printed as'
+        f' specific heats in J/(g K) and multiplied here by {molar_mass}'
+        ' g/mol (p. 472). The calorimeter is 88% of the measured heat'
+        ' capacity at 10 K, so the lowest points scatter.', 'heat_capacity',
+        [ { 'temperatures_K' : Tm.tolist(),
+            'cp_J_per_K_mol' : [ round( float( x ), 5 ) for x in cpm ] } ] )
     jref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
              ' Thermochemical Tables, Fourth Edition, table Mg-028 (magnesium'
              ' silicate)', 'publication' : 'Journal of Physical and Chemical'

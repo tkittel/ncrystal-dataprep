@@ -1,0 +1,27 @@
+# S. A. Markgraf and R. J. Reeder, Am. Mineral. 70 (1985) 590, Table 4 (p.
+# 593), magnesite block: x of O and the anisotropic displacement factors
+# beta_ij of the anisotropic refinements at T (C), with the errors printed
+# (the columns of the rigid-body refinements are left out). The values
+# are dimensionless beta_ij (exp(-(beta11 h^2 + ... + 2 beta23 kl))),
+# although the caption says Aa^2. beta12 and beta13 are not printed (fixed
+# by symmetry), nor beta22 of Mg and C (= beta11). Printed oddities: C
+# b11 at 500 C is 0.01360(6), with an error ten times smaller than the
+# others (probably 0.0136(6), unsure = 1), and in the rigid-body columns
+# Mg b11 at 200 C is 0.0027(3) (its anisotropic value 0.0087(3) and the
+# neighbours suggest 0.0087).
+T_C,atom,x_O,x_O_sd,b11,b11_sd,b22,b22_sd,b33,b33_sd,b23,b23_sd,unsure
+24,C,,,0.0071,0.0005,,,0.0005,0.0001,,,0
+24,O,0.2778,0.0002,0.0058,0.0004,0.0091,0.0004,0.00082,0.00004,-0.0003,0.0001,0
+24,Mg,,,0.0059,0.0003,,,0.00056,0.00003,,,0
+200,C,,,0.0089,0.0005,,,0.00065,0.00006,,,0
+200,O,0.2775,0.0002,0.0081,0.0004,0.0121,0.0004,0.00109,0.00004,-0.0004,0.0001,0
+200,Mg,,,0.0087,0.0003,,,0.00080,0.00003,,,0
+300,C,,,0.0104,0.0005,,,0.00076,0.00006,,,0
+300,O,0.2772,0.0002,0.0097,0.0004,0.0144,0.0004,0.00132,0.00003,-0.0006,0.0001,0
+300,Mg,,,0.0107,0.0003,,,0.00099,0.00003,,,0
+400,C,,,0.0121,0.0005,,,0.00090,0.00006,,,0
+400,O,0.2767,0.0002,0.0122,0.0004,0.0175,0.0005,0.00160,0.00004,-0.0007,0.0001,0
+400,Mg,,,0.0134,0.0003,,,0.00120,0.00003,,,0
+500,C,,,0.01360,0.00006,,,0.00118,0.00007,,,1
+500,O,0.2764,0.0002,0.0138,0.0004,0.0202,0.0006,0.00202,0.00005,-0.0008,0.0001,0
+500,Mg,,,0.0158,0.0004,,,0.00154,0.00002,,,0

@@ -14,7 +14,7 @@ summary_ncrystal = "4.4.7"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Krupka et al. 1985 (adiabatic calorimetry on wollastonite from Willsboro, New York, smoothed values). The harmonic Cv of CaSiO3_sg2_Wollastonite.ncmat is 8.2%, 4.4% and 1.5% above Cp at 50, 100 and 200 K, and within 0.9% of it from 250 to 380 K, the end of the measurements. At higher temperatures Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (by 4.4% at 1000 K against Robie and Hemingway 1995), so the entropy tests the phonons there."
+comment = "Krupka et al. 1985 (adiabatic calorimetry on wollastonite from Willsboro, New York, smoothed values). The harmonic Cv of CaSiO3_sg2_Wollastonite.ncmat is 8.2%, 4.4% and 1.5% above Cp at 50, 100 and 200 K, and within 0.9% of it from 250 to 380 K, the end of the measurements. At higher temperatures Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (by 4.4% at 1000 K against Robie and Hemingway 1995), so the entropy tests the phonons there. Against the measured points of Krupka et al. (Table 7, not corrected for the impurities, which the smoothed values are, by up to 0.25%), the mean Cv/Cp-1 of CaSiO3_sg2_Wollastonite.ncmat is +38.6% from 5 to 15 K, +27.9% from 15 to 30 K, +9.8% from 30 to 60 K, +5.5% from 60 to 100 K, +2.9% from 100 to 200 K, +0.5% from 200 to 300 K, -0.6% from 300 to 390 K. Cp/T^3 of the measured points from 9.6 to 15.1 K gives Debye temperatures of 508 to 548 K, while the curves of CaSiO3_sg2_Wollastonite.ncmat have 486 K at 0 K: their lowest acoustic modes are too soft."
 xmin = 5
 xmax = 400
 
@@ -22,6 +22,13 @@ xmax = 400
 literature = "krupka1985_casio3"
 divide_by = 5
 gamma = [0, 0]
+
+[[plot.data]]
+literature = "krupka1985_casio3_measured"
+divide_by = 5
+gamma = [0, 0]
+note = "measured points"
+extra = true
 
 [[plot]]
 kind = "entropy"
@@ -45,7 +52,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Ca"
 cfg = [""]
-comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of Ca averaged over its sites (3, all of the same multiplicity): 0.0072 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0071 Aa^2 at 293 K (-1%)."
+comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of Ca averaged over its sites (3, all of the same multiplicity): 0.0072 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0071 Aa^2 at 293 K (-1%). Ohashi and Finger 1978 refined isotropic B of two natural crystals of wollastonite-1A (X-ray, temperature not stated, taken as room temperature): mean U of the sites of Ca 0.0072 Aa^2 (Mn-WO, CaSiO3_sg2_Wollastonite.ncmat -1%) and 0.0089 Aa^2 (Fe-WO, -20%). The two crystals differ by 20 to 25% for all elements, more than their composition explains."
 xmin = 5
 xmax = 1400
 
@@ -53,11 +60,22 @@ xmax = 1400
 literature = "hesse1984_casio3_ca"
 element = "Ca"
 
+[[plot.data]]
+literature = "ohashi1978_casio3_mnwo_ca"
+element = "Ca"
+note = "wollastonite-1A, Mn-WO"
+
+[[plot.data]]
+literature = "ohashi1978_casio3_fewo_ca"
+element = "Ca"
+note = "wollastonite-1A, Fe-WO"
+extra = true
+
 [[plot]]
 kind = "msd"
 title = "displacements of Si"
 cfg = [""]
-comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of Si averaged over its sites (3, all of the same multiplicity): 0.0058 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0052 Aa^2 at 293 K (-11%)."
+comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of Si averaged over its sites (3, all of the same multiplicity): 0.0058 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0052 Aa^2 at 293 K (-11%). Ohashi and Finger 1978 refined isotropic B of two natural crystals of wollastonite-1A (X-ray, temperature not stated, taken as room temperature): mean U of the sites of Si 0.0054 Aa^2 (Mn-WO, CaSiO3_sg2_Wollastonite.ncmat -3%) and 0.0067 Aa^2 (Fe-WO, -22%). The two crystals differ by 20 to 25% for all elements, more than their composition explains."
 xmin = 5
 xmax = 1400
 
@@ -65,17 +83,39 @@ xmax = 1400
 literature = "hesse1984_casio3_si"
 element = "Si"
 
+[[plot.data]]
+literature = "ohashi1978_casio3_mnwo_si"
+element = "Si"
+note = "wollastonite-1A, Mn-WO"
+
+[[plot.data]]
+literature = "ohashi1978_casio3_fewo_si"
+element = "Si"
+note = "wollastonite-1A, Fe-WO"
+extra = true
+
 [[plot]]
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of O averaged over its sites (9, all of the same multiplicity): 0.0095 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0093 Aa^2 at 293 K (-2%)."
+comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of O averaged over its sites (9, all of the same multiplicity): 0.0095 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0093 Aa^2 at 293 K (-2%). Ohashi and Finger 1978 refined isotropic B of two natural crystals of wollastonite-1A (X-ray, temperature not stated, taken as room temperature): mean U of the sites of O 0.0097 Aa^2 (Mn-WO, CaSiO3_sg2_Wollastonite.ncmat -4%) and 0.0121 Aa^2 (Fe-WO, -23%). The two crystals differ by 20 to 25% for all elements, more than their composition explains."
 xmin = 5
 xmax = 1400
 
 [[plot.data]]
 literature = "hesse1984_casio3_o"
 element = "O"
+
+[[plot.data]]
+literature = "ohashi1978_casio3_mnwo_o"
+element = "O"
+note = "wollastonite-1A, Mn-WO"
+
+[[plot.data]]
+literature = "ohashi1978_casio3_fewo_o"
+element = "O"
+note = "wollastonite-1A, Fe-WO"
+extra = true
 
 [[plot]]
 kind = "vdos"
