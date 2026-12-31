@@ -1,0 +1,20 @@
+{
+ "id": "alcock1993_sr",
+ "reference": {
+  "authors": ["C.B.Alcock", "M.W.Chase", "V.P.Itkin"],
+  "title": "Thermodynamic properties of the group IIA elements",
+  "publication": "Journal of Physical and Chemical Reference Data 22 (1993) 1-85",
+  "year": 1993,
+  "doi": "10.1063/1.555935"
+ },
+ "origin": "Heat capacity Cp of fcc (alpha) strontium from 5 to 298.15 K adopted in Table 5-8 of the publication, including the electronic part: fits to the measurements of Roberts 1957 below 20 K and of Boerio and Westrum 1978 from 30 K, joined by a fit in between. Where the fits meet, Cp jumps by 17% at 5 K (the T^3 law of Roberts 1957 below) and by 0.6% at 20 and 30 K. Boerio and Westrum 1978 (a purer sample) are 18 to 26% above Roberts 1957 at 10 to 20 K. An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 298.15],
+   "cp_J_per_K_mol": [0.0947, 0.7648, 2.3662, 4.8141, 8.024, 11.173, 13.6, 15.46, 16.966, 18.206, 20.086, 21.388, 22.299, 22.969, 23.533, 24.25, 24.773, 25.188, 25.515, 25.777, 25.995, 26.192, 26.388, 26.606, 26.841]
+  }
+ ]
+}

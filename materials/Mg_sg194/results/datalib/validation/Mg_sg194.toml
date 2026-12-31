@@ -1,7 +1,7 @@
 summary = """
-Magnesium in its hcp structure, stable from 0 to 923K, with the cell measured at 25C by Straumanis 1949 (a=3.2093Aa, c=5.2103Aa) as given by Wyckoff 1963 (COD 9008506). Materials Project mp-153 gives the same structure.
+Magnesium in its hcp structure, stable from 0 to 923K, with the cell measured at 25C by Straumanis 1949 (a=3.2093Aa, c=5.2103Aa) as given by Wyckoff 1963 (COD 9008506). Materials Project mp-153 has the same structure.
 
-The VDOS of Landolt-Boernstein (290K) gives a heat capacity within 1% of NIST-JANAF at 100K (electronic part removed) and agrees with Materials Project phonons (mean energy 3% higher). Its mean squared displacement at 300K (B=1.25Aa^2) is 2% below the X-ray value of Pathak and Desai 1981 (1.278Aa^2), and the value recommended by Gopi Krishna and Sirdeshmukh 1998 (1.42Aa^2 at 295K) is 15% above. Displacements are taken as isotropic: measured and calculated ones differ by at most 18% between the plane and c, which changes cross sections by under 0.3%. Total cross sections agree with Koester and Knopf 1979 within 0.3% at 1.26 and 5.19eV.
+The VDOS of Landolt-Boernstein (290K) has a Debye temperature at 0K of 405K, as measured (403K, Rayne 1958). Against the heat capacity of Alcock et al. (1993), less the electronic part, it is 1 to 4% high from 30 to 100K, where Materials Project phonons (mp-153) are within 2%, but its entropy at 298K is within 0.2% (mp-153 1.8% low). Its mean squared displacement at 300K (B=1.25Aa^2) is 2% below the X-ray value of Pathak and Desai 1981 (1.278Aa^2), and the value recommended by Gopi Krishna and Sirdeshmukh 1998 (1.42Aa^2, 295K) is 15% above. Displacements are taken as isotropic: measured and calculated ones differ by at most 18% between the plane and c (under 0.3% in cross sections). Total cross sections agree with Koester and Knopf 1979 within 0.3% at 1.26 and 5.19eV.
 """
 summary_ncrystal = "4.4.7"
 
@@ -48,9 +48,14 @@ extra_temperatures = [101, 781]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF from 100 K, less the electronic part (Alcock et al. 1993). Mg_sg194.ncmat is 0.7% above it at 100 K, 2.0% below at 200 K and 3.8% below at 298 K: towards room temperature Cp exceeds the harmonic Cv by thermal expansion and anharmonicity."
-xmin = 20
+comment = "Values adopted by Alcock et al. 1993 below 298.15 K (the T^3 law of Rayne 1958 below 4 K, fits to Smith 1955 and Craig et al. 1954 above) and NIST-JANAF from 100 K, less the electronic part. The fits join at 20 K with a jump of 10%, so the values at 20 to 30 K are uncertain by about as much. From 30 to 100 K, where Cp - Cv is small, the harmonic heat capacity of Mg_sg194.ncmat (phonons at 290 K) is 1.0 to 4.1% above Alcock et al.: its phonons are slightly too soft there. The phonons of Materials Project mp-153 (DFT, not shown) are within 2.3% there, but too stiff near room temperature (see the entropy). At 5 to 15 K Mg_sg194.ncmat is 8 to 16% below (mp-153 6 to 25%), while its Debye temperature at 0 K, 405 K (418 K for mp-153), agrees with the 403(4) K of Rayne 1958. Towards room temperature Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (3.4% at 298 K). NIST-JANAF is within 0.7% of Alcock et al."
+xmin = 5
 xmax = 600
+
+[[plot.data]]
+literature = "alcock1993_mg"
+gamma = [1.224e-3, 1.360e-3]
+gamma_reference = "10.1063/1.555935"
 
 [[plot.data]]
 literature = "janaf_mg002_mg"
@@ -61,9 +66,14 @@ gamma_reference = "10.1063/1.555935"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF, less the electronic part (Alcock et al. 1993). Mg_sg194.ncmat, from phonons at 290 K, is 2.0% above it at 100 K and within 0.6% at 200 and 298 K."
-xmin = 20
+comment = "Alcock et al. 1993 below 298.15 K and NIST-JANAF from 100 K, less the electronic part. The entropy at a temperature tests the phonon energies there. Mg_sg194.ncmat, from phonons at 290 K, is 2.8% above Alcock et al. at 50 K, 2.5% at 100 K, 0.8% at 200 K and 0.2% below at 298 K, which implies phonon energies 0.2 to 0.9% higher from 50 to 200 K and 0.2% lower at 298 K than those of the spectrum, within the uncertainty of 0.2 J/(K mol) of the standard entropy (0.8% in the phonon energies). The phonons of Materials Project mp-153 (DFT, not shown) are 1.8% below at 298 K: phonon energies 2.4% too high."
+xmin = 5
 xmax = 600
+
+[[plot.data]]
+literature = "alcock1993_mg_entropy"
+gamma = [1.224e-3, 1.360e-3]
+gamma_reference = "10.1063/1.555935"
 
 [[plot.data]]
 literature = "janaf_mg002_mg_entropy"

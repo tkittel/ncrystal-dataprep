@@ -24,17 +24,19 @@
 
 # Plots for the README: Bragg cross sections of the structures compared,
 # the VDOS curve against the phonons of the Materials Project, msd against
-# measured Debye-Waller factors, heat capacity against NIST-JANAF, total
-# cross sections against EXFOR, and the effect of anisotropic displacements
-# of the shapes found. Also the files for ncrystal-datalib.
+# measured Debye-Waller factors, heat capacity against NIST-JANAF and
+# against the values adopted by Alcock et al. 1993 below 298.15K, total cross
+# sections against EXFOR, and the effect of anisotropic displacements of the
+# shapes found. Also the files for ncrystal-datalib.
 
+import csv
 import json
 
 import NCrystal as NC
 import numpy as np
 from produce import fn
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import compare, matutils, phonons, plots
 
 el = 'Mg'
 mpid = 153
@@ -46,6 +48,17 @@ tmelt = 923
 gamma = 1.265e-3
 gamma_range = ( 1.224e-3, 1.360e-3 )
 alcock = '10.1063/1.555935'
+# Same publication, Table 3-1 and Eq. 3-1: Debye temperature at 0K of Rayne
+# 1958 (K), adopted there.
+theta0_rayne = ( 403, 4 )
+# Ranges (K) of the rows of Table 3-7 of Alcock et al. compared: the fit to
+# Smith 1955 and Craig et al. 1954 (5 to 20K), the lower end of the fit to
+# Craig et al. 1954 from 20 to 100K, which starts 10% above the other at 20K
+# (20 to 30K), and the fits to Craig et al. 1954 (30 to 100 and 100 to
+# 298.15K). Temperatures (K) of the entropy compared.
+cp_ranges = ( ( 5, 20 ), ( 20, 30 ), ( 30, 100 ), ( 100, 298.15 ) )
+s_at = ( 20, 50, 100, 200, 298.15 )
+THZ = 4.135667696e-3 # eV per THz
 # Measured Debye-Waller factors B (Aa^2) at T (K): P. D. Pathak and R. J.
 # Desai, phys. stat. sol. (a) 64 (1981) 741, Table 2 (X-ray, B along a and
 # c and their mean (2 B_a + B_c)/3, accuracy stated as 1 to 2%, checked
@@ -87,6 +100,113 @@ def mp():
     E, g = np.loadtxt( matutils.subdir( 'output' ) / 'vdos_mp.txt',
                        unpack = True )
     return d, E, g
+
+def alcock_table():
+    # Cp and S of Table 3-7 of Alcock et al. 1993 (5 to 298.15K): T, Cp, S.
+    text = ( matutils.subdir( 'input' ) / 'alcock1993_table3-7.csv'
+             ).read_text().splitlines()
+    rows = list( csv.DictReader( r for r in text if not r.startswith( '#' ) ) )
+    return tuple( np.array( [ float( r[k] ) for r in rows ] )
+                  for k in ( 'T', 'Cp', 'S' ) )
+
+def thermo_curves():
+    # The VDOS curves compared with the calorimetry: (label, (E, g)).
+    _, Em, gm = mp()
+    return ( ( kept(), compare.full_vdos( data_file() ) ),
+             ( compare.candidate( f'Materials Project mp-{mpid} (DFT, '
+                                  'phonopy)' ),
+               ( Em, gm / np.trapezoid( gm, Em ) ) ) )
+
+def theta0_file():
+    # Debye temperature at 0K (K) of the E^2 part of the file below its grid.
+    E, g = compare.full_vdos( data_file() )
+    return ( 3 * E[1]**2 / g[1] )**( 1 / 3 ) / compare.KB
+
+def theta0_mp():
+    # Debye temperature at 0K (K) of the force constants of mp-153, from the
+    # sound velocities in random directions (q of 0.002 1/Aa): its smeared
+    # VDOS does not resolve the E^2 part.
+    ph = phonons.load_mp( matutils.subdir( 'input' )
+                          / f'mp-{mpid}_force_constants.json.xz' )
+    cell = ph.primitive.cell
+    u = np.random.default_rng( 2 ).normal( size = ( 4000, 3 ) )
+    u /= np.linalg.norm( u, axis = 1 )[:, None]
+    q = 0.002
+    ph.run_qpoints( q * u @ cell.T )
+    hv = ph.qpoints.frequencies[:, :3] * THZ / ( 2 * np.pi * q )
+    V = abs( np.linalg.det( cell ) ) / len( ph.primitive.symbols )
+    ed = ( 18 * np.pi**2 / V / ( hv**-3.0 ).sum( axis = 1 ).mean() )**( 1 / 3 )
+    return ed / compare.KB
+
+def calorimetry():
+    # Per curve: Cv against Cp - gamma T of Alcock et al. (mean of
+    # Cv/(Cp - gamma T) - 1 over the rows in cp_ranges), the entropy against
+    # S - gamma T at s_at (S/S-1, and the change of the phonon energies it
+    # implies, positive where the measured entropy is lower), and the Debye
+    # temperatures at 0K.
+    T, cp, S = alcock_table()
+    for lbl, ( E, g ) in thermo_curves():
+        cv = np.array( [ compare.cv( E, g, t ) for t in T ] )
+        r = cv / ( cp - gamma * T ) - 1
+        for lo, hi in cp_ranges:
+            sel = ( lo <= T ) & ( ( hi > T ) | ( hi == T[-1] ) )
+            print( f'{lbl}: Cv/(Cp-gamma T)-1 (Alcock et al.) at {lo:g} to '
+                   f'{hi:g}K: mean {100 * r[sel].mean():+.1f}%, from '
+                   f'{100 * r[sel].min():+.1f}% to {100 * r[sel].max():+.1f}%' )
+        print( f'{lbl}: Cv/(Cp-gamma T)-1 (Alcock et al.) at', ', '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, r, strict = True ) ) )
+        for t in s_at:
+            sm = S[t == T][0] - gamma * t
+            s = compare.entropy( E, g, t )
+            print( f'{lbl}: T={t:g}K: S/(S-gamma T)-1 (Alcock et al.) '
+                   f'{100 * ( s / sm - 1 ):+.1f}%, phonon energies from '
+                   f'entropy {100 * ( s - sm ) / ( 3 * compare.R ):+.1f}%' )
+    print( f'Debye temperature at 0K: file {theta0_file():.0f}K, mp-{mpid} '
+           f'(sound velocities) {theta0_mp():.0f}K, Rayne 1958 '
+           f'{theta0_rayne[0]}({theta0_rayne[1]})K' )
+
+def plot_calorimetry( plt ):
+    # Cv of the curves against Cp - gamma T of Alcock et al.: Cv/T^3 (with
+    # the T^3 law of Rayne 1958), Cv/(Cp - gamma T) - 1, and the phonon
+    # energies implied by the entropy (S - gamma T).
+    T, cp, S = alcock_table()
+    curves = thermo_curves()
+    sts = compare.styles( [ lb for lb, _ in curves ] )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.0 ), sharex = True,
+                             layout = 'constrained' )
+    Tc = np.geomspace( 2, 300, 200 )
+    for ( lbl, ( E, g ) ), st in zip( curves, sts, strict = True ):
+        cv = lambda x, E = E, g = g: np.array( # noqa: E731
+            [ compare.cv( E, g, t ) for t in x ] )
+        axs[0].plot( Tc, 1e6 * cv( Tc ) / Tc**3, label = lbl, **st )
+        axs[1].plot( T, 100 * ( cv( T ) / ( cp - gamma * T ) - 1 ),
+                     marker = 'o', ms = 3, label = lbl, **st )
+        s = np.array( [ compare.entropy( E, g, t ) for t in T ] )
+        axs[2].plot( T, 100 * ( s - S + gamma * T ) / ( 3 * compare.R ),
+                     marker = 'o', ms = 3, label = lbl, **st )
+    meas = compare.measured( 'Alcock et al. 1993, Table 3-7, less gamma T' )
+    axs[0].plot( T, 1e6 * ( cp - gamma * T ) / T**3, 'ko', ms = 3,
+                 mfc = 'none', label = meas )
+    a = 1e6 * 12 * np.pi**4 * compare.R / ( 5 * theta0_rayne[0]**3 )
+    axs[0].plot( [ 2, 4 ], [ a, a ], 'k:', lw = 1.2, label = (
+        f'T^3 law of Rayne 1958 (Debye temperature {theta0_rayne[0]} K)' ) )
+    for ax in axs[1:]:
+        ax.axvline( 20, color = '0.7', lw = 0.5, ls = ':' )
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].text( 19, 0.95, 'fits join at 20 K\n(Cp jumps by 10%)',
+                 fontsize = 6, va = 'top', ha = 'right',
+                 transform = axs[1].get_xaxis_transform() )
+    axs[0].set_ylim( 0, None )
+    axs[0].set_ylabel( 'Cv / T^3 of the lattice\n[uJ/(K^4 mol)]' )
+    axs[1].set_ylabel( 'Cv / (Cp - gamma T) - 1 [%]' )
+    axs[1].set_ylim( -30, 20 )
+    axs[2].set_ylabel( 'Phonon energies\nfrom entropy [%]' )
+    axs[2].set_xscale( 'log' )
+    axs[2].set_xlim( 2, 300 )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    for ax in axs:
+        ax.legend( frameon = False, fontsize = 6 )
+    plots.save( fig, 'calorimetry.svg' )
 
 def msd_at( f, T ):
     return NC.createInfo( f'{f};temp={T}K' ).atominfos[0].msd
@@ -353,12 +473,26 @@ extra_temperatures = [101, 781]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF from 100 K, less the electronic part (Alcock et al. \
-1993). Mg_sg194.ncmat is 0.7% above it at 100 K, 2.0% below at 200 K and \
-3.8% below at 298 K: towards room temperature Cp exceeds the harmonic Cv by \
-thermal expansion and anharmonicity."
-xmin = 20
+comment = "Values adopted by Alcock et al. 1993 below 298.15 K (the T^3 law \
+of Rayne 1958 below 4 K, fits to Smith 1955 and Craig et al. 1954 above) \
+and NIST-JANAF from 100 K, less the electronic part. The fits join at 20 K \
+with a jump of 10%, so the values at 20 to 30 K are uncertain by about as \
+much. From 30 to 100 K, where Cp - Cv is small, the harmonic heat capacity \
+of Mg_sg194.ncmat (phonons at 290 K) is 1.0 to 4.1% above Alcock et al.: \
+its phonons are slightly too soft there. The phonons of Materials Project \
+mp-153 (DFT, not shown) are within 2.3% there, but too stiff near room \
+temperature (see the entropy). At 5 to 15 K Mg_sg194.ncmat is 8 to 16% \
+below (mp-153 6 to 25%), while its Debye temperature at 0 K, 405 K (418 K \
+for mp-153), agrees with the 403(4) K of Rayne 1958. Towards room \
+temperature Cp exceeds the harmonic Cv by thermal expansion and \
+anharmonicity (3.4% at 298 K). NIST-JANAF is within 0.7% of Alcock et al."
+xmin = 5
 xmax = 600
+
+[[plot.data]]
+literature = "alcock1993_mg"
+gamma = [1.224e-3, 1.360e-3]
+gamma_reference = "10.1063/1.555935"
 
 [[plot.data]]
 literature = "janaf_mg002_mg"
@@ -369,11 +503,22 @@ gamma_reference = "10.1063/1.555935"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF, less the electronic part (Alcock et al. 1993). \
-Mg_sg194.ncmat, from phonons at 290 K, is 2.0% above it at 100 K and within \
-0.6% at 200 and 298 K."
-xmin = 20
+comment = "Alcock et al. 1993 below 298.15 K and NIST-JANAF from 100 K, \
+less the electronic part. The entropy at a temperature tests the phonon \
+energies there. Mg_sg194.ncmat, from phonons at 290 K, is 2.8% above Alcock \
+et al. at 50 K, 2.5% at 100 K, 0.8% at 200 K and 0.2% below at 298 K, which \
+implies phonon energies 0.2 to 0.9% higher from 50 to 200 K and 0.2% lower \
+at 298 K than those of the spectrum, within the uncertainty of 0.2 J/(K \
+mol) of the standard entropy (0.8% in the phonon energies). The phonons of \
+Materials Project mp-153 (DFT, not shown) are 1.8% below at 298 K: phonon \
+energies 2.4% too high."
+xmin = 5
 xmax = 600
+
+[[plot.data]]
+literature = "alcock1993_mg_entropy"
+gamma = [1.224e-3, 1.360e-3]
+gamma_reference = "10.1063/1.555935"
 
 [[plot.data]]
 literature = "janaf_mg002_mg_entropy"
@@ -420,6 +565,26 @@ def datalib():
             'calorimetry, so shown as calculated.', q,
             [ { 'temperatures_K' : T.tolist(), k : v.tolist() } ],
             calculated = True )
+    T, cp, S = alcock_table()
+    ra = ref( [ 'C.B.Alcock', 'M.W.Chase', 'V.P.Itkin' ], 'Thermodynamic '
+              'properties of the group IIA elements', 'Journal of Physical '
+              'and Chemical Reference Data 22 (1993) 1-85', 1993, alcock )
+    for ident, q, k, v, what in (
+            ( 'alcock1993_mg', 'heat_capacity', 'cp_J_per_K_mol', cp,
+              'Heat capacity Cp' ),
+            ( 'alcock1993_mg_entropy', 'entropy', 's_J_per_K_mol', S,
+              'Entropy' ) ):
+        compare.export_literature(
+            ident, ra, f'{what} of magnesium from 5 to 298.15 K adopted in '
+            'Table 3-7 of the publication, including the electronic part: '
+            'the gamma and Debye temperature of Rayne 1958 below 4 K, a fit '
+            'to Smith 1955 (mostly) and Craig et al. 1954 from 4 to 20 K, '
+            'and fits to Craig et al. 1954 above. Where the fits meet, Cp '
+            'jumps by 10% at 20 K (0.359 and 0.396 J/(K mol)), so the values '
+            'at 20 to 30 K are uncertain by about as much. An evaluation, so '
+            'shown as calculated.', q,
+            [ { 'temperatures_K' : T.tolist(), k : v.tolist() } ],
+            calculated = True )
     compare.export_literature(
         'pathak1981_mg', ref( [ 'P.D.Pathak', 'R.J.Desai' ], 'Thermal '
                               'properties of some H.C.P. metals. II. '
@@ -464,6 +629,8 @@ def main():
     plot_vdos( plt )
     plot_msd( plt )
     plot_cv()
+    calorimetry()
+    plot_calorimetry( plt )
     uij_effect()
     plot_xs_exfor( plt )
     plot_xs_cold( plt )

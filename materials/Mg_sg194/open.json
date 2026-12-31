@@ -1,4 +1,6 @@
 {
  "papers_wanted": [],
- "questions": []
+ "questions": [
+  "Mg_sg194.ncmat of NCrystal 4.4.6 (VDOS of Landolt-Boernstein, 290K) and the only other candidate, phonons of Materials Project mp-153 (DFT, phonopy), against the heat capacity and entropy adopted by Alcock et al. 1993 below 298.15K, less gamma T (1.265 mJ/(K^2 mol)). From 30 to 100K the file's Cv is 1.0 to 4.1% above the measured Cp (phonons about 1% too soft there), mp-153 within 2.3% (-2.3 to +0.8%). At 298.15K the entropy implies phonon energies 0.2% below those of the file and 2.4% below those of mp-153 (uncertainty 0.8%), and the msd of mp-153 is 5% below that of the file, itself 2% below the measured B of Pathak and Desai 1981 at 300K. Debye temperatures at 0K: file 405K, mp-153 418K, measured 403(4)K (Rayne 1958). Below 20K both curves are 6 to 25% below the fit of Alcock et al. to Smith 1955, which lies 11 to 19% above the T^3 law of Rayne at 5 and 10K and does not tell them apart. We propose to keep the file as it is (better where it is used, header unchanged). Agreed?"
+ ]
 }

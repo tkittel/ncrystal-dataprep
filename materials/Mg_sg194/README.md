@@ -22,6 +22,12 @@ Changes of `results/Mg_sg194.ncmat` against Mg_sg194.ncmat of NCrystal
   Krishna and Sirdeshmukh 1998, heat capacity against NIST-JANAF at 100K,
   why the site is isotropic. Lines within 80 characters.
 
+The heat capacity and entropy adopted by Alcock et al. 1993 below 298.15K
+(Table 3-7) test the VDOS from 5K (section "Heat capacity below
+298.15K"). The phonons of mp-153 fit them better from 30 to 100K, the
+curve of the file at room temperature (entropy, msd), where the file is
+used, so the file stays as it is.
+
 ## Review
 
 Triage (`triage.json`) found no physics problem, checked here:
@@ -56,6 +62,70 @@ Triage (`triage.json`) found no physics problem, checked here:
   shape the Bragg cross section changes by under 0.1% on average, the
   total by under 0.25% (293.15K). No uij added.
 
+## Heat capacity below 298.15K
+
+Against the values adopted by Alcock, Chase and Itkin 1993 (Table 3-7,
+p. 31, `input/alcock1993_table3-7.csv`, checked against the page), less
+gamma T (1.265(10) mJ/(K^2 mol)). The table comes from Eqs. 3-1 to 3-4:
+gamma and Debye temperature 403(4)K of Rayne 1958 (1.5 to 4K) below 4K, a
+fit to Smith 1955 (mostly) and Craig et al. 1954 from 4 to 20K, and fits
+to Craig et al. 1954 (smoothed values, 12 to 320K, no uncertainty given,
+agreeing within 0.5% with the hydrogen-free sample of Mannchen and
+Bornkessel 1959) from 20 to 100 and 100 to 298.15K. The fits do not join
+smoothly: Cp jumps by 10% at 20K (0.3592 and 0.396 J/(K mol)), 0.1% at
+100K, 0.2% at 298.15K, so the rows at 20 to 30K (Cv/T^3 of 25K falls
+below both neighbours) are uncertain by about 10%. H-H0 at 5K is printed
+0.020 J/mol, the equations give 0.0208 (S is not affected). Alcock et
+al. give 0.2 J/(K mol) for S(298.15K) (0.6%, 0.8% in phonon energies).
+NIST-JANAF Mg-002 is within 0.7% in Cp and 0.5% in S at 100 and 298.15K.
+
+Cv against Cp - gamma T, mean over the rows (range in brackets):
+
+| Data | T [K] | Mg_sg194.ncmat (NCrystal 4.4.6) | mp-153 (DFT, phonopy) |
+| --- | --- | --- | --- |
+| fit to Smith 1955 | 5 to 20 | -11% (-16 to -8%) | -14% (-25 to -6%) |
+| near the join at 20K | 20 to 30 | +5% (-3 to +13%) | +5% (-1 to +12%) |
+| fit to Craig et al. 1954 | 30 to 100 | +2.6% (+1.0 to +4.1%) | -1.0% (-2.3 to +0.8%) |
+| fit to Craig et al. 1954 | 100 to 298.15 | -1.5% (-3.4 to +1.4%) | -2.4% (-3.8 to -0.9%) |
+
+Entropy S/(S - gamma T) - 1, and the change of the phonon energies it
+implies (positive: the measured energies are higher):
+
+| T [K] | 20 | 50 | 100 | 200 | 298.15 |
+| --- | --- | --- | --- | --- | --- |
+| S, file | -7.1% | +2.8% | +2.5% | +0.8% | -0.2% |
+| phonon energies, file | 0.0% | +0.2% | +0.9% | +0.7% | -0.2% |
+| S, mp-153 | -5.9% | -0.6% | -0.8% | -1.3% | -1.8% |
+| phonon energies, mp-153 | 0.0% | -0.1% | -0.3% | -1.2% | -2.4% |
+
+Debye temperature at 0K: 405K for the E^2 fill of the file (grid from
+4.1 meV), 418K for mp-153 (sound velocities of its force constants, at
+its cell 1% smaller), 403(4)K measured by Rayne 1958.
+
+![Heat capacity and entropy against Alcock et al. 1993](results/plots/calorimetry.svg)
+
+What it means:
+
+- Cp - Cv is not removed (no measured expansion and bulk modulus in the
+  folder). It grows as T Cp^2: small below 100K, and both curves shift
+  alike, so it does not change their ranking. A Cv above Cp stays an
+  error whatever Cp - Cv is.
+- 5 to 15K: both curves follow the T^3 law of Rayne (Debye temperatures
+  405 and 418K against 403(4)K), while the fit to Smith lies 19% and 11%
+  above it at 5 and 10K (its Cv/T^3 rises by 15% from 4 to 5K). The lattice
+  part is only 41% of Cp at 5K, so an error of 3% in Cp, or the
+  uncertainty of gamma (1.1% of the lattice part at 5K), moves it a lot.
+  This range does not tell the curves apart. The mp-153 curve, smeared by
+  0.05 THz, has spurious modes below 1.5 meV (Cv/T^3 rises below 4K).
+- 30 to 100K, where Cp - Cv is small: the file is 1.0 to 4.1% above the
+  measured Cp, so its low energy phonons are too soft by about 1% there
+  (the excess is a lower bound of the error). mp-153 is within 2.3%.
+- Room temperature: the entropy implies phonon energies 0.2% below those
+  of the file (within 0.8%) and 2.4% below those of mp-153. The msd of
+  mp-153 is 5% below that of the file, which is 2% below Pathak and Desai
+  1981 at 300K. So the file fits where it is used, mp-153 at 30 to 100K:
+  as for a VDOS of 290K, one curve can not fit both ends.
+
 ## Sources
 
 COD 9008506, 9012001 (CC0), mp-153 structure and force constants (CC BY
@@ -70,17 +140,23 @@ publications cited in the header and validation.
   (11782003) below the Bragg cut-off at 298K (+0.7% median), 101K (+11%)
   and 781K (+6.5%) on request (`plots/xs_cold.svg`). Steyerl (20582002,
   ultracold neutrons) not shown.
-- Heat capacity and entropy: NIST-JANAF Mg-002 with gamma from Alcock et
-  al. 1993 (studies 1.224 to 1.360 mJ/(K^2 mol)).
+- Heat capacity and entropy: Alcock et al. 1993 (Table 3-7, 5 to
+  298.15K) and NIST-JANAF Mg-002 (from 100K), evaluations shown as
+  calculated, with gamma from Alcock et al. 1993 (studies 1.224 to 1.360
+  mJ/(K^2 mol)).
 - Debye-Waller factors: Pathak and Desai 1981 (mean of B_a and B_c, 300
   to 900K, B_a and B_c separately in `plots/msd.svg`), Gopi Krishna and
   Sirdeshmukh 1998.
-- Missing: Cp below 100K (Alcock et al. 1993 tables, to transcribe).
+- Missing: the measured Cp behind the adopted values (Smith 1955 only in
+  figures, Craig et al. 1954 smoothed values in Table 3-15 of Alcock et
+  al.), which would replace the evaluation in the plots.
 
 ## Open issues
 
-None for the maintainer. The conflicting room temperature B (1.278 and
-1.42 Aa^2) is stated in the header.
-Above room temperature the B of the file falls below Pathak and Desai 1981
-(39% at 900K), as for any fixed phonon spectrum of a strongly anharmonic
-metal: shown on the validation page, not changed.
+- Keep the file although mp-153 fits the heat capacity better from 30 to
+  100K (question in `open.json`).
+- The conflicting room temperature B (1.278 and 1.42 Aa^2) is stated in
+  the header.
+- Above room temperature the B of the file falls below Pathak and Desai
+  1981 (39% at 900K), as for any fixed phonon spectrum of a strongly
+  anharmonic metal: shown on the validation page, not changed.

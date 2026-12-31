@@ -1,0 +1,20 @@
+{
+ "id": "alcock1993_mg_entropy",
+ "reference": {
+  "authors": ["C.B.Alcock", "M.W.Chase", "V.P.Itkin"],
+  "title": "Thermodynamic properties of the group IIA elements",
+  "publication": "Journal of Physical and Chemical Reference Data 22 (1993) 1-85",
+  "year": 1993,
+  "doi": "10.1063/1.555935"
+ },
+ "origin": "Entropy of magnesium from 5 to 298.15 K adopted in Table 3-7 of the publication, including the electronic part: the gamma and Debye temperature of Rayne 1958 below 4 K, a fit to Smith 1955 (mostly) and Craig et al. 1954 from 4 to 20 K, and fits to Craig et al. 1954 above. Where the fits meet, Cp jumps by 10% at 20 K (0.359 and 0.396 J/(K mol)), so the values at 20 to 30 K are uncertain by about as much. An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 298.15],
+   "s_J_per_K_mol": [0.00764, 0.02379, 0.05766, 0.12485, 0.23473, 0.42083, 0.70671, 1.088, 1.5537, 2.0921, 3.3439, 4.7663, 6.295, 7.8745, 9.4549, 12.536, 15.4502, 18.1678, 20.6934, 23.0415, 25.229, 27.2724, 29.1875, 30.9884, 32.5351]
+  }
+ ]
+}

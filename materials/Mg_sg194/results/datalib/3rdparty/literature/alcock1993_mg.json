@@ -1,0 +1,20 @@
+{
+ "id": "alcock1993_mg",
+ "reference": {
+  "authors": ["C.B.Alcock", "M.W.Chase", "V.P.Itkin"],
+  "title": "Thermodynamic properties of the group IIA elements",
+  "publication": "Journal of Physical and Chemical Reference Data 22 (1993) 1-85",
+  "year": 1993,
+  "doi": "10.1063/1.555935"
+ },
+ "origin": "Heat capacity Cp of magnesium from 5 to 298.15 K adopted in Table 3-7 of the publication, including the electronic part: the gamma and Debye temperature of Rayne 1958 below 4 K, a fit to Smith 1955 (mostly) and Craig et al. 1954 from 4 to 20 K, and fits to Craig et al. 1954 above. Where the fits meet, Cp jumps by 10% at 20 K (0.359 and 0.396 J/(K mol)), so the values at 20 to 30 K are uncertain by about as much. An evaluation, so shown as calculated.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 298.15],
+   "cp_J_per_K_mol": [0.0107, 0.0456, 0.1429, 0.3592, 0.697, 1.414, 2.346, 3.404, 4.536, 5.71, 8.092, 10.398, 12.502, 14.291, 15.653, 18.047, 19.717, 20.957, 21.907, 22.649, 23.241, 23.721, 24.124, 24.477, 24.775]
+  }
+ ]
+}

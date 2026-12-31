@@ -1,4 +1,6 @@
 {
  "papers_wanted": [],
- "questions": []
+ "questions": [
+  "Sr_sg225.ncmat of NCrystal 4.4.6 (VDOS of the force constants of Buchenau et al. 1984 at 293K, filled as E^2 below 4.2meV) against the heat capacity of Sr below 298.15K, less gamma T (3.64 mJ/(K^2 mol)): its Cv is 16 to 37% above the values Alcock et al. 1993 adopt from Roberts 1957 at 5 to 20K (impure sample), but 1 to 5% below the smoothed values of Boerio and Westrum 1978 at 10 to 100K (purer sample, 18 to 26% above Roberts at 10 to 20K). Its Debye temperature at 0K is 133K against 147.0(12)K from Roberts 1957, the only data below 5K. The entropy at 298.15K implies phonon energies 1.6% (Alcock et al., S=55.00(30) J/(K mol)) to 4.4% (Boerio and Westrum and NIST-JANAF, 55.70) lower than those of the file, so the measurements do not show the curve too soft where it is used. There is no other VDOS candidate for Sr in the folder. We propose to keep the file as it is (header unchanged). Agreed, or should a candidate be made (e.g. phonons of Materials Project mp-76 from its force constants, or a curve from the Born-von Karman force constants of Buchenau et al. 1984, Table II)?"
+ ]
 }

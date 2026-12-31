@@ -1,7 +1,7 @@
 summary = """
 Strontium in its fcc (alpha) structure, stable from 0 to 820K, with a=6.0847Aa (Wyckoff 1963, COD 9008484), within 0.15% of the X-ray cell at 298K of Hirst et al. (1956). The site is cubic, so displacements are isotropic.
 
-The VDOS at room temperature is that of the force constants Buchenau et al. (1984) fitted to inelastic neutron scattering spectra of polycrystalline fcc Sr. Against NIST-JANAF (less the electronic part) its harmonic heat capacity is 1.3 to 4.0% below from 100 to 298K, as thermal expansion and anharmonicity allow, and the entropy implies phonon energies 2 to 4% lower. The curve starts at 4.2meV and NCrystal fills the range below as E^2: 5% of the modes, but 35% of the mean squared displacement at 293K (0.0282Aa^2). No measured displacements or total cross sections of Sr below 1eV were found to test it.
+The VDOS is that of the force constants Buchenau et al. (1984) fitted to inelastic neutron spectra of polycrystals at 293K. Its harmonic heat capacity is 1 to 5% below the calorimetry of Boerio and Westrum (1978) from 10 to 100K (electronic part removed), but 16 to 37% above the lower values of Roberts (1957) at 5 to 20K, adopted by Alcock et al. (1993): Debye temperature at 0K 133K against 147K. The entropy at 298K implies phonon energies 1.6% (Alcock et al.) to 4.4% (NIST-JANAF) lower. Below 4.2meV NCrystal fills the curve as E^2: 5% of the modes, but 35% of the mean squared displacement at 293K (0.0282Aa^2). No measured displacements or total cross sections below 1eV were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -12,9 +12,14 @@ summary_ncrystal = "4.4.7"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Values of NIST-JANAF for fcc (alpha) strontium, less the electronic part. The harmonic heat capacity of Sr_sg225.ncmat, from phonons at room temperature, is 1.3%, 2.6% and 4.0% below at 100, 200 and 298 K, as thermal expansion and anharmonicity allow. No evaluated values below 100 K, where the heat capacity tests the low energy part of the spectrum, are shown."
-xmin = 50
-xmax = 820
+comment = "Values adopted by Alcock et al. 1993 below 298.15 K (fits to Roberts 1957 below 20 K and to Boerio and Westrum 1978 from 30 K, joined by a fit in between) and NIST-JANAF from 100 K, less the electronic part. The harmonic heat capacity of Sr_sg225.ncmat, from phonons at 293 K, is 16 to 37% above Alcock et al. at 5 to 20 K and 1.1% below on average at 30 to 100 K. Below 20 K the measurements disagree: the smoothed values of Boerio and Westrum 1978 (a purer sample, not shown) are 18 to 26% above those of Roberts 1957 at 10 to 20 K, and Sr_sg225.ncmat is 2 to 5% below them there. Its Debye temperature at 0 K is 133 K, against 147.0(12) K from Roberts 1957 at 2.4 to 4.3 K. Towards room temperature the harmonic heat capacity is 1.5 to 4.1% below, as thermal expansion and anharmonicity allow, so the plot ends at 300 K."
+xmin = 5
+xmax = 300
+
+[[plot.data]]
+literature = "alcock1993_sr"
+gamma = [3.46e-03, 3.82e-03]
+gamma_reference = "10.1063/1.555935"
 
 [[plot.data]]
 literature = "janaf1998_sr"
@@ -25,9 +30,14 @@ gamma_reference = "10.1063/1.555935"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy at a temperature tests the phonon energies there. Sr_sg225.ncmat is 1.6%, 1.7% and 2.0% below the values of NIST-JANAF (less the electronic part) at 100, 200 and 298 K, which implies phonon energies 1.7%, 3.0% and 4.3% lower than those of the spectrum (the values at 100 K and above also carry the evaluation of the calorimetry below 100 K). Below 4.2 meV the spectrum is filled as E^2 by NCrystal, which carries 35% of the mean squared displacement at 293 K. No measured Debye-Waller factor of fcc strontium was found."
-xmin = 50
+comment = "The entropy at a temperature tests the phonon energies there. Against Alcock et al. 1993 (less the electronic part) Sr_sg225.ncmat is 3.6% above at 50 K, 1.0% above at 100 K and 0.7% below at 298 K, which implies phonon energies 1.8% and 1.1% higher at 50 and 100 K and 1.6% lower at 298 K than those of the spectrum. The standard entropy is disputed: Alcock et al. adopt 55.00(30) J/(K mol), with Roberts 1957 below 20 K, while NIST-JANAF (55.69 J/(K mol)) leaves out Roberts and agrees with Boerio and Westrum 1978 (55.702(33) J/(K mol)), against which Sr_sg225.ncmat is 2.0% below at 298 K (phonon energies 4.4% lower). Below 4.2 meV the spectrum is filled as E^2 by NCrystal, which carries 35% of the mean squared displacement at 293 K. No measured Debye-Waller factor of fcc strontium was found."
+xmin = 5
 xmax = 820
+
+[[plot.data]]
+literature = "alcock1993_sr_entropy"
+gamma = [3.46e-03, 3.82e-03]
+gamma_reference = "10.1063/1.555935"
 
 [[plot.data]]
 literature = "janaf1998_sr_entropy"
