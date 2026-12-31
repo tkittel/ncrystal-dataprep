@@ -1,0 +1,21 @@
+# W. A. Kamitakahara and B. N. Brockhouse, Phys. Lett. A 29 (1969) 639,
+# Table 1 (p. 639): atomic force constants of silver and copper at 296 K
+# (10^4 dyn/cm) with errors (not defined there). Ag_present: fourth
+# neighbour general force Born-von Karman fit to the triple axis neutron
+# data of the paper. Ag_Drexel: Drexel et al., Phys. Lett. 28A (1969) 531
+# (three neighbours). Cu_Svensson: Svensson et al., Phys. Rev. 155 (1967)
+# 619. The sign of 3YZ of Ag_present is printed as a dot before 0.005, read
+# as -0.005.
+AFC,Ag_Drexel,Ag_Drexel_err,Ag_present,Ag_present_err,Cu_Svensson,Cu_Svensson_err
+1XX,0.95,0.04,1.071,0.017,1.314,0.011
+1ZZ,-0.05,0.06,-0.175,0.020,-0.123,0.015
+1XY,1.09,0.09,1.232,0.032,1.498,0.020
+2XX,0.12,0.10,0.006,0.029,0.006,0.022
+2YY,-0.08,0.05,-0.023,0.019,-0.011,0.014
+3XX,0.03,0.04,0.052,0.010,0.044,0.007
+3YY,0.01,0.01,0.021,0.009,0.032,0.006
+3YZ,0.003,0.02,-0.005,0.012,-0.018,0.008
+3XZ,0.03,0.02,0.030,0.007,0.036,0.005
+4XX,,,-0.013,0.010,-0.006,0.006
+4ZZ,,,-0.014,0.015,-0.046,0.011
+4XY,,,0.001,0.018,0.007,0.009

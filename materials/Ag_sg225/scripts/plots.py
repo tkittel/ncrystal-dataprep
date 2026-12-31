@@ -79,8 +79,8 @@ def bvk_file():
     return matutils.subdir( 'output' ) / produce.fn_bvk
 
 def bvk_label():
-    return compare.candidate( 'Born-von Karman, 8 neighbours, Dutton et al.'
-                              ' 1972 (Table 5)' )
+    return compare.candidate( 'Born-von Karman, 4 neighbours, Kamitakahara'
+                              ' and Brockhouse 1969' )
 
 def read_csv( name ):
     lines = [ ln for ln in ( matutils.subdir( 'input' ) / name ).read_text()
@@ -131,8 +131,9 @@ def model_rms( shells ):
     return { k : rms( v ) for k, v in d.items() }, rms( every )
 
 def bvk_numbers():
-    # The models of Drexel 1972 (Table 2) and of Table 5 of Dutton et al.
-    # 1972 against the phonons of Drexel, the evaluated heat capacity and
+    # The models of Drexel 1972 (Table 2), of Table 5 of Dutton et al. 1972
+    # and of Kamitakahara and Brockhouse 1969 (both signs of 3YZ) against
+    # the phonons of Drexel, the evaluated heat capacity and
     # entropy less gamma T, and the msd of Butt et al.
     T = np.asarray( furukawa_T, dtype = float )
     g = furukawa['gamma']
@@ -150,6 +151,10 @@ def bvk_numbers():
     models = [ ( f'Drexel lmax={k}', drexel_shells( f'lmax{k}' ) )
                for k in range( 1, 5 ) ]
     models.append( ( 'Dutton et al. Table 5', produce.dutton_shells() ) )
+    models.append( ( 'Kamitakahara and Brockhouse',
+                     produce.kamitakahara_shells() ) )
+    models.append( ( 'Kamitakahara and Brockhouse, 3YZ +0.005',
+                     produce.kamitakahara_shells( 0.005 ) ) )
     for name, sh in models:
         Ew = bvk.mesh_energies( sh, mass, 'fcc', 64, 8, 4 )
         x, gx = bvk.vdos( Ew, 0.05 )
@@ -202,23 +207,30 @@ def model_theta( shells ):
     return th, vel( np.array( list( units.values() ) ) )
 
 def low_t_numbers():
-    # The file and the model of Table 5 of Dutton et al. against the Cp of
-    # Martin 1966 (less gamma T of Furukawa et al.), and the Debye
-    # temperatures at 0 K: calorimetric, of the elastic constants at 0 and
-    # 300 K (Table 9 of Smith and Fickett, with the density of the file's
-    # cell, a=4.0862 Aa), and of the model's slopes.
+    # The file and the models of Dutton et al. and of Kamitakahara and
+    # Brockhouse against the Cp of Martin 1966 (less gamma T of Furukawa et
+    # al.), and the Debye temperatures at 0 K: calorimetric, of the elastic
+    # constants at 0 and 300 K (Table 9 of Smith and Fickett, with the
+    # density of the file's cell, a=4.0862 Aa), and of the models' slopes.
     T, cp, th = martin()
     cl = cp - furukawa['gamma'] * T
-    Ew = produce.dutton_model()
-    x, gx = bvk.vdos( Ew, 0.05 )
-    dm = np.array( [ compare.cv( x, gx, t ) for t in T ] ) / cl - 1
-    df = compare.cv_file( stdlib(), T ) / cl - 1
     at = [ 3, 5, 10, 15, 20, 25, 30 ]
     sel = [ list( T ).index( t ) for t in at ]
+    df = compare.cv_file( stdlib(), T ) / cl - 1
     print( 'Cv/(Cp-gamma T)-1 against Martin 1966 at ' + ', '.join(
         f'{t:g}' for t in at ) + ' K: file ' + ' '.join(
-            f'{v:+.3f}' for v in df[sel] ) + ', Dutton et al. Table 5 '
-           + ' '.join( f'{v:+.3f}' for v in dm[sel] ) )
+            f'{v:+.3f}' for v in df[sel] ) )
+    models = ( ( 'Dutton et al. Table 5', produce.dutton_shells() ),
+               ( 'Kamitakahara and Brockhouse',
+                 produce.kamitakahara_shells() ),
+               ( 'Kamitakahara and Brockhouse, 3YZ +0.005',
+                 produce.kamitakahara_shells( 0.005 ) ) )
+    for name, sh in models:
+        x, gx = bvk.vdos( bvk.mesh_energies( sh, mass, 'fcc', 64, 8, 4 ),
+                          0.05 )
+        dm = np.array( [ compare.cv( x, gx, t ) for t in T ] ) / cl - 1
+        print( f'  {name}: ' + ' '.join( f'{v:+.3f}' for v in dm[sel] )
+               + f', theta0 {compare.theta0( x, gx ):.1f} K' )
     fur = dict( zip( furukawa_T, furukawa_cp, strict = True ) )
     print( 'Cp of Martin over Furukawa et al. - 1 at ' + ', '.join(
         f'{t:g}K {cp[list( T ).index( t )] / fur[t] - 1:+.3f}'
@@ -234,19 +246,20 @@ def low_t_numbers():
             print( f'elastic constants at {r["T_K"]} K: Debye temperature'
                    f' {t:.1f} K, sound velocities [001], [110], [111] (m/s) '
                    + ', '.join( ' '.join( f'{w:.0f}' for w in u ) for u in v ) )
-    t, v = model_theta( produce.dutton_shells() )
-    out['model'] = t
-    print( f'Dutton et al. Table 5, slopes: Debye temperature {t:.1f} K,'
-           ' sound velocities ' + ', '.join(
-               ' '.join( f'{w:.0f}' for w in u ) for u in v ) )
+    for name, sh in models:
+        t, v = model_theta( sh )
+        out[name] = t
+        print( f'{name}, slopes: Debye temperature {t:.1f} K, sound'
+               ' velocities ' + ', '.join(
+                   ' '.join( f'{w:.0f}' for w in u ) for u in v ) )
     print( f'Debye temperature at 0 K: calorimetric (Martin) {th[0]:g} K,'
-           f' file {compare.theta0( *compare.full_vdos( stdlib() ) ):.1f} K,'
-           f' Dutton et al. Table 5 {compare.theta0( x, gx ):.1f} K' )
+           f' file {compare.theta0( *compare.full_vdos( stdlib() ) ):.1f}'
+           ' K' )
     return out
 
 def plot_dispersion( plt ):
-    # Phonons of Drexel 1972 and the branches of the model of Table 5 of
-    # Dutton et al. 1972 along the three directions of the measurement.
+    # Phonons of Drexel 1972 and the branches of the model of Kamitakahara
+    # and Brockhouse 1969 along the three directions of the measurement.
     fig, axs = plt.subplots( 1, 3, figsize = ( 6.4, 3.6 ), sharey = True,
                              layout = 'constrained' )
     pts = drexel_points()
@@ -254,7 +267,7 @@ def plot_dispersion( plt ):
         qmax = max( np.linalg.norm( p[1] ) for p in pts if p[0][:5] == d )
         s = np.linspace( 0, qmax * 1.03, 101 )
         ax.plot( s * 2 * np.pi / a, bvk.energies(
-            produce.dutton_shells(), mass, s[:, None] * u ) / THZ, '-',
+            produce.kamitakahara_shells(), mass, s[:, None] * u ) / THZ, '-',
                  color = 'C0', lw = 0.8 )
         sel = [ p for p in pts if p[0][:5] == d ]
         ax.errorbar( [ np.linalg.norm( p[1] ) * 2 * np.pi / a for p in sel ],
@@ -470,15 +483,15 @@ comments = {
     to 25 K, 11% at 50 K and 3% at 100 K, which a harmonic heat capacity
     can not do. Above, Cp exceeds the harmonic Cv by thermal expansion
     and anharmonicity, so the entropy plot is the better test there. The
-    Born-von Karman model of Table 5 of Dutton et al. 1972, fitted to the
-    dispersion measured at room temperature, is 1, 5, 8 and 6% above the
-    measured Cp at 5, 10, 20 and 30 K and 2% at 50 K. It is not proposed
+    Born-von Karman model of Kamitakahara and Brockhouse 1969, fitted to
+    the dispersion measured at 296 K, is 2, 5, 8 and 6% above the measured
+    Cp at 5, 10, 20 and 30 K and 3% at 50 K. It is not proposed
     for its displacements (below). The measured Cp of Martin 1966 from 3
     to 30 K (as compiled by Smith and Fickett 1995) agrees with the
     evaluation within 0.8% and confirms the excess of Ag_sg225.ncmat
     (+54% at 3 K, +30% at 5 to 20 K). Its Debye temperature at 0 K, 226.6
     K, agrees with 227.0 K from the elastic constants at 0 K, against
-    145.9 K of Ag_sg225.ncmat and 225.6 K of the model.""",
+    145.9 K of Ag_sg225.ncmat and 225.0 K of the model.""",
     'COMMENT_S' : """The entropy at a temperature tests the phonon
     energies there. Ag_sg225.ncmat is above the evaluated entropy at all
     temperatures: its phonon energies are too low by 4.5% at 50 K, 7.2%
@@ -492,8 +505,8 @@ comments = {
     entropy at 298 K, the spectrum gives 0.0095 Aa^2 (5% below the
     measurement), and a model fitted to the phonon density of states from
     the measured dispersion (Sears and Shelley 1991) 0.0093 Aa^2. The
-    Born-von Karman model of Table 5 of Dutton et al. 1972, fitted to the
-    measured dispersion, gives 0.0089 Aa^2, 11% below the
+    Born-von Karman model of Kamitakahara and Brockhouse 1969, fitted to
+    the measured dispersion, gives 0.0090 Aa^2, 10% below the
     measurement.""",
 }
 

@@ -1,0 +1,86 @@
+NCMAT v8
+#
+# Silver (Ag, fcc, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1235K.
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, Cubic closest
+#     packed, ccp, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008459
+#    https://www.crystallography.net/cod/9008459.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-124
+#
+# The VDOS curve was calculated for NCrystal from the force constants of the
+# fourth neighbour Born-von Karman model of silver (Table 1) of:
+#
+#    "Crystal dynamics of silver"
+#    W. A. Kamitakahara and B. N. Brockhouse
+#    Phys. Lett. A 29 (1969) 639
+#    https://doi.org/10.1016/0375-9601(69)91142-6
+#
+# fitted there to the phonons they measured by neutron spectrometry at 296K.
+# It fits the phonons measured at room temperature by Drexel (Z. Physik 255
+# (1972) 281) with an rms deviation of 0.15THz. Against the heat capacities
+# evaluated in [1], its harmonic heat capacity is 4 to 8% too high from 10
+# to 30K (phonons at room temperature are softer than at low temperature).
+# Its mean squared displacement at 293K, 0.0090Aa^2, is 10% below that of
+# the measured Debye-Waller factor, B=0.79(2)Aa^2 [2] (0.0100(3)Aa^2).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# NCrystal models absorption as proportional to 1/v: the resonance of Ag-109
+# at 5.19eV, which raises the measured total cross section by up to 5% at
+# 0.1 to 0.3eV and by 10 to 20% at 0.6 to 1eV, is not included.
+#
+# References:
+#  [1]: G. T. Furukawa, W. G. Saba and M. L. Reilly, "Critical analysis of
+#       the heat-capacity data of the literature and evaluation of
+#       thermodynamic properties of copper, silver, and gold from 0 to 300
+#       K", NSRDS-NBS 18 (1968), https://doi.org/10.6028/NBS.NSRDS.18
+#  [2]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
+#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
+#       396, https://doi.org/10.1107/S0108767387011929
+#
+@CELL
+  cubic 4.0862
+@SPACEGROUP
+  225
+@ATOMSITES
+  Ag 0 0 0
+@DYNINFO
+  element Ag
+  fraction 1
+  type vdos
+  vdos_egrid 0.00015820163123101 0.021146284707879
+  vdos_density .01056334 .02908058 .05553777 .09290716 .1380351 .1927914
+     .2546225 .328859 .4132401 .5009144 .6021662 .7133115 .8302339 .959101
+     1.096104 1.24279 1.398743 1.565928 1.737272 1.923895 2.118906 2.320586
+     2.543881 2.74591 2.991979 3.245332 3.485358 3.758944 4.021228 4.311252
+     4.632492 4.910934 5.224053 5.530516 5.950858 6.263251 6.638676 6.963376
+     7.398413 7.818797 8.226246 8.646506 9.059383 9.507006 10.10157 10.57213
+     11.05858 11.45641 12.15626 12.63324 13.30462 13.81485 14.47679 15.11783
+     15.75453 16.33567 17.18944 17.87573 18.57369 19.5017 20.20443 21.15822
+     22.06668 22.95012 23.79319 24.83627 25.83753 27.06691 28.02464 29.48885
+     30.54103 31.95237 33.13381 34.80521 36.18494 37.77856 39.67521 41.54294
+     43.26845 45.60301 48.03957 50.74294 53.53061 57.02285 61.23046 67.31311
+     76.17199 77.17815 77.95146 78.62244 79.20035 79.98765 80.71318 81.20326
+     81.69444 82.37217 83.17423 83.81112 84.48917 85.23482 85.56243 86.12943
+     86.98163 87.41878 88.12882 88.66852 89.13913 89.95485 90.37133 90.77282
+     91.53218 92.09292 92.46774 93.20946 93.56735 94.105 94.74847 95.01043
+     95.63572 96.03059 96.72299 96.75242 97.60565 97.75196 98.28504 92.93596
+     86.19575 82.17267 78.82422 76.48342 73.73701 71.58672 68.91998 65.34323
+     63.58031 63.05117 62.70198 62.03262 61.67584 61.23422 60.30766 59.80263
+     59.01137 58.34246 57.60121 56.74074 55.95305 54.78402 53.8655 52.94117
+     51.64042 50.39012 49.11303 47.88104 46.14893 44.60615 42.79099 40.9794
+     38.61991 36.45198 33.6665 30.62381 26.94347 27.23639 34.83686 42.36053
+     50.12622 59.0846 69.50628 85.73469 92.0862 96.04295 100.4596 104.0667
+     108.0637 111.7011 115.4529 119.2199 123.119 126.4752 130.1975 126.2676
+     101.8689 89.0319 80.31153 72.85663 66.60737 60.83725 55.53509 50.70001
+     46.06721 41.2241 36.71276 31.7464 26.58624 19.46535 13.7564 10.37345 5.605352
+     0

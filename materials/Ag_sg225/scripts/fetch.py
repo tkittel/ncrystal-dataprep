@@ -27,7 +27,8 @@
 # sections shown on the validation page (EXFOR). The note materialsproject.md
 # was written by a search across materials and is kept with its entry. Also
 # the phonons and force constants of silver of Drexel 1972 and the force
-# constants of Table 5 of Dutton et al. 1972, and the low temperature heat
+# constants of Table 5 of Dutton et al. 1972 and of Kamitakahara and
+# Brockhouse 1969, and the low temperature heat
 # capacity and elastic constants compiled by Smith and Fickett 1995,
 # transcribed from the tables.
 
@@ -36,9 +37,34 @@ from ncdataprep import fetch
 DREXEL = ( 'W. Drexel, Z. Physik 255 (1972) 281', '10.1007/BF01392533' )
 SMITH = ( 'D. R. Smith and F. R. Fickett, J. Res. Natl. Inst. Stand.'
           ' Technol. 100 (1995) 119', '10.6028/jres.100.012' )
+KAMITAKAHARA = ( 'W. A. Kamitakahara and B. N. Brockhouse, Phys. Lett. A 29'
+                 ' (1969) 639', '10.1016/0375-9601(69)91142-6' )
 DUTTON = ( 'D. H. Dutton, B. N. Brockhouse and A. P. Miiller, Can. J. Phys.'
            ' 50 (1972) 2915', '10.1139/p72-385' )
 TABLES = {
+    'kamitakahara1969_table1.csv' : ( *KAMITAKAHARA, '''\
+# W. A. Kamitakahara and B. N. Brockhouse, Phys. Lett. A 29 (1969) 639,
+# Table 1 (p. 639): atomic force constants of silver and copper at 296 K
+# (10^4 dyn/cm) with errors (not defined there). Ag_present: fourth
+# neighbour general force Born-von Karman fit to the triple axis neutron
+# data of the paper. Ag_Drexel: Drexel et al., Phys. Lett. 28A (1969) 531
+# (three neighbours). Cu_Svensson: Svensson et al., Phys. Rev. 155 (1967)
+# 619. The sign of 3YZ of Ag_present is printed as a dot before 0.005, read
+# as -0.005.
+AFC,Ag_Drexel,Ag_Drexel_err,Ag_present,Ag_present_err,Cu_Svensson,Cu_Svensson_err
+1XX,0.95,0.04,1.071,0.017,1.314,0.011
+1ZZ,-0.05,0.06,-0.175,0.020,-0.123,0.015
+1XY,1.09,0.09,1.232,0.032,1.498,0.020
+2XX,0.12,0.10,0.006,0.029,0.006,0.022
+2YY,-0.08,0.05,-0.023,0.019,-0.011,0.014
+3XX,0.03,0.04,0.052,0.010,0.044,0.007
+3YY,0.01,0.01,0.021,0.009,0.032,0.006
+3YZ,0.003,0.02,-0.005,0.012,-0.018,0.008
+3XZ,0.03,0.02,0.030,0.007,0.036,0.005
+4XX,,,-0.013,0.010,-0.006,0.006
+4ZZ,,,-0.014,0.015,-0.046,0.011
+4XY,,,0.001,0.018,0.007,0.009
+''' ),
     'smith1995_table7.csv' : ( *SMITH, '''\
 # D. R. Smith and F. R. Fickett, J. Res. Natl. Inst. Stand. Technol. 100
 # (1995) 119, Table 7 (p. 125): heat capacity Cp of silver (99.999%) from 3
