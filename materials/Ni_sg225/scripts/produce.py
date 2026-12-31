@@ -94,9 +94,11 @@ software from Figure 4 of:
    Phys. Rev. B 75 (2007) 104301
    https://doi.org/10.1103/PhysRevB.75.104301
 
-a phonon density of states measured by inelastic neutron scattering (the
-figure has curves from 10 to 1275K, the one used is not known). The curve
-is too soft: its mean squared displacement at 293K, 0.00515Aa^2, is 10%
+a phonon density of states measured by inelastic neutron scattering. The
+lines of that figure, at 300 to 1275K (which one was used is not known),
+are the density of states measured at 10K with its energies scaled by
+0.920 to 0.988 and broadened, not independent fits. The curve is too
+soft: its mean squared displacement at 293K, 0.00515Aa^2, is 10%
 above the 0.0047(1)Aa^2 measured by diffraction (B=0.37(1)Aa^2 [1]), and its
 harmonic heat capacity is 20 to 32% above the measured one less the
 electronic part [2] from 10 to 30K, 11% at 50K and 3.8% at 100K (Debye

@@ -16,8 +16,9 @@ Changes against Ni_sg225.ncmat of NCrystal 4.4.6:
   scattering not included, the structure source cited once (COD 9008476,
   Wyckoff 1963, which is AMCSD 0011153), compatible COD entries 9012427
   (Jette and Foote 1935) and 9013024 (Suh et al. 1988) and Materials
-  Project mp-23, what Fig. 4 of Kresch et al. 2007 is (measured DOS, curves
-  from 10 to 1275K, which one was digitised is not known), and the known
+  Project mp-23, what Fig. 4 of Kresch et al. 2007 is (the DOS measured at
+  10K, scaled and broadened to fit 300 to 1275K, which line was digitised
+  is not known), and the known
   deficit with numbers: msd at 293K 10% above Butt et al. 1988, Cv 20 to
   32% above the measured heat capacity of Corruccini and Gniewek 1960 from
   10 to 30K and 3.8% at 100K, and the effect of a scaled curve on heat
@@ -39,9 +40,26 @@ Changes against Ni_sg225.ncmat of NCrystal 4.4.6:
   +3.6% at 100K, and
   the entropy implies phonon energies 2.1 to 2.8% above those of the file
   from 100 to 300K (a lower bound: magnetic entropy is not removed).
-- Kresch et al. 2007, Fig. 4: measured DOS (markers) with fitted curves at
-  10, 300, 575, 875 and 1275K. Their Table I gives <E>(300K)/<E>(10K) =
-  0.985, so the temperature of the digitised curve cannot explain 5%.
+- Kresch et al. 2007, Fig. 4 (p. 104301-3): measured DOS (markers) at
+  300, 575, 875 and 1275K, with lines that are not independent fits: the
+  DOS measured at 10K with its energies scaled by Delta and convolved with
+  a damped oscillator function (Eqs. 5 and 6, Delta 0.988 to 0.920 in
+  Table I). So whichever line was digitised, it has the shape of the 10K
+  DOS, broadened. The 10K DOS itself is only in Fig. 2. Their Table I
+  gives <E>(300K)/<E>(10K) = 0.985, so the temperature of the digitised
+  line cannot explain 5%. In the reduction the elastic peak was removed
+  below about 5 meV and replaced by a straight line (p. 104301-3, Sec.
+  III C). The digitised curve starts at 6.5 meV, so that line is not in
+  the file (NCrystal extends the curve below 6.5 meV as E^2). The excess
+  lies above it: from 2 to 6 meV the density of the file (E^2 extension)
+  is 1.36 to 1.42 times that of the Born-von Karman model of Birgeneau et
+  al. 1964, at 8 and 10 meV 1.24 times, at 15 meV 1.11 times, while its
+  mean phonon energy (24.53 meV) is only 1.1% below that of the model
+  (24.81 meV). Weight moved to low energies with little change of the mean
+  is what the broadening of Eq. 6 does, so the broadening, together with
+  the shape of the measured DOS from 5 to 10 meV, is the likely cause of
+  the Cv excess of 20 to 32% from 10 to 30K. The earlier text of this
+  README said the figure had curves at 10K too: it has not.
 - Scaled by 1.05 (`output/`): msd 0.004688 Aa^2 at 293.15K (fits Butt),
   Bragg cross sections at 293.15K +3.2% at 1 Aa and +1.1% at 2 Aa, total
   (with absorption) -0.11% at 1 Aa and +0.22% at 2 Aa, at most 0.3%.
@@ -82,8 +100,10 @@ Changes against Ni_sg225.ncmat of NCrystal 4.4.6:
   (p. A1364).
 - M. Kresch, O. Delaire, R. Stevens, J. Y. Y. Lin and B. Fultz, Phys. Rev.
   B 75 (2007) 104301, https://doi.org/10.1103/PhysRevB.75.104301: Fig. 4
-  (source of the VDOS), Table I (cells, mean energies), Table II
-  (force constants at 10 to 1275K).
+  (source of the VDOS, the 10K DOS scaled and broadened), Fig. 2 (measured
+  DOS with Born-von Karman fits), Table I (cells, energy scale factors,
+  mean energies), Table II (Born-von Karman force constants to the fifth
+  neighbour at 10, 300, 575, 875 and 1275K, not transcribed).
 - N. M. Butt et al., Acta Cryst. A44 (1988) 396,
   https://doi.org/10.1107/S0108767387011929: B=0.37(1) Aa^2 at 293K.
 - V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
@@ -126,8 +146,10 @@ Birgeneau et al. 1964 (`scripts/produce.py`, `ncdataprep.bvk`, 192^3 mesh,
 mass 58.71 amu). A Born-von Karman DOS from the force constants of Kresch
 et al. 2007, Table II (triage computed msd 0.00464 Aa^2 with the 10K and
 0.00495 with the 300K constants), is not built: the table is not
-transcribed, and the model of Birgeneau et al. already rests on measured
-phonons.
+transcribed. Its 10K set is fitted to the DOS measured at 10K, free of the
+broadening of Fig. 4, and so is the candidate best suited to the heat
+capacity from 25 to 70K, where the model of Birgeneau et al. (phonons at
+296K) is still too soft.
 
 ### Born-von Karman model of Birgeneau et al. 1964
 
@@ -250,8 +272,10 @@ the table (0.2 to 1%) from 10 to 100K, so none is proposed and
 Birgeneau et al. is the best: it is measured and not adjusted, fits the
 dispersion, the sound velocities and the msd, and its faults in the heat
 capacity are smaller than those of the curve of NCrystal 4.4.6 at every
-temperature up to 160K. The choice
-is put to the maintainer in `open.json`, with model (a) recommended.
+temperature up to 160K. The 10K force constants of Kresch et al. 2007
+(Table II) are the remaining candidate, fitted to phonons at low
+temperature. The choice is put to the maintainer in `open.json`: build
+that candidate first, then model (a) if it does not do better.
 
 ## Validation
 
