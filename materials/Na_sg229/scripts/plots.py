@@ -25,15 +25,17 @@
 # Plots for the README: Bragg cross sections of the structures compared, the
 # VDOS curves, heat capacity and entropy against the tables of Alcock et al.
 # 1994 (with the phonon softening they imply), msd against the measured
-# Debye-Waller factor, and total cross sections against EXFOR. Also the
-# files for ncrystal-datalib: validation plots, data from publications and
-# the data file of the scaled candidate.
+# Debye-Waller factor, and total cross sections against EXFOR. Printed: the
+# elastic constants of the force constants of Millington and Squires 1971
+# and the Debye temperatures at 0K. Also the files for ncrystal-datalib:
+# validation plots, data from publications and the data files of the two
+# candidates.
 
 import NCrystal as NC
 import numpy as np
 import produce
 
-from ncdataprep import compare, matutils, plots, review
+from ncdataprep import bvk, compare, matutils, plots, review
 
 fn = produce.fn
 el = 'Na'
@@ -73,6 +75,9 @@ def stdlib():
 def candidate():
     return matutils.subdir( 'output' ) / produce.fn_scaled
 
+def bvk296():
+    return matutils.subdir( 'output' ) / produce.fn_bvk
+
 def sears_msd( T ):
     nu, tm, fm2, f2 = sears
     y = np.asarray( T ) / tm
@@ -93,8 +98,55 @@ def plot_structures():
 
 def files():
     return ( ( compare.old( 'Landolt-Boernstein (90 K), kept' ), stdlib() ),
+             ( compare.candidate( 'force constants at 296 K (Millington and'
+                                  ' Squires 1971)' ), bvk296() ),
              ( compare.candidate( f'energies x{produce.scale:g} (entropy at '
                                   '298 K)' ), candidate() ) )
+
+def elastic( shells ):
+    # Elastic constants C11, C12, C44 (1e11 dyn/cm^2) of force constants
+    # (bvk shells, N/m), from the sound velocities of the long waves along
+    # [100] (C11, C44) and of the slow shear wave along [110], (C11-C12)/2,
+    # with the cell of Millington and Squires (4.29 Aa, their Table 2).
+    a = 4.29
+    rho = 2 * produce.mass * bvk.AMU / ( a * 1e-10 )**3
+    rs, phis = bvk.neighbours( shells )
+    def rc2( h, i ):
+        # rho c^2 (Pa) of mode i at a small wave vector along h, negative
+        # for an unstable mode (bvk.energies does not allow those).
+        q = 1e-3 * np.asarray( h, float )
+        d = np.einsum( 'n,nij->ij', 1 - np.cos( np.pi * rs @ q ), phis )
+        w2 = np.linalg.eigvalsh( d / ( produce.mass * bvk.AMU ) )[i]
+        k = 2 * np.pi * np.linalg.norm( q ) / ( a * 1e-10 )
+        return rho * w2 / k**2
+    c11, c44, cs = rc2( ( 1, 0, 0 ), 2 ), rc2( ( 1, 0, 0 ), 0 ), \
+        rc2( ( 1, 1, 0 ), 0 )
+    return np.array( [ c11, c11 - 2 * cs, c44 ] ) * 10 / 1e11
+
+def force_constants():
+    # Elastic constants of the three columns of Table 1 of Millington and
+    # Squires (and of the constrained one with the printed +58), the
+    # Debye temperatures at 0K of the curves, and that of the Cp of Alcock
+    # et al. at 5K (less gamma T).
+    for col in ( 'T296K_constrained', 'T296K_unconstrained', 'T90K' ):
+        c = elastic( produce.millington_shells( col ) )
+        print( f'Millington and Squires, {col}: C11, C12, C44 '
+               + ', '.join( f'{x:.3f}' for x in c ) + ' x1e11 dyn/cm2' )
+    sh = produce.millington_shells()
+    sh[3] = bvk.shell( ( 3, 1, 1 ), xx = 0.042, yy = 0.058, yz = -0.038,
+                       xz = 0.008 )
+    print( 'constrained, 4yy +58 as printed: C11, C12, C44 '
+           + ', '.join( f'{x:.3f}' for x in elastic( sh ) ) )
+    Ew = produce.millington_model( 64, 'T90K' )
+    print( f'force constants at 90 K: Emax {Ew[0].max():.2f} meV, msd at'
+           f' 293K {bvk.msd( Ew, produce.mass, 293.0 ):.4f} Aa^2' )
+    for lbl, f in files():
+        E, g = compare.full_vdos( f )
+        print( f'{lbl}: Debye temperature at 0K {compare.theta0( E, g ):.1f}'
+               f' K, Emax {1e3 * E[-1]:.2f} meV' )
+    t, c = alcock_T[0], alcock_cp[0] - alcock['gamma'] * alcock_T[0]
+    print( f'Alcock et al. at {t} K (less gamma T): Debye temperature'
+           f' {compare.debye_from_t3( c / t**3 ):.1f} K' )
 
 def plot_vdos( plt ):
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
@@ -167,6 +219,8 @@ def tradeoff():
         ms = { k : scaled( s, t, ';comp=bragg' ) for k, s in (
             ( 'file', 1.0 ), ( 'candidate', produce.scale ),
             ( 'entropy', se ) ) }
+        ms['bvk296'] = NC.directMultiCreate( bvk296().read_text(),
+                                             f'temp={t}K;comp=bragg' )
         ref = ms['entropy'].scatter.xsect( wl = wl )
         print( f'T={t:g}K: energies from entropy x{se:.3f}; msd ' + ', '.join(
             f'{k} {m.info.atominfos[0].msd:.4f}' for k, m in ms.items() )
@@ -174,7 +228,7 @@ def tradeoff():
                + ' '.join( f'{k} ' + ' '.join(
                    f'{100 * ( x / y - 1 ):+.1f}%' for x, y in zip(
                        ms[k].scatter.xsect( wl = wl ), ref, strict = True ) )
-                   for k in ( 'file', 'candidate' ) ) )
+                   for k in ( 'file', 'bvk296', 'candidate' ) ) )
     target = butt[0] / ( 8 * np.pi**2 )
     lo, hi = 0.8, 1.0
     for _ in range( 30 ):
@@ -188,17 +242,25 @@ def tradeoff():
         f0 = scaled( 1.0, t, ';comp=bragg' ).scatter.xsect( wl = wl )
         fc = scaled( produce.scale, t, ';comp=bragg' ).scatter.xsect(
             wl = wl )
-        print( f'T={t:g}K: candidate against file, Bragg at 1, 2, 4Aa ' +
+        fb = NC.directMultiCreate( bvk296().read_text(),
+                                   f'temp={t}K;comp=bragg'
+                                   ).scatter.xsect( wl = wl )
+        print( f'T={t:g}K: against file, Bragg at 1, 2, 4Aa, candidate ' +
                ' '.join( f'{100 * ( x / y - 1 ):+.1f}%'
-                         for x, y in zip( fc, f0, strict = True ) ) )
+                         for x, y in zip( fc, f0, strict = True ) )
+               + ', bvk296 ' + ' '.join( f'{100 * ( x / y - 1 ):+.1f}%'
+                                         for x, y in zip( fb, f0,
+                                                          strict = True ) ) )
     wlt = np.geomspace( 0.5, 20, 200 )
     a = compare.total_xs( review.load( stdlib() ), wlt )
-    c = compare.total_xs( review.load( candidate() ), wlt )
-    r = c / a - 1
-    print( f'total cross section at 293.15K, candidate against file: '
-           f'{100 * r[wlt < 6].min():+.2f} to {100 * r[wlt < 6].max():+.2f}%'
-           f' below 6Aa, {100 * r[wlt > 6.5].min():+.2f} to '
-           f'{100 * r[wlt > 6.5].max():+.2f}% above 6.5Aa' )
+    for lbl, f in ( ( 'candidate', candidate() ), ( 'bvk296', bvk296() ) ):
+        c = compare.total_xs( review.load( f ), wlt )
+        r = c / a - 1
+        print( f'total cross section at 293.15K, {lbl} against file: '
+               f'{100 * r[wlt < 6].min():+.2f} to'
+               f' {100 * r[wlt < 6].max():+.2f}% below 6Aa,'
+               f' {100 * r[wlt > 6.5].min():+.2f} to'
+               f' {100 * r[wlt > 6.5].max():+.2f}% above 6.5Aa' )
 
 def plot_exfor( plt ):
     m = review.load( stdlib() )
@@ -236,8 +298,28 @@ validation = """
 # Debye-Waller factor, and evaluated heat capacities and entropies.
 
 [[datafile]]
+file = "Na_sg229_bvk296.ncmat"
+label = "force constants at 296 K"
+reason = "Phonon spectrum of the Born-von Karman force constants to fifth \
+neighbours fitted by Millington and Squires 1971 to phonons of sodium \
+measured by neutron scattering at 296 K, with the elastic constants as \
+constraint (Table 1 of the publication, fourth neighbour yy taken as -58 \
+dyn/cm, printed without sign). The only spectrum that agrees at room \
+temperature with both the measured displacement and the evaluated entropy: \
+mean squared displacement at 293 K 0.104 Aa^2 (measured 0.100(3) Aa^2, \
+Na_sg229.ncmat 0.081 Aa^2) and phonon energies within 0.8% of those the \
+entropy of Alcock et al. 1994 implies at 298 K (Na_sg229.ncmat 6.5% too \
+high). Bragg cross sections 26%, 24% and 11% below those of Na_sg229.ncmat \
+at 1, 2 and 4 Aa wavelength at 293 K, total cross sections within -1.3 to \
++0.8% below the Bragg cut-off. But too soft at low temperatures, where the \
+phonons are stiffer: energies 4 to 7% too low from 30 to 200 K by the \
+entropy, heat capacity 63% too high at 10 K and 27% at 20 K, Debye \
+temperature at 0 K 126 K against 150 K from the evaluated Cp at 5 K."
+
+[[datafile]]
 file = "Na_sg229_scaled.ncmat"
 label = "phonon energies x0.937"
+extra = true
 reason = "The phonon spectrum of Na_sg229.ncmat (measured at 90 K) with all \
 energies scaled by 0.937, to fit the entropy evaluated by Alcock et al. 1994 \
 at 298 K (Na_sg229.ncmat 3.2% below it): mean squared displacement at 293 K \
@@ -282,7 +364,8 @@ close-packed low temperature phase). Na_sg229.ncmat, from phonons at 90 K, is \
 within 1.2% from 30 to 50 K (16% above at 10 K). Above 100 K, Cp exceeds the \
 harmonic Cv by thermal expansion and anharmonicity (Cv 11.5% below at 298 K), \
 so the heat capacity can not test the phonon spectra near room temperature: \
-the entropy plot does."
+the entropy plot does. The spectrum of the force constants at 296 K is 63% \
+above at 10 K and 13% at 30 K: the phonons at low temperatures are stiffer."
 xmin = 2
 xmax = 300
 
@@ -300,7 +383,9 @@ Na_sg229.ncmat, from phonons measured at 90 K, fits the evaluated entropy \
 within 0.1% in phonon energy at 100 K, but its energies are 2.8% too high at \
 200 K and 6.5% at 298 K: the phonons of sodium soften on heating. The \
 spectrum scaled by 0.937 fits at 298 K but is too soft below 200 K (energies \
-5.6% too low at 100 K)."
+5.6% too low at 100 K). The spectrum of the force constants measured at \
+296 K fits within 0.8% at 298 K, and is too soft below (energies 4.4% too \
+low at 200 K, 6.6% at 100 K)."
 xmin = 5
 xmax = 300
 
@@ -319,7 +404,11 @@ studies, a mean squared displacement of 0.100(3) Aa^2. Na_sg229.ncmat gives \
 Shelley 1991 found the same with a 90 K spectrum, and name anharmonicity as \
 the cause). The spectrum scaled to the evaluated entropy at 298 K gives \
 0.092 Aa^2, and Bragg cross sections 14% lower at 1 Aa wavelength: still 8% \
-below the measurement. Matching it needs energies 10% lower."
+below the measurement. Scaled, matching it needs energies 10% lower. The \
+spectrum of the force constants measured at 296 K by Millington and Squires \
+1971 gives 0.104 Aa^2 (4% or 1.7 standard deviations above), with about the \
+same mean phonon energy as the scaled spectrum (9.93 meV) but more weight at \
+low energies, which the displacement weighs by 1/E^2."
 xmin = 2
 xmax = 371
 
@@ -345,6 +434,7 @@ def ref( authors, title, publication, year, doi, url = None ):
 
 def datalib():
     compare.export_validation( fn, validation.lstrip( '\n' ) )
+    compare.export_datafile( produce.fn_bvk )
     compare.export_datafile( produce.fn_scaled )
     aref = ref( [ 'C.B.Alcock', 'M.W.Chase', 'V.P.Itkin' ], 'Thermodynamic'
                 ' properties of the group IA elements', 'Journal of Physical'
@@ -384,6 +474,7 @@ def main():
     plot_vdos( plt )
     thermo()
     plot_msd()
+    force_constants()
     tradeoff()
     plot_exfor( plt )
     datalib()

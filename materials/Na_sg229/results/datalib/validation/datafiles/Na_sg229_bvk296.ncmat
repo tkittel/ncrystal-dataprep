@@ -1,0 +1,85 @@
+NCMAT v8
+#
+# Sodium (Na, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 35 to 371K: on cooling below
+# about 35K it transforms in part to a close-packed phase [1].
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008545
+#    https://www.crystallography.net/cod/9008545.html
+#
+# That entry has a=4.2906Aa at 293K (0.4291nm at 298K is adopted in [1]).
+# NCrystal does not model thermal expansion: at 78K a=4.235Aa (Barrett 1956,
+# entry 9011002 below), 1.3% smaller.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9011002.html
+#    https://www.materialsproject.org/materials/mp-127
+#
+# The VDOS curve was calculated (on a 192^3 mesh) from the Born-von Karman
+# force constants to fifth neighbours of:
+#
+#    A. J. Millington and G. L. Squires, "Measurements of the frequencies of
+#    the normal modes in sodium", J. Phys. F 1 (1971) 244 (Table 1),
+#    https://doi.org/10.1088/0305-4608/1/3/306
+#
+# fitted to phonons measured by neutron scattering at 296K, with the
+# elastic constants as constraint (fourth neighbour yy taken as -58 dyn/cm,
+# printed without sign). It fits the entropy evaluated in [1] within 1% in
+# phonon energy at 298K (the 90K curve of the earlier file is 6.5% too
+# high), but is too soft at lower temperatures (energies 4 to 7% too low
+# from 30 to 200K, the phonons stiffen on cooling). Its mean squared
+# displacement at 293K, 0.104Aa^2, is 4% above that of the
+# measured Debye-Waller factor, B=7.9(2)Aa^2 [2] (0.100(3)Aa^2).
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# References:
+#  [1]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
+#       properties of the group IA elements", J. Phys. Chem. Ref. Data 23
+#       (1994) 385, https://doi.org/10.1063/1.555945
+#  [2]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
+#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
+#       396, https://doi.org/10.1107/S0108767387011929
+#
+@CELL
+  cubic 4.2906
+@SPACEGROUP
+  229
+@ATOMSITES
+  Na 0 0 0
+@DYNINFO
+  element Na
+  fraction 1
+  type vdos
+  vdos_egrid 0.00011379171942174 0.015210159829373
+  vdos_density .03187449 .08553538 .1690725 .2761809 .4121179 .5758166 .7612435
+     .9760035 1.211095 1.472803 1.762176 2.07221 2.403624 2.769317 3.148299
+     3.563521 3.935442 4.43521 4.899107 5.383976 5.893812 6.421905 7.045872
+     7.545931 8.143321 8.848653 9.474018 10.17233 10.85752 11.53265 12.43633
+     13.16577 13.90933 14.8357 15.69858 16.62566 17.65973 18.65065 19.54308
+     20.84838 22.01798 23.14078 24.377 25.74553 27.33244 28.73145 30.44778
+     32.28059 34.20918 36.32452 38.86986 42.14025 46.74985 50.80303 52.09723
+     52.87832 53.9981 55.33415 56.40821 57.6586 58.52934 60.33998 61.16662
+     62.42439 63.64129 65.05855 66.38184 68.21525 69.48276 70.72831 72.46688
+     74.12664 75.65198 77.54846 79.30984 81.31565 83.42834 84.94736 87.57472
+     89.99693 92.43036 94.64372 97.84888 92.43429 83.17581 78.66748 75.51232
+     72.84045 71.0896 69.82523 67.77054 66.57543 65.89741 64.91237 64.05779
+     63.4513 63.08689 62.3234 62.06471 61.77639 61.2902 61.10425 61.25022 61.21654
+     60.83007 60.93473 61.07115 61.13058 61.80111 61.45272 62.11725 62.36099
+     63.08386 63.05781 63.82472 64.43284 65.17289 66.09681 67.14409 68.0236
+     69.22291 70.2344 71.67971 73.56828 75.36939 77.49953 80.51159 83.81175
+     89.84821 97.20819 96.53085 95.60469 94.74198 93.96415 93.40615 93.26961
+     91.94031 91.97435 91.19067 90.8202 90.59448 89.63894 89.55965 89.05624
+     88.51076 88.18988 87.56912 87.11298 86.30867 85.86607 84.38425 83.3276
+     82.4906 82.33342 81.60587 81.57359 81.36104 81.37623 81.34849 81.86696
+     81.83274 82.29338 82.96198 83.41579 84.514 85.45017 86.27584 87.96444
+     89.31903 90.95051 93.13761 95.70774 98.40452 102.0269 105.6518 110.3358
+     115.8839 123.4398 132.6333 145.1853 140.4362 146.2922 166.7515 180.7556
+     192.9265 205.807 218.3119 198.885 162.9789 144.5596 130.8186 118.6987
+     107.9985 97.49691 87.04564 76.21631 64.05038 49.56326 27.21053 0

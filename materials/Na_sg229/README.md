@@ -24,11 +24,14 @@ Changes of `results/Na_sg229.ncmat` against Na_sg229.ncmat of NCrystal
   `nctest_reason`.
 
 Not changed: the VDOS curve (phonons at 90K), too stiff at room
-temperature. As for K_sg229 and Rb_sg229, the curve with energies scaled
-to the entropy at 298K is shown by default on the validation page, with
-the trade-off in numbers. The maintainer decided to keep the curve, and to
-settle a room temperature VDOS for K, Rb and Na together in a later full
-pass.
+temperature. The maintainer decided to keep the curve, and to settle a
+room temperature VDOS for K, Rb and Na together in a later full pass. For
+that pass, `output/Na_sg229_bvk296.ncmat` has the VDOS of the force
+constants measured at 296K by Millington and Squires 1971: the only curve
+that agrees at room temperature with both the measured msd (0.104 against
+0.100(3) Aa^2) and the evaluated entropy (energies within 0.8%), but too
+soft below about 250K. It is shown by default on the validation page, the
+curve scaled to the entropy at 298K as extra (see `open.json`).
 
 ## Review of the existing file
 
@@ -71,9 +74,19 @@ pass.
   description) and 21281003 (Hodgson et al. 1952, from 1.27 eV, vacuum
   distilled metal): total cross sections (EXFOR search of the triage).
 - Phonons: phonondb has no elemental metals, the Materials Project no
-  phonons for mp-127 (triage). Millington and Squires 1971 (J. Phys. F 1,
-  244) measured phonons and force constants at 296K: not used in a quick
-  fix (see Open issues).
+  phonons for mp-127 (triage).
+- A. J. Millington and G. L. Squires, J. Phys. F 1 (1971) 244,
+  https://doi.org/10.1088/0305-4608/1/3/306: Born-von Karman force
+  constants to fifth neighbours (Table 1, p. 248, in
+  `input/millington1971_table1.csv`) fitted to about 600 phonons measured
+  by cold neutron time of flight on two single crystals at 296K, with and
+  without the constraint of the elastic constants of Daniels 1960 (not
+  printed there), and fitted to the phonons of Woods et al. 1962 at 90K.
+  Cell 4.29 Aa at 20C (Table 2). Two misprints in Table 1: the second
+  element of neighbour 2 is printed xy, which vanishes by symmetry for the
+  (2,0,0) neighbour, so it is yy, and neighbour 4 yy at 296K with
+  constraints is printed 58 without sign, taken as -58 (see Dynamics).
+  The units are printed "dynes cm^-2" for dyn/cm.
 
 ## Structure
 
@@ -88,8 +101,31 @@ Curves compared (this quick fix keeps the first, see `docs/process.md`):
 
 - the 90K curve of NCrystal 4.4.6 (Landolt-Boernstein, kept), mean energy
   10.59 meV.
-- that curve with its energies scaled by 0.937, to fit the entropy at
-  298.15K, in `output/Na_sg229_scaled.ncmat`, shown on the validation page.
+- the VDOS of the force constants at 296K of Millington and Squires 1971
+  (constrained column of their Table 1), calculated with
+  `ncdataprep.bvk` on a 192^3 mesh, in `output/Na_sg229_bvk296.ncmat`,
+  shown by default on the validation page, mean energy 9.93 meV.
+- the 90K curve with its energies scaled by 0.937, to fit the entropy at
+  298.15K, in `output/Na_sg229_scaled.ncmat`, shown on the validation page
+  as extra, mean energy 9.92 meV.
+
+Force constants of Millington and Squires and the elastic constants
+(long wave limit, a=4.29 Aa) they give, against the 90K curve:
+
+| Table 1 column | C11 | C12 | C44 [1e11 dyn/cm2] | top [meV] | msd at 293K [Aa^2] |
+| --- | --- | --- | --- | --- | --- |
+| 296K, constrained, 4yy = -58 | 0.712 | 0.621 | 0.417 | 15.21 | 0.1044 |
+| 296K, constrained, 4yy = +58 as printed | 0.958 | 0.218 | 0.821 | | |
+| 296K, unconstrained | 0.743 | 0.745 | 0.485 | | |
+| 90K (phonons of Woods et al. 1962) | 0.942 | 0.728 | 0.586 | 15.83 | 0.0806 |
+| 90K curve of the file | | | | 15.85 | 0.0808 |
+
+With +58 the constrained model would have C11-C12 four times that of the
+unconstrained and 90K models, and C44 70% above them: the minus sign is
+lost in print. The unconstrained model is marginally unstable (C11-C12
+slightly negative), which is presumably why the authors constrained it.
+The 90K force constants reproduce the curve of the file (top within 0.1%,
+msd within 0.3%), as they should (the same phonons of Woods et al.).
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -101,13 +137,18 @@ Against the tables of Alcock et al. (gamma T removed):
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cv/(Cp-gamma T)-1, NCrystal 4.4.6 | +15.7% | +6.5% | +1.2% | +0.5% | -2.4% | -6.3% | -8.7% | -11.5% |
 | energies from entropy, NCrystal 4.4.6 | +0.1% | +0.6% | +0.9% | +0.4% | -0.1% | -2.8% | -4.6% | -6.5% |
+| Cv/(Cp-gamma T)-1, 296K force constants | +62.9% | +26.7% | +12.8% | +5.7% | -1.0% | -6.0% | -8.5% | -11.4% |
+| energies from entropy, 296K force constants | +0.5% | +2.5% | +4.2% | +5.6% | +6.6% | +4.4% | +2.7% | +0.8% |
 | Cv/(Cp-gamma T)-1, x0.937 | +41.0% | +21.8% | +11.6% | +5.9% | -0.9% | -5.9% | -8.5% | -11.4% |
 | energies from entropy, x0.937 | +0.3% | +1.7% | +3.2% | +4.6% | +5.6% | +3.5% | +1.8% | -0.1% |
 
 The 90K curve fits up to 100K (the Cv excess at 10 and 20K concerns
 the lowest energies, and the samples hold some of the close-packed phase
 below 50K), and is too stiff above. The scaled curve fits at 298K and is
-too soft below 200K.
+too soft below 200K. So is the curve of the 296K force constants, more so
+at the lowest energies: its Debye temperature at 0K is 126K, against
+161K (90K curve), 151K (scaled) and 150K from the Cp of Alcock et al. at
+5K (less gamma T).
 
 msd at 293K against Butt et al. (B/8pi^2 = 0.1001(25) Aa^2) and the model
 of Sears and Shelley (0.0837 Aa^2):
@@ -117,16 +158,21 @@ of Sears and Shelley (0.0837 Aa^2):
 | msd at 293K [Aa^2] | |
 | --- | --- |
 | NCrystal 4.4.6 (kept) | 0.0808 |
+| force constants at 296K (Millington and Squires) | 0.1044 |
 | x0.937 (entropy at 298.15K) | 0.0920 |
 | x0.898 (needed for Butt et al.) | 0.1001 |
 | model of Sears and Shelley | 0.0837 |
 | measured, Butt et al. | 0.100(3) |
 
-Both curves are below the measured msd, the kept one by 19% (7.6
-standard deviations), the scaled one by 8%. The entropy and the measured
-msd differ in the softening they imply (6.5% and 10% in energy): the
-entropy weighs the phonons by ln E, the msd by 1/E^2, so the low energy
-phonons may soften more than the mean.
+The kept curve is below the measured msd by 19% (7.6 standard
+deviations), the scaled one by 8%. The entropy and the measured msd
+differ in the softening they imply (6.5% and 10% in energy): the entropy
+weighs the phonons by ln E, the msd by 1/E^2, so the low energy phonons
+may soften more than the mean. The force constants at 296K confirm this:
+with the same mean energy as the scaled curve (9.93 and 9.92 meV) they
+have more weight at low energies and give 0.1044 Aa^2, 4.3% (1.7
+standard deviations) above the measurement, while fitting the entropy at
+298K within 0.8%.
 
 Trade-off by temperature (`tradeoff` in `scripts/plots.py`): the kept
 curve scaled to the entropy at each temperature as an estimate of the
@@ -141,13 +187,22 @@ phonons there, and the Bragg cross sections of the two curves at 1, 2 and
 | Bragg at 1 Aa, x0.937 | -9.2% | -11.3% | -10.3% | -7.6% | -4.2% | 0.0% |
 | Bragg at 2 Aa, kept | -0.2% | -0.2% | +1.8% | +4.8% | +9.0% | +14.4% |
 | Bragg at 2 Aa, x0.937 | -3.9% | -5.6% | -7.1% | -6.1% | -3.7% | 0.0% |
+| msd, 296K force constants [Aa^2] | 0.0209 | 0.0305 | 0.0543 | 0.0717 | 0.0893 | 0.1062 |
+| Bragg at 1 Aa, 296K force constants | -17.4% | -21.1% | -21.6% | -19.7% | -17.1% | -13.8% |
+| Bragg at 2 Aa, 296K force constants | -7.6% | -11.1% | -15.6% | -16.3% | -15.3% | -12.9% |
 
 The kept curve is better below about 210K, the scaled one above (and
 NCrystal uses 293.15K by default). With the msd of Butt et al. instead of
 the entropy, the kept curve would be worse still at 293K (energies
-x0.898 lower its Bragg cross section at 1 Aa by 22%, `triage.json`). Total cross sections
-at 293.15K: the scaled curve changes them by -0.6 to +0.3% below the
-Bragg cut-off (6.07 Aa) and +1.1 to +1.2% beyond it.
+x0.898 lower its Bragg cross section at 1 Aa by 22%, `triage.json`). The
+reference of this table is the scaled curve itself at 298.15K, so it
+favours scaled curves: against the measured msd the curve of the 296K
+force constants is right at 293K (its Bragg cross sections are 25.7%,
+23.8% and 11.4% below those of the kept curve at 1, 2 and 4 Aa, those of
+the curve matching the msd 22% at 1 Aa). Total cross sections at 293.15K:
+the scaled curve changes them by -0.6 to +0.3% below the Bragg cut-off
+(6.07 Aa) and +1.1 to +1.2% beyond it, the curve of the 296K force
+constants by -1.3 to +0.8% and +1.5 to +1.7%.
 
 Compared with K_sg229 and Rb_sg229: the same problem (curves of phonons
 at 9K, 120K and 90K, too stiff at room temperature), presented the same
@@ -156,11 +211,12 @@ differences: Na's curve fits the entropy up to 100K (K's from 20 to
 100K, Rb's near 150K), Na has a precise measured msd (2.5%, K 17%, Rb
 none) which both curves miss, and the alternative for Na is scaled to the
 entropy (K: to measured phonon shifts at 299K, Rb: force constants at
-205K). A full pass would build a room temperature VDOS from the force
-constants measured at 296K by Millington and Squires 1971 (first and
-second neighbour constants also in Table 3 of Copley and Brockhouse 1973),
-check it against the entropy and the msd of Butt et al., and decide K, Rb
-and Na on the same footing.
+205K). The room temperature VDOS for the full pass is now built from the
+force constants measured at 296K by Millington and Squires 1971 (first
+and second neighbour constants also in Table 3 of Copley and Brockhouse
+1973) and checked against the entropy and the msd of Butt et al. (above):
+it fits both at room temperature. K, Rb and Na remain to be decided on
+the same footing.
 
 ## Validation
 
@@ -174,8 +230,9 @@ On the validation page (`results/datalib/`):
   evaluation, shown as calculated), with gamma.
 - B of Butt et al. 1988 at 293K.
 - the VDOS (no measured spectrum).
-- the x0.937 curve as a data file shown by default, with the trade-off in
-  its reason and in the comments.
+- the curve of the 296K force constants as a data file shown by default,
+  and the x0.937 curve as extra, with the trade-off in their reasons and
+  in the comments.
 
 Missing: measured msd at other temperatures, the phonons measured at 90
 and 296K (Woods et al. 1962, Millington and Squires 1971) on a
@@ -187,5 +244,6 @@ dispersion plot, Bragg edge data.
 
 - The VDOS is too stiff at room temperature. Decided with the
   maintainer: keep it, and settle a room temperature VDOS for K, Rb and
-  Na together in a later full pass (e.g. from the force constants
-  of Millington and Squires 1971).
+  Na together in a later full pass. The candidate for Na is now the VDOS
+  of the force constants of Millington and Squires 1971 at 296K
+  (`output/Na_sg229_bvk296.ncmat`), see the question in `open.json`.

@@ -24,17 +24,24 @@
 
 # Writes results/Na_sg229.ncmat: the header rewritten, the data lines as in
 # the file of NCrystal 4.4.6 (cell of Wyckoff 1963, COD 9008545, and the VDOS
-# curve at 90K of Landolt-Boernstein). Also a candidate in output/ (not
-# proposed, shown on the validation page): that curve with its energies
-# scaled to the entropy at 298.15K evaluated by Alcock et al. (1994).
+# curve at 90K of Landolt-Boernstein). Also two candidates in output/ (not
+# applied, shown on the validation page): the VDOS of the Born-von Karman
+# force constants measured at 296K by Millington and Squires (1971), and
+# the curve of the file with its energies scaled to the entropy at 298.15K
+# evaluated by Alcock et al. (1994).
+
+import csv
+import functools
 
 import NCrystal as NC
 
-from ncdataprep import matutils
+from ncdataprep import bvk, matutils
 
 fn = 'Na_sg229.ncmat'
 fn_scaled = 'Na_sg229_scaled.ncmat'
+fn_bvk = 'Na_sg229_bvk296.ncmat'
 a = 4.2906
+mass = 22.98977
 
 # Energy scale of the candidate: exp of the mean change of ln(E) of the
 # phonons that the entropy of Alcock et al. at 298.15K implies (-6.5%, from
@@ -109,6 +116,56 @@ energies 5 to 6% higher. Its mean squared displacement at 293K,
 B=7.9(2)Aa^2 [2] (0.100(3)Aa^2).
 """
 
+vdos_bvk = """
+The VDOS curve was calculated (on a 192^3 mesh) from the Born-von Karman
+force constants to fifth neighbours of:
+
+   A. J. Millington and G. L. Squires, "Measurements of the frequencies of
+   the normal modes in sodium", J. Phys. F 1 (1971) 244 (Table 1),
+   https://doi.org/10.1088/0305-4608/1/3/306
+
+fitted to phonons measured by neutron scattering at 296K, with the
+elastic constants as constraint (fourth neighbour yy taken as -58 dyn/cm,
+printed without sign). It fits the entropy evaluated in [1] within 1% in
+phonon energy at 298K (the 90K curve of the earlier file is 6.5% too
+high), but is too soft at lower temperatures (energies 4 to 7% too low
+from 30 to 200K, the phonons stiffen on cooling). Its mean squared
+displacement at 293K, {msd:.3f}Aa^2, is {dev:.0f}% above that of the
+measured Debye-Waller factor, B=7.9(2)Aa^2 [2] (0.100(3)Aa^2).
+"""
+
+def millington_shells( col = 'T296K_constrained' ):
+    # Force constant matrices (N/m) of Table 1 of Millington and Squires
+    # 1971 (dyn/cm), with the two misprints of the table corrected: the
+    # second element of neighbour 2 is yy, and neighbour 4 yy at 296K with
+    # constraints is -58 (printed 58).
+    f = matutils.subdir( 'input' ) / 'millington1971_table1.csv'
+    rows = csv.DictReader( r for r in f.read_text().splitlines()
+                           if not r.startswith( '#' ) )
+    c = {}
+    for r in rows:
+        v = float( r[col] )
+        if ( r['neighbour'], r['element'] ) == ( '4', 'yy' ) and \
+                col == 'T296K_constrained':
+            v = -abs( v )
+        el = 'yy' if ( r['neighbour'], r['element'] ) == ( '2', 'xy' ) \
+            else r['element']
+        c[r['neighbour'] + el] = 1e-3 * v
+    return [ bvk.shell( ( 1, 1, 1 ), xx = c['1xx'], xy = c['1xy'] ),
+             bvk.shell( ( 2, 0, 0 ), xx = c['2xx'], yy = c['2yy'] ),
+             bvk.shell( ( 2, 2, 0 ), xx = c['3xx'], zz = c['3zz'],
+                        xy = c['3xy'] ),
+             bvk.shell( ( 3, 1, 1 ), xx = c['4xx'], yy = c['4yy'],
+                        yz = c['4yz'], xz = c['4xz'] ),
+             bvk.shell( ( 2, 2, 2 ), xx = c['5xx'], xy = c['5xy'] ) ]
+
+@functools.cache
+def millington_model( n = 64, col = 'T296K_constrained' ):
+    # Mesh energies and weights on an n^3 mesh (64 for sums such as the msd,
+    # 192 for the curve of the data file).
+    return bvk.mesh_energies( millington_shells( col ), mass, 'bcc', n,
+                              n // 8, 4 )
+
 def composer( vdos ):
     comp = NC.NCMATComposer()
     h = header.replace( '{vdos}', vdos.strip( '\n' ) )
@@ -132,6 +189,12 @@ def main():
     comp.set_dyninfo_vdos( 'Na', ( scale * e0, scale * e1 ),
                            di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn_scaled, where = 'output' )
+    msd = bvk.msd( millington_model(), mass, 293.0 )
+    E, g = bvk.curve( millington_model( 192 ) )
+    comp = composer( vdos_bvk.format( msd = msd, dev = 100 * (
+        msd / ( 7.9 / ( 8 * 3.141592653589793**2 ) ) - 1 ) ) )
+    comp.set_dyninfo_vdos( 'Na', ( E[0], E[-1] ), g )
+    matutils.write_ncmat( comp, fn_bvk, where = 'output' )
 
 if __name__ == '__main__':
     main()
