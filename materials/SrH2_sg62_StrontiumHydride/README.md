@@ -92,8 +92,9 @@ and Fig. 3(b) of Colognesi
 et al. 2007 from its open copy in the CONICET repository
 (https://hdl.handle.net/11336/102102), traced by a script (a connectivity
 tracer on the raster image, axes calibrated on the tick marks: the
-publication has no table of the spectrum). `input/provenance.json` lists
-them with their terms.
+publication has no table of the spectrum), and writes the tables of Brese
+et al. 1990 and Ting et al. 2010 used, transcribed as printed.
+`input/provenance.json` lists them with their terms.
 
 Publications used:
 
@@ -127,9 +128,11 @@ Publications used:
   "Structural isotope effects in metal hydrides and deuterides", Phys.
   Chem. Chem. Phys. 12, 2083 (2010), https://doi.org/10.1039/b914135a:
   neutron powder diffraction of SrH2 and SrD2 from 2 to 500K (isotropic
-  displacements). Cells and positions at 2K in Table 1 (p. 2085), the
-  temperature dependence only in figures and in the supporting
-  information (not held). Used for the isotope effect (see Structure).
+  displacements). Cells and positions at 2K in Table 1 (p. 2085, in
+  `input/`), the temperature dependence only in figures and in the
+  supporting information (not held). Used for the isotope effect (see
+  Structure). The volume of SrD2 is printed 178.373(7)Aa^3, while its a,
+  b and c give 178.361Aa^3.
 
 Searched without result: EXFOR (2026-09-08 copy) for SrH2, SrD2 and any
 Sr or H compound of hydrogen with strontium (only element Sr data: Koester
@@ -150,15 +153,16 @@ used.
 | COD 4030810 (NCrystal 4.4.6, X-ray, 293K) | 6.361, 3.857, 7.303 | 179.18 | 0.111Aa off | 0.165Aa off |
 | mp-23714 structure (DFT) | 6.3486, 3.8532, 7.3027 | 178.64 | 0.006Aa off | 0.010Aa off |
 | Ting et al. 2010, SrH2, neutron, 2K | 6.3713, 3.8619, 7.3194 | 180.096 | 0.005Aa off | 0.016Aa off |
-| Ting et al. 2010, SrD2, neutron, 2K | 6.3508, 3.8487, 7.2972 | 178.373 | 0.009Aa off | 0.009Aa off |
+| Ting et al. 2010, SrD2, neutron, 2K | 6.3508, 3.8487, 7.2972 | 178.361 (printed 178.373) | 0.009Aa off | 0.009Aa off |
 | Brese et al. 1990, SrD2, neutron, room temperature | 6.3706, 3.8717, 7.3021 | 180.11 | 0.021Aa off | 0.045Aa off |
 | mp-23714 force constants (pheasy) | 6.2505, 3.8140, 7.2045 | 171.75 | | |
 | phonondb mp-23714 (PBEsol) | 6.1986, 3.7942, 7.1689 | 168.60 | | |
 
 Distances of sites after mapping to the proposed positions, each in its
-own cell (Sr within 0.009Aa in all but Brese et al., whose Sr x,
-0.2438(6), is 0.025Aa from the others, 6 of its standard deviations). The neutron D occupancies (0.965(8), 0.937(7)) are taken
-as 1, as the material is stoichiometric SrH2 within what the refinement
+own cell (`scripts/plots.py`, from the tables in `input/`). Sr within
+0.009Aa in all but Brese et al., whose Sr x, 0.2438(6), is 0.025Aa from
+the others, 6 of its standard deviations. The neutron D occupancies
+(0.965(8), 0.937(7)) are taken as 1, as the material is stoichiometric SrH2 within what the refinement
 can tell: with the refined occupancies Bragg cross sections change by
 0.6% (density 3.3081 against 3.3117 g/cm3). The proposed file has density
 3.3117 g/cm3 (NCrystal 4.4.6 3.3228). Sr-H distances 2.420-2.824Aa (mean
@@ -168,8 +172,8 @@ Isotope effect (Ting et al. 2010, Table 1, p. 2085): at 2K the cell of
 SrH2 is 0.32, 0.34 and 0.30% longer in a, b and c than that of SrD2,
 0.97% in volume, and the H positions of SrH2 agree with the proposed D
 positions within 0.016Aa (the x of H2, 0.0235(5) against 0.0270(2) for
-D2 in their setting, a shift of about 0.03Aa, is the one significant
-difference, p. 2085). They quote 1.2% in volume at room temperature from
+D2 in their setting, a shift of 0.022Aa, is the one significant
+difference, p. 2086). They quote 1.2% in volume at room temperature from
 earlier work (p. 2086), and find that the volumes of SrH2 and SrD2
 converge on heating (Fig. 3, a figure only). No cell of SrH2 at room
 temperature is tabulated. So the proposed cell, that of SrD2, is likely

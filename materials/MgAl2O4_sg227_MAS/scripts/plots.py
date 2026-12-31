@@ -27,12 +27,15 @@
 # with and without uij, VDOS curves (of the file, of phonondb and of the
 # Materials Project), msd against the measured displacements, heat capacity
 # against Klemme and Ahrens 2007 (4 to 305 K), King 1955 (54 to 296 K) and
-# NIST-JANAF, and total cross sections of the old, delivered and proposed
-# file. Also a check of the uij orientation with independent structure
-# factors, and the files for ncrystal-datalib, for the proposed data file as
+# NIST-JANAF, zone centre frequencies of phonondb against the measured
+# infrared and Raman frequencies quoted by Ishii et al. 1982, and total
+# cross sections of the old, delivered and proposed file. Also a check of
+# the uij orientation with independent structure factors, and the files
+# for ncrystal-datalib, for the proposed data file as
 # final: validation plots, the data of Klemme and Ahrens, King, NIST-JANAF
 # and of two refinements.
 
+import csv
 import json
 
 import NCrystal as NC
@@ -348,6 +351,77 @@ def check_uij():
         print( f'uij check, {lbl}: max deviation of F^2 {dev:.1e} ({n} hkl,'
                ' d>0.6Aa)' )
 
+# cm^-1 per meV.
+CM_MEV = 8.0655439
+
+def ishii( name ):
+    # Rows of a table of Ishii et al. 1982 (input/ishii1982_<name>.csv).
+    f = matutils.subdir( 'input' ) / f'ishii1982_{name}.csv'
+    with f.open() as fh:
+        return list( csv.DictReader( ln for ln in fh
+                                     if not ln.startswith( '#' ) ) )
+
+def gamma_modes():
+    # [(row, measured MgO.Al2O3, measured MgO.3Al2O3, phonondb, weak)] in
+    # cm^-1: Raman (Table 4, 180 K) and infrared TO frequencies (Table 3) of
+    # stoichiometric MgAl2O4 as quoted by Ishii et al. 1982 (from O'Horo et
+    # al. 1973), with those Ishii et al. measured on MgO.3Al2O3, against the
+    # zone centre modes of phonondb (output/gamma.json) of the same symmetry,
+    # in order of frequency (of MgO.3Al2O3 for the TO). weak: very weak
+    # peaks of MgAl2O4 (pp. 66 and 68).
+    modes = json.loads( ( matutils.subdir( 'output' ) / 'gamma.json' )
+                        .read_text() )['modes']
+    calc = { k : sorted( m['cm-1'] for m in modes if m['irrep'] == k
+                         and m['cm-1'] > 1 )
+             for k in ( 'A1g', 'Eg', 'T2g', 'T1u' ) }
+    out = []
+    raman = [ r for r in ishii( 'table4' ) if r['assignment'] in ( 'A1g',
+                                                                  'Eg',
+                                                                  'F2g' ) ]
+    for sp, k in ( ( 'A1g', 'A1g' ), ( 'Eg', 'Eg' ), ( 'F2g', 'T2g' ) ):
+        rs = sorted( ( r for r in raman if r['assignment'] == sp ),
+                     key = lambda r: float( r['MgO.Al2O3(a)_cm-1'] ) )
+        assert len( rs ) == len( calc[k] )
+        for r, c in zip( rs, calc[k], strict = True ):
+            m = float( r['MgO.Al2O3(a)_cm-1'] )
+            out.append( ( f'{sp} (Raman)', m, float( r['MgO.3Al2O3_cm-1'] ),
+                          c, m == 492 ) )
+    # The TO of MgO.3Al2O3 in order against those of phonondb (all four
+    # within 5%). Those of MgAl2O4 paired with them as the text of Ishii et
+    # al. pairs them (p. 66: 485 with 494, the very weak 428 with the very
+    # weak 569), which swaps the rows v2 and v3 of Table 3.
+    t3 = { r['mode'] : r for r in ishii( 'table3' ) }
+    pairs = { 'v1' : 'v1', 'v2' : 'v3', 'v3' : 'v2', 'v4' : 'v4' }
+    assert len( pairs ) == len( calc['T1u'] )
+    for ( v, w ), c in zip( pairs.items(), calc['T1u'], strict = True ):
+        m = float( t3[w]['MgO.Al2O3_TO(a)'] )
+        out.append( ( 'F1u (TO)', m, float( t3[v]['MgO.3Al2O3_TO'] ), c,
+                      m == 428 ) )
+    assert [ r[2] for r in out[-4:] ] == sorted( r[2] for r in out[-4:] )
+    return out
+
+def gamma_numbers():
+    # Prints the comparison of gamma_modes(), and returns the relative
+    # differences of phonondb from the strong measured peaks.
+    rows = gamma_modes()
+    for sp, m, m3, c, weak in rows:
+        print( f'{sp}: MgAl2O4 {m:.0f} cm^-1{" (very weak)" if weak else ""},'
+               f' MgO.3Al2O3 {m3:.0f}, phonondb {c:.1f} cm^-1 ='
+               f' {c / CM_MEV:.1f} meV ({100 * ( c / m - 1 ):+.1f}%, against'
+               f' MgO.3Al2O3 {100 * ( c / m3 - 1 ):+.1f}%)' )
+    d = np.array( [ c / m - 1 for _, m, _, c, weak in rows if not weak ] )
+    print( f'phonondb against the {len( d )} strong peaks of MgAl2O4:'
+           f' {100 * d.mean():+.1f}% on average, from {100 * d.min():+.1f}'
+           f' to {100 * d.max():+.1f}%' )
+    lo = [ r for r in ishii( 'table5_frequencies' )
+           if r['species'] == 'F1u(LO)' ]
+    print( 'LO of MgAl2O4 measured (Grimes et al. 1978, as quoted):',
+           ', '.join( r['obs'] for r in lo if r['measured'] == '1' ),
+           'cm^-1, assumed or from a model:',
+           ', '.join( r['obs'] for r in lo if r['measured'] == '0' ),
+           'cm^-1, not computed (phonondb has no Born charges)' )
+    return d
+
 def plot_vdos( plt ):
     E, ph = read_curves()
     f = matutils.subdir( 'results' ) / fn
@@ -370,6 +444,12 @@ def plot_vdos( plt ):
     axs[-1].plot( 1e3 * Em, gm / 1e3, label = f'{MP}, pheasy, a={am:.4f}Aa',
                   **compare.style( MP ) )
     axs[-1].set_title( 'Total', loc = 'left' )
+    top = 1.05 * max( tot_file.max(), tot_ph.max(), gm.max() ) / 1e3
+    for i, ( _, m, _, _, weak ) in enumerate( gamma_modes() ):
+        axs[-1].plot( [ m / CM_MEV ] * 2, [ 0, 0.08 * top ],
+                      color = 'k', lw = 0.5 if weak else 1.2,
+                      label = 'MEASURED: zone centre, infrared TO and'
+                      ' Raman (O\'Horo et al. 1973)' if i == 0 else None )
     for ax in axs:
         ax.set_ylabel( 'VDOS [1/meV]' )
         ax.legend( frameon = False, fontsize = 7 )
@@ -473,6 +553,14 @@ def validation():
     _, _, sk, uk = king()
     oclimax = ( 'the curves made with OCLIMAX from the 2018 version of'
                 ' phonondb mp-3536' )
+    dg = gamma_numbers()
+    vdos_reason = (
+        'No measured phonon spectrum of MgAl2O4 was found. The zone centre'
+        ' modes of the force constants of phonondb mp-3536 are'
+        f' {-100 * dg.max():.1f} to {-100 * dg.min():.1f}% below the'
+        f' {len( dg )} strong infrared TO and Raman peaks of MgAl2O4 (O\'Horo'
+        ' et al. 1973, as quoted by Ishii et al. 1982, Tables 3 and 4), a'
+        ' test of the optic modes only.' )
     r = lambda d, i: spct( d['raw'][i] ) # noqa: E731
     cp_comment = (
         f'{KLEMME} (adiabatic calorimetry of a synthetic powder, all'
@@ -595,7 +683,7 @@ gamma = [0, 0]
 kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
-no_data_reason = "No measured phonon spectrum of MgAl2O4 was found."
+no_data_reason = {q( vdos_reason )}
 '''
 
 def datalib():
@@ -730,6 +818,7 @@ def main():
     plot_cv()
     plot_klemme( plt )
     print_klemme()
+    gamma_numbers()
     plot_xs( plt )
     datalib()
     summary()

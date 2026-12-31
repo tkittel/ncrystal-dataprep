@@ -115,10 +115,11 @@ Review findings, checked:
 - R. Baddour-Hadjean, F. Fillaux, N. Floquet, S. Belushkin, I.
   Natkaniec, L. Desgranges and D. Grebille, "Inelastic neutron scattering
   study of proton dynamics in Ca(OH)2 at 20 K", Chem. Phys. 197 (1995)
-  81, https://doi.org/10.1016/0301-0104(95)00155-7: INS at 20K of a powder
+  81, https://doi.org/10.1016/0301-0104(95)00155-H: INS at 20K of a powder
   (30 to 4000 cm-1) and an oriented crystal (30 to 12000 cm-1), NERA-PR
-  and TFXA. Band positions in Table 2 (p. 85), the spectra only in
-  figures. The authors find that the intensities do not follow a harmonic
+  and TFXA. Band positions in Table 2 (p. 85, in `input/`, with infrared
+  bands at 300K and Raman bands at 300 and 13K from the literature), the
+  spectra only in figures. The authors find that the intensities do not follow a harmonic
   model (p. 85), so the spectra are no VDOS.
 
 All phonopy analyses symmetrise the force constants first (without, the
@@ -294,7 +295,7 @@ Project) as extra data files, and the summary of `results/summary.md`.
 - W. R. Busing, H. A. Levy, J. Chem. Phys. 26, 563 (1957),
   https://doi.org/10.1063/1.1743345, COD 1008781.
 - R. Baddour-Hadjean et al., Chem. Phys. 197 (1995) 81,
-  https://doi.org/10.1016/0301-0104(95)00155-7
+  https://doi.org/10.1016/0301-0104(95)00155-H
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), tables
   Ca-020, Ca-027, H-064.
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,

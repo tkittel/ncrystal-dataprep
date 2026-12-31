@@ -27,8 +27,9 @@
 # structures compared (with measured displacements), the phonons of
 # phonondb and of the Materials Project, the heat capacity from the
 # NIST-JANAF tables, and the values transcribed from tables of Klemme and
-# Ahrens 2007 and King 1955 (measured heat capacity and entropy). EXFOR has
-# no measurements of MgAl2O4 (see README.md).
+# Ahrens 2007 and King 1955 (measured heat capacity and entropy) and of
+# Ishii et al. 1982 (zone centre phonon frequencies). EXFOR has no
+# measurements of MgAl2O4 (see README.md).
 
 from ncdataprep import fetch
 
@@ -60,7 +61,79 @@ KING_SAMPLE = """\
 # 0.35 from the synthesis).
 """
 
+ISHII = ( '10.1007/BF00309015', 'M. Ishii, J. Hiraishi and T. Yamanaka,'
+          ' Phys. Chem. Miner. 8 (1982) 64' )
+ISHII_SAMPLES = """\
+# Samples (p. 64): MgO.3Al2O3 single crystal (Czochralski, 11.56 wt% MgO,
+# 88.44 wt% Al2O3), measured here (infrared reflection, Kramers-Kronig
+# analysis of the (110) face, p. 65, Raman at 300, 180 and 70 K,
+# essentially identical, p. 66). The values of stoichiometric MgO.Al2O3 are
+# quoted from O'Horo et al. 1973 (TO, Raman at 180 K) and Grimes et al. 1978
+# (LO).
+"""
 TABLES = {
+    'ishii1982_table3.csv' : ( *ISHII, """\
+# Ishii et al., Phys. Chem. Miner. 8 (1982) 64, Table 3 (p. 66): TO and LO
+# frequencies (cm^-1) of the infrared active F1u modes, eps0 and eps_inf of
+# MgO.3Al2O3 and of stoichiometric MgO.Al2O3 (TO and eps of O'Horo et al.
+# 1973, column a, LO and eps0 = 8.42 of Grimes et al. 1978, column b). The
+# single eps values printed under each compound are in its TO column. The
+# TO at 428 cm^-1 of MgO.Al2O3 is very weak (p. 66). Its LO at 428 and 309
+# cm^-1 are not measured: 428 assumed (no splitting), 309 from an
+# oscillator fit of Striefler and Boldish 1978 (p. 67), and not listed
+# here. unsure: 0 read without doubt.
+""" + ISHII_SAMPLES + """\
+mode,MgO.3Al2O3_TO,MgO.3Al2O3_LO,MgO.Al2O3_TO(a),MgO.Al2O3_LO(b),unsure
+v1,308,313,305,,0
+v2,494,609,428,,0
+v3,569,570,485,630,0
+v4,685,878,670,855,0
+eps0,9.49,,8.42,,0
+eps_inf,3.57,,2.96,,0
+eps0/eps_inf,2.66,,2.84,,0
+Pi(vL/vT)^2,2.59,,2.75,,0
+""" ),
+    'ishii1982_table4.csv' : ( *ISHII, """\
+# Ishii et al., Phys. Chem. Miner. 8 (1982) 64, Table 4 (p. 66): Raman
+# frequencies (cm^-1) at 180 K of MgO.3Al2O3 and of stoichiometric
+# MgO.Al2O3 (O'Horo et al. 1973, column a), with the assignment. Excitation
+# 488 nm (Fig. 4). The F2g at 492 cm^-1 is a very weak peak (p. 68).
+# unsure: 0 read without doubt.
+""" + ISHII_SAMPLES + """\
+MgO.3Al2O3_cm-1,MgO.Al2O3(a)_cm-1,assignment,unsure
+769,772,A1g,0
+725,727,2nd order Raman line,0
+668,671,F2g,0
+490,492,F2g,0
+410,410,Eg,0
+310,311,F2g,0
+223,,,0
+""" ),
+    'ishii1982_table5_frequencies.csv' : ( *ISHII, """\
+# Ishii et al., Phys. Chem. Miner. 8 (1982) 64, Table 5 (p. 67), first
+# block: frequencies (cm^-1) of stoichiometric MgAl2O4, observed (from
+# Tables 3 and 4) and of their rigid ion model in two fits, calc (I) (the
+# weak 492 F2g, 428 TO and 428 LO weighted 1/10, p. 68) and calc (II)
+# (equal weights). Symmetry species repeated on each row. measured (added,
+# from the text p. 67): 0 for the LO at 428 cm^-1 (assumed equal to the TO)
+# and at 309 cm^-1 (from an oscillator fit of Striefler and Boldish 1978),
+# 1 otherwise. unsure: 0 read without doubt.
+""" + ISHII_SAMPLES + """\
+species,obs,calc_I,calc_II,measured,unsure
+A1g,772,772,772,1,0
+Eg,410,410,410,1,0
+F2g,671,670,670,1,0
+F2g,492,492,492,1,0
+F2g,311,311,311,1,0
+F1u(TO),670,672,672,1,0
+F1u(TO),485,485,485,1,0
+F1u(TO),428,426,427,1,0
+F1u(TO),305,304,304,1,0
+F1u(LO),855,855,855,1,0
+F1u(LO),630,630,630,1,0
+F1u(LO),428,429,429,0,0
+F1u(LO),309,310,310,0,0
+""" ),
     'klemme2007_table1_mgal2o4.csv' : ( *KLEMME, """\
 # Klemme and Ahrens, Phys. Chem. Miner. 34 (2007) 59, Table 1 (pp. 61-68),
 # MgAl2O4 columns (the solid solutions with Cr left out): heat capacity Cp

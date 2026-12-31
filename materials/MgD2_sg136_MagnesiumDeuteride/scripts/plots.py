@@ -28,6 +28,7 @@
 # displacements). Also the files for ncrystal-datalib: the validation page
 # with the phonondb variant and the msd of Bortz et al. 1999.
 
+import csv
 import json
 import math
 
@@ -37,19 +38,48 @@ from produce import fn, fn_phonondb
 
 from ncdataprep import compare, matutils, plots, review
 
-# M. Bortz et al., J. Alloys Compd. 287 (1999) L4, neutron powder
-# diffraction at 260 K on a sample of about equal parts of alpha- and
-# gamma-MgD2: Table 1 (p. L5), alpha-MgD2, a and c (Aa), x of D, Biso
-# (Aa^2) with errors, and Table 2 (p. L5), Mg-D (Aa), apical (x2) and
-# equatorial (x4), with errors.
-bortz_cell = ( 4.5010, 3.0100, 0.3040 )
-bortz_biso = { 'D' : ( 1.69, 0.04 ), 'Mg' : ( 0.56, 0.05 ) }
-bortz_mgd = ( ( 1.9351, 0.0009 ), ( 1.9549, 0.0006 ) )
+def table( f ):
+    # Rows of a table of input/ (comment lines skipped).
+    with ( matutils.subdir( 'input' ) / f ).open() as fh:
+        return list( csv.DictReader( ln for ln in fh
+                                     if not ln.startswith( '#' ) ) )
+
+def bortz():
+    # alpha-MgD2 of Bortz et al., J. Alloys Compd. 287 (1999) L4, neutron
+    # powder diffraction at 260 K on a sample of about equal parts of alpha-
+    # and gamma-MgD2: a, c (Aa) and x of D, {element: (Biso, error)} (Aa^2)
+    # of Table 1, and Mg-D (Aa, error) apical (x2) and equatorial (x4) of
+    # Table 2.
+    t1 = { r['atom'] : r for r in table( 'bortz1999_table1.csv' )
+           if r['phase'] == 'alpha-MgD2' }
+    d = t1['D']
+    cell = ( float( d['a'] ), float( d['c'] ), float( d['x/a'] ) )
+    biso = { e : ( float( t1[e]['Biso'] ), float( t1[e]['sd_Biso'] ) )
+             for e in ( 'D', 'Mg' ) }
+    t2 = { r['neighbour or angle'] : r for r in table( 'bortz1999_table2.csv' )
+           if r['phase'] == 'alpha-MgD2' and r['central atom'] == 'Mg' }
+    mgd = tuple( ( float( t2[k]['value'] ), float( t2[k]['sd'] ) )
+                 for k in ( '2 D', '4 D' ) )
+    return cell, biso, mgd
+
+def kohlmann():
+    # alpha-MgD2 of Kohlmann et al., Z. Kristallogr. 223 (2008) 706, Table
+    # 1, at ambient pressure (room temperature): a, c (Aa) and x of D, and
+    # Mg-D (Aa, error) apical (x2) and equatorial (x4).
+    t = { r['parameter'] : r for r in table( 'kohlmann2008_table1.csv' ) }
+    assert t['p/GPa']['col1'] == '10^-4'
+    v = lambda k: ( float( t[k]['col1'] ), float( t[k]['sd_col1'] ) ) # noqa: E731
+    cell = ( v( 'a(MgD2)/pm' )[0] / 100, v( 'c(MgD2)/pm' )[0] / 100,
+             v( 'x(D)' )[0] )
+    mgd = tuple( ( round( d / 100, 6 ), round( e / 100, 6 ) ) for d, e in (
+        v( 'd(Mg-D_apical)/pm (x2)' ), v( 'd(Mg-D_equatorial)/pm (x4)' ) ) )
+    return cell, mgd
+
 B2U = 1 / ( 8 * math.pi**2 )
 
 def bortz_msd():
     # {element: (msd, error)} (Aa^2) at 260 K from the Biso of Bortz et al.
-    return { e : ( B2U * b, B2U * db ) for e, ( b, db ) in bortz_biso.items() }
+    return { e : ( B2U * b, B2U * db ) for e, ( b, db ) in bortz()[1].items() }
 
 def dyn():
     # (label, file) of the VDOS curves compared.
@@ -106,14 +136,24 @@ def plot_distances( plt ):
     entries = [ ( 'old', 4.5618, 3.0205, 0.3051 ),
                 ( 'new', 4.5025, 3.0123, 0.306 ),
                 ( 'DFT', 4.469612860, 3.006221720, 0.304444780 ) ]
-    kohlmann = [ ( 'apical (x2)', 1.948, 0.002 ),
-                 ( 'equatorial (x4)', 1.951, 0.001 ) ]
+    bortz_cell, _, bortz_mgd = bortz()
+    kcell, kmgd = kohlmann()
+    kohlmann_mgd = [ ( name, *d ) for name, d in zip(
+        ( 'apical (x2)', 'equatorial (x4)' ), kmgd, strict = True ) ]
     fig, axs = plt.subplots( 1, 2, figsize = ( 6.4, 3.0 ),
                              layout = 'constrained', sharey = True )
     print( 'Mg-D of the Bortz 1999 structure:', ' '.join(
         f'{d:.4f}' for d in mgd_distances( *bortz_cell ) ), 'Aa (Table 2:',
         ' '.join( f'{d:.4f}' for d, _ in bortz_mgd ) + ')' )
-    for i, ( ax, ( name, dk, ek ) ) in enumerate( zip( axs, kohlmann,
+    for name, ( a, c, x ), mgd in ( ( 'Bortz 1999 (260K)', bortz_cell,
+                                       bortz_mgd ),
+                                     ( 'Kohlmann 2008 (ambient)', kcell,
+                                       kmgd ) ):
+        print( f'{name}: a {a:.4f} c {c:.4f} Aa, V {a * a * c:.3f} Aa^3'
+               f' ({100 * ( a * a * c / 4.5025**2 / 3.0123 - 1 ):+.2f}% from'
+               f' the file), x {x}, mean Mg-D'
+               f' {( 2 * mgd[0][0] + 4 * mgd[1][0] ) / 6:.4f} Aa' )
+    for i, ( ax, ( name, dk, ek ) ) in enumerate( zip( axs, kohlmann_mgd,
                                                        strict = True ) ):
         ax.axhspan( dk - ek, dk + ek, color = 'C2', alpha = 0.3,
                     label = 'Kohlmann 2008' )

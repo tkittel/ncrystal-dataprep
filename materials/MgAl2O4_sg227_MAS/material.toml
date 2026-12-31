@@ -1,5 +1,5 @@
 stdlib = [ "MgAl2O4_sg227_MAS.ncmat" ]
-slow = [ "fetch.py", "phonons.py" ]
+slow = [ "fetch.py", "phonons.py", "gamma.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 18
 changelog = """MgAl2O4_sg227_MAS.ncmat: uij added from phonondb, header \

@@ -182,10 +182,12 @@ summary of `results/summary.md`.
   COD 4111967.
 - M. Bortz, B. Bertheville, G. Boettger, K. Yvon, "Structure of the high
   pressure phase gamma-MgH2 by neutron powder diffraction", J. Alloys
-  Compd. 287, L4 (1999), https://doi.org/10.1016/S0925-8388(99)00028-6
+  Compd. 287, L4 (1999), https://doi.org/10.1016/S0925-8388(99)00028-6:
+  Tables 1 and 2 (p. L5) in `input/`.
 - H. Kohlmann, Y. Zhao, M. F. Nicol, J. McClure, "The crystal structure of
   alpha-MgD2 under high pressure by neutron powder diffraction", Z.
-  Kristallogr. 223, 706 (2008), https://doi.org/10.1524/zkri.2008.1126
+  Kristallogr. 223, 706 (2008), https://doi.org/10.1524/zkri.2008.1126:
+  Table 1 (p. 707) in `input/`, the row at ambient pressure used.
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-23710,

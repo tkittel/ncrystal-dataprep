@@ -1,0 +1,13 @@
+# Bortz et al., J. Alloys Compd. 287 (1999) L4, Table 1 (p. L5): cells (Aa),
+# positions and Biso (Aa^2) of gamma-MgD2 and alpha-MgD2 at 260 K, neutron
+# powder diffraction (D1A, ILL, 1.911 Aa) of one sample of about equal parts
+# of both phases with traces of MgO, refined together (Rp 12.1, Rwp 10.5,
+# chi2 2.8, p. L5). Cell, space group and R values of each phase repeated on
+# each of its rows, b = a of alpha-MgD2 by symmetry (not printed). Errors
+# (sd) as printed in parentheses, in the units of the value. Columns as
+# printed (without spaces), unsure (0: read without doubt).
+phase,space_group(no.),Z,a,sd_a,b,sd_b,c,sd_c,atom,site,x/a,sd_x,y/b,sd_y,z/c,sd_z,Biso,sd_Biso,R_Bragg_%,R_F_%,unsure
+gamma-MgD2,Pbcn(60),4,4.5051,0.0002,5.4197,0.0002,4.9168,0.0002,Mg,4c,0,,0.3313,0.0006,0.25,,0.18,0.06,4.0,3.4,0
+gamma-MgD2,Pbcn(60),4,4.5051,0.0002,5.4197,0.0002,4.9168,0.0002,D,8d,0.2727,0.0005,0.1089,0.0004,0.0794,0.0004,1.30,0.06,4.0,3.4,0
+alpha-MgD2,P42/mnm(136),2,4.5010,0.0001,4.5010,0.0001,3.0100,0.0001,Mg,2a,0,,0,,0,,0.56,0.05,4.3,2.9,0
+alpha-MgD2,P42/mnm(136),2,4.5010,0.0001,4.5010,0.0001,3.0100,0.0001,D,4f,0.3040,0.0002,x,,0,,1.69,0.04,4.3,2.9,0

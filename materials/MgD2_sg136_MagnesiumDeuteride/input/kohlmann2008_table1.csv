@@ -1,0 +1,22 @@
+# Kohlmann et al., Z. Kristallogr. 223 (2008) 706, Table 1 (p. 707): cell
+# (pm), x of D and distances (pm) of alpha-MgD2 at room temperature and four
+# pressures (GPa, 10^-4 is ambient), time-of-flight neutron powder
+# diffraction (HIPD, LANSCE) in a Paris-Edinburgh cell, P42/mnm, Mg at 2a
+# (0, 0, 0), D at 4f (x, x, 0). Multiplicities of the distances in the row
+# labels. Errors (sd) as printed in parentheses, in the units of the value.
+# Columns: parameter, value and error at each pressure, unsure (0: read
+# without doubt).
+parameter,col1,sd_col1,col2,sd_col2,col3,sd_col3,col4,sd_col4,unsure
+p/GPa,10^-4,,3.91,,6.07,,9.33,,0
+a(MgD2)/pm,450.75,0.04,439.2,0.2,433.8,0.4,424,1,0
+c(MgD2)/pm,301.49,0.04,296.2,0.2,293.6,0.4,290,1,0
+DeltaV/V0,0,,-0.0674,,-0.0981,,-0.1493,,0
+x(D),0.3056,0.0005,0.294,0.001,0.282,0.003,,,0
+d(Mg-D_equatorial)/pm (x4),195.1,0.1,195.7,0.3,199,1,,,0
+d(Mg-D_apical)/pm (x2),194.8,0.2,182.6,0.4,173,1,,,0
+d(Deq-Deq)/pm (first),301.5,0.1,296.2,0.2,293.6,0.4,,,0
+d(Deq-Deq)/pm (second),247.8,0.3,255.9,0.6,268,2,,,0
+d(Deq-Dap)/pm,275.7,0.3,267.7,0.5,263,2,,,0
+R_P,0.023,,0.026,,0.024,,0.025,,0
+R_WP,0.036,,0.042,,0.038,,0.037,,0
+chi^2,1.29,,1.08,,1.07,,1.08,,0

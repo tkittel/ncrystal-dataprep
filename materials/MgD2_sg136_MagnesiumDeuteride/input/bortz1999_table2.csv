@@ -1,0 +1,25 @@
+# Bortz et al., J. Alloys Compd. 287 (1999) L4, Table 2 (p. L5): distances
+# (Aa) and angles (degrees) of gamma-MgD2 and alpha-MgD2 at 260 K, around Mg
+# and around D. Angles fixed by symmetry have no error. Columns: phase,
+# central atom, neighbours or angle, value, error (sd), unsure (0: read
+# without doubt).
+phase,central atom,neighbour or angle,value,sd,unsure
+gamma-MgD2,Mg,2 D,1.915,0.003,0
+gamma-MgD2,Mg,2 D,1.943,0.003,0
+gamma-MgD2,Mg,2 D,2.004,0.003,0
+gamma-MgD2,Mg,D-Mg-D,101.9,0.1,0
+gamma-MgD2,Mg,D-Mg-D,97.6,0.1,0
+gamma-MgD2,Mg,D-Mg-D,94.5,0.1,0
+gamma-MgD2,Mg,D-Mg-D,169.7,0.1,0
+gamma-MgD2,Mg,D-Mg-D,87.8,0.1,0
+gamma-MgD2,D,Mg,1.915,0.003,0
+gamma-MgD2,D,Mg,1.943,0.003,0
+gamma-MgD2,D,Mg,2.004,0.003,0
+gamma-MgD2,D,D,2.489,0.003,0
+alpha-MgD2,Mg,2 D,1.9351,0.0009,0
+alpha-MgD2,Mg,4 D,1.9549,0.0006,0
+alpha-MgD2,Mg,D-Mg-D,90.0,,0
+alpha-MgD2,Mg,D-Mg-D,180.0,,0
+alpha-MgD2,D,Mg,1.9351,0.0009,0
+alpha-MgD2,D,2 Mg,1.9549,0.0006,0
+alpha-MgD2,D,D,2.495,0.001,0

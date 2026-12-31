@@ -1,0 +1,24 @@
+# Ishii et al., Phys. Chem. Miner. 8 (1982) 64, Table 3 (p. 66): TO and LO
+# frequencies (cm^-1) of the infrared active F1u modes, eps0 and eps_inf of
+# MgO.3Al2O3 and of stoichiometric MgO.Al2O3 (TO and eps of O'Horo et al.
+# 1973, column a, LO and eps0 = 8.42 of Grimes et al. 1978, column b). The
+# single eps values printed under each compound are in its TO column. The
+# TO at 428 cm^-1 of MgO.Al2O3 is very weak (p. 66). Its LO at 428 and 309
+# cm^-1 are not measured: 428 assumed (no splitting), 309 from an
+# oscillator fit of Striefler and Boldish 1978 (p. 67), and not listed
+# here. unsure: 0 read without doubt.
+# Samples (p. 64): MgO.3Al2O3 single crystal (Czochralski, 11.56 wt% MgO,
+# 88.44 wt% Al2O3), measured here (infrared reflection, Kramers-Kronig
+# analysis of the (110) face, p. 65, Raman at 300, 180 and 70 K,
+# essentially identical, p. 66). The values of stoichiometric MgO.Al2O3 are
+# quoted from O'Horo et al. 1973 (TO, Raman at 180 K) and Grimes et al. 1978
+# (LO).
+mode,MgO.3Al2O3_TO,MgO.3Al2O3_LO,MgO.Al2O3_TO(a),MgO.Al2O3_LO(b),unsure
+v1,308,313,305,,0
+v2,494,609,428,,0
+v3,569,570,485,630,0
+v4,685,878,670,855,0
+eps0,9.49,,8.42,,0
+eps_inf,3.57,,2.96,,0
+eps0/eps_inf,2.66,,2.84,,0
+Pi(vL/vT)^2,2.59,,2.75,,0

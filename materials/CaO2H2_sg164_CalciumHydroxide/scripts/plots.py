@@ -49,6 +49,7 @@ ALT1 = compare.candidate( 'phonondb (mp-23879, P-3m1, PBEsol), unstable' )
 ALT2 = compare.candidate( 'phonondb (mp-626644, C2, PBEsol), unstable' )
 ALT3 = compare.candidate( 'Materials Project (mp-23879), unstable' )
 B2U = 1 / ( 8 * np.pi**2 )
+CM2MEV = 0.1239842 # meV per cm-1
 def busing():
     # Busing and Levy 1957, Tables I and III: {T: (cell, {element: uij})}
     # at 20 C and -140 C (293 and 133 K), from B(x) along a and B(z) along
@@ -421,11 +422,27 @@ def datalib():
                                 'msd_AA2' : [ round( bl[t][e], 5 )
                                               for t in ( 133, 293 ) ] } ] )
 
+def ins_bands():
+    # INS band positions at 20 K of Baddour-Hadjean et al. 1995 (Table 2,
+    # oriented crystal and powder): [(cm-1, meV, assignment)], sorted.
+    f = matutils.subdir( 'input' ) / 'baddourhadjean1995_table2.csv'
+    with f.open() as fh:
+        rows = list( csv.DictReader( ln for ln in fh
+                                     if not ln.startswith( '#' ) ) )
+    out = set()
+    for r in rows:
+        for k in ( 'INS_20K_crystal_a', 'INS_20K_powder_b' ):
+            if r[k]:
+                out.add( ( float( r[k] ), r['assignment'] ) )
+    return [ ( w, w * CM2MEV, a ) for w, a in sorted( out ) ]
+
 def ins_check():
     # Against the INS band positions of Baddour-Hadjean et al. 1995 (Table
-    # 2, 20 K: no band between the acoustic maxima at 11.8 meV and the
-    # lattice modes from 30.6 meV): peaks of the H curves below 120 meV (of
-    # the curve smoothed over 5 points) and their weight below 20 meV.
+    # 2, 20 K: no band between the acoustic maxima and the lattice modes):
+    # peaks of the H curves below 120 meV (of the curve smoothed over 5
+    # points) and their weight below 20 meV.
+    print( 'INS bands at 20 K (Baddour-Hadjean et al. 1995), meV:', ', '.join(
+        f'{e:.1f} ({w:.0f}, {a})' for w, e, a in ins_bands() ) )
     for lbl, f in dyn():
         E, g = compare.full_vdos( f, 'H' )
         E = 1e3 * E

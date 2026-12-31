@@ -67,6 +67,44 @@ O-O,3.333,0.002,3.316,0.002,0
 H-H,2.202,0.002,2.186,0.001,0
 O-H (a),0.936,0.003,0.944,0.002,0
 ''' ),
+    'baddourhadjean1995_table2.csv' : ( '10.1016/0301-0104(95)00155-H', (
+        'R. Baddour-Hadjean, F. Fillaux, N. Floquet, S. Belushkin, I.'
+        ' Natkaniec, L. Desgranges and D. Grebille, Chem. Phys. 197 (1995)'
+        ' 81' ), '''\
+# Baddour-Hadjean et al., Chem. Phys. 197 (1995) 81, Table 2 (p. 85): band
+# positions (cm-1) and assignments of Ca(OH)2: infrared at 300 K and Raman
+# at 300 K and 13 K from the literature (reference numbers of the
+# publication beside them), INS at 20 K of an oriented crystal (a, Q along
+# c, TFXA) and of a powder (b, NERA-PR), with the intensities as printed (vs
+# very strong, s strong, m medium, w weak, vw very weak, sh shoulder). The
+# assignment A2u(OH) is printed beside 3632 and belongs to the group 3623,
+# 3632, 3647. Columns as printed, unsure (0: read without doubt).
+IR_300K,ref_IR,Raman_300K,ref_R300,Raman_13K,ref_R13,INS_20K_crystal_a,int_a,INS_20K_powder_b,int_b,assignment,unsure
+,,,,,,,,56,m,acoustic,0
+,,,,,,95,m,95,m,acoustic,0
+,,247,"7,10",,,247,w,,,A1g(T),0
+,,258,15,262,15,261,m,264,m,A1g(T),0
+,,,,,,287,w,292,s,Eu(T),0
+319,15,,,,,311,sh,310,vs,Eu(T),0
+345,13,,,,,331,vs,330,vs,A2u(T),0
+,,359,"7,10",,,,,,,Eg(T),0
+,,362,15,367,15,372,w,371,m,Eg(T),0
+368,15,,,,,,,,,acoust+A1g,0
+431,15,,,,,,,,,acoust+Eu/A2u,0
+474,15,,,,,,,,,acoust+Eg,0
+561,15,,,,,560,w,560,vs,Eu(R),0
+,,678,15,675,15,680,w,680,vs,Eg(R),0
+,,,,,,,,1050,w,2Eu(R),0
+,,,,,,,,1380,w,2Eg(R),0
+,,3618,15,,,,,,,A1g(OH),0
+3623,15,,,,,,,,,,0
+3632,15,,,,,,,,,A2u(OH),0
+3647,15,,,,,,,,,,0
+,,,,,,3698,vs,,,nu OH,0
+,,,,,,3980,m,,,nu OH+Eu(T),0
+,,,,,,4270,w,,,nu OH+Eu(R),0
+,,,,,,4390,vw,,,nu OH+Eg(R),0
+''' ),
 }
 
 def tables( p ):

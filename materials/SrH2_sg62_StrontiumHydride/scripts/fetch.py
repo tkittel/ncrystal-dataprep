@@ -124,6 +124,32 @@ phase,space_group,a (A),a_sd,b (A),b_sd,c (A),c_sd,unsure
 SrD2,Pnma,6.3706,0.0004,3.8717,0.0002,7.3021,0.0004,0
 SrND,Fm3m,5.4474,0.0001,,,,,0
 ''' ),
+    'ting2010_table1.csv' : ( '10.1039/b914135a', (
+        'V. P. Ting, P. F. Henry, H. Kohlmann, C. C. Wilson and M. T. Weller,'
+        ' Phys. Chem. Chem. Phys. 12 (2010) 2083' ), '''\
+# Ting et al., Phys. Chem. Chem. Phys. 12 (2010) 2083, Table 1 (p. 2085):
+# cells and positions of SrH2, SrD2, BaH2 and BaD2 at 2 K, Pnma, all atoms on
+# 4c (x, 1/4, z), by neutron powder diffraction (D20, ILL, 1.359 Aa), Rietveld
+# refinement with isotropic displacements (not listed). H1 and H2 are D1 and
+# D2 for the deuterides. SrD2 with less than 2 wt% SrND, BaH2 and BaD2 with
+# less than 5 wt% BaO. The volume of SrD2 is printed 178.373(7), while a b c
+# gives 178.361. Errors (sd) as printed in parentheses, in the units of the
+# value. Columns: parameter, value and error per compound, unsure (0: read
+# without doubt).
+parameter,SrH2_2K,sd_SrH2,SrD2_2K,sd_SrD2,BaH2_2K,sd_BaH2,BaD2_2K,sd_BaD2,unsure
+"(Sr,Ba) x",0.2598,0.0002,0.2607,0.0002,0.2591,0.0014,0.2606,0.0002,0
+"(Sr,Ba) z",0.8890,0.0002,0.8882,0.0001,0.8849,0.0009,0.8868,0.0002,0
+H1 x,0.6450,0.0004,0.6449,0.0002,0.6360,0.0022,0.6469,0.0002,0
+H1 z,0.9267,0.0004,0.9274,0.0002,0.9209,0.0019,0.9280,0.0002,0
+H2 x,0.0235,0.0005,0.0270,0.0002,0.0376,0.0020,0.0296,0.0002,0
+H2 z,0.1771,0.0005,0.1787,0.0002,0.1823,0.0019,0.1818,0.0002,0
+Cell volume (A^3),180.096,0.010,178.373,0.007,221.98,0.08,220.433,0.010,0
+a (A),6.3713,0.0002,6.3508,0.0001,6.8012,0.0017,6.7777,0.0002,0
+b (A),3.8619,0.0001,3.8487,0.0001,4.1514,0.0006,4.1454,0.0001,0
+c (A),7.3194,0.0002,7.2972,0.0002,7.8621,0.0019,7.8456,0.0002,0
+chi^2,3.66,,3.02,,6.46,,1.69,,0
+RF^2,3.74,,3.13,,8.00,,3.30,,0
+''' ),
 }
 
 def tables( p ):

@@ -35,7 +35,11 @@ their solid solution study, a=8.0806 Aa, u=0.3873 (origin choice 1),
 density 3.5818 g/cm3 (the CIF has 3.582). The anisotropic U of that CIF
 (0.076-0.110 Aa^2) are exactly 10 times the U from the 20C beta of
 Yamanaka 1983, Table 1 (same a and u, before TDS correction), with the sign
-of U12 of O flipped: listed in UPSTREAM_ERRORS.md, not used. The phase range 0 to
+of U12 of O flipped: listed in UPSTREAM_ERRORS.md, not used. The thermal
+parameters of Ishii et al. (Table 1, p. 65) are labelled beta without a
+definition or units (0.0230, 0.0248 and 0.0333 for Mg, Al and O): as
+dimensionless beta they would mean B of 6 to 9 Aa^2, so they are not
+used either. The phase range 0 to
 2408K agrees with NIST-JANAF (melting at 2408K).
 
 ## Sources
@@ -67,6 +71,16 @@ of U12 of O flipped: listed in UPSTREAM_ERRORS.md, not used. The phase range 0 t
   (`input/king1955_table1_mgal2o4.csv`, `_table2_mgal2o4.csv`). King is
   within 2.1% of Klemme and Ahrens from 62 to 206K, 1.4 to 3.6% below
   them from 216 to 296K and 9% and 5% above at 53.6 and 57.7K.
+- M. Ishii, J. Hiraishi and T. Yamanaka, Phys. Chem. Miner. 8, 64 (1982):
+  zone centre frequencies of stoichiometric MgAl2O4 as they quote them,
+  infrared TO of O'Horo et al. 1973 and LO of Grimes et al. 1978 (Table 3,
+  p. 66), Raman at 180K of O'Horo et al. (Table 4, p. 66), and those they
+  measured on MgO.3Al2O3, with the frequencies fitted by their rigid ion
+  model (Table 5, p. 67), in `input/`. Two LO of Table 5, 428 and 309
+  cm^-1, are not measured (assumed, and from an oscillator fit, p. 67).
+  Table 3 pairs the TO of the two compounds by rows (494 with 428, 569
+  with 485), the text (p. 66) otherwise (494 with 485, the very weak 569
+  with the very weak 428).
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''
   --emax 0`): `'MGAL2O4|MG-AL2-O4|SPINEL|MGAL|MGO.?AL2O3'`,
   `'MG-AL|AL2O4|AL2-O4|MGO.AL|ALUMINATE'`, `'12-MG-CMP'`, `'13-AL-CMP'`.
@@ -178,6 +192,48 @@ partial DOS per element, so it gives no data file. The force constants
 of mp-3536, which would, need a Materials Project API key (not in this
 environment, `open.json`).
 
+### Zone centre frequencies
+
+The force constants of phonondb give the zone centre modes
+(`scripts/gamma.py`, `output/gamma.json`, at the phonondb cell, a=8.1085
+Aa, 0.35% above the measured one). They are compared with the infrared
+TO and Raman frequencies quoted by Ishii et al. 1982 (in order of
+frequency per symmetry, the TO paired as in their text, see Sources).
+The measured peaks are marked in the lowest panel of the VDOS plot:
+
+| Mode | MgAl2O4 [cm^-1] | MgO.3Al2O3 (Ishii) | phonondb | phonondb/MgAl2O4-1 |
+| --- | --- | --- | --- | --- |
+| A1g (Raman) | 772 | 769 | 744.2 | -3.6% |
+| Eg (Raman) | 410 | 410 | 397.9 | -3.0% |
+| F2g (Raman) | 311 | 310 | 305.3 | -1.8% |
+| F2g (Raman) | 492 (very weak) | 490 | 544.3 | +10.6% |
+| F2g (Raman) | 671 | 668 | 650.2 | -3.1% |
+| F1u (TO) | 305 | 308 | 296.7 | -2.7% |
+| F1u (TO) | 485 | 494 | 472.4 | -2.6% |
+| F1u (TO) | 428 (very weak) | 569 (very weak) | 568.3 | +32.8% |
+| F1u (TO) | 670 | 685 | 662.0 | -1.2% |
+
+phonondb is 1.2 to 3.6% below the seven strong peaks of MgAl2O4 (2.6% on
+average), more than the shift between 180 and 300K in the Raman spectra
+of MgO.3Al2O3 (essentially identical, p. 66). The four TO of MgO.3Al2O3
+are within 4.4% of the phonondb F1u in order, while the very weak 428 of
+MgAl2O4 has no F1u of phonondb within 40 cm^-1 and the very weak F2g at
+492 is 11% below the one at 544. The measured LO (630 and 855 cm^-1) are
+not tested: phonondb has no Born charges, and those of the Materials
+Project need its API key.
+
+What this shows: the optic modes of the proposal are about 3% too soft
+at the zone centre, which agrees in sign with its entropy at 298.15K
+(3.4% too high) and with its Cv above Cp from 20 to 250K. What it cannot
+show: the acoustic branches and the dispersion, which set the Cv below
+30K (where the proposal is too stiff), the weights of the elements, and
+the LO modes. The old curves have no force constants to test. Their
+mean energies are 0.5 to 0.7% below those of phonondb, so their optic
+modes are softer still, on average. Neither the proposal nor the
+decision changes.
+
+### Earlier checks
+
 Earlier the curves were checked against NIST-JANAF only, from 100K, where
 both looked a little soft (Cv 8 to 11% above Cp at 100K), and the
 entropy could not be checked (NIST-JANAF includes 8.075 J/(K mol) of
@@ -222,7 +278,9 @@ of Mg and Al), and of the phonon spectra, and the summary of
   heat capacity within its uncertainty.
 - The MP total DOS is closer to the measured heat capacity, but a data
   file needs the force constants of mp-3536 (Materials Project API key).
-  An own DFT calculation is another route.
+  An own DFT calculation is another route. The zone centre optic modes of
+  phonondb are 1.2 to 3.6% below the measured infrared and Raman peaks.
+  The measured LO need Born charges (Materials Project, API key).
 
 - The file is a normal spinel, but real crystals have some inversion, which
   changes Bragg cross sections by about 2%. A decision for the

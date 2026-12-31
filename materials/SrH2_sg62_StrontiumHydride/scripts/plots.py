@@ -32,11 +32,12 @@
 # VDOS curves of phonondb.
 
 import csv
+import itertools
 import json
 
 import NCrystal as NC
 import numpy as np
-from produce import cell, fn, fn_phonondb
+from produce import cell, fn, fn_phonondb, positions
 from scipy.signal import find_peaks
 
 from ncdataprep import compare, matutils, plots, review
@@ -178,6 +179,73 @@ def ins_numbers():
                                            1 ) + 0.0,
                      'rms_shifted' : min( r ) }
     return out
+
+def read_table( f ):
+    # {first column: row} of a table of input/ (comment lines skipped).
+    with path( 'input', f ).open() as fh:
+        rows = list( csv.DictReader( ln for ln in fh
+                                     if not ln.startswith( '#' ) ) )
+    k = next( iter( rows[0] ) )
+    return { r[k] : r for r in rows }
+
+# The symmetry operations of Pnma (standard setting) and its origin shifts.
+_OPS = [ ( np.diag( r ), np.array( t ) ) for r, t in (
+    ( ( 1, 1, 1 ), ( 0, 0, 0 ) ), ( ( -1, -1, 1 ), ( .5, 0, .5 ) ),
+    ( ( -1, 1, -1 ), ( 0, .5, 0 ) ), ( ( 1, -1, -1 ), ( .5, .5, .5 ) ) ) ]
+_OPS += [ ( -r, -t ) for r, t in _OPS ]
+_SHIFTS = [ np.array( s ) for s in itertools.product( ( 0, .5 ), repeat = 3 ) ]
+
+def site_offsets( abc, sites ):
+    # Distances (Aa) of sites {label: (x, y, z)} of a refinement in another
+    # setting, in its own cell abc, from the proposed positions (produce.py),
+    # after the one operation and origin shift of Pnma which brings all of
+    # them closest.
+    ref = { lbl : np.array( p ) for lbl, _, p in positions }
+    best = None
+    for ( r, t ), sh in itertools.product( _OPS, _SHIFTS ):
+        d = {}
+        for lbl, p in sites.items():
+            q = r @ np.array( p ) + t + sh
+            d[lbl] = min( float( np.linalg.norm(
+                ( ( r2 @ q + t2 - ref[lbl] + 0.5 ) % 1 - 0.5 ) * abc ) )
+                          for r2, t2 in _OPS )
+        if best is None or sum( v * v for v in d.values() ) \
+                < sum( v * v for v in best.values() ):
+            best = d
+    return best
+
+def structure_numbers():
+    # Cells and positions of Ting et al. 2010 (SrH2 and SrD2 at 2 K) and
+    # Brese et al. 1990 (SrD2, room temperature) against the proposed ones:
+    # volumes, distances of the sites, and the isotope effect at 2 K.
+    t = read_table( 'ting2010_table1.csv' )
+    out = {}
+    for name, col in ( ( 'Ting SrH2 2K', 'SrH2_2K' ),
+                       ( 'Ting SrD2 2K', 'SrD2_2K' ) ):
+        v = lambda k, col = col: float( t[k][col] ) # noqa: E731
+        abc = np.array( [ v( 'a (A)' ), v( 'b (A)' ), v( 'c (A)' ) ] )
+        sites = { 'Sr' : ( v( '(Sr,Ba) x' ), 0.25, v( '(Sr,Ba) z' ) ),
+                  'H1' : ( v( 'H1 x' ), 0.25, v( 'H1 z' ) ),
+                  'H2' : ( v( 'H2 x' ), 0.25, v( 'H2 z' ) ) }
+        out[name] = ( abc, v( 'Cell volume (A^3)' ), sites )
+    b, bc = read_table( 'brese1990_tableII.csv' ), read_table(
+        'brese1990_cell.csv' )['SrD2']
+    abc = np.array( [ float( bc[k] ) for k in ( 'a (A)', 'b (A)', 'c (A)' ) ] )
+    out['Brese SrD2 RT'] = ( abc, None, {
+        lbl : ( float( b['x'][col] ), 0.25, float( b['z'][col] ) )
+        for lbl, col in ( ( 'Sr', 'Sr' ), ( 'H1', 'D(1)' ),
+                          ( 'H2', 'D(2)' ) ) } )
+    for name, ( abc, vol, sites ) in out.items():
+        print( f'{name}: a b c {abc.tolist()}, V printed {vol}, a b c'
+               f' {np.prod( abc ):.3f}, offsets from the proposed sites (Aa)',
+               { k : round( x, 4 ) for k, x
+                 in site_offsets( abc, sites ).items() } )
+    ( h, vh, sh ), ( d, vd, sd ) = out['Ting SrH2 2K'], out['Ting SrD2 2K']
+    print( 'Ting et al. 2010, SrH2 over SrD2 at 2K (%): a b c',
+           ( 100 * ( h / d - 1 ) ).round( 2 ).tolist(), 'V from a b c',
+           round( 100 * ( np.prod( h ) / np.prod( d ) - 1 ), 2 ),
+           'V printed', round( 100 * ( vh / vd - 1 ), 2 ),
+           'H2 x shift (Aa)', round( ( sd['H2'][0] - sh['H2'][0] ) * h[0], 4 ) )
 
 def plot_structures():
     inp = matutils.subdir( 'input' )
@@ -514,6 +582,7 @@ def datalib():
                 for c in comps ] )
 
 def summary():
+    structure_numbers()
     review.summary( [ ( lbl, f ) for lbl, f in files() ], elements )
     review.phonopy_summary( ( 'phonondb', 'mp' ) )
     print( 'INS:', json.dumps( ins_numbers() ) )
