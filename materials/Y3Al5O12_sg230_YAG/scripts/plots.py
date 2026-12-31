@@ -24,11 +24,15 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared and
-# with and without uij, VDOS curves (of the file and of phonondb), msd
-# against the measured displacements, and total cross sections of the old
-# and new file. Also a check of the uij orientation with independent
-# structure factors, and the files for ncrystal-datalib: validation plots,
-# the displacements of Dobrzycki et al. 2004 and the phonondb variant.
+# with and without uij, VDOS curves (of the file of NCrystal 4.4.6 and of
+# phonondb, proposed), msd against the measured displacements, heat
+# capacity against Nikitov et al. 2024 (read off their figures) and Sagi
+# and Hayun 2016, and total cross sections of the file of NCrystal 4.4.6,
+# that of results/ and the proposed one. Also a check of the uij
+# orientation with independent structure factors, and the files for
+# ncrystal-datalib, for the proposed file as the data file: validation
+# plots, the displacements of Dobrzycki et al. 2004 and the heat
+# capacities.
 
 import json
 
@@ -36,7 +40,7 @@ import NCrystal as NC
 import numpy as np
 import produce
 from phonons import a
-from produce import fn, fn_phonondb, site_list
+from produce import fn, site_list
 
 from ncdataprep import compare, matutils, plots
 
@@ -49,11 +53,23 @@ measured = { 'COD 4312142' : { 'Y' : 0.00365, 'Al' : ( 2 * 0.0030 + 3 * 0.0011 )
              'COD 4312143' : { 'Y' : 0.00514, 'Al' : ( 2 * 0.0042 + 3 * 0.0023 )
                                / 5, 'O' : 0.0048 } }
 
+# Labels of the VDOS curves (see compare.old).
+OLD = compare.old( 'phonondb 2018 + OCLIMAX (Ramic)' )
+PROP = compare.proposed( 'phonondb mp-3050 (PBEsol)' )
+
 def files():
-    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'new file', matutils.subdir( 'results' ) / fn ),
-             ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn_phonondb ) )
+    # The file of NCrystal 4.4.6, that of results/ (uij added, its VDOS
+    # curves) and the proposed one (VDOS of phonondb).
+    return ( ( 'NCrystal 4.4.6', matutils.subdir( 'input' ) / fn ),
+             ( 'results/ (uij added, VDOS of NCrystal 4.4.6)',
+               matutils.subdir( 'results' ) / fn ),
+             ( 'proposed (VDOS of phonondb)',
+               matutils.subdir( 'output' ) / fn ) )
+
+def vdos_files():
+    # The VDOS candidates, with the structure and uij of results/.
+    f = files()
+    return ( ( OLD, f[1][1] ), ( PROP, f[2][1] ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -80,8 +96,8 @@ def plot_structures( plt ):
     inp = matutils.subdir( 'input' )
     new = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
     cif = lambda f: plots.bragg_from_cif( inp / f, new.info ) # noqa: E731
-    structs = [ ( 'new file', new, '-' ),
-                ( 'old file', load( inp / fn, ';comp=bragg' ), '--' ),
+    structs = [ ( 'results/ (uij added)', new, '-' ),
+                ( 'NCrystal 4.4.6', load( inp / fn, ';comp=bragg' ), '--' ),
                 ( 'COD 2003066 (Nakatsuka et al. 1999)',
                   cif( 'cod_2003066.cif' ), ':' ),
                 ( 'COD 4312142 (Dobrzycki et al. 2004, a=11.990)',
@@ -105,7 +121,7 @@ def plot_structures( plt ):
                    ' (0.5-7Aa)' )
     axs[0].set_ylabel( 'Bragg cross section [barn/atom]' )
     axs[0].set_title( 'Y3Al5O12 at 293.15 K, structures compared '
-                      '(dynamics of the new file)' )
+                      '(dynamics of the file of results/)' )
     axs[0].legend( frameon = False, fontsize = 7 )
     axs[1].set_ylabel( 'Difference to COD 2003066 [barn/atom]' )
     axs[1].set_xlabel( 'Neutron wavelength [Aa]' )
@@ -119,24 +135,25 @@ def plot_uij( plt ):
     xs = without_uij().scatter.xsect( wl = wl )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 4.6 ), sharex = True,
                              layout = 'constrained' )
-    axs[0].plot( wl, ref, lw = 1, label = 'new file (uij of phonondb)' )
+    axs[0].plot( wl, ref, lw = 1, label = 'results/ (uij of phonondb)' )
     axs[0].plot( wl, xs, lw = 1, label = 'no uij (isotropic)' )
     axs[1].plot( wl, xs - ref, lw = 1, color = 'C1' )
     axs[0].set_ylabel( 'Bragg cross section [barn/atom]' )
     axs[0].legend( frameon = False, fontsize = 7 )
     axs[0].set_title( 'Y3Al5O12 at 293.15 K, uij compared' )
-    axs[1].set_ylabel( 'Difference to new file [barn/atom]' )
+    axs[1].set_ylabel( 'Difference to results/ [barn/atom]' )
     axs[1].set_xlabel( 'Neutron wavelength [Aa]' )
     axs[1].set_xlim( 0.5, 7.0 )
     plots.save( fig, 'uij.svg' )
-    print( 'Bragg cross section without uij: mean |difference| to the new '
-           f'file {np.abs( xs - ref ).mean() / ref.mean():.2%} (0.5-7Aa)' )
+    print( 'Bragg cross section without uij: mean |difference| to the file'
+           f' of results/ {np.abs( xs - ref ).mean() / ref.mean():.2%}'
+           ' (0.5-7Aa)' )
 
 def check_uij():
-    # Structure factors of the new file against an independent sum over the
-    # listed sites and uij (operations of Ia-3d of spglib, hall number 530),
-    # also with the off-diagonal uij of O negated (to show that the check is
-    # sensitive to them).
+    # Structure factors of the file of results/ against an independent sum
+    # over the listed sites and uij (operations of Ia-3d of spglib, hall
+    # number 530), also with the off-diagonal uij of O negated (to show that
+    # the check is sensitive to them).
     f = matutils.subdir( 'results' ) / fn
     s = [ ( el, ( x, y, z ), u ) for el, x, y, z, u in site_list() ]
     flip = [ ( el, p, u[:3] + [ -v for v in u[3:] ] if el == 'O' else u )
@@ -153,12 +170,12 @@ def plot_vdos( plt ):
     n = len( elements )
     fig, axs = plt.subplots( n, 1, figsize = ( 6.4, 2.2 * n ), sharex = True,
                              layout = 'constrained' )
+    so, sp = compare.styles( [ OLD, PROP ] )
     for ax, e in zip( axs, elements, strict = True ):
         Ef, gf = compare.full_vdos( f, e )
-        ax.plot( 1e3 * Ef, gf / 1e3, lw = 1,
-                 label = 'file (phonondb 2018 and OCLIMAX, Ramic)' )
-        ax.plot( 1e3 * E, ph[e] / 1e3, lw = 1, label = 'phonondb (PBEsol, '
-                 'retrieved 2026-12-13)' )
+        ax.plot( 1e3 * Ef, gf / 1e3, label = OLD, **so )
+        ax.plot( 1e3 * E, ph[e] / 1e3, label = f'{PROP}, retrieved'
+                 ' 2026-12-13', **sp )
         ax.set_title( e, loc = 'left' )
         ax.set_ylabel( 'VDOS [1/meV]' )
         ax.legend( frameon = False, fontsize = 7 )
@@ -173,13 +190,14 @@ def msd_at( f, t ):
 
 def plot_msd( plt ):
     T = np.linspace( 10, 1500, 60 )
-    msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in files()[1:] }
+    msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in vdos_files() }
     ph = phonondb()['elements']
     fig, axs = plt.subplots( 1, 3, figsize = ( 6.4, 3.0 ),
                              layout = 'constrained', sharey = True )
     for ax, e in zip( axs, elements, strict = True ):
-        for ( lbl, m ), ls in zip( msd.items(), ( '-', ':' ), strict = True ):
-            ax.plot( T, [ v[e] for v in m ], ls, lw = 1, label = lbl )
+        for ( lbl, m ), st in zip( msd.items(), compare.styles( msd ),
+                                   strict = True ):
+            ax.plot( T, [ v[e] for v in m ], label = lbl, **st )
         ax.plot( [ 293 ], [ ph[e]['msd'] ], 'ks', ms = 4,
                  label = 'phonondb (phonopy)' )
         for ( lbl, d ), mk in zip( measured.items(), ( 'C2o', 'C3^' ),
@@ -194,12 +212,14 @@ def plot_msd( plt ):
     plots.save( fig, 'msd.svg' )
 
 def plot_xs( plt ):
-    # Total cross sections of the old and new file, at 293.15 and 77 K.
+    # Total cross sections of the file of NCrystal 4.4.6, that of results/
+    # and the proposed one, at 293.15 and 77 K.
     wl = np.linspace( 0.3, 8.0, 1600 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
                              layout = 'constrained' )
     for i, t in enumerate( ( '293.15K', '77K' ) ):
-        for ( lbl, f ), ls in zip( files()[:2], ( '--', '-' ), strict = True ):
+        for ( lbl, f ), ls in zip( files(), ( '--', '-', ':' ),
+                                   strict = True ):
             for ax, cfg in zip( axs, ( '', ';bragg=0' ), strict = True ):
                 m = NC.load( f'{f};temp={t}{cfg}' )
                 ax.plot( wl, compare.total_xs( m, wl ), ls, color = f'C{i}',
@@ -214,6 +234,125 @@ def plot_xs( plt ):
         ax.set_ylim( 0, None )
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
+
+# Heat capacity of a single crystal of pure Y3Al5O12 measured by Nikitov et
+# al. 2024 (relaxation calorimetry, PPMS), read off their figures (input/,
+# see the headers of the files): C (J/(K mol Y3Al5O12)) of Fig. 3 (3 to 11
+# K) and C/T^3 of Fig. 4 (12 to 67 K). They give no uncertainty. That of the
+# digitisation is about 0.0002 J/(K mol) in Fig. 3 and 1% in Fig. 4.
+NIKITOV = 'Nikitov et al. 2024'
+SAGI = 'Sagi and Hayun 2016'
+# Temperatures (K) of the comparisons in the README (points of the figures):
+nikitov_at = ( 4.28, 6.45, 8.75, 10.74, 14.63, 19.84, 29.84, 40.52, 54.99,
+               67.41 )
+nikitov_ranges = ( ( 3, 6 ), ( 6, 12 ), ( 12, 20 ), ( 20, 30 ), ( 30, 45 ),
+                   ( 45, 70 ) )
+
+def read_points( name ):
+    # The columns of a CSV file of input/ (after the comments and the line
+    # of column names).
+    lines = [ x for x in ( matutils.subdir( 'input' ) / name )
+              .read_text().splitlines() if x and not x.startswith( '#' ) ]
+    return np.array( [ [ float( v ) for v in x.split( ',' ) ]
+                       for x in lines[1:] ] ).T
+
+def nikitov():
+    # T (K), C (J/(K mol Y3Al5O12)) and the uncertainty of the digitisation
+    # of Nikitov et al. 2024: Fig. 3, then Fig. 4.
+    t3, c3 = read_points( 'nikitov2024_fig3.csv' )
+    t4, r4 = read_points( 'nikitov2024_fig4.csv' )
+    c4 = 1e-4 * r4 * t4**3
+    return ( np.concatenate( ( t3, t4 ) ), np.concatenate( ( c3, c4 ) ),
+             np.concatenate( ( np.full_like( c3, 0.0002 ), 0.01 * c4 ) ) )
+
+def sagi( n = 2, tmax = 1700 ):
+    # Data set n of the ThermoML file of Sagi and Hayun 2016 (1: sample
+    # noted "high temperature treatment", 2: "treated with oxygen"): T (K),
+    # Cp and its expanded uncertainty (J/(K mol Y3Al5O12)), up to tmax.
+    d = json.loads( ( matutils.subdir( 'input' )
+                      / 'sagi2016_thermoml.json' ).read_text() )
+    p = d['PureOrMixtureData'][n-1]
+    assert p['nPureOrMixtureDataNumber'] == n
+    out = np.array( [ ( v['VariableValue'][0]['nVarValue'],
+                        v['PropertyValue'][0]['nPropValue'],
+                        v['PropertyValue'][0]['CombinedUncertainty']
+                        ['nCombExpandUncertValue'] )
+                      for v in p['NumValues'] ] ).T
+    return out[:, out[0] <= tmax]
+
+def cv_mol( f, T ):
+    # Harmonic Cv per mol of Y3Al5O12 (20 atoms) of a data file.
+    return 20 * compare.cv_file( f, np.asarray( T, dtype = float ) )
+
+def debye_t3( c_over_t3 ):
+    # Debye temperature (K) of C/T^3 (J/(K^4 mol Y3Al5O12)) for T -> 0.
+    return ( 12 * np.pi**4 / 5 * compare.R * 20 / c_over_t3 )**( 1 / 3 )
+
+def plot_heat_capacity( plt ):
+    # Cv/T^3 of the VDOS curves against C/T^3 of Nikitov et al. 2024, and
+    # Cv/Cp-1 at their points (band: the uncertainty of the digitisation)
+    # and at those of Sagi and Hayun 2016 up to 300 K (with their
+    # uncertainty), per mol of Y3Al5O12.
+    T, C, u = nikitov()
+    Ts, Cs, us = sagi( tmax = 300 )
+    Tc = np.linspace( 2, 75, 300 )
+    labels = [ lbl for lbl, _ in vdos_files() ]
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 6.0 ),
+                             layout = 'constrained' )
+    for ( lbl, f ), st in zip( vdos_files(), compare.styles( labels ),
+                               strict = True ):
+        axs[0].plot( Tc, 1e4 * cv_mol( f, Tc ) / Tc**3, label = f'Cv, {lbl}',
+                     **st )
+        axs[1].plot( T, 100 * ( cv_mol( f, T ) / C - 1 ), marker = 'o',
+                     ms = 2.5, label = lbl, **st )
+        axs[1].errorbar( Ts, 100 * ( cv_mol( f, Ts ) / Cs - 1 ),
+                         100 * us / Cs, fmt = 's', ms = 4, mfc = 'none',
+                         color = st['color'] )
+    meas = compare.measured( f'{NIKITOV} (read off Figs. 3 and 4)' )
+    axs[0].errorbar( T, 1e4 * C / T**3, 1e4 * u / T**3, fmt = 'o', ms = 3,
+                     label = f'C, {meas}', **compare.style( meas ) )
+    axs[1].fill_between( T, -100 * u / C, 100 * u / C, color = '0.85',
+                         label = f'digitisation uncertainty of {NIKITOV}' )
+    axs[1].plot( [], [], 's', ms = 4, mfc = 'none', color = 'k', label = (
+        f'against {SAGI} (DSC, uncertainty 95%)' ) )
+    axs[0].set_xlim( 0, 75 )
+    axs[0].set_ylim( 0, 2.6 )
+    axs[0].set_ylabel( 'C / T^3 [1e-4 J/(K^4 mol Y3Al5O12)]' )
+    axs[1].set_xscale( 'log' )
+    axs[1].set_xticks( [ 3, 5, 10, 20, 50, 100, 300 ],
+                       [ '3', '5', '10', '20', '50', '100', '300' ] )
+    axs[1].set_xlim( 2.5, 400 )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_ylabel( 'Cv / C - 1 [%]' )
+    for ax in axs:
+        ax.set_xlabel( 'Temperature [K]' )
+        ax.legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'heatcapacity.svg' )
+
+def heat_capacity_numbers():
+    # Cv/C-1 of the VDOS curves against Nikitov et al. 2024 at the points
+    # of nikitov_at and on average over nikitov_ranges, against Sagi and
+    # Hayun 2016 at 298 K, and the Debye temperatures for T -> 0, printed.
+    t, c, u = nikitov()
+    ts, cs, us = sagi( tmax = 300 )
+    at = [ int( np.argmin( abs( t - x ) ) ) for x in nikitov_at ]
+    lo = ( t > 6 ) & ( t < 12 )
+    print( f'{NIKITOV}: Debye temperature from the mean C/T^3 of 6 to 12 K'
+           f' {debye_t3( np.mean( c[lo] / t[lo]**3 ) ):.0f} K' )
+    for lbl, f in vdos_files():
+        r = cv_mol( f, t ) / c - 1
+        print( f'{lbl}, Cv/C-1 against {NIKITOV}: ' + ', '.join(
+            f'{t[i]:g} K {100 * r[i]:+.1f}% (digitisation'
+            f' {100 * u[i] / c[i]:.1f}%)' for i in at ) )
+        print( '  mean over the points: ' + ', '.join(
+            f'{a:g}-{b:g} K {100 * r[( t >= a ) & ( t < b )].mean():+.1f}%'
+            for a, b in nikitov_ranges ) )
+        print( f'  Debye temperature for T -> 0'
+               f' {debye_t3( cv_mol( f, [ 2.0 ] )[0] / 8 ):.0f} K; against'
+               f' {SAGI}: ' + ', '.join(
+                   f'{x:g} K Cv {cv:.1f}, Cp {cp:g}({e:g}),'
+                   f' {100 * ( cv / cp - 1 ):+.1f}%' for x, cv, cp, e in zip(
+                       ts, cv_mol( f, ts ), cs, us, strict = True ) ) )
 
 # The two refinements of pure YAG of Dobrzycki et al. 2004 (X-ray, single
 # crystals at 293K), by CIF file, with the IDs of their data sets.
@@ -338,8 +477,10 @@ def rel( x, y ):
     return f'{v:+d}%' if v else '0%'
 
 def validation():
-    f, fpd = ( f for _, f in files()[1:] )
-    m, mpd = msd_at( f, 293 ), msd_at( fpd, 293 )
+    # The validation plots of ncrystal-datalib, for the proposed file (VDOS
+    # of phonondb) as the data file.
+    fo, f = ( f for _, f in files()[1:] )
+    m, mo = msd_at( f, 293 ), msd_at( fo, 293 )
     ue = ueqs()
     r1, r2 = ( refinement( n ) for n in refinements )
     al1 = r1['Al2'][1]
@@ -354,18 +495,6 @@ def validation():
             for n, ( u, e ) in ue[el].items() )
     def vs( mm, el ):
         return ' and '.join( rel( mm[el], u ) for u, _ in ue[el].values() )
-    reason = (
-        'VDOS from the later version of the PBEsol phonon calculation of'
-        ' phonondb (mp-3050, no Born charges) from which the curves of'
-        f' {fn} were made. Its mean squared displacements at 293 K are '
-        + ', '.join( f'{mpd[el]:.5f} ({el})' for el in elements )
-        + ' Aa^2, against ' + ', '.join( f'{m[el]:.5f}' for el in elements )
-        + f' of {fn}. Against the Ueq of the refinements of Dobrzycki et al.'
-        ' 2004 (COD 4312142 and 4312143) they are ' + ', '.join(
-            f'{vs( mpd, el )} ({el})' for el in elements )
-        + f', those of {fn} ' + ', '.join(
-            f'{vs( m, el )} ({el})' for el in elements )
-        + '. Al of COD 4312142 is left out (below the zero-point motion).' )
     intro = ( 'Ueq from the anisotropic displacements of two X-ray'
               ' refinements of single crystals of pure YAG at 293 K'
               ' (Dobrzycki et al. 2004), whose Ueq differ by'
@@ -381,16 +510,52 @@ def validation():
         'O' : f'{intro}: {meas( "O" )} Aa^2 for O.' }
     for el in elements:
         msd_comment[el] += (
-            f' {fn} gives {m[el]:.5f} Aa^2 at 293 K ({vs( m, el )}),'
-            f' phonondb {mpd[el]:.5f} ({vs( mpd, el )}).' )
+            f' The data file gives {m[el]:.5f} Aa^2 at 293 K'
+            f' ({vs( m, el )}). Curves made with OCLIMAX from the 2018'
+            ' version of phonondb, which are too soft at low energies (see'
+            f' the heat capacity), give {mo[el]:.5f} ({vs( mo, el )}).' )
+    t, c, _ = nikitov()
+    at = [ int( np.argmin( abs( t - x ) ) ) for x in ( 10.74, 19.84, 40.52,
+                                                       67.41 ) ]
+    def over( ff ):
+        r = cv_mol( ff, t ) / c - 1
+        return ', '.join( f'{100 * r[i]:.0f}% at {t[i]:.0f} K' for i in at )
+    lo = t < 6
+    ratio = cv_mol( f, t[lo] ) / c[lo]
+    ts, cs, us = sagi( tmax = 300 )
+    cp_comment = (
+        'Heat capacity of a single crystal of pure Y3Al5O12 (grown by the'
+        ' Bridgman method) measured by relaxation calorimetry (PPMS) by'
+        f' {NIKITOV}, read off Figs. 3 ({t[0]:.0f} to 11 K) and 4 (12 to'
+        f' {t[-1]:.0f} K) of the publication by a script: no table of these'
+        ' values was found. The uncertainty of the digitisation is about 1%'
+        ' above 12 K and 1 to 5% from 6 down to 3 K, the publication gives'
+        ' no uncertainty of the measurement. Above 67 K the curve of pure'
+        ' YAG is hidden behind those of the other garnets of their Fig. 1.'
+        ' At 298 and 300 K, Cp of sintered YAG measured by DSC by'
+        f' {SAGI} (expanded uncertainty {100 * us[0] / cs[0]:.1f}%). The'
+        ' harmonic Cv of the data file agrees on average with the measured'
+        f' C from 3 to 6 K ({rel( ratio.mean(), 1 )}, the points scatter by'
+        f' {100 * ratio.std() / ratio.mean():.0f}% there). Its Debye'
+        ' temperature for T -> 0 is'
+        f' {debye_t3( cv_mol( f, [ 2.0 ] )[0] / 8 ):.0f} K (measured about'
+        f' {debye_t3( np.mean( ( c / t**3 )[( t > 6 ) & ( t < 12 )] ) ):.0f}'
+        f' K). It is above the measured C by {over( f )}: its modes below'
+        ' about 20 meV are too soft. Curves made with OCLIMAX from the 2018'
+        f' version of phonondb are softer, above it by {over( fo )}. At 298 K'
+        ' the Cv of the data file is'
+        f' {rel( cv_mol( f, ts[:1] )[0], cs[0] )} from the Cp'
+        f' of {SAGI}, within its uncertainty. Towards room temperature Cp'
+        ' exceeds the harmonic Cv by thermal expansion, so the plot stops'
+        ' there.' )
     sites = data_sites()
     where = { 'Al1' : ' on 16a', 'Al2' : ' on 24d' }
     def uij_text( lbls, comps = None ):
         # The uij of the curves and of the refinements at 293 K.
         cur, mes = [], { n : [] for n in refinements }
         for lbl in lbls:
-            el, _, u = sites[lbl]
-            fu = file_uij( f, el, u )
+            el, _, uu = sites[lbl]
+            fu = file_uij( f, el, uu )
             cs = comps or cif_sites[lbl][1]
             at = where.get( lbl, '' )
             cur.append( ', '.join( f'{c} {fu[c]:.4f}' for c in cs )
@@ -427,14 +592,28 @@ def validation():
                         f'{extra}\n' for n, i in refinements.items()
                         if suffix != 'al' or n in ue['Al'] )
     out = f'''\
-# Validation of {fn} against the displacements (msd and
-# uij) of Y, Al and O from X-ray diffraction on single crystals.
+# Validation of {fn} against the heat capacity of a
+# single crystal (read off figures) and of a sintered sample, and the
+# displacements (msd and uij) of Y, Al and O from X-ray diffraction on
+# single crystals.
 
-[[datafile]]
-file = "{fn_phonondb}"
-label = "phonondb (PBEsol)"
-reason = {q( reason )}
-extra = true
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = {q( cp_comment )}
+xmin = 2
+xmax = 310
+
+[[plot.data]]
+literature = "nikitov2024_yag"
+divide_by = 20
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "sagi2016_yag"
+divide_by = 20
+gamma = [0, 0]
 
 '''
     for el in elements:
@@ -472,11 +651,11 @@ no_data_reason = "No measured phonon spectrum of YAG was found."
 '''
 
 def datalib():
-    # Files for ncrystal-datalib: validation plots, the displacements of
-    # Dobrzycki et al. 2004 and the data file with the phonon spectra of
-    # phonondb.
+    # Files for ncrystal-datalib, for the proposed file as the data file:
+    # validation plots, the heat capacities of Nikitov et al. 2024 and of
+    # Sagi and Hayun 2016, and the displacements of Dobrzycki et al. 2004.
     compare.export_validation( fn, validation() )
-    compare.export_datafile( fn_phonondb )
+    export_heat_capacity()
     ref = { 'authors' : [ 'L.Dobrzycki', 'E.Bulska', 'D.A.Pawlak',
                           'Z.Frukacz', 'K.Woźniak' ], 'title' : 'Structure'
             ' of YAG crystals doped/substituted with erbium and ytterbium',
@@ -534,6 +713,55 @@ def datalib():
                 + how + ' The position is that of the site in'
                 f' {fn} nearest to that of the refinement.', 'uij', s )
 
+def export_heat_capacity():
+    t, c, _ = nikitov()
+    compare.export_literature(
+        'nikitov2024_yag', { 'authors' : [ 'S.A.Nikitov', 'A.V.Taranov',
+                                           'E.N.Khazanov', 'E.V.Charnaya',
+                                           'M.V.Likholetova',
+                                           'E.V.Shevchenko' ],
+                             'title' : 'Heat capacity and features of the'
+                             ' phonon spectrum of single crystals of solid'
+                             ' solutions of yttrium-lutetium aluminum'
+                             ' garnets', 'publication' : 'Acoustical'
+                             ' Physics 70 (2024) 259-263', 'year' : 2024,
+                             'doi' : '10.1134/S1063771024601559' },
+        'Heat capacity of a single crystal of pure Y3Al5O12 (x = 0, grown by'
+        ' the Bridgman method, a plate 0.3 mm thick) per mol of Y3Al5O12,'
+        ' measured by relaxation calorimetry (PPMS). Read off the figures of'
+        ' the publication (open access, CC BY 4.0), which gives no table: C'
+        f' from {t[0]:g} to 10.74 K from the lower panel of Fig. 3, and C/T^3'
+        f' from 11.93 to {t[-1]:g} K from Fig. 4, multiplied by T^3. The'
+        ' uncertainty of the digitisation is about 1% from Fig. 4 and 0.0002'
+        ' J/(K mol) from Fig. 3 (1% at 6 K, 5% at 3 K). The publication gives'
+        ' no uncertainty of the measurement.', 'heat_capacity',
+        [ { 'temperatures_K' : t, 'cp_J_per_K_mol' : [
+            float( f'{x:.4g}' ) for x in c ] } ],
+        stated_at = ( 'https://link.springer.com/article/10.1134/'
+                      'S1063771024601559' ),
+        internal_note = 'Digitised by a script from the raster images of the'
+        ' figures in the PDF (marker centres, axes from the vector tick marks'
+        ' of the pages), see input/nikitov2024_fig3.csv and'
+        ' input/nikitov2024_fig4.csv of the Y3Al5O12_sg230_YAG material.' )
+    ts, cs, us = sagi()
+    compare.export_literature(
+        'sagi2016_yag', { 'authors' : [ 'S.Sagi', 'S.Hayun' ],
+                          'title' : 'High-temperature heat capacity of'
+                          ' SPS-processed Y3Al5O12 (YAG) and Nd:YAG',
+                          'publication' : 'The Journal of Chemical'
+                          ' Thermodynamics 93 (2016) 123-126', 'year' : 2016,
+                          'doi' : '10.1016/j.jct.2015.09.035' },
+        'Heat capacity Cp per mol of Y3Al5O12 of a sample made by spark'
+        ' plasma sintering (99.995%, purity stated by the supplier) and'
+        ' treated in oxygen, measured by differential scanning calorimetry'
+        ' from 298 to 1600 K, from the ThermoML file of the publication in'
+        ' the ThermoML archive of NIST TRC (https://trc.nist.gov/ThermoML/'
+        '10.1016/j.jct.2015.09.035.json, data set 2): smoothed values of a'
+        ' fit, with the expanded uncertainties evaluated there.',
+        'heat_capacity', [ { 'temperatures_K' : ts, 'cp_J_per_K_mol' : cs,
+                             'cp_err_J_per_K_mol' : us } ],
+        stated_at = 'https://www.nist.gov/open/license' )
+
 def summary():
     for lbl, f in files():
         info = NC.createInfo( f'{f};temp=293.15K' )
@@ -565,6 +793,8 @@ def main():
     plot_vdos( plt )
     plot_msd( plt )
     plot_xs( plt )
+    plot_heat_capacity( plt )
+    heat_capacity_numbers()
     datalib()
     summary()
 

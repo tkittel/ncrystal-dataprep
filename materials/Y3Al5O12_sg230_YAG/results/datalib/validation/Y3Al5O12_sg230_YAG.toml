@@ -1,24 +1,38 @@
 summary = """
-Yttrium aluminium garnet (Y3Al5O12, YAG, cubic), stable up to its melting point at 2213K. The structure is the X-ray refinement of Nakatsuka et al. (1999) of the x=0 member of the series Y3Al(5-x)Ga(x)O12, a=12.0062Aa at 296K. No site is cubic: the anisotropic displacements have the shapes of the PBEsol phonons of phonondb (mp-3050). As in two X-ray refinements of pure YAG at 293K (Dobrzycki et al. 2004), U11 is the smallest component of Y and of Al on 24d. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files.
+Yttrium aluminium garnet (Y3Al5O12, YAG, cubic), stable up to its melting point at 2213K. The structure is the X-ray refinement of Nakatsuka et al. (1999), a=12.0062Aa at 296K. No site is cubic: the anisotropic displacements have the shapes of the PBEsol phonons of phonondb (mp-3050), whose VDOS curves are used as calculated.
 
-The Ueq of the two refinements differ by 33 to 41%. The mean squared displacements at 293K are 14% above and 19% below them for Y, 34% and 1% above them for O, and 20% above the Ueq of Al of the refinement with the larger values (that of the other is below the zero-point motion). The later phonondb calculation gives 0% and -29% (Y), +26% and -5% (O), and +12% (Al). No measured total cross sections of YAG were found.
+Against the heat capacity of a single crystal measured by Nikitov et al. (2024, read off their figures), their harmonic heat capacity agrees below 6K and is 9% too high at 11K, 15% at 20K and 9% at 67K (modes below 20meV too soft). Curves made with OCLIMAX from the 2018 version of phonondb are softer: 65%, 52% and 17% too high, with mean squared displacements at 293K 14% (Y), 7% (Al) and 6% (O) larger. The two X-ray refinements of pure YAG of Dobrzycki et al. (2004) differ by 33 to 41% in Ueq: the curves match the lower for Y, lie between them for O and are 12% above the higher for Al. No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of Y3Al5O12_sg230_YAG.ncmat against the displacements (msd and
-# uij) of Y, Al and O from X-ray diffraction on single crystals.
+# Validation of Y3Al5O12_sg230_YAG.ncmat against the heat capacity of a
+# single crystal (read off figures) and of a sintered sample, and the
+# displacements (msd and uij) of Y, Al and O from X-ray diffraction on
+# single crystals.
 
-[[datafile]]
-file = "Y3Al5O12_sg230_YAG_phonondb.ncmat"
-label = "phonondb (PBEsol)"
-reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-3050, no Born charges) from which the curves of Y3Al5O12_sg230_YAG.ncmat were made. Its mean squared displacements at 293 K are 0.00363 (Y), 0.00343 (Al), 0.00455 (O) Aa^2, against 0.00416, 0.00367, 0.00482 of Y3Al5O12_sg230_YAG.ncmat. Against the Ueq of the refinements of Dobrzycki et al. 2004 (COD 4312142 and 4312143) they are 0% and -29% (Y), +12% (Al), +26% and -5% (O), those of Y3Al5O12_sg230_YAG.ncmat +14% and -19% (Y), +20% (Al), +34% and +1% (O). Al of COD 4312142 is left out (below the zero-point motion)."
-extra = true
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "Heat capacity of a single crystal of pure Y3Al5O12 (grown by the Bridgman method) measured by relaxation calorimetry (PPMS) by Nikitov et al. 2024, read off Figs. 3 (3 to 11 K) and 4 (12 to 67 K) of the publication by a script: no table of these values was found. The uncertainty of the digitisation is about 1% above 12 K and 1 to 5% from 6 down to 3 K, the publication gives no uncertainty of the measurement. Above 67 K the curve of pure YAG is hidden behind those of the other garnets of their Fig. 1. At 298 and 300 K, Cp of sintered YAG measured by DSC by Sagi and Hayun 2016 (expanded uncertainty 1.9%). The harmonic Cv of the data file agrees on average with the measured C from 3 to 6 K (+1%, the points scatter by 9% there). Its Debye temperature for T -> 0 is 726 K (measured about 739 K). It is above the measured C by 9% at 11 K, 15% at 20 K, 14% at 41 K, 9% at 67 K: its modes below about 20 meV are too soft. Curves made with OCLIMAX from the 2018 version of phonondb are softer, above it by 65% at 11 K, 52% at 20 K, 30% at 41 K, 17% at 67 K. At 298 K the Cv of the data file is +1% from the Cp of Sagi and Hayun 2016, within its uncertainty. Towards room temperature Cp exceeds the harmonic Cv by thermal expansion, so the plot stops there."
+xmin = 2
+xmax = 310
+
+[[plot.data]]
+literature = "nikitov2024_yag"
+divide_by = 20
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "sagi2016_yag"
+divide_by = 20
+gamma = [0, 0]
 
 [[plot]]
 kind = "msd"
 title = "displacements of Y"
 cfg = [""]
-comment = "Ueq from the anisotropic displacements of two X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004), whose Ueq differ by 33 to 41% (Y, Al on 16a and O): COD 4312142 0.00365(12) and COD 4312143 0.00514(11) Aa^2 for Y. Y3Al5O12_sg230_YAG.ncmat gives 0.00416 Aa^2 at 293 K (+14% and -19%), phonondb 0.00363 (0% and -29%)."
+comment = "Ueq from the anisotropic displacements of two X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004), whose Ueq differ by 33 to 41% (Y, Al on 16a and O): COD 4312142 0.00365(12) and COD 4312143 0.00514(11) Aa^2 for Y. The data file gives 0.00363 Aa^2 at 293 K (0% and -29%). Curves made with OCLIMAX from the 2018 version of phonondb, which are too soft at low energies (see the heat capacity), give 0.00416 (+14% and -19%)."
 xmin = 5
 xmax = 1000
 
@@ -34,7 +48,7 @@ element = "Y"
 kind = "msd"
 title = "displacements of Al"
 cfg = [""]
-comment = "Ueq from the anisotropic displacements of two X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004), whose Ueq differ by 33 to 41% (Y, Al on 16a and O). The Ueq of Al are averaged over its sites by multiplicity (16a 2, 24d 3): COD 4312143 0.00306(20) Aa^2. COD 4312142 is left out, as its Ueq of Al on 24d, 0.0011(3) Aa^2, is below the zero-point motion of Al in the phonon spectra (0.0018 Aa^2). Y3Al5O12_sg230_YAG.ncmat gives 0.00367 Aa^2 at 293 K (+20%), phonondb 0.00343 (+12%)."
+comment = "Ueq from the anisotropic displacements of two X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004), whose Ueq differ by 33 to 41% (Y, Al on 16a and O). The Ueq of Al are averaged over its sites by multiplicity (16a 2, 24d 3): COD 4312143 0.00306(20) Aa^2. COD 4312142 is left out, as its Ueq of Al on 24d, 0.0011(3) Aa^2, is below the zero-point motion of Al in the phonon spectra (0.0018 Aa^2). The data file gives 0.00343 Aa^2 at 293 K (+12%). Curves made with OCLIMAX from the 2018 version of phonondb, which are too soft at low energies (see the heat capacity), give 0.00367 (+20%)."
 xmin = 5
 xmax = 1000
 
@@ -46,7 +60,7 @@ element = "Al"
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Ueq from the anisotropic displacements of two X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004), whose Ueq differ by 33 to 41% (Y, Al on 16a and O): COD 4312142 0.0036(4) and COD 4312143 0.0048(3) Aa^2 for O. Y3Al5O12_sg230_YAG.ncmat gives 0.00482 Aa^2 at 293 K (+34% and +1%), phonondb 0.00455 (+26% and -5%)."
+comment = "Ueq from the anisotropic displacements of two X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004), whose Ueq differ by 33 to 41% (Y, Al on 16a and O): COD 4312142 0.0036(4) and COD 4312143 0.0048(3) Aa^2 for O. The data file gives 0.00455 Aa^2 at 293 K (+26% and -5%). Curves made with OCLIMAX from the 2018 version of phonondb, which are too soft at low energies (see the heat capacity), give 0.00482 (+34% and +1%)."
 xmin = 5
 xmax = 1000
 
@@ -62,7 +76,7 @@ element = "O"
 kind = "uij"
 title = "anisotropic displacements of Y"
 cfg = [""]
-comment = "X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004). The curves have the shape of the uij of the site in Y3Al5O12_sg230_YAG.ncmat, scaled to the mean squared displacement of its phonon spectrum. By symmetry U33 = U22 and U12 = U13 = 0. At 293 K the curves give U11 0.0030, U22 0.0047, U23 0.0008 Aa^2. COD 4312142 has 0.0031(2), 0.00392(16), 0.0006(3). COD 4312143 has 0.0041(2), 0.00567(15), 0.0010(2)."
+comment = "X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004). The curves have the shape of the uij of the site in Y3Al5O12_sg230_YAG.ncmat, scaled to the mean squared displacement of its phonon spectrum. By symmetry U33 = U22 and U12 = U13 = 0. At 293 K the curves give U11 0.0026, U22 0.0041, U23 0.0007 Aa^2. COD 4312142 has 0.0031(2), 0.00392(16), 0.0006(3). COD 4312143 has 0.0041(2), 0.00567(15), 0.0010(2)."
 xmin = 5
 xmax = 1000
 max_shown = 9
@@ -78,7 +92,7 @@ literature = "dobrzycki2004_yag_cod4312143_uij_y"
 kind = "uij"
 title = "anisotropic displacements of Al"
 cfg = [""]
-comment = "X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004). The curves have the shape of the uij of the site in Y3Al5O12_sg230_YAG.ncmat, scaled to the mean squared displacement of its phonon spectrum. By symmetry U22 = U33 = U11 and U13 = U23 = U12 on 16a (0, 0, 0), and U33 = U22 and no off-diagonal components on 24d (3/8, 0, 1/4). Al on 24d of COD 4312142 is left out (below the zero-point motion). At 293 K the curves give U11 0.0037, U12 -0.0001 Aa^2 on 16a; U11 0.0029, U22 0.0041 Aa^2 on 24d. COD 4312142 has 0.0030(3), 0.0002(6) on 16a. COD 4312143 has 0.0042(2), 0.0000(6) on 16a; 0.0014(6), 0.0028(4) on 24d."
+comment = "X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004). The curves have the shape of the uij of the site in Y3Al5O12_sg230_YAG.ncmat, scaled to the mean squared displacement of its phonon spectrum. By symmetry U22 = U33 = U11 and U13 = U23 = U12 on 16a (0, 0, 0), and U33 = U22 and no off-diagonal components on 24d (3/8, 0, 1/4). Al on 24d of COD 4312142 is left out (below the zero-point motion). At 293 K the curves give U11 0.0034, U12 -0.0001 Aa^2 on 16a; U11 0.0027, U22 0.0038 Aa^2 on 24d. COD 4312142 has 0.0030(3), 0.0002(6) on 16a. COD 4312143 has 0.0042(2), 0.0000(6) on 16a; 0.0014(6), 0.0028(4) on 24d."
 xmin = 5
 xmax = 1000
 max_shown = 10
@@ -94,7 +108,7 @@ literature = "dobrzycki2004_yag_cod4312143_uij_al"
 kind = "uij"
 title = "anisotropic displacements of O, diagonal"
 cfg = [""]
-comment = "X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004). The curves have the shape of the uij of the site in Y3Al5O12_sg230_YAG.ncmat, scaled to the mean squared displacement of its phonon spectrum. The values are at the position (0.2818, 0.1002, 0.1989) of O, the one nearest to that of the refinements. At 293 K the curves give U11 0.0047, U22 0.0041, U33 0.0057 Aa^2. COD 4312142 has 0.0035(8), 0.0046(8), 0.0029(7). COD 4312143 has 0.0047(7), 0.0041(7), 0.0057(7)."
+comment = "X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004). The curves have the shape of the uij of the site in Y3Al5O12_sg230_YAG.ncmat, scaled to the mean squared displacement of its phonon spectrum. The values are at the position (0.2818, 0.1002, 0.1989) of O, the one nearest to that of the refinements. At 293 K the curves give U11 0.0044, U22 0.0038, U33 0.0054 Aa^2. COD 4312142 has 0.0035(8), 0.0046(8), 0.0029(7). COD 4312143 has 0.0047(7), 0.0041(7), 0.0057(7)."
 xmin = 5
 xmax = 1000
 max_shown = 9

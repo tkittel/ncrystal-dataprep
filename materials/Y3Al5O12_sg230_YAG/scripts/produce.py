@@ -24,11 +24,12 @@
 
 
 # Writes Y3Al5O12_sg230_YAG.ncmat: structure of Nakatsuka et al. (1999, COD
-# 2003066) with its representative positions, VDOS curves of the earlier
-# file, and shapes of the displacements (uij) from phonondb
-# (scripts/phonons.py). Also output/Y3Al5O12_sg230_YAG_phonondb.ncmat with
-# the VDOS curves of the later phonondb entry instead, a candidate shown on
-# the validation page.
+# 2003066) with its representative positions, VDOS curves of the file of
+# NCrystal 4.4.6, and shapes of the displacements (uij) from phonondb
+# (scripts/phonons.py). Also output/Y3Al5O12_sg230_YAG.ncmat, the proposed
+# data file, with the VDOS curves of the later phonondb entry instead,
+# which agree better with the heat capacity measured by Nikitov et al.
+# (2024, read off their figures).
 
 import json
 
@@ -38,9 +39,16 @@ from phonons import a, sites
 from ncdataprep import matutils, phonons
 
 fn = 'Y3Al5O12_sg230_YAG.ncmat'
-fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 
-header = """
+# The measured heat capacity:
+cp_ref = """\
+Nikitov, S. A. et al., "Heat capacity and features of the phonon
+      spectrum of single crystals of solid solutions of yttrium-lutetium
+      aluminum garnets", Acoustical Physics 70 (2024) 259,
+      https://doi.org/10.1134/S1063771024601559 (values read off its
+      Figs. 3 and 4)"""
+
+header = f"""
 Yttrium aluminium garnet (Y3Al5O12, YAG, cubic, SG-230 / Ia-3d)
 
 Under usual conditions this phase exists from 0 to 2213K.
@@ -65,6 +73,8 @@ This crystal structure is also compatible with structure obtained from:
 
 The VDOS curves were calculated using Phonopy[1] input files from[2] and
 OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+They are too soft at low energies: their harmonic heat capacity is above
+the measured one [4] by 65% at 11K, 52% at 20K, 30% at 41K and 17% at 67K.
 
 References:
  [1]: "First principles phonon calculations in materials science",
@@ -77,6 +87,7 @@ References:
       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
       Chemical Theory and Computation 16 (2020) 5212,
       https://doi.org/10.1021/acs.jctc.0c00569
+ [4]: {cp_ref}
 
 The shapes of the anisotropic displacements (uij) were calculated with
 Phonopy for 293K, from the PBEsol phonon calculation of mp-3050 in the
@@ -84,21 +95,35 @@ later version of phonondb [2]. Only the shapes are used, the magnitudes of
 the displacements follow from the VDOS curves.
 """
 
-# The VDOS paragraph of the variant with the curves of phonondb (replacing
-# that of the header and the reference to OCLIMAX):
-vdos_phonondb = """
+# The VDOS paragraph of the proposed file, with the curves of phonondb
+# (replacing that of the header and the references to phonondb and
+# OCLIMAX):
+vdos_phonondb = f"""
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-calculation of mp-3050 (without Born charges) in the later version of
-phonondb [2], made at its relaxed cell.
+calculation of mp-3050 (without Born charges) in phonondb [2], made at its
+relaxed cell. Their harmonic heat capacity agrees on average with the
+measured one [3] below 6K, and is above it by 9% at 11K, 15% at 20K, 14%
+at 41K and 9% at 67K (modes below about 20meV too soft).
+
+References:
+ [1]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
+ [2]: phonondb of A. Togo, Y3Al5O12 (mp-3050):
+    https://mdr.nims.go.jp/datasets/f100a92e-74a1-4050-95b9-974bef0ac861
+ [3]: {cp_ref}
 """
 
 def phonondb_header():
     start = header.index( 'The VDOS curves were calculated' )
-    refs = header.index( 'References:' )
-    oclimax = header.index( ' [3]:' )
-    end = header.index( '\n\n', oclimax )
-    return ( header[:start] + vdos_phonondb.lstrip( '\n' ) + '\n'
-             + header[refs:oclimax].rstrip( '\n' ) + header[end:] )
+    end = header.index( '\n\n', header.index( ' [4]:' ) )
+    uij_old = ( 'mp-3050 in the\nlater version of phonondb [2]. Only the'
+                ' shapes are used, the magnitudes of\nthe displacements' )
+    uij_new = ( 'mp-3050 in\nphonondb [2]. Only the shapes are used, the'
+                ' magnitudes of the\ndisplacements' )
+    assert uij_old in header
+    return ( header[:start] + vdos_phonondb.strip( '\n' )
+             + header[end:].replace( uij_old, uij_new ) )
 
 def uij( site ):
     return [ float( f'{u:.4g}' ) if abs( u ) > 1e-8 else 0.0
@@ -133,7 +158,7 @@ def main():
     for el in ( 'Y', 'Al', 'O' ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
             curves, keys.index( el ) + 1 ) )
-    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
+    matutils.write_ncmat( comp, fn, where = 'output' )
 
 if __name__ == '__main__':
     main()

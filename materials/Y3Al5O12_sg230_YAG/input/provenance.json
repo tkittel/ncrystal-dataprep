@@ -46,6 +46,24 @@
   "terms": "CC-BY-4.0",
   "url": "https://www.materialsproject.org/materials/mp-3050"
  },
+ "nikitov2024_fig3.csv": {
+  "doi": "10.1134/S1063771024601559",
+  "licence_stated_at": "https://link.springer.com/article/10.1134/S1063771024601559",
+  "note": "points digitised from the lower panel of Fig. 3 (raster image of the open access PDF, CC BY 4.0) by a script, not by eye, see the header of the file",
+  "origin": "S. A. Nikitov, A. V. Taranov, E. N. Khazanov, E. V. Charnaya, M. V. Likholetova and E. V. Shevchenko, Acoust. Phys. 70 (2024) 259",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1134/S1063771024601559"
+ },
+ "nikitov2024_fig4.csv": {
+  "doi": "10.1134/S1063771024601559",
+  "licence_stated_at": "https://link.springer.com/article/10.1134/S1063771024601559",
+  "note": "points digitised from Fig. 4 (raster image of the open access PDF, CC BY 4.0) by a script, not by eye, see the header of the file",
+  "origin": "S. A. Nikitov, A. V. Taranov, E. N. Khazanov, E. V. Charnaya, M. V. Likholetova and E. V. Shevchenko, Acoust. Phys. 70 (2024) 259",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1134/S1063771024601559"
+ },
  "phonondb_mp-3050_phonopy_params.yaml.xz": {
   "licence_stated_at": "https://mdr.nims.go.jp/datasets/f100a92e-74a1-4050-95b9-974bef0ac861",
   "note": "uij used",
@@ -53,5 +71,14 @@
   "retrieved": "2026-12-13",
   "terms": "CC-BY-4.0",
   "url": "https://mdr.nims.go.jp/datasets/f100a92e-74a1-4050-95b9-974bef0ac861"
+ },
+ "sagi2016_thermoml.json": {
+  "doi": "10.1016/j.jct.2015.09.035",
+  "licence_stated_at": "https://www.nist.gov/open/license",
+  "note": "Sagi and Hayun, J. Chem. Thermodyn. 93 (2016) 123: Cp of spark plasma sintered Y3Al5O12 (99.995%, as stated by the supplier) by DSC, 298 to 1600 K, smoothed values of a fit, data sets 1 and 2 of the two samples listed (purification \"high temperature treatment\" and \"treated with oxygen\"), with expanded uncertainties evaluated by NIST TRC. Listed at https://trc.nist.gov/ThermoML/10.1016/j.jct.2015.09.035.html, which gives the licence https://www.nist.gov/open/license: works of NIST employees are not subject to copyright in the US, and elsewhere NIST grants the right to publish and distribute them, with acknowledgement of NIST as the source.",
+  "origin": "ThermoML archive of NIST TRC",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://trc.nist.gov/ThermoML/10.1016/j.jct.2015.09.035.json"
  }
 }

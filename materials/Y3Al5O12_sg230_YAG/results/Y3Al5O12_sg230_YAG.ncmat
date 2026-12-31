@@ -24,6 +24,8 @@ NCMAT v8
 #
 # The VDOS curves were calculated using Phonopy[1] input files from[2] and
 # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+# They are too soft at low energies: their harmonic heat capacity is above
+# the measured one [4] by 65% at 11K, 52% at 20K, 30% at 41K and 17% at 67K.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
@@ -36,6 +38,11 @@ NCMAT v8
 #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 #       Chemical Theory and Computation 16 (2020) 5212,
 #       https://doi.org/10.1021/acs.jctc.0c00569
+#  [4]: Nikitov, S. A. et al., "Heat capacity and features of the phonon
+#       spectrum of single crystals of solid solutions of yttrium-lutetium
+#       aluminum garnets", Acoustical Physics 70 (2024) 259,
+#       https://doi.org/10.1134/S1063771024601559 (values read off its
+#       Figs. 3 and 4)
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
 # Phonopy for 293K, from the PBEsol phonon calculation of mp-3050 in the

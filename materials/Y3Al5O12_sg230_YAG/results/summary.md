@@ -1,15 +1,15 @@
 Yttrium aluminium garnet (Y3Al5O12, YAG, cubic), stable up to its melting
 point at 2213K. The structure is the X-ray refinement of Nakatsuka et al.
-(1999) of the x=0 member of the series Y3Al(5-x)Ga(x)O12, a=12.0062Aa at
-296K. No site is cubic: the anisotropic displacements have the shapes of
-the PBEsol phonons of phonondb (mp-3050). As in two X-ray refinements of
-pure YAG at 293K (Dobrzycki et al. 2004), U11 is the smallest component of
-Y and of Al on 24d. The VDOS curves were calculated by K. Ramic with
-OCLIMAX from phonondb input files.
+(1999), a=12.0062Aa at 296K. No site is cubic: the anisotropic
+displacements have the shapes of the PBEsol phonons of phonondb (mp-3050),
+whose VDOS curves are used as calculated.
 
-The Ueq of the two refinements differ by 33 to 41%. The mean squared
-displacements at 293K are 14% above and 19% below them for Y, 34% and 1%
-above them for O, and 20% above the Ueq of Al of the refinement with the
-larger values (that of the other is below the zero-point motion). The later
-phonondb calculation gives 0% and -29% (Y), +26% and -5% (O), and +12%
-(Al). No measured total cross sections of YAG were found.
+Against the heat capacity of a single crystal measured by Nikitov et al.
+(2024, read off their figures), their harmonic heat capacity agrees below
+6K and is 9% too high at 11K, 15% at 20K and 9% at 67K (modes below 20meV
+too soft). Curves made with OCLIMAX from the 2018 version of phonondb are
+softer: 65%, 52% and 17% too high, with mean squared displacements at 293K
+14% (Y), 7% (Al) and 6% (O) larger. The two X-ray refinements of pure YAG
+of Dobrzycki et al. (2004) differ by 33 to 41% in Ueq: the curves match the
+lower for Y, lie between them for O and are 12% above the higher for Al.
+No measured total cross sections were found.

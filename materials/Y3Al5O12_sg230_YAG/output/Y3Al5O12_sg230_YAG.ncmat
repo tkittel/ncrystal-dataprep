@@ -23,21 +23,27 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-3050
 #
 # The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-# calculation of mp-3050 (without Born charges) in the later version of
-# phonondb [2], made at its relaxed cell.
+# calculation of mp-3050 (without Born charges) in phonondb [2], made at its
+# relaxed cell. Their harmonic heat capacity agrees on average with the
+# measured one [3] below 6K, and is above it by 9% at 11K, 15% at 20K, 14%
+# at 41K and 9% at 67K (modes below about 20meV too soft).
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
-#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
-#  [2]: Kyoto University database of phonon calculations (phonondb), files
-#       for Y3Al5O12 (mp-3050) of its version of 2018-04-17. A later version
-#       is at:
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: phonondb of A. Togo, Y3Al5O12 (mp-3050):
 #     https://mdr.nims.go.jp/datasets/f100a92e-74a1-4050-95b9-974bef0ac861
+#  [3]: Nikitov, S. A. et al., "Heat capacity and features of the phonon
+#       spectrum of single crystals of solid solutions of yttrium-lutetium
+#       aluminum garnets", Acoustical Physics 70 (2024) 259,
+#       https://doi.org/10.1134/S1063771024601559 (values read off its
+#       Figs. 3 and 4)
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
-# Phonopy for 293K, from the PBEsol phonon calculation of mp-3050 in the
-# later version of phonondb [2]. Only the shapes are used, the magnitudes of
-# the displacements follow from the VDOS curves.
+# Phonopy for 293K, from the PBEsol phonon calculation of mp-3050 in
+# phonondb [2]. Only the shapes are used, the magnitudes of the
+# displacements follow from the VDOS curves.
 #
 @CELL
   cubic 12.0062

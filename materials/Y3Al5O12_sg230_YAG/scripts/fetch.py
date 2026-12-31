@@ -24,11 +24,33 @@
 
 
 # Fetches the input files: the data file as it was, CIF files of the
-# structures compared (with measured displacements), and the phonons of
-# phonondb (the Materials Project has none for mp-3050). NIST-JANAF has no
+# structures compared (with measured displacements), the phonons of
+# phonondb (the Materials Project has none for mp-3050), and the heat
+# capacity of Sagi and Hayun 2016 (298 to 1600 K, ThermoML). Also the
+# provenance of the heat capacities digitised once from the figures of
+# Nikitov et al. 2024 (see the headers of the files). NIST-JANAF has no
 # table of Y3Al5O12, and EXFOR no measurements of it (see README.md).
 
 from ncdataprep import fetch
+
+def digitised( p ):
+    # Points digitised once from figures (see the headers of the files).
+    for fn, fig in ( ( 'nikitov2024_fig3.csv', 'the lower panel of Fig. 3' ),
+                     ( 'nikitov2024_fig4.csv', 'Fig. 4' ) ):
+        f = p.add( fn, origin = ( 'S. A. Nikitov, A. V. Taranov, E. N.'
+                                  ' Khazanov, E. V. Charnaya, M. V.'
+                                  ' Likholetova and E. V. Shevchenko,'
+                                  ' Acoust. Phys. 70 (2024) 259' ),
+                   url = 'https://doi.org/10.1134/S1063771024601559',
+                   doi = '10.1134/S1063771024601559',
+                   terms = 'publication-values',
+                   licence_stated_at = ( 'https://link.springer.com/article/'
+                                         '10.1134/S1063771024601559' ),
+                   retrieved = '2026-12-31', note = (
+                       f'points digitised from {fig} (raster image of the'
+                       ' open access PDF, CC BY 4.0) by a script, not by'
+                       ' eye, see the header of the file' ) )
+        assert f.exists(), f
 
 def main():
     p = fetch.Provenance()
@@ -42,6 +64,15 @@ def main():
     fetch.mp_cif( p, 3050, note = 'DFT' )
     fetch.phonondb( p, 3050, 'f100a92e-74a1-4050-95b9-974bef0ac861',
                     note = 'uij used' )
+    fetch.thermoml( p, '10.1016/j.jct.2015.09.035', 'sagi2016_thermoml.json',
+                    'Sagi and Hayun, J. Chem. Thermodyn. 93 (2016) 123:'
+                    ' Cp of spark plasma sintered Y3Al5O12 (99.995%, as'
+                    ' stated by the supplier) by DSC, 298 to 1600 K,'
+                    ' smoothed values of a fit, data sets 1 and 2 of the two'
+                    ' samples listed (purification "high temperature'
+                    ' treatment" and "treated with oxygen"), with expanded'
+                    ' uncertainties evaluated by NIST TRC.' )
+    digitised( p )
     p.write()
 
 if __name__ == '__main__':
