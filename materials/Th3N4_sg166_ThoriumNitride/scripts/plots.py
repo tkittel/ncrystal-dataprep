@@ -97,8 +97,9 @@ def rand_temperatures():
 def cp_minus_cv( T ):
     # Estimate of Cp - Cv = T V beta^2 K (J/(K mol Th3N4)), see the README:
     # volume expansion near room temperature from the lattice parameters of
-    # Benz and Balog 1971 (Table 6 of Peterson 1973), the molar volume of the
-    # data file and the bulk modulus (Reuss) of the elastic tensor of mp-467.
+    # Benz and Balog 1971 (Table 6 of Peterson and Curtis 1973), the molar
+    # volume of the data file and the bulk modulus (Reuss) of the elastic
+    # tensor of mp-467.
     b = measured()['benz_balog1971']
     dt = b['t_C'][1] - b['t_C'][0]
     beta = ( 2 * ( b['a_AA'][1] / b['a_AA'][0] - 1 )
@@ -479,7 +480,8 @@ def validation():
         f' {signed( n[lp]["cv_rand"][:3] )} from that of Rand at 298.15, 400'
         ' and 500 K. Thermal expansion (estimated with the expansion of the'
         ' lattice measured by Benz and Balog (1971), as given by Peterson'
-        ' (1973), and the bulk modulus of the Materials Project) makes Cp'
+        ' and Curtis (1973), and the bulk modulus of the Materials Project)'
+        ' makes Cp'
         f' larger than Cv by about {dcp[0]:.1f}, {dcp[1]:.1f} and'
         f' {dcp[2]:.1f} J/(K mol Th3N4) at 298.15, {To[0]:g} and'
         f' {To[-1]:g} K, much less than the difference from the measurements'
@@ -585,7 +587,7 @@ def datalib():
         calculated = True )
     oref = ref( [ 'F.Ono', 'M.Kanno', 'T.Mukaibo' ], 'Heat capacity of'
                 ' thorium nitrides from 450 to 850 K', 'Journal of Nuclear'
-                ' Science and Technology 10 (1973) 391-396', 1973,
+                ' Science and Technology 10 (1973) 391-395', 1973,
                 '10.1080/18811248.1973.9733036' )
     sample = ( ' The sample was Th3N3.93 with less than 2% ThO2. Values'
                ' converted from cal with 1 cal = 4.184 J.' )

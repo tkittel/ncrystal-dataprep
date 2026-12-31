@@ -111,7 +111,7 @@ proposed file):
 - R. P. Lowndes and D. H. Martin 1969, Tables 2, 3 and 6: eps0, TO
   frequency and eps_inf of KBr at 2 and 290K
   (`input/lowndes1969_kbr.csv`).
-- J. D. Shepard, J. G. Mullen and G. Schupp 1998: Debye-Waller factors of
+- C. K. Shepard, J. G. Mullen and G. Schupp 1998: Debye-Waller factors of
   KBr (Moessbauer gamma-ray diffraction) from 90 to 900K. Only Debye
   temperatures of fits are given (KBr 197(5) K along h00, 224(10) K along
   hhh, with anharmonic terms, equal for K and Br), model dependent, not
@@ -442,7 +442,7 @@ script takes under a minute on one core.
   https://doi.org/10.1107/S0365110X66000252
 - M. Atoji, Acta Cryst. A28, 663 (1972),
   https://doi.org/10.1107/S056773947200169X
-- J. D. Shepard, J. G. Mullen and G. Schupp, Phys. Rev. B 57, 889 (1998),
+- C. K. Shepard, J. G. Mullen and G. Schupp, Phys. Rev. B 57, 889 (1998),
   https://doi.org/10.1103/PhysRevB.57.889
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998),
   https://doi.org/10.18434/T42S31

@@ -114,7 +114,7 @@ Publications used:
   https://doi.org/10.1063/1.1673594: cold neutron time-of-flight spectra
   of SrH2 at room temperature, peaks at 70.7, 90.6 and 109meV (resolution
   10 to 20%, too coarse to judge the curves).
-- C. E. Peterson, R. P. Colburn 1966 (above): phase range.
+- D. T. Peterson, R. P. Colburn 1966 (above): phase range.
 - N. E. Brese, M. O'Keeffe, R. B. Von Dreele, J. Solid State Chem. 88, 571
   (1990), https://doi.org/10.1016/0022-4596(90)90255-V: SrD2 by
   time-of-flight neutron powder diffraction (HIPD, LANSCE) of a mixture

@@ -173,8 +173,7 @@ them.
   nu5alpha and nu6alpha reversed, which the erratum corrects (the table is
   right). The second representation of nu9alpha (LaCl3 only) is hard to
   read.
-- Read and not used: Richman, Satten and Wong 1964 (J. Chem. Phys. 40,
-  1484), Khodyuk et al. 2013 (scintillation).
+- Read and not used: Khodyuk et al. 2013 (scintillation).
 - Not found: heat capacity of LaBr3 below 298 K, inelastic neutron or
   X-ray spectra, elastic constants or sound velocities measured on
   LaBr3, neutron diffraction of LaBr3.

@@ -113,7 +113,7 @@ the same entry is in the NIMS Materials Data Repository. The melting point
   transmission of thin films (Table 3) and eps_inf (Table 6) of NaBr at 2
   and 290 K, in `input/lowndes1969_nabr.csv`. Their eps_inf at 290 K is
   from refractive indices of the literature, that at 2 K derived from it.
-- K. Shen et al., Phys. Rev. Lett. 125 (2020) 085504: inelastic neutron
+- Y. Shen et al., Phys. Rev. Lett. 125 (2020) 085504: inelastic neutron
   scattering on NaBr from 10 to 300 K. Dispersion in figures only. Their
   Table I gives LO frequencies falling by about 5 to 8% from 10 to 300 K,
   used here only to say that the room temperature phonons are softer.
@@ -320,7 +320,7 @@ header update, and the paper of Gardner and Taylor 1964.
   (1998) 253, https://doi.org/10.1107/S0108767397017388
 - R. P. Lowndes and D. H. Martin, Proc. R. Soc. Lond. A 308 (1969) 473,
   https://doi.org/10.1098/rspa.1969.0021
-- K. Shen et al., Phys. Rev. Lett. 125 (2020) 085504,
+- Y. Shen et al., Phys. Rev. Lett. 125 (2020) 085504,
   https://doi.org/10.1103/PhysRevLett.125.085504
 - Y. Q. Cheng and A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16 (2020)
   5212, https://doi.org/10.1021/acs.jctc.0c00569

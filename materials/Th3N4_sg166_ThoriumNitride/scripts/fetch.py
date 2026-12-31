@@ -103,8 +103,9 @@ values = {
     'benz_balog1971' : {
         'source' : ( 'R. Benz and G. Balog (1971), hexagonal lattice '
                      'parameters of Th3N4 at 25 and 760 C (in vacuum), as '
-                     'given by A. C. Peterson, ORNL-4743 (1973), Table 6 '
-                     '(OSTI 4405583), from an independent transcription' ),
+                     'given by S. Peterson and C. E. Curtis, ORNL-4503 '
+                     'Vol. II (1973), Table 6 (OSTI 4405583), from an '
+                     'independent transcription' ),
         'url' : 'https://www.osti.gov/biblio/4405583',
         't_C' : [ 25, 760 ], 'a_AA' : [ 3.874, 3.891 ],
         'c_AA' : [ 27.392, 27.55 ] },

@@ -156,10 +156,11 @@ Publications used (open access unless said otherwise):
   estimated). The text notes low temperature heat capacity measurements
   of Th3N4, which were not identified (requested, see `open.json`). So the
   provenance of 182.8 is unclear.
-- Peterson 1973 (ORNL-4743, OSTI 4405583, open): compilation, Table 6 with
-  the lattice parameters of Benz and Balog (1971) up to 1905 C, used for
-  the thermal expansion. Also the old drop calorimetry of Sato (1939),
-  on a sample with 21.87% ThO2 (Ono et al.), not used.
+- Peterson and Curtis 1973 (ORNL-4503 Vol. II, revised, OSTI 4405583,
+  open): compilation, Table 6 with the lattice parameters of Benz and
+  Balog (1971) up to 1905 C, used for the thermal expansion. Also the old
+  drop calorimetry of Sato (1939), on a sample with 21.87% ThO2 (Ono et
+  al.), not used.
 
 Searched without result: phonon dispersion, inelastic neutron scattering,
 Raman, infrared and elastic constants of Th3N4 (only DFT studies were
@@ -310,12 +311,13 @@ curves as an extra data file.
 - H. Tagawa, J. At. Energy Soc. Japan 12 (1970) 658-665,
   https://doi.org/10.3327/jaesj.12.658
 - F. Ono, M. Kanno and T. Mukaibo, J. Nucl. Sci. Technol. 10 (1973)
-  391-396, https://doi.org/10.1080/18811248.1973.9733036
+  391-395, https://doi.org/10.1080/18811248.1973.9733036
 - M. H. Rand, Atomic Energy Review, Special Issue 5 (IAEA, Vienna, 1975)
 - R. J. M. Konings, L. R. Morss and J. Fuger, in "The Chemistry of the
   Actinide and Transactinide Elements" (Springer, 2010), chapter 19,
   https://doi.org/10.1007/978-94-007-0211-0_19
-- A. C. Peterson, ORNL-4743 (1973), https://www.osti.gov/biblio/4405583
+- S. Peterson and C. E. Curtis, ORNL-4503 Vol. II, revised (1973),
+  https://www.osti.gov/biblio/4405583
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - Y. Q. Cheng and A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16 (2020)
