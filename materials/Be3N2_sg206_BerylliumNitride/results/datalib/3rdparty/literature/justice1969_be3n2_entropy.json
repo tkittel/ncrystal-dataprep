@@ -1,0 +1,19 @@
+{
+ "id": "justice1969_be3n2_entropy",
+ "reference": {
+  "authors": ["B.H.Justice"],
+  "title": "Heat capacities and thermodynamic properties of alpha-beryllium nitride from 25 to 310 K",
+  "publication": "Journal of Chemical and Engineering Data 14 (1969) 384-386",
+  "year": 1969,
+  "doi": "10.1021/je60042a033"
+ },
+ "origin": "Entropy of alpha-Be3N2 per mol of Be3N2 (1 cal = 4.1840 J), by adiabatic calorimetry of a sample of 96.7% Be3N2, 2.7% BeO, 0.2% Be, 0.1% C and 0.3% Fe, corrected for these impurities. Scatter within 0.5% above 100 K, rising to 20% at 25 K, as stated. Smoothed values of Table II from 30 to 310 K (with a Debye T^3 law below 25 K), S(298.15 K) = 8.17(10) cal/(K mol).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 273.15, 280.0, 290.0, 298.15, 300.0, 310.0],
+   "s_J_per_K_mol": [0.02092, 0.04184, 0.075312, 0.12133600000000001, 0.179912, 0.33472, 0.560656, 0.874456, 1.29704, 1.8451440000000001, 2.522952, 3.3388320000000005, 4.292784, 5.384808, 6.598168, 7.937048000000001, 9.393080000000001, 10.949528, 12.598024, 14.334384000000002, 16.15024, 18.028856, 19.970232, 21.961816, 23.995240000000003, 26.062136000000002, 28.162504000000002, 28.82776, 30.283792000000002, 32.426, 34.18328, 34.580760000000005, 36.748072]
+  }
+ ]
+}

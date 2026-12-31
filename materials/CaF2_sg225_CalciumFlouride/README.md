@@ -18,7 +18,9 @@ header alone (`output/CaF2_sg225_CalciumFlouride_oclimax.ncmat`).
   a header following docs/ncmat_style.md. Against the measured heat
   capacity they are +3% below 6K, +9% at 20K, +21% at 30K and +5% at 95K,
   where the curves of NCrystal 4.4.6 are +36%, +35%, +40% and +7%. Their
-  displacements at 293K are 10% (Ca) and 5% (F) smaller. The force
+  displacements at 293K are 10% (Ca) and 5% (F) smaller, 2.2% and 4.4%
+  above the temperature factors that Cooper and Rouse (1971) calculated
+  from the measured phonons (NCrystal 4.4.6: 13.8% and 10.3%). The force
   constants of the Materials Project (mp-2741, pheasy, with its Born
   charges) give nearly the same curves
   (`output/CaF2_sg225_CalciumFlouride_mp.ncmat`), with a heat capacity +7%
@@ -90,7 +92,24 @@ Triage (`triage.json`) and this review:
   et al., Chem. Sci. 12 (2021) 1675, doi 10.1039/D0SC05526C (COD 1559793,
   100K: Ca 0.00334(4), F 0.00505(6) Aa^2). Schreyer et al., J. Appl.
   Cryst. 47 (2014) 659, doi 10.1107/S1600576714003379 (COD 2300449, 298K:
-  Ca 0.00629(25), F 0.00783(5) Aa^2).
+  Ca 0.00629(25), F 0.00783(5) Aa^2). M. J. Cooper and K. D. Rouse, Acta
+  Cryst. A27 (1971) 622, doi 10.1107/S0567739471001360 (not open, Table 12
+  transcribed, input/cooper1971_table12.csv): integrated Bragg intensities
+  of a CaF2 single crystal (cylinder, 1.5 mm radius) at room temperature
+  at three wavelengths, corrected for extinction (severe) and thermal
+  diffuse scattering. For CaF2 the harmonic parameters correlated with the
+  extinction, so they were not refined but held at values calculated from
+  the temperature factors of Elcombe and Pryor (1970), which come from
+  their phonon frequency measurements (p. 627): B(Ca) 0.507 and B(F)
+  0.697 Aa^2, no standard deviations, msd 0.00642 and 0.00883 Aa^2. Only
+  the third order term of the F potential was refined (beta_F =
+  -5.66(1.16)e-12 erg/Aa^3), which does not change the msd to first order.
+  With their harmonic parameters alpha (Table 12) B = 8 pi^2 kT/alpha
+  gives T = 293.0 K (Ca) and 292.8 K (F), so the values are taken at
+  293 K. These values are not a diffraction measurement of the msd, but a
+  harmonic msd of a model fitted to measured phonons, and they gave
+  discrepancy indices of 3.9 to 6.3% against the corrected intensities
+  (their Table 11).
 - Phonons measured: K. Schmalzl, D. Strauch and H. Schober, Phys. Rev. B
   68 (2003) 144301, doi 10.1103/PhysRevB.68.144301: zone centre energies
   at 300K (Table III: TO 32.28, Raman 39.6, LO 58.65 meV), and the
@@ -112,11 +131,9 @@ Triage (`triage.json`) and this review:
   1988, Abfalterer) and Koester 22217008 (Ca at 1970 eV from CaF2, a free
   atom value). No measured phonon spectrum (VDOS) of CaF2 was found in
   Crossref searches. Not read: Elcombe and Pryor, J. Phys. C 3 (1970)
-  492 (dispersion), Iizumi, J. Phys. Soc. Jpn. 35 (1973) 204 and Strock
-  and Batterman, Phys. Rev. B 5 (1972) 2337 (anharmonic displacements),
-  M. J. Cooper and K. D. Rouse, "A neutron diffraction study of SrF2
-  and CaF2", Acta Crystallographica A27 (1971) 622-628, doi
-  10.1107/S0567739471001360 (requested, see Open issues).
+  492 (dispersion and the temperature factors used by Cooper and Rouse),
+  Iizumi, J. Phys. Soc. Jpn. 35 (1973) 204 and Strock and Batterman, Phys.
+  Rev. B 5 (1972) 2337 (anharmonic displacements).
 
 ## Structure
 
@@ -229,6 +246,7 @@ Displacements against diffraction:
 | Cheetham 1971, neutron powder, RT (Ca 0.00722, F 0.01026) | +1.2%, -9.1%, -8.8% | -5.1%, -10.1%, -10.8% |
 | Kleemiss 2021, X-ray single crystal, 100K (0.00334, 0.00505) | -2.7%, -10.5%, -10.3% | -4.5%, -8.1%, -8.6% |
 | Schreyer 2014, X-ray powder, 298K (0.00629, 0.00783) | +18.0%, +5.9%, +6.3% | +26.1%, +19.4%, +18.5% |
+| Cooper 1971, from the measured phonons of Elcombe and Pryor 1970, 293K (0.00642, 0.00883) | +13.8%, +2.2%, +2.6% | +10.3%, +4.4%, +3.6% |
 
 The diffraction values disagree: at room temperature the X-ray powder
 values are 13% (Ca) and 24% (F) below the neutron ones. Two of three
@@ -237,11 +255,19 @@ larger msd to the spurious low-energy phonons that also make their heat
 capacity 36% too high below 30K. The heat capacity, which like the msd
 depends most on the lowest phonon energies, shows the proposed phonons
 to be too soft (as do most sound velocities at 4.2K and the TO mode), so
-their harmonic msd should be too large, not 9 to 10% too small. The
-neutron and 100K X-ray values may hold
-other contributions (static disorder, anharmonicity, systematic errors of
-the refinements). A single crystal study with extinction and thermal
-diffuse scattering corrections (Cooper and Rouse 1971) is requested.
+their harmonic msd should be a little too large, not 9 to 10% too small.
+The single crystal study of Cooper and Rouse could not settle it by
+diffraction: extinction was severe and correlated with the harmonic
+parameters, which they held at the values of a lattice dynamical model
+fitted to the measured phonons (Elcombe and Pryor 1970). Those values,
+the harmonic msd of the measured phonons, lie between the X-ray powder
+and the neutron powder values, and the proposed curves are 2.2% (Ca) and
+4.4% (F) above them, as expected for phonons a few per cent too soft,
+the Materials Project 2.6% and 3.6%, the curves of NCrystal 4.4.6 13.8%
+and 10.3%. So the measured phonons agree with the heat capacity on the
+choice. The neutron powder and 100K X-ray values may hold other
+contributions (static disorder, anharmonicity, systematic errors of the
+refinements, no correction for thermal diffuse scattering).
 
 Total cross sections of the file of NCrystal 4.4.6 and the proposed file
 at 293.15 and 20K:
@@ -277,7 +303,8 @@ file and never the curves of NCrystal 4.4.6):
   the Materials Project and NCrystal 4.4.6 (0.9% at 150K).
 - entropy: Todd at 298.16K and NIST-JANAF (calculated) from 100 to 1400K.
 - msd of Ca and F: Cheetham et al. (B, neutron powder), Kleemiss et al.
-  (100K) and Schreyer et al. (298K).
+  (100K) and Schreyer et al. (298K), and the B of Cooper and Rouse (from
+  the measured phonons of Elcombe and Pryor, shown as calculated).
 - phonon dispersion: energies at the zone centre (Table III) and at X
   (fits beside Figs. 3 and 4) of Schmalzl et al., sound velocities of
   Huffman and Norwood (4.2K, 300K on request), and the branches of
@@ -296,10 +323,13 @@ No total cross section plot (no measured data, see Sources).
   changelog)? Question in `open.json`.
 - The phonondb curves are still too soft (Cv +5% to +21% from 15 to 50K).
   Question in `open.json`.
-- Measured displacements disagree with each other: Cooper and Rouse 1971
-  requested (`open.json`).
-- Not read: the dispersion of Elcombe and Pryor 1970, the displacements
-  of Iizumi 1973, Strock and Batterman 1972 and Mair et al. 1983.
+- Measured displacements disagree with each other by up to 24%. Cooper
+  and Rouse 1971 did not refine them for CaF2 (extinction): their values
+  are those of Elcombe and Pryor 1970 from measured phonons, which favour
+  the proposed curves.
+- Not read: the dispersion and temperature factors of Elcombe and Pryor
+  1970, the displacements of Iizumi 1973, Strock and Batterman 1972 and
+  Mair et al. 1983.
 - Proposal for `UPSTREAM_ERRORS.md`: the title of COD 9007060 carries the
   suffix "; Sample: P = 0 GPa" (a COD artefact copied into the NCrystal
   header).

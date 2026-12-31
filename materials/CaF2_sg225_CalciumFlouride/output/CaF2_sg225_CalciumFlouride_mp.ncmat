@@ -33,7 +33,9 @@ NCMAT v8
 # single crystal [3] at 10 and 30K, +4% from the one of [4] at 95.04K, and
 # their entropy at 298.15K is +1% from NIST-JANAF. Their mean squared
 # displacements at 293K are Ca 0.0066 and F 0.0091Aa^2, while neutron powder
-# diffraction at room temperature gives 0.0072 and 0.0103Aa^2 [5].
+# diffraction at room temperature gives 0.0072 and 0.0103Aa^2 [5], and the
+# temperature factors used by Cooper and Rouse [6] (from the measured phonons)
+# 0.00642 and 0.00883Aa^2.
 #
 # Both sites are cubic (m-3m and -43m), so their displacements are isotropic
 # (no uij).
@@ -54,6 +56,9 @@ NCMAT v8
 #       structure of calcium fluoride containing excess anions: I. Bragg
 #       scattering", Journal of Physics C 4 (1971) 3107,
 #       https://doi.org/10.1088/0022-3719/4/18/016
+#  [6]: Cooper, M. J. and Rouse, K. D., "A neutron diffraction study of SrF2
+#       and CaF2", Acta Crystallographica A27 (1971) 622,
+#       https://doi.org/10.1107/S0567739471001360
 #
 @CELL
   cubic 5.4631

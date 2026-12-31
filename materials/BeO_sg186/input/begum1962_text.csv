@@ -1,0 +1,16 @@
+# Begum et al., J. Phys. Chem. Solids 23 (1962) 1747, text (pp. 1749-1750)
+# and caption of Fig. 1: total cross section of a sintered BeO brick for
+# filtered cold neutrons (mean wavelength 5.55(15) Aa) from 100 to 1000 K.
+# Temperature independent part (intercept of a straight line fitted to the
+# cross section against T^(7/2)) and its absorption and small angle
+# scattering shares, the Debye temperature of the slope of that line (with
+# their eq. (1)), and the Debye temperatures they compare with.
+quantity,value,error,unit
+intercept,0.221,0.006,barn per molecule
+absorption,0.03,,barn per molecule
+small angle scattering,0.19,,barn per molecule
+small angle scattering estimated directly (at least),0.16,,barn per molecule
+debye temperature of the T^(7/2) slope,1220,15,K
+debye temperature of the heat capacity (their ref. 12),1175,,K
+debye temperature of the multiphonon curve fitting at high T,1100,,K
+mean wavelength,5.55,0.15,Aa

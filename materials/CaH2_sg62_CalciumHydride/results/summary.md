@@ -10,7 +10,7 @@ traced from their figure), the upper band of H vibrations ends at
 137.4meV (measured 138.7meV), while the lower band starts 4.5meV too
 high, at 76.6meV (phonondb: 7.1meV too high). The rise of the
 displacement of Ca from 9 to 298K measured in CaD2 is reproduced within
-5%, about one standard error. The calculated rise for D is 17% below the
-measured one, a sign that the H vibrations soften with temperature. One
-VDOS serves both H sites, whose displacements differ by 28% in CaD2 at
-298K. No measured heat capacity or total cross section of CaH2 is known.
+5%, one standard error. The calculated rise for D is 17% below the
+measured one, though the H bands do not shift from 10 to 295K (Morris et
+al. 2004). One VDOS serves both H sites, whose displacements differ by
+28% in CaD2. No measured heat capacity or total cross section is known.

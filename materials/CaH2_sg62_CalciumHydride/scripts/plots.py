@@ -24,7 +24,8 @@
 
 # Plots for the README: Bragg cross sections of the structures compared,
 # VDOS curves, the H curves against the neutron spectrum of CaH2 at 20K of
-# Colognesi et al. 2007, msd against the measured displacements of CaH2 and
+# Colognesi et al. 2007 (and the band energies of Morris et al. 2004 at
+# 295K, printed), msd against the measured displacements of CaH2 and
 # (with the mass of D for H) of CaD2, and total cross sections. Printed: the
 # comparisons quoted in the README, and checks of the uij. Also the files
 # for ncrystal-datalib, for the proposed file (VDOS from the force constants
@@ -218,6 +219,43 @@ def spectrum():
     ax.legend( frameon = False, fontsize = 6 )
     plots.save( fig, 'spectrum.svg' )
     return res
+
+def morris():
+    # {feature: (low, high)} (meV, None if not given) of the text of Morris
+    # et al. 2004 (CaH2 at 295 and 10K).
+    import csv
+    def num( x ):
+        return float( x ) if x else None
+    return { r['feature'] : ( num( r['low_meV'] ), num( r['high_meV'] ) )
+             for r in csv.DictReader(
+                 line for line in ( inp / 'morris2004_text.csv' ).read_text()
+                 .splitlines() if not line.startswith( '#' ) ) }
+
+def h_bands( f ):
+    # The H curve of data file f (meV): half-height edges and energy of the
+    # largest value of the lower (55 to 105 meV) and upper (105 to 155 meV)
+    # band, and the centroid of the upper band.
+    E, g = compare.full_vdos( f, 'H' )
+    E = 1e3 * E
+    res = {}
+    for key, lo, hi in ( ( 'lower', 55, 105 ), ( 'upper', 105, 155 ) ):
+        s = compare.in_ranges( E, [ ( lo, hi ) ], closed = True )[0]
+        x, y = E[s], g[s]
+        a = np.where( y >= y.max() / 2 )[0]
+        res[key] = ( float( x[a[0]] ), float( x[a[-1]] ),
+                     float( x[np.argmax( y )] ),
+                     float( np.trapezoid( x * y, x ) / np.trapezoid( y, x ) ) )
+    return res
+
+def print_morris():
+    m = morris()
+    print( 'Morris et al. 2004 (295 and 10K): ' + ', '.join(
+        f'{k} {v[0]}-{v[1]}' for k, v in m.items() ) )
+    for key, f in files().items():
+        b = h_bands( f )
+        print( f'  {key}: ' + ', '.join(
+            f'{n} band {v[0]:.1f} to {v[1]:.1f} meV (half height), largest'
+            f' at {v[2]:.1f}, centroid {v[3]:.1f}' for n, v in b.items() ) )
 
 def msd_curve( key, T, deuterated = False ):
     return [ msd( key, t, deuterated ) for t in T ]
@@ -476,6 +514,7 @@ def validation():
            for k in ( 'mp', 'phonondb' ) }
     sc = { k : best_scale( review.old_curves( files()[k] )['H'] )[0]
            for k in ( 'mp', 'phonondb' ) }
+    hb = { k : h_bands( files()[k] ) for k in ( 'mp', 'phonondb' ) }
     d9 = { k : msd( k, 9.0, True ) for k in ( 'mp', 'phonondb' ) }
     d298 = { k : msd( k, 298.0, True ) for k in ( 'mp', 'phonondb' ) }
     rc = { k : d298[k]['Ca'] - d9[k]['Ca'] for k in d9 }
@@ -529,7 +568,16 @@ def validation():
         f'{ed["mp"][1]:.1f} meV and the lower one rises at {ed["mp"][0]:.1f} '
         f'meV, {ed["mp"][0] - m1:.1f} meV above the measurement. The PBEsol '
         f'calculation of phonondb ({vol["phonondb"]:.1f} Aa^3) puts them at '
-        f'{ed["phonondb"][1]:.1f} and {ed["phonondb"][0]:.1f} meV.' )
+        f'{ed["phonondb"][1]:.1f} and {ed["phonondb"][0]:.1f} meV. Not'
+        ' shown: the spectra of Morris et al. 2004 at 295 and 10 K (IN1,'
+        ' figures only), whose text gives the bands at 70 to 100 and 110 to'
+        ' 140 meV at 295 K, the strongest peak of the lower one just below'
+        ' 80 meV, the centre of the upper one at 125 to 130 meV, and no'
+        ' change from 295 to 10 K but sharper peaks. The curve of'
+        f' {fn} has the centroid of its upper band at'
+        f' {hb["mp"]["upper"][3]:.1f} meV, but the largest value of its'
+        f' lower band at {hb["mp"]["lower"][2]:.1f} meV, at the top of the'
+        ' band.' )
     ca_comment = (
         f'Uiso of Ca in CaD2 from neutron powder diffraction of Wu et al. 2007'
         f' at 9 and 298 K, Ueq of Verbraeken et al. 2009 (CaD2, neutron powder'
@@ -679,6 +727,7 @@ def main():
     structures()
     plot_vdos()
     spectrum()
+    print_morris()
     print_msd()
     plot_msd()
     print_thermo()

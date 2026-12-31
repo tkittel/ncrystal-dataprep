@@ -1,3 +1,8 @@
 stdlib = [ "Be3N2_sg206_BerylliumNitride.ncmat" ]
 slow = [ "fetch.py", "phonons.py" ]
 quick = [ "produce.py", "plots.py" ]
+changelog = """Be3N2_sg206_BerylliumNitride.ncmat: uij of all sites added (shapes \
+of phonondb mp-18337), sites written at their CIF positions, phase range \
+corrected to about 1720K (transformation to beta-Be3N2), header updated \
+(references, heat capacity and entropy of the VDOS curves against the \
+calorimetry of Furukawa and Reilly 1970 and of Justice 1969)."""

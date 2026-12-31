@@ -21,9 +21,6 @@
 ##                                                                            ##
 ################################################################################
 
-# Fetches the input files: the data file as it is in NCrystal, the CIF files
-# of the three UF6 structures in COD (Levy et al. 1976, single crystal
-
 # The data files. results/Be3N2_sg206_BerylliumNitride.ncmat is the file of
 # NCrystal as it is (no error that needs a quick fix was found).
 # output/Be3N2_sg206_BerylliumNitride.ncmat, proposed for it: the same
@@ -31,10 +28,10 @@
 # curves, with the shapes of the anisotropic displacements (uij) of phonondb
 # mp-18337 and a header following docs/ncmat_style.md (phase range, full
 # references, the heat capacity and entropy of the curves against the
-# calorimetry of Furukawa and Reilly 1970). Also, the alternatives on the
-# validation page, with the same structure, uij and header: the VDOS curves
-# of phonondb mp-18337 (_phonondb.ncmat) and of the force constants of the
-# Materials Project mp-18337 (_mp.ncmat).
+# calorimetry of Furukawa and Reilly 1970 and of Justice 1969). Also, the
+# alternatives on the validation page, with the same structure, uij and
+# header: the VDOS curves of phonondb mp-18337 (_phonondb.ncmat) and of the
+# force constants of the Materials Project mp-18337 (_mp.ncmat).
 
 import csv
 import textwrap
@@ -96,7 +93,9 @@ heat capacity measured by adiabatic calorimetry [CP] by {c20:.0%} at 20K,
 {c50:.0%} at 50K, {c100:.1%} at 100K and {c298:.1%} at 298.15K, and their
 entropy at 298.15K is {s298:.1%} below the measured one: the phonon
 energies are on average about {soft:.1%} too high, more so the lowest
-ones. The mean squared displacements at 293K are {mbe}Aa^2 (Be) and
+ones. Against the calorimetry of another sample [CP2] the heat capacity is
+{j50:.0%} low at 50K and {j298:.1%} at 298.15K, the entropy at 298.15K
+{sj298:.1%}. The mean squared displacements at 293K are {mbe}Aa^2 (Be) and
 {mn}Aa^2 (N).
 """
 
@@ -107,8 +106,10 @@ the conventional cell of 80 atoms, without Born charges). Their harmonic
 heat capacity is below the heat capacity measured by adiabatic calorimetry
 [CP] by {c20:.0%} at 20K, {c50:.0%} at 50K, {c100:.1%} at 100K and
 {c298:.1%} at 298.15K, and their entropy at 298.15K is {s298:.1%} below
-the measured one. The mean squared displacements at 293K are {mbe}Aa^2
-(Be) and {mn}Aa^2 (N).
+the measured one. Against the calorimetry of another sample [CP2] the
+heat capacity is {j50:.0%} low at 50K and {j298:.1%} at 298.15K, the
+entropy at 298.15K {sj298:.1%}. The mean squared displacements at 293K are
+{mbe}Aa^2 (Be) and {mn}Aa^2 (N).
 """
 
 dyn_mp = """\
@@ -117,8 +118,10 @@ constants of mp-18337 of the Materials Project [MP] (pheasy, 320 atoms,
 with Born charges). Their harmonic heat capacity is below the heat
 capacity measured by adiabatic calorimetry [CP] by {c20:.0%} at 20K,
 {c50:.0%} at 50K, {c100:.1%} at 100K and {c298:.1%} at 298.15K, and their
-entropy at 298.15K is {s298:.1%} below the measured one. The mean squared
-displacements at 293K are {mbe}Aa^2 (Be) and {mn}Aa^2 (N).
+entropy at 298.15K is {s298:.1%} below the measured one. Against the
+calorimetry of another sample [CP2] the heat capacity is {j50:.0%} low at
+50K and {j298:.1%} at 298.15K, the entropy at 298.15K {sj298:.1%}. The
+mean squared displacements at 293K are {mbe}Aa^2 (Be) and {mn}Aa^2 (N).
 """
 
 references = {
@@ -150,7 +153,11 @@ https://www.materialsproject.org/materials/mp-18337""",
 Furukawa, G. T. and Reilly, M. L., "Heat capacity and thermodynamic
 properties of alpha-beryllium nitride, Be3N2, from 20 to 315 K",
 Journal of Research of the National Bureau of Standards A 74 (1970)
-617, https://doi.org/10.6028/jres.074A.049""" }
+617, https://doi.org/10.6028/jres.074A.049""",
+    'CP2' : """\
+Justice, B. H., "Heat capacities and thermodynamic properties of
+alpha-beryllium nitride from 25 to 310 K", Journal of Chemical and
+Engineering Data 14 (1969) 384, https://doi.org/10.1021/je60042a033""" }
 
 def rows( f ):
     # Rows (dicts) of a CSV file of input/ (comment lines left out).
@@ -166,6 +173,24 @@ def furukawa():
           if float( x['T_K'] ) >= 20 ]
     return tuple( np.array( [ float( x[k] ) for x in r ] )
                   for k in ( 'T_K', 'Cp_J_per_K_mol', 'S_J_per_K_mol' ) )
+
+CAL = 4.184 # J per cal, as defined by Justice 1969
+
+def justice():
+    # T (K) and Cp (J/(K mol Be3N2)) of the points of Table I of Justice
+    # 1969 (corrected for the impurities of the sample), sorted by T.
+    r = sorted( rows( 'justice1969_table1.csv' ),
+                key = lambda x: float( x['T_K'] ) )
+    return ( np.array( [ float( x['T_K'] ) for x in r ] ),
+             CAL * np.array( [ float( x['Cp_cal_per_K_mol'] ) for x in r ] ) )
+
+def justice_smoothed():
+    # T (K), Cp and S (J/(K mol Be3N2)) of Table II of Justice 1969
+    # (smoothed), from 30K (25K is extrapolated).
+    r = [ x for x in rows( 'justice1969_table2.csv' )
+          if x['extrapolated'] == '0' ]
+    return tuple( np.array( [ float( x[k] ) for x in r ] )
+                  * ( 1 if k == 'T_K' else CAL ) for k in ( 'T_K', 'Cp', 'S' ) )
 
 def cp_at( t ):
     T, cp, _ = furukawa()
@@ -242,6 +267,11 @@ def numbers( c ):
     dev = { f'c{t}' : -( float( cv( c, t )[0] ) / cp_at( t ) - 1 )
             for t in ( 20, 50, 100 ) }
     dev['c298'] = -( float( cv( c, 298.15 )[0] ) / cp_at( 298.15 ) - 1 )
+    Tj, cpj, Sj = justice_smoothed()
+    i50, i298 = list( Tj ).index( 50 ), list( Tj ).index( 298.15 )
+    dev['j50'] = -( float( cv( c, 50 )[0] ) / cpj[i50] - 1 )
+    dev['j298'] = -( float( cv( c, 298.15 )[0] ) / cpj[i298] - 1 )
+    dev['sj298'] = -( entropy( c, 298.15 ) / Sj[i298] - 1 )
     return { **dev, 's298' : -( entropy( c, 298.15 ) / s_at( 298.15 ) - 1 ),
              'soft' : softening( c ), 'mbe' : m['Be'], 'mn' : m['N'] }
 

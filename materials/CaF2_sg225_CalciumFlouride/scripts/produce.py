@@ -99,6 +99,22 @@ def cheetham():
     return { el : tuple( v / ( 8 * np.pi**2 ) for v in b[k] )
              for el, k in ( ( 'Ca', 'B(M)' ), ( 'F', 'B(F or O)' ) ) }
 
+KB_ERG = 1.380649e-16   # erg/K
+
+def cooper():
+    # {element: msd (Aa^2)} from B of Table 12 of Cooper and Rouse (1971)
+    # for CaF2 at room temperature, held fixed there at values calculated
+    # from the phonons measured by Elcombe and Pryor (1970), and the
+    # temperature (K) of B = 8 pi^2 kT / alpha with their alpha.
+    r = { x['quantity'] : x for x in rows( 'cooper1971_table12.csv' ) }
+    res, temps = {}, []
+    for el, k in ( ( 'Ca', 'M' ), ( 'F', 'F' ) ):
+        b = float( r[f'B_{k}']['CaF2'] )
+        res[el] = b / ( 8 * np.pi**2 )
+        temps.append( b * float( r[f'alpha_{k}']['CaF2'] ) * 1e-12
+                      / ( 8 * np.pi**2 * KB_ERG ) )
+    return res, temps
+
 def debye0_elastic( T = 4.2 ):
     # Debye temperature (K) of the elastic constants of Huffman and Norwood
     # at T (K), from the sound velocities in all directions (Christoffel
@@ -181,14 +197,15 @@ This crystal structure is also compatible with structure obtained from:
 
 vdos_oclimax = """
 The VDOS curves were calculated by K. Ramic (ESS Spallation Physics group)
-with OCLIMAX [6] from the phonopy [1] files of phonondb [2]. They start at
+with OCLIMAX [7] from the phonopy [1] files of phonondb [2]. They start at
 15.6meV, and NCrystal extends them below as E^2, which puts too many
 phonons at low energies: their harmonic heat capacity is {cv10} and {cv30}
 from the one measured on a single crystal [3] at 10 and 30K, {cv95} from
 the one of [4] at {t95:g}K, and their entropy at 298.15K is {s298} from
 NIST-JANAF. Their mean squared displacements at 293K are Ca {mca} and F
 {mf}Aa^2, while neutron powder diffraction at room temperature gives
-{cca} and {cf}Aa^2 [5].
+{cca} and {cf}Aa^2 [5], and the temperature factors used by Cooper and
+Rouse [6] (from the measured phonons) {kca} and {kf}Aa^2.
 """
 
 vdos_phonopy = """
@@ -201,7 +218,8 @@ measured on a single crystal [3] at 10 and 30K, {cv95} from the one of [4]
 at {t95:g}K, and their entropy at 298.15K is {s298} from NIST-JANAF: the
 phonons are a few per cent too soft. Their mean squared displacements at
 293K are Ca {mca} and F {mf}Aa^2, while neutron powder diffraction at room
-temperature gives {cca} and {cf}Aa^2 [5].
+temperature gives {cca} and {cf}Aa^2 [5], and the temperature factors used
+by Cooper and Rouse [6] (from the measured phonons) {kca} and {kf}Aa^2.
 """
 
 vdos_mp = """
@@ -214,7 +232,8 @@ from the one measured on a single crystal [3] at 10 and 30K, {cv95} from the
 one of [4] at {t95:g}K, and their entropy at 298.15K is {s298} from
 NIST-JANAF. Their mean squared displacements at 293K are Ca {mca} and F
 {mf}Aa^2, while neutron powder diffraction at room temperature gives {cca}
-and {cf}Aa^2 [5].
+and {cf}Aa^2 [5], and the temperature factors used by Cooper and Rouse [6]
+(from the measured phonons) {kca} and {kf}Aa^2.
 """
 
 refs = """
@@ -235,6 +254,9 @@ References:
       structure of calcium fluoride containing excess anions: I. Bragg
       scattering", Journal of Physics C 4 (1971) 3107,
       https://doi.org/10.1088/0022-3719/4/18/016
+ [6]: Cooper, M. J. and Rouse, K. D., "A neutron diffraction study of SrF2
+      and CaF2", Acta Crystallographica A27 (1971) 622,
+      https://doi.org/10.1107/S0567739471001360
 {oclimax}"""
 
 url_phonondb = \
@@ -256,7 +278,7 @@ ref_2018 = """\
 """ + url_phonondb
 
 ref_oclimax = """\
- [6]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+ [7]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
       Chemical Theory and Computation 16 (2020) 5212,
       https://doi.org/10.1021/acs.jctc.0c00569
@@ -270,12 +292,14 @@ def fill( s ):
 def text( vdos, curves, key = 'phonondb' ):
     m = review.msd( review.with_curves( composer( '' ), curves ) )
     c = cheetham()
+    k, _ = cooper()
     ph = phonondb( key )
     r = ratios( curves )
     oclimax = 'OCLIMAX' in vdos
     return ( top + fill( vdos.format(
         mca = m['Ca'], mf = m['F'], cca = f'{c["Ca"][0]:.4f}',
-        cf = f'{c["F"][0]:.4f}', cell = ph['cell'], th = ph['debye0'],
+        cf = f'{c["F"][0]:.4f}', kca = f'{k["Ca"]:.5f}',
+        kf = f'{k["F"]:.5f}', cell = ph['cell'], th = ph['debye0'],
         thm = debye0_elastic(), t95 = r['t95'],
         **{ k : pct( r[k] ) for k in ( 'cv10', 'cv30', 'cv95', 's298' ) } ) )
              + refs.format( oclimax = ref_oclimax if oclimax else '',

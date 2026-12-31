@@ -25,7 +25,8 @@
 # Plots for the README: Bragg cross sections of the structures compared,
 # VDOS curves, heat capacity against Huffman and Norwood (1960) and Todd
 # (1949), heat capacity and entropy against NIST-JANAF, msd against
-# diffraction, phonon branches of phonondb against the measured zone centre
+# diffraction and the temperature factors of Cooper and Rouse (1971),
+# phonon branches of phonondb against the measured zone centre
 # energies and sound velocities, and total cross sections. Also the files
 # for ncrystal-datalib.
 
@@ -33,6 +34,7 @@ import NCrystal as NC
 import numpy as np
 from produce import (
     cheetham,
+    cooper,
     debye0_elastic,
     elements,
     fn,
@@ -255,16 +257,24 @@ def measured_msd():
         ( compare.measured( 'Schreyer 2014, X-ray powder' ), 298.0,
           { e : v[0] for e, v in s.items() } ) ]
 
+def cooper_msd():
+    # (label, T, {element: msd}) of the temperature factors of Cooper and
+    # Rouse, calculated from the phonons measured by Elcombe and Pryor.
+    return [ ( 'Cooper 1971 (from the phonons of Elcombe and Pryor 1970)',
+               293.0, cooper()[0] ) ]
+
 def plot_msd():
     meas = measured_msd()
-    review.plot_msd( dyn(), elements, meas, tmax = 1000 )
-    for lbl, t, u in meas:
+    review.plot_msd( dyn(), elements, meas, cooper_msd(), tmax = 1000 )
+    for lbl, t, u in meas + cooper_msd():
         print( f'{lbl} ({t:g}K): ' + ', '.join(
             f'{e} {u[e]:.5f} ' + ' '.join(
                 f'{v[e] / u[e] - 1:+.1%}' for v in
                 ( review.msd_at( f, t ) for _, f in dyn() ) )
             for e in elements ) + ' (NCrystal 4.4.6, proposed, Materials'
                ' Project: calculated / measured - 1)' )
+    print( 'Cooper and Rouse: temperature of B = 8 pi^2 kT / alpha: '
+           + ', '.join( f'{t:.1f}K' for t in cooper()[1] ) )
 
 def branches( key = 'phonondb' ):
     return phonondb( key )['bands']
@@ -426,6 +436,9 @@ schreyer_ref = ref( [ 'M.Schreyer', 'L.Guo', 'S.Thirunahari', 'F.Gao',
                     ' entropy minimization and Rietveld methods', 'Journal of'
                     ' Applied Crystallography 47 (2014) 659-667', 2014,
                     '10.1107/S1600576714003379' )
+cooper_ref = ref( [ 'M.J.Cooper', 'K.D.Rouse' ], 'A neutron diffraction'
+                  ' study of SrF2 and CaF2', 'Acta Crystallographica A27'
+                  ' (1971) 622-628', 1971, '10.1107/S0567739471001360' )
 schmalzl_ref = ref( [ 'K.Schmalzl', 'D.Strauch', 'H.Schober' ],
                     'Lattice-dynamical and ground-state properties of CaF2'
                     ' studied by inelastic neutron scattering and'
@@ -518,6 +531,21 @@ def export_msd():
             ' mentioned in the CIF.', 'msd',
             [ { 'temperatures_K' : [ 298.0 ], 'msd_AA2' : [ s[el][0] ],
                 'msd_err_AA2' : [ s[el][1] ] } ] )
+        b = { 'Ca' : 'M', 'F' : 'F' }[el]
+        compare.export_literature(
+            f'cooper1971_caf2_{el.lower()}', cooper_ref,
+            f'Isotropic temperature factor B({b}) of {name} in CaF2 at room'
+            ' temperature (Table 12 of the publication, 0.507 Aa^2 for Ca,'
+            ' 0.697 Aa^2 for F, without standard deviations), used with'
+            ' single crystal neutron diffraction data but not refined (they'
+            ' correlated with the extinction correction): calculated from'
+            ' the temperature factors of Elcombe and Pryor (1970), from'
+            ' their phonon frequency measurements, so shown as calculated.'
+            ' The temperature is taken as 293 K, the one at which B = 8 pi^2'
+            ' kT/alpha with the alpha of the same table.', 'debye_waller_b',
+            [ { 'temperatures_K' : [ 293.0 ],
+                'b_AA2' : [ round( 8 * np.pi**2 * cooper()[0][el], 3 ) ] } ],
+            calculated = True )
 
 def export_dispersion():
     g = schmalzl()
@@ -664,6 +692,10 @@ element = "Ca"
 literature = "schreyer2014_caf2_ca"
 element = "Ca"
 
+[[plot.data]]
+literature = "cooper1971_caf2_ca"
+element = "Ca"
+
 [[plot]]
 kind = "msd"
 title = "displacements of F"
@@ -682,6 +714,10 @@ element = "F"
 
 [[plot.data]]
 literature = "schreyer2014_caf2_f"
+element = "F"
+
+[[plot.data]]
+literature = "cooper1971_caf2_f"
 element = "F"
 
 [[plot]]
@@ -749,6 +785,7 @@ def comments():
     p, q = n['new'], n['mp']
     tm, d = cp_minus_cv()
     c, k, s = cheetham(), kleemiss(), schreyer()
+    ko, _ = cooper()
     ph, mp = phonondb(), phonondb( 'mp' )
     g, gx = schmalzl(), schmalzl_x()
     dg = { key : [ gamma_energies( key )[lbl] / g[lbl] - 1
@@ -822,12 +859,20 @@ def comments():
             f' {msd( "new", el, 298, su )} from them, the curves of the'
             f' Materials Project {msd( "mp", el, 293, cu )},'
             f' {msd( "mp", el, 100, ku )} and'
-            f' {msd( "mp", el, 298, su )}.' )
+            f' {msd( "mp", el, 298, su )}. The temperature factor used by'
+            ' Cooper and Rouse 1971 with single crystal neutron data,'
+            ' calculated from the phonons measured by Elcombe and Pryor 1970'
+            ' (not refined, as it correlated with the extinction),'
+            f' {ko[el]:.5f} Aa^2, shown as calculated:'
+            ' CaF2_sg225_CalciumFlouride.ncmat is'
+            f' {msd( "new", el, 293, ko[el] )} from it, the Materials Project'
+            f' {msd( "mp", el, 293, ko[el] )}.' )
     c_ca = c_msd( 'Ca' ) + (
         ' The heat capacity, which like the displacements depends most on'
         ' the lowest phonon energies, shows the phonons of'
-        ' CaF2_sg225_CalciumFlouride.ncmat to be too soft, which would make'
-        ' its displacements too large, not too small.'
+        ' CaF2_sg225_CalciumFlouride.ncmat to be a few per cent too soft,'
+        ' which makes its displacements a few per cent too large, as found'
+        ' against the values of Cooper and Rouse.'
         ' At room temperature the X-ray powder values are'
         f' {1 - s["Ca"][0] / c["Ca"][0]:.0%} (Ca) and'
         f' {1 - s["F"][0] / c["F"][0]:.0%} (F) below the neutron ones, far'

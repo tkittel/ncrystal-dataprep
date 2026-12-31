@@ -31,11 +31,18 @@ validation page (`results/datalib/`) is written for that candidate.
   (Cv/Cp-1 -3.1%, -2.0%, -2.2% at 150, 200, 298.15 K, S -3.2%), ahead of
   phonondb mp-18337 itself (-5.1%, -3.2%, -2.8%, S -4.8%) and of the force
   constants of the Materials Project mp-18337 (pheasy, with Born charges:
-  -3.8%, -2.6%, -2.6%, S -3.6%). Below 100 K all candidates are far below the
-  measured Cp (20 K: file -37%, phonondb -55%, Materials Project -34%), the
-  Materials Project being closest there. No candidate agrees with the
-  measurements within their uncertainty (0.5 to 1%). The total cross sections
-  of the three differ by at most 0.3% at 293.15 K.
+  -3.8%, -2.6%, -2.6%, S -3.6%). The calorimetry of Justice 1969 on another
+  sample gives the same order. Less an estimate of Cp - Cv (0.9% of Cp at
+  298.15 K, from NIST-JANAF at 1000 K), the file is within Justice's 1% from
+  250 to 310 K (-0.6% at 298.15 K). Below 100 K all candidates are far below
+  the measured Cp (20 K: file -37%, phonondb -55%, Materials Project -34%),
+  the Materials Project being closest there. Justice confirms this from 40 to
+  100 K (1 to 5% below Furukawa and Reilly), so it is not a fault of one
+  sample: the calculations are too stiff at low energy (Debye temperature of
+  the measured heat capacity 1200 to 1230 K from 20 to 70 K, of the curves
+  1380 to 1560 K at 25 K). No candidate agrees with the measurements within their
+  uncertainty (0.5 to 1%). The total cross sections of the three differ by
+  at most 0.3% at 293.15 K.
 - **Header** (candidate only): title as agreed in `docs/titles.md`, phase
   range, full structure reference with journal and DOI (the title copied from
   COD has its spacing, 'Mg3 N2', 'Ca  Mg2 N2'), no tool name
@@ -108,18 +115,30 @@ the maintainer decides (`open.json`).
   consistency of H, S and G with the integrals of Cp). The paper gives no
   table of the measured points, only deviation plots. All comparisons start at
   20 K, the lowest measured temperature.
-- NIST-JANAF Be-061: Cp and S at 100, 200, 298.15 and 300 K from the adiabatic
-  calorimetry of B. H. Justice (Dow Chemical report of 1967, 25 to 310 K), as
-  the JANAF text says. Cp 1.8%, 0.5% and 0.7% below Furukawa and Reilly at
-  100, 200 and 298.15 K, S(298.15 K) 34.13 J/(K mol). Justice's own
-  publication (J. Chem. Eng. Data 14 (1969) 384, 25 to 310 K) is not open
-  access (`open.json`).
+- B. H. Justice 1969: heat capacity of alpha-Be3N2 by adiabatic calorimetry
+  from 25 to 310 K, on a sample of 96.7% Be3N2, 2.7% BeO, 0.2% Be, 0.1% C and
+  0.3% Fe (Brush Beryllium Co., cubic by X-ray powder pattern, p. 384),
+  corrected for these impurities (3.5(5)% of the heat capacity, p. 385). 91
+  measured points (Table I, three series) and smoothed Cp, S, H and G from 25
+  to 310 K (Table II, 25 K extrapolated with a Debye T^3 law, no coefficient
+  given), per mol of Be3N2 in cal (1 cal = 4.1840 J). Scatter within 0.5% of
+  the smooth curve above 100 K, rising to 20% at 25 K, functions not better
+  than 1%, S(298.15 K) = 8.17(10) cal/(K mol) = 34.18(42) J/(K mol) (p.
+  386). Both tables from two independent transcriptions
+  (`input/justice1969_table1.csv`, `input/justice1969_table2.csv`, written by
+  `scripts/fetch.py`), rows checked on the page. Table II passes the
+  consistency checks (S - (H-H0)/T = -(G-H0)/T within 0.001 cal/(K mol), Cp
+  integrated against H and S within 0.05% from 100 K up).
+- NIST-JANAF Be-061: Cp and S at 100 to 300 K from the calorimetry of
+  Justice (a Dow Chemical report of 1967), as the JANAF text says, within
+  0.2% of Justice 1969 Table II. Above 300 K used only for the estimate of
+  Cp - Cv (see Dynamics).
 - O. Reckeweg et al. 2003, Table 2: Uiso of Be 0.0156(10) Aa^2, of N1 and N2
   constrained to one value, 0.0114(11) Aa^2 (from an independent transcription
   in `input/reckeweg2003_table2.csv`), 3.6 (Be) and 3.8 (N) times the msd of
   the file at 293 K, 3.6 and 3.8 times those of the Materials Project, 3.7 and
   4.0 times those of phonondb.
-- H. A. Wriedt and H. Okamoto 1987 (phase diagram assessment) and H. Eckerlin
+- H. A. Wriedt and H. Okamoto 1987 (phase diagram assessment) and P. Eckerlin
   and A. Rabenau 1960 (Z. Anorg. Allg. Chem. 304): phase range.
 - EXFOR (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''`, any energy):
   `'\bBE3N2\b'` and `'BE.{0,3}3.{0,3}N.{0,3}2'` find only MeV data (Morgan
@@ -205,7 +224,9 @@ calculated spectrum of the larger Materials Project supercell, while phonondb
 ### Against the measurements
 
 Harmonic Cv/Cp-1 and S/S_meas-1 against Table 4 of Furukawa and Reilly 1970
-(uncertainty 1% below 100 K, 0.5% above, 0.9% for S(298.15 K)):
+(uncertainty 1% below 100 K, 0.5% above, 0.9% for S(298.15 K)) and against
+Table II of Justice 1969 (another sample, functions within 1%, S(298.15 K)
+within 1.2%):
 
 | | file | phonondb | Materials Project |
 | --- | --- | --- | --- |
@@ -217,34 +238,72 @@ Harmonic Cv/Cp-1 and S/S_meas-1 against Table 4 of Furukawa and Reilly 1970
 | 150 K | -3.1% | -5.1% | -3.8% |
 | 200 K | -2.0% | -3.2% | -2.6% |
 | 298.15 K | -2.2% | -2.8% | -2.6% |
+| 298.15 K, Cp less Cp - Cv (0.94%) | -1.3% | -1.9% | -1.7% |
 | S(298.15 K) | -3.2% | -4.8% | -3.6% |
-| against NIST-JANAF (Justice) at 100, 200, 298.15 K | -6.4, -1.5, -1.5% | -10.2, -2.8, -2.1% | -6.0, -2.2, -1.9% |
+| Justice, 40, 50, 70, 100 K | -29, -25, -13, -6.6% | -43, -36, -20, -10.4% | -24, -19, -8.9, -6.1% |
+| Justice, 150, 200, 250, 298.15 K | -2.8, -1.6, -1.5, -1.5% | -4.8, -2.9, -2.3, -2.2% | -3.6, -2.3, -2.0, -2.0% |
+| Justice less Cp - Cv, 200, 250, 298.15 K | -1.3, -0.8, -0.6% | -2.6, -1.7, -1.3% | -2.0, -1.4, -1.0% |
+| Justice, S(298.15 K) | -2.5% | -4.1% | -2.9% |
+| Debye temperature at 0 K | 1721 K | 2173 K | 1218 K |
+| Debye temperature of Cv at 25, 50, 100 K | 1405, 1360, 1191 K | 1558, 1434, 1207 K | 1381, 1326, 1189 K |
 | msd 293.15 K, Be / N (Aa^2) | 0.00435 / 0.00297 | 0.00420 / 0.00286 | 0.00437 / 0.00302 |
 | msd 20 K, Be / N (Aa^2) | 0.00336 / 0.00221 | 0.00332 / 0.00219 | 0.00336 / 0.00221 |
 
+Measured Debye temperatures (per atom, of Cp, Cp - Cv being negligible
+there): Furukawa and Reilly 1205, 1213, 1226 and 1157 K at 20, 30, 50 and 100
+K, the points of Justice 1230 K on average from 40 to 70 K (1179 to 1356 K).
+
 ![Heat capacity](results/plots/heatcapacity.svg)
+
+![Debye temperatures at low temperatures](results/plots/debye.svg)
 
 ![Heat capacity and phonon energies from the entropy](results/plots/thermo.svg)
 
-All candidates are stiffer than the calorimetry says. At 298.15 K the entropy
-means phonon energies on average 0.9% (file), 1.3% (phonondb) and 1.0%
-(Materials Project) too high. Above 150 K the file is closest, by 0.4 to 0.7
-points in Cv (about the uncertainty of Cp) and 0.4 points in S (about half its
-uncertainty). Cp - Cv is not known (no measured thermal expansion or bulk
-modulus of Be3N2): it raises Cp above Cv and would close part of the gap of all
-three near room temperature without changing their order.
+**The two calorimetries.** The points of Justice (Table I) are 0.7% below
+Furukawa and Reilly on average from 100 to 310 K (standard deviation 0.6% and
+0.3% in the ranges 100 to 200 K and 200 to 310 K), 3.2% below from 50 to 100 K
+(2.3%) and 1.2% below from 40 to 50 K (13.8%). That is within the uncertainty
+of Justice (1%) above 100 K and a little beyond it below. Below 40 K his ten
+points are 36% below on average, with a standard deviation of 23% (25.29 K:
+0.0251 against 0.0898 J/(K mol)), more than the 20% scatter he states at 25 K,
+and their Debye temperatures (1213 to 1843 K) rise as T falls, which a heat
+capacity of a solid does not do in this range. At 25 K the sample gave 1% of
+the heat capacity of the calorimeter (p. 385). Furukawa and Reilly state 1%
+there. So below 40 K Justice decides nothing, from 40 K up he confirms
+Furukawa and Reilly on another sample, of another composition (2.7% BeO
+against 3.7% BeO and a possible 2.7% Be(OH)2).
 
-Below 100 K the deficit grows to 34 to 55% at 20 K, far beyond the uncertainty:
-the measured low temperature heat capacity needs many more low energy modes than
-any calculation has. The Materials Project force constants come closest (the
-largest supercell), the file's E^2 extension next, phonondb (an 80-atom
-supercell, poor acoustic branches) is far off. Either the calculations put the
-acoustic branches too high, more than usual for PBEsol, or the sample's heat
-capacity at low temperature holds contributions of its impurities: the Be(OH)2
-that the water analysis suggests (a hydroxide has much softer modes than the
-nitride) was not corrected for, and two samples already differ by 1.8% at 100 K
-(Justice lower). Justice's own low temperature data (25 to 310 K) would tell
-whether the deficit depends on the sample (`open.json`).
+**Cp - Cv.** No thermal expansion or bulk modulus of Be3N2 has been measured.
+It is estimated as A T Cp^2 (the Grueneisen relation with a constant
+Grueneisen parameter and bulk modulus), with A from the Cp of NIST-JANAF Be-061
+at 1000 K (123.61 J/(K mol), 6.5% above the harmonic Cv of the file there):
+0.94% of Cp at 298.15 K (0.82% or 1.03% with A from 1200 or 800 K), 0.35% at
+200 K, 0.03% at 100 K. This counts all anharmonicity at 1000 K as Cp - Cv, so
+it is an upper estimate if the intrinsic anharmonicity raises Cp. It adds
+0.15 J/(K mol) (0.44%) to the entropy at 298.15 K.
+
+**Near room temperature.** All candidates are stiffer than both calorimetries
+say. At 298.15 K the entropy of Furukawa and Reilly means phonon energies on
+average 0.9% (file), 1.3% (phonondb) and 1.0% (Materials Project) too high.
+From 150 K up the file is closest, by 0.4 to 0.8 points in Cv and 0.4 points
+in S, against both. Less the estimate of Cp - Cv, the file is within the
+uncertainty of Justice from 250 to 310 K (-0.6% at 298.15 K) and 0.8 points
+outside that of Furukawa and Reilly (-1.3%), the Materials Project -1.0% and
+-1.7%, phonondb -1.3% and -1.9%. The entropy at 298.15 K of all three is
+beyond the uncertainty of both (file -2.5% and -3.2%, less 0.44% from Cp -
+Cv), from the deficit at low temperature.
+
+**Below 100 K** the deficit grows to 34 to 55% at 20 K against Furukawa and
+Reilly, far beyond the uncertainty, and Justice confirms it from 40 to 100 K
+(file -25% at 50 K). The measured Debye temperature stays near 1200 to 1230 K
+from 20 to 70 K, while that of the curves is 1381 (Materials Project) to 1558
+K (phonondb) at 25 K: the calculations have too few modes at low energy. The
+Materials Project force constants come closest from 20 to 100 K (the largest
+supercell, and a Debye temperature at 0 K of 1218 K, from its acoustic
+branches near Gamma), the file's E^2 extension next (1721 K at 0 K), phonondb
+(an 80-atom supercell, poor acoustic branches, 2173 K) is far off. With two
+samples of different impurities agreeing, the deficit is a property of
+Be3N2, not of the impurities of one sample.
 
 The displacements measured by Reckeweg et al. (X-ray powder, 293 K) are 3.6
 times (Be, 0.0156(10) Aa^2) the msd of the file, the N value is constrained (N1
@@ -261,14 +320,18 @@ dispersion were found.
 
 The VDOS curves of the file are kept (`docs/process.md`: keep unless shown wrong
 or clearly worse). No candidate agrees with the calorimetry within its
-uncertainty. The file is closest where the material is used (150 to 315 K and
-the entropy at 298.15 K), the Materials Project force constants below 100 K, and
-phonondb is worst everywhere. For what matters in simulations, the three are
+uncertainty at all temperatures. The file is closest where the material is used
+(150 to 315 K and the entropy at 298.15 K, against both calorimetries, and
+within that of Justice from 250 K up after Cp - Cv), the Materials Project force
+constants below 100 K, and phonondb is worst everywhere. For what matters in simulations, the three are
 equivalent: msd at 293 K within 3.5% (file and Materials Project within 0.4%
 (Be) and 1.7% (N)), total cross sections at 293.15 K within 0.32% (phonondb) and
-0.08% (Materials Project) of the file from 0.5 to 12 Aa, 0.09% at 20 K. An
-adjusted (softened) curve is not proposed: it would be fitted to a low
-temperature heat capacity that may be raised by the impurities of the sample.
+0.08% (Materials Project) of the file from 0.5 to 12 Aa, 0.09% at 20 K, msd at
+20 K within 1.2% (zero-point motion). The low temperature deficit, confirmed by
+Justice 1969, matters for the heat capacity below 100 K more than for neutron
+scattering: the Materials Project curves, 6 points closer at 50 K, change the
+total cross section at 20 K by at most 0.08%. An adjusted (softened) curve is
+not proposed (`docs/process.md`: a last resort).
 
 Total cross sections of the file of NCrystal 4.4.6 and of the candidate (same
 curves, uij added):
@@ -284,18 +347,20 @@ structure, uij and header: phonondb
 (`Be3N2_sg206_BerylliumNitride_phonondb.ncmat`) and the Materials Project
 (`Be3N2_sg206_BerylliumNitride_mp.ncmat`).
 
-- Heat capacity: Furukawa and Reilly, Table 4, 20 to 315 K, and NIST-JANAF
-  Be-061 (Justice) at 100 to 300 K (extra, calculated). `xmax` 315 K, the end
-  of the measurements: Cp - Cv is not known.
-- Entropy: the same sources.
+- Heat capacity: Furukawa and Reilly, Table 4, 20 to 315 K, and the 91 points
+  of Justice 1969 (Table I, 25 to 310 K, extra). `xmax` 315 K, the end of the
+  measurements: Cp - Cv is only estimated (0.9% at 298.15 K, lowering all
+  curves alike), which the comment says. The Debye temperatures (README plot)
+  have no plot kind on the website: the comment gives their numbers.
+- Entropy: Furukawa and Reilly, Table 4, and Justice, Table II (30 to 310 K,
+  extra).
 - Phonon spectra: no measurement (`no_data_reason`).
 - No msd or uij plot: the only measured displacements (Reckeweg et al.) are
   not usable (see Dynamics). No cross section plot: no Be3N2 data in EXFOR
   below 0.1 MeV.
 
 Missing: any neutron measurement of Be3N2 (cross sections, spectra),
-displacements, elastic constants, thermal expansion, a second low temperature
-heat capacity (Justice, not open access).
+displacements, elastic constants, thermal expansion, a heat capacity below 20 K.
 
 ## Upstream errors
 
@@ -306,12 +371,18 @@ For UPSTREAM_ERRORS.md (by the manager):
 - AFLOW prototype encyclopedia, beta-Be3N2: transformation of alpha to beta at
   1270 C citing Wriedt and Okamoto 1987, whose Table 3 has 1450(50) C for it
   (1270 C is the alpha to beta transformation of Be metal).
+- Justice 1969, reference (2): "Echerlin, P., Rabinan, A." for P. Eckerlin and
+  A. Rabenau (Crossref, https://doi.org/10.1002/zaac.19603040313).
 
 ## Open issues
 
 - The candidate (header, phase range, uij, positions as in the CIF file): for
-  the maintainer (`open.json`). It needs a patchid and a changelog.
-- The low temperature heat capacity: Justice 1969 requested in `open.json`.
+  the maintainer (`open.json`). Its changelog is in `material.toml`, it needs a
+  patchid.
+- All candidates are too stiff below 100 K (heat capacity 20 to 55% low at 20
+  to 50 K, confirmed by two samples). A calculation with better converged
+  acoustic branches would be the remedy, not practical here (see Own
+  calculation).
 
 ## Own calculation
 
@@ -325,13 +396,12 @@ atoms for converged acoustic branches, beyond what is practical here.
 - G. T. Furukawa and M. L. Reilly, J. Res. Natl. Bur. Stand. A 74 (1970) 617,
   https://doi.org/10.6028/jres.074A.049
 - B. H. Justice, J. Chem. Eng. Data 14 (1969) 384,
-  https://doi.org/10.1021/je60042a033 (not read, as quoted by NIST-JANAF and
-  Furukawa and Reilly).
+  https://doi.org/10.1021/je60042a033
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed., J. Phys. Chem. Ref.
   Data Monograph 9 (1998), table Be-061, https://doi.org/10.18434/T42S31
 - H. A. Wriedt and H. Okamoto, Bull. Alloy Phase Diagrams 8 (1987) 136,
   https://doi.org/10.1007/BF02873199
-- R. Eckerlin and A. Rabenau, Z. Anorg. Allg. Chem. 304 (1960) 218,
+- P. Eckerlin and A. Rabenau, Z. Anorg. Allg. Chem. 304 (1960) 218,
   https://doi.org/10.1002/zaac.19603040313
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021

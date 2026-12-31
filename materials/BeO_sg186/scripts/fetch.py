@@ -33,7 +33,9 @@
 # the element data), values given in the text or abstract of publications,
 # and values transcribed from tables of publications (heat capacity of
 # Furukawa and Reilly 1968, displacements of Downs et al. 1985, phonons of
-# Ostheller et al. 1968).
+# Ostheller et al. 1968, and in TABLES the elastic constants of Bosak et al.
+# 2008 and the cross sections of Begum et al. 1962 and Zhezherun et al.
+# 1963).
 
 from ncdataprep import fetch
 
@@ -269,6 +271,114 @@ LA(Δ1),[0001],.9,48,1.2101,7.29,B(01-15),1.2,5.3
 LA(Δ1),[0001],1.0,51,1.3446,7.75,A(01-15),2,9.8
 """
 
+BOSAK = ( 'A. Bosak, K. Schmalzl, M. Krisch, W. van Beek and V. Kolobanov, '
+          'Phys. Rev. B 77 (2008) 224303' )
+BEGUM = ( 'R. J. Begum, L. Madhav Rao and N. Umakantha, J. Phys. Chem. '
+          'Solids 23 (1962) 1747' )
+ZHEZHERUN = ( 'I. F. Zhezherun, I. P. Sadikov and A. A. Chernyshov, Soviet '
+              'Atomic Energy 13 (1963) 852' )
+
+# Values transcribed from tables of publications that are not open:
+# file name: (doi, origin, text).
+TABLES = {
+    'bosak2008_table2.csv' : ( '10.1103/PhysRevB.77.224303', BOSAK, """\
+# Bosak et al., Phys. Rev. B 77 (2008) 224303, Table II (p. 224303-2):
+# sound velocities (km/s) of single crystal BeO (flux grown, a = 2.6977(5),
+# c = 4.3791(5) Aa) at room temperature from the slopes of the acoustic
+# branches measured by inelastic X-ray scattering, with the uncertainties
+# as printed. Branch, propagation and polarisation vectors as printed (the
+# propagation of branch 4 is [-110]), none printed for the quasi modes.
+no,branch,propagation,polarisation,v_km_s,v_err_km_s
+1,LA[110],[110],<110>,12.31,0.12
+2,LA[001],[001],<001>,12.76,0.13
+3,TA[100]<001>,[100],<001>,7.19,0.07
+4,TA[100]<1-20>,[-110],<110>,7.85,0.08
+5,qLA[203],[203],,12.01,0.12
+6,qTA[203],[203],,8.11,0.08
+""" ),
+    'bosak2008_table3.csv' : ( '10.1103/PhysRevB.77.224303', BOSAK, """\
+# Bosak et al., Phys. Rev. B 77 (2008) 224303, Table III (p. 224303-3):
+# elastic constants and bulk modulus B of BeO (GPa). "present" are those of
+# the sound velocities of Table II (measured), "ultrasonic a" and
+# "ultrasonic b" previous measurements (their refs. 21 and 22, b is Bentle
+# 1966), "xray" the bulk modulus of single crystal X-ray diffraction (ref.
+# 23), "dft" a calculation (ref. 14). _err the uncertainties as printed
+# (none printed for the previous measurements).
+source,kind,C11,C11_err,C12,C12_err,C13,C13_err,C33,C33_err,C44,C44_err,C66,C66_err,B,B_err
+present,measured,454,10,85,16,77,5,488,10,155,3,185,4,208,9
+ultrasonic a,measured,460.6,,126.5,,88.5,,491.6,,147.7,,167.0,,224,
+ultrasonic b,measured,470,,168,,119,,494,,153,,152,,249,
+xray,measured,,,,,,,,,,,,,212,3
+dft,calculated,439.1,0.3,105,2,72,1,463,2,142.1,0.5,167,2,204,1
+""" ),
+    'begum1962_table1.csv' : ( '10.1016/0022-3697(62)90213-5', BEGUM, """\
+# Begum et al., J. Phys. Chem. Solids 23 (1962) 1747, Table 1 (p. 1749):
+# constants of their calculations. E the mean energy of the incident cold
+# neutrons (5.55 Aa), s the bound cross sections (barn) and m the masses
+# (neutron masses) of Be, O and of the molecule, (s/m^n) of BeO (barn).
+symbol,value,unit
+E,0.00265,eV
+s_Be,7.54,barn
+s_O,4.24,barn
+m_Be,9,neutron mass
+m_O,16,neutron mass
+s/m BeO,1.093,barn
+s/m^2 BeO,0.1096,barn
+s/m^3 BeO,0.01134,barn
+s BeO,10.90,barn
+m BeO,9.969,neutron mass
+""" ),
+    'begum1962_text.csv' : ( '10.1016/0022-3697(62)90213-5', BEGUM, """\
+# Begum et al., J. Phys. Chem. Solids 23 (1962) 1747, text (pp. 1749-1750)
+# and caption of Fig. 1: total cross section of a sintered BeO brick for
+# filtered cold neutrons (mean wavelength 5.55(15) Aa) from 100 to 1000 K.
+# Temperature independent part (intercept of a straight line fitted to the
+# cross section against T^(7/2)) and its absorption and small angle
+# scattering shares, the Debye temperature of the slope of that line (with
+# their eq. (1)), and the Debye temperatures they compare with.
+quantity,value,error,unit
+intercept,0.221,0.006,barn per molecule
+absorption,0.03,,barn per molecule
+small angle scattering,0.19,,barn per molecule
+small angle scattering estimated directly (at least),0.16,,barn per molecule
+debye temperature of the T^(7/2) slope,1220,15,K
+debye temperature of the heat capacity (their ref. 12),1175,,K
+debye temperature of the multiphonon curve fitting at high T,1100,,K
+mean wavelength,5.55,0.15,Aa
+""" ),
+    'zhezherun1963_table1.csv' : ( '10.1007/BF01488911', ZHEZHERUN, """\
+# Zhezherun et al., Soviet Atomic Energy 13 (1963) 852 (translated from
+# Atomnaya Energiya 13 (1962) 250), Table 1 (p. 855): total cross section
+# (barn per BeO molecule) of sintered BeO (density 2.80 to 2.85 g/cm3,
+# extruded, grains mostly 10 to 20 um) measured at 290 to 1500 K, averaged
+# over a Maxwell spectrum of neutron temperature Tn: the mean (mean) and
+# the inverse of the mean of 1/sigma (harmonic). Stated error of the means
+# 1 to 2% (p. 855).
+T_K,Tn,mean_barn,harmonic_barn,harmonic_Tn_eq_T_barn
+290,T+100K,9.56,8.56,8.53
+800,T+100K,10.09,10.26,10.12
+1300,T+100K,10.42,10.68,10.62
+1500,T+100K,10.32,10.5,10.4
+""" ),
+    'zhezherun1963_table2.csv' : ( '10.1007/BF01488911', ZHEZHERUN, """\
+# Zhezherun et al., Soviet Atomic Energy 13 (1963) 852, Table 2 (p. 859):
+# Maxwell averages of the total cross section of sintered BeO samples at
+# 290 K with their grain sizes (um, predominant and mean): mean of sigma
+# and of 1/sigma (neutron temperature 390 K as the note says) and inverse
+# of the mean of 1/sigma (290 K). Samples as numbered in the table.
+sample,grain_predominant_um,grain_mean_um,mean_barn,mean_inverse_per_barn,harmonic_barn
+2,40,29,9.44,0.1204,8.31
+3,10-20,13,9.56,0.1172,8.53
+4,,13.8,9.70,0.1142,8.76
+1,10-15,8,9.97,0.1096,9.13
+""" ) }
+
+def tables( p ):
+    for fn, ( doi, origin, text ) in TABLES.items():
+        p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
+               terms = 'publication-values',
+               note = 'values transcribed from the table' ).write_text( text )
+
 def typed( p ):
     # Values given in the abstract, text or tables of publications.
     for fn, text, origin, url, doi, note in (
@@ -339,6 +449,7 @@ def main():
                                              'Be metal' ) )
     fetch.exfor( p, [ '11150005' ], note = 'Melkonian 1949, O' )
     typed( p )
+    tables( p )
     p.write()
 
 if __name__ == '__main__':

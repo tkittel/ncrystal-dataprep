@@ -21,12 +21,10 @@
 ##                                                                            ##
 ################################################################################
 
-# Fetches the input files: the data file as it is in NCrystal, the CIF files
-# of the three UF6 structures in COD (Levy et al. 1976, single crystal
-
 # Plots for the README: Bragg cross sections of the structures compared, the
 # effect of the uij, VDOS curves, heat capacity and entropy against the
-# calorimetry of Furukawa and Reilly 1970 (and NIST-JANAF), msd against
+# calorimetry of Furukawa and Reilly 1970 and of Justice 1969 (with an
+# estimate of Cp - Cv), Debye temperatures at low temperatures, msd against
 # temperature, total cross sections of the file of NCrystal and of the
 # proposed one, and the total cross sections of N2 gas and Be metal in EXFOR
 # against the element data of NCrystal. Also a check of the uij with
@@ -187,15 +185,29 @@ def s5( f, T ):
 
 def thermo_numbers():
     # Cv/Cp-1 and S/S_meas-1 of the candidates at the temperatures of Table
-    # 4 of Furukawa and Reilly 1970, and against NIST-JANAF.
+    # 4 of Furukawa and Reilly 1970.
     T, cp, S = produce.furukawa()
     c = { lbl : cv5( f, T ) for lbl, f in dyn() }
     s = { lbl : s5( f, T ) for lbl, f in dyn() }
     return T, cp, S, c, s
 
-def janaf_rows():
-    T, cp, S = compare.janaf( JANAF, tmin = 100, tmax = 300 )
-    return T, cp, S
+def justice_numbers():
+    # The same against Table II of Justice 1969 (smoothed, from 30K).
+    T, cp, S = produce.justice_smoothed()
+    c = { lbl : cv5( f, T ) for lbl, f in dyn() }
+    s = { lbl : s5( f, T ) for lbl, f in dyn() }
+    return T, cp, S, c, s
+
+def cp_minus_cv( T, cp, tref = 1000.0 ):
+    # Estimate of Cp - Cv (J/(K mol Be3N2)) at temperatures T with Cp cp, as
+    # A T Cp^2 (the Grueneisen relation with constant Grueneisen parameter
+    # and bulk modulus), A from Cp of NIST-JANAF Be-061 at tref against the
+    # harmonic Cv of the proposed file there. No thermal expansion or bulk
+    # modulus of Be3N2 has been measured. This counts all anharmonicity at
+    # tref as Cp - Cv.
+    _, cpj, _ = compare.janaf( JANAF, tmin = tref, tmax = tref )
+    a = ( cpj[0] - cv5( prop_file(), [ tref ] )[0] ) / ( tref * cpj[0]**2 )
+    return a * np.asarray( T ) * np.asarray( cp )**2
 
 def thermo():
     T, cp, S, c, s = thermo_numbers()
@@ -207,17 +219,20 @@ def thermo():
                                                         in dyn() ] ),
                                strict = True ):
         ax.plot( T, 100 * ( c[lbl] / cp - 1 ), label = lbl, **st )
-    Tj, cpj, _ = janaf_rows()
+    T1, cp1 = produce.justice()
     ax.axhline( 0, color = 'k', lw = 0.5 )
     ax.fill_between( T, -np.where( T > 100, 0.5, 1.0 ),
                      np.where( T > 100, 0.5, 1.0 ), color = '0.85',
                      label = 'uncertainty of Cp (Furukawa and Reilly)' )
-    ax.plot( Tj, 100 * ( cpj / np.interp( Tj, T, cp ) - 1 ), 'ks', ms = 4,
+    ax.plot( T, -100 * cp_minus_cv( T, cp ) / cp, 'k:', lw = 1,
+             label = '-(Cp-Cv)/Cp, estimate from NIST-JANAF at 1000 K' )
+    ax.plot( T1, 100 * ( cp1 / np.interp( T1, T, cp ) - 1 ), 'ks', ms = 3,
              mfc = 'none', label = compare.measured(
-                 'NIST-JANAF (Justice), Cp/Cp(Furukawa)-1' ) )
+                 'Justice 1969 (another sample), Cp/Cp(Furukawa)-1' ) )
     ax.set_xlabel( 'Temperature [K]' )
     ax.set_ylabel( 'Cv / Cp - 1 [%]' )
     ax.set_xlim( 0, 315 )
+    ax.set_ylim( -75, 15 )
     ax.legend( frameon = False, fontsize = 7 )
     ax.set_title( 'Harmonic Cv against Cp of Furukawa and Reilly 1970',
                   loc = 'left' )
@@ -228,12 +243,95 @@ def thermo():
                + ', '.join( f'{lbl}: Cv {pct( c[lbl][i] / cp[i] - 1, 1 )},'
                             f' S {pct( s[lbl][i] / S[i] - 1, 1 )}'
                             for lbl, _ in dyn() ) )
-    for t, x in zip( Tj, cpj, strict = True ):
-        i = int( np.argmin( np.abs( T - t ) ) )
-        print( f'NIST-JANAF {t:g}K: Cp {x:.3f} ({pct( x / cp[i] - 1, 1 )}'
-               ' from Furukawa and Reilly), ' + ', '.join(
-                   f'{lbl}: Cv {pct( float( cv5( f, [ t ] )[0] ) / x - 1, 1 )}'
+    justice_print( T, cp )
+
+def justice_print( T, cp ):
+    # Justice 1969 against Furukawa and Reilly 1970 and against the
+    # candidates, and Cv against Cp less the estimate of Cp - Cv.
+    Tj, cpj, Sj, cj, sj = justice_numbers()
+    T1, cp1 = produce.justice()
+    d = cp1 / np.interp( T1, T, cp ) - 1
+    ranges = ( ( 25, 40 ), ( 40, 50 ), ( 50, 100 ), ( 100, 200 ),
+               ( 200, 311 ) )
+    for ( lo, hi ), m in zip( ranges, compare.in_ranges( T1, ranges ),
+                              strict = True ):
+        print( f'Justice Table I, {lo} to {hi}K ({m.sum()} points):'
+               f' Cp/Cp(Furukawa)-1 mean {pct( d[m].mean(), 1 )}, sd'
+               f' {100 * d[m].std():.1f}%, Cv/Cp-1 ' + ', '.join(
+                   f'{lbl} {pct( ( cv5( f, T1[m] ) / cp1[m] - 1 ).mean(), 1 )}'
                    for lbl, f in dyn() ) )
+    for t in ( 30, 40, 50, 70, 100, 150, 200, 250, 298.15 ):
+        i = list( Tj ).index( t )
+        dcv = cp_minus_cv( [ t ], [ cpj[i] ] )[0]
+        print( f'Justice Table II {t:g}K: Cp {cpj[i]:.4g}'
+               f' ({pct( cpj[i] / np.interp( t, T, cp ) - 1, 1 )} from'
+               f' Furukawa), S {Sj[i]:.4g}, Cp-Cv estimate'
+               f' {pct( dcv / cpj[i], 2 )} of Cp, ' + ', '.join(
+                   f'{lbl}: Cv/Cp-1 {pct( cj[lbl][i] / cpj[i] - 1, 1 )},'
+                   f' Cv/(Cp-(Cp-Cv))-1'
+                   f' {pct( cj[lbl][i] / ( cpj[i] - dcv ) - 1, 1 )},'
+                   f' S {pct( sj[lbl][i] / Sj[i] - 1, 1 )}'
+                   for lbl, _ in dyn() ) )
+    k = list( Tj ).index( 298.15 )
+    for tref in ( 800, 1200 ):
+        x = cp_minus_cv( [ 298.15 ], [ cpj[k] ], tref )[0] / cpj[k]
+        print( f'Cp-Cv at 298.15K with A from {tref}K: {pct( x, 2 )} of Cp' )
+    # Entropy from Cp - Cv up to 298.15K (its share of S at 298.15K).
+    tt = np.linspace( 1, 298.15, 2000 )
+    ds = np.trapezoid( cp_minus_cv( tt, np.interp( tt, T, cp ) ) / tt, tt )
+    print( f'Entropy of Cp-Cv up to 298.15K: {ds:.3f} J/(K mol),'
+           f' {pct( ds / Sj[k], 2 )} of S (Justice)' )
+    for t in ( 25.29, 26.69, 28.11 ):
+        print( f'Justice Table I {t}K: Cp {cp1[ list( T1 ).index( t ) ]:.4f}'
+               f' J/(K mol), Furukawa {np.interp( t, T, cp ):.4f}' )
+
+def debye_curves( f, T ):
+    # Debye temperatures (per atom) of the harmonic Cv of data file f.
+    return compare.debye_from_cv( T, compare.cv_file( f, T ) )
+
+def debye():
+    # Debye temperatures of the heat capacity (per atom) from 20 to 120K:
+    # measured (Furukawa and Reilly Table 4, Justice Table I, Cp - Cv being
+    # negligible there) and of the harmonic Cv of the candidates, and the
+    # Debye temperatures at 0K of the candidates.
+    T, cp, _ = produce.furukawa()
+    T1, cp1 = produce.justice()
+    tt = np.arange( 20.0, 121.0, 2.0 )
+    plt = plots.plt()
+    fig, ax = plt.subplots( figsize = ( 6.4, 3.6 ), layout = 'constrained' )
+    for ( lbl, f ), st in zip( dyn(), compare.styles( [ lb for lb, _
+                                                        in dyn() ] ),
+                               strict = True ):
+        ax.plot( tt, debye_curves( f, tt ), label = lbl, **st )
+        th = compare.debye_from_t3( compare.cv_file( f, [ 1.0 ] )[0] )
+        print( f'{lbl}: Debye temperature at 0K {th:.0f}K, at 25, 50, 100K '
+               + ' '.join( f'{x:.0f}' for x in debye_curves(
+                   f, [ 25, 50, 100 ] ) ) + 'K' )
+    m = ( T >= 20 ) & ( T <= 120 )
+    ax.plot( T[m], compare.debye_from_cv( T[m], cp[m] / 5 ), 'ko-', ms = 3,
+             lw = 0.8, label = compare.measured(
+                 'Furukawa and Reilly 1970 (Table 4)' ) )
+    m1 = T1 <= 120
+    ax.plot( T1[m1], compare.debye_from_cv( T1[m1], cp1[m1] / 5 ), 'ks',
+             ms = 3, mfc = 'none', label = compare.measured(
+                 'Justice 1969 (Table I points)' ) )
+    print( 'Debye temperature of Furukawa and Reilly at 20, 30, 50, 100K: '
+           + ' '.join( f'{x:.0f}' for x in compare.debye_from_cv(
+               [ 20, 30, 50, 100 ], [ np.interp( t, T, cp ) / 5 for t
+                                     in ( 20, 30, 50, 100 ) ] ) ) + 'K' )
+    ranges = ( ( 25, 40 ), ( 40, 70 ) )
+    for ( lo, hi ), k in zip( ranges, compare.in_ranges( T1, ranges ),
+                              strict = True ):
+        th = compare.debye_from_cv( T1[k], cp1[k] / 5 )
+        print( f'Debye temperature of Justice, {lo} to {hi}K: mean'
+               f' {th.mean():.0f}K, from {th.min():.0f} to {th.max():.0f}K' )
+    ax.set_xlabel( 'Temperature [K]' )
+    ax.set_ylabel( 'Debye temperature of Cv or Cp [K]' )
+    ax.set_xlim( 20, 120 )
+    ax.legend( frameon = False, fontsize = 7 )
+    ax.set_title( 'Debye temperatures per atom at low temperatures',
+                  loc = 'left' )
+    plots.save( fig, 'debye.svg' )
 
 def msd():
     review.plot_msd( [ ( OLD, old_file() ), *dyn() ], elements, [],
@@ -313,9 +411,17 @@ def validation():
         return pct( s[lbl][i[t]] / S[i[t]] - 1, 1 )
     def below( lbl, t, digits = 0 ):
         return f'{100 * ( 1 - c[lbl][i[t]] / cp[i[t]] ):.{digits}f}%'
-    Tj, cpj, Sj = janaf_rows()
-    j100 = cpj[ list( Tj ).index( 100 ) ] / cp[i[100]] - 1
-    sj = Sj[ list( Tj ).index( 298.15 ) ]
+    T1, cp1 = produce.justice()
+    d1 = cp1 / np.interp( T1, T, cp ) - 1
+    m40, m150 = compare.in_ranges( T1, ( ( 40, 100 ), ( 150, 311 ) ) )
+    Tj, cpj, Sj, cj, sj_ = justice_numbers()
+    k = { t : list( Tj ).index( t ) for t in ( 50, 298.15 ) }
+    sj = Sj[k[298.15]]
+    dcv = cp_minus_cv( [ 298.15 ], [ cpj[k[298.15]] ] )[0] / cpj[k[298.15]]
+    def dj( lbl, t, digits = 0 ):
+        return pct( cj[lbl][k[t]] / cpj[k[t]] - 1, digits )
+    def dsj( lbl ):
+        return pct( sj_[lbl][k[298.15]] / sj - 1, 1 )
     m = { lbl : review.msd_at( f, 293 ) for lbl, f in dyn() }
     def dm( lbl, e ):
         return pct( m[lbl][e] / m[PROP][e] - 1, 1 )
@@ -371,10 +477,26 @@ def validation():
         f' and {dc( ALT_PDB, 200, 1 )}, the force constants of the'
         f' Materials Project (extra curve) {dc( ALT_MP, 20 )},'
         f' {dc( ALT_MP, 50 )}, {dc( ALT_MP, 100, 1 )} and'
-        f' {dc( ALT_MP, 200, 1 )}. NIST-JANAF (extra), from the calorimetry'
-        f' of Justice on another sample, is {pct( j100, 1 )} from Furukawa'
-        ' and Reilly at 100 K. Cp-Cv is not known: no thermal expansion of'
-        ' Be3N2 has been measured.' )
+        f' {dc( ALT_MP, 200, 1 )}. The calorimetry of Justice on another'
+        ' sample (96.7% Be3N2, measured points, extra) is'
+        f' {pct( d1[m40].mean(), 1 )} from Furukawa and Reilly on average'
+        f' from 40 to 100 K and {pct( d1[m150].mean(), 1 )} above 150 K.'
+        ' Below 40 K his points scatter (by up to 20%, as he states) and are'
+        ' far lower. Against Justice the harmonic Cv at 50 and 298.15 K is'
+        f' {dj( PROP, 50 )} and {dj( PROP, 298.15, 1 )} for {fn},'
+        f' {dj( ALT_PDB, 50 )} and {dj( ALT_PDB, 298.15, 1 )} for phonondb'
+        f' and {dj( ALT_MP, 50 )} and {dj( ALT_MP, 298.15, 1 )} for the'
+        ' Materials Project. No thermal expansion or bulk modulus of Be3N2'
+        ' has been measured: Cp-Cv, estimated from the Cp of NIST-JANAF at'
+        ' 1000 K as proportional to T Cp^2, is about'
+        f' {dcv:.1%} of Cp at 298.15 K and below 0.05% under 100 K. Above'
+        ' about 230 K it exceeds the difference between'
+        f' {fn} and the Materials Project, but it lowers all'
+        ' curves alike and is shown to 315 K, the end of the measurements.'
+        ' Below'
+        ' 100 K all calculations are too stiff: the Debye temperature of'
+        ' the measured heat capacity is about 1210 to 1240 K from 40 to'
+        ' 60 K, that of the curves 1290 to 1500 K.' )
     soft = ( S[i[298.15]] - s[PROP][i[298.15]] ) / ( 15 * compare.R )
     s_comment = (
         'Entropy from the heat capacity measured by Furukawa and Reilly'
@@ -387,11 +509,13 @@ def validation():
         f' {ds( ALT_MP, 100 )}, {ds( ALT_MP, 200 )} and'
         f' {ds( ALT_MP, 298.15 )}. At 298.15 K this means phonon energies'
         f' about {soft:.1%}'
-        f' too high on average for {fn}. NIST-JANAF (extra), from the'
-        f' calorimetry of Justice, gives {sj:.2f} J/(K mol) at 298.15 K.' )
+        f' too high on average for {fn}. Justice (extra, another sample)'
+        f' gives {sj:.2f}(42) J/(K mol) at 298.15 K, against which the'
+        f' harmonic entropy is {dsj( PROP )} for {fn}, {dsj( ALT_PDB )} for'
+        f' phonondb and {dsj( ALT_MP )} for the Materials Project.' )
     return f'''\
 # Validation of {fn} against the heat capacity
-# and entropy measured by Furukawa and Reilly 1970 (and NIST-JANAF).
+# and entropy measured by Furukawa and Reilly 1970 and Justice 1969.
 
 [[datafile]]
 file = "{produce.fn_pdb}"
@@ -419,7 +543,7 @@ divide_by = 5
 gamma = [0, 0]
 
 [[plot.data]]
-literature = "janaf_be061_be3n2"
+literature = "justice1969_be3n2"
 divide_by = 5
 gamma = [0, 0]
 extra = true
@@ -438,7 +562,7 @@ divide_by = 5
 gamma = [0, 0]
 
 [[plot.data]]
-literature = "janaf_be061_be3n2_entropy"
+literature = "justice1969_be3n2_entropy"
 divide_by = 5
 gamma = [0, 0]
 extra = true
@@ -480,27 +604,30 @@ def datalib():
         ' extrapolated below 20 K with a Debye function)' + origin,
         'entropy', [ { 'temperatures_K' : T.tolist(),
                        's_J_per_K_mol' : S.tolist() } ] )
-    Tj, cpj, Sj = janaf_rows()
-    jref = { 'authors' : [ 'M.W.Chase' ],
-             'title' : 'NIST-JANAF Thermochemical Tables, Fourth Edition,'
-             ' table Be-061 (beryllium nitride, alpha)',
-             'publication' : 'Journal of Physical and Chemical Reference'
-             ' Data, Monograph 9 (1998)', 'year' : 1998,
-             'doi' : '10.18434/T42S31' }
+    jref = { 'authors' : [ 'B.H.Justice' ],
+             'title' : 'Heat capacities and thermodynamic properties of'
+             ' alpha-beryllium nitride from 25 to 310 K',
+             'publication' : 'Journal of Chemical and Engineering Data 14'
+             ' (1969) 384-386', 'year' : 1969,
+             'doi' : '10.1021/je60042a033' }
     jorigin = (
-        ' of alpha-Be3N2 per mol of Be3N2, from 100 to 300 K, from table'
-        ' Be-061 of NIST-JANAF, based below 310 K on the adiabatic'
-        ' calorimetry of B. H. Justice (25 to 310 K). An evaluation, so'
-        ' shown as calculated.' )
+        ' of alpha-Be3N2 per mol of Be3N2 (1 cal = 4.1840 J), by adiabatic'
+        ' calorimetry of a sample of 96.7% Be3N2, 2.7% BeO, 0.2% Be, 0.1% C'
+        ' and 0.3% Fe, corrected for these impurities. Scatter within 0.5%'
+        ' above 100 K, rising to 20% at 25 K, as stated.' )
+    T1, cp1 = produce.justice()
     compare.export_literature(
-        'janaf_be061_be3n2', jref, 'Heat capacity Cp' + jorigin,
-        'heat_capacity', [ { 'temperatures_K' : Tj.tolist(),
-                             'cp_J_per_K_mol' : cpj.tolist() } ],
-        calculated = True )
+        'justice1969_be3n2', jref, 'Heat capacity Cp' + jorigin
+        + ' The 91 measured points of Table I, from 25 to 310 K.',
+        'heat_capacity', [ { 'temperatures_K' : T1.tolist(),
+                             'cp_J_per_K_mol' : cp1.tolist() } ] )
+    Tj, _, Sj = produce.justice_smoothed()
     compare.export_literature(
-        'janaf_be061_be3n2_entropy', jref, 'Entropy' + jorigin, 'entropy',
+        'justice1969_be3n2_entropy', jref, 'Entropy' + jorigin
+        + ' Smoothed values of Table II from 30 to 310 K (with a Debye T^3'
+        ' law below 25 K), S(298.15 K) = 8.17(10) cal/(K mol).', 'entropy',
         [ { 'temperatures_K' : Tj.tolist(),
-            's_J_per_K_mol' : Sj.tolist() } ], calculated = True )
+            's_J_per_K_mol' : Sj.tolist() } ] )
 
 def main():
     s = structures()
@@ -516,6 +643,7 @@ def main():
     vdos()
     low_energy_weight()
     thermo()
+    debye()
     msd()
     xs()
     xs_numbers()

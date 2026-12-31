@@ -1,12 +1,12 @@
 summary = """
-Beryllium nitride in its cubic alpha form (anti-bixbyite structure), stable up to about 1720K, above which hexagonal beta-Be3N2 forms. The structure is the X-ray powder refinement of Reckeweg et al. (2003) at 293K. The VDOS curves come from the PBEsol phonon calculation of phonondb entry mp-18337, processed with OCLIMAX, and start at 31.5meV, below which NCrystal extends them as E^2. The anisotropic displacements have the shapes of the same calculation, none having been measured.
+Beryllium nitride in its cubic alpha form (anti-bixbyite structure), stable up to about 1720K, above which hexagonal beta-Be3N2 forms. The structure is the X-ray powder refinement of Reckeweg et al. (2003) at 293K. The VDOS curves come from the PBEsol phonon calculation of phonondb entry mp-18337, processed with OCLIMAX, and start at 31.5meV, below which NCrystal extends them as E^2. The displacement shapes are those of the same calculation, none having been measured.
 
-Against the calorimetry of Furukawa and Reilly (1970), the harmonic heat capacity is 2.0 to 3.1% low from 150 to 300K and the entropy at 298.15K 3.2% low. The phonondb curves without OCLIMAX are further off (2.8 to 5.1% and 4.8%), and so are the Materials Project force constants (2.6 to 3.8% and 3.6%), though these are closer below 100K. There all are far too low (37% at 20K, 34% with the Materials Project). All three give total cross sections within 0.3% at 293K. No neutron measurements of Be3N2 were found.
+Against the calorimetry of two samples (Furukawa and Reilly 1970, Justice 1969) the harmonic heat capacity is 1.5 to 3.1% low from 150 to 300K (about 1% of it is Cp-Cv) and the entropy at 298.15K 2.5 to 3.2% low, closer than the phonondb curves without OCLIMAX or the Materials Project force constants. Below 100K all three are far too low (19 to 38% at 50K). They give total cross sections within 0.3% at 293K. No neutron measurements of Be3N2 were found.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of Be3N2_sg206_BerylliumNitride.ncmat against the heat capacity
-# and entropy measured by Furukawa and Reilly 1970 (and NIST-JANAF).
+# and entropy measured by Furukawa and Reilly 1970 and Justice 1969.
 
 [[datafile]]
 file = "Be3N2_sg206_BerylliumNitride_phonondb.ncmat"
@@ -24,7 +24,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Adiabatic calorimetry of Furukawa and Reilly on a powder of 96.2 wt% Be3N2, corrected for its 3.7 wt% BeO and 0.04 wt% Be, smoothed values from 20 to 315 K (estimated uncertainty 1% below 100 K and 0.5% above). A water analysis, set aside by the authors, would mean 2.7 wt% Be(OH)2 in the sample, not corrected for. The harmonic Cv of Be3N2_sg206_BerylliumNitride.ncmat is below Cp by 37% at 20 K, 27% at 50 K, 8.1% at 100 K and 2.0% at 200 K. Below 100 K it depends mostly on the phonons below 30 meV, where its VDOS curves are extended as E^2. phonondb (extra curve) gives -55%, -38%, -11.8% and -3.2%, the force constants of the Materials Project (extra curve) -34%, -21%, -7.6% and -2.6%. NIST-JANAF (extra), from the calorimetry of Justice on another sample, is -1.8% from Furukawa and Reilly at 100 K. Cp-Cv is not known: no thermal expansion of Be3N2 has been measured."
+comment = "Adiabatic calorimetry of Furukawa and Reilly on a powder of 96.2 wt% Be3N2, corrected for its 3.7 wt% BeO and 0.04 wt% Be, smoothed values from 20 to 315 K (estimated uncertainty 1% below 100 K and 0.5% above). A water analysis, set aside by the authors, would mean 2.7 wt% Be(OH)2 in the sample, not corrected for. The harmonic Cv of Be3N2_sg206_BerylliumNitride.ncmat is below Cp by 37% at 20 K, 27% at 50 K, 8.1% at 100 K and 2.0% at 200 K. Below 100 K it depends mostly on the phonons below 30 meV, where its VDOS curves are extended as E^2. phonondb (extra curve) gives -55%, -38%, -11.8% and -3.2%, the force constants of the Materials Project (extra curve) -34%, -21%, -7.6% and -2.6%. The calorimetry of Justice on another sample (96.7% Be3N2, measured points, extra) is -2.7% from Furukawa and Reilly on average from 40 to 100 K and -0.6% above 150 K. Below 40 K his points scatter (by up to 20%, as he states) and are far lower. Against Justice the harmonic Cv at 50 and 298.15 K is -25% and -1.5% for Be3N2_sg206_BerylliumNitride.ncmat, -36% and -2.2% for phonondb and -19% and -2.0% for the Materials Project. No thermal expansion or bulk modulus of Be3N2 has been measured: Cp-Cv, estimated from the Cp of NIST-JANAF at 1000 K as proportional to T Cp^2, is about 0.9% of Cp at 298.15 K and below 0.05% under 100 K. Above about 230 K it exceeds the difference between Be3N2_sg206_BerylliumNitride.ncmat and the Materials Project, but it lowers all curves alike and is shown to 315 K, the end of the measurements. Below 100 K all calculations are too stiff: the Debye temperature of the measured heat capacity is about 1210 to 1240 K from 40 to 60 K, that of the curves 1290 to 1500 K."
 xmin = 10
 xmax = 315
 
@@ -34,7 +34,7 @@ divide_by = 5
 gamma = [0, 0]
 
 [[plot.data]]
-literature = "janaf_be061_be3n2"
+literature = "justice1969_be3n2"
 divide_by = 5
 gamma = [0, 0]
 extra = true
@@ -43,7 +43,7 @@ extra = true
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropy from the heat capacity measured by Furukawa and Reilly (extrapolated below 20 K with a Debye function), with S(298.15 K) = 34.42(30) J/(K mol). The harmonic entropy of Be3N2_sg206_BerylliumNitride.ncmat is -15.6%, -4.9% and -3.2% from it at 100, 200 and 298.15 K, that of phonondb -22.1%, -7.5% and -4.8%, that of the Materials Project -12.9%, -5.1% and -3.6%. At 298.15 K this means phonon energies about 0.9% too high on average for Be3N2_sg206_BerylliumNitride.ncmat. NIST-JANAF (extra), from the calorimetry of Justice, gives 34.13 J/(K mol) at 298.15 K."
+comment = "Entropy from the heat capacity measured by Furukawa and Reilly (extrapolated below 20 K with a Debye function), with S(298.15 K) = 34.42(30) J/(K mol). The harmonic entropy of Be3N2_sg206_BerylliumNitride.ncmat is -15.6%, -4.9% and -3.2% from it at 100, 200 and 298.15 K, that of phonondb -22.1%, -7.5% and -4.8%, that of the Materials Project -12.9%, -5.1% and -3.6%. At 298.15 K this means phonon energies about 0.9% too high on average for Be3N2_sg206_BerylliumNitride.ncmat. Justice (extra, another sample) gives 34.18(42) J/(K mol) at 298.15 K, against which the harmonic entropy is -2.5% for Be3N2_sg206_BerylliumNitride.ncmat, -4.1% for phonondb and -2.9% for the Materials Project."
 xmin = 10
 xmax = 315
 
@@ -53,7 +53,7 @@ divide_by = 5
 gamma = [0, 0]
 
 [[plot.data]]
-literature = "janaf_be061_be3n2_entropy"
+literature = "justice1969_be3n2_entropy"
 divide_by = 5
 gamma = [0, 0]
 extra = true

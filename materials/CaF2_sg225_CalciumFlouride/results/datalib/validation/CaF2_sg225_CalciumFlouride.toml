@@ -58,7 +58,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Ca"
 cfg = [""]
-comment = "Neutron powder diffraction at room temperature (Cheetham et al. 1971, 0.0072(5) Aa^2), single crystal X-ray diffraction at 100 K (Kleemiss et al. 2021, 0.00334) and X-ray powder diffraction at 298 K (Schreyer et al. 2014, 0.00629). CaF2_sg225_CalciumFlouride.ncmat is -9%, -11% and +6% from them, the curves of the Materials Project -9%, -10% and +6%. The heat capacity, which like the displacements depends most on the lowest phonon energies, shows the phonons of CaF2_sg225_CalciumFlouride.ncmat to be too soft, which would make its displacements too large, not too small. At room temperature the X-ray powder values are 13% (Ca) and 24% (F) below the neutron ones, far beyond the uncertainties."
+comment = "Neutron powder diffraction at room temperature (Cheetham et al. 1971, 0.0072(5) Aa^2), single crystal X-ray diffraction at 100 K (Kleemiss et al. 2021, 0.00334) and X-ray powder diffraction at 298 K (Schreyer et al. 2014, 0.00629). CaF2_sg225_CalciumFlouride.ncmat is -9%, -11% and +6% from them, the curves of the Materials Project -9%, -10% and +6%. The temperature factor used by Cooper and Rouse 1971 with single crystal neutron data, calculated from the phonons measured by Elcombe and Pryor 1970 (not refined, as it correlated with the extinction), 0.00642 Aa^2, shown as calculated: CaF2_sg225_CalciumFlouride.ncmat is +2% from it, the Materials Project +3%. The heat capacity, which like the displacements depends most on the lowest phonon energies, shows the phonons of CaF2_sg225_CalciumFlouride.ncmat to be a few per cent too soft, which makes its displacements a few per cent too large, as found against the values of Cooper and Rouse. At room temperature the X-ray powder values are 13% (Ca) and 24% (F) below the neutron ones, far beyond the uncertainties."
 xmin = 5
 xmax = 1000
 
@@ -74,11 +74,15 @@ element = "Ca"
 literature = "schreyer2014_caf2_ca"
 element = "Ca"
 
+[[plot.data]]
+literature = "cooper1971_caf2_ca"
+element = "Ca"
+
 [[plot]]
 kind = "msd"
 title = "displacements of F"
 cfg = [""]
-comment = "Neutron powder diffraction at room temperature (Cheetham et al. 1971, 0.0103(3) Aa^2), single crystal X-ray diffraction at 100 K (Kleemiss et al. 2021, 0.00505) and X-ray powder diffraction at 298 K (Schreyer et al. 2014, 0.00783). CaF2_sg225_CalciumFlouride.ncmat is -10%, -8% and +19% from them, the curves of the Materials Project -11%, -9% and +19%."
+comment = "Neutron powder diffraction at room temperature (Cheetham et al. 1971, 0.0103(3) Aa^2), single crystal X-ray diffraction at 100 K (Kleemiss et al. 2021, 0.00505) and X-ray powder diffraction at 298 K (Schreyer et al. 2014, 0.00783). CaF2_sg225_CalciumFlouride.ncmat is -10%, -8% and +19% from them, the curves of the Materials Project -11%, -9% and +19%. The temperature factor used by Cooper and Rouse 1971 with single crystal neutron data, calculated from the phonons measured by Elcombe and Pryor 1970 (not refined, as it correlated with the extinction), 0.00883 Aa^2, shown as calculated: CaF2_sg225_CalciumFlouride.ncmat is +4% from it, the Materials Project +4%."
 xmin = 5
 xmax = 1000
 
@@ -92,6 +96,10 @@ element = "F"
 
 [[plot.data]]
 literature = "schreyer2014_caf2_f"
+element = "F"
+
+[[plot.data]]
+literature = "cooper1971_caf2_f"
 element = "F"
 
 [[plot]]

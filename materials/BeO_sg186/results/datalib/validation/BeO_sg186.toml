@@ -13,20 +13,20 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "BeO_sg186_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the PBEsol phonon calculation of phonondb (mp-2542, with Born charges). Its zone-centre optical frequencies are within 5% of the measured ones, but its branches are on average -3% to -6% from the phonons measured by neutron scattering along [01-10] and [0001] (the longitudinal acoustic branch along [0001]: +4%). Its harmonic heat capacity is +3.2%, +11.6%, +8.5%, +1.7% from the measured one at 20, 50, 100 and 200 K (the file: -13.2%, -0.7%, +5.1%, +2.8%), and its entropy at 298.15 K +2.4%. Its mean squared displacements at 293 K are 0.00414 (Be) and 0.00321 Å² (O), against 0.00413 and 0.00311 Å² for the file. Its total cross sections are those of the file within 0.1%."
+reason = "VDOS from the PBEsol phonon calculation of phonondb (mp-2542, with Born charges). Its zone-centre optical frequencies are within 5% of the measured ones, but its branches are on average -3% to -6% from the phonons measured by neutron scattering along [01-10] and [0001] (the longitudinal acoustic branch along [0001]: +4%). Its harmonic heat capacity is +3.2%, +11.6%, +8.5%, +1.7% from the measured one at 20, 50, 100 and 200 K (the file: -13.2%, -0.7%, +5.1%, +2.8%), and its entropy at 298.15 K +2.4%. Its mean squared displacements at 293 K are 0.00414 (Be) and 0.00321 Å² (O), against 0.00413 and 0.00311 Å² for the file. Its sound velocities are -1% to -2% (longitudinal) and -6% to -10% (transverse) from those measured by inelastic X-ray scattering (Bosak et al. 2008). Its total cross sections are those of the file within 0.1%."
 extra = true
 
 [[datafile]]
 file = "BeO_sg186_mp.ncmat"
 label = "Materials Project (pheasy)"
-reason = "VDOS from the force constants and Born charges of the Materials Project (mp-2542, pheasy). Its zone-centre optical frequencies are within 5% of the measured ones, but its branches are on average -2% to -10% from the phonons measured by neutron scattering (the longitudinal acoustic branch along [0001]: +1%), and its longitudinal sound velocity along [001] is -8% from that of the elastic constants. Its harmonic heat capacity is +14.8%, +14.9%, +9.2%, +2.1% from the measured one at 20, 50, 100 and 200 K, and its entropy at 298.15 K +2.9%. Its mean squared displacements at 293 K are 0.00420 (Be) and 0.00325 Å² (O)."
+reason = "VDOS from the force constants and Born charges of the Materials Project (mp-2542, pheasy). Its zone-centre optical frequencies are within 5% of the measured ones, but its branches are on average -2% to -10% from the phonons measured by neutron scattering (the longitudinal acoustic branch along [0001]: +1%), and its sound velocities are -2% to -7% (longitudinal) and -12% to -15% (transverse) from those measured by inelastic X-ray scattering (Bosak et al. 2008). Its harmonic heat capacity is +14.8%, +14.9%, +9.2%, +2.1% from the measured one at 20, 50, 100 and 200 K, and its entropy at 298.15 K +2.9%. Its mean squared displacements at 293 K are 0.00420 (Be) and 0.00325 Å² (O)."
 extra = true
 
 [[plot]]
 kind = "total_xs"
 title = "powder at room temperature"
 cfg = [""]
-comment = "Transmission of microcrystalline BeO powder at room temperature (Fermi, Sturm and Sachs 1947), with a mechanical velocity selector and with a crystal spectrometer. Above 30 meV the file is -1.4% and +0.0% from the two data sets. Below 30 meV the measured edges are broadened by the resolution, and below the Bragg cut-off at 3.7 meV the measured 1.2 to 1.7 b/atom are far above the calculated 0.25 b/atom (inelastic scattering and absorption), perhaps from small-angle scattering by the fine powder. phonondb and the Materials Project give the same cross sections within 0.1%."
+comment = "Transmission of microcrystalline BeO powder at room temperature (Fermi, Sturm and Sachs 1947), with a mechanical velocity selector and with a crystal spectrometer. Above 30 meV the file is -1.4% and +0.0% from the two data sets. Below 30 meV the measured edges are broadened by the resolution, and below the Bragg cut-off at 3.7 meV the measured 1.2 to 1.7 b/atom are far above the calculated 0.25 b/atom (inelastic scattering and absorption), perhaps from small-angle scattering by the fine powder. phonondb and the Materials Project give the same cross sections within 0.1%. Not shown: means over Maxwell spectra (neutron temperature 100 K above that of the sample) of the total cross section of sintered BeO (density 2.80 to 2.85 g/cm³, grains mostly 10 to 20 µm) measured at 290, 800, 1300 and 1500 K (Zhezherun et al. 1963, Table 1, stated error 1 to 2%). The flux-weighted means of the file are +2.4%, -0.3%, -2.6%, -1.4% from them, and those of phonondb and the Materials Project the same within 0.1%. At 290 K the measured mean depends on the grain size (from 9.44 to 9.97 barn per BeO for mean grain sizes from 29 to 8 µm, their Table 2), so through extinction and texture, which NCrystal does not include."
 xmin = 1e-3
 xmax = 1
 
@@ -42,7 +42,7 @@ divide_by = 2
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Smoothed values of the adiabatic calorimetry of Furukawa and Reilly 1968 on sintered BeO from 15 to 373 K (their Table 2, measured from 15.6 K, stated uncertainty 0.1% above 100 K and up to 5 to 10% at 15 K), and NIST-JANAF table Be-044 (an evaluation which follows them below 300 K, shown as calculated). The harmonic Cv of the file is -13.2%, -7.8%, -0.7% from the measured Cp at 20, 30 and 50 K, +4.6% at 80 K, +5.1% at 100 K, +2.8% at 200 K and +0.6% at 298.15 K, where Cp - Cv is at most 0.10 J/(K mol) (0.4%, from the thermal expansion of Hazen and Finger and the elastic constants of Bentle). The measured heat capacity at 30 K is that of a Debye temperature of 1245 K, that of the file of 1279 K (elastic constants of Bentle: 1260 K at 0 K). phonondb (extra curve): +3.2%, +11.6%, +8.5%, -0.2% at 20, 50, 100 and 298.15 K, Debye temperature at 30 K 1210 K."
+comment = "Smoothed values of the adiabatic calorimetry of Furukawa and Reilly 1968 on sintered BeO from 15 to 373 K (their Table 2, measured from 15.6 K, stated uncertainty 0.1% above 100 K and up to 5 to 10% at 15 K), and NIST-JANAF table Be-044 (an evaluation which follows them below 300 K, shown as calculated). The harmonic Cv of the file is -13.2%, -7.8%, -0.7% from the measured Cp at 20, 30 and 50 K, +4.6% at 80 K, +5.1% at 100 K, +2.8% at 200 K and +0.6% at 298.15 K, where Cp - Cv is at most 0.10 J/(K mol) (0.4%, from the thermal expansion of Hazen and Finger and the elastic constants of Bentle). The measured heat capacity at 30 K is that of a Debye temperature of 1245 K, that of the file of 1279 K (elastic constants at 0 K: 1312 K from inelastic X-ray scattering, Bosak et al. 2008, 1260 K from ultrasound, Bentle 1966). phonondb (extra curve): +3.2%, +11.6%, +8.5%, -0.2% at 20, 50, 100 and 298.15 K, Debye temperature at 30 K 1210 K."
 xmin = 10
 xmax = 2300
 
@@ -147,7 +147,7 @@ kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-M", "Gamma-A"]
 direction_vectors = { "Gamma-M" = [1, 0, 0], "Gamma-A" = [0, 0, 1] }
-comment = "Phonons measured by inelastic neutron scattering on a single crystal at room temperature (Ostheller, Schmunk and Kearney 1968, Table I of the report: transverse and longitudinal acoustic branches and the low optical branch along [01-10], transverse acoustic, transverse optical and longitudinal acoustic branches along [0001]). The wave vectors of the longitudinal acoustic branch along [0001] are q/qmax x 0.7177 1/Å, as plotted in the report (its table gives q/qmax x 1.3446 1/Å, the value along [01-10]). At the zone centre: the infrared and Raman frequencies of Loh (1968) as quoted in that report. Lines from the zone centre: sound velocities of the elastic constants of Bentle (1966, pulse echo, as given in the abstract) and the density of the file, 3.008 g/cm³. At their first points the measured acoustic branches are within 4.5% of the slopes of the elastic constants. phonondb (PBEsol, with Born charges) gives the optical frequencies at the zone centre within 5%, but its branches are on average -3% to -6% from the measured ones (the longitudinal acoustic branch along [0001]: +4%). The phonon spectra of the file come from another calculation, whose branches are not available."
+comment = "Phonons measured by inelastic neutron scattering on a single crystal at room temperature (Ostheller, Schmunk and Kearney 1968, Table I of the report: transverse and longitudinal acoustic branches and the low optical branch along [01-10], transverse acoustic, transverse optical and longitudinal acoustic branches along [0001]). The wave vectors of the longitudinal acoustic branch along [0001] are q/qmax x 0.7177 1/Å, as plotted in the report (its table gives q/qmax x 1.3446 1/Å, the value along [01-10]). At the zone centre: the infrared and Raman frequencies of Loh (1968) as quoted in that report. Lines from the zone centre: sound velocities of the elastic constants of Bentle (1966, pulse echo, as given in the abstract) and the density of the file, 3.008 g/cm³, and those measured by inelastic X-ray scattering on a single crystal at room temperature (Bosak et al. 2008, Table II, uncertainties 1%). The two agree within 1.5% except the transverse wave polarised in the basal plane (C66), which is -9.7% with the constants of Bentle. At their first points the measured acoustic branches are within 4.5% of the slopes of the elastic constants. phonondb (PBEsol, with Born charges) gives the optical frequencies at the zone centre within 5%, but its branches are on average -3% to -6% from the measured ones (the longitudinal acoustic branch along [0001]: +4%), and its sound velocities -1% to -2% (longitudinal) and -6% to -10% (transverse) from those of Bosak et al. The phonon spectra of the file come from another calculation, whose branches are not available."
 
 [[plot.data]]
 literature = "ostheller1968_beo_branches"
@@ -157,6 +157,9 @@ literature = "ostheller1968_beo_gamma"
 
 [[plot.data]]
 literature = "bentle1966_beo_sound"
+
+[[plot.data]]
+literature = "bosak2008_beo_sound"
 
 [[plot.data]]
 literature = "togo_phonondb_mp2542_beo"

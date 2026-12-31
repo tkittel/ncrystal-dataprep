@@ -1,0 +1,13 @@
+# Bosak et al., Phys. Rev. B 77 (2008) 224303, Table III (p. 224303-3):
+# elastic constants and bulk modulus B of BeO (GPa). "present" are those of
+# the sound velocities of Table II (measured), "ultrasonic a" and
+# "ultrasonic b" previous measurements (their refs. 21 and 22, b is Bentle
+# 1966), "xray" the bulk modulus of single crystal X-ray diffraction (ref.
+# 23), "dft" a calculation (ref. 14). _err the uncertainties as printed
+# (none printed for the previous measurements).
+source,kind,C11,C11_err,C12,C12_err,C13,C13_err,C33,C33_err,C44,C44_err,C66,C66_err,B,B_err
+present,measured,454,10,85,16,77,5,488,10,155,3,185,4,208,9
+ultrasonic a,measured,460.6,,126.5,,88.5,,491.6,,147.7,,167.0,,224,
+ultrasonic b,measured,470,,168,,119,,494,,153,,152,,249,
+xray,measured,,,,,,,,,,,,,212,3
+dft,calculated,439.1,0.3,105,2,72,1,463,2,142.1,0.5,167,2,204,1

@@ -1,0 +1,55 @@
+{
+ "id": "bosak2008_beo_sound",
+ "reference": {
+  "authors": ["A.Bosak", "K.Schmalzl", "M.Krisch", "W.van Beek", "V.Kolobanov"],
+  "title": "Lattice dynamics of beryllium oxide: Inelastic x-ray scattering and ab initio calculations",
+  "publication": "Physical Review B 77 (2008) 224303",
+  "year": 2008,
+  "doi": "10.1103/PhysRevB.77.224303"
+ },
+ "origin": "Sound velocities of BeO measured by inelastic X-ray scattering on a single crystal (flux grown) at room temperature (taken as 293 K), from the slopes of the acoustic branches, Table II of the publication with its uncertainties: LA along [110] and TA along [100] polarised along [1-20] in the basal plane, where they do not depend on the direction (Gamma-M), LA along [001] (Gamma-A), and TA along [100] polarised along [001], which by symmetry (C44) is also the TA wave along [001] (both directions). The quasi modes along [203] are not given. One series per wave, with the polarisation of the transverse waves (TA) in its label.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "LA",
+   "velocity_m_per_s": 12310,
+   "velocity_err_m_per_s": 120,
+   "method": "inelastic X-ray scattering"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-A",
+   "branch": "LA",
+   "velocity_m_per_s": 12760,
+   "velocity_err_m_per_s": 130,
+   "method": "inelastic X-ray scattering"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 7190,
+   "velocity_err_m_per_s": 70,
+   "method": "inelastic X-ray scattering"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-A",
+   "branch": "TA [100]",
+   "velocity_m_per_s": 7190,
+   "velocity_err_m_per_s": 70,
+   "method": "inelastic X-ray scattering"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA [010]",
+   "velocity_m_per_s": 7850,
+   "velocity_err_m_per_s": 80,
+   "method": "inelastic X-ray scattering"
+  }
+ ]
+}

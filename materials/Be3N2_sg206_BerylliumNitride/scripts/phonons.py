@@ -21,9 +21,6 @@
 ##                                                                            ##
 ################################################################################
 
-# Fetches the input files: the data file as it is in NCrystal, the CIF files
-# of the three UF6 structures in COD (Levy et al. 1976, single crystal
-
 # Phonons of alpha-Be3N2 from phonondb (mp-18337, PBEsol, force constants
 # of the conventional cell of 80 atoms, no Born charges) and from the force
 # constants of the Materials Project (mp-18337, VASP and pheasy, 2x2x2

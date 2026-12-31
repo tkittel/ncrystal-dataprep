@@ -30,8 +30,10 @@ NCMAT v8
 # cell of 80 atoms, without Born charges). Their harmonic heat capacity is
 # below the heat capacity measured by adiabatic calorimetry [4] by 55% at 20K,
 # 38% at 50K, 11.8% at 100K and 2.8% at 298.15K, and their entropy at 298.15K
-# is 4.8% below the measured one. The mean squared displacements at 293K are
-# 0.0042Aa^2 (Be) and 0.0029Aa^2 (N).
+# is 4.8% below the measured one. Against the calorimetry of another sample
+# [5] the heat capacity is 36% low at 50K and 2.2% at 298.15K, the entropy at
+# 298.15K 4.1%. The mean squared displacements at 293K are 0.0042Aa^2 (Be) and
+# 0.0029Aa^2 (N).
 #
 # References:
 #  [1]: Wriedt, H. A. and Okamoto, H., "The Be-N (beryllium-nitrogen) system",
@@ -46,6 +48,9 @@ NCMAT v8
 #       properties of alpha-beryllium nitride, Be3N2, from 20 to 315 K",
 #       Journal of Research of the National Bureau of Standards A 74 (1970)
 #       617, https://doi.org/10.6028/jres.074A.049
+#  [5]: Justice, B. H., "Heat capacities and thermodynamic properties of
+#       alpha-beryllium nitride from 25 to 310 K", Journal of Chemical and
+#       Engineering Data 14 (1969) 384, https://doi.org/10.1021/je60042a033
 #
 @CELL
   cubic 8.14518

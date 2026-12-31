@@ -29,7 +29,8 @@
 # phonondb and the force constants of the Materials Project. Also writes
 # the values transcribed from Tables 1 and 2 of Wu et al. 2007 (neutron
 # powder diffraction of CaD2 at 9 and 298K), and digitises the neutron
-# spectrum of CaH2 at 20K of Colognesi et al. 2007 (Fig. 3a). NIST-JANAF
+# spectrum of CaH2 at 20K of Colognesi et al. 2007 (Fig. 3a), and in TABLES
+# the band energies of Morris et al. 2004 (295 and 10K). NIST-JANAF
 # has no table of CaH2, and EXFOR no cross sections of CaH2 or CaD2 (see
 # README.md).
 
@@ -126,6 +127,37 @@ def colognesi( p ):
                            ' Sigma(Q,E) (arbitrary units, pixels above the '
                            'first point)' ) )
 
+# Values transcribed from publications that are not open: file name: (doi,
+# origin, note, text).
+TABLES = {
+    'morris2004_text.csv' : ( '10.1016/S0925-8388(03)00631-5', (
+        'P. Morris, D. K. Ross, S. Ivanov, D. R. Weaver and O. Serot, J. '
+        'Alloys Compd. 363 (2004) 85' ), 'values given in the text', """\
+# Morris et al., J. Alloys Compd. 363 (2004) 85, text (abstract and pp. 87
+# to 88): features of the neutron spectrum of CaH2 (about 95% pure, Ca(OH)2
+# the main impurity) measured at 295 and 10 K with the IN1 Be filter
+# spectrometer (ILL, 15 to 200 meV, final energy about 3.4 meV). Energies
+# in meV as stated (a range, or one value for "about", or an upper limit).
+# The two optic bands are of H (abstract: the lower one of the distorted
+# octahedral site, the upper one of the distorted tetrahedral site, each
+# split into three peaks). The 10 K spectrum differs by sharper peaks only
+# (p. 87). Only figures give the spectra.
+feature,low_meV,high_meV,page
+acoustic modes at or below about,,20,87
+acoustic mode centred at about,25,25,87
+O-H libration of the Ca(OH)2 impurity at about,40,40,87
+first optic band,70,100,87
+highest sub-peak of the first band just below,,80,87
+second optic band,110,140,87
+centre of the second band at about,125,130,88
+optic modes tail off at about,200,200,88
+""" ) }
+
+def tables( p ):
+    for fn, ( doi, origin, note, text ) in TABLES.items():
+        p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
+               terms = 'publication-values', note = note ).write_text( text )
+
 def main():
     p = fetch.Provenance()
     fetch.upstream_ncmat( p, 'CaH2_sg62_CalciumHydride.ncmat' )
@@ -154,6 +186,7 @@ def main():
            ).write_text(
                         wu_text )
     colognesi( p )
+    tables( p )
     p.write()
 
 if __name__ == '__main__':

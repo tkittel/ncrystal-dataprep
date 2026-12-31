@@ -25,7 +25,8 @@
 # Fetches the input files: the data file as it was, CIF files of the
 # structures compared (and of the measured displacements), the phonons of
 # phonondb and of the Materials Project (VDOS candidates), the NIST-JANAF
-# table, and the tables of publications used (transcribed). EXFOR has no
+# table, and the tables of publications used (transcribed, those not open
+# in TABLES). EXFOR has no
 # total cross sections of CaF2 (see README.md). The Materials Project files
 # need an API key: without one, earlier copies and their provenance are
 # kept.
@@ -241,7 +242,39 @@ HUFFMAN = """\
 30.08,0.3135,cal/(mole K),495
 """
 
+# Values transcribed from tables of publications that are not open:
+# file name: (doi, origin, text).
+TABLES = {
+    'cooper1971_table12.csv' : ( '10.1107/S0567739471001360', (
+        'M. J. Cooper and K. D. Rouse, Acta Cryst. A27 (1971) 622' ), """\
+# M. J. Cooper and K. D. Rouse, Acta Cryst. A27 (1971) 622, Table 12 (p.
+# 628): neutron scattering amplitude b_M of the metal (1e-12 cm), harmonic
+# (alpha, 1e-12 erg/Aa^2) and anharmonic (beta_F, 1e-12 erg/Aa^3)
+# parameters of the one particle potentials, temperature factors B (Aa^2)
+# and B/a^2 (1e-2) of CaF2, SrF2 and BaF2 at room temperature from single
+# crystal neutron diffraction, _sd the standard deviations as printed. The
+# CaF2 values without one were not refined (correlation with extinction)
+# but held fixed at values calculated from the temperature factors of
+# Elcombe and Pryor 1970 from phonon frequency measurements (p. 627). Only
+# beta_F was refined for CaF2. BaF2: Cooper, Rouse and Willis 1968.
+quantity,CaF2,CaF2_sd,SrF2,SrF2_sd,BaF2,BaF2_sd
+b_M,0.488,,0.688,0.013,0.522,0.13
+alpha_M,6.30,,5.63,0.011,4.71,0.04
+alpha_F,4.58,,3.77,0.06,3.04,0.01
+-beta_F,5.66,1.16,3.95,0.46,3.06,0.26
+-beta_F/alpha_F,1.24,0.25,1.05,0.12,1.01,0.09
+alpha_M/alpha_F,1.38,,1.49,0.03,1.55,0.01
+B_M,0.507,,0.567,0.011,0.678,0.005
+B_F,0.697,,0.846,0.013,1.048,0.004
+B_M/a^2,1.70,,1.69,0.03,1.76,0.01
+B_F/a^2,2.34,,2.51,0.04,2.73,0.01
+""" ) }
+
 def tables( p ):
+    for fn, ( doi, origin, text ) in TABLES.items():
+        p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
+               terms = 'publication-values',
+               note = 'values transcribed from the table' ).write_text( text )
     for fn, text, origin, doi, note in (
             ( 'todd1949_table1.csv', todd.format( todd_rows = TODD ),
               'S. S. Todd, J. Am. Chem. Soc. 71 (1949) 4115',

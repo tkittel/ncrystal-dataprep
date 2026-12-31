@@ -26,13 +26,15 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-2741
 #
 # The VDOS curves were calculated by K. Ramic (ESS Spallation Physics group)
-# with OCLIMAX [6] from the phonopy [1] files of phonondb [2]. They start at
+# with OCLIMAX [7] from the phonopy [1] files of phonondb [2]. They start at
 # 15.6meV, and NCrystal extends them below as E^2, which puts too many phonons
 # at low energies: their harmonic heat capacity is +37% and +38% from the one
 # measured on a single crystal [3] at 10 and 30K, +7% from the one of [4] at
 # 95.04K, and their entropy at 298.15K is +3% from NIST-JANAF. Their mean
 # squared displacements at 293K are Ca 0.0073 and F 0.0097Aa^2, while neutron
-# powder diffraction at room temperature gives 0.0072 and 0.0103Aa^2 [5].
+# powder diffraction at room temperature gives 0.0072 and 0.0103Aa^2 [5], and
+# the temperature factors used by Cooper and Rouse [6] (from the measured
+# phonons) 0.00642 and 0.00883Aa^2.
 #
 # Both sites are cubic (m-3m and -43m), so their displacements are isotropic
 # (no uij).
@@ -55,7 +57,10 @@ NCMAT v8
 #       structure of calcium fluoride containing excess anions: I. Bragg
 #       scattering", Journal of Physics C 4 (1971) 3107,
 #       https://doi.org/10.1088/0022-3719/4/18/016
-#  [6]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+#  [6]: Cooper, M. J. and Rouse, K. D., "A neutron diffraction study of SrF2
+#       and CaF2", Acta Crystallographica A27 (1971) 622,
+#       https://doi.org/10.1107/S0567739471001360
+#  [7]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
 #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 #       Chemical Theory and Computation 16 (2020) 5212,
 #       https://doi.org/10.1021/acs.jctc.0c00569

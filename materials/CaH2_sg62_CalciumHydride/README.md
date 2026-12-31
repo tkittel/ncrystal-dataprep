@@ -21,6 +21,15 @@
   measured edge, and the measured rise of the D displacement is 17 to 23%
   above all of them. The validation page is written for the proposed file
   as the data file, with the phonondb curves as the alternative.
+- The neutron spectra of Morris et al. 2004 at 295 and 10 K put the H
+  bands at room temperature where Colognesi et al. find them at 20 K (70
+  to 100 and 110 to 140 meV), and differ from 295 to 10 K by sharper
+  peaks only. So the calculated bands need no softening for room
+  temperature beyond what the 20 K spectrum shows. The centre of the
+  upper band (125 to 130 meV) agrees with every candidate (126.0 to 128.5
+  meV). The strongest peak of the lower band, just below 80 meV, is at its
+  bottom, while every calculated H curve has its largest value near the
+  top of that band (94.5 to 97.5 meV).
 - Header problems of the file, to fix with any change of it: the phase
   range "from 0 to 1200K" (CaH2 transforms at 780C, about 1050 K, Peterson
   and Fattore 1961), a dead phonondb address, a third author (Kolesnikov)
@@ -100,6 +109,19 @@ measurement and calculation (see Structure).
   displacements of the paper are constrained, so not used).
 - Sichla and Jacobs, Eur. J. Solid State Inorg. Chem. 33 (1996) 453, COD
   4030809: X-ray, CaD2 at 293 K.
+- Morris, Ross, Ivanov, Weaver and Serot, J. Alloys Compd. 363 (2004) 85,
+  doi 10.1016/S0925-8388(03)00631-5 (not open, values of the text
+  transcribed, input/morris2004_text.csv): neutron spectra of CaH2 (about
+  95% pure, Ca(OH)2 the main impurity, about 1.7 g) at 295 and 10 K with
+  the IN1 Be filter spectrometer (ILL, 15 to 200 meV), spectra only in
+  Figs. 1 to 3 (not digitised). The text gives acoustic modes at or below
+  about 20 meV and one at about 25 meV, an O-H libration of Ca(OH)2 at
+  about 40 meV, a first optic band at 70 to 100 meV with its strongest
+  sub-peak just below 80 meV, a second at 110 to 140 meV with its centre
+  at about 125 to 130 meV (each split into three peaks), and optic modes
+  tailing off at about 200 meV. From 295 to 10 K the optic peaks only
+  sharpen (thermal broadening). The abstract gives the temperature as 20
+  C, the text as 295 K. The resolution is not stated.
 - Maeland, J. Chem. Phys. 52 (1970) 3952: cold neutron spectra of CaH2,
   optical bands peaking at 690 and 1010 cm-1 (85.5 and 125.2 meV), poorly
   resolved.
@@ -233,6 +255,33 @@ of phonondb (134.3 Aa^3) and of the Materials Project (137.3 Aa^3) are
 made at cells 8.6 and 6.5% below the measured one, which raises the H
 energies, phonondb more.
 
+Against the band energies given in the text of Morris et al. 2004 (295
+K), from the H curves without broadening (half-height edges of each band,
+energy of its largest value, centroid of the upper band from 105 to 155
+meV):
+
+| | lower band (meV) | largest | upper band (meV) | centroid |
+|---|---|---|---|---|
+| measured (Morris 2004, 295 K) | 70 to 100 | just below 80 | 110 to 140 | 125 to 130 |
+| file (NCrystal 4.4.6) | 80.2 to 98.2 | 96.7 | 116.2 to 139.5 | 128.5 |
+| Materials Project, with LO-TO (proposed) | 77.5 to 95.5 | 94.5 | 115.0 to 136.0 | 126.0 |
+| phonondb, with LO-TO | 80.5 to 98.0 | 97.5 | 117.5 to 139.0 | 128.5 |
+
+The text gives ranges, not edges at a defined height, so only offsets of
+several meV are meaningful: the lower band starts 7.5 to 10.5 meV above
+70 meV in every curve, as against the 20 K spectrum, and the upper band
+agrees. The strongest measured peak of the lower band lies at its bottom
+(just below 80 meV at 295 K, 74.6 meV at 20 K), while every calculated H
+curve has its largest value near the top of the band (94.5 to 97.5 meV),
+so the calculations put too few H modes at the bottom of the lower band.
+Morris et al. see the same band ranges at 295 K as Colognesi et al. at 20
+K (71 to 101 and 111 to 141 meV in their text), and no shift from 295 to
+10 K, only sharper peaks. So the lower band edge is low at all
+temperatures and does not call for a softening of the curves for room
+temperature. The acoustic features at or below about 20 and at about 25
+meV match the Ca peaks of all curves (16.0 to 19.0 and 22.0 to 24.5
+meV).
+
 ### Displacements
 
 ![msd](results/plots/msd.svg)
@@ -256,7 +305,9 @@ of the file (2.6 esd too large: too much Ca weight at low energy). The
 rise of D is larger than any harmonic calculation gives, which points to
 anharmonic softening of the H vibrations (and thermal expansion: the
 measured cell grows by 0.9% from 9 to 298 K), as the low lower H band
-edge does at 20 K. At 9 K the calculated D msd, 0.01498 (Materials
+edge does at 20 K. Morris et al. 2004 see no shift of the H bands from 10
+to 295 K, only broader peaks, so any such softening is not a shift of the
+bands by more than the few meV their text resolves. At 9 K the calculated D msd, 0.01498 (Materials
 Project) and 0.01454 Aa^2 (phonondb), bracket the measured mean, 0.01474
 Aa^2 (per site the Materials Project is +0.8% and +2.2%, phonondb -1.5%
 and -1.4%, esd 1.4 and 1.1%).
@@ -304,9 +355,10 @@ NCrystal 4.4.6 is not shipped.
   the lower H band starts 4.5 meV too high, and the rise of the D
   displacement is 17% too small (anharmonic softening). A calculation at
   the measured cell would be the next candidate (no DFT was run here).
-- The measured temperature dependence of the H bands (Morris et al. 2004,
-  10 and 295 K) would show how much they soften at room temperature:
-  requested in `open.json`.
+- The spectra of Morris et al. 2004 are only in figures. Their text gives
+  no shift of the H bands from 10 to 295 K, so no softening for room
+  temperature is proposed. Digitising their Fig. 2 would not change the
+  choice.
 - The header problems listed in the Summary, if the VDOS is kept.
 
 ## References
@@ -331,7 +383,7 @@ NCrystal 4.4.6 is not shipped.
   https://doi.org/10.1063/1.1673594
 - D. D. Wagman et al., J. Phys. Chem. Ref. Data 11 (1982) suppl. 2.
 - P. Morris, D. K. Ross, S. Ivanov, D. R. Weaver and O. Serot, J. Alloys
-  Compd. 363 (2004) 88, https://doi.org/10.1016/S0925-8388(03)00631-5
+  Compd. 363 (2004) 85, https://doi.org/10.1016/S0925-8388(03)00631-5
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonopy, phonondb).
 - phonondb mp-23713:

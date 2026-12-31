@@ -1,3 +1,7 @@
 stdlib = [ "CaF2_sg225_CalciumFlouride.ncmat" ]
 slow = [ "fetch.py", "phonons.py" ]
 quick = [ "produce.py", "plots.py" ]
+changelog = """CaF2_sg225_CalciumFlouride.ncmat: VDOS curves replaced by those made \
+with phonopy from phonondb mp-2741 (PBEsol, with Born charges), header \
+updated (phase range 0 to 1691K, references, heat capacity, entropy and \
+msd of the curves against measured values)."""

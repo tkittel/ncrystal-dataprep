@@ -1,0 +1,12 @@
+# Zhezherun et al., Soviet Atomic Energy 13 (1963) 852 (translated from
+# Atomnaya Energiya 13 (1962) 250), Table 1 (p. 855): total cross section
+# (barn per BeO molecule) of sintered BeO (density 2.80 to 2.85 g/cm3,
+# extruded, grains mostly 10 to 20 um) measured at 290 to 1500 K, averaged
+# over a Maxwell spectrum of neutron temperature Tn: the mean (mean) and
+# the inverse of the mean of 1/sigma (harmonic). Stated error of the means
+# 1 to 2% (p. 855).
+T_K,Tn,mean_barn,harmonic_barn,harmonic_Tn_eq_T_barn
+290,T+100K,9.56,8.56,8.53
+800,T+100K,10.09,10.26,10.12
+1300,T+100K,10.42,10.68,10.62
+1500,T+100K,10.32,10.5,10.4

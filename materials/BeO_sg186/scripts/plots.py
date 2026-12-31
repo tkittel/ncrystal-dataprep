@@ -29,10 +29,15 @@
 # uij compared, VDOS curves, heat capacity and entropy against NIST-JANAF,
 # msd against the X-ray refinements of Hazen and Finger (1986), the phonon
 # branches against the optical frequencies and the sound velocities of the
-# elastic constants, and total cross sections against Fermi et al. (1947).
+# elastic constants (Bentle 1966) and of inelastic X-ray scattering (Bosak
+# et al. 2008), and total cross sections against Fermi et al. (1947). Also
+# printed: the cross sections of the candidates against those of Begum et
+# al. (1962, cold neutrons, 100 to 1000 K) and Zhezherun et al. (1963,
+# Maxwell averages, 290 to 1500 K).
 # Printed: the checks behind the README (structures, uij, element data
 # against EXFOR, zone centre, Cp - Cv). Also the files for ncrystal-datalib.
 
+import functools
 import json
 
 import NCrystal as NC
@@ -127,6 +132,32 @@ def elastic():
           for r in rows( 'bentle1966_abstract.csv' ) }
     C['C66'] = ( C['C11'] - C['C12'] ) / 2
     return C
+
+def bosak():
+    # Elastic constants (GPa) measured by Bosak et al. (Table III, from the
+    # sound velocities of inelastic X-ray scattering of Table II).
+    r = next( x for x in rows( 'bosak2008_table3.csv' )
+              if x['source'] == 'present' )
+    return { k : float( r[k] ) for k in ( 'C11', 'C12', 'C13', 'C33', 'C44',
+                                          'C66' ) }
+
+# Waves of Table II of Bosak et al. as (propagation, polarisation) in SOUND
+# (in the basal plane the velocities do not depend on the direction, and
+# C44 gives both transverse waves of [001] and [100] polarised along c).
+# The quasi modes along [203] are not used.
+BOSAK_WAVES = { 'LA[110]' : ( ( '[100]', '[100]' ), ),
+                'LA[001]' : ( ( '[001]', '[001]' ), ),
+                'TA[100]<001>' : ( ( '[100]', '[001]' ),
+                                   ( '[001]', '[100]' ) ),
+                'TA[100]<1-20>' : ( ( '[100]', '[010]' ), ) }
+
+def sound_bosak():
+    # [(propagation, polarisation, direction, v, error (km/s), branch)]
+    # measured by Bosak et al. (Table II).
+    dn = { d : x for d, _, x, _ in SOUND }
+    return [ ( d, p, dn[d], float( r['v_km_s'] ), float( r['v_err_km_s'] ),
+               r['branch'] ) for r in rows( 'bosak2008_table2.csv' )
+             for d, p in BOSAK_WAVES.get( r['branch'], () ) ]
 
 def density():
     return NC.createInfo( str( matutils.subdir( 'results' ) / fn ) ).density
@@ -264,9 +295,9 @@ def expansion():
     c0, c1 = cif_cell( 'cod_9014120.cif' ), cif_cell( 'cod_9015790.cif' )
     return tuple( ( c1[k] / c0[k] - 1 ) / ( 543 - 293 ) for k in ( 'a', 'c' ) )
 
-def bulk_modulus():
-    # Reuss bulk modulus (GPa) of the elastic constants of Bentle.
-    C = elastic()
+def bulk_modulus( C = None ):
+    # Reuss bulk modulus (GPa) of elastic constants C (default Bentle).
+    C = elastic() if C is None else C
     M = np.zeros( ( 6, 6 ) )
     M[0, 0] = M[1, 1] = C['C11']
     M[0, 1] = M[1, 0] = C['C12']
@@ -559,6 +590,151 @@ def plot_xs():
         print( f'{lbl}: total xs / Fermi - 1: ' + ', '.join(
             f'{k} {v:+.1%} ({n} points)' for k, ( v, n ) in r.items() ) )
 
+KB = 8.617333262e-5   # eV/K
+
+def begum_consts():
+    # Table 1 and text values of Begum et al.
+    t1 = { r['symbol'] : float( r['value'] )
+           for r in rows( 'begum1962_table1.csv' ) }
+    tx = { r['quantity'] : ( float( r['value'] ),
+                             float( r['error'] ) if r['error'] else None )
+           for r in rows( 'begum1962_text.csv' ) }
+    return t1, tx
+
+def begum_coef():
+    # Slope (barn K^-3.5) times Theta^3 of the incoherent one phonon
+    # absorption cross section of a Debye solid at low temperature against
+    # T^(7/2), per molecule: 3 zeta(7/2) Gamma(7/2) (s/m) (k/E)^(1/2) with s/m
+    # and E of Table 1 of Begum et al. Their eq. (1) as printed lacks the
+    # factor 3 zeta(7/2) = 3.38.
+    from scipy.special import gamma, zeta
+    t1, _ = begum_consts()
+    return float( 3 * zeta( 3.5 ) * gamma( 3.5 ) * t1['s/m BeO']
+                  * np.sqrt( KB / t1['E'] ) )
+
+BEGUM_WL = 5.55
+BEGUM_T = np.arange( 150.0, 331.0, 15.0 )
+
+def xs_molecule( f, T, wl = BEGUM_WL ):
+    # Total cross section (barn per BeO) of data file f at T (K), wl (Aa).
+    m = NC.load( f'{f};temp={T}K' )
+    return 2 * float( m.scatter.xsect( wl = wl )
+                      + m.absorption.xsect( wl = wl ) )
+
+def debye_ncmat( th ):
+    # Text of the data file with Debye model VDOS of temperature th (K)
+    # for both elements.
+    t = ( matutils.subdir( 'results' ) / fn ).read_text()
+    return t[:t.index( '@DYNINFO' )] + ''.join(
+        f'@DYNINFO\n  element  {e}\n  fraction 1/2\n  type     vdosdebye\n'
+        f'  debye_temp {th}\n' for e in elements )
+
+def begum_fit( f, T = BEGUM_T ):
+    # Debye temperature (with begum_coef), slope and intercept of a straight
+    # line fitted to the total cross section at 5.55 Aa against T^(7/2).
+    b, a = np.polyfit( T**3.5, [ xs_molecule( f, t ) for t in T ], 1 )
+    return float( ( begum_coef() / b )**( 1 / 3 ) ), float( b ), float( a )
+
+DEBYE_TH = ( 1100, 1220, 1300 )
+
+@functools.cache
+def begum():
+    # The fit of begum_fit for the candidates and for Debye models of the
+    # temperatures DEBYE_TH, and the candidates' Debye temperatures of
+    # equal slope (interpolated between the Debye models).
+    deb = {}
+    for th in DEBYE_TH:
+        nm = f'beo_debye_{th}.ncmat'
+        NC.registerInMemoryFileData( nm, debye_ncmat( th ) )
+        deb[th] = begum_fit( nm )
+    res = {}
+    for lbl, f in dyn():
+        t, b, a = begum_fit( f )
+        res[lbl] = ( t, b, a, float( np.interp( t, [ deb[x][0] for x in
+                                                     DEBYE_TH ], DEBYE_TH ) ) )
+    return res, deb
+
+def print_begum():
+    _, tx = begum_consts()
+    th, dth = tx['debye temperature of the T^(7/2) slope']
+    c = begum_coef()
+    res, deb = begum()
+    print( f'Begum et al.: Theta {th:g}({dth:g}) K, slope {c / th**3:.3e}'
+           f' ({c / ( th + dth )**3:.3e} to {c / ( th - dth )**3:.3e})'
+           f' barn/K^3.5, intercept {tx["intercept"][0]} barn per BeO; fits'
+           f' {BEGUM_T[0]:g} to {BEGUM_T[-1]:g} K' )
+    for t, ( a, b, i ) in deb.items():
+        print( f'  Debye model {t} K: Theta of the fit {a:.0f} K, slope'
+               f' {b:.3e}, intercept {i:.3f}' )
+    for lbl, f in dyn():
+        a, b, i, td = res[lbl]
+        print( f'  {lbl}: Theta of the fit {a:.0f} K, slope {b:.3e}'
+               f' ({b / ( c / th**3 ) - 1:+.0%} from the measured), intercept'
+               f' {i:.3f}, Debye model of equal slope {td:.0f} K; cross'
+               ' section per BeO at 100, 200, 300, 600, 1000 K: ' + ', '.join(
+                   f'{xs_molecule( f, t ):.3f}' for t in ( 100, 200, 300, 600,
+                                                          1000 ) ) )
+        for T in ( np.arange( 100.0, 331.0, 15.0 ),
+                   np.arange( 150.0, 371.0, 15.0 ) ):
+            print( f'    fit {T[0]:g} to {T[-1]:g} K: Theta'
+                   f' {begum_fit( f, T )[0]:.0f} K' )
+    m = NC.load( f'{dyn()[0][1]};temp=293K' )
+    print( f'  absorption per BeO at {BEGUM_WL} Aa:'
+           f' {2 * m.absorption.xsect( wl = BEGUM_WL ):.4f} barn' )
+
+ZH_E = np.geomspace( 1e-5, 10.0, 8000 )
+
+def maxwell_mean( f, T, tn, weight = 'flux' ):
+    # Mean total cross section (barn per BeO) of data file f at T (K) over
+    # a Maxwell spectrum of temperature tn: weighted by the flux (E
+    # exp(-E/kT)) or by the density (E^(1/2) exp(-E/kT)) of the neutrons.
+    E = ZH_E
+    x = 2 * compare.total_xs( NC.load( f'{f};temp={T}K' ), NC.ekin2wl( E ) )
+    w = ( E if weight == 'flux' else np.sqrt( E ) ) * np.exp(
+        -E / ( KB * tn ) )
+    return float( np.trapezoid( x * w, E ) / np.trapezoid( w, E ) )
+
+def zhezherun_meas():
+    # {T: mean (barn per BeO)} of Table 1 of Zhezherun et al. (Tn = T +
+    # 100 K) and [(sample, mean grain size (um), mean)] of their Table 2.
+    t1 = { float( r['T_K'] ) : float( r['mean_barn'] )
+           for r in rows( 'zhezherun1963_table1.csv' ) }
+    t2 = [ ( r['sample'], float( r['grain_mean_um'] ),
+             float( r['mean_barn'] ) )
+           for r in rows( 'zhezherun1963_table2.csv' ) ]
+    return t1, t2
+
+@functools.cache
+def zhezherun():
+    # {label: {T: (flux mean, density mean)}} of the candidates at the
+    # temperatures of Table 1 of Zhezherun et al., Tn = T + 100 K.
+    t1, _ = zhezherun_meas()
+    return { lbl : { T : ( maxwell_mean( f, T, T + 100 ),
+                           maxwell_mean( f, T, T + 100, 'density' ) )
+                     for T in t1 } for lbl, f in dyn() }
+
+def print_zhezherun():
+    t1, t2 = zhezherun_meas()
+    print( 'Zhezherun et al., Table 1: ' + ', '.join(
+        f'{T:g} K {v}' for T, v in t1.items() ) + '; Table 2 (290 K): '
+        + ', '.join( f'sample {s} ({g:g} um) {v}' for s, g, v in t2 ) )
+    for lbl, r in zhezherun().items():
+        print( f'  {lbl}: flux mean ' + ', '.join(
+            f'{T:g} K {v[0]:.3f} ({v[0] / t1[T] - 1:+.1%})'
+            for T, v in r.items() ) + '; density mean ' + ', '.join(
+            f'{v[1]:.3f} ({v[1] / t1[T] - 1:+.1%})' for T, v in r.items() ) )
+        print( '    rise from 290 K: ' + ', '.join(
+            f'{T:g} K {v[0] - r[290.0][0]:+.3f} (measured'
+            f' {t1[T] - t1[290.0]:+.2f})' for T, v in r.items()
+            if T != 290 ) )
+    f = dyn()[0][1]
+    for cfg in ( ';comp=bragg', ';bragg=0' ):
+        x = 2 * NC.load( f'{f};temp=290K{cfg}' ).scatter.xsect(
+            wl = NC.ekin2wl( ZH_E ) )
+        w = ZH_E * np.exp( -ZH_E / ( KB * 390 ) )
+        print( f'  file{cfg} at 290 K, flux mean (Tn 390 K):'
+               f' {np.trapezoid( x * w, ZH_E ) / np.trapezoid( w, ZH_E ):.3f}' )
+
 def zone_centre():
     # Optical frequencies and sound velocities against the calculations.
     meas = optical()
@@ -581,7 +757,20 @@ def zone_centre():
             print( f'sound {d} pol. {p}: elastic constants {v:.3f} km/s, '
                    f'{key} {calc[( d, p )]:.3f} '
                    f'({calc[( d, p )] / v - 1:+.1%})' )
+    for key in ( 'phonondb', 'mp' ):
+        calc = { ( d, p ) : v for d, p, v
+                 in review.phonopy_results( key )['sound'] }
+        for d, p, _, v, dv, b in sound_bosak():
+            print( f'sound {d} pol. {p}: Bosak et al. {b} {v:.2f}({dv:.2f})'
+                   f' km/s, {key} {calc[( d, p )]:.3f}'
+                   f' ({calc[( d, p )] / v - 1:+.1%})' )
     C, rho = elastic(), density()
+    for d, p, _, v, _, b in sound_bosak():
+        k = next( x[3] for x in SOUND if x[:2] == ( d, p ) )
+        vb = np.sqrt( C[k] / rho )
+        print( f'{b} ({d}, {p}): Bosak et al. {v:.2f} km/s, sqrt({k}/rho) of'
+               f' their Table III {np.sqrt( bosak()[k] / rho ):.3f}, of Bentle'
+               f' {vb:.3f} ({vb / v - 1:+.1%})' )
     print( f'density {rho:.4f} g/cm3, elastic constants (GPa) {C}, Reuss '
            f'bulk modulus {bulk_modulus():.1f} GPa' )
     d, aa, ac = cp_minus_cv()
@@ -627,6 +816,12 @@ def plot_dispersion():
             ax.plot( x, 4.135667696 * v * x * qlen[dn] * 10,
                      'k-', lw = 1.2, label = compare.measured(
                          'sound, Bentle 1966' ) if i == 0 else None )
+        for i, ( _, _, _, v, _, _ ) in enumerate(
+                x for x in sound_bosak() if x[2] == dn ):
+            x = np.array( [ 0, 0.12 ] )
+            ax.plot( x, 4.135667696 * v * x * qlen[dn] * 10,
+                     'k--', lw = 1.0, label = compare.measured(
+                         'sound, Bosak et al. 2008' ) if i == 0 else None )
         ax.set_title( dn, fontsize = 9 )
         ax.set_xlim( 0, 0.5 )
         ax.set_xlabel( 'xi [r.l.u.]' )
@@ -666,17 +861,17 @@ def summary():
         print( f'{lbl}: msd at 20K ' + ', '.join( f'{e} {m[e]:.5f}'
                                                    for e in elements ) )
 
-KB = 8.617333262e-5   # eV/K
-
 def furukawa_text():
     return { ( r['quantity'], r['note'] ) : float( r['value'] )
              for r in rows( 'furukawa1968_text.csv' ) }
 
-def debye_elastic():
-    # Debye temperature (K) at 0 K of the elastic constants of Bentle and
-    # the density of the data file: mean of 1/v^3 of the three waves over
-    # all directions (Christoffel equation, Gauss-Legendre in cos(theta)).
-    C, rho = elastic(), 1e3 * density()
+def debye_elastic( C = None ):
+    # Debye temperature (K) at 0 K of elastic constants C (default Bentle)
+    # and the density of the data file: mean of 1/v^3 of the three waves
+    # over all directions (Christoffel equation, Gauss-Legendre in
+    # cos(theta)).
+    C = elastic() if C is None else C
+    rho = 1e3 * density()
     M = np.zeros( ( 6, 6 ) )
     M[0, 0] = M[1, 1] = C['C11']
     M[0, 1] = M[1, 0] = C['C12']
@@ -726,21 +921,42 @@ def theta_meas( T = 30 ):
     Tf, cp, _ = furukawa()
     return theta_eff( cp[Tf == T][0] / 2, T )
 
+def vdos_debye( f, th ):
+    # VDOS of data file f (both elements) over the Debye law of the Debye
+    # temperature th (K) at 1 to 30 meV.
+    info = NC.createInfo( str( f ) )
+    E = np.arange( 1, 31 ) * 1e-3
+    g = sum( d.fraction * np.interp( E, *compare.full_vdos(
+        f, d.atomData.displayLabel() ) ) for d in info.dyninfos )
+    return E, g / ( 3 * E**2 / ( KB * th )**3 )
+
+def vdos_theta( f, th ):
+    # Range of VDOS / Debye law (th) from 5 to 15 meV, and the Debye
+    # temperature of the mean ratio there (th / mean^(1/3)).
+    E, r = vdos_debye( f, th )
+    sel = ( E > 0.0045 ) & ( E < 0.0155 )
+    return float( r[sel].min() ), float( r[sel].max() ), float(
+        th * np.mean( r[sel] )**( -1 / 3 ) )
+
 def print_debye():
     th, vm = debye_elastic()
+    thb, vmb = debye_elastic( bosak() )
     ft = furukawa_text()
-    print( f'Debye temperature at 0 K: elastic constants {th:.0f} K (mean'
-           f' sound velocity {vm:.0f} m/s), Furukawa and Reilly'
+    print( f'Debye temperature at 0 K: elastic constants of Bentle {th:.0f} K'
+           f' (mean sound velocity {vm:.0f} m/s, Reuss bulk modulus'
+           f' {bulk_modulus():.1f} GPa), of Bosak et al. {thb:.0f} K'
+           f' ({vmb:.0f} m/s, {bulk_modulus( bosak() ):.1f} GPa), Furukawa and'
+           ' Reilly'
            f' {ft[( "debye_temperature_0K", "extrapolation of this study" )]:g}'
            ' K' )
     for lbl, f in dyn():
-        info = NC.createInfo( str( f ) )
-        E = np.arange( 1, 31 ) * 1e-3
-        g = sum( d.fraction * np.interp( E, *compare.full_vdos(
-            f, d.atomData.displayLabel() ) ) for d in info.dyninfos )
-        r = g / ( 3 * E**2 / ( KB * th )**3 )
-        print( f'{lbl}: VDOS / Debye law ({th:.0f} K) at 1 to 30 meV: '
-               + ' '.join( f'{x:.2f}' for x in r ) )
+        for t in ( th, thb ):
+            _, r = vdos_debye( f, t )
+            print( f'{lbl}: VDOS / Debye law ({t:.0f} K) at 1 to 30 meV: '
+                   + ' '.join( f'{x:.2f}' for x in r ) )
+        lo, hi, tv = vdos_theta( f, thb )
+        print( f'  5 to 15 meV: {lo:.2f} to {hi:.2f} of the Debye law of'
+               f' Bosak et al., Debye temperature of the mean {tv:.0f} K' )
     for T in THETA_T:
         print( f'Debye temperature from the heat capacity at {T} K:'
                f' Furukawa and Reilly {theta_meas( T ):.0f} K, ' + ', '.join(
@@ -780,11 +996,12 @@ def q( text ):
     return json.dumps( text, ensure_ascii = False )
 
 def sv_devs( key ):
-    # Sound velocities of a calculation over those of the elastic
-    # constants - 1: {(propagation, polarisation): deviation}.
+    # Sound velocities of a calculation over those measured by Bosak et al.
+    # - 1: {(propagation, polarisation): deviation}.
     calc = { ( d, p ) : v for d, p, v in review.phonopy_results( key )[
         'sound'] }
-    return { ( d, p ) : calc[( d, p )] / v - 1 for d, p, _, v in sound_meas() }
+    return { ( d, p ) : calc[( d, p )] / v - 1
+             for d, p, _, v, _, _ in sound_bosak() }
 
 def opt_devs( key ):
     # Optical frequencies of a calculation over the measured ones - 1.
@@ -796,7 +1013,23 @@ def validation():
     n = nums()
     f, p, mp = n['file'], n['pdb'], n['mp']
     th_el, _ = debye_elastic()
+    th_b, _ = debye_elastic( bosak() )
     dcv, _, _ = cp_minus_cv()
+    svp = sv_devs( 'phonondb' )
+    zh = zhezherun()
+    zt1, zt2 = zhezherun_meas()
+    def zdev( lbl ):
+        return ', '.join( pct( v[0] / zt1[T] - 1, 1 )
+                          for T, v in zh[lbl].items() )
+    def svr( d, keys ):
+        v = [ d[k] for k in keys ]
+        return f'{pct( max( v ) )} to {pct( min( v ) )}'
+    ta = ( ( '[100]', '[001]' ), ( '[001]', '[100]' ), ( '[100]', '[010]' ) )
+    la = ( ( '[100]', '[100]' ), ( '[001]', '[001]' ) )
+    c66 = ( '[100]', '[010]' )
+    sb = { ( d, p ) : v for d, p, _, v in sound_meas() }
+    bb = { ( d, p ) : sb[( d, p )] / v - 1
+           for d, p, _, v, _, _ in sound_bosak() }
     T, cp, _ = janaf()
     svm = sv_devs( 'mp' )
     op, om = opt_devs( 'phonondb' ), opt_devs( 'mp' )
@@ -804,9 +1037,9 @@ def validation():
     def m( key, el ):
         return n[key]['m293'][el]
     bp, bm = branch_devs( 'phonondb' ), branch_devs( 'mp' )
-    la = ( 'LA(Δ1)', 'Gamma-A' )
+    la_b = ( 'LA(Δ1)', 'Gamma-A' )
     def brange( bd ):
-        v = [ x[0] for k, x in bd.items() if k != la ]
+        v = [ x[0] for k, x in bd.items() if k != la_b ]
         return f'{pct( max( v ) )} to {pct( min( v ) )}'
     def low( d, temps ):
         return ', '.join( pct( d['low'][t] if t in d['low'] else d['cv'][t],
@@ -821,14 +1054,17 @@ def validation():
         ' ones, but its branches are on average'
         f' {brange( bp )} from the phonons measured by neutron scattering'
         ' along [01-10] and [0001] (the longitudinal acoustic branch along'
-        f' [0001]: {pct( bp[la][0] )}). Its harmonic heat capacity is'
+        f' [0001]: {pct( bp[la_b][0] )}). Its harmonic heat capacity is'
         f' {low( p, ( 20, 50, 100, 200 ) )} from the measured one at 20, 50,'
         f' 100 and 200 K (the file: {low( f, ( 20, 50, 100, 200 ) )}), and'
         f' its entropy at 298.15 K {pct( p["s298"], 1 )}. Its mean squared'
         f' displacements at 293 K are {m( "pdb", "Be" ):.5f} (Be) and'
         f' {m( "pdb", "O" ):.5f} Å² (O), against {m( "file", "Be" ):.5f} and'
-        f' {m( "file", "O" ):.5f} Å² for the file. Its total cross sections'
-        ' are those of the file within 0.1%.' )
+        f' {m( "file", "O" ):.5f} Å² for the file. Its sound velocities are'
+        f' {svr( svp, la )} (longitudinal) and {svr( svp, ta )} (transverse)'
+        ' from those measured by inelastic X-ray scattering (Bosak et al.'
+        ' 2008). Its total cross sections are those of the file within'
+        ' 0.1%.' )
     reason_mp = (
         'VDOS from the force constants and Born charges of the Materials'
         ' Project (mp-2542, pheasy). Its zone-centre optical frequencies are'
@@ -836,9 +1072,10 @@ def validation():
         f' measured ones, but its branches are'
         f' on average {brange( bm )} from the phonons measured by neutron'
         ' scattering (the longitudinal acoustic branch along [0001]:'
-        f' {pct( bm[la][0] )}), and its longitudinal sound velocity along'
-        f' [001] is {pct( svm[( "[001]", "[001]" )], 0 )} from that of the'
-        ' elastic constants. Its harmonic heat capacity is'
+        f' {pct( bm[la_b][0] )}), and its sound velocities are'
+        f' {svr( svm, la )} (longitudinal) and {svr( svm, ta )} (transverse)'
+        ' from those measured by inelastic X-ray scattering (Bosak et al.'
+        ' 2008). Its harmonic heat capacity is'
         f' {low( mp, ( 20, 50, 100, 200 ) )} from the measured one at 20, 50,'
         f' 100 and 200 K, and its entropy at 298.15 K {pct( mp["s298"], 1 )}.'
         f' Its mean squared displacements at 293 K are {m( "mp", "Be" ):.5f}'
@@ -858,7 +1095,9 @@ def validation():
         ' of Hazen and Finger and the elastic constants of Bentle). The'
         f' measured heat capacity at 30 K is that of a Debye temperature of'
         f' {thm:.0f} K, that of the file of {f["debye"]:.0f} K (elastic'
-        f' constants of Bentle: {th_el:.0f} K at 0 K). phonondb (extra'
+        f' constants at 0 K: {th_b:.0f} K from inelastic X-ray scattering,'
+        f' Bosak et al. 2008, {th_el:.0f} K from ultrasound, Bentle 1966).'
+        ' phonondb (extra'
         f' curve): {low( p, ( 20, 50, 100, 298.15 ) )} at 20, 50, 100 and'
         f' 298.15 K, Debye temperature at 30 K {p["debye"]:.0f} K.' )
     s_comment = (
@@ -907,14 +1146,23 @@ def validation():
         ' of Loh (1968) as quoted in that report. Lines from the zone'
         ' centre: sound velocities of the elastic constants of Bentle (1966,'
         ' pulse echo, as given in the abstract) and the density of the file,'
-        f' {density():.3f} g/cm³. At their first points the measured'
+        f' {density():.3f} g/cm³, and those measured by inelastic X-ray'
+        ' scattering on a single crystal at room temperature (Bosak et al.'
+        ' 2008, Table II, uncertainties 1%). The two agree within'
+        f' {100 * max( abs( v ) for k, v in bb.items() if k != c66 ):.1f}%'
+        ' except the transverse wave polarised in the basal plane (C66),'
+        f' which is {pct( bb[c66], 1 )} with the constants of Bentle. At their'
+        ' first points the measured'
         ' acoustic branches are within'
         f' {100 * max( abs( s / h - 1 ) for s, h in osl.values() ):.1f}% of'
         ' the slopes of the elastic constants. phonondb (PBEsol, with Born'
         ' charges) gives the optical frequencies at the zone centre within'
         f' {100 * max( abs( v ) for v in op.values() ):.0f}%, but its'
         f' branches are on average {brange( bp )} from the measured ones'
-        f' (the longitudinal acoustic branch along [0001]: {pct( bp[la][0] )}).'
+        ' (the longitudinal acoustic branch along [0001]:'
+        f' {pct( bp[la_b][0] )}),'
+        f' and its sound velocities {svr( svp, la )} (longitudinal) and'
+        f' {svr( svp, ta )} (transverse) from those of Bosak et al.'
         ' The phonon spectra of the file come from another calculation,'
         ' whose branches are not available.' )
     xs = f['xs']
@@ -929,7 +1177,19 @@ def validation():
         ' are far above the calculated 0.25 b/atom (inelastic scattering and'
         ' absorption), perhaps from small-angle scattering by the fine'
         ' powder. phonondb and the Materials Project give the same cross'
-        ' sections within 0.1%.' )
+        ' sections within 0.1%. Not shown: means over Maxwell spectra'
+        ' (neutron temperature 100 K above that of the sample) of the total'
+        ' cross section of sintered BeO (density 2.80 to 2.85 g/cm³, grains'
+        ' mostly 10 to 20 µm) measured at 290, 800, 1300 and 1500 K'
+        ' (Zhezherun et al. 1963, Table 1, stated error 1 to 2%). The'
+        f' flux-weighted means of the file are {zdev( OLD )} from them, and'
+        ' those of phonondb and the Materials Project the same within 0.1%.'
+        ' At 290 K the measured mean depends on the grain size (from'
+        f' {min( v for _, _, v in zt2 )} to {max( v for _, _, v in zt2 )}'
+        ' barn per BeO for mean grain sizes from'
+        f' {max( g for _, g, _ in zt2 ):g} to {min( g for _, g, _ in zt2 ):g}'
+        ' µm, their Table 2), so through extinction and texture, which'
+        ' NCrystal does not include.' )
     line_reason = (
         'Branches at steps of 0.01 in xi, followed through crossings by'
         ' eigenvector overlap: the largest second difference along a branch'
@@ -1067,6 +1327,9 @@ literature = "ostheller1968_beo_gamma"
 literature = "bentle1966_beo_sound"
 
 [[plot.data]]
+literature = "bosak2008_beo_sound"
+
+[[plot.data]]
 literature = "togo_phonondb_mp2542_beo"
 line = true
 line_reason = {q( line_reason.format( d2['phonondb'] ) )}
@@ -1100,6 +1363,11 @@ BENTLE = ref( [ 'G.G.Bentle' ], 'Elastic constants of single-crystal BeO at'
               ' room temperature', 'Journal of the American Ceramic Society'
               ' 49 (1966) 125-128', 1966,
               '10.1111/j.1151-2916.1966.tb15389.x' )
+BOSAK = ref( [ 'A.Bosak', 'K.Schmalzl', 'M.Krisch', 'W.van Beek',
+              'V.Kolobanov' ], 'Lattice dynamics of beryllium oxide:'
+             ' Inelastic x-ray scattering and ab initio calculations',
+             'Physical Review B 77 (2008) 224303', 2008,
+             '10.1103/PhysRevB.77.224303' )
 PHONONDB_REF = ref( [ 'A.Togo' ], 'First-principles phonon calculations with'
                     ' phonopy and phono3py', 'Journal of the Physical Society'
                     ' of Japan 92 (2023) 012001', 2023,
@@ -1292,6 +1560,24 @@ def datalib():
             'branch' : 'LA' if p == d else f'TA {p}',
             'velocity_m_per_s' : round( 1e3 * v ), 'method' : 'ultrasound' }
                                        for d, p, dn, v in sound_meas() ] )
+    compare.export_literature(
+        'bosak2008_beo_sound', BOSAK,
+        'Sound velocities of BeO measured by inelastic X-ray scattering on a'
+        ' single crystal (flux grown) at room temperature (taken as 293 K),'
+        ' from the slopes of the acoustic branches, Table II of the'
+        ' publication with its uncertainties: LA along [110] and TA along'
+        ' [100] polarised along [1-20] in the basal plane, where they do not'
+        ' depend on the direction (Gamma-M), LA along [001] (Gamma-A), and TA'
+        ' along [100] polarised along [001], which by symmetry (C44) is also'
+        ' the TA wave along [001] (both directions). The quasi modes along'
+        ' [203] are not given. One series per wave, with the polarisation of'
+        ' the transverse waves (TA) in its label.', 'sound_velocity', [ {
+            'temperature_K' : 293.0, 'direction' : dn,
+            'branch' : 'LA' if p == d else f'TA {p}',
+            'velocity_m_per_s' : round( 1e3 * v ),
+            'velocity_err_m_per_s' : round( 1e3 * dv ),
+            'method' : 'inelastic X-ray scattering' }
+            for d, p, dn, v, dv, _ in sound_bosak() ] )
     uuid = produce.phonondb_uuid
     export_bands(
         'phonondb', 'togo_phonondb_mp2542_beo', PHONONDB_REF,
@@ -1318,6 +1604,8 @@ def main():
     plot_lowt()
     plot_msd()
     plot_xs()
+    print_begum()
+    print_zhezherun()
     zone_centre()
     print_debye()
     plot_dispersion()

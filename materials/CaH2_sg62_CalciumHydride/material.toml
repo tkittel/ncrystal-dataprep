@@ -1,3 +1,8 @@
 stdlib = [ "CaH2_sg62_CalciumHydride.ncmat" ]
 slow = [ "fetch.py", "phonons.py" ]
 quick = [ "produce.py", "plots.py" ]
+changelog = """CaH2_sg62_CalciumHydride.ncmat: VDOS curves replaced by those \
+calculated with phonopy from the force constants of the Materials Project \
+mp-23713 (pheasy, with its Born charges), uij of Wu et al. 2007 (CaD2, 298K) \
+added, Ca listed at the representative position of the CIF file, header \
+updated (phase range to about 1050K, references)."""

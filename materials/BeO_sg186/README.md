@@ -17,16 +17,29 @@
   phonondb is 3.2% above it at 20 K and 9 to 13% above it from 30 to 80 K,
   the Materials Project (with its Born charges) 14.8% at 20 K and 12 to
   18% from 30 to 80 K. The branches of phonondb are 3 to 6% below
-  those measured by neutron scattering (Ostheller et al. 1968) on average.
-- Measured total cross sections: only Fermi, Sturm and Sachs (1947, EXFOR
-  11248002 and 11248003, BeO powder at room temperature). Above 30 meV the
-  file is within 1.4% of them.
+  those measured by neutron scattering (Ostheller et al. 1968) on average,
+  and its transverse sound velocities 6 to 10% below those measured by
+  inelastic X-ray scattering (Bosak et al. 2008), those of the Materials
+  Project 12 to 15%. The VDOS of the file is 0 to 7% above the Debye law
+  of the elastic constants of Bosak et al. from 5 to 15 meV, as it should
+  be, those of phonondb and the Materials Project 24 to 46%.
+- Measured total cross sections: Fermi, Sturm and Sachs (1947, EXFOR
+  11248002 and 11248003, BeO powder at room temperature): above 30 meV the
+  file is within 1.4% of them. Maxwell averages on sintered BeO at 290 to
+  1500 K (Zhezherun et al. 1963): the file is -2.6 to +2.4% from them
+  (stated error 1 to 2%, grain size effects 5.6% at 290 K). Cold neutrons
+  at 100 to 1000 K (Begum et al. 1962): only a Debye temperature of the
+  slope against T^(7/2) is given, see Dynamics. All candidates give the
+  same cross sections there (within 0.005 barn per BeO, 1% above 300 K),
+  so these data cannot choose between them.
 - Displacements at room temperature from gamma-ray diffraction (Downs,
   Ross and Gibbs 1985): the file is 5.3% (Be) and 4.7% (O) below them.
 - Upstream data problems found: the |q| column of the LA branch along
   [0001] in Table I of Ostheller et al. uses the qmax of [01-10] (see
-  Sources), and 6 of the 8 COD entries of Hazen and Finger with uij break
-  U12 = U11/2 (see Structure).
+  Sources), 6 of the 8 COD entries of Hazen and Finger with uij break
+  U12 = U11/2 (see Structure), eq. (1) of Begum et al. lacks a factor 3
+  zeta(7/2), and the note of Table 2 of Zhezherun et al. gives the wrong
+  neutron temperature for one column (see Sources).
 
 ## Review of the existing file
 
@@ -115,6 +128,58 @@
 - Elastic constants: Bentle, J. Am. Ceram. Soc. 49 (1966) 125, abstract:
   C11 = 470, C12 = 168, C13 = 119, C33 = 494, C44 = 153 GPa (ultrasonic
   pulse echo, room temperature).
+- Sound velocities and elastic constants: Bosak et al., Phys. Rev. B 77
+  (2008) 224303, doi 10.1103/PhysRevB.77.224303 (not open, values
+  transcribed from Tables II and III, input/bosak2008_table2.csv and
+  bosak2008_table3.csv): inelastic X-ray scattering on a flux grown single
+  crystal at room temperature. Measured velocities with 1% uncertainty:
+  LA [110] 12.31, LA [001] 12.76, TA [100] polarised along [001] 7.19,
+  TA polarised along [1-20] in the basal plane 7.85 km/s (and two quasi
+  modes along [203], not used), giving C11 = 454(10), C12 = 85(16),
+  C13 = 77(5), C33 = 488(10), C44 = 155(3), C66 = 185(4) GPa and B =
+  208(9) GPa. Their C66 is 22% above the (C11 - C12)/2 = 151 GPa of
+  Bentle, their B close to the 212(3) GPa of X-ray compressibility (their
+  Table III) and below the 249 GPa of Bentle. Their measured dispersion is
+  only in Figs. 4 and 5 (not digitised: the text says the INS branches of
+  Ostheller et al. coincide closely with theirs at low energy, and the
+  acoustic slopes are in Table II), the calculated rows of their tables
+  are not used.
+- Cold neutron cross sections: Begum, Madhav Rao and Umakantha, J. Phys.
+  Chem. Solids 23 (1962) 1747, doi 10.1016/0022-3697(62)90213-5 (not open,
+  Table 1 and text values transcribed, input/begum1962_table1.csv and
+  begum1962_text.csv): total cross section of a sintered BeO brick for
+  filtered neutrons of mean wavelength 5.55(15) Aa from 100 to 1000 K,
+  only in their Fig. 1 (not digitised). A straight line against T^(7/2)
+  has the intercept 0.221(6) barn per BeO (absorption 0.03, small angle
+  scattering 0.19) and the slope of a Debye temperature of 1220(15) K by
+  their eq. (1), the incoherent one phonon absorption of a Debye solid at
+  low temperature, (s/m) Gamma(7/2) t^(7/2) / x. That limit is 3
+  zeta(7/2) = 3.38 times larger (derived here, and the Debye model of
+  NCrystal tends to it), and with eq. (1) as printed, 1220 K would give
+  only a third of the rise of the cross section drawn as curve A in their
+  Fig. 1. So the factor is taken as missing from the print, and the
+  measured slope is 3 zeta(7/2) Gamma(7/2) (s/m) (k/E)^(1/2) / (1220 K)^3
+  = 1.22(4)e-9 barn K^-3.5. Their (s/m) of BeO, 1.093 barn, is 0.9% below
+  the sum s1/m1 + s2/m2 = 1.103 barn of their eq. (5) with the values of
+  their Table 1 (0.3% in the Debye temperature).
+- Maxwell averaged cross sections: Zhezherun, Sadikov and Chernyshov,
+  Soviet Atomic Energy 13 (1963) 852, doi 10.1007/BF01488911 (translated
+  from Atomnaya Energiya 13 (1962) 250, not open, Tables 1 and 2
+  transcribed, input/zhezherun1963_table1.csv and zhezherun1963_table2.csv):
+  total cross section of sintered BeO (density 2.80 to 2.85 g/cm3)
+  measured against energy and averaged over Maxwell spectra. Table 1: means at 290,
+  800, 1300 and 1500 K (neutron temperature T + 100 K) of the extruded
+  sample with grains mostly 10 to 20 um, 9.56, 10.09, 10.42 and 10.32
+  barn per BeO, stated error 1 to 2%. Table 2: at 290 K the mean falls
+  from 9.97 to 9.44 barn as the mean grain size grows from 8 to 29 um
+  (extinction). Energy dependent cross sections only in Figs. 3 to 7 (not
+  digitised). Their means of 1/sigma exceed their means of sigma at 800
+  K and above, so they are not inverse means with the same weights, and
+  are not used. The note of Table 2 puts the means of 1/sigma at a neutron
+  temperature of 390 K, but its last column is their exact inverse and
+  equals the 290 K value of Table 1 (8.53 barn), so they are at 290 K. The
+  text calls the extruded sample 3 and the cold pressed sample 4, the
+  captions of Figs. 5 and 6 call them samples 1 and 2.
 - Total cross sections: EXFOR has only Fermi, Sturm and Sachs (Phys. Rev.
   71 (1947) 589), 11248002 (velocity selector, 45 points, 2.7 to 200 meV)
   and 11248003 (crystal spectrometer, 12 points, 28 to 501 meV), BeO
@@ -123,12 +188,9 @@
   (Walton et al. 1960 mention BeO but compiled other samples, 12593003 is
   one Be point from BeO). Element checks: Harvey et al. 1982 (13733002,
   sintered Be, 1 to 9.7 eV) and Melkonian 1949 (11150005, O2 gas).
-- Not found open: measured inelastic spectra or a phonon density of
-  states of BeO (Begum et al. 1962, cold neutrons 100 to 1000 K), total
-  cross sections at other temperatures and microstructures (Zhezherun et
-  al. 1963), and the inelastic X-ray dispersion of Bosak et al. 2008 (the
-  repository page asks for a bot check). See papers_wanted. Also closed,
-  calculations only: Al-Qasir et al. 2015, Zergoug et al. 2026, IRMA 2026.
+- Not found: measured inelastic spectra or a phonon density of states of
+  BeO. Also closed, calculations only: Al-Qasir et al. 2015, Zergoug et
+  al. 2026, IRMA 2026.
 
 ## Structure
 
@@ -181,36 +243,51 @@ settings of both calculations differ from that of the file (phonondb: c
 reversed, the Materials Project: origin shifted), matched with
 `phonons.match_setting`.
 
-Sound velocities (wave vector 0.02 1/Aa) against those of the elastic
-constants of Bentle and the density of the file (3.008 g/cm3):
+Sound velocities (wave vector 0.02 1/Aa) against those measured by
+inelastic X-ray scattering (Bosak et al. 2008, Table II, 1% uncertainty)
+and those of the elastic constants of Bentle with the density of the file
+(3.008 g/cm3):
 
-| wave | elastic constants (km/s) | phonondb | Materials Project |
-| --- | --- | --- | --- |
-| LA [001] (C33) | 12.81 | -1.7% | -7.5% |
-| TA [001] (C44) | 7.13 | -5.7% | -13.9% |
-| LA [100] (C11) | 12.50 | -3.3% | -3.0% |
-| TA [100] pol. [010] (C66) | 7.09 | -0.1% | -2.3% |
-| TA [100] pol. [001] (C44) | 7.13 | -6.0% | -11.2% |
+| wave | Bosak et al. (km/s) | Bentle | phonondb | Materials Project |
+| --- | --- | --- | --- | --- |
+| LA [001] (C33) | 12.76(13) | +0.4% | -1.3% | -7.1% |
+| TA [001] (C44) | 7.19(7) | -0.8% | -6.4% | -14.6% |
+| LA [100] (C11) | 12.31(12) | +1.5% | -1.8% | -1.6% |
+| TA [100] pol. [010] (C66) | 7.85(8) | -9.7% | -9.8% | -11.8% |
+| TA [100] pol. [001] (C44) | 7.19(7) | -0.8% | -6.8% | -11.9% |
 
-The two C44 waves of phonondb differ (6.73 and 6.70 km/s), and the second
+The velocities of Table II and those of the constants of Table III of
+Bosak et al. with the density of the file agree within 0.3%. Against
+Bentle, phonondb was within 0.1% for C66 and 1.7 to 6.0% below for the
+others: the measured C66 of Bosak et al. removes that agreement. The two
+C44 waves of phonondb differ (6.73 and 6.70 km/s), and the second
 changes from 6.0 to 6.7 km/s between 0.005 and 0.04 1/Aa (LA [100] from
 12.5 to 11.9 km/s): the calculation is not reliable very close to Gamma
-along a. The branches measured by Ostheller et al. are the better test.
-The mean sound velocity of the elastic constants, 8059 m/s, gives a Debye
-temperature of 1260 K at 0 K, which agrees with the 1269 K of the
-extrapolation of Furukawa and Reilly.
+along a, so the branches measured by Ostheller et al. are tested as well.
+The mean sound velocity of the elastic constants of Bosak et al., 8391
+m/s, gives a Debye temperature of 1312 K at 0 K, those of Bentle 8059 m/s
+and 1260 K. The extrapolation of Furukawa and Reilly below 15 K has
+1269 K.
 
 ### Against the measurements
 
 - Heat capacity from 15 to 373 K (`results/plots/lowt.svg`, Furukawa and
   Reilly, Table 2): the file is 13.2% below the measured Cp at 20 K, 7.8%
   at 30 K, within 2.4% at 40 and 50 K, then 1.9 to 5.1% above it from 60
-  to 100 K and 2.8% at 200 K. Its VDOS (both elements) is 3 to 11% below
-  the Debye law of the elastic constants from 5 to 17 meV and above it
-  from 20 meV on, and 35% above it at 1 meV (the first point of the Be
-  curve). That of phonondb is 8 to 19% above it from 1 to 20 meV, that
-  of the Materials Project 17 to 43%. The
-  measured Cp gives Debye temperatures of 1229, 1245 and 1243 K at 20, 30
+  to 100 K and 2.8% at 200 K.
+- Sound velocity limit: at low energy a VDOS cannot fall below the Debye
+  law of the measured elastic constants. Against that of Bosak et al.
+  (1312 K) the VDOS of the file (both elements) is 0 to 7% above it from
+  5 to 15 meV (Debye temperature of the mean ratio there 1295 K), 13 to
+  18% above it from 2 to 4 meV and 53% at 1 meV (the first point of the Be
+  curve). phonondb is 24 to 28% above it from 5 to 15 meV (1215 K), the
+  Materials Project 33 to 46% (1173 K): their acoustic branches are too
+  soft, as their sound velocities show. Against the Debye law of Bentle
+  (1260 K) the file was 3 to 11% below it from 5 to 17 meV, which is
+  not possible with those constants. With the constants of Bosak et al.
+  that conflict is gone.
+- Debye temperatures from the heat capacity: the
+  measured Cp gives 1229, 1245 and 1243 K at 20, 30
   and 40 K, the file 1289, 1279 and 1253 K, phonondb 1217, 1210 and 1194
   K. The measured values at 20 and 30 K have only one or two digits
   (rounding 12% and 4%) and rest on the extrapolation, so the deficit of
@@ -266,6 +343,53 @@ extrapolation of Furukawa and Reilly.
   and absorption): probably small-angle scattering by the microcrystalline
   powder or the resolution. All candidates give the same cross sections
   within 0.1%.
+- Total cross sections at 290 to 1500 K (Zhezherun et al. 1963, Table
+  1): means over a Maxwell spectrum with neutron temperature T + 100 K,
+  in barn per BeO, of NCrystal's total cross section of each candidate
+  weighted by the flux (E exp(-E/kTn)), and in brackets by the density
+  (E^(1/2) exp(-E/kTn)), since the paper does not say which:
+
+  | T (K) | measured | file | phonondb | Materials Project |
+  | --- | --- | --- | --- | --- |
+  | 290 | 9.56 | 9.789 (9.476) | 9.793 | 9.791 |
+  | 800 | 10.09 | 10.056 (10.085) | 10.057 | 10.057 |
+  | 1300 | 10.42 | 10.153 (10.297) | 10.155 | 10.154 |
+  | 1500 | 10.32 | 10.178 (10.348) | 10.179 | 10.178 |
+
+  The file is +2.4%, -0.3%, -2.6% and -1.4% from them (density weights:
+  -0.9%, -0.1%, -1.2%, +0.3%), within or near the stated 1 to 2%, and the
+  candidates differ by less than 0.05%. At 290 K the mean is 89% Bragg
+  scattering (8.72 of 9.79 barn), so it depends on the microstructure:
+  the samples of Table 2 range from 9.44 (mean grain 29 um) to 9.97
+  barn (8 um), and the extruded sample was textured (the 110 edge
+  differs by 20 to 25% with the beam along or across the extrusion, p.
+  857). NCrystal (random powder, no extinction) gives 9.79 barn, within
+  that range. The measured rise from 290 to 800, 1300 and 1500 K
+  (+0.53, +0.86, +0.76 barn) is twice that of the candidates (+0.27,
+  +0.37, +0.39), mostly because the extinction that lowers the measured
+  value at 290 K matters less in the harder spectra, so the absolute
+  values at 800 K and above are the cleaner test. The density 2.80 to
+  2.85 g/cm3 (5 to 7% porosity) can add small angle scattering, which
+  their check on powder found small above the last Bragg edge.
+- Cold neutrons, 100 to 1000 K (Begum et al. 1962): the same straight line
+  against T^(7/2) fitted to NCrystal's total cross section at 5.55 Aa from
+  150 to 330 K (per BeO, with absorption, 0.024 barn) has the slope
+  8.43e-10 (file), 8.38e-10 (phonondb) and 8.43e-10 barn K^-3.5
+  (Materials Project), 31% below the measured 1.22(4)e-9, so Debye
+  temperatures of 1380, 1383 and 1380 K by the same formula against
+  1220(15) K. Over 100 to 325 K they are 1348 to 1352 K, over 150 to 360 K
+  1424 to 1428 K: the calculated cross section does not follow T^(7/2)
+  (down scattering at the lower temperatures, multiphonon terms at the
+  higher). The same fit to NCrystal's Debye model of 1100, 1220 and
+  1300 K gives 1303, 1390 and 1449 K, so the candidates have the slope of
+  a Debye model of 1206 to 1210 K, close to the heat capacity values, but
+  the measured slope needs a softer solid. Without the points of their
+  Fig. 1 (not digitised) the measured cross sections cannot be compared
+  directly, and the small angle scattering of their brick (0.19 barn) is
+  a property of the sample. The candidates give the same cross section at
+  5.55 Aa within 0.005 barn per BeO from 100 to 1000 K (0.043 to 0.045 at
+  100 K, 0.483 to 0.487 at 300 K, 4.55 to 4.57 at 1000 K), so this
+  measurement cannot choose between them.
 - Element data: NCrystal's free cross sections of Be (6.170 b) and O
   (3.745 b) agree with Harvey et al. 1982 (sintered Be, 37 points 1 to
   9.7 eV, mean -0.3%) and Melkonian 1949 (O2 gas, 18 points above 1 eV,
@@ -275,11 +399,18 @@ extrapolation of Furukawa and Reilly.
 
 Keep the curves of the file. It is the closest to the heat capacity from
 30 to 100 K (phonondb is closer only at 20 K, where the measured value
-has one digit, and at 200 and 298 K by about 1%), its O msd rises with
+has one digit, and at 200 and 298 K by about 1%), it is the only one
+whose low energy VDOS is close to the Debye law of the sound velocities
+measured by Bosak et al. (0 to 7% above it from 5 to 15 meV, phonondb 24
+to 28%, the Materials Project 33 to 46%), its O msd rises with
 temperature closest to the X-ray data, and all candidates give the same
-cross sections within 0.1%. phonondb and the Materials Project have too
-soft acoustic branches (2 to 10% below the neutron data, Cv 9 to 13% and
-12 to 18% too high from 30 to 80 K). The file is also used widely as the ENDF/B-VIII.0
+cross sections within 0.1% (within 0.005 barn per BeO at 5.55 Aa from 100
+to 1000 K, and
+within 0.05% in the Maxwell averages of Zhezherun et al.). phonondb and
+the Materials Project have too soft acoustic branches (2 to 10% below the
+neutron data, transverse sound velocities 6 to 10% and 12 to 15% below
+those of Bosak et al., Cv 9 to 13% and 12 to 18% too high from 30 to 80
+K). The file is also used widely as the ENDF/B-VIII.0
 evaluation. Its known defects (heat capacity 13% low at 20 K and 5% high
 at 100 K, displacements 5% below the gamma-ray values at room
 temperature) are stated in the summary and on the validation page. An
@@ -301,15 +432,21 @@ change sign near 50 K, and their effect on the msd at 293 K is about 1%.
 - phonon spectrum: no measured data (reason given).
 - dispersion: branches measured by Ostheller et al. (Table I, LA along
   [0001] with the corrected |q|), zone-centre energies of Loh as quoted
-  there, sound velocities of Bentle, branches of phonondb (shown) and of
-  the Materials Project (extra).
+  there, sound velocities of Bentle and of Bosak et al. (inelastic X-ray
+  scattering), branches of phonondb (shown) and of the Materials Project
+  (extra).
+- the Maxwell averages of Zhezherun et al. are compared in the comment of
+  the total cross section plot (energy dependent values only in figures).
 - extra data files: phonondb and Materials Project curves.
 
 ## Open issues
 
-- The proposed header (open.json).
-- Papers wanted: Begum et al. 1962, Zhezherun et al. 1963, Bosak et al.
-  2008 (open.json).
+- The proposed header and the VDOS candidates (open.json).
+- The cross sections of Begum et al. at 5.55 Aa (their Fig. 1) and of
+  Zhezherun et al. against energy (Figs. 3 to 7) are only in figures. The
+  points could be digitised to test the absolute inelastic cross section
+  and its temperature dependence, but no choice between the candidates
+  depends on them (they agree within 0.005 barn per BeO at 5.55 Aa).
 
 ## References
 
@@ -328,6 +465,12 @@ change sign near 50 K, and their effect on the msd at 293 K is about 1%.
   (1968), doi 10.2172/4508063
 - Bentle, G. G., J. Am. Ceram. Soc. 49 (1966) 125,
   doi 10.1111/j.1151-2916.1966.tb15389.x
+- Bosak, A., Schmalzl, K., Krisch, M., van Beek, W. and Kolobanov, V.,
+  Phys. Rev. B 77 (2008) 224303, doi 10.1103/PhysRevB.77.224303
+- Begum, R. J., Madhav Rao, L. and Umakantha, N., J. Phys. Chem. Solids
+  23 (1962) 1747, doi 10.1016/0022-3697(62)90213-5
+- Zhezherun, I. F., Sadikov, I. P. and Chernyshov, A. A., Soviet Atomic
+  Energy 13 (1963) 852, doi 10.1007/BF01488911
 - Fermi, E., Sturm, W. J. and Sachs, R. G., Phys. Rev. 71 (1947) 589,
   doi 10.1103/PhysRev.71.589
 - Togo, A. and Tanaka, I., Scr. Mater. 108 (2015) 1-5,

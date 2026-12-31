@@ -1,0 +1,13 @@
+# Bosak et al., Phys. Rev. B 77 (2008) 224303, Table II (p. 224303-2):
+# sound velocities (km/s) of single crystal BeO (flux grown, a = 2.6977(5),
+# c = 4.3791(5) Aa) at room temperature from the slopes of the acoustic
+# branches measured by inelastic X-ray scattering, with the uncertainties
+# as printed. Branch, propagation and polarisation vectors as printed (the
+# propagation of branch 4 is [-110]), none printed for the quasi modes.
+no,branch,propagation,polarisation,v_km_s,v_err_km_s
+1,LA[110],[110],<110>,12.31,0.12
+2,LA[001],[001],<001>,12.76,0.13
+3,TA[100]<001>,[100],<001>,7.19,0.07
+4,TA[100]<1-20>,[-110],<110>,7.85,0.08
+5,qLA[203],[203],,12.01,0.12
+6,qTA[203],[203],,8.11,0.08
