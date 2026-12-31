@@ -23,20 +23,27 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
-# curves (of the file and of phonondb), heat capacity and entropy against
-# NIST-JANAF, msd of H and Li against measurements, and total cross sections
-# of the old and new file and of the phonondb variant. Also the files for
+# curves (of the file, of phonondb and of the shell model IV of Verble
+# 1967), heat capacity and entropy against NIST-JANAF, msd of H and Li
+# against measurements, the phonon dispersion of 7LiD of phonondb and of the
+# shell model against that measured by Verble 1967, and total cross sections
+# of the old and new file and of the variants. Also the files for
 # ncrystal-datalib: validation plots, the data of NIST-JANAF, of Boronat et
-# al. 2004 and of Vidal and Vidal-Valat 1986, and the phonondb variant.
+# al. 2004, of Vidal and Vidal-Valat 1986 and of Calder et al. 1962, and the
+# variants with the curves of phonondb and of the shell model.
 
 import csv
 import json
 
 import NCrystal as NC
 import numpy as np
-from produce import a, fn, fn_phonondb
+from produce import a, fn, fn_phonondb, fn_shellmodel
 
 from ncdataprep import compare, matutils, plots
+
+LBL_FILE = compare.old( 'phonondb 2018, OCLIMAX (Ramic)' )
+LBL_PDB = compare.candidate( 'phonondb (PBEsol, NIMS MDR)' )
+LBL_SM = compare.candidate( 'shell model IV of Verble 1967 (7LiD, 300 K)' )
 
 janaf_table = 'H-014'
 elements = ( 'H', 'Li' )
@@ -104,10 +111,12 @@ def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
              ( 'new file', matutils.subdir( 'results' ) / fn ),
              ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn_phonondb ) )
+               / fn_phonondb ),
+             ( 'new file, VDOS of the shell model', matutils.subdir( 'output' )
+               / fn_shellmodel ) )
 
-def read_curves():
-    f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
+def read_curves( key = 'phonondb' ):
+    f = matutils.subdir( 'output' ) / f'vdos_{key}.txt'
     keys = f.read_text().splitlines()[2].split()[3:]
     data = np.loadtxt( f )
     return data[:,0], dict( zip( keys, data[:,1:].T, strict = True ) )
@@ -139,6 +148,7 @@ def plot_structures( plt ):
 
 def plot_vdos( plt ):
     E, ph = read_curves()
+    Es, sm = read_curves( 'shellmodel' )
     f = matutils.subdir( 'results' ) / fn
     Em, gm, am = compare.mp_phonon_dos( 23703 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
@@ -149,6 +159,8 @@ def plot_vdos( plt ):
                  'and OCLIMAX, Ramic)' )
         ax.plot( 1e3 * E, ph[el] / 1e3, lw = 1, label = 'phonondb (PBEsol, '
                  'NIMS MDR)' )
+        ax.plot( 1e3 * Es, sm[el] / 1e3, lw = 1, label = 'shell model IV of'
+                 ' Verble 1967 (7LiD, 300 K)' )
         ax.set_ylabel( 'VDOS [1/meV]' )
         ax.set_title( el, loc = 'left' )
         ax.set_ylim( 0, None )
@@ -187,8 +199,7 @@ def plot_msd( plt ):
     T = np.linspace( 5, 500, 60 )
     fig, axs = plt.subplots( 1, 2, figsize = ( 6.4, 3.8 ),
                              layout = 'constrained' )
-    lbls = ( compare.old( 'phonondb 2018, OCLIMAX (Ramic)' ),
-             compare.candidate( 'phonondb (PBEsol, NIMS MDR)' ) )
+    lbls = ( LBL_FILE, LBL_PDB, LBL_SM )
     for k, ( ax, el ) in enumerate( zip( axs, elements, strict = True ) ):
         last = k == 1
         for ( _, f ), lbl, st in zip( files()[1:], lbls,
@@ -239,7 +250,7 @@ def plot_xs( plt ):
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
                              layout = 'constrained' )
     for i, t in enumerate( ( '293.15K', '77K' ) ):
-        for ( lbl, f ), ls in zip( files(), ( '--', '-', ':' ),
+        for ( lbl, f ), ls in zip( files(), ( '--', '-', ':', '-.' ),
                                    strict = True ):
             for ax, cfg in zip( axs, ( '', ';bragg=0' ), strict = True ):
                 m = NC.load( f'{f};temp={t}{cfg}' )
@@ -278,6 +289,214 @@ def thermo_numbers():
                           ( compare.entropy_file( f, T ) - S / 2 )
                           / ( 3 * compare.R ) ) for _, f in files()[1:] ]
 
+# ---------------------------------------------------------------- dispersion
+
+# Phonon energy (meV) of an angular frequency of 1e13 rad/s, and of 1 THz.
+RAD13_MEV = 1e13 * 1.054571817e-34 / 1.602176634e-19 * 1e3
+THZ_MEV = 4.135667696
+DISP_CALCS = { 'phonondb' : 'phonondb mp-23703 (PBEsol)',
+               'shellmodel' : 'shell model IV of Verble 1967' }
+
+def verble( n ):
+    # Rows of Table n of Verble 1967 (input/verble1967_table<n>.csv).
+    f = matutils.subdir( 'input' ) / f'verble1967_table{n}.csv'
+    with f.open() as fh:
+        return list( csv.DictReader( ln for ln in fh
+                                     if not ln.startswith( '#' ) ) )
+
+def verble_points():
+    # [(path, branch, zeta, meV)]: the frequencies of 7LiD measured at 300 K
+    # (Verble 1967, Tables 1 to 3).
+    out = []
+    for n, path in ( ( 1, 'Delta' ), ( 2, 'Sigma' ), ( 3, 'Lambda' ) ):
+        for r in verble( n ):
+            out += [ ( path, b, float( r['zeta'] ), float( v ) * RAD13_MEV )
+                     for b, v in r.items() if b not in ( 'zeta', 'unsure' )
+                     and v ]
+    return out
+
+def dispersion():
+    # Branches of 7LiD and elastic constants (scripts/shellmodel.py).
+    return json.loads( ( matutils.subdir( 'output' ) / 'dispersion_7lid.json' )
+                       .read_text() )
+
+def disp_deviations():
+    # The measured points, and {calculation: relative differences of its
+    # branches of 7LiD at the measured points}.
+    pts = verble_points()
+    meas = np.array( [ p[3] for p in pts ] )
+    out = {}
+    for k, br in dispersion()['branches_THz'].items():
+        calc = []
+        for path, b, z, _ in pts:
+            zz = np.array( br[path]['zeta'] )
+            i = int( np.argmin( np.abs( zz - z ) ) )
+            assert abs( zz[i] - z ) < 1e-6
+            calc.append( br[path][b][i] * THZ_MEV )
+        out[k] = np.array( calc ) / meas - 1
+    return pts, out
+
+def stats( d ):
+    # Mean, rms and largest relative difference, as a text.
+    return ( f'{100 * d.mean():+.1f}% on average (rms'
+             f' {100 * np.sqrt( np.mean( d**2 ) ):.1f}%, at most'
+             f' {100 * d[np.argmax( np.abs( d ) )]:+.1f}%)' )
+
+def dispersion_numbers():
+    # Per branch and in all: the frequencies of each calculation against the
+    # measured ones. Returns {calculation: {group: array}}.
+    pts, dev = disp_deviations()
+    names = [ f'{p[0]} {p[1]}' for p in pts ]
+    groups = { 'all' : np.ones( len( pts ), bool ),
+               'acoustic' : np.array( [ 'A' in p[1].split( '(' )[1]
+                                        for p in pts ] ) }
+    groups['optic'] = ~groups['acoustic']
+    for b in dict.fromkeys( names ):
+        groups[b] = np.array( [ n == b for n in names ] )
+    out = {}
+    for k, d in dev.items():
+        out[k] = { g : d[m] for g, m in groups.items() }
+        for g, m in groups.items():
+            print( f'7LiD, {DISP_CALCS[k]}, {g} ({m.sum()} points):'
+                   f' {stats( d[m] )}' )
+    return out
+
+def plot_dispersion( plt ):
+    # The branches of 7LiD of both calculations against the measured
+    # frequencies.
+    d = dispersion()['branches_THz']
+    pts = verble_points()
+    paths = { 'Delta' : ( 1.0, 'G-X [z00]' ), 'Sigma' : ( np.sqrt( 2 ),
+                                                    'G-K-X [0zz]' ),
+              'Lambda' : ( 0.5 * np.sqrt( 3 ), 'G-L [zzz]' ) }
+    fig, axs = plt.subplots( 1, 3, figsize = ( 7.0, 3.8 ), sharey = True,
+                             width_ratios = [ w for w, _ in paths.values() ],
+                             layout = 'constrained' )
+    st = { 'phonondb' : { 'color' : 'C0', 'lw' : 1.0, 'ls' : '--' },
+           'shellmodel' : { 'color' : 'C2', 'lw' : 1.0 } }
+    for ax, ( path, ( w, title ) ) in zip( axs, paths.items(),
+                                            strict = True ):
+        s = w / max( d['phonondb'][path]['zeta'] )
+        for k, lbl in DISP_CALCS.items():
+            br = d[k][path]
+            z = np.array( br['zeta'] ) * s
+            for j, b in enumerate( k2 for k2 in br if k2 != 'zeta' ):
+                ax.plot( z, np.array( br[b] ) * THZ_MEV,
+                         label = f'{lbl}, 7Li and D masses' if j == 0
+                         else None, **st[k] )
+        p = [ x for x in pts if x[0] == path ]
+        ax.plot( [ x[2] * s for x in p ], [ x[3] for x in p ], 'o', ms = 3,
+                 color = 'k', mfc = 'none', label = compare.measured(
+                     'Verble 1967, 7LiD, 300 K' ) )
+        ax.set_title( title, loc = 'left', fontsize = 8 )
+        ax.set_xlim( 0, w )
+        ax.set_xlabel( '|q| a/2pi', fontsize = 7 )
+    axs[0].set_ylabel( 'Phonon energy [meV]' )
+    axs[0].set_ylim( 0, None )
+    fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower'
+                ' center', ncols = 2, frameon = False, fontsize = 7 )
+    plots.save( fig, 'dispersion.svg' )
+
+def debye_elastic( c11, c12, c44, mass, a, n = 96 ):
+    # Debye temperature at 0 K (K) of the elastic constants (1e11 dyn/cm^2)
+    # of a cubic crystal of the rock salt structure (mass of a formula unit
+    # in u, cell a in Aa): the mean of 1/v^3 over the three acoustic waves
+    # and all directions (Gauss-Legendre in cos(theta), uniform in phi).
+    C = np.zeros( ( 3, 3, 3, 3 ) )
+    for i, j, k, m in np.ndindex( 3, 3, 3, 3 ):
+        if i == j == k == m:
+            C[i,j,k,m] = c11
+        elif i == j and k == m:
+            C[i,j,k,m] = c12
+        elif i != j and ( ( i, j ) == ( k, m ) or ( i, j ) == ( m, k ) ):
+            C[i,j,k,m] = c44
+    C *= 1e10
+    rho = 4 * mass * 1.66053906660e-27 / ( a * 1e-10 )**3
+    x, w = np.polynomial.legendre.leggauss( n )
+    ph = ( np.arange( 2 * n ) + 0.5 ) * np.pi / n
+    tot = 0.0
+    for xi, wi in zip( x, w, strict = True ):
+        si = np.sqrt( 1 - xi * xi )
+        u = np.stack( [ si * np.cos( ph ), si * np.sin( ph ),
+                        np.full_like( ph, xi ) ], 1 )
+        v2 = np.linalg.eigvalsh( np.einsum( 'ijkl,pj,pl->pik', C, u, u ) ) / rho
+        tot += wi * np.sum( v2**-1.5 ) * np.pi / n
+    vm = ( tot / ( 4 * np.pi ) / 3 )**( -1 / 3 )
+    nat = 8 / ( a * 1e-10 )**3
+    return ( 1.054571817e-34 / 1.380649e-23 * vm
+             * ( 6 * np.pi**2 * nat )**( 1 / 3 ) )
+
+def cp_minus_cv_bounds():
+    # Bounds of (Cp - Cv)/Cp of LiH at 200 and 298.15 K (and an upper bound
+    # at 100 K): T V beta^2 K, beta = 3 alpha with the mean linear expansion
+    # of 7LiH of Anderson et al. 1970 (Table 3) from -190 to 25 C (low) and
+    # from 25 to 140 C (high), K = (C11 + 2 C12)/3 with C11 of 7LiD measured
+    # (Verble 1967, Table 5) and C12 of his model IV (low) and of phonondb
+    # (high). Cp per mol of atoms from NIST-JANAF.
+    f = matutils.subdir( 'input' ) / 'anderson1970_table3.csv'
+    with f.open() as fh:
+        r = next( r for r in csv.DictReader( ln for ln in fh
+                                              if not ln.startswith( '#' ) )
+                  if r['composition'] == '7LiH' )
+    al = ( float( r['alpha -190..25C'] ), float( r['alpha 25..140C'] ) )
+    t5 = { r['row'] : r for r in verble( 5 ) }
+    c11 = float( t5['Experiment']['C11'] )
+    c12 = ( float( t5['Model IV']['C12'] ),
+            dispersion()['elastic']['phonondb']['C12'] )
+    bulk = [ 1e10 * ( c11 + 2 * x ) / 3 for x in c12 ]
+    T, cp, _ = compare.janaf( janaf_table, tmin = 100, tmax = 300 )
+    sel = [ list( T ).index( t ) for t in ( 200, 298.15 ) ]
+    f = matutils.subdir( 'results' ) / fn
+    lo, hi = ( compare.cp_minus_cv( f, T[sel], 3e-6 * x, k ) / ( cp[sel] / 2 )
+               for x, k in zip( al, bulk, strict = True ) )
+    i100 = list( T ).index( 100 )
+    up100 = compare.cp_minus_cv( f, 100, 3e-6 * al[0], bulk[1] ) / (
+        cp[i100] / 2 )
+    print( '(Cp - Cv)/Cp of LiH at 200 and 298.15 K:', lo.round( 4 ).tolist(),
+           'to', hi.round( 4 ).tolist(), f'at 100 K below {up100:.4f}' )
+    return lo, hi
+
+def elastic_numbers():
+    # Elastic constants of 7LiD (Verble 1967, Table 5: measured C11 and C44,
+    # and those of his models) against those of the branches of phonondb
+    # and of the shell model IV, and the Debye temperatures at 0 K of LiH
+    # from them (elastic constants do not depend on the masses in the
+    # harmonic approximation) against those of the heat capacity of the data
+    # files at 2 to 20 K. Returns the measured row, the calculated constants
+    # and the Debye temperatures.
+    t5 = { r['row'] : r for r in verble( 5 ) }
+    ex = t5['Experiment']
+    c11, c44 = float( ex['C11'] ), float( ex['C44'] )
+    calc = dispersion()['elastic']
+    for k, c in calc.items():
+        print( f'elastic constants of 7LiD (1e11 dyn/cm^2), {DISP_CALCS[k]}:'
+               f' C11 {c["C11"]:.2f} ({100 * ( c["C11"] / c11 - 1 ):+.0f}%),'
+               f' C12 {c["C12"]:.2f}, C44 {c["C44"]:.2f}'
+               f' ({100 * ( c["C44"] / c44 - 1 ):+.0f}%), measured C11 {c11}'
+               f' C44 {c44}' )
+    mass = sum( NC.atomDB( e ).averageMassAMU() for e in elements )
+    c12s = { f'C12 of {r}' : float( t5[r]['C12'] ) for r in t5
+             if r != 'Experiment' }
+    c12s['C12 of phonondb'] = calc['phonondb']['C12']
+    th = { k : debye_elastic( c11, c12, c44, mass, a )
+           for k, c12 in c12s.items() }
+    print( 'Debye temperature at 0 K of LiH from the measured C11 and C44 of'
+           ' 7LiD with:', ', '.join( f'{k} ({c12s[k]}) {v:.0f} K'
+                                    for k, v in th.items() ) )
+    own = { k : debye_elastic( c['C11'], c['C12'], c['C44'], mass,
+                               dispersion()['a0'] )
+            for k, c in calc.items() }
+    print( 'Debye temperature at 0 K of LiH from the elastic constants of',
+           ', '.join( f'{DISP_CALCS[k]} {v:.0f} K' for k, v in own.items() ) )
+    tc = ( 2, 5, 10, 20 )
+    cv_th = {}
+    for lbl, f in files()[1:]:
+        cv_th[lbl] = [ float( compare.debye_from_cv( [ t ], compare.cv_file(
+            f, [ t ] ) )[0] ) for t in tc ]
+        print( f'{lbl}: Debye temperatures of the harmonic Cv at {tc} K:',
+               ', '.join( f'{x:.0f}' for x in cv_th[lbl] ), 'K' )
+    return ex, calc, th, own, cv_th
+
 # The measured displacements shown, per element: (note, literature id).
 shown = { 'H' : ( ( 'inelastic neutron scattering at 20.1 K',
                     'boronat2004_lih_h_ins' ),
@@ -289,22 +508,24 @@ shown = { 'H' : ( ( 'inelastic neutron scattering at 20.1 K',
                      'calder1962_lih_li' ) ) }
 
 def validation():
-    T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
+    T, ( ( c, s ), ( cpd, spd ), ( csm, ssm ) ) = thermo_numbers()
     at = { t : T.index( t ) for t in ( 100, 200, 298.15, 500, 900 ) }
-    f, fpd = ( f for _, f in files()[1:] )
-    m293 = { k : msd( g, [ 293 ] )[0] for k, g in ( ( 'f', f ),
-                                                    ( 'p', fpd ) ) }
-    m20 = { k : msd( g, [ 20.1 ] )[0] for k, g in ( ( 'f', f ),
-                                                    ( 'p', fpd ) ) }
+    f, fpd, fsm = ( f for _, f in files()[1:] )
+    trio = ( ( 'f', f ), ( 'p', fpd ), ( 'm', fsm ) )
+    m293 = { k : msd( g, [ 293 ] )[0] for k, g in trio }
+    m20 = { k : msd( g, [ 20.1 ] )[0] for k, g in trio }
     _, ui, ei = ins_h
     vh = { el : measured_msd( '7LiH', el ) for el in elements }
     ch = { el : measured_msd( 'Calder1962', el )[0] for el in elements }
     uv, uc = vh['H'][-1][1], ch['H'][1]
-    li293 = { k : msd_el( g, [ 293 ], 'Li' )[0] for k, g in ( ( 'f', f ),
-                                                            ( 'p', fpd ) ) }
+    li293 = { k : msd_el( g, [ 293 ], 'Li' )[0] for k, g in trio }
     assert vh['H'][-1][0] == 293
     mom = { k : h_moments( *compare.full_vdos( g, 'H' ), 20.1 )
-            for k, g in ( ( 'f', f ), ( 'p', fpd ) ) }
+            for k, g in trio }
+    _, ddev = disp_deviations()
+    ex, ecalc, _, _, _ = elastic_numbers()
+    erel = { k : { c : e[c] / float( ex[c] ) - 1 for c in ( 'C11', 'C44' ) }
+             for k, e in ecalc.items() }
     rel = lambda x, y: f'{100 * ( x / y - 1 ):+.0f}%' # noqa: E731
     rel1 = lambda x, y: f'{100 * ( x / y - 1 ):+.1f}%' # noqa: E731
     ks = ( at[200], at[298.15], at[500] )
@@ -325,31 +546,64 @@ def validation():
         f' Its harmonic Cv is {pct( cpd[at[100]] )} below Cp of NIST-JANAF'
         f' at 100 K ({fn}: {pct( c[at[100]] )}), and the entropy implies'
         f' phonon energies {pct( spd[at[298.15]] )} below its own at 298.15 K'
-        f' ({fn}: {pct( s[at[298.15]] )}).' )
+        f' ({fn}: {pct( s[at[298.15]] )}).'
+        f' Its branches of 7LiD (masses of 7Li and D) are off the frequencies'
+        ' measured at 300 K by Verble 1967 (LA-3750, Tables 1 to 3) by'
+        f' {stats( ddev["phonondb"] )}, its elastic constants C11 and C44 by'
+        f' {signed( erel["phonondb"].values() )} from those measured (Table'
+        ' 5): its acoustic branches are too stiff.' )
+    lo, hi = cp_minus_cv_bounds()
+    reason_sm = (
+        'VDOS from the shell model IV of Verble 1967 (Los Alamos report'
+        ' LA-3750, Table 4), fitted to the phonon frequencies of 7LiD'
+        ' measured at 300 K by inelastic neutron scattering, to its elastic'
+        ' constants C11 and C44 and to its high frequency dielectric'
+        ' constant, with the same force constants and the masses of Li and'
+        ' H (harmonic approximation). Its branches of 7LiD are off the'
+        f' measured frequencies by {stats( ddev["shellmodel"] )}, its C11 and'
+        f' C44 by {signed( erel["shellmodel"].values() )}. Its mean squared'
+        f' displacement of H at 293 K, {m293["m"]:.4f} Aa^2, is'
+        f' {rel( m293["m"], uv )} from that of Vidal and Vidal-Valat 1986'
+        f' ({fn}: {rel( m293["f"], uv )}), that of Li, {li293["m"]:.4f}'
+        f' Aa^2, {rel( li293["m"], vh["Li"][-1][1] )} ({fn}:'
+        f' {rel( li293["f"], vh["Li"][-1][1] )}). Its harmonic Cv is'
+        f' {100 * csm[at[100]]:+.1f}% from Cp of NIST-JANAF at 100 K, and the'
+        f' entropy implies phonon energies {100 * ssm[at[298.15]]:+.1f}%'
+        ' from its own at 298.15 K. Its spectrum of H at 20.1 K gives a mean'
+        f' kinetic energy of {mom["m"][0]:.1f} meV and an Einstein energy of'
+        f' {mom["m"][1]:.1f} meV, against 80(1) and 109.2(9) meV measured'
+        ' (Boronat et al. 2004): its optic band of H is too low.' )
     cp_comment = (
         'NIST-JANAF table H-014 (an evaluation of calorimetry). The harmonic'
-        f' Cv of {fn} is {pct( c[at[100]] )}, {pct( c[at[200]] )} and'
-        f' {pct( c[at[298.15]] )} below Cp at 100, 200 and 298.15 K, that of'
-        f' phonondb {pct( cpd[at[100]] )}, {pct( cpd[at[200]] )} and'
-        f' {pct( cpd[at[298.15]] )}. At 298.15 K the two differ by'
-        f' {pct( c[at[298.15]] - cpd[at[298.15]] )}, less than Cp exceeds'
-        ' the harmonic Cv of either (by thermal expansion and'
-        ' anharmonicity), so the plot ends at 300 K.' )
+        f' Cv of {fn} is {signed( c[at[t]] for t in ( 100, 200, 298.15 ) )}'
+        ' from Cp at 100, 200 and 298.15 K, that of phonondb'
+        f' {signed( cpd[at[t]] for t in ( 100, 200, 298.15 ) )}, that of the'
+        ' shell model IV of Verble 1967'
+        f' {signed( csm[at[t]] for t in ( 100, 200, 298.15 ) )}. Cv above Cp'
+        ' is an error of at least that size. Cp exceeds the harmonic Cv by'
+        ' thermal expansion and anharmonicity: T V beta^2 K, with the mean'
+        ' expansion of 7LiH from -190 to 25 C or from 25 to 140 C (Anderson'
+        ' et al. 1970) and a bulk modulus from the measured C11 of 7LiD'
+        ' (Verble 1967) and C12 of his model IV or of phonondb, gives'
+        f' {pct( lo[0] )} to {pct( hi[0] )} of Cp at 200 K ({pct( lo[1] )}'
+        f' to {pct( hi[1] )} at 298.15 K), as much as the differences between'
+        ' the curves there, so the plot ends at 300 K.' )
     s_comment = (
         'NIST-JANAF table H-014. The entropy implies phonon energies which'
         f' differ from those of {fn} by {signed( s[k] for k in ks )} at 200,'
-        f' 298.15 and 500 K (phonondb {signed( spd[k] for k in ks )}),'
-        ' positive where the measured entropy is lower: both sets of curves'
-        f' are too stiff, phonondb more so. At 900 K the differences are'
-        f' {signed( ( s[at[900]], spd[at[900]] ) )}, as the phonons soften'
-        ' with thermal expansion.' )
+        f' 298.15 and 500 K (phonondb {signed( spd[k] for k in ks )}, shell'
+        f' model IV of Verble 1967 {signed( ssm[k] for k in ks )}), positive'
+        ' where the measured entropy is lower. At 900 K the differences are'
+        f' {signed( ( s[at[900]], spd[at[900]], ssm[at[900]] ) )}, as the'
+        ' phonons soften with thermal expansion.' )
     def vtxt( el ):
         # The values of Vidal and Vidal-Valat for el against both curves.
         out = []
         for t, u, e in vh[el]:
-            a, b = ( msd_el( g, [ t ], el )[0] for g in ( f, fpd ) )
+            a, b, m = ( msd_el( g, [ t ], el )[0] for g in ( f, fpd, fsm ) )
             out.append( f'{u:.4f}({1e4 * e:.0f}) Aa^2 at {t} K ({fn}'
-                        f' {rel1( a, u )}, phonondb {rel1( b, u )})' )
+                        f' {rel1( a, u )}, phonondb {rel1( b, u )}, shell'
+                        f' model {rel1( m, u )})' )
         return ', '.join( out[:-1] ) + ' and ' + out[-1]
     def rise( el, g ):
         # The rise of the msd of el from 93 to 293 K.
@@ -361,7 +615,8 @@ def validation():
                  f' {r:.4f}({1e4 * np.hypot( e0, e1 ):.0f}) Aa^2, that of'
                  f' {fn} by {rise( el, f ):.4f} ({rel( rise( el, f ), r )}),'
                  f' that of phonondb by {rise( el, fpd ):.4f}'
-                 f' ({rel( rise( el, fpd ), r )}).' )
+                 f' ({rel( rise( el, fpd ), r )}), that of the shell model by'
+                 f' {rise( el, fsm ):.4f} ({rel( rise( el, fsm ), r )}).' )
     vidal_txt = (
         'Vidal and Vidal-Valat 1986 (neutron diffraction on a single crystal'
         ' of 7LiH, corrected for absorption, extinction and thermal diffuse'
@@ -377,19 +632,22 @@ def validation():
         ' incoherent inelastic neutron scattering at 20.1 K (Boronat et al.'
         ' 2004, a third of their value in three dimensions), from'
         f' {vidal_txt} and from {calder_txt}.'
-        f' At 20.1 K {fn} gives {m20["f"]:.4f} Aa^2 and phonondb'
-        f' {m20["p"]:.4f} Aa^2, measured {ui:.4f}({1e4 * ei:.0f}) Aa^2. Vidal'
+        f' At 20.1 K {fn} gives {m20["f"]:.4f} Aa^2, phonondb'
+        f' {m20["p"]:.4f} Aa^2 and the shell model IV of Verble 1967'
+        f' {m20["m"]:.4f} Aa^2, measured {ui:.4f}({1e4 * ei:.0f}) Aa^2. Vidal'
         f' and Vidal-Valat give {vtxt( "H" )}. {rise_txt( "H" )} Their value'
         ' at 93 K is below that at 20.1 K of Boronat et al., although the msd'
         ' can only rise with temperature, so one of the two (or both) is off'
         f' by at least {pct( vh["H"][0][1] / ui - 1 )}. Calder et al. give'
         f' {uc:.4f} Aa^2 at 293 K ({fn} {rel( m293["f"], uc )}, phonondb'
-        f' {rel( m293["p"], uc )}). The extrapolation to 20 K of the values of'
+        f' {rel( m293["p"], uc )}, shell model {rel( m293["m"], uc )}). The'
+        ' extrapolation to 20 K of the values of'
         ' Vidal and Vidal-Valat by Boronat et al. is not shown. The same'
         ' spectrum of H at 20.1 K gives a mean kinetic energy of 80(1) meV and'
         f' an Einstein energy of 109.2(9) meV: {fn} gives {mom["f"][0]:.1f}'
         f' and {mom["f"][1]:.1f} meV, phonondb {mom["p"][0]:.1f} and'
-        f' {mom["p"][1]:.1f} meV.' )
+        f' {mom["p"][1]:.1f} meV, the shell model {mom["m"][0]:.1f} and'
+        f' {mom["m"][1]:.1f} meV.' )
     uli = ch['Li']
     xb, xe = calder()[( 'Li', 'X-rays' )]
     msd_li_comment = (
@@ -400,7 +658,8 @@ def validation():
         ' single crystal of natural LiH at room temperature, taken as 293 K)'
         f' give {uli[1]:.4f}({1e4 * uli[2]:.0f}) Aa^2 ({fn}'
         f' {rel( msd_el( f, [ 293 ], "Li" )[0], uli[1] )}, phonondb'
-        f' {rel( msd_el( fpd, [ 293 ], "Li" )[0], uli[1] )}). Their X-ray'
+        f' {rel( msd_el( fpd, [ 293 ], "Li" )[0], uli[1] )}, shell model'
+        f' {rel( msd_el( fsm, [ 293 ], "Li" )[0], uli[1] )}). Their X-ray'
         f' value, {xb * B2MSD:.4f}({1e4 * xe * B2MSD:.0f}) Aa^2, is not'
         ' shown: it depends on the form factor assumed for Li and has no'
         ' correction for thermal diffuse scattering.' )
@@ -420,6 +679,12 @@ note = "{note}"
 file = "{fn_phonondb}"
 label = "phonondb (PBEsol)"
 reason = {q( reason )}
+extra = true
+
+[[datafile]]
+file = "{fn_shellmodel}"
+label = "shell model IV of Verble 1967"
+reason = {q( reason_sm )}
 extra = true
 
 [[plot]]
@@ -472,7 +737,11 @@ no_data_reason = {q( 'No measured phonon spectrum of LiH is shown. The'
                      ' moments of the spectrum of H measured by inelastic'
                      ' neutron scattering at 20.1 K (Boronat et al. 2004)'
                      ' are compared in the comment of the plot of the'
-                     ' displacements of H.' )}
+                     ' displacements of H. The phonon frequencies of 7LiD'
+                     ' measured at 300 K (Verble 1967) test the force'
+                     ' constants of phonondb and of the shell model through'
+                     ' their branches with the masses of 7Li and D: see the'
+                     ' reasons of these data files.' )}
 '''
 
 def datalib():
@@ -481,6 +750,7 @@ def datalib():
     # file with the phonon spectra of phonondb.
     compare.export_validation( fn, validation() )
     compare.export_datafile( fn_phonondb )
+    compare.export_datafile( fn_shellmodel )
     jref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
              ' Thermochemical Tables, Fourth Edition, table H-014 (lithium'
              ' hydride)', 'publication' : 'Journal of Physical and Chemical'
@@ -588,6 +858,8 @@ def main():
     plot_vdos( plt )
     plot_thermo()
     plot_msd( plt )
+    plot_dispersion( plt )
+    dispersion_numbers()
     plot_xs( plt )
     datalib()
     summary()

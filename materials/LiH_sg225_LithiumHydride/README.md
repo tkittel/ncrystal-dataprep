@@ -18,8 +18,14 @@
   (whose H value at 93K is itself 9% below the INS value at 20K). The
   phonondb curves are within 8% of those (Li at 293K -12%), but fit the
   heat capacity and entropy worse, and the rise of the Li msd with
-  temperature worse. **Decision for the maintainer**: keep the curves, or
-  use those of phonondb (`output/LiH_sg225_LithiumHydride_phonondb.ncmat`).
+  temperature worse. A third candidate, the shell model IV of Verble 1967
+  fitted to the measured phonons of 7LiD at 300K, gives LiH Cv within
+  1.3% and S within 1% of NIST-JANAF and Li msd within 7%, but its H band
+  is 3 to 4% below the INS at 20K. With 7Li and D masses, phonondb is 4.3% above the
+  measured 7LiD branches on average (acoustic +5.3%, C11 +37%). **Decision
+  for the maintainer**: keep the curves, or use those of phonondb
+  (`output/LiH_sg225_LithiumHydride_phonondb.ncmat`) or of the shell model
+  (`output/LiH_sg225_LithiumHydride_shellmodel.ncmat`).
 - No measured total cross sections of LiH were found in EXFOR.
 
 ## Review of the existing file
@@ -131,6 +137,21 @@ Melting point: 961.8K in NIST-JANAF (table H-014), the file said 960K.
   2% below the measured one. msd of H per direction 0.0221 Aa^2 at 293K
   (p. 6) and 0.0203 Aa^2 at 20K (0.217 bohr^2 in three dimensions, p. 9).
   No VDOS or msd of Li in numbers.
+- J. L. Verble, "Lattice dynamics of lithium hydride", Los Alamos
+  Scientific Laboratory report LA-3750 (1967), https://doi.org/10.2172/4506438
+  (read in the scan): phonon frequencies of a single crystal of 7LiD
+  measured by coherent inelastic neutron scattering (triple axis, 300K,
+  a0=4.0693 Aa, uncertainties 3 to 5%, abstract) along [z00], [0zz] and
+  [zzz] (Tables 1 to 3, pp. 41-42), four shell models fitted to them
+  (Table 4, p. 55) and their elastic constants and eps_inf against the
+  measured C11, C44 (unpublished, S. P. Marsh) and eps_inf (Table 5,
+  p. 57), all in `input/`. The model of `ncdataprep.rocksalt` with the
+  parameters of Table 4 gives C11, C12, C44 and eps_inf of Table 5 within
+  0.5% for all four models, with alpha in units of v (printed in 10^-24
+  cm^3, a misprint). The
+  shell-core constants k of Table 5 are half of what these parameters
+  give (21.1 and 12.3 e^2/2v for models IV and III, printed 10.59 and
+  6.15 e^2/2v): the printed values fit the unit e^2/v.
 - EXFOR search (`ncdataprep exfor`): `'LIH|LI-H\b|LITHIUM.?HYDR|LI7H|LI6H'
   --process ''` (none), `'3-LI-CMP' --process ''` (none), `'1-H-CMP' '\bLI'`
   (none), `'HYDRIDE'` (109 subentries, Zr, Ti, Y and other hydrides, no
@@ -150,8 +171,9 @@ Both sites are cubic (m-3m): displacements are isotropic, no uij.
 
 The VDOS curves of the file (phonondb of 2018 and OCLIMAX, by K. Ramic)
 against the phonondb entry on NIMS MDR (analysed with phonopy,
-`scripts/phonons.py`, no imaginary modes) and the total DOS of the
-Materials Project:
+`scripts/phonons.py`, no imaginary modes), the shell model IV of Verble
+1967 (see the test against 7LiD below) and the total DOS of the Materials
+Project:
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -192,7 +214,7 @@ see Sources), against the curves (natural Li,
 | H | 93 | 0.0188(2) | 0.0217 (+15.5%) | 0.0204 (+8.4%) |
 | H | 160 | 0.0196(4) | 0.0229 (+16.8%) | 0.0209 (+6.4%) |
 | H | 293 | 0.0217(2) | 0.0262 (+20.8%) | 0.0227 (+4.4%) |
-| H, Calder (neutron) | 293 | 0.0228(4) | (+15%) | (-0.4%) |
+| H, Calder (neutron) | 293 | 0.0228(4) | (+15%) | (-0.5%) |
 | Li | 93 | 0.0081(1) | 0.0093 (+14.4%) | 0.0081 (-0.4%) |
 | Li | 160 | 0.0096(3) | 0.0114 (+18.0%) | 0.0094 (-2.6%) |
 | Li | 293 | 0.0151(2) | 0.0169 (+11.8%) | 0.0133 (-12.1%) |
@@ -235,13 +257,103 @@ The thermodynamic data prefer the file (more weight in the acoustic band),
 the diffraction msd prefer phonondb. Cp-Cv and anharmonicity grow
 quickly above 500K (Cp of JANAF reaches 31 J/(K mol atoms) at 900K). The
 phonondb calculation is made at its PBEsol cell, 2.6% smaller than
-measured, which makes its acoustic phonons stiffer. Neither curve is
-clearly wrong, so the file keeps its curves (policy of this batch). The
-phonondb variant is `output/LiH_sg225_LithiumHydride_phonondb.ncmat`.
+measured, which makes its acoustic phonons stiffer. The phonondb variant
+is `output/LiH_sg225_LithiumHydride_phonondb.ncmat`.
+
+### Test against the phonons of 7LiD
+
+Verble 1967 measured the phonon branches of 7LiD at 300K (Tables 1 to 3,
+68 frequencies, 3 to 5% uncertainty) and fitted shell models to them and
+to C11, C44 and eps_inf (Tables 4 and 5). No dispersion of LiH is
+measured. The test assumes the same harmonic force constants for LiH and
+7LiD (Born-Oppenheimer, mass scaling): the force constants of phonondb
+and of model IV are diagonalised with the masses of 7Li and D
+(`scripts/shellmodel.py`, `output/dispersion_7lid.json`) and compared
+with the measured branches, and the model gives a VDOS of LiH with the
+masses of Li and H (mesh 40^3). This neglects the cell differences (7LiD
+0.33% smaller than 7LiH at 25C, Anderson et al.), anharmonic zero-point
+effects, larger in LiH, and the temperature: the model holds for 300K,
+the phonondb force constants for its compressed cell. Elastic constants
+do not depend on the masses in this approximation, so those of the
+branches compare directly with Table 5. Branches named by their
+polarisation (Delta1 along [100], Delta5 normal to it, Sigma1 along
+[011], Sigma3 along [100], Sigma4 along [01-1], not measured, Lambda1
+along [111], Lambda3 normal to it):
+
+![Dispersion of 7LiD](results/plots/dispersion.svg)
+
+| 7LiD, calculated against measured | phonondb mean | rms | model IV mean | rms |
+| --- | --- | --- | --- | --- |
+| all 68 points | +4.3% | 6.0% | +0.1% | 2.5% |
+| acoustic (36) | +5.3% | 7.5% | -0.1% | 3.2% |
+| optic (32) | +3.2% | 3.5% | +0.3% | 1.5% |
+| Delta5 (TA), 7 | +8.0% | 8.5% | +0.0% | 1.5% |
+| Delta1 (LA), 6 | +9.2% | 9.2% | -0.1% | 0.8% |
+| Delta5 (TO), 11 | +2.3% | 2.4% | +0.8% | 1.0% |
+| Sigma3 (TA2), 5 | +5.7% | 5.8% | +1.8% | 2.3% |
+| Sigma1 (LA), 5 | +6.2% | 6.3% | +0.7% | 2.0% |
+| Sigma3 (TO2), 6 | +3.2% | 3.6% | +1.1% | 1.8% |
+| Sigma1 (LO), 4 | +3.3% | 3.6% | +0.8% | 1.1% |
+| Lambda3 (TA), 6 | +7.9% | 8.5% | -2.4% | 6.5% |
+| Lambda1 (LA), 7 | -3.7% | 5.4% | -0.1% | 2.4% |
+| Lambda3 (TO), 11 | +4.1% | 4.2% | -0.8% | 1.9% |
+
+| 7LiD [10^11 dyn/cm^2] | C11 | C12 | C44 |
+| --- | --- | --- | --- |
+| measured (Table 5) | 6.26 | | 4.19 |
+| model IV (Table 5) | 6.93 | 0.304 | 4.71 |
+| model IV, slopes of the branches | 6.93 (+11%) | 0.30 | 4.72 (+13%) |
+| phonondb, slopes of the branches | 8.60 (+37%) | 1.81 | 4.70 (+12%) |
+
+The phonondb branches are too high, the acoustic ones most (+8 to +9%
+along [z00]), as expected from its cell 2.6% too small. The fit of model
+IV is no independent test (it is fitted to these points), but its LiH
+curves are tested by the data on LiH. Its H band lies 4% lower than in
+the file and phonondb (see the VDOS plot):
+
+| LiH | file | phonondb | model IV | measured |
+| --- | --- | --- | --- | --- |
+| Cv/Cp-1, 100K | -0.055 | -0.140 | +0.013 | |
+| Cv/Cp-1, 200K / 298K | -0.042 / -0.032 | -0.067 / -0.046 | -0.008 / -0.007 | |
+| phonon energies from S, 298K / 500K | -1.6% / -2.9% | -3.6% / -5.2% | -0.3% / -0.9% | |
+| msd H 20K | 0.0207 | 0.0201 | 0.0210 | 0.0207(3) (INS) |
+| kinetic / Einstein energy of H, 20K [meV] | 80.4 / 108.5 | 81.5 / 110.0 | 77.7 / 104.8 | 80(1) / 109.2(9) |
+| msd H 93 / 160 / 293K | +15.5 / +16.8 / +20.8% | +8.4 / +6.4 / +4.4% | +13.3 / +11.2 / +9.5% | Vidal |
+| msd H 293K | +15% | -0.5% | +4.4% | 0.0228(4) (Calder) |
+| msd Li 93 / 160 / 293K | +14.4 / +18.0 / +11.8% | -0.4 / -2.6 / -12.1% | +6.9 / +6.2 / -2.2% | Vidal |
+| msd Li 293K | +9.5% | -13.9% | -4.2% | 0.0155(13) (Calder) |
+
+Cp exceeds the harmonic Cv by thermal expansion: T V beta^2 K, with the
+expansion of 7LiH of Anderson et al. (from -190 to 25C or 25 to 140C) and
+a bulk modulus from the measured C11 and the C12 of model IV or of
+phonondb, gives 0.9 to 4.5% of Cp at 200 and 298.15K, a range which
+holds the Cv of the file and nearly that of model IV (0.7 to 0.8% below
+Cp), so these temperatures do not decide. At 100K Cp-Cv is below 1.9% of
+Cp, so model IV (Cv 1.3% above Cp) is 1.3 to 3.2% too high there, the
+file 3.6 to 5.5% and phonondb 12.1 to 14.0% too low.
+
+Low temperature heat capacity: with C12 unknown (Verble: no consistent
+value measured), the measured C11 and C44 of 7LiD give a Debye
+temperature at 0K of LiH of 1025 to 1122K for C12 from that of phonondb
+(1.81) to that of model I (-1.47), 1080K with model IV. The harmonic Cv
+of model IV gives 1154 and 1101K at 10 and 20K (1251 and 1334K at 5 and
+2K, too coarse a mesh), phonondb 1093 to 1143K from 2 to 20K. The file
+gives 694, 616 and 746K at 5, 10 and 20K: the noise of its first grid
+points makes its Cv 3 to 6 times too large there.
+
+Summary of the test: model IV is the best of the three for the
+thermodynamic data and the Li msd, and its acoustic branches match 7LiD.
+The file matches the INS spectrum of H at 20K, which model IV misses by
+3% (kinetic energy) and 4% (Einstein energy), beyond the 1% uncertainty.
+Whether that is the mass scaling, the temperature of the fit (300K) or
+the model cannot be told from these data. No candidate is clearly better
+in all tests, so the file keeps its curves (policy of this batch) and
+the choice is left open (`open.json`).
 
 ## Validation
 
-Old and new file, and the phonondb variant, at 293.15 and 77K. The Bragg
+Old and new file, and the phonondb and shell model variants, at 293.15
+and 77K. The Bragg
 edges move by 0.24%. The phonondb curves change the scattering off the
 Bragg peaks by less than 1.2% (0.5 to 8 Aa, 293.15 and 77K):
 
@@ -255,15 +367,18 @@ of Vidal and Vidal-Valat (93, 160 and 293K) and Calder et al. (293K,
 neutron), without the extrapolation to 20K of
 Boronat et al., with the measured moments of the H VDOS in its comment,
 of the msd of Li against the same diffraction values, and of the phonon
-spectra, with the phonondb variant as an extra data file, and the summary
-of `results/summary.md`.
+spectra, with the phonondb and shell model variants as extra data files
+(with the test against 7LiD in their reasons), and the summary of
+`results/summary.md`.
 
 ## Open issues
 
-- Decision for the maintainer: VDOS curves of the file (better heat
-  capacity, entropy, 20K moments and rise of the Li msd with temperature)
-  or of phonondb (levels of the H and Li msd from 93 to 293K closer to
-  neutron diffraction, no low-energy noise), see `open.json`.
+- Decision for the maintainer: VDOS curves of the file (20K moments of H,
+  rise of the Li msd), of phonondb (levels of the H msd from 93 to 293K)
+  or of the shell model IV of Verble 1967 (heat capacity, entropy, Li
+  msd, low temperature Cv, measured 7LiD phonons), see `open.json`.
+- A measured dispersion or a temperature dependent INS spectrum of LiH
+  itself would separate mass scaling from model errors.
 - The cell: settled by Anderson et al. 1970 (X-ray powder, 7LiH 4.0829
   Aa at 25C, 0.01% below the file): 4.0834 Aa is kept, the single crystal
   value of Vidal and Vidal-Valat, 4.0752(11) Aa, is 0.17% low at 293K.
@@ -285,6 +400,10 @@ of `results/summary.md`.
   Solids 23 (1962) 621, https://doi.org/10.1016/0022-3697(62)90522-X
 - J. L. Anderson, J. Nasise, K. Philipson and F. E. Pretzel, J. Phys.
   Chem. Solids 31 (1970) 613, https://doi.org/10.1016/0022-3697(70)90195-2
+- J. L. Verble, Los Alamos Scientific Laboratory report LA-3750 (1967),
+  Tables 1 to 5, https://doi.org/10.2172/4506438
+- R. A. Cowley, W. Cochran, B. N. Brockhouse and A. D. B. Woods, Phys.
+  Rev. 131 (1963) 1030, https://doi.org/10.1103/PhysRev.131.1030
 - V. J. Haerkoenen, J. Phys.: Condens. Matter (2026),
   https://doi.org/10.1088/1361-648X/ae3a2c
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,

@@ -1,0 +1,19 @@
+# Verble, LA-3750 (1967), Table 1 (p. 41): phonon frequencies (1e13 rad/s)
+# of 7LiD at 300 K along Delta, q = (2 pi/a0) (zeta, 0, 0), branches by their
+# irreducible representations as printed (Delta5 transverse, Delta1
+# longitudinal).
+# 7LiD single crystal (a cylinder 3 1/4 in long and 1 in across), triple
+# axis spectrometer at constant Q, a0 = 4.0693 Aa (p. 40), no error per
+# point (3 to 5%, abstract). Empty: not measured (blank in print).
+zeta,Delta5(TA),Delta1(LA),Delta5(TO),Delta1(LO),unsure
+0,,,8.60,,0
+0.1,,,8.62,,0
+0.2,,,8.79,,0
+0.3,2.95,,9.15,,0
+0.4,3.75,5.03,9.48,,0
+0.5,4.38,5.82,9.87,,0
+0.6,4.84,6.52,10.20,,0
+0.7,5.09,6.99,10.57,,0
+0.8,5.25,7.29,10.92,,0
+0.9,5.31,,11.05,,0
+1.0,,7.50,11.04,,0

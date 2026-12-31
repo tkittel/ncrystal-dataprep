@@ -1,0 +1,21 @@
+# Verble, LA-3750 (1967), Table 2 (p. 42): phonon frequencies (1e13 rad/s)
+# of 7LiD at 300 K along Sigma, q = (2 pi/a0) (0, zeta, zeta), branches by
+# their irreducible representations as printed (Sigma1 polarised along
+# [011], Sigma3 along [100] and Sigma4 along [01-1], as the shell model of
+# Table 4 shows). The columns Sigma4(TA1) and Sigma4(TO1) are empty in
+# print.
+# 7LiD single crystal (a cylinder 3 1/4 in long and 1 in across), triple
+# axis spectrometer at constant Q, a0 = 4.0693 Aa (p. 40), no error per
+# point (3 to 5%, abstract). Empty: not measured (blank in print).
+zeta,Sigma4(TA1),Sigma3(TA2),Sigma1(LA),Sigma4(TO1),Sigma3(TO2),Sigma1(LO),unsure
+0,,,,,8.60,,0
+0.1,,,,,8.80,,0
+0.2,,,,,9.20,,0
+0.3,,4.10,5.76,,9.60,,0
+0.4,,5.08,7.06,,10.20,,0
+0.5,,5.90,7.59,,10.60,,0
+0.6,,6.60,,,,,0
+0.7,,,,,,12.10,0
+0.8,,,6.80,,,11.40,0
+0.9,,,5.90,,,11.20,0
+1.0,,7.50,,,,11.04,0

@@ -1,0 +1,20 @@
+# Verble, LA-3750 (1967), Table 3 (p. 43): phonon frequencies (1e13 rad/s)
+# of 7LiD at 300 K along Lambda, q = (2 pi/a0) (zeta, zeta, zeta), branches
+# by their irreducible representations as printed (Lambda3 transverse,
+# Lambda1 longitudinal). Lambda3(TO) is 8.65 at 0.05 and 8.60 at 0.10 as
+# printed.
+# 7LiD single crystal (a cylinder 3 1/4 in long and 1 in across), triple
+# axis spectrometer at constant Q, a0 = 4.0693 Aa (p. 40), no error per
+# point (3 to 5%, abstract). Empty: not measured (blank in print).
+zeta,Lambda3(TA),Lambda1(LA),Lambda3(TO),Lambda1(LO),unsure
+0,,,8.60,,0
+0.05,,,8.65,,0
+0.10,,,8.60,,0
+0.15,,,8.85,,0
+0.20,,5.40,9.20,,0
+0.25,3.39,6.58,9.40,,0
+0.30,3.80,7.50,9.60,,0
+0.35,4.40,9.10,9.79,,0
+0.40,4.80,10.00,10.00,,0
+0.45,5.00,10.50,10.29,,0
+0.50,5.20,10.60,10.49,,0

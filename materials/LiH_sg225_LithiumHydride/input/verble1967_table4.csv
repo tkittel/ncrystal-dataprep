@@ -1,0 +1,17 @@
+# Verble, LA-3750 (1967), Table 4 (p. 55): parameters of the point ion
+# models I and II and the shell models III and IV fitted to the frequencies
+# of Tables 1 to 3, to C11 and C44 and to the high frequency dielectric
+# constant of Table 5. Short range forces (units e^2/2v, v the volume of the
+# primitive cell) A, B between nearest neighbours, A1, B1 (printed A', B')
+# between second neighbour positive ions and A2, B2 (printed A", B")
+# between negative ions, ionic charge Z (e), electrical polarisabilities
+# alpha+ and alpha- (printed in 1e-24 cm^3, but in units of v: only so do
+# they give the dielectric constants of Table 5) and mechanical
+# polarisabilities d+, d- (e). No error: held fixed in the fit. Fitting
+# error in percent. Columns: model, value and error of each parameter,
+# unsure (0: read without doubt).
+Model,A,err_A,B,err_B,A1,err_A1,B1,err_B1,A2,err_A2,B2,err_B2,Z,err_Z,alpha+,err_alpha+,d+,err_d+,alpha-,err_alpha-,d-,err_d-,fitting_error_%,unsure
+I,8.013,0.014,-1.362,0.007,0,,0,,-1.518,0.016,0.506,0.006,1.0,,0,,0,,0,,0,,21.3,0
+II,2.286,0.032,0.126,0.010,0.881,0.017,-0.141,0.005,0.082,0.016,0.158,0.006,0.516,0.004,0,,0,,0,,0,,5.7,0
+III,7.941,0.006,-1.165,,0,,0,,0,,0,,1.0,,0,,0,,0.1502,0.0006,0.6341,0.0016,8.8,0
+IV,6.146,0.068,-0.748,0.017,0,,0,,-0.400,0.028,0.253,0.009,0.878,0.005,0,,0,,0.092,0.002,0.362,0.006,4.0,0
