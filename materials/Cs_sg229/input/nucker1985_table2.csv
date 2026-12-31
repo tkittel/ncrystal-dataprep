@@ -1,0 +1,14 @@
+# Nuecker and Buchenau, Phys. Rev. B 31 (1985) 5479, Table II (p. 5480):
+# Born-von Karman constants of Cs (dyn/cm, no errors) fitted to
+# time-of-flight spectra of polycrystals at 50, 100 and 290K, with the
+# elastic constants of Table I. Neighbour vectors and sign convention are
+# not stated. As printed: the row 2XY can only be 2YY (XY vanishes for a
+# (200) neighbour), and 3XY at 50K is printed positive (see README.md).
+constant,T50K,T100K,T290K
+1XX,506.4,533.2,556.1
+1XY,599.6,610.6,557.8
+2XX,347.5,350.7,334.4
+2XY,-15.3,-23.2,-84.8
+3XX,-27.1,-34.6,-57.5
+3ZZ,5.4,3.4,-11.8
+3XY,32.5,-38.0,-45.8

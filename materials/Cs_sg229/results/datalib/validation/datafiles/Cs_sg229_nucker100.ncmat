@@ -1,0 +1,79 @@
+NCMAT v8
+#
+# Caesium (Cs, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 301.6K (melting point).
+#
+# Structure converted from:
+#
+#    "X-ray study of the alkali metals at low temperatures"
+#    Barrett, C. S. [Acta Crystallographica 9, 1956]
+#    DOI: https://dx.doi.org/10.1107/S0365110X56001790
+#    Crystallography Open Database entry 9011011
+#    https://www.crystallography.net/cod/9011011.html
+#
+# The cell is that measured at 78K, a=6.067Aa (6.045Aa at 5K, entry 9011010
+# below). NCrystal does not model thermal expansion: at room temperature the
+# cell is about 1.6% larger (an estimate, no measured cell of solid Cs near
+# room temperature was found), so densities and cross sections per volume
+# are about 5% too high there, and Bragg edges about 1.6% too short in
+# wavelength.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9011010.html
+#    https://www.materialsproject.org/materials/mp-1
+#
+# The VDOS curve was calculated for NCrystal from the force constants of
+# the third-neighbour Born-von Karman model fitted to neutron time-of-flight
+# spectra of polycrystals at 100K, Table II of the publication below (the
+# row printed 2XY used as 2YY), with the neighbour shells taken as 111, 200
+# and 220 (units a/2), which it does not state:
+#
+#    "Phonons in cesium"
+#    N. Nuecker and U. Buchenau, Phys. Rev. B 31 (1985) 5479
+#    https://doi.org/10.1103/PhysRevB.31.5479
+#
+# The phonons of Cs soften on heating, so this curve suits low
+# temperatures: the measured entropy (Alcock et al. 1994) implies energies
+# within 4% of it up to 200K, but 7% below at 298K. The mean squared
+# displacement at 293K is 0.222Aa^2.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 6.067
+@SPACEGROUP
+  229
+@ATOMSITES
+  Cs 0 0 0
+@DYNINFO
+  element Cs
+  fraction 1
+  type vdos
+  vdos_egrid 3.3577873165725e-05 0.0044882423798186
+  vdos_density .09046521 .2740254 .4996625 .8189205 1.230748 1.757234 2.276883
+     2.948535 3.708548 4.58322 5.436854 6.488249 7.654303 8.755139 10.12842
+     11.53168 13.08642 14.74215 16.06599 18.50539 19.95336 22.63839 24.85111
+     27.03805 29.1156 32.22613 34.79281 38.56816 42.29406 44.3837 49.2015 53.05995
+     56.83319 63.31933 67.03209 74.11836 78.38232 86.90866 96.36859 107.9339
+     124.8735 133.1821 135.9466 141.8321 145.4896 150.2364 152.4312 156.0567
+     160.1797 162.6733 169.3924 167.6441 176.4219 181.3338 184.2014 190.5886
+     192.1712 198.782 200.747 207.9669 213.7688 216.9324 223.3102 231.2664
+     233.6885 242.0128 249.9622 252.5741 256.0392 265.6916 275.6217 285.4798
+     292.1295 299.8259 306.7691 321.7442 330.0155 342.4108 312.4011 282.9589
+     270.2832 260.1637 252.6372 248.195 241.9823 238.461 233.5391 232.1684
+     227.5926 223.782 228.5961 221.27 222.4092 221.1433 221.2858 219.7395 222.2089
+     221.2732 222.09 221.8906 221.4015 225.9227 226.841 226.0336 232.9169 231.7508
+     236.8432 241.4679 242.4773 249.4899 251.5759 260.3094 264.4482 275.5376
+     283.9114 296.9631 329.3265 339.042 331.0296 328.7059 326.9081 323.6908
+     319.4058 319.1486 314.0521 314.4018 310.3099 303.5287 307.2845 302.5604
+     299.6786 298.5078 298.0639 294.2149 292.6923 291.7119 288.1275 284.0934
+     286.0615 282.8894 281.7907 277.421 277.2096 273.0408 271.3793 267.0749
+     262.5158 256.6004 252.8434 254.2204 253.7717 249.9554 249.9754 247.9047
+     244.1135 247.395 243.8774 247.496 245.1397 245.8802 249.9028 248.1187
+     250.5423 254.2619 255.5242 258.3855 263.9059 270.3016 278.7002 283.2276
+     293.6964 304.2997 319.7503 337.3216 356.6265 397.6093 449.3975 462.0037
+     480.3829 500.1253 533.8878 598.9723 709.8195 735.2844 585.0196 501.7747
+     452.3765 410.569 374.1473 345.9053 312.9171 289.6906 260.8428 235.664
+     207.0181 179.8364 149.2886 113.8768 61.28071 0

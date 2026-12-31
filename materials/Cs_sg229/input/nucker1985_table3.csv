@@ -1,0 +1,19 @@
+# Nuecker and Buchenau, Phys. Rev. B 31 (1985) 5479, Table III (p. 5481):
+# phonon frequencies (THz) at H (H15), N (N4', N3', N1'), on Lambda at
+# eta=0.35 (Lambda1), at P (P4) and on F (F1, printed "at. 7"), of their
+# Born-von Karman models at 50, 100 and 290K ("This result", with the
+# error row, about 5% per footnote a) and of the calculations they cite
+# (reference numbers of the publication, temperature where given). Blank:
+# not given.
+model,ref,T_K,H15,N4p,N3p,N1p,Lambda1,P4,F1
+This result,,50,0.96,0.22,0.63,1.07,0.97,0.78,0.49
+This result,,100,0.99,0.23,0.64,1.08,0.96,0.79,0.44
+This result,,290,1.01,0.22,0.57,1.04,0.91,0.77,0.42
+Error,,,0.05,0.01,0.03,0.05,0.05,0.04,0.02
+H,5,0,1.02,0.24,0.66,1.19,1.05,0.90,0.44
+QH,6,290,0.95,0.21,0.62,1.07,0.97,0.82,0.41
+SCH+C,6,290,0.91,0.25,0.57,1.07,0.95,0.81,0.40
+OMP,7,,1.05,0.22,0.74,1.09,0.99,,0.49
+MOMP,7,,1.05,0.22,0.74,1.05,0.96,,0.48
+HPAM,8,,0.94,0.27,0.66,1.05,0.95,0.79,0.46
+AFM,9,,0.94,0.22,0.66,1.05,0.94,0.77,

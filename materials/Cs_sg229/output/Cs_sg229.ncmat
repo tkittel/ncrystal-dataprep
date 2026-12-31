@@ -1,0 +1,94 @@
+NCMAT v8
+#
+# Caesium (Cs, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 301.6K (melting point).
+#
+# Structure converted from:
+#
+#    "X-ray study of the alkali metals at low temperatures"
+#    Barrett, C. S. [Acta Crystallographica 9, 1956]
+#    DOI: https://dx.doi.org/10.1107/S0365110X56001790
+#    Crystallography Open Database entry 9011011
+#    https://www.crystallography.net/cod/9011011.html
+#
+# The cell is that measured at 78K, a=6.067Aa (6.045Aa at 5K, entry 9011010
+# below). NCrystal does not model thermal expansion: at room temperature the
+# cell is about 1.6% larger (an estimate, no measured cell of solid Cs near
+# room temperature was found), so densities and cross sections per volume
+# are about 5% too high there, and Bragg edges about 1.6% too short in
+# wavelength.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9011010.html
+#    https://www.materialsproject.org/materials/mp-1
+#
+# The VDOS curve was calculated for NCrystal from the force constants of
+# the seventh-neighbour Born-von Karman model fitted to the phonon
+# dispersion measured on single crystals at 280K, Table II of [1], with the
+# neighbour shells taken as 111, 200, 220, 311, 222, 400 and 331 (units
+# a/2), which [1] does not state. Its branches are within 4.8% (rms) of
+# the 67 phonon frequencies measured there. Its Debye temperature at 0K is
+# 41.2K, against 40.0(10)K from the heat capacity [3].
+#
+# Cs melts at 301.6K and its phonons soften strongly on heating. Near room
+# temperature the measured entropy [3] implies energies 3.6% above those
+# of this curve at 298K, and the mean squared displacement at 293K,
+# 0.266Aa^2, is within 2% of that of the force constants fitted at 290K
+# in [2]. At lower temperatures this curve is too soft: the entropy implies
+# energies 8 to 14% higher from 10 to 200K, and its heat capacity is
+# 19% too high at 10K and 5% at 20K.
+#
+# References:
+#  [1]:
+#    "Lattice dynamics of bcc Cs"
+#    J. Mizuki and C. Stassis, Phys. Rev. B 34 (1986) 5890
+#    https://doi.org/10.1103/PhysRevB.34.5890
+#  [2]:
+#    "Phonons in cesium"
+#    N. Nuecker and U. Buchenau, Phys. Rev. B 31 (1985) 5479
+#    https://doi.org/10.1103/PhysRevB.31.5479
+#  [3]:
+#    "Thermodynamic properties of the group IA elements"
+#    C. B. Alcock, M. W. Chase and V. P. Itkin, J. Phys. Chem. Ref. Data 23
+#    (1994) 385, https://doi.org/10.1063/1.555945
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 6.067
+@SPACEGROUP
+  229
+@ATOMSITES
+  Cs 0 0 0
+@DYNINFO
+  element Cs
+  fraction 1
+  type vdos
+  vdos_egrid 3.3354695208736e-05 0.0044584109262343
+  vdos_density .07200925 .2059676 .3923445 .6936185 .9927745 1.478837 1.877006
+     2.455727 3.064099 3.814902 4.622358 5.507119 6.44218 7.576855 8.709412
+     9.971692 11.40499 12.93254 14.84185 16.08665 18.7367 20.69736 22.38799
+     25.71418 28.66603 31.43786 34.64545 36.90421 43.4687 48.45799 51.10221
+     56.67922 64.94969 69.94057 80.97016 86.77696 97.56882 109.184 124.0391
+     138.2355 156.1907 183.828 220.2472 227.6085 234.9736 246.9774 255.6291
+     269.8446 280.2605 307.516 372.8056 443.8502 562.0597 767.7748 545.4939
+     460.2593 412.0946 381.9487 355.8406 337.1319 321.7182 308.1657 296.4525
+     289.0096 275.8616 274.3706 269.2172 263.9324 257.2176 248.8025 254.3732
+     248.0311 242.6129 243.0434 238.6656 239.1776 235.8658 232.1059 232.7688
+     233.8479 232.7863 230.5365 231.2074 233.257 233.6997 227.788 232 232.9981
+     232.8546 234.2731 234.6231 237.1196 236.2925 244.8341 239.1252 246.0598
+     247.8749 251.6607 251.3282 259.1645 263.5597 265.8401 275.6911 281.4084
+     290.795 306.5825 323.4089 367.5246 358.9645 346.8018 334.3273 327.7586
+     317.2997 312.895 305.935 301.1262 293.6484 291.1276 283.772 284.9491 275.6334
+     272.762 265.5839 261.2093 253.706 251.7475 245.5568 240.9848 240.9938 240.243
+     233.8881 232.9361 232.6412 228.426 226.0556 225.0803 223.7078 220.4171
+     221.8854 221.8144 219.3296 218.385 216.7785 217.9979 217.4007 216.5869
+     216.9427 215.2483 217.8068 218.4845 216.4683 221.2971 221.4666 221.7038
+     224.3469 226.3124 226.5834 230.4804 232.6322 235.7837 242.256 247.3899
+     250.8802 255.8277 267.3153 281.158 309.9278 326.312 329.0907 337.0202
+     338.3079 349.1517 354.0144 373.4823 380.3952 398.6093 408.1823 421.0253
+     435.9186 446.3387 460.4695 461.4352 383.1061 351.4898 323.3639 300.1854
+     278.2268 260.9784 244.9331 227.024 211.6225 195.323 178.4135 161.504 144.6115
+     125.8552 104.6083 80.159 43.76468 0

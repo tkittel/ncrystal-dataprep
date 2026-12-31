@@ -2,7 +2,9 @@ stdlib = [ "Cs_sg229.ncmat" ]
 slow = [ "fetch.py", "mlip.py", "dft.py" ]
 quick = [ "produce.py", "plots.py" ]
 changelog = """Cs_sg229.ncmat: new file (caesium, bcc, melting at 301.6K). \
-Structure: the X-ray cell at 78K of Barrett 1956 (COD 9011011). VDOS from \
-own DFPT phonons (PBE) at the zero pressure cell of PBE, energies scaled by \
-0.906 to match the evaluated entropy at 298.15K."""
+Structure: the X-ray cell at 78K of Barrett 1956 (COD 9011011). VDOS \
+calculated from the force constants that Mizuki and Stassis 1986 fitted to \
+the phonon dispersion measured at 280K, which give a mean squared \
+displacement at 293K within 2% of those Nuecker and Buchenau 1985 fitted at \
+290K (the header states that the curve is too soft below 200K)."""
 patchid = 74

@@ -1,0 +1,79 @@
+NCMAT v8
+#
+# Caesium (Cs, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 301.6K (melting point).
+#
+# Structure converted from:
+#
+#    "X-ray study of the alkali metals at low temperatures"
+#    Barrett, C. S. [Acta Crystallographica 9, 1956]
+#    DOI: https://dx.doi.org/10.1107/S0365110X56001790
+#    Crystallography Open Database entry 9011011
+#    https://www.crystallography.net/cod/9011011.html
+#
+# The cell is that measured at 78K, a=6.067Aa (6.045Aa at 5K, entry 9011010
+# below). NCrystal does not model thermal expansion: at room temperature the
+# cell is about 1.6% larger (an estimate, no measured cell of solid Cs near
+# room temperature was found), so densities and cross sections per volume
+# are about 5% too high there, and Bragg edges about 1.6% too short in
+# wavelength.
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9011010.html
+#    https://www.materialsproject.org/materials/mp-1
+#
+# The VDOS curve was calculated for NCrystal by density functional
+# perturbation theory (Quantum ESPRESSO, PBE, SG15 pseudopotential, 4x4x4
+# q-points) at a=6.160Aa, the cell where PBE gives zero pressure. PBE
+# overestimates the cell of Cs (6.045Aa at 5K): calculated there, the
+# phonons are 4% too stiff at 20K.
+#
+# Cs melts at 301.6K and its phonons soften strongly on heating: at 298K
+# the measured entropy (Alcock et al. 1994) implies energies 10% below those
+# calculated. The energies of this curve are therefore scaled by
+# 0.906, to match the entropy at 298.15K (an empirical correction).
+# Its branches are 11.9% (rms) from the phonon frequencies measured at 280K
+# by Mizuki and Stassis (Phys. Rev. B 34 (1986) 5890), 4.9% too high on
+# average, and its mean squared displacement at 293K, 0.226Aa^2, is 15%
+# below that of the force constants they fitted.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+@CELL
+  cubic 6.067
+@SPACEGROUP
+  229
+@ATOMSITES
+  Cs 0 0 0
+@DYNINFO
+  element Cs
+  fraction 1
+  type vdos
+  vdos_egrid 3.0147644145808e-05 0.004029735100823
+  vdos_density .07966946 .1124745 .2811863 .4967625 .6701607 1.012271 1.209101
+     1.799592 2.413516 2.108897 2.980575 3.63199 4.283405 4.892642 5.904913
+     6.490717 7.479556 8.323115 8.688657 10.92409 10.96627 13.01893 14.46704
+     14.72948 17.30702 17.99592 19.84238 22.25121 23.14632 26.14095 26.99389
+     29.76357 31.98026 36.02934 39.0146 41.71399 44.18843 48.60774 52.45062
+     58.36022 63.27629 72.30238 76.24836 82.03142 93.88811 121.7021 161.3963
+     168.0932 174.7432 178.3705 177.9066 183.1366 176.346 194.4778 190.2835
+     206.7094 204.3053 202.7494 219.9486 223.8009 234.9265 231.0695 232.1615
+     239.1536 241.9046 263.72 255.3922 275.1736 268.6407 282.1236 300.4616
+     283.2671 297.5279 326.3355 316.2362 332.5965 330.408 345.0812 357.3456
+     366.9809 383.3601 386.1297 356.1412 328.8943 307.2804 297.5279 289.7625
+     291.3371 270.8949 263.9871 257.4683 250.5604 252.1866 248.9811 259.1085
+     251.1088 242.4904 247.3362 236.084 238.4413 240.569 238.6194 248.7234
+     251.1134 257.3933 239.702 238.7366 254.169 244.4493 255.3687 259.5865
+     263.2091 261.4377 264.5448 272.5492 284.598 277.3294 295.5456 292.1994
+     312.7917 324.6858 332.2357 365.2563 386.0266 402.6916 384.6207 372.8671
+     378.0737 366.278 371.3347 375.8524 363.6114 378.533 354.0886 361.6384
+     362.3601 336.416 364.2066 348.1087 342.3959 344.5142 340.4323 333.6791
+     343.0754 327.4368 347.1714 319.4464 322.1083 319.2777 302.4299 310.0501
+     301.4317 304.328 288.8627 298.4324 295.7471 288.3894 292.4338 290.9341
+     288.2347 288.3847 301.7317 279.5367 286.7351 290.7841 301.8816 296.3329
+     306.3806 304.581 319.7276 317.4781 322.5769 340.123 352.5702 365.3173
+     394.7106 413.7563 453.0474 493.6882 577.8191 638.4054 664.1996 719.837
+     805.6175 949.7349 734.6836 616.0605 533.2792 465.7945 421.7045 393.2109
+     345.2218 306.0807 281.0364 245.0445 199.0049 170.5114 133.3198 68.83441 0

@@ -28,7 +28,9 @@
 # (a=6.045Aa) and a=6.160Aa, the all-electron PBE equilibrium (ACWF, input/
 # acwf_ae_pbe_cs.json). k-points 16x16x16 and smearing 0.01 Ry: the soft
 # transverse branch along [110] needs them (10x10x10 and 0.02 Ry make it up
-# to 17% too stiff). On four cores about 2 hours per cell. Writes
+# to 17% too stiff). q-points 6x6x6: on 4x4x4 the Fourier interpolation
+# makes that branch 28% too soft at q=(1/8,1/8,0)2pi/a against a direct
+# calculation. On four cores about 4 hours per cell. Writes
 # output/dfpt_<a>.tar.xz (real space force constants of q2r and the SCF
 # input, read by scripts/produce.py and scripts/plots.py) and
 # output/dft.json (settings, pressures).
@@ -41,7 +43,7 @@ import numpy as np
 
 from ncdataprep import matutils, qe
 
-KGRID, QGRID, ECUT, DEGAUSS = ( 16, 16, 16 ), ( 4, 4, 4 ), 40.0, 0.01
+KGRID, QGRID, ECUT, DEGAUSS = ( 16, 16, 16 ), ( 6, 6, 6 ), 40.0, 0.01
 CELLS = ( 6.045, 6.160 )
 MASS = 132.90545196
 

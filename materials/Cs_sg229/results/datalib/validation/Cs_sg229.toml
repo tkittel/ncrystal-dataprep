@@ -1,35 +1,51 @@
 summary = """
-Caesium in its bcc structure, stable from 0 to 301.6K (melting point), with the X-ray cell measured at 78K, a=6.067Aa (Barrett 1956, COD 9011011). No measured cell near room temperature was found: there it is about 1.6% larger (estimated), so the density is about 5% too high and Bragg edges 1.6% too short.
+Caesium in its bcc structure, stable from 0 to 301.6K (melting point), with the X-ray cell measured at 78K, a=6.067Aa (Barrett 1956, COD 9011011). Near room temperature the cell is about 1.6% larger (estimated), so the density is about 5% too high and Bragg edges 1.6% too short.
 
-The VDOS comes from own DFPT phonons (PBE) at the cell where PBE gives zero pressure. Up to 100K they fit the evaluated heat capacity within 4% and the entropy within 1.2%, but Cs softens strongly towards its melting point: at 298K the entropy implies energies 10% lower. The energies are scaled by 0.906 to match it (an empirical correction). The mean squared displacement is then within 2.2% of that from measured phonons (Peng et al. 1996) from 77 to 295K, the unscaled curve 16 to 19% below, but the scaled one is 5 to 10% too soft below 200K. Absorption dominates the total cross section, within 3% of Hickman (1965) below 0.8eV.
+The VDOS is calculated from the force constants Mizuki and Stassis (1986) fitted to the phonons they measured at 280K (4.8% rms). Its msd at 293K is within 2% of the force constants of Nuecker and Buchenau (1985) at 290K, and the entropy at 298K implies energies 3.6% higher. Cs softens strongly on heating, so the curve is too soft below 200K (heat capacity 19% too high at 10K). Low temperature curves (Nuecker and Buchenau at 100K, own DFPT) fit there but give 17 to 30% less msd at 293K, and DFPT scaled to the entropy at 298K 15% less. Absorption dominates the total cross section, within 3% of Hickman (1965) below 0.8eV.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of Cs_sg229.ncmat against measured total cross sections,
-# evaluated heat capacities and entropies, and displacements calculated
-# from measured phonons.
+# Validation of Cs_sg229.ncmat against measured total cross sections and
+# phonon dispersion, evaluated heat capacities and entropies, and
+# displacements calculated from measured phonons.
+
+[[datafile]]
+file = "Cs_sg229_dfpt_scaled.ncmat"
+label = "DFPT scaled to the entropy at 298K"
+reason = "The own DFPT phonons (PBE, a=6.160 Aa, where PBE gives zero pressure) with their energies scaled by 0.906 to fit the entropy at 298.15 K: msd at 293 K 0.226 Aa^2, 15% below Cs_sg229.ncmat (Bragg cross sections at 1 Aa 22% higher), as the curve lacks the soft modes of the measured dispersion (11.9% rms from the frequencies measured by Mizuki and Stassis 1986 at 280 K, 4.9% too high on average). Phonon energies 5 to 10% below those the entropy implies from 10 to 200 K."
+
+[[datafile]]
+file = "Cs_sg229_nucker100.ncmat"
+label = "force constants of Nuecker and Buchenau, 100K"
+reason = "Force constants that Nuecker and Buchenau 1985 fitted to time-of-flight spectra of polycrystals at 100 K: phonon energies within 4% of those the entropy implies up to 200 K, heat capacity 10% above the measured one at 5 K and 6% at 10 K (Cs_sg229.ncmat 45% and 19%). But 7% too stiff at 298 K, with a msd at 293 K of 0.222 Aa^2, 17% below Cs_sg229.ncmat (Bragg cross sections at 1 Aa 25% higher). The msd of Peng et al. 1996 rests on this spectrum."
 
 [[datafile]]
 file = "Cs_sg229_dfpt.ncmat"
 label = "DFPT unscaled"
-reason = "The own DFPT phonons (PBE) at a=6.160 Aa, where PBE gives zero pressure, without the scaling of Cs_sg229.ncmat: heat capacity within 3.6% of the measured one from 5 to 100 K, phonon energies within 1.2% of those the entropy implies up to 100 K, and largest phonon energy 4.44 meV (4.51 meV from Nuecker and Buchenau 1985). But 9.9% too stiff at 298 K by the entropy, and msd 16 to 19% below that calculated from the measured phonons (Peng et al. 1996) from 77 to 295 K. Bragg cross sections at 1 Aa wavelength 15%, 23% and 26% above Cs_sg229.ncmat at 20, 80 and 293 K."
+reason = "The own DFPT phonons (PBE) at a=6.160 Aa, unscaled: heat capacity within 3.7% of the measured one from 5 to 100 K, phonon energies within 1.2% of those the entropy implies up to 100 K. But 10% too stiff at 298 K, 19.8% rms from the frequencies measured at 280 K, and msd at 293 K 0.186 Aa^2, 30% below Cs_sg229.ncmat."
+
+[[datafile]]
+file = "Cs_sg229_nucker290.ncmat"
+label = "force constants of Nuecker and Buchenau, 290K"
+reason = "Force constants that Nuecker and Buchenau 1985 fitted to time-of-flight spectra of polycrystals at 290 K: msd at 293 K 0.272 Aa^2, within 2% of Cs_sg229.ncmat, phonon energies 2.1% above those the entropy implies at 298 K. But 15.8% rms from the frequencies measured on single crystals at 280 K (Cs_sg229.ncmat 4.8%), and a Debye temperature at 0 K of 30.8 K (40.0(10) K from the heat capacity)."
+extra = true
 
 [[datafile]]
 file = "Cs_sg229_dfpt_5K.ncmat"
 label = "DFPT at the cell at 5K"
-reason = "The same calculation at the measured cell at 5 K (a=6.045 Aa), where PBE gives 0.11 GPa: phonon energies 4% above those the entropy implies at 20 K and 17% at 298 K, msd at 293 K 0.163 Aa^2."
+reason = "The same calculation at the measured cell at 5 K (a=6.045 Aa), where PBE gives 0.11 GPa: phonon energies 4% above those the entropy implies at 20 K and 17% at 298 K, 27.0% rms from the frequencies measured at 280 K, msd at 293 K 0.163 Aa^2."
 extra = true
 
 [[datafile]]
 file = "Cs_sg229_sevennet.ncmat"
 label = "SevenNet-omat"
-reason = "Harmonic phonons of the machine-learned potential SevenNet-omat (7net-mf-ompa) at a=6.160 Aa: phonon energies 10% above those the entropy implies at 20 K and 24% at 298 K, largest phonon energy 4.89 meV, msd at 293 K 0.152 Aa^2."
+reason = "Harmonic phonons of the machine-learned potential SevenNet-omat (7net-mf-ompa) at a=6.160 Aa: phonon energies 10% above those the entropy implies at 20 K and 24% at 298 K, 36.6% rms from the frequencies measured at 280 K, msd at 293 K 0.154 Aa^2."
 extra = true
 
 [[datafile]]
 file = "Cs_sg229_mace.ncmat"
 label = "MACE-MPA-0"
-reason = "Harmonic phonons of the machine-learned potential MACE-MPA-0 at a=6.045 Aa (it has imaginary modes at 6.160 Aa): phonon energies 6.5% above those the entropy implies at 20 K and 20% at 298 K, but more soft modes, so its msd is close to Peng et al. 1996 (0.200 Aa^2 at 293 K, 10% below). Largest phonon energy 4.94 meV, 10% above that of Nuecker and Buchenau 1985."
+reason = "Harmonic phonons of the machine-learned potential MACE-MPA-0 at a=6.045 Aa (it has imaginary modes at 6.160 Aa): phonon energies 6.5% above those the entropy implies at 20 K and 20% at 298 K, 30.1% rms from the frequencies measured at 280 K, msd at 293 K 0.200 Aa^2."
 extra = true
 
 [[plot]]
@@ -51,7 +67,7 @@ exfor = "12087002"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "The values adopted by Alcock et al. 1994 from the calorimetry of caesium, less the electronic part. Cs_sg229.ncmat, scaled to the entropy at 298 K, is 23% above at 5 K, 16% at 10 K and 5% at 20 K, within 3% from 30 to 100 K. The unscaled DFPT curve is within 3.6% from 5 to 100 K. Above 100 K Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (20% at 298 K for all spectra, Cs melts at 301.6 K), so the heat capacity can not test the spectra there: the entropy plot does."
+comment = "The values adopted by Alcock et al. 1994 from the calorimetry of caesium, less the electronic part. The phonons of caesium stiffen on cooling, so Cs_sg229.ncmat, from phonons measured at 280 K, is 45% above at 5 K, 19% at 10 K and 5% at 20 K, and within 3% from 30 to 100 K. The force constants of Nuecker and Buchenau 1985 at 100 K give 10%, 6% and 2%, the unscaled DFPT curve is within 3.7% from 5 to 100 K. Above 100 K Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (20% at 298 K for all spectra, Cs melts at 301.6 K), so the heat capacity can not test the spectra there: the entropy plot does."
 xmin = 2
 xmax = 300
 
@@ -64,7 +80,7 @@ gamma_reference = "10.1063/1.555945"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy at a temperature tests the phonon energies there. Cs_sg229.ncmat is scaled to fit at 298.15 K. Below, the phonons are stiffer: the entropy implies energies 9 to 10% above those of the file from 30 to 100 K and 5.6% at 200 K. The unscaled DFPT curve fits within 1.2% up to 100 K, but is 4% too stiff at 200 K and 10% at 298 K. All calculated spectra are too stiff near room temperature."
+comment = "The entropy at a temperature tests the phonon energies there. At 298.15 K it implies energies 3.6% above those of Cs_sg229.ncmat (2.1% below those of the force constants of Nuecker and Buchenau 1985 at 290 K). The phonons of caesium stiffen on cooling: from 10 to 200 K the entropy implies energies 8 to 14% above those of the file. The force constants of Nuecker and Buchenau at 100 K fit within 4% up to 200 K but are 7% too stiff at 298 K, the unscaled DFPT curve fits within 1.2% up to 100 K but is 10% too stiff at 298 K. The DFPT curve scaled to the entropy at 298 K is 5 to 10% too soft from 10 to 200 K."
 xmin = 5
 xmax = 300
 
@@ -77,7 +93,7 @@ gamma_reference = "10.1063/1.555945"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "No measured Debye-Waller factor of caesium was found. Peng et al. 1996 calculated B from the phonon spectrum of Sears and Shelley 1991, which rests on the phonons Nuecker and Buchenau 1985 measured on polycrystals (temperature of the spectrum not stated). Cs_sg229.ncmat is within 2.2% of it from 77 to 295 K, the unscaled DFPT curve 16 to 19% below."
+comment = "No measured Debye-Waller factor of caesium was found. Cs_sg229.ncmat gives 0.266 Aa^2 at 293 K, within 2% of the force constants of Nuecker and Buchenau 1985 at 290 K (0.272 Aa^2), from independent measurements. Peng et al. 1996 calculated B from the phonon spectrum compiled by Sears and Shelley 1991, which is that of Nuecker and Buchenau at 50 and 100 K (their force constants at 100 K reproduce its moments within 3%): harmonic phonons of 100 K, 17% below the file at 293 K. Scaled to the entropy at 298 K, the phonons of the file would give 0.252 Aa^2."
 xmin = 2
 xmax = 300
 
@@ -89,4 +105,37 @@ element = "Cs"
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "Nuecker and Buchenau 1985 derived phonon spectra of caesium from time-of-flight spectra of polycrystals at 50, 100 and 290 K, but the publication is not held (closed access). Only the moments of one spectrum, compiled by Sears and Shelley 1991, are used (displacements plot)."
+no_data_reason = "No phonon spectrum of caesium has been measured directly: Nuecker and Buchenau 1985 and Mizuki and Stassis 1986 show spectra calculated from their force constants in figures only. The dispersion plot tests the force constants."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-H", "Gamma-N", "Gamma-P-H"]
+comment = "Measured on single crystals at 280 K by Mizuki and Stassis 1986 (median error 5.7%), against the branches of their seventh-neighbour force constants, behind Cs_sg229.ncmat (4.8% rms), and those of the third-neighbour force constants that Nuecker and Buchenau 1985 fitted to time-of-flight spectra of polycrystals at 100 K (16.4% rms) and, on request, 290 K (15.8% rms, 23% for T1 along [xi,xi,0] and L along [xi,xi,xi]). The own DFPT scaled to the entropy at 298 K is 11.9% rms from the measured frequencies, 4.9% too high on average. xi is along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell (H at xi=1, N at 0.5, P at 0.5)."
+max_shown = 21
+max_shown_reason = "The seven measured branches, and the seven branches of each of the two sets of force constants shown by default."
+
+[[plot.data]]
+literature = "mizuki1986_cs"
+
+[[plot.data]]
+literature = "mizuki1986_cs_bvk"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix) and followed through crossings: L along the wave vector, T (two equal branches) across it, and along [xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1], as named by Mizuki and Stassis (T1 the lower one)."
+vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "nucker1985_cs_100k"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix) and followed through crossings: L along the wave vector, T (two equal branches) across it, and along [xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1], as named by Mizuki and Stassis (T1 the lower one)."
+vdos_of_datafile = "Cs_sg229_nucker100.ncmat"
+
+[[plot.data]]
+literature = "nucker1985_cs_290k"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by symmetry along each direction (checked as eigenvectors of the dynamical matrix) and followed through crossings: L along the wave vector, T (two equal branches) across it, and along [xi,xi,0] T1 along [1,-1,0] and T2 along [0,0,1], as named by Mizuki and Stassis (T1 the lower one)."
+vdos_of_datafile = "Cs_sg229_nucker290.ncmat"
+extra = true

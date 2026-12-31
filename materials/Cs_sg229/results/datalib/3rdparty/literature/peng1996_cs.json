@@ -7,7 +7,7 @@
   "year": 1996,
   "doi": "10.1107/S010876739600089X"
  },
- "origin": "Debye-Waller factor B of caesium, calculated from the phonon density of states of Sears and Shelley 1991 (from the force constants Nuecker and Buchenau 1985 fitted to time-of-flight spectra of polycrystals), from Table 36 of the publication.",
+ "origin": "Debye-Waller factor B of caesium, calculated from the phonon density of states of Sears and Shelley 1991, from Table 36 of the publication. That density of states is the one Nuecker and Buchenau 1985 calculated from the force constants they fitted to time-of-flight spectra of polycrystals at 50 and 100 K (their force constants at 100 K reproduce its moments within 3%), so these are harmonic displacements of the phonons at 100 K, too small near room temperature.",
  "terms": "publication-values",
  "quantity": "debye_waller_b",
  "calculated": true,

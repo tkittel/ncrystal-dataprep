@@ -1,0 +1,29 @@
+# Mizuki and Stassis, Phys. Rev. B 34 (1986) 5890, Table II (p. 5892):
+# atomic force constants (dyn/cm, with errors) of the seventh-neighbour
+# Born-von Karman fit to Table I, and the elastic constants C11, C44 and C12
+# (1e10 dyn/cm^2 = GPa, with errors). Neighbour vectors and sign convention
+# are not stated. The 0K Debye temperature of the fit is 42.2K (text, p.
+# 5892).
+constant,value,err
+1XX,462.9,17.2
+1XY,601.3,17.8
+2XX,486.8,42.4
+2YY,-109.3,25.0
+3XX,20.6,13.8
+3ZZ,11.4,22.2
+3XY,-75.0,24.6
+4XX,-41.5,24.8
+4YY,-3.7,14.5
+4YZ,-17.0,10.3
+4XZ,-3.0,8.8
+5XX,-43.1,11.2
+5XY,-16.2,16.8
+6XX,-25.7,47.1
+6YY,25.8,23.7
+7XX,5.7,7.0
+7ZZ,12.7,8.1
+7YZ,-3.0,7.0
+7XY,4.3,7.1
+C11,1.60,0.05
+C44,1.44,0.05
+C12,0.99,0.05

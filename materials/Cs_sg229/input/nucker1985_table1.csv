@@ -1,0 +1,18 @@
+# Nuecker and Buchenau, Phys. Rev. B 31 (1985) 5479, Table I (p. 5480):
+# elastic constants of Cs (GPa), from the intensities of time-of-flight
+# spectra of polycrystals near Bragg reflections ("This study"), and the
+# ultrasonic values of Kollarits and Trivisonno (J. Phys. Chem. Solids 29
+# (1968) 2133). cprime = (c11-c12)/2, cn = (c11+c12+2c44)/2. Only the
+# values printed (the table has blanks).
+constant,source,T_K,value,err
+c44,This study,50,1.0,0.3
+c44,This study,100,1.0,0.3
+c44,This study,290,1.2,0.3
+c44,Kollarits et al.,4,1.60,0.06
+c44,Kollarits et al.,78,1.48,0.06
+cprime,This study,50,0.19,0.05
+cprime,This study,100,0.17,0.03
+cprime,This study,290,0.10,0.03
+cprime,Kollarits et al.,78,0.20,0.03
+cn,Kollarits et al.,4,3.98,0.16
+cn,Kollarits et al.,78,3.74,0.15
