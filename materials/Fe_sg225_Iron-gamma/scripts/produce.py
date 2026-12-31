@@ -37,16 +37,38 @@ from ncdataprep import bvk, matutils
 
 fn = 'Fe_sg225_Iron-gamma.ncmat'
 
-# I. Seki and K. Nagata, ISIJ International 45 (2005) 1789: Eq. 3 (p. 1791),
-# a = 8.1593e-6 T + 0.35519 nm, lies 0.00017 to 0.00025 nm above each of the
-# 18 lattice parameters of gamma-Fe of their Tables 1 and 2 (p. 1791, 1246
-# to 1550K), the line of their Fig. 3 and their Table 4 at 0% C. A least
-# squares line through those 18 points: slope (Aa/K) and intercept (Aa).
-seki_fit = ( 8.156e-5, 3.5498 )
+# I. Seki and K. Nagata, ISIJ International 45 (2005) 1789: Eq. 3 (p. 1791,
+# input/seki2005_equations.csv), a = 8.1593e-6 T + 0.35519 nm, lies 0.00017
+# to 0.00024 nm above each of the 18 lattice parameters of gamma-Fe of their
+# Tables 1 and 2 (p. 1791, 1246 to 1550K, input/), the line of their Fig. 3
+# and their Table 4 at 0% C. So the cell is taken from a least squares line
+# through those 18 points instead.
 temp = 1300
 
+def seki_points():
+    # Temperatures (K) and lattice parameters (Aa) of Tables 1 and 2.
+    T, a = [], []
+    for t in ( 'table1', 'table2' ):
+        f = matutils.subdir( 'input' ) / f'seki2005_{t}.csv'
+        for r in csv.DictReader( x for x in f.read_text().splitlines()
+                                 if not x.startswith( '#' ) ):
+            T.append( float( r['T_K'] ) )
+            a.append( 10 * float( r['a_nm'] ) )
+    return T, a
+
+@functools.cache
+def seki_fit():
+    # Least squares line through seki_points(): slope (Aa/K), intercept (Aa).
+    T, a = seki_points()
+    n = len( T )
+    mt, ma = sum( T ) / n, sum( a ) / n
+    k = sum( ( t - mt ) * ( y - ma ) for t, y in zip( T, a, strict = True ) ) \
+        / sum( ( t - mt )**2 for t in T )
+    return k, ma - k * mt
+
 def seki_a( T ):
-    return seki_fit[0] * T + seki_fit[1]
+    k, a0 = seki_fit()
+    return k * T + a0
 
 def zarestky_shells():
     # Force constant matrices (N/m) of the six-neighbour model of Table II of

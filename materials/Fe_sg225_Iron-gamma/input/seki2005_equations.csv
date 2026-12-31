@@ -1,0 +1,10 @@
+# I. Seki and K. Nagata, "Lattice constant of iron and austenite including
+# its supersaturation phase of carbon", ISIJ International 45 (2005) 1789,
+# Eq. 3 (p. 1791, gamma-iron) and Eq. 5 (p. 1792, austenite), also in the
+# abstract (p. 1789) and the conclusions (p. 1794): a0 = intercept + T_coef
+# T + C_coef C, a0 in nm, T in K, C in mass% (Eq. 5 range printed as
+# "masss%"). Eq. 3 lies 0.00017 to 0.00025 nm above every point of Tables 1
+# and 2, so the intercept is probably misprinted (about 0.35498 fits them).
+equation,phase,intercept_nm,T_coef_nm_per_K,C_coef_nm_per_mass_pct,T_range_K,C_range_mass_pct
+3,gamma-iron,0.35519,8.1593e-6,,1183 to 1550,
+5,austenite,0.35519,8.1593e-6,1.7341e-3,1452 to 1550,0 to 3.35

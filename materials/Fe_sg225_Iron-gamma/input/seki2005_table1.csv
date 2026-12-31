@@ -1,0 +1,14 @@
+# I. Seki and K. Nagata, "Lattice constant of iron and austenite including
+# its supersaturation phase of carbon", ISIJ International 45 (2005) 1789,
+# Table 1 (p. 1791): diffraction angles (degree) and lattice constant (nm)
+# of gamma-iron at constant temperature (K). The text gives the nominal
+# temperatures 1275, 1354, 1452 and 1550 K. The column printed [110] is the
+# fcc reflection (111) (text and angles).
+# Electrolytic iron powder (purity over 99.5 mass%, C below 0.01 mass%),
+# Co K-alpha (0.17889 nm), R-type thermocouple (temperature to 0.1 K),
+# lattice constant to 0.00001 nm (text, p. 1791).
+T_K,a_nm,2theta_110,2theta_200,2theta_220,2theta_311,2theta_222
+1256.6,0.36520,50.2133,58.6683,87.6985,108.6650,116.0963
+1354.3,0.36600,50.0940,58.5308,87.4528,108.3165,115.6960
+1452.0,0.36681,49.9845,58.3933,87.2175,107.9668,115.3010
+1549.7,0.36761,49.8658,58.2495,86.9808,107.6193,114.9138

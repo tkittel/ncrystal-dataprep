@@ -14,7 +14,7 @@ maintainer, `open.json`), from the tables of the two publications behind
 the file:
 
 - **Cell** a=3.6558 Aa at 1300K (was 3.658): Eq. 3 of Seki and Nagata 2005
-  lies 0.00017 to 0.00025 nm above every one of the 18 lattice parameters of
+  lies 0.00017 to 0.00024 nm above every one of the 18 lattice parameters of
   gamma-iron of their own Tables 1 and 2. A straight line through those
   points gives a = 8.156e-6 T + 0.35498 nm. Density +0.18% (7.5921 g/cm3).
 - **VDOS** calculated from the force constants of Zarestky and Stassis 1987
@@ -53,7 +53,7 @@ Fe_sg225_Iron-gamma.ncmat of NCrystal 4.4.6:
   (eq. 3). At 1300K a=3.6580 Aa, as the file (3.6485 at 1184K, 3.6878 at
   1665K, 3.5758 extrapolated to 293K). The comment in @CELL is kept.
   Eq. 3 does not fit the measurements of the same paper: it lies 0.00017 to
-  0.00025 nm (mean 0.00022) above all 18 points of Tables 1 (constant
+  0.00024 nm (mean 0.00022) above all 18 points of Tables 1 (constant
   temperature, 1256.6 to 1549.7K) and 2 (heating at 5 K/min, 1246.4 to
   1534.0K), p. 1791, and above the line of their Fig. 3. The same intercept
   is in Eq. 5, the abstract and the conclusions. Table 4 at 0% C is also
@@ -62,8 +62,10 @@ Fe_sg225_Iron-gamma.ncmat of NCrystal 4.4.6:
   0.00021 nm lower. At 1300K it gives 3.6558 Aa (linear interpolation of
   Table 2 between 1290.8 and 1313.0K: 3.6557 Aa), 0.06% below the file, 3.6468
   Aa at 1189K and 3.6853 at 1661K. Bragg edges move by -0.06%, the density
-  rises by 0.18%. Proposed in `output/`. Tables 1 and 2 are not yet
-  transcribed into `input/`: the line is typed into `scripts/produce.py`.
+  rises by 0.18%. Proposed in `output/`. Tables 1 and 2 and the
+  coefficients of Eqs. 3 and 5 are transcribed into `input/`
+  (`scripts/fetch.py`), and `scripts/produce.py` fits the line to the 18
+  points.
 - COD 9012706 (1189K, a=3.639) and 9012714 (1661K, a=3.679), Basinski,
   Hume-Rothery and Sutton 1955: 0.2 to 0.3% below Eq. 3 of Seki and Nagata
   at their temperatures (3.6489, 3.6874), 0.21% and 0.17% below the line
@@ -91,7 +93,12 @@ Fe_sg225_Iron-gamma.ncmat of NCrystal 4.4.6:
 - NIST-JANAF table Fe-005 (gamma-Fe): transitions at 1184 and 1665K, Cp
   and S.
 - I. Seki and K. Nagata, ISIJ International 45 (2005) 1789,
-  https://doi.org/10.2355/isijinternational.45.1789.
+  https://doi.org/10.2355/isijinternational.45.1789: lattice parameters of
+  gamma-iron powder (X-ray, Co K-alpha) at constant temperature (Table 1,
+  4 points, 1256.6 to 1549.7K) and during heating (Table 2, 14 points,
+  1246.4 to 1534.0K), both p. 1791, and Eqs. 3 and 5, transcribed into
+  `input/` (`scripts/fetch.py`). The proposed cell comes from a least
+  squares line through the 18 points, fitted in `scripts/produce.py`.
 - J. Zarestky and C. Stassis, Phys. Rev. B 35 (1987) 4500,
   https://doi.org/10.1103/PhysRevB.35.4500: phonon energies at 1428K with
   their errors (Table I, p. 4500, 85 points along [00xi], [xixi0] and
@@ -217,9 +224,6 @@ gamma-iron (none found).
 - The proposed `output/Fe_sg225_Iron-gamma.ncmat`: the cell from a line
   through the measured points of Seki and Nagata and the VDOS from the
   force constants of Zarestky and Stassis (`open.json`).
-- Tables 1 and 2 of Seki and Nagata (temperature and lattice parameter)
-  are not yet in `input/`: the line through them is typed into
-  `scripts/produce.py`.
 
 - Decided with the maintainer: no default temperature, 293.15K stays,
   as users take the file for austenitic steels at room temperature. The

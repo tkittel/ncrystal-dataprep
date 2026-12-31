@@ -27,13 +27,15 @@
 # Project entry, and the heat capacity of gamma-Fe from the NIST-JANAF
 # tables. EXFOR has no measurements of gamma-Fe (see README.md). Also writes
 # the values of tables of publications (the phonon energies at 1428K and the
-# Born-von Karman force constants of Zarestky and Stassis 1987). The note
+# Born-von Karman force constants of Zarestky and Stassis 1987, the lattice
+# parameters and formulae of Seki and Nagata 2005). The note
 # materialsproject.md was written by a search across materials and is kept
 # with its entry.
 
 from ncdataprep import fetch
 
 ZARESTKY = 'J. Zarestky and C. Stassis, Phys. Rev. B 35 (1987) 4500'
+SEKI = 'I. Seki and K. Nagata, ISIJ International 45 (2005) 1789'
 
 TABLES = {
     'zarestky1987_tableI.csv' : (
@@ -163,6 +165,63 @@ constant,value,error,unit
 C11,1.54,0.14,1e12 dyn/cm2
 C44,0.77,0.08,1e12 dyn/cm2
 C12,1.22,0.13,1e12 dyn/cm2
+''' ),
+    'seki2005_table1.csv' : (
+        SEKI, '10.2355/isijinternational.45.1789', '''\
+# I. Seki and K. Nagata, "Lattice constant of iron and austenite including
+# its supersaturation phase of carbon", ISIJ International 45 (2005) 1789,
+# Table 1 (p. 1791): diffraction angles (degree) and lattice constant (nm)
+# of gamma-iron at constant temperature (K). The text gives the nominal
+# temperatures 1275, 1354, 1452 and 1550 K. The column printed [110] is the
+# fcc reflection (111) (text and angles).
+# Electrolytic iron powder (purity over 99.5 mass%, C below 0.01 mass%),
+# Co K-alpha (0.17889 nm), R-type thermocouple (temperature to 0.1 K),
+# lattice constant to 0.00001 nm (text, p. 1791).
+T_K,a_nm,2theta_110,2theta_200,2theta_220,2theta_311,2theta_222
+1256.6,0.36520,50.2133,58.6683,87.6985,108.6650,116.0963
+1354.3,0.36600,50.0940,58.5308,87.4528,108.3165,115.6960
+1452.0,0.36681,49.9845,58.3933,87.2175,107.9668,115.3010
+1549.7,0.36761,49.8658,58.2495,86.9808,107.6193,114.9138
+''' ),
+    'seki2005_table2.csv' : (
+        SEKI, '10.2355/isijinternational.45.1789', '''\
+# I. Seki and K. Nagata, "Lattice constant of iron and austenite including
+# its supersaturation phase of carbon", ISIJ International 45 (2005) 1789,
+# Table 2 (p. 1791): diffraction angles (degree) and lattice constant (nm,
+# Nelson-Riley extrapolation) of gamma-iron during heating, each reflection
+# with its own temperature (K), the lattice constant at that of (220). The
+# column printed (110) is the fcc reflection (111) (text and angles).
+# Electrolytic iron powder (purity over 99.5 mass%, C below 0.01 mass%),
+# Co K-alpha (0.17889 nm), R-type thermocouple (temperature to 0.1 K),
+# lattice constant to 0.00001 nm (text, p. 1791).
+T_K,a_nm,T_110_K,2theta_110,T_200_K,2theta_200,T_220_K,2theta_220
+1246.4,0.36519,1229.4,50.2530,1233.3,58.7061,1246.4,87.7372
+1268.7,0.36530,1251.7,50.2160,1255.5,58.6681,1268.7,87.6862
+1290.8,0.36551,1273.9,50.1900,1277.7,58.6401,1290.8,87.6262
+1313.0,0.36566,1296.0,50.1580,1299.9,58.6081,1313.0,87.5732
+1335.0,0.36589,1318.1,50.1360,1321.9,58.5781,1335.0,87.5122
+1357.1,0.36605,1340.1,50.1080,1344.0,58.5451,1357.1,87.4613
+1379.3,0.36624,1362.4,50.0810,1366.2,58.5091,1379.3,87.4063
+1401.5,0.36641,1384.6,50.0580,1388.4,58.4772,1401.5,87.3563
+1423.5,0.36660,1406.7,50.0320,1410.5,58.4442,1423.5,87.3013
+1445.6,0.36680,1428.7,50.0070,1432.5,58.4182,1445.6,87.2453
+1467.4,0.36696,1450.7,49.9720,1454.5,58.3872,1467.4,87.1873
+1489.5,0.36710,1472.7,49.9460,1476.5,58.3512,1489.5,87.1423
+1511.8,0.36731,1495.0,49.9260,1498.8,58.3252,1511.8,87.0883
+1534.0,0.36749,1517.1,49.8920,1521.0,58.2922,1534.0,87.0273
+''' ),
+    'seki2005_equations.csv' : (
+        SEKI, '10.2355/isijinternational.45.1789', '''\
+# I. Seki and K. Nagata, "Lattice constant of iron and austenite including
+# its supersaturation phase of carbon", ISIJ International 45 (2005) 1789,
+# Eq. 3 (p. 1791, gamma-iron) and Eq. 5 (p. 1792, austenite), also in the
+# abstract (p. 1789) and the conclusions (p. 1794): a0 = intercept + T_coef
+# T + C_coef C, a0 in nm, T in K, C in mass% (Eq. 5 range printed as
+# "masss%"). Eq. 3 lies 0.00017 to 0.00024 nm above every point of Tables 1
+# and 2, so the intercept is probably misprinted (about 0.35498 fits them).
+equation,phase,intercept_nm,T_coef_nm_per_K,C_coef_nm_per_mass_pct,T_range_K,C_range_mass_pct
+3,gamma-iron,0.35519,8.1593e-6,,1183 to 1550,
+5,austenite,0.35519,8.1593e-6,1.7341e-3,1452 to 1550,0 to 3.35
 ''' ) }
 
 def tables( p ):
