@@ -1,0 +1,15 @@
+# Brese et al., J. Solid State Chem. 88 (1990) 571, Table II (p. 573):
+# positions (x, 1/4, z) and Uij (Aa^2, U12 = U23 = 0) of SrD2, Pnma, by
+# time-of-flight neutron powder diffraction (HIPD, LANSCE) of a mixture of
+# SrD2 and SrND at room temperature (no value stated), Rietveld refinement.
+# Same setting as COD 7200688. Sr U22 is printed 0.0033(7), 7 times smaller
+# than U11 and U33 with an error 7 times theirs, probably a misprint. Columns:
+# quantity, value and error per site, unsure (0: read without doubt).
+quantity,Sr,Sr_sd,D(1),D(1)_sd,D(2),D(2)_sd,unsure
+x,0.2438,0.0006,0.3570,0.0004,-0.0307,0.0006,0
+y,1/4,,1/4,,1/4,,0
+z,0.1108,0.0003,0.4281,0.0005,0.6825,0.0004,0
+U11,0.024,0.001,0.027,0.002,0.029,0.002,0
+U22,0.0033,0.0007,0.027,0.002,0.032,0.002,0
+U33,0.019,0.001,0.032,0.002,0.043,0.002,0
+U13,-0.004,0.001,-0.005,0.001,-0.019,0.002,0

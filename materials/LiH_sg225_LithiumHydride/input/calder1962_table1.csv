@@ -1,0 +1,17 @@
+# Calder et al., J. Phys. Chem. Solids 23 (1962) 621, Table 1 (p. 623):
+# Debye-Waller coefficient B (Aa^2, B = 8 pi^2 <u^2>/3 with <u^2> in three
+# dimensions) and apparent rms amplitude u0 (Aa) of Li and H in LiH
+# (natural Li, 7.46% 6Li), at room temperature (no value stated). Neutron
+# Bragg intensities of a single crystal (ordered), elastic incoherent
+# scattering of a powder (disordered) and both combined, X-rays: the
+# weighted data of Table 3 of the publication (several form factors of
+# Li). Columns: atom, quantity, method, value, error, footnote, unsure.
+atom,quantity,method,value,sd,footnote,unsure
+Li,B (A^2),neutrons,1.22,0.10,,0
+Li,B (A^2),X-rays,1.01,0.02,section,0
+Li,u0 (A),neutrons,0.215,0.01,,0
+Li,u0 (A),X-rays,0.196,0.002,section,0
+H,B (A^2),neutrons ordered,1.83,0.06,*,0
+H,B (A^2),neutrons disordered,1.79,0.04,dagger,0
+H,B (A^2),neutrons combined,1.80,0.03,,0
+H,u0 (A),neutrons,0.261,0.002,,0

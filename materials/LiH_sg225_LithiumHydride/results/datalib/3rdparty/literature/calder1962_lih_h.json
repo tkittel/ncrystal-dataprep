@@ -1,0 +1,20 @@
+{
+ "id": "calder1962_lih_h",
+ "reference": {
+  "authors": ["R.S.Calder", "W.Cochran", "D.Griffiths", "R.D.Lowde"],
+  "title": "An X-ray and neutron diffraction analysis of lithium hydride",
+  "publication": "Journal of Physics and Chemistry of Solids 23 (1962) 621-632",
+  "year": 1962,
+  "doi": "10.1016/0022-3697(62)90522-X"
+ },
+ "origin": "Isotropic temperature factor B of H in LiH (natural Li) at room temperature (taken as 293 K), from the Bragg intensities of a single crystal and the elastic incoherent scattering of a powder combined (Bragg intensities corrected for extinction), Table 1 of the publication.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [1.8],
+   "b_err_AA2": [0.03]
+  }
+ ]
+}

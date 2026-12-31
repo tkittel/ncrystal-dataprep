@@ -7,7 +7,8 @@
   the cited COD 2102764 (Wu et al. 2007). Density from 0.7811 to 0.7754
   g/cm3, Bragg edges 0.24% longer in wavelength (first edge (111) from
   4.704 to 4.715 Aa).
-- Header: cell source, the wrongly worded note on the H/D swap replaced
+- Header: cell source (with the agreeing X-ray value of Anderson et al.
+  1970), the wrongly worded note on the H/D swap replaced
   (LiD entry listed as compatible `[with D->H]`), melting point 962K
   (NIST-JANAF 961.8K, was 960K), dead phonondb address replaced, OCLIMAX
   authors corrected, tool name dropped, note that both sites are cubic.
@@ -37,6 +38,10 @@ was done (D replaced by H). LiH has a slightly larger cell than LiD
 | COD 9008668 (Wyckoff 1963, LiH) | 4.0271 |
 | NASA TM X-483 (Smith and Miser 1963), from Messer 1960, who cites Staritzky and Walker 1956 | 4.0834(5) |
 | NASA TM X-483, Table II-IV, 25C (density 0.775 g/cm3) | 4.083 |
+| Anderson et al. 1970, Table 1, 7LiH at 25C (X-ray powder) | 4.0829 |
+| same, natural Li by their a0 = A mu^-1/2 + B (A=0.0523 Aa, Table 2) | 4.0830 |
+| same, 7LiH at -190C (83K) | 4.0657 |
+| Vidal and Vidal-Valat 1986, Table 1, 7LiH single crystal, 293K | 4.0752(11) |
 | mp-23703 (Materials Project) | 4.0172 |
 | phonondb mp-23703 (PBEsol) | 3.9762 |
 
@@ -45,8 +50,18 @@ The NASA compilation (read in the original, OCR of the scan: the
 used. It agrees with Zintl and Harder within their uncertainty (they may
 give kX units: 4.085 kX would be 4.093 Aa, less likely). The value of COD
 9008668 is 1.4% below all measurements of LiH and even below LiD (listed
-in UPSTREAM_ERRORS.md, book not checked). A modern measurement with a DOI
-(Anderson et al. 1970) was not read.
+in UPSTREAM_ERRORS.md, book not checked).
+
+Anderson et al. 1970 (J. Phys. Chem. Solids 31, 613) measured natural LiH
+and LiD by X-ray powder diffraction (Cr Ka, back reflections) at -190 and
+25C, converted the cells to 7LiH and 7LiD with a0 = A mu^-1/2 + B (mu the
+reduced mass), and measured 6LiH, 6LiD and 7LiD up to 240C by flotation
+densities. Their 7LiH cell at 25C, 4.0829 Aa (4.0830 Aa for natural Li),
+is 0.01% below that of the file. With their mean expansion of 7LiH from
+-190 to 25C, 19.8(4)e-6/K, and from 25 to 140C, 37.4(4)e-6/K (Table 3),
+it is 4.0821 to 4.0825 Aa at 293K, 0.02 to 0.03% below the file. No
+uncertainties of the cells are given. The isotope effect is small at room
+temperature: 6LiH is 0.05% larger than 7LiH, 7LiD 0.33% smaller.
 
 Vidal and Vidal-Valat 1986 (Table 1, single crystals on a neutron
 diffractometer, from the 2theta of selected reflections, agreeing with
@@ -56,11 +71,14 @@ measurements are at 293K), 4.0647(12) at 160K and 4.0609(11) at 93K,
 below that of the file, about 7 of their standard deviations. They note
 that their cells are smaller than those of Smith and Leider 1968, whose
 crystals had an excess of Li, which enlarges the cell. The isotope effect
-of 7Li against natural Li is much smaller (6LiF and 7LiF differ by 0.02%,
-see LiF_sg225_LithiumFlouride). The file keeps 4.0834 Aa (Bragg edges
-0.2% longer than with 4.0752 Aa): a powder value which agrees with Zintl
-and Harder, while a single crystal setting has a larger uncertainty in
-the absolute cell. This is noted for the maintainer in `open.json`.
+of 7Li against natural Li is much smaller (Anderson et al.: 6LiH and 7LiH
+differ by 0.05% at 25C). The file keeps 4.0834 Aa (Bragg edges 0.2%
+longer than with 4.0752 Aa): a powder value which agrees with Zintl and
+Harder and with the X-ray powder value of Anderson et al. within 0.03%,
+while a single crystal setting has a larger uncertainty in the absolute
+cell. Vidal and Vidal-Valat are also 0.17% below Anderson et al. at 293K
+(interpolated), and 0.12% below them at 83 to 93K (7LiH, 4.0609(11) Aa at
+93K against 4.0657 Aa at 83K).
 
 Melting point: 961.8K in NIST-JANAF (table H-014), the file said 960K.
 
@@ -81,11 +99,38 @@ Melting point: 961.8K in NIST-JANAF (table H-014), the file said 960K.
 - J. P. Vidal and G. Vidal-Valat, Acta Cryst. B 42 (1986) 131: cells
   (Table 1), U (Table 2) and B (Table 4, LINEX and iterative Fourier) of
   Li and H in 7LiH at 93, 160 and 293K and of Li and D in 7LiD at 83, 160
-  and 293K, by neutron diffraction on single crystals, and B of Calder et
-  al. (J. Phys. Chem. Solids 23 (1962) 621,
-  https://doi.org/10.1016/0022-3697(62)90522-X, natural LiH, room
-  temperature)
-  as they quote them, in `input/vidal1986_tables1-2-4.csv`.
+  and 293K, by neutron diffraction on single crystals, in
+  `input/vidal1986_tables1-2-4.csv` (with the B of Calder et al. as they
+  quote them, the same as in the original).
+- R. S. Calder, W. Cochran, D. Griffiths and R. D. Lowde, "An X-ray and
+  neutron diffraction analysis of lithium hydride", J. Phys. Chem. Solids
+  23 (1962) 621, https://doi.org/10.1016/0022-3697(62)90522-X: B of Li and
+  H in natural LiH at room temperature (no value stated, taken as 293K),
+  Table 1 (p. 623, in `input/`): neutron Bragg intensities of a single
+  crystal (15 reflections, extinction corrected, Li 1.22(10), H 1.83(6)
+  Aa^2), elastic incoherent scattering of a powder (H 1.79(4) Aa^2, free
+  of extinction), H combined 1.80(3) Aa^2, and X-rays (Li 1.01(2) Aa^2,
+  the weighted fits of Table 3, 1.001 to 1.081 Aa^2 depending on the form
+  factor of Li, with the outer reflections deviating towards the neutron
+  value, p. 627). The X-ray value is not used: it depends on the form
+  factor and has no correction for thermal diffuse scattering, which
+  lowers B.
+- J. L. Anderson, J. Nasise, K. Philipson and F. E. Pretzel, "Isotopic
+  effects on the thermal expansion of lithium hydride", J. Phys. Chem.
+  Solids 31 (1970) 613, https://doi.org/10.1016/0022-3697(70)90195-2:
+  cells of 6LiH, 7LiH, 6LiD, 7LiD and 7LiT at -190, 25, 140 and 240C
+  (Table 1) and mean expansion coefficients (Table 3), in `input/`. The
+  isotope order of the cells reverses at 240C for LiH and at 140C for
+  LiD, against the trend the paper describes, within the accuracy of
+  flotation. Not all ratios of Table 4 follow from Table 3 (alpha_H/alpha_D
+  for 7Li: 19.8/24.8 = 0.798, printed 0.805).
+- V. J. Haerkoenen, "On the breakdown of the Born-Oppenheimer
+  approximation in LiH and LiD", J. Phys.: Condens. Matter (2026),
+  https://doi.org/10.1088/1361-648X/ae3a2c (read in the arXiv version
+  2312.07411v3): DFT (PBE, DFPT phonons) at its relaxed cell, 4.003 Aa,
+  2% below the measured one. msd of H per direction 0.0221 Aa^2 at 293K
+  (p. 6) and 0.0203 Aa^2 at 20K (0.217 bohr^2 in three dimensions, p. 9).
+  No VDOS or msd of Li in numbers.
 - EXFOR search (`ncdataprep exfor`): `'LIH|LI-H\b|LITHIUM.?HYDR|LI7H|LI6H'
   --process ''` (none), `'3-LI-CMP' --process ''` (none), `'1-H-CMP' '\bLI'`
   (none), `'HYDRIDE'` (109 subentries, Zr, Ti, Y and other hydrides, no
@@ -138,8 +183,8 @@ Neutron diffraction on single crystals of 7LiH (Vidal and Vidal-Valat
 diffuse scattering, msd = B/(8 pi^2) of their iterative Fourier method,
 Table 4, which they prefer to their least squares refinement (LINEX, the
 U of Table 2), whose B are within 1% and whose standard deviations are
-used), and Calder et al. 1962 (natural LiH, room temperature,
-as quoted by Vidal and Vidal-Valat), against the curves (natural Li,
+used), and Calder et al. 1962 (natural LiH, room temperature, Table 1,
+see Sources), against the curves (natural Li,
 1.1% lighter than 7Li, which raises the msd by at most about 1%):
 
 | | T [K] | measured [Aa^2] | file | phonondb |
@@ -147,11 +192,12 @@ as quoted by Vidal and Vidal-Valat), against the curves (natural Li,
 | H | 93 | 0.0188(2) | 0.0217 (+15.5%) | 0.0204 (+8.4%) |
 | H | 160 | 0.0196(4) | 0.0229 (+16.8%) | 0.0209 (+6.4%) |
 | H | 293 | 0.0217(2) | 0.0262 (+20.8%) | 0.0227 (+4.4%) |
-| H, Calder | 293 | 0.0228(4) | (+15%) | (-0.4%) |
+| H, Calder (neutron) | 293 | 0.0228(4) | (+15%) | (-0.4%) |
 | Li | 93 | 0.0081(1) | 0.0093 (+14.4%) | 0.0081 (-0.4%) |
 | Li | 160 | 0.0096(3) | 0.0114 (+18.0%) | 0.0094 (-2.6%) |
 | Li | 293 | 0.0151(2) | 0.0169 (+11.8%) | 0.0133 (-12.1%) |
-| Li, Calder | 293 | 0.0155(13) | (+9%) | (-14%) |
+| Li, Calder (neutron) | 293 | 0.0155(13) | (+9%) | (-14%) |
+| Li, Calder (X-ray, not used) | 293 | 0.0128(3) | (+32%) | (+4%) |
 
 ![msd](results/plots/msd.svg)
 
@@ -165,7 +211,11 @@ also inconsistent with the INS: at 93K they are 9% below the INS value at
 one of the two (or both) is off by at least that much (the extrapolation
 to 20K of Boronat et al., 0.0186 Aa^2, grey in the plot, shows the same).
 If the H values of Vidal and Vidal-Valat were 9% low throughout, the file
-would be 6-11% above them and phonondb 0-4% below. Their 7LiD values
+would be 6-11% above them and phonondb 0-4% below. The DFT of Haerkoenen
+2026 (PBE, at a cell 2% too small) gives 0.0221 Aa^2 for H at 293K and
+0.0203 Aa^2 at 20K, close to phonondb (0.0227 and 0.0201): like phonondb
+it is made at a compressed cell, so it is no independent test of the
+room temperature msd. Their 7LiD values
 (not compared, the file being LiH) are Li 0.0075, 0.0086 and 0.0131
 Aa^2, D 0.0139, 0.0149 and 0.0182 Aa^2 at 83, 160 and 293K (B of the
 iterative method, Table 4).
@@ -201,8 +251,8 @@ No total cross section of LiH is in EXFOR. Delivered to ncrystal-datalib
 (`results/datalib/`, written by `scripts/plots.py`): plots of the heat
 capacity against NIST-JANAF H-014 up to 300K, of the entropy up to 900K,
 of the msd of H against the INS value at 20.1K and the diffraction values
-of Vidal and Vidal-Valat (93, 160 and 293K) and Calder et al. (293K, as
-quoted by Vidal and Vidal-Valat), without the extrapolation to 20K of
+of Vidal and Vidal-Valat (93, 160 and 293K) and Calder et al. (293K,
+neutron), without the extrapolation to 20K of
 Boronat et al., with the measured moments of the H VDOS in its comment,
 of the msd of Li against the same diffraction values, and of the phonon
 spectra, with the phonondb variant as an extra data file, and the summary
@@ -214,9 +264,9 @@ of `results/summary.md`.
   capacity, entropy, 20K moments and rise of the Li msd with temperature)
   or of phonondb (levels of the H and Li msd from 93 to 293K closer to
   neutron diffraction, no low-energy noise), see `open.json`.
-- The cell: 4.0834 Aa (NASA compilation, file) or 4.0752(11) Aa (Vidal
-  and Vidal-Valat, 7LiH single crystal). Anderson et al. 1970 (cells of
-  LiH and LiD) were not read.
+- The cell: settled by Anderson et al. 1970 (X-ray powder, 7LiH 4.0829
+  Aa at 25C, 0.01% below the file): 4.0834 Aa is kept, the single crystal
+  value of Vidal and Vidal-Valat, 4.0752(11) Aa, is 0.17% low at 293K.
 - A total cross section measurement of LiH (Li-7 enriched) would be a good
   validation of the H dynamics. None was found.
 
@@ -231,6 +281,12 @@ of `results/summary.md`.
   174302, https://doi.org/10.1103/PhysRevB.69.174302
 - J. P. Vidal and G. Vidal-Valat, Acta Cryst. B 42 (1986) 131,
   https://doi.org/10.1107/S0108768186098476
+- R. S. Calder, W. Cochran, D. Griffiths and R. D. Lowde, J. Phys. Chem.
+  Solids 23 (1962) 621, https://doi.org/10.1016/0022-3697(62)90522-X
+- J. L. Anderson, J. Nasise, K. Philipson and F. E. Pretzel, J. Phys.
+  Chem. Solids 31 (1970) 613, https://doi.org/10.1016/0022-3697(70)90195-2
+- V. J. Haerkoenen, J. Phys.: Condens. Matter (2026),
+  https://doi.org/10.1088/1361-648X/ae3a2c
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-23703,

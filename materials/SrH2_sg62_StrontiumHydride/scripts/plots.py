@@ -31,6 +31,7 @@
 # plots, the measured spectrum and displacements, and the data file with the
 # VDOS curves of phonondb.
 
+import csv
 import json
 
 import NCrystal as NC
@@ -97,6 +98,22 @@ def measured_displacements():
              'verbraeken_d' : ( 298.0, 0.5 * ( d1[0] + d2[0] ),
                                 0.5 * np.hypot( d1[1], d2[1] ) ),
              'uij' : { 'sichla' : s, 'verbraeken' : v } }
+
+def brese():
+    # Table II of Brese et al. 1990 (SrD2, neutron powder, room temperature
+    # taken as 298 K): {site: ([U11, U22, U33, U12, U13, U23], [errors])}
+    # in the setting of COD 7200688 (sites Sr, D1, D2).
+    with path( 'input', 'brese1990_tableII.csv' ).open() as fh:
+        rows = { r['quantity'] : r for r in csv.DictReader(
+            ln for ln in fh if not ln.startswith( '#' ) ) }
+    out = {}
+    for site, col in ( ( 'Sr', 'Sr' ), ( 'D1', 'D(1)' ), ( 'D2', 'D(2)' ) ):
+        u = { k : ( float( rows[k][col] ), float( rows[k][f'{col}_sd'] ) )
+              for k in ( 'U11', 'U22', 'U33', 'U13' ) }
+        z = ( 0.0, 0.0 )
+        out[site] = tuple( list( x ) for x in zip(
+            u['U11'], u['U22'], u['U33'], z, u['U13'], z, strict = True ) )
+    return out
 
 def phonopy( key ):
     return review.read_curves( path( 'output', f'vdos_{key}.txt' ) )
@@ -263,6 +280,13 @@ def plot_msd( plt ):
         t, u, e = m[key]
         ax.errorbar( [ t ], [ u ], [ e ], fmt = mk, ms = 5, mfc = 'none',
                      color = 'k', label = compare.measured( txt ) )
+    b = brese()
+    ( u1, e1 ), ( u2, e2 ) = ueq( b['D1'] ), ueq( b['D2'] )
+    axs[1].errorbar( [ 298 ], [ 0.5 * ( u1 + u2 ) ],
+                     [ 0.5 * np.hypot( e1, e2 ) ], fmt = '^', ms = 5,
+                     mfc = 'none', color = 'grey',
+                     label = 'D in SrD2, mean of its sites, neutron powder'
+                     ' (Brese et al. 1990, room temperature)' )
     axs[0].set_title( 'Sr in SrH2 (in SrD2 for the phonon curves: the'
                       ' same within 0.3%)', loc = 'left', fontsize = 6 )
     axs[1].set_title( 'D in SrD2 (phonon calculations with the mass of D)',
@@ -495,6 +519,15 @@ def summary():
     print( 'INS:', json.dumps( ins_numbers() ) )
     md = measured_displacements()
     print( 'measured:', { k : v for k, v in md.items() if k != 'uij' } )
+    ph = json.loads( path( 'output', 'phonons.json' ).read_text() )
+    for site, u in brese().items():
+        cs = { k : ph[k]['deuterated']['298']['sites'][
+            site.replace( 'D', 'H' )] for k in ( 'mp', 'phonondb' ) }
+        calc = ' '.join( f'{k} {c[0]:.4f}/{sum( c[:3] ) / 3:.4f}'
+                         for k, c in cs.items() )
+        print( f'Brese et al. {site}: U11 U22 U33 U13 {u[0][0]} {u[0][1]}'
+               f' {u[0][2]} {u[0][4]}, Ueq {ueq( u )[0]:.4f}; calculated'
+               f' (D, 298K) U11/Ueq {calc}' )
     for t in ( 16, 293, 298 ):
         for lbl, f in files():
             print( f'msd at {t} K, {lbl}:', { k : round( v, 5 ) for k, v

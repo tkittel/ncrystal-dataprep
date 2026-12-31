@@ -111,9 +111,9 @@ References:
  [3]: W. J. L. Buyers and R. A. Cowley, "Crystal dynamics of potassium.
       II. The anharmonic effects", Phys. Rev. 180 (1969) 755,
       https://doi.org/10.1103/PhysRev.180.755
- [4]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
-      of temperature factors of cubic elements", Acta Cryst. A44 (1988)
-      396, https://doi.org/10.1107/S0108767387011929
+ [4]: B. Bednarz and D. W. Field, "An X-ray diffraction study of
+      potassium", Acta Cryst. A38 (1982) 3,
+      https://doi.org/10.1107/S0567739482000023
 """
 
 vdos_old = """
@@ -130,12 +130,12 @@ It agrees with the force constant model fitted to the phonons measured at
 at low temperatures. At room temperature the phonons are softer
 (anharmonicity and thermal expansion): their energies are about 10%
 lower by the entropies of [1], and 12% lower on average when measured at
-299K [3]. The measured Debye-Waller factor at 293K, B=12(2)Aa^2 [4], gives
-a mean squared displacement of 0.15(3)Aa^2, this curve 0.130Aa^2. With
-its energies scaled by 0.88, the curve would fit the entropy at 298K and
-give 0.168Aa^2, with Bragg cross sections 26% lower at 293K (1 and 2Aa
-wavelength), but would be too soft below 200K (Bragg cross sections 23%
-lower at 77K and 1Aa).
+299K [3]. The Debye-Waller factor measured at 293K, B=13.2(3)Aa^2 [4],
+gives a mean squared displacement of 0.167(4)Aa^2, this curve 0.130Aa^2
+(22% less). With its energies scaled by 0.88, the curve would fit the
+entropy at 298K and give 0.168Aa^2, with Bragg cross sections 26% lower
+at 293K (1 and 2Aa wavelength), but would be too soft below 200K (Bragg
+cross sections 23% lower at 77K and 1Aa).
 """
 
 vdos_new = """
@@ -152,8 +152,8 @@ measured at 9K by R. A. Cowley, A. D. B. Woods and G. Dolling, Phys. Rev.
 phonon energies measured at 299K and 9K [3]. The entropies of [1] imply
 phonon energies 2% higher than this curve at 298K and up to 10% higher at
 50 to 100K, where it is too soft. Its mean squared displacement at 293K,
-0.168Aa^2, is within the uncertainty of the measured Debye-Waller factor,
-B=12(2)Aa^2 [4] (0.15(3)Aa^2).
+0.168Aa^2, agrees with the Debye-Waller factor measured at 293K,
+B=13.2(3)Aa^2 [4] (0.167(4)Aa^2).
 """
 
 def composer( vdos ):

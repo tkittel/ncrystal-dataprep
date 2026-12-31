@@ -25,10 +25,56 @@
 # Fetches the input files: the data file as it was, CIF files of the
 # structures compared (Desgranges et al. 1993 used, with its uij), phonons of
 # phonondb (the P-3m1 entry and a C2 one with H off the 3-fold axis) and the
-# force constants of the Materials Project, and the NIST-JANAF table of
-# Ca(OH)2.
+# force constants of the Materials Project, the NIST-JANAF table of
+# Ca(OH)2, and tables of publications (transcribed as printed, in CSV
+# files).
 
 from ncdataprep import fetch
+
+BUSING = ( '10.1063/1.1743345',
+           'W. R. Busing and H. A. Levy, J. Chem. Phys. 26 (1957) 563' )
+
+TABLES = {
+    'busing1957_tableI.csv' : ( *BUSING, '''\
+# Busing and Levy, J. Chem. Phys. 26 (1957) 563, Table I (p. 564): z of O
+# and H, temperature factor coefficients B(x) (along a) and B(z) (along c)
+# in Aa^2 (exp(-1/4 (B(x) h^2 a*^2 + B(z) l^2 c*^2)), only the h0l zone was
+# measured) and scale factor, at 20 C and -140 C, with probable errors.
+# Single crystal neutron diffraction (1.062 Aa), P-3m1, O and H at
+# +-(1/3, 2/3, z). Columns: parameter, value and error at each temperature,
+# unsure (0: read without doubt).
+parameter,20 C,sd_20C,-140 C,sd_-140C,unsure
+zO,0.2341,0.0003,0.2346,0.0002,0
+zH,0.4248,0.0006,0.4280,0.0004,0
+"B(Ca,x)",0.70,0.07,0.30,0.04,0
+"B(Ca,z)",1.25,0.09,0.62,0.05,0
+"B(O,x)",0.73,0.05,0.39,0.03,0
+"B(O,z)",0.93,0.05,0.52,0.03,0
+"B(H,x)",4.23,0.14,3.31,0.08,0
+"B(H,z)",1.34,0.10,0.82,0.06,0
+Scale factor,0.970,0.009,0.968,0.003,0
+''' ),
+    'busing1957_tableIII.csv' : ( *BUSING, '''\
+# Busing and Levy, J. Chem. Phys. 26 (1957) 563, Table III (p. 566): cell
+# (Aa) and distances (Aa) at 20 C and -140 C. The cell is not measured
+# there: that of Bunn et al. (kX times 1.00206), brought to -140 C with the
+# expansion of Megaw. O-H: the apparent distance c (zH - zO).
+distance,20 C,sd_20C,-140 C,sd_-140C,unsure
+a,3.5918,0.0003,3.5862,0.0006,0
+c,4.9063,0.0007,4.8801,0.0017,0
+Ca-O,2.371,0.001,2.366,0.001,0
+O-O,3.333,0.002,3.316,0.002,0
+H-H,2.202,0.002,2.186,0.001,0
+O-H (a),0.936,0.003,0.944,0.002,0
+''' ),
+}
+
+def tables( p ):
+    # Tables of publications, transcribed as printed (see the headers).
+    for fn, ( doi, origin, text ) in TABLES.items():
+        p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
+               terms = 'publication-values',
+               note = 'values transcribed from the table' ).write_text( text )
 
 def main():
     p = fetch.Provenance()
@@ -55,6 +101,7 @@ def main():
     fetch.janaf( p, 'Ca-020', note = 'Ca(OH)2 crystal' )
     fetch.janaf( p, 'Ca-027', note = 'CaO crystal, for the decomposition' )
     fetch.janaf( p, 'H-064', note = 'H2O gas, for the decomposition' )
+    tables( p )
     p.write()
 
 if __name__ == '__main__':

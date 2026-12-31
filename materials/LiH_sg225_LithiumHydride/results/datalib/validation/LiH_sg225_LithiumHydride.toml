@@ -44,7 +44,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of H"
 cfg = [""]
-comment = "Mean squared displacements of H (along a direction) from incoherent inelastic neutron scattering at 20.1 K (Boronat et al. 2004, a third of their value in three dimensions), from Vidal and Vidal-Valat 1986 (neutron diffraction on a single crystal of 7LiH, corrected for absorption, extinction and thermal diffuse scattering, B of the iterative Fourier method, which they prefer, Table 4 of the publication, divided by 8 pi^2, with the standard deviations of their least squares refinement, within 1% of it) and from Calder et al. 1962 (neutron diffraction on natural LiH at room temperature, taken as 293 K, as quoted in Table 4 of Vidal and Vidal-Valat). At 20.1 K LiH_sg225_LithiumHydride.ncmat gives 0.0207 Aa^2 and phonondb 0.0201 Aa^2, measured 0.0207(3) Aa^2. Vidal and Vidal-Valat give 0.0188(2) Aa^2 at 93 K (LiH_sg225_LithiumHydride.ncmat +15.5%, phonondb +8.4%), 0.0196(4) Aa^2 at 160 K (LiH_sg225_LithiumHydride.ncmat +16.8%, phonondb +6.4%) and 0.0217(2) Aa^2 at 293 K (LiH_sg225_LithiumHydride.ncmat +20.8%, phonondb +4.4%). From 93 to 293 K the measured msd of H rises by 0.0029(3) Aa^2, that of LiH_sg225_LithiumHydride.ncmat by 0.0045 (+55%), that of phonondb by 0.0023 (-21%). Their value at 93 K is below that at 20.1 K of Boronat et al., although the msd can only rise with temperature, so one of the two (or both) is off by at least 9.1%. Calder et al. give 0.0228 Aa^2 at 293 K (LiH_sg225_LithiumHydride.ncmat +15%, phonondb -1%). The extrapolation to 20 K of the values of Vidal and Vidal-Valat by Boronat et al. is not shown. The same spectrum of H at 20.1 K gives a mean kinetic energy of 80(1) meV and an Einstein energy of 109.2(9) meV: LiH_sg225_LithiumHydride.ncmat gives 80.4 and 108.5 meV, phonondb 81.5 and 110.0 meV."
+comment = "Mean squared displacements of H (along a direction) from incoherent inelastic neutron scattering at 20.1 K (Boronat et al. 2004, a third of their value in three dimensions), from Vidal and Vidal-Valat 1986 (neutron diffraction on a single crystal of 7LiH, corrected for absorption, extinction and thermal diffuse scattering, B of the iterative Fourier method, which they prefer, Table 4 of the publication, divided by 8 pi^2, with the standard deviations of their least squares refinement, within 1% of it) and from Calder et al. 1962 (neutron diffraction on a single crystal and elastic incoherent scattering of a powder of natural LiH at room temperature, taken as 293 K, Table 1 of the publication). At 20.1 K LiH_sg225_LithiumHydride.ncmat gives 0.0207 Aa^2 and phonondb 0.0201 Aa^2, measured 0.0207(3) Aa^2. Vidal and Vidal-Valat give 0.0188(2) Aa^2 at 93 K (LiH_sg225_LithiumHydride.ncmat +15.5%, phonondb +8.4%), 0.0196(4) Aa^2 at 160 K (LiH_sg225_LithiumHydride.ncmat +16.8%, phonondb +6.4%) and 0.0217(2) Aa^2 at 293 K (LiH_sg225_LithiumHydride.ncmat +20.8%, phonondb +4.4%). From 93 to 293 K the measured msd of H rises by 0.0029(3) Aa^2, that of LiH_sg225_LithiumHydride.ncmat by 0.0045 (+55%), that of phonondb by 0.0023 (-21%). Their value at 93 K is below that at 20.1 K of Boronat et al., although the msd can only rise with temperature, so one of the two (or both) is off by at least 9.1%. Calder et al. give 0.0228 Aa^2 at 293 K (LiH_sg225_LithiumHydride.ncmat +15%, phonondb -1%). The extrapolation to 20 K of the values of Vidal and Vidal-Valat by Boronat et al. is not shown. The same spectrum of H at 20.1 K gives a mean kinetic energy of 80(1) meV and an Einstein energy of 109.2(9) meV: LiH_sg225_LithiumHydride.ncmat gives 80.4 and 108.5 meV, phonondb 81.5 and 110.0 meV."
 xmin = 5
 xmax = 900
 
@@ -59,7 +59,7 @@ element = "H"
 note = "diffraction on 7LiH"
 
 [[plot.data]]
-literature = "vidal1986_calder1962_lih_h"
+literature = "calder1962_lih_h"
 element = "H"
 note = "diffraction of Calder et al. 1962"
 
@@ -67,7 +67,7 @@ note = "diffraction of Calder et al. 1962"
 kind = "msd"
 title = "displacements of Li"
 cfg = [""]
-comment = "Mean squared displacements of Li (along a direction) from Vidal and Vidal-Valat 1986 (neutron diffraction on a single crystal of 7LiH, corrected for absorption, extinction and thermal diffuse scattering, B of the iterative Fourier method, which they prefer, Table 4 of the publication, divided by 8 pi^2, with the standard deviations of their least squares refinement, within 1% of it): 0.0081(1) Aa^2 at 93 K (LiH_sg225_LithiumHydride.ncmat +14.4%, phonondb -0.4%), 0.0096(3) Aa^2 at 160 K (LiH_sg225_LithiumHydride.ncmat +18.0%, phonondb -2.6%) and 0.0151(2) Aa^2 at 293 K (LiH_sg225_LithiumHydride.ncmat +11.8%, phonondb -12.1%). From 93 to 293 K the measured msd of Li rises by 0.0070(2) Aa^2, that of LiH_sg225_LithiumHydride.ncmat by 0.0076 (+9%), that of phonondb by 0.0052 (-26%). The curves are for natural Li, 1.1% lighter than 7Li, which raises their msd by at most about 1%. Calder et al. (as quoted there) give 0.0155(13) Aa^2 at room temperature (LiH_sg225_LithiumHydride.ncmat +9%, phonondb -14%)."
+comment = "Mean squared displacements of Li (along a direction) from Vidal and Vidal-Valat 1986 (neutron diffraction on a single crystal of 7LiH, corrected for absorption, extinction and thermal diffuse scattering, B of the iterative Fourier method, which they prefer, Table 4 of the publication, divided by 8 pi^2, with the standard deviations of their least squares refinement, within 1% of it): 0.0081(1) Aa^2 at 93 K (LiH_sg225_LithiumHydride.ncmat +14.4%, phonondb -0.4%), 0.0096(3) Aa^2 at 160 K (LiH_sg225_LithiumHydride.ncmat +18.0%, phonondb -2.6%) and 0.0151(2) Aa^2 at 293 K (LiH_sg225_LithiumHydride.ncmat +11.8%, phonondb -12.1%). From 93 to 293 K the measured msd of Li rises by 0.0070(2) Aa^2, that of LiH_sg225_LithiumHydride.ncmat by 0.0076 (+9%), that of phonondb by 0.0052 (-26%). The curves are for natural Li, 1.1% lighter than 7Li, which raises their msd by at most about 1%. Calder et al. 1962 (neutron diffraction on a single crystal of natural LiH at room temperature, taken as 293 K) give 0.0155(13) Aa^2 (LiH_sg225_LithiumHydride.ncmat +9%, phonondb -14%). Their X-ray value, 0.0128(3) Aa^2, is not shown: it depends on the form factor assumed for Li and has no correction for thermal diffuse scattering."
 xmin = 5
 xmax = 900
 
@@ -77,7 +77,7 @@ element = "Li"
 note = "diffraction on 7LiH"
 
 [[plot.data]]
-literature = "vidal1986_calder1962_lih_li"
+literature = "calder1962_lih_li"
 element = "Li"
 note = "diffraction of Calder et al. 1962"
 

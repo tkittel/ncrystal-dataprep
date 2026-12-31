@@ -1,0 +1,20 @@
+{
+ "id": "bednarz1982_k",
+ "reference": {
+  "authors": ["B.Bednarz", "D.W.Field"],
+  "title": "An X-ray diffraction study of potassium",
+  "publication": "Acta Crystallographica A38 (1982) 3-10",
+  "year": 1982,
+  "doi": "10.1107/S0567739482000023"
+ },
+ "origin": "Debye-Waller factor of potassium at 293 K from single crystal X-ray diffraction (Mo Ka, two crystals of 99.97% K, 207 to 337 K, one with a measured absolute scale, corrected for thermal diffuse scattering): the harmonic B of the mean force constant at 293 K of the two crystals (p. 9), from a fit of a one-particle potential with anharmonic terms. The anharmonic fits of the publication (model 2, judged best) give mean squared displacements 6 to 13% larger.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [13.2],
+   "b_err_AA2": [0.3]
+  }
+ ]
+}

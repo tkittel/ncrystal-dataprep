@@ -30,6 +30,8 @@
 # ncrystal-datalib: validation plots, data from publications and the data
 # file of the scaled candidate.
 
+import csv
+
 import NCrystal as NC
 import numpy as np
 import produce
@@ -74,9 +76,22 @@ schouten = { 'T' : ( 290, 300 ), 'alpha' : ( 7.818e-5, 7.964e-5 ),
 bulk_anderson = 2.963e9
 
 # N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
-# (1988) 396, Table 1: recommended (measured) B of K at 293K and its
-# uncertainty (Aa^2).
+# (1988) 396, Table 1: recommended B of K at 293K and its uncertainty
+# (Aa^2), the mean of Krishna Kumar and Viswamitra 1971 and Bednarz and
+# Field 1982 (the former spoilt by extinction by the latter, p. 9).
 butt = ( 12, 2 )
+
+def bednarz():
+    # B. Bednarz and D. W. Field, Acta Cryst. A38 (1982) 3: harmonic B of K
+    # at 293K and its error (Aa^2, p. 9, from the mean alpha at 293K of
+    # their two crystals).
+    f = matutils.subdir( 'input' ) / 'bednarz1982_text_values.csv'
+    with f.open() as fh:
+        r = { x['quantity'] : x for x in csv.DictReader(
+            ln for ln in fh if not ln.startswith( '#' ) ) }
+    b = r['B (harmonic)']
+    assert b['unit'] == 'nm^2'
+    return ( 100 * float( b['value'] ), 100 * float( b['sd'] ) )
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
@@ -185,9 +200,9 @@ def plot_thermo( plt, cs ):
     plots.save( fig, 'thermo.svg' )
 
 def plot_msd( plt, cs ):
-    # msd of the curves against the measured B of Butt et al. (1988) at
-    # 293K, and the model of Sears and Shelley (fitted to the 9K VDOS of
-    # Cowley et al.).
+    # msd of the curves against the measured B of Bednarz and Field (1982)
+    # and Butt et al. (1988) at 293K, and the model of Sears and Shelley
+    # (fitted to the 9K VDOS of Cowley et al.).
     T = np.linspace( 5, 340, 68 )
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
     for ( lbl, c ), st in zip( cs, compare.styles( [ lb for lb, _ in cs ] ),
@@ -197,13 +212,18 @@ def plot_msd( plt, cs ):
     ts = np.array( [ 50, 100, 150, 200, 250, 293 ] )
     ax.plot( ts, sears_msd( ts ), 's', ms = 4, color = 'C0', mfc = 'none',
              label = 'model of Sears and Shelley 1991 (9K VDOS)' )
-    b = 8 * np.pi**2
-    ax.errorbar( [ 293 ], [ butt[0] / b ], [ butt[1] / b ], fmt = 'o',
-                 ms = 5, mfc = 'none', color = 'k', capsize = 3,
-                 label = compare.measured( f'B={butt[0]:g}({butt[1]:g})Aa^2,'
-                                           ' Butt et al. 1988' ) )
-    print( f'Sears and Shelley: msd at 293K {sears_msd( 293 ):.4f}, Butt '
-           f'et al. {butt[0] / b:.4f}({butt[1] / b:.4f}) Aa^2' )
+    b, bb = 8 * np.pi**2, bednarz()
+    ax.errorbar( [ 293 ], [ bb[0] / b ], [ bb[1] / b ], fmt = 'o',
+                 ms = 5, color = 'k', capsize = 3,
+                 label = compare.measured( f'B={bb[0]:g}({bb[1]:g})Aa^2,'
+                                           ' Bednarz and Field 1982' ) )
+    ax.errorbar( [ 296 ], [ butt[0] / b ], [ butt[1] / b ], fmt = 'o',
+                 ms = 4, mfc = 'none', color = 'grey', capsize = 3,
+                 label = f'B={butt[0]:g}({butt[1]:g})Aa^2, Butt et al. 1988'
+                 ' (mean with an extinction-spoilt value)' )
+    print( f'Sears and Shelley: msd at 293K {sears_msd( 293 ):.4f}, Bednarz '
+           f'and Field {bb[0] / b:.4f}({bb[1] / b:.4f}), Butt et al. '
+           f'{butt[0] / b:.4f}({butt[1] / b:.4f}) Aa^2' )
     ax.set_xlabel( 'Temperature [K]' )
     ax.set_ylabel( 'msd [Aa^2]' )
     ax.set_xlim( 0, 340 )
@@ -318,17 +338,17 @@ validation = """
 file = "K_sg229_scaled.ncmat"
 label = "phonon energies x0.88"
 reason = "The phonon spectrum of K_sg229.ncmat with all energies scaled by \
-0.88, the mean ratio of the phonon energies Buyers and Cowley 1969 measured \
-at 299 K and 9 K: entropy within 0.8% of the evaluated one at 298 K \
+0.88, the mean ratio of the phonon energies Buyers and Cowley 1969 measured at \
+299 K and 9 K: entropy within 0.8% of the evaluated one at 298 K \
 (K_sg229.ncmat 4.2% below), mean squared displacement at 293 K 0.168 Aa^2 \
-(K_sg229.ncmat 0.130 Aa^2, measured 0.152(25) Aa^2), and Bragg cross \
-sections 26% below those of K_sg229.ncmat at 1 and 2 Aa wavelength at 293 K \
-(23% and 14% at 77 K). But entropy 12% too high at 50 K and heat capacity 29% \
-too high at 10 K. Scaled to the evaluated entropy at each temperature, the \
-spectrum of K_sg229.ncmat suggests Bragg cross sections at 1 Aa wavelength 5% \
-above this spectrum at 298 K and 24% above at 80 K. The shifts of the \
-measured phonons range from 2 to 24%, so the shape of the spectrum at room \
-temperature is not known."
+(K_sg229.ncmat 0.130 Aa^2, measured 0.167(4) Aa^2, Bednarz and Field 1982), \
+and Bragg cross sections 26% below those of K_sg229.ncmat at 1 and 2 Aa \
+wavelength at 293 K (23% and 14% at 77 K). But entropy 12% too high at 50 K \
+and heat capacity 29% too high at 10 K. Scaled to the evaluated entropy at \
+each temperature, the spectrum of K_sg229.ncmat suggests Bragg cross sections \
+at 1 Aa wavelength 5% above this spectrum at 298 K and 24% above at 80 K. The \
+shifts of the measured phonons range from 2 to 24%, so the shape of the \
+spectrum at room temperature is not known."
 
 [[plot]]
 kind = "total_xs"
@@ -394,20 +414,22 @@ gamma_reference = "10.1063/1.555945"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Butt et al. 1988 recommend B = 12(2) Aa^2 at 293 K from two X-ray \
-studies, a mean squared displacement of 0.152(25) Aa^2. K_sg229.ncmat gives \
-0.130 Aa^2, 15% less (0.9 standard deviations), as expected of phonons \
-measured at 9 K. The spectrum scaled by 0.88 gives 0.168 Aa^2 (0.6 standard \
-deviations above), and Bragg cross sections 26% lower at 1 and 2 Aa \
-wavelength at 293 K. Scaled to the evaluated entropy at 298 K, the spectrum \
-of K_sg229.ncmat gives 0.164 Aa^2: its Bragg cross sections at 1 and 2 Aa \
-wavelength are then 28% too high, those of the spectrum scaled by 0.88 5% \
-too low. At 80 K the same estimate gives 4% too high and 20% too low."
+comment = "Bednarz and Field 1982 measured B = 13.2(3) Aa^2 at 293 K by \
+single crystal X-ray diffraction, a mean squared displacement of 0.167(4) \
+Aa^2 (their anharmonic fits give 6 to 13% more). K_sg229.ncmat, from \
+phonons measured at 9 K, gives 0.130 Aa^2, 22% less, and so Bragg cross \
+sections about 26% too high at 1 and 2 Aa wavelength at 293 K. The spectrum \
+scaled by 0.88 gives 0.168 Aa^2. The value of 12(2) Aa^2 that Butt et al. \
+1988 recommend is a mean with an earlier X-ray study which Bednarz and \
+Field show to be spoilt by extinction. No measured value at lower \
+temperatures was found: there the entropy favours K_sg229.ncmat (at 80 K \
+its Bragg cross sections are 4% too high by the entropy, those of the \
+scaled spectrum 20% too low)."
 xmin = 2
 xmax = 337
 
 [[plot.data]]
-literature = "butt1988_k"
+literature = "bednarz1982_k"
 element = "K"
 
 [[plot]]
@@ -452,18 +474,23 @@ def datalib():
         'alcock1994_k_entropy', aref, 'Entropy' + origin, 'entropy',
         [ { 'temperatures_K' : alcock_T, 's_J_per_K_mol' : alcock_S } ],
         calculated = True )
+    bb = bednarz()
     compare.export_literature(
-        'butt1988_k', ref( [ 'N.M.Butt', 'J.Bashir', 'B.T.M.Willis',
-                             'G.Heger' ], 'Compilation of temperature factors'
-                           ' of cubic elements', 'Acta Crystallographica A44'
-                           ' (1988) 396-398', 1988,
-                           '10.1107/S0108767387011929' ),
-        'Debye-Waller factor of potassium at 293 K, the value recommended in'
-        ' Table 1 of the publication from two X-ray diffraction studies'
-        ' (Krishna Kumar and Viswamitra 1971, Bednarz and Field 1982).',
+        'bednarz1982_k', ref( [ 'B.Bednarz', 'D.W.Field' ], 'An X-ray'
+                              ' diffraction study of potassium', 'Acta'
+                              ' Crystallographica A38 (1982) 3-10', 1982,
+                              '10.1107/S0567739482000023' ),
+        'Debye-Waller factor of potassium at 293 K from single crystal X-ray'
+        ' diffraction (Mo Ka, two crystals of 99.97% K, 207 to 337 K, one'
+        ' with a measured absolute scale, corrected for thermal diffuse'
+        ' scattering): the harmonic B of the mean force constant at 293 K of'
+        ' the two crystals (p. 9), from a fit of a one-particle potential'
+        ' with anharmonic terms. The anharmonic fits of the publication'
+        ' (model 2, judged best) give mean squared displacements 6 to 13%'
+        ' larger.',
         'debye_waller_b', [ { 'temperatures_K' : [ 293.0 ],
-                              'b_AA2' : [ float( butt[0] ) ],
-                              'b_err_AA2' : [ float( butt[1] ) ] } ] )
+                              'b_AA2' : [ round( bb[0], 6 ) ],
+                              'b_err_AA2' : [ round( bb[1], 6 ) ] } ] )
 
 def summary():
     for lbl, f in files():

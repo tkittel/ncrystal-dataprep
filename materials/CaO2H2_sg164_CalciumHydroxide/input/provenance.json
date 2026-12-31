@@ -6,6 +6,22 @@
   "terms": "Apache-2.0",
   "url": "https://github.com/mctools/ncrystal"
  },
+ "busing1957_tableI.csv": {
+  "doi": "10.1063/1.1743345",
+  "note": "values transcribed from the table",
+  "origin": "W. R. Busing and H. A. Levy, J. Chem. Phys. 26 (1957) 563",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1063/1.1743345"
+ },
+ "busing1957_tableIII.csv": {
+  "doi": "10.1063/1.1743345",
+  "note": "values transcribed from the table",
+  "origin": "W. R. Busing and H. A. Levy, J. Chem. Phys. 26 (1957) 563",
+  "retrieved": "2026-12-31",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1063/1.1743345"
+ },
  "cod_1000045.cif": {
   "licence_stated_at": "https://www.crystallography.net/cod/",
   "note": "Busing and Levy 1957, compared",
@@ -103,12 +119,12 @@
   "url": "https://www.materialsproject.org/materials/mp-23879"
  },
  "mp-23879_force_constants.json.xz": {
-  "origin": "Materials Project phonons of mp-23879",
-  "url": "https://www.materialsproject.org/materials/mp-23879",
-  "terms": "CC-BY-4.0",
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "DFT (VASP, pheasy), at its relaxed cell",
-  "retrieved": "2026-12-30"
+  "origin": "Materials Project phonons of mp-23879",
+  "retrieved": "2026-12-30",
+  "terms": "CC-BY-4.0",
+  "url": "https://www.materialsproject.org/materials/mp-23879"
  },
  "phonondb_mp-23879_phonopy_params.yaml.xz": {
   "licence_stated_at": "https://mdr.nims.go.jp/datasets/f5b9281b-dded-4072-9be7-00e15e28beb5",

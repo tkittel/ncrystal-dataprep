@@ -1,0 +1,20 @@
+{
+ "id": "bortz1999_mgd2_mg",
+ "reference": {
+  "authors": ["M.Bortz", "B.Bertheville", "G.Boettger", "K.Yvon"],
+  "title": "Structure of the high pressure phase gamma-MgH2 by neutron powder diffraction",
+  "publication": "Journal of Alloys and Compounds 287 (1999) L4-L6",
+  "year": 1999,
+  "doi": "10.1016/S0925-8388(99)00028-6"
+ },
+ "origin": "Mean squared displacement of Mg in alpha-MgD2 at 260 K, Biso/(8 pi^2) with the Biso of Table 1 of the publication, from neutron powder diffraction (D1A, 1.911 Aa) on a sample of about equal parts of alpha- and gamma-MgD2 with traces of MgO, Rietveld refinement of both phases.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [260.0],
+   "msd_AA2": [0.00709],
+   "msd_err_AA2": [0.00063]
+  }
+ ]
+}

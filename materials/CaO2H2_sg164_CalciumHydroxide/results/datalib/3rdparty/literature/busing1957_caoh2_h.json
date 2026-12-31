@@ -7,13 +7,13 @@
   "year": 1957,
   "doi": "10.1063/1.1743345"
  },
- "origin": "Mean squared displacement (Ueq) of H in Ca(OH)2, from single crystal neutron diffraction on a synthetic crystal (slow precipitation), from the anisotropic B of COD entry 1008781 (the temperature is not stated there, taken as 293 K).",
+ "origin": "Mean squared displacement (Ueq) of H in Ca(OH)2, from single crystal neutron diffraction on a synthetic crystal (slow precipitation, h0l zone only) at -140 and 20 C, from B(x) and B(z) of Table I of the publication, with the cells of its Table III.",
  "terms": "publication-values",
  "quantity": "msd",
  "series": [
   {
-   "temperatures_K": [293.0],
-   "msd_AA2": [0.04134]
+   "temperatures_K": [133.0, 293.0],
+   "msd_AA2": [0.03141, 0.04137]
   }
  ]
 }

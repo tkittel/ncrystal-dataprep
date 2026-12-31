@@ -1,10 +1,10 @@
-Strontium hydride (SrH2, cotunnite type), stable up to 1128K, where it
-transforms into another phase. The structure is the neutron powder
-refinement of SrD2 at 298K of Verbraeken et al. (2009), with H for D and the
-D sites taken as full. The single crystal X-ray refinement of Sichla and
-Jacobs (1996) puts H 0.11 and 0.17Aa away. The VDOS curves and the shapes of
-the uij come from the force constants and Born charges of mp-23714 in the
-Materials Project (pheasy).
+Strontium hydride (SrH2, cotunnite type), stable up to a phase transition
+at 1128K. The structure is the neutron powder refinement of SrD2 at 298K of
+Verbraeken et al. (2009), with H for D and full D sites (SrH2 itself is
+about 1% larger in volume, Ting et al. 2010). The single crystal X-ray
+refinement of Sichla and Jacobs (1996) puts H 0.11 and 0.17Aa away. The
+VDOS curves and the shapes of the uij come from the force constants and
+Born charges of mp-23714 in the Materials Project (pheasy).
 
 The spectrum of H measured by inelastic neutron scattering at 16K
 (Colognesi et al. 2007, traced from their figure) has its main peaks at

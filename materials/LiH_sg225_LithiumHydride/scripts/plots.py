@@ -59,24 +59,44 @@ def value( text ):
 
 def vidal():
     # Rows of input/vidal1986_tables1-2-4.csv (Vidal and Vidal-Valat 1986:
-    # 7LiH, 7LiD and Calder et al. 1962 as quoted in their Table 4), as
-    # {(compound, T): row}.
+    # 7LiH, 7LiD, and Calder et al. 1962 as quoted in their Table 4, not
+    # used), as {(compound, T): row}.
     f = matutils.subdir( 'input' ) / 'vidal1986_tables1-2-4.csv'
     with f.open() as fh:
         return { ( r['compound'], int( r['T'] ) ) : r for r in csv.DictReader(
             line for line in fh if not line.startswith( '#' ) ) }
+
+def calder():
+    # Table 1 of Calder et al. 1962 (natural LiH, room temperature): B and
+    # its error (Aa^2) as {(atom, method): (B, error)}.
+    f = matutils.subdir( 'input' ) / 'calder1962_table1.csv'
+    with f.open() as fh:
+        return { ( r['atom'], r['method'] ) : ( float( r['value'] ),
+                                                float( r['sd'] ) )
+                 for r in csv.DictReader( line for line in fh
+                                          if not line.startswith( '#' ) )
+                 if r['quantity'] == 'B (A^2)' }
+
+# The neutron values of Calder et al. used, per element (H: Bragg and
+# incoherent elastic scattering combined):
+calder_neutron = { 'H' : ( 'H', 'neutrons combined' ),
+                   'Li' : ( 'Li', 'neutrons' ) }
 
 # B = 8 pi^2 <u^2>:
 B2MSD = 1 / ( 8 * np.pi**2 )
 
 def measured_msd( key, el ):
     # [(T, msd, uncertainty)] in K and Aa^2 of 7LiH (key '7LiH', from B of
-    # the iterative Fourier method, preferred by the authors, Table 4, with
-    # the sigma of their least squares refinement of the same data) or of
-    # Calder et al. 1962 (key 'Calder1962'), for element el ('Li' or 'H').
+    # the iterative Fourier method of Vidal and Vidal-Valat, preferred by
+    # the authors, Table 4, with the sigma of their least squares refinement
+    # of the same data) or of the neutron diffraction of Calder et al. 1962
+    # (key 'Calder1962', room temperature taken as 293K), for element el
+    # ('Li' or 'H').
+    if key == 'Calder1962':
+        b, e = calder()[calder_neutron[el]]
+        return [ ( 293, b * B2MSD, e * B2MSD ) ]
     x = 'Li' if el == 'Li' else 'X'
-    b = 'iter' if key == '7LiH' else 'LINEX'
-    return [ ( t, float( r[f'B_{x}_{b}'] ) * B2MSD,
+    return [ ( t, float( r[f'B_{x}_iter'] ) * B2MSD,
                float( r[f'sB_{x}_LINEX'] ) * B2MSD )
              for ( c, t ), r in sorted( vidal().items() ) if c == key ]
 
@@ -177,12 +197,17 @@ def plot_msd( plt ):
                      **st )
         for key, mk, lbl in ( ( '7LiH', 'o', 'Vidal and Vidal-Valat 1986'
                                 ' (7LiH, neutron)' ),
-                              ( 'Calder1962', 's', 'Calder et al. 1962 (as'
-                                ' quoted by Vidal and Vidal-Valat)' ) ):
+                              ( 'Calder1962', 's', 'Calder et al. 1962'
+                                ' (natural LiH, neutron)' ) ):
             t, u, e = zip( *measured_msd( key, el ), strict = True )
             ax.errorbar( t, u, e, fmt = mk, ms = 4, color = 'k',
                          mfc = 'none', label = compare.measured( lbl )
                          if last else None )
+        if el == 'Li':
+            b, e = calder()[( 'Li', 'X-rays' )]
+            ax.errorbar( [ 293 ], [ b * B2MSD ], [ e * B2MSD ], fmt = '^',
+                         ms = 4, color = 'grey', mfc = 'none', label =
+                         'Calder et al. 1962, X-ray (form factor dependent)' )
         if el == 'H':
             ax.errorbar( [ ins_h[0] ], [ ins_h[1] ], [ ins_h[2] ], fmt = 'D',
                          ms = 4, color = 'k', label = compare.measured(
@@ -258,10 +283,10 @@ shown = { 'H' : ( ( 'inelastic neutron scattering at 20.1 K',
                     'boronat2004_lih_h_ins' ),
                   ( 'diffraction on 7LiH', 'vidal1986_lih_h' ),
                   ( 'diffraction of Calder et al. 1962',
-                    'vidal1986_calder1962_lih_h' ) ),
+                    'calder1962_lih_h' ) ),
           'Li' : ( ( 'diffraction on 7LiH', 'vidal1986_lih_li' ),
                    ( 'diffraction of Calder et al. 1962',
-                     'vidal1986_calder1962_lih_li' ) ) }
+                     'calder1962_lih_li' ) ) }
 
 def validation():
     T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
@@ -344,9 +369,9 @@ def validation():
         ' Table 4 of the publication, divided by 8 pi^2, with the standard'
         ' deviations of their least squares refinement, within 1% of it)' )
     calder_txt = (
-        'Calder et al. 1962 (neutron diffraction on natural LiH at room'
-        ' temperature, taken as 293 K, as quoted in Table 4 of Vidal and'
-        ' Vidal-Valat)' )
+        'Calder et al. 1962 (neutron diffraction on a single crystal and'
+        ' elastic incoherent scattering of a powder of natural LiH at room'
+        ' temperature, taken as 293 K, Table 1 of the publication)' )
     msd_comment = (
         'Mean squared displacements of H (along a direction) from'
         ' incoherent inelastic neutron scattering at 20.1 K (Boronat et al.'
@@ -366,15 +391,19 @@ def validation():
         f' and {mom["f"][1]:.1f} meV, phonondb {mom["p"][0]:.1f} and'
         f' {mom["p"][1]:.1f} meV.' )
     uli = ch['Li']
+    xb, xe = calder()[( 'Li', 'X-rays' )]
     msd_li_comment = (
         f'Mean squared displacements of Li (along a direction) from'
         f' {vidal_txt}: {vtxt( "Li" )}. {rise_txt( "Li" )} The curves are'
         ' for natural Li, 1.1% lighter than 7Li, which raises their msd by'
-        ' at most about 1%. Calder et al.'
-        f' (as quoted there) give {uli[1]:.4f}({1e4 * uli[2]:.0f}) Aa^2 at'
-        f' room temperature ({fn}'
+        ' at most about 1%. Calder et al. 1962 (neutron diffraction on a'
+        ' single crystal of natural LiH at room temperature, taken as 293 K)'
+        f' give {uli[1]:.4f}({1e4 * uli[2]:.0f}) Aa^2 ({fn}'
         f' {rel( msd_el( f, [ 293 ], "Li" )[0], uli[1] )}, phonondb'
-        f' {rel( msd_el( fpd, [ 293 ], "Li" )[0], uli[1] )}).' )
+        f' {rel( msd_el( fpd, [ 293 ], "Li" )[0], uli[1] )}). Their X-ray'
+        f' value, {xb * B2MSD:.4f}({1e4 * xe * B2MSD:.0f}) Aa^2, is not'
+        ' shown: it depends on the form factor assumed for Li and has no'
+        ' correction for thermal diffuse scattering.' )
     def msd_data( el ):
         return ''.join( f'''\
 [[plot.data]]
@@ -509,17 +538,24 @@ def datalib():
                 'b_AA2' : [ float( v[f'B_{x}_iter'] ) for _, v in r ],
                 'b_err_AA2' : [ float( v[f'sB_{x}_LINEX'] ) for _, v in r ]
             } ] )
-        c = rows[( 'Calder1962', 293 )]
+    cref = { 'authors' : [ 'R.S.Calder', 'W.Cochran', 'D.Griffiths',
+                           'R.D.Lowde' ], 'title' : 'An X-ray and neutron'
+             ' diffraction analysis of lithium hydride', 'publication' :
+             'Journal of Physics and Chemistry of Solids 23 (1962) 621-632',
+             'year' : 1962, 'doi' : '10.1016/0022-3697(62)90522-X' }
+    how = { 'H' : 'from the Bragg intensities of a single crystal and the'
+            ' elastic incoherent scattering of a powder combined',
+            'Li' : 'from the Bragg intensities of a single crystal' }
+    for el in elements:
+        b, e = calder()[calder_neutron[el]]
         compare.export_literature(
-            f'vidal1986_calder1962_lih_{el.lower()}', vref,
+            f'calder1962_lih_{el.lower()}', cref,
             f'Isotropic temperature factor B of {el} in LiH (natural Li) at'
-            ' room temperature (taken as 293 K), from the neutron diffraction'
-            ' of R. S. Calder, W. Cochran, D. Griffiths and R. D. Lowde,'
-            ' Journal of Physics and Chemistry of Solids 23 (1962) 621, as'
-            ' quoted in Table 4 of the publication.', 'debye_waller_b', [ {
-                'temperatures_K' : [ 293.0 ],
-                'b_AA2' : [ float( c[f'B_{x}_LINEX'] ) ],
-                'b_err_AA2' : [ float( c[f'sB_{x}_LINEX'] ) ] } ] )
+            f' room temperature (taken as 293 K), {how[el]} (Bragg'
+            ' intensities corrected for extinction), Table 1 of the'
+            ' publication.', 'debye_waller_b', [ {
+                'temperatures_K' : [ 293.0 ], 'b_AA2' : [ b ],
+                'b_err_AA2' : [ e ] } ] )
 
 def summary():
     for lbl, f in files():

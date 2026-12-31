@@ -37,8 +37,8 @@ NCMAT v8
 # phonon energies measured at 299K and 9K [3]. The entropies of [1] imply
 # phonon energies 2% higher than this curve at 298K and up to 10% higher at
 # 50 to 100K, where it is too soft. Its mean squared displacement at 293K,
-# 0.168Aa^2, is within the uncertainty of the measured Debye-Waller factor,
-# B=12(2)Aa^2 [4] (0.15(3)Aa^2).
+# 0.168Aa^2, agrees with the Debye-Waller factor measured at 293K,
+# B=13.2(3)Aa^2 [4] (0.167(4)Aa^2).
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #
@@ -52,9 +52,9 @@ NCMAT v8
 #  [3]: W. J. L. Buyers and R. A. Cowley, "Crystal dynamics of potassium.
 #       II. The anharmonic effects", Phys. Rev. 180 (1969) 755,
 #       https://doi.org/10.1103/PhysRev.180.755
-#  [4]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
-#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
-#       396, https://doi.org/10.1107/S0108767387011929
+#  [4]: B. Bednarz and D. W. Field, "An X-ray diffraction study of
+#       potassium", Acta Cryst. A38 (1982) 3,
+#       https://doi.org/10.1107/S0567739482000023
 #
 @CELL
   cubic 5.328

@@ -115,11 +115,21 @@ Publications used:
   10 to 20%, too coarse to judge the curves).
 - C. E. Peterson, R. P. Colburn 1966 (above): phase range.
 - N. E. Brese, M. O'Keeffe, R. B. Von Dreele, J. Solid State Chem. 88, 571
-  (1990), https://doi.org/10.1016/0022-4596(90)90255-V: SrD2 neutron
-  time-of-flight powder at room temperature, positions and Uij. Not used:
-  it agrees with Verbraeken et al. on the structure, and its tables would
-  have to be transcribed. Its U22 of Sr is about half of U11 and U33, as
-  in Sichla and Jacobs.
+  (1990), https://doi.org/10.1016/0022-4596(90)90255-V: SrD2 by
+  time-of-flight neutron powder diffraction (HIPD, LANSCE) of a mixture
+  with SrND, at room temperature (no value stated): cell, positions and
+  Uij (Table II, p. 573, in `input/`). Its Sr U22 is printed 0.0033(7)
+  Aa^2, a seventh of U11 (0.024(1)) and U33 (0.019(1)), with an error 7
+  times theirs: probably a misprint, not usable. Its Sr-D(2) distance is
+  printed 2.806 Aa in the text and 2.860(4) Aa in the list of distances
+  (p. 575): Table II gives 2.805 Aa, so 2.860 is a misprint.
+- V. P. Ting, P. F. Henry, H. Kohlmann, C. C. Wilson and M. T. Weller,
+  "Structural isotope effects in metal hydrides and deuterides", Phys.
+  Chem. Chem. Phys. 12, 2083 (2010), https://doi.org/10.1039/b914135a:
+  neutron powder diffraction of SrH2 and SrD2 from 2 to 500K (isotropic
+  displacements). Cells and positions at 2K in Table 1 (p. 2085), the
+  temperature dependence only in figures and in the supporting
+  information (not held). Used for the isotope effect (see Structure).
 
 Searched without result: EXFOR (2026-09-08 copy) for SrH2, SrD2 and any
 Sr or H compound of hydrogen with strontium (only element Sr data: Koester
@@ -130,8 +140,7 @@ capacity or entropy of SrH2 (no NIST-JANAF table, nothing in the NIST
 WebBook, the Landolt-Boernstein table of SrH2 is an evaluation), phonon
 dispersion (none measured). Raman spectra of SrH2 exist (J. S. Smith,
 thesis, University of Ottawa 2009, open) but only as figures, and are not
-used. Ting et al., PCCP 12, 2083 (2010), with neutron diffraction of SrH2
-and SrD2, is not open (papers_wanted).
+used.
 
 ## Structure
 
@@ -140,18 +149,34 @@ and SrD2, is not open (papers_wanted).
 | COD 7200688 (proposed, neutron, 298K) | 6.3673, 3.86291, 7.30892 | 179.77 | .3542 1/4 .4265 | .9742 1/4 .678 |
 | COD 4030810 (NCrystal 4.4.6, X-ray, 293K) | 6.361, 3.857, 7.303 | 179.18 | 0.111Aa off | 0.165Aa off |
 | mp-23714 structure (DFT) | 6.3486, 3.8532, 7.3027 | 178.64 | 0.006Aa off | 0.010Aa off |
+| Ting et al. 2010, SrH2, neutron, 2K | 6.3713, 3.8619, 7.3194 | 180.096 | 0.005Aa off | 0.016Aa off |
+| Ting et al. 2010, SrD2, neutron, 2K | 6.3508, 3.8487, 7.2972 | 178.373 | 0.009Aa off | 0.009Aa off |
+| Brese et al. 1990, SrD2, neutron, room temperature | 6.3706, 3.8717, 7.3021 | 180.11 | 0.021Aa off | 0.045Aa off |
 | mp-23714 force constants (pheasy) | 6.2505, 3.8140, 7.2045 | 171.75 | | |
 | phonondb mp-23714 (PBEsol) | 6.1986, 3.7942, 7.1689 | 168.60 | | |
 
-Distances of sites after mapping to the proposed positions (Sr within
-0.006Aa in all). The neutron D occupancies (0.965(8), 0.937(7)) are taken
+Distances of sites after mapping to the proposed positions, each in its
+own cell (Sr within 0.009Aa in all but Brese et al., whose Sr x,
+0.2438(6), is 0.025Aa from the others, 6 of its standard deviations). The neutron D occupancies (0.965(8), 0.937(7)) are taken
 as 1, as the material is stoichiometric SrH2 within what the refinement
 can tell: with the refined occupancies Bragg cross sections change by
 0.6% (density 3.3081 against 3.3117 g/cm3). The proposed file has density
 3.3117 g/cm3 (NCrystal 4.4.6 3.3228). Sr-H distances 2.420-2.824Aa (mean
-2.5978), NCrystal 4.4.6 2.360-2.795Aa (mean 2.5917). The cell of SrH2
-itself (not SrD2) at room temperature has not been found in an open
-source: the isotope effect on the cell is expected below 0.5%.
+2.5978), NCrystal 4.4.6 2.360-2.795Aa (mean 2.5917).
+
+Isotope effect (Ting et al. 2010, Table 1, p. 2085): at 2K the cell of
+SrH2 is 0.32, 0.34 and 0.30% longer in a, b and c than that of SrD2,
+0.97% in volume, and the H positions of SrH2 agree with the proposed D
+positions within 0.016Aa (the x of H2, 0.0235(5) against 0.0270(2) for
+D2 in their setting, a shift of about 0.03Aa, is the one significant
+difference, p. 2085). They quote 1.2% in volume at room temperature from
+earlier work (p. 2086), and find that the volumes of SrH2 and SrD2
+converge on heating (Fig. 3, a figure only). No cell of SrH2 at room
+temperature is tabulated. So the proposed cell, that of SrD2, is likely
+about 1% too small in volume for SrH2 at room temperature: density and
+cross sections per volume about 1% too high, Bragg edges about 0.3% too
+short. It is kept (a measured cell, no construct), and stated for the
+maintainer in `open.json`.
 
 ![Structures compared](results/plots/structures.svg)
 
@@ -176,8 +201,11 @@ The settings of the force constants are matched to the file by
 a along y, b along x and c along -z, and the match flips a. The uij are
 computed in the cell of the force constants times that rotation
 (scripts/phonons.py passes it to `phonons.analyse` as the cell of the
-sites). U13 of all sites has the same sign for MP and phonondb, and for Sr
-and both D sites the sign measured in SrD2.
+sites). U13 of all sites has the same sign for MP and phonondb. Measured in
+SrD2: Sr negative in Sichla and Jacobs (-0.0006(1)) and Brese et al.
+(-0.004(1)), as calculated, positive in Verbraeken et al. (+0.0012(6)),
+D1 positive in Verbraeken et al. (+0.0006(8)), as calculated, negative in
+Brese et al. (-0.005(1)), D2 negative in both, as calculated.
 
 Mean energies and msd at 293.15K from the data files:
 
@@ -225,6 +253,16 @@ less than 0.3% in both calculations):
 - Sr, single crystal X-ray, 293K (Sichla and Jacobs): Ueq 0.00888(4)Aa^2,
   U11 0.00989(8), U22 0.00663(7), U33 0.01011(8), U13 -0.0006(1). NCrystal
   4.4.6 +20%, proposed +9.8%, phonondb +4.5%.
+- Sr, D1, D2, neutron powder, room temperature (Brese et al., Table II):
+  D1 U11 0.027(2), U22 0.027(2), U33 0.032(2), U13 -0.005(1), Ueq
+  0.0287, D2 0.029(2), 0.032(2), 0.043(2), -0.019(2), Ueq 0.0347 (mean
+  0.0317). Against the calculations with the mass of D at 298K (phonopy,
+  Ueq D1 0.0204 MP and 0.0198 phonondb, D2 0.0270 and 0.0255): 40 to 45%
+  (D1) and 29 to 36% (D2) above, the ratio D2/D1 1.21 against 1.32 and
+  1.29. Sr U11 0.024(1), U33 0.019(1), 2.5 and 2 times the calculations
+  and Sichla and Jacobs, U22 misprinted (see Sources). Large displacements
+  of all sites, a two-phase sample and a Sr position off the other
+  refinements: little weight for the VDOS.
 - Sr, neutron powder, 298K (Verbraeken et al.): Ueq 0.0060(4), U11
   0.0072, U22 0.0052, U33 0.0057, U13 +0.0012(6) (COD 7200688). D1 Ueq
   0.0141, D2 0.0193 (mean 0.0167(5)). The calculations with the mass of D
@@ -232,6 +270,11 @@ less than 0.3% in both calculations):
   0.00943: the powder values are 30 to 40% below for all sites, as often
   for displacements from powder refinements. The ratio D2/D1 is
   1.37 measured, 1.32 (MP) and 1.29 (phonondb).
+
+The two powder refinements of SrD2 bracket the calculations, Brese et al.
+30 to 45% above them for D, Verbraeken et al. 30 to 40% below, so they do
+not test the VDOS of H. The single crystal X-ray value of Sr (Sichla and
+Jacobs) remains the test.
 
 ![msd](results/plots/msd.svg)
 
@@ -271,7 +314,8 @@ NCrystal 4.4.6 mean -0.32% (largest -1.5%) at 20K and -0.22% (-1.4%) at
 
 - Questions to the maintainer in `open.json`: the proposed file, or else
   the header-only variant.
-- Ting et al. 2010 (papers_wanted) would give the cell and positions of
-  SrH2 itself and of SrD2 at low temperature.
-- Brese et al. 1990 (SrD2 neutron, Uij) could be transcribed for a third
-  measurement of the displacements of Sr and D.
+- The cell of SrH2 at room temperature: Ting et al. 2010 tabulate it at
+  2K only (0.97% larger in volume than SrD2). The proposed file keeps the
+  cell of SrD2 at 298K (about 1% too dense, question in `open.json`).
+  Their room temperature cells are in figures and the supporting
+  information (not held).

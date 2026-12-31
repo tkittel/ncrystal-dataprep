@@ -31,12 +31,14 @@
 # data of NIST-JANAF, Desgranges et al. 1993 and Busing and Levy 1957, and
 # the data files with the curves of the three phonon calculations.
 
+import csv
 import json
 
 import numpy as np
 import produce
 from produce import fn
 from scipy.optimize import brentq
+from scipy.signal import find_peaks
 
 from ncdataprep import compare, matutils, review
 
@@ -47,18 +49,34 @@ ALT1 = compare.candidate( 'phonondb (mp-23879, P-3m1, PBEsol), unstable' )
 ALT2 = compare.candidate( 'phonondb (mp-626644, C2, PBEsol), unstable' )
 ALT3 = compare.candidate( 'Materials Project (mp-23879), unstable' )
 B2U = 1 / ( 8 * np.pi**2 )
-# Busing and Levy 1957 (COD 1008781, temperature not given), B (Aa^2):
-busing = { 'Ca' : [ B2U * x for x in ( 0.70, 0.70, 1.25, 0.35, 0, 0 ) ],
-           'O' : [ B2U * x for x in ( 0.73, 0.73, 0.93, 0.37, 0, 0 ) ],
-           'H' : [ B2U * x for x in ( 4.23, 4.23, 1.34, 2.12, 0, 0 ) ] }
+def busing():
+    # Busing and Levy 1957, Tables I and III: {T: (cell, {element: uij})}
+    # at 20 C and -140 C (293 and 133 K), from B(x) along a and B(z) along
+    # c (U11 = U22 = 2 U12, U13 = U23 = 0 by the site symmetry). The cell is
+    # that the paper uses (not measured there).
+    def rows( n ):
+        f = matutils.subdir( 'input' ) / f'busing1957_table{n}.csv'
+        with f.open() as fh:
+            return { r[next( iter( r ) )] : r for r in csv.DictReader(
+                ln for ln in fh if not ln.startswith( '#' ) ) }
+    t1, t3 = rows( 'I' ), rows( 'III' )
+    out = {}
+    for t, col in ( ( 293, '20 C' ), ( 133, '-140 C' ) ):
+        a, c = float( t3['a'][col] ), float( t3['c'][col] )
+        u = {}
+        for e in elements:
+            bx, bz = ( B2U * float( t1[f'B({e},{k})'][col] )
+                       for k in ( 'x', 'z' ) )
+            u[e] = [ bx, bx, bz, bx / 2, 0, 0 ]
+        out[t] = ( ( a, a, c, 90, 90, 120 ), u )
+    return out
 # L. Desgranges et al., Acta Cryst. B 49 (1993) 812, single crystal neutron
 # diffraction at 300K (room temperature) and 80K. Table 1: u11 and u33
-# (1e-4 Aa^2) with one H site (this work, and Busing and Levy at 130K):
+# (1e-4 Aa^2) with one H site (this work, Busing and Levy quoted there not
+# used):
 one_site = { 300 : { 'Ca' : ( 42, 145 ), 'O' : ( 82, 106 ),
                      'H' : ( 510, 157 ) },
-             80 : { 'Ca' : ( 16, 62 ), 'O' : ( 32, 49 ), 'H' : ( 346, 107 ) },
-             130 : { 'Ca' : ( 38, 78 ), 'O' : ( 49, 66 ),
-                     'H' : ( 419, 103 ) } }
+             80 : { 'Ca' : ( 16, 62 ), 'O' : ( 32, 49 ), 'H' : ( 346, 107 ) } }
 # Table 3, with H split over three sites (x,2x,z), at x=0.3606 (300K) and
 # 0.3599 (80K): u11 u33 (Aa^2) of Ca and O, U11 U33 U12 U13 (Aa^2) of H
 # (U22=2U12, U23=2U13 there):
@@ -67,9 +85,8 @@ split = { 300 : { 'Ca' : ( 0.0041, 0.0145 ), 'O' : ( 0.0083, 0.0105 ),
           80 : { 'Ca' : ( 0.0015, 0.0061 ), 'O' : ( 0.0031, 0.0044 ),
                  'H' : ( 0.0204, 0.0113, 0.0136, 0.0014 ) } }
 # Cells (a, c in Aa): 300K from the abstract of that paper, 80K from
-# Desgranges et al., Acta Cryst. B 52 (1996) 82, Table 5 (130K: assumed).
-cells = { 300 : ( 3.589, 4.911 ), 80 : ( 3.583, 4.894 ),
-          130 : ( 3.589, 4.911 ) }
+# Desgranges et al., Acta Cryst. B 52 (1996) 82, Table 5.
+cells = { 300 : ( 3.589, 4.911 ), 80 : ( 3.583, 4.894 ) }
 
 def ueq( t, u ):
     a, c = cells[t]
@@ -93,10 +110,8 @@ def measured():
             for t in ( 300, 80 ) ]
     out += [ ( f'Desgranges 1993, H split (one of 3 sites), {t}K', t,
                ueq_split( t ) ) for t in ( 300, 80 ) ]
-    out.append( ( 'Busing 1957, at 293K (not given)', 293,
-                  { e : review.ueq( ( 3.5918, 3.5918, 4.9063, 90, 90, 120 ),
-                                    v ) for e, v in busing.items() } ) )
-    out.append( ( 'Busing 1957, 130K', 130, ueq_one( 130 ) ) )
+    for t, u in busing_ueq().items():
+        out.append( ( f'Busing 1957, {t}K', t, u ) )
     for lbl, _, u in out:
         print( f'Ueq, {lbl}: ' + ', '.join( f'{e} {v:.4f}'
                                             for e, v in u.items() ) + ' Aa^2' )
@@ -181,9 +196,9 @@ def q( text ):
     return json.dumps( text, ensure_ascii = False )
 
 def busing_ueq():
-    # Ueq (Aa^2) of Busing and Levy 1957 (COD 1008781).
-    return { e : review.ueq( ( 3.5918, 3.5918, 4.9063, 90, 90, 120 ), v )
-             for e, v in busing.items() }
+    # Ueq (Aa^2) of Busing and Levy 1957 at 293 and 133 K.
+    return { t : { e : review.ueq( cell, v ) for e, v in u.items() }
+             for t, ( cell, u ) in busing().items() }
 
 # The candidates: key of output/, label and toml key of the data files.
 candidates = ( ( 'phonondb', 'phonondb P-3m1 (PBEsol)' ),
@@ -279,9 +294,9 @@ def validation():
         ' (Desgranges et al. 1993, one H site, the model of the uij of the'
         f' data file): {u80[e]:.4f} and {u300[e]:.4f} Aa^2, a rise of'
         f' {u300[e] - u80[e]:.4f} Aa^2.' + ( split if e == 'H' else '' )
-        + f' {msd_text( e )} at 80 and 300 K. Busing and Levy 1957 (neutron,'
-        f' temperature not stated, taken as 293 K, on request): {bl[e]:.4f}'
-        ' Aa^2.' ) for e in elements }
+        + f' {msd_text( e )} at 80 and 300 K. Busing and Levy 1957 (single'
+        f' crystal neutron diffraction, on request): {bl[133][e]:.4f} and'
+        f' {bl[293][e]:.4f} Aa^2 at 133 and 293 K.' ) for e in elements }
     datafiles = ''.join( f'''\
 [[datafile]]
 file = "{cand_file( k ).name}"
@@ -400,10 +415,27 @@ def datalib():
             f'busing1957_caoh2_{e.lower()}', bref, 'Mean squared'
             f' displacement (Ueq) of {e} in Ca(OH)2, from single crystal'
             ' neutron diffraction on a synthetic crystal (slow'
-            ' precipitation), from the anisotropic B of COD entry 1008781'
-            ' (the temperature is not stated there, taken as 293 K).',
-            'msd', [ { 'temperatures_K' : [ 293.0 ],
-                       'msd_AA2' : [ round( bl[e], 5 ) ] } ] )
+            ' precipitation, h0l zone only) at -140 and 20 C, from B(x) and'
+            ' B(z) of Table I of the publication, with the cells of its Table'
+            ' III.', 'msd', [ { 'temperatures_K' : [ 133.0, 293.0 ],
+                                'msd_AA2' : [ round( bl[t][e], 5 )
+                                              for t in ( 133, 293 ) ] } ] )
+
+def ins_check():
+    # Against the INS band positions of Baddour-Hadjean et al. 1995 (Table
+    # 2, 20 K: no band between the acoustic maxima at 11.8 meV and the
+    # lattice modes from 30.6 meV): peaks of the H curves below 120 meV (of
+    # the curve smoothed over 5 points) and their weight below 20 meV.
+    for lbl, f in dyn():
+        E, g = compare.full_vdos( f, 'H' )
+        E = 1e3 * E
+        g = g / np.trapezoid( g, E )
+        low = np.trapezoid( np.where( E < 20, g, 0 ), E )
+        gs = np.convolve( g, np.ones( 5 ) / 5, mode = 'same' )
+        pk, _ = find_peaks( gs, prominence = 0.05 * gs.max() )
+        print( f'{lbl}: H peaks below 120 meV', ' '.join(
+            f'{x:.1f}' for x in E[pk] if x < 120 ), f'meV, H weight below'
+            f' 20 meV {100 * low:.1f}%' )
 
 def main():
     print( 'Decomposition into CaO and H2O (1 bar):',
@@ -420,6 +452,7 @@ def main():
                         ( 100, 200, 298.15, 500, 700 ) )
     review.plot_msd( dyn(), elements, measured(), tmax = 700 )
     separate()
+    ins_check()
     review.plot_xs( [ ( lbl, f, ls ) for lbl, f, ls in files() ],
                     ( 293.15, 77 ) )
     datalib()

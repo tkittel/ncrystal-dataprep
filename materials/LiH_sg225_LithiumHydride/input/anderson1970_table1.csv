@@ -1,0 +1,14 @@
+# Anderson et al., J. Phys. Chem. Solids 31 (1970) 613, Table 1 (p. 615):
+# reduced mass mu, mu^-1/2 and lattice parameter a0 (Aa, unit from Fig. 1,
+# the table prints none) of isotopic LiH at -190, 25, 140 and 240 C. X-ray
+# powder diffraction (Cr Ka, back reflections) at -190 and 25 C (+-1 C),
+# higher temperatures from flotation densities of single crystals. No
+# uncertainties of the cells, no row for natural Li. "-": not measured.
+# Columns: composition, mu, mu^-1/2, a0 at the four temperatures, unsure
+# (0: read without doubt).
+composition,mu,mu^-1/2,a0 -190C (A),a0 25C (A),a0 140C (A),a0 240C (A),unsure
+6LiH,0.8632,1.0763,4.0666,4.0851,4.1013,4.1218,0
+7LiH,0.8814,1.0652,4.0657,4.0829,4.1005,4.1224,0
+6LiD,1.5095,0.8139,4.0499,4.0708,4.0888,4.1110,0
+7LiD,1.5649,0.7993,4.0477,4.0693,4.0893,4.1119,0
+7LiT,2.1094,0.6886,4.0403,4.0633,-,-,0

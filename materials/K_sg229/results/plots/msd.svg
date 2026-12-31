@@ -519,8 +519,8 @@ z
     </g>
    </g>
    <g id="LineCollection_1">
-    <path d="M 401.396905 81.320181 
-L 401.396905 30.240068 
+    <path d="M 401.396905 44.287099 
+L 401.396905 36.625082 
 " clip-path="url(#pe7ef529b59)" style="fill: none; stroke: #000000; stroke-width: 1.5"/>
    </g>
    <g id="line2d_22">
@@ -530,17 +530,37 @@ L -3 -0
 " style="stroke: #000000"/>
     </defs>
     <g clip-path="url(#pe7ef529b59)">
-     <use xlink:href="#mfbbfc5c7e8" x="401.396905" y="81.320181" style="stroke: #000000"/>
+     <use xlink:href="#mfbbfc5c7e8" x="401.396905" y="44.287099" style="stroke: #000000"/>
     </g>
    </g>
    <g id="line2d_23">
     <g clip-path="url(#pe7ef529b59)">
-     <use xlink:href="#mfbbfc5c7e8" x="401.396905" y="30.240068" style="stroke: #000000"/>
+     <use xlink:href="#mfbbfc5c7e8" x="401.396905" y="36.625082" style="stroke: #000000"/>
     </g>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 404.997087 81.320181 
+L 404.997087 30.240068 
+" clip-path="url(#pe7ef529b59)" style="fill: none; stroke: #808080; stroke-width: 1.5"/>
    </g>
    <g id="line2d_24">
     <defs>
-     <path id="ma9881296f6" d="M 0 2.5 
+     <path id="mee3b34a42a" d="M 3 0 
+L -3 -0 
+" style="stroke: #808080"/>
+    </defs>
+    <g clip-path="url(#pe7ef529b59)">
+     <use xlink:href="#mee3b34a42a" x="404.997087" y="81.320181" style="fill: #808080; stroke: #808080"/>
+    </g>
+   </g>
+   <g id="line2d_25">
+    <g clip-path="url(#pe7ef529b59)">
+     <use xlink:href="#mee3b34a42a" x="404.997087" y="30.240068" style="fill: #808080; stroke: #808080"/>
+    </g>
+   </g>
+   <g id="line2d_26">
+    <defs>
+     <path id="m9c8f7e839d" d="M 0 2.5 
 C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
 C 2.236584 1.29895 2.5 0.663008 2.5 0 
 C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
@@ -553,7 +573,25 @@ z
 " style="stroke: #000000"/>
     </defs>
     <g clip-path="url(#pe7ef529b59)">
-     <use xlink:href="#ma9881296f6" x="401.396905" y="55.780124" style="fill-opacity: 0; stroke: #000000"/>
+     <use xlink:href="#m9c8f7e839d" x="401.396905" y="40.456091" style="stroke: #000000"/>
+    </g>
+   </g>
+   <g id="line2d_27">
+    <defs>
+     <path id="m17a0d1d41c" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #808080"/>
+    </defs>
+    <g clip-path="url(#pe7ef529b59)">
+     <use xlink:href="#m17a0d1d41c" x="404.997087" y="55.780124" style="fill-opacity: 0; stroke: #808080"/>
     </g>
    </g>
    <g id="patch_3">
@@ -577,7 +615,7 @@ L 457.79976 3.906127
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="legend_1">
-    <g id="line2d_25">
+    <g id="line2d_28">
      <path d="M 56.079107 14.537377 
 L 63.079107 14.537377 
 L 70.079107 14.537377 
@@ -586,7 +624,7 @@ L 70.079107 14.537377
     <g id="text_19">
      <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.679107" y="16.987377" transform="rotate(-0 75.679107 16.987377)">NCrystal 4.4.6 stdlib: Landolt-Boernstein, kept</text>
     </g>
-    <g id="line2d_26">
+    <g id="line2d_29">
      <path d="M 56.079107 26.507104 
 L 63.079107 26.507104 
 L 70.079107 26.507104 
@@ -595,7 +633,7 @@ L 70.079107 26.507104
     <g id="text_20">
      <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.679107" y="28.957104" transform="rotate(-0 75.679107 28.957104)">alternative: kept curve, energies x0.88 (phonons measured at 299K)</text>
     </g>
-    <g id="line2d_27">
+    <g id="line2d_30">
      <path d="M 56.079107 38.47683 
 L 63.079107 38.47683 
 L 70.079107 38.47683 
@@ -604,7 +642,7 @@ L 70.079107 38.47683
     <g id="text_21">
      <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.679107" y="40.92683" transform="rotate(-0 75.679107 40.92683)">alternative: kept curve, energies x0.899 (entropy at 298.15K)</text>
     </g>
-    <g id="line2d_28">
+    <g id="line2d_31">
      <path d="M 56.079107 50.446557 
 L 63.079107 50.446557 
 L 70.079107 50.446557 
@@ -613,7 +651,7 @@ L 70.079107 50.446557
     <g id="text_22">
      <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.679107" y="52.896557" transform="rotate(-0 75.679107 52.896557)">alternative: force constants at 9K of Cowley et al. 1966 (model A)</text>
     </g>
-    <g id="line2d_29">
+    <g id="line2d_32">
      <g>
       <use xlink:href="#ma055ef0c8f" x="63.079107" y="62.416283" style="fill-opacity: 0; stroke: #1f77b4; stroke-linejoin: miter"/>
      </g>
@@ -621,29 +659,53 @@ L 70.079107 50.446557
     <g id="text_23">
      <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.679107" y="64.866283" transform="rotate(-0 75.679107 64.866283)">model of Sears and Shelley 1991 (9K VDOS)</text>
     </g>
-    <g id="LineCollection_2">
+    <g id="LineCollection_3">
      <path d="M 63.079107 77.88601 
 L 63.079107 70.88601 
 " style="fill: none; stroke: #000000; stroke-width: 1.5"/>
     </g>
-    <g id="line2d_30">
+    <g id="line2d_33">
      <g>
       <use xlink:href="#mfbbfc5c7e8" x="63.079107" y="77.88601" style="stroke: #000000"/>
      </g>
     </g>
-    <g id="line2d_31">
+    <g id="line2d_34">
      <g>
       <use xlink:href="#mfbbfc5c7e8" x="63.079107" y="70.88601" style="stroke: #000000"/>
      </g>
     </g>
-    <g id="line2d_32"/>
-    <g id="line2d_33">
+    <g id="line2d_35"/>
+    <g id="line2d_36">
      <g>
-      <use xlink:href="#ma9881296f6" x="63.079107" y="74.38601" style="fill-opacity: 0; stroke: #000000"/>
+      <use xlink:href="#m9c8f7e839d" x="63.079107" y="74.38601" style="stroke: #000000"/>
      </g>
     </g>
     <g id="text_24">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.679107" y="76.83601" transform="rotate(-0 75.679107 76.83601)">MEASURED: B=12(2)Aa^2, Butt et al. 1988</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.679107" y="76.83601" transform="rotate(-0 75.679107 76.83601)">MEASURED: B=13.2(0.3)Aa^2, Bednarz and Field 1982</text>
+    </g>
+    <g id="LineCollection_4">
+     <path d="M 63.079107 89.855737 
+L 63.079107 82.855737 
+" style="fill: none; stroke: #808080; stroke-width: 1.5"/>
+    </g>
+    <g id="line2d_37">
+     <g>
+      <use xlink:href="#mee3b34a42a" x="63.079107" y="89.855737" style="fill: #808080; stroke: #808080"/>
+     </g>
+    </g>
+    <g id="line2d_38">
+     <g>
+      <use xlink:href="#mee3b34a42a" x="63.079107" y="82.855737" style="fill: #808080; stroke: #808080"/>
+     </g>
+    </g>
+    <g id="line2d_39"/>
+    <g id="line2d_40">
+     <g>
+      <use xlink:href="#m17a0d1d41c" x="63.079107" y="86.355737" style="fill-opacity: 0; stroke: #808080"/>
+     </g>
+    </g>
+    <g id="text_25">
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.679107" y="88.805737" transform="rotate(-0 75.679107 88.805737)">B=12(2)Aa^2, Butt et al. 1988 (mean with an extinction-spoilt value)</text>
     </g>
    </g>
   </g>

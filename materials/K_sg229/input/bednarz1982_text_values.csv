@@ -1,0 +1,12 @@
+# Bednarz and Field, Acta Cryst. A38 (1982) 3, values stated in the text
+# (abstract, p. 3, and p. 9). B is the harmonic B = 8 pi^2 <u^2>/3 of the
+# mean alpha at 293K, the same as kT/alpha (0.1318 nm^2). The u_rms of the
+# abstract does not match it (it would give 0.145 nm^2): it is the mean of
+# the model 2 values of Tables 2 and 3, with the anharmonic term gamma.
+quantity,value,sd,unit,page,unsure
+gamma (average of two crystals),-45,5,eV nm^-4,3,0
+delta (average of two crystals),41,5,eV nm^-4,3,0
+alpha at 293 K (average),15.1,0.3,eV nm^-2,3,0
+u_rms at 293 K,0.0741,0.0012,nm,3,0
+B (harmonic),0.132,0.003,nm^2,9,0
+Debye temperature (X-ray),81,1,K,9,0

@@ -77,7 +77,10 @@ D sites, refined there with occupancies of 0.965 and 0.937, are taken as
 fully occupied. Single crystal X-ray diffraction of SrD2 (Sichla and Jacobs,
 Eur. J. Solid State Inorg. Chem. 33, 453 (1996)) gives the same cell within
 0.3% and Sr position, but H positions known only to about 0.06Aa, which lie
-0.11 and 0.17Aa from these.
+0.11 and 0.17Aa from these. At 2K the cell of SrH2 is 0.97% larger in
+volume than that of SrD2, with H positions within 0.016Aa of these (neutron
+powder diffraction, Ting et al., Phys. Chem. Chem. Phys. 12, 2083 (2010)),
+so the density here is likely about 1% too high for SrH2.
 
 This crystal structure is also compatible with structure obtained from:
 

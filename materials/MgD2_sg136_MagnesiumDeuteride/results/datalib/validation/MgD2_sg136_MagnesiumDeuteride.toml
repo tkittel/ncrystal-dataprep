@@ -1,13 +1,13 @@
 summary = """
-Magnesium deuteride (alpha-MgD2, rutile type, tetragonal), stable up to about 600K. The cell is the X-ray value of Zachariasen et al. (1963) for their sample Mg(D0.9H0.1)2, with D at x=0.306 from their neutron diffraction. A neutron study of MgD1.95 (Schimmel et al. 2005) gives a cell 1.2% larger in volume. The uij have the shapes of the PBEsol phonons of MgH2 in phonondb with the mass of D. The VDOS curves were calculated by D. Campi and M. Bernasconi (PBE, density functional perturbation theory).
+Magnesium deuteride (alpha-MgD2, rutile type, tetragonal), stable up to about 600K. The cell is the X-ray value of Zachariasen et al. (1963) for their sample Mg(D0.9H0.1)2, with D at x=0.306 from their neutron diffraction. Neutron cells of Bortz et al. (1999, 260K) and Kohlmann et al. (2008) lie within 0.3%, one of Schimmel et al. (2005) 1.2% higher. The uij have the shapes of the PBEsol phonons of MgH2 in phonondb with the mass of D. The VDOS curves were calculated by D. Campi and M. Bernasconi (PBE, density functional perturbation theory).
 
-No measured phonon spectrum, heat capacity, displacements or total cross section of MgD2 was found, so the file is not validated against measurements. The VDOS curves agree with those of phonondb (mean squared displacements at 293K within 8%).
+The only measured displacements, Biso from neutron powder diffraction on a two-phase sample at 260K (Bortz et al. 1999), give D 9% above the file (2% above the phonondb curves) and Mg about 25% below both. No measured phonon spectrum, heat capacity or total cross section of MgD2 was found.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of MgD2_sg136_MagnesiumDeuteride.ncmat: no measured data of MgD2 was
-# found, so the page compares its phonon spectra with those of a second
-# calculation.
+# Validation of MgD2_sg136_MagnesiumDeuteride.ncmat: the displacements of D and Mg
+# from neutron powder diffraction at 260 K, and the phonon spectra against
+# those of a second calculation.
 
 [[datafile]]
 file = "MgD2_sg136_MagnesiumDeuteride_phonondb.ncmat"
@@ -16,7 +16,31 @@ reason = "VDOS calculated with phonopy from the PBEsol phonon calculation of MgH
 extra = true
 
 [[plot]]
+kind = "msd"
+title = "displacements of D"
+cfg = [""]
+comment = "Biso of D from neutron powder diffraction at 260 K (Bortz et al. 1999, a sample of about equal parts of alpha- and gamma-MgD2): msd 0.0214(5) Aa^2. MgD2_sg136_MagnesiumDeuteride.ncmat gives 0.0195 Aa^2 (-9%), the phonondb variant 0.0210 Aa^2 (-2%). Zachariasen et al. 1963 refined only an overall B = 2.0(5) Aa^2, at a temperature not stated (not shown)."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "bortz1999_mgd2_d"
+element = "D"
+
+[[plot]]
+kind = "msd"
+title = "displacements of Mg"
+cfg = [""]
+comment = "Biso of Mg from neutron powder diffraction at 260 K (Bortz et al. 1999, a sample of about equal parts of alpha- and gamma-MgD2): msd 0.0071(6) Aa^2. MgD2_sg136_MagnesiumDeuteride.ncmat gives 0.0093 Aa^2 (+31%), the phonondb variant 0.0095 Aa^2 (+34%). Powder Biso are often low, and Mg lies below both curves."
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "bortz1999_mgd2_mg"
+element = "Mg"
+
+[[plot]]
 kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
-no_data_reason = "No measured phonon spectrum, heat capacity, displacements or total cross section of MgD2 was found. Zachariasen et al. 1963 refined only an overall isotropic temperature factor, B = 2.0(5) Aa^2, at a temperature not stated."
+no_data_reason = "No measured phonon spectrum of MgD2 was found."

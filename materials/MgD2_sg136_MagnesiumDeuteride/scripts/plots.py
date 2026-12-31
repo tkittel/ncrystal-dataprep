@@ -23,10 +23,10 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared,
-# Mg-D distances, and VDOS curves (of the file, and from phonondb, also per
-# principal axis of the displacements). Also the files for ncrystal-datalib:
-# the validation page (no measured data of MgD2 was found) with the phonondb
-# variant.
+# Mg-D distances, msd against the Biso of Bortz et al. 1999, and VDOS curves
+# (of the file, and from phonondb, also per principal axis of the
+# displacements). Also the files for ncrystal-datalib: the validation page
+# with the phonondb variant and the msd of Bortz et al. 1999.
 
 import json
 import math
@@ -35,7 +35,40 @@ import NCrystal as NC
 import numpy as np
 from produce import fn, fn_phonondb
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import compare, matutils, plots, review
+
+# M. Bortz et al., J. Alloys Compd. 287 (1999) L4, neutron powder
+# diffraction at 260 K on a sample of about equal parts of alpha- and
+# gamma-MgD2: Table 1 (p. L5), alpha-MgD2, a and c (Aa), x of D, Biso
+# (Aa^2) with errors, and Table 2 (p. L5), Mg-D (Aa), apical (x2) and
+# equatorial (x4), with errors.
+bortz_cell = ( 4.5010, 3.0100, 0.3040 )
+bortz_biso = { 'D' : ( 1.69, 0.04 ), 'Mg' : ( 0.56, 0.05 ) }
+bortz_mgd = ( ( 1.9351, 0.0009 ), ( 1.9549, 0.0006 ) )
+B2U = 1 / ( 8 * math.pi**2 )
+
+def bortz_msd():
+    # {element: (msd, error)} (Aa^2) at 260 K from the Biso of Bortz et al.
+    return { e : ( B2U * b, B2U * db ) for e, ( b, db ) in bortz_biso.items() }
+
+def dyn():
+    # (label, file) of the VDOS curves compared.
+    return ( ( compare.old( 'Campi and Bernasconi (PBE, DFPT)' ),
+               matutils.subdir( 'results' ) / fn ),
+             ( compare.candidate( 'phonondb (PBEsol, MgH2 with the mass of'
+                                  ' D)' ),
+               matutils.subdir( 'output' ) / fn_phonondb ) )
+
+def plot_msd():
+    b = bortz_msd()
+    review.plot_msd( dyn(), ( 'D', 'Mg' ), [ ( compare.measured(
+        'Bortz 1999, neutron powder, Biso' ), 260,
+        { e : v for e, ( v, _ ) in b.items() } ) ], tmax = 600 )
+    for lbl, f in dyn():
+        m = msd_at( f, 260 )
+        print( f'msd at 260K, {lbl}: ' + ', '.join(
+            f'{e} {m[e]:.4f} Aa^2 ({100 * ( m[e] / v - 1 ):+.0f}%,'
+            f' {( m[e] - v ) / dv:+.1f} sd)' for e, ( v, dv ) in b.items() ) )
 
 def mgd_distances( a, c, x ):
     # Rutile type, D at 4f (x,x,0): two apical and four equatorial Mg-D.
@@ -77,6 +110,9 @@ def plot_distances( plt ):
                  ( 'equatorial (x4)', 1.951, 0.001 ) ]
     fig, axs = plt.subplots( 1, 2, figsize = ( 6.4, 3.0 ),
                              layout = 'constrained', sharey = True )
+    print( 'Mg-D of the Bortz 1999 structure:', ' '.join(
+        f'{d:.4f}' for d in mgd_distances( *bortz_cell ) ), 'Aa (Table 2:',
+        ' '.join( f'{d:.4f}' for d, _ in bortz_mgd ) + ')' )
     for i, ( ax, ( name, dk, ek ) ) in enumerate( zip( axs, kohlmann,
                                                        strict = True ) ):
         ax.axhspan( dk - ek, dk + ek, color = 'C2', alpha = 0.3,
@@ -85,8 +121,12 @@ def plot_distances( plt ):
         for j, ( _, a, c, x ) in enumerate( entries ):
             ax.plot( [ j ], [ mgd_distances( a, c, x )[i] ], 'o',
                      color = f'C{j if j < 2 else 3}' )
-        ax.set_xticks( range( len( entries ) ), [ e[0] for e in entries ] )
-        ax.set_xlim( -0.5, len( entries ) - 0.5 )
+        db, eb = bortz_mgd[i]
+        ax.errorbar( [ len( entries ) ], [ db ], [ eb ], fmt = 'o',
+                     mfc = 'none', color = 'k', label = 'Bortz 1999 (260K)' )
+        ax.set_xticks( range( len( entries ) + 1 ),
+                       [ e[0] for e in entries ] + [ 'Bortz' ] )
+        ax.set_xlim( -0.5, len( entries ) + 0.5 )
         ax.set_title( f'Mg-D, {name}' )
     axs[0].set_ylabel( 'Distance [Aa]' )
     axs[0].legend( frameon = False, loc = 'upper right' )
@@ -176,14 +216,40 @@ def validation():
         f' displacements at 293 K of the two files are {parts[0]} and'
         f' {parts[1]}, the mean phonon energies {me[0]} and {me[1]}.' )
     no_data = (
-        'No measured phonon spectrum, heat capacity, displacements or total'
-        ' cross section of MgD2 was found. Zachariasen et al. 1963 refined'
-        ' only an overall isotropic temperature factor, B = 2.0(5) Aa^2, at'
-        ' a temperature not stated.' )
+        'No measured phonon spectrum of MgD2 was found.' )
+    b = bortz_msd()
+    m260, mpd260 = msd_at( f, 260 ), msd_at( fpd, 260 )
+    def msd_comment( el ):
+        v, dv = b[el]
+        return (
+            f'Biso of {el} from neutron powder diffraction at 260 K (Bortz et'
+            ' al. 1999, a sample of about equal parts of alpha- and'
+            f' gamma-MgD2): msd {v:.4f}({round( 1e4 * dv )}) Aa^2. {fn}'
+            f' gives {m260[el]:.4f} Aa^2 ({rel( m260[el], v )}), the phonondb'
+            f' variant {mpd260[el]:.4f} Aa^2 ({rel( mpd260[el], v )}).'
+            + ( ' Powder Biso are often low, and Mg lies below both'
+                ' curves.' if el == 'Mg' else '' )
+            + ( ' Zachariasen et al. 1963 refined only an overall B ='
+                ' 2.0(5) Aa^2, at a temperature not stated (not shown).'
+                if el == 'D' else '' ) )
+    plots_msd = ''.join( f'''\
+[[plot]]
+kind = "msd"
+title = "displacements of {el}"
+cfg = [""]
+comment = {q( msd_comment( el ) )}
+xmin = 5
+xmax = 600
+
+[[plot.data]]
+literature = "bortz1999_mgd2_{el.lower()}"
+element = "{el}"
+
+''' for el in ( 'D', 'Mg' ) )
     return f'''\
-# Validation of {fn}: no measured data of MgD2 was
-# found, so the page compares its phonon spectra with those of a second
-# calculation.
+# Validation of {fn}: the displacements of D and Mg
+# from neutron powder diffraction at 260 K, and the phonon spectra against
+# those of a second calculation.
 
 [[datafile]]
 file = "{fn_phonondb}"
@@ -191,7 +257,7 @@ label = "phonondb (PBEsol, MgH2 with the mass of D)"
 reason = {q( reason )}
 extra = true
 
-[[plot]]
+{plots_msd}[[plot]]
 kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
@@ -199,15 +265,31 @@ no_data_reason = {q( no_data )}
 '''
 
 def datalib():
-    # Files for ncrystal-datalib: the validation page and the data file with
-    # the phonon spectra of phonondb.
+    # Files for ncrystal-datalib: the validation page, the data file with
+    # the phonon spectra of phonondb and the msd of Bortz et al. 1999.
     compare.export_validation( fn, validation() )
     compare.export_datafile( fn_phonondb )
+    ref = { 'authors' : [ 'M.Bortz', 'B.Bertheville', 'G.Boettger',
+                          'K.Yvon' ], 'title' : 'Structure of the high'
+            ' pressure phase gamma-MgH2 by neutron powder diffraction',
+            'publication' : 'Journal of Alloys and Compounds 287 (1999)'
+            ' L4-L6', 'year' : 1999, 'doi' : '10.1016/S0925-8388(99)00028-6' }
+    for el, ( v, dv ) in bortz_msd().items():
+        compare.export_literature(
+            f'bortz1999_mgd2_{el.lower()}', ref, 'Mean squared displacement'
+            f' of {el} in alpha-MgD2 at 260 K, Biso/(8 pi^2) with the Biso of'
+            ' Table 1 of the publication, from neutron powder diffraction'
+            ' (D1A, 1.911 Aa) on a sample of about equal parts of alpha- and'
+            ' gamma-MgD2 with traces of MgO, Rietveld refinement of both'
+            ' phases.', 'msd', [ { 'temperatures_K' : [ 260.0 ],
+                                   'msd_AA2' : [ round( v, 5 ) ],
+                                   'msd_err_AA2' : [ round( dv, 5 ) ] } ] )
 
 def main():
     plt = plots.plt()
     plot_structures( plt )
     plot_distances( plt )
+    plot_msd()
     plot_vdos( plt )
     plot_vdos_axes( plt )
     datalib()

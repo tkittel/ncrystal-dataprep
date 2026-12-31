@@ -29,7 +29,8 @@
 # et al. 2009), the Materials Project entry mp-23714, its phonons in
 # phonondb and its force constants in the Materials Project. Also traces the
 # inelastic neutron scattering spectrum of SrH2 (TOSCA, 16K) of Fig. 3(b) of
-# Colognesi et al. 2007 from the open copy of the publication. NIST-JANAF has
+# Colognesi et al. 2007 from the open copy of the publication, and writes
+# tables of publications (transcribed as printed, in CSV files). NIST-JANAF has
 # no table of SrH2, and EXFOR no cross sections of SrH2 or SrD2 (see
 # README.md).
 
@@ -94,6 +95,44 @@ def colognesi( p ):
         'calibrated on its tick marks (scripts/fetch.py).\n'
         'Columns: E (meV), Sigma(Q,E) (arbitrary units, as on the axis)' ) )
 
+BRESE = ( '10.1016/0022-4596(90)90255-V',
+          "N. E. Brese, M. O'Keeffe and R. B. Von Dreele, J. Solid State"
+          ' Chem. 88 (1990) 571' )
+
+TABLES = {
+    'brese1990_tableII.csv' : ( *BRESE, '''\
+# Brese et al., J. Solid State Chem. 88 (1990) 571, Table II (p. 573):
+# positions (x, 1/4, z) and Uij (Aa^2, U12 = U23 = 0) of SrD2, Pnma, by
+# time-of-flight neutron powder diffraction (HIPD, LANSCE) of a mixture of
+# SrD2 and SrND at room temperature (no value stated), Rietveld refinement.
+# Same setting as COD 7200688. Sr U22 is printed 0.0033(7), 7 times smaller
+# than U11 and U33 with an error 7 times theirs, probably a misprint. Columns:
+# quantity, value and error per site, unsure (0: read without doubt).
+quantity,Sr,Sr_sd,D(1),D(1)_sd,D(2),D(2)_sd,unsure
+x,0.2438,0.0006,0.3570,0.0004,-0.0307,0.0006,0
+y,1/4,,1/4,,1/4,,0
+z,0.1108,0.0003,0.4281,0.0005,0.6825,0.0004,0
+U11,0.024,0.001,0.027,0.002,0.029,0.002,0
+U22,0.0033,0.0007,0.027,0.002,0.032,0.002,0
+U33,0.019,0.001,0.032,0.002,0.043,0.002,0
+U13,-0.004,0.001,-0.005,0.001,-0.019,0.002,0
+''' ),
+    'brese1990_cell.csv' : ( *BRESE, '''\
+# Brese et al., J. Solid State Chem. 88 (1990) 571, footnotes of Tables I
+# and II (p. 573): cells (Aa) of SrD2 and SrND at room temperature.
+phase,space_group,a (A),a_sd,b (A),b_sd,c (A),c_sd,unsure
+SrD2,Pnma,6.3706,0.0004,3.8717,0.0002,7.3021,0.0004,0
+SrND,Fm3m,5.4474,0.0001,,,,,0
+''' ),
+}
+
+def tables( p ):
+    # Tables of publications, transcribed as printed (see the headers).
+    for fn, ( doi, origin, text ) in TABLES.items():
+        p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
+               terms = 'publication-values',
+               note = 'values transcribed from the table' ).write_text( text )
+
 def main():
     p = fetch.Provenance()
     fetch.upstream_ncmat( p, 'SrH2_sg62_StrontiumHydride.ncmat' )
@@ -109,6 +148,7 @@ def main():
                                                  ' relaxed cell, compared' ) )
     fetch.mp_born( p, 23714 )
     colognesi( p )
+    tables( p )
     p.write()
 
 if __name__ == '__main__':
