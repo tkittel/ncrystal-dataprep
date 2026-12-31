@@ -1,0 +1,12 @@
+# Lowndes and Martin, Proc. R. Soc. Lond. A 308 (1969) 473, NaBr: static
+# dielectric constant eps0 (Table 2, p. 481, capacitance of single
+# crystals, accurate to better than 0.5%), transverse optic frequency
+# omega0 (cm^-1) from the transmission minimum of thin evaporated films
+# (Table 3, p. 482, uncertainty about 0.5%) and high frequency dielectric
+# constant eps_inf (Table 6, p. 483), at 2 K and 290 K. The eps_inf at 290 K
+# is from refractive indices of the literature (Landolt-Bornstein 1962),
+# that at 2 K (marked * in Table 6) derived from it with a correction for
+# thermal expansion.
+T_K,eps0,omega_TO_invcm,eps_inf
+2,5.78,146,2.64
+290,6.27,134,2.60

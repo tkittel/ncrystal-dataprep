@@ -108,6 +108,11 @@ the same entry is in the NIMS Materials Data Repository. The melting point
   (1998) 253, doi:10.1107/S0108767397017388: B of Na and Br from X-ray
   powder intensities at 295 K (abstract and Table 1), in
   `input/krishna1998.csv`.
+- R. P. Lowndes and D. H. Martin, Proc. R. Soc. Lond. A 308 (1969) 473,
+  doi:10.1098/rspa.1969.0021: eps0 (Table 2), TO frequency from infrared
+  transmission of thin films (Table 3) and eps_inf (Table 6) of NaBr at 2
+  and 290 K, in `input/lowndes1969_nabr.csv`. Their eps_inf at 290 K is
+  from refractive indices of the literature, that at 2 K derived from it.
 - K. Shen et al., Phys. Rev. Lett. 125 (2020) 085504: inelastic neutron
   scattering on NaBr from 10 to 300 K. Dispersion in figures only. Their
   Table I gives LO frequencies falling by about 5 to 8% from 10 to 300 K,
@@ -242,6 +247,26 @@ ultrasonic sound velocities (LA along (xi,0,0) by 6%), so both
 calculations exceed them: the shell model by +3 to +11%, phonondb by -5
 to +9%.
 
+Lowndes and Martin 1969 give the TO frequency at the zone centre (0.5%),
+and the LO frequency follows from their dielectric constants by the
+Lyddane-Sachs-Teller relation, omega_LO = omega_TO sqrt(eps0/eps_inf)
+(about 0.6%). Against the candidates (THz):
+
+| | 290 K | 2 K | shell model II | phonondb | Materials Project | file |
+| --- | --- | --- | --- | --- | --- | --- |
+| TO | 4.017 | 4.377 | 4.033 (+0.4%, -7.9%) | 4.150 (+3.3%, -5.2%) | 4.107 (+2.2%, -6.2%) | |
+| LO (Lyddane-Sachs-Teller) | 6.238 | 6.476 | 6.011 (-3.6%, -7.2%) | 6.137 (-1.6%, -5.2%) | 6.111 (-2.0%, -5.7%) | no LO-TO splitting, top 6.11 (-2.1%, -5.7%) |
+
+(Differences against 290 K, then 2 K.) At 290 K the infrared values agree
+with those Reid et al. extrapolate from their neutron data at 295 K (TO
+4.04(6), LO 6.22(12) THz). The TO frequency falls by 8.2% from 2 to 290
+K, consistent with the softening of the LO modes reported by Shen et al.
+The shell model II is closest in TO and 3.6% low in LO (it gives 6.01 THz,
+as in Table III of Reid et al.), phonondb 3.3% high in TO, 1.6% low in LO
+(its eps_inf, 2.95, is 13% above the 2.60 of Lowndes and Martin). The
+curves of the file reach 6.11 THz only because they lack the LO-TO
+splitting. The comparison confirms Table I and changes no conclusion.
+
 Total cross sections, with and without Bragg scattering, at 293 and 77 K:
 
 ![Total cross sections](results/plots/xs.svg)
@@ -267,8 +292,9 @@ the data file: plots of the heat capacity against Birch et al. 1979 below
 20 K, and with NIST-JANAF Br-027 up to 300 K, of the entropy up to
 1000 K, of the msd of Na and Br against the single crystal (COD 3500146)
 and powder (Geeta Krishna et al. 1998) X-ray values, of the phonon
-spectrum, and of the phonon dispersion (Table I of Reid et al. and the
-sound velocities of the elastic constants, against the branches of the
+spectrum, and of the phonon dispersion (Table I of Reid et al., the
+sound velocities of the elastic constants and the TO and LO frequencies
+of Lowndes and Martin 1969 at 2 and 290 K, against the branches of the
 shell model II, tied to the data file, of phonondb and, on request, of
 the Materials Project), with phonondb and the Materials Project as extra
 data files, and the summary of `results/summary.md` (written by
@@ -292,6 +318,8 @@ header update, and the paper of Gardner and Taylor 1964.
   463, https://doi.org/10.1071/PH790463
 - P. Geeta Krishna, K. G. Subhadra and D. B. Sirdeshmukh, Acta Cryst. A54
   (1998) 253, https://doi.org/10.1107/S0108767397017388
+- R. P. Lowndes and D. H. Martin, Proc. R. Soc. Lond. A 308 (1969) 473,
+  https://doi.org/10.1098/rspa.1969.0021
 - K. Shen et al., Phys. Rev. Lett. 125 (2020) 085504,
   https://doi.org/10.1103/PhysRevLett.125.085504
 - Y. Q. Cheng and A. J. Ramirez-Cuesta, J. Chem. Theory Comput. 16 (2020)

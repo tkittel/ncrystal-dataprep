@@ -14,21 +14,26 @@ and Skelton and Katz 1968 (300K) give:
   1.3% on average (NCrystal 4.4.6 against `results/`, 0.5-7 Aa, 293.15K). Not
   delivered while parked.
 - **The VDOS of the file is about 6% low in msd** at 293-300K (5-8%
-  below the three measurements), but its rise from 100 to 300K matches
+  below the three X-ray values, 7% below the neutron values of Merisalo
+  and Larsen 1977 at 295K, which confirm them), but its rise from 100 to
+  300K matches
   that of Nuss et al. within 1%: the gap is a nearly constant offset of
   0.0008 to 0.0010 Aa^2.
 - **Heat capacity** (NBS Monograph 21, less gamma T and Cp - Cv): the VDOS
   of the file is within 2% from 30 to 140K. Below, against Cetas et al.
   1969 (1 to 25K, 0.5%), it is 6 to 186% above (11% at 20K, 40% at 10K,
-  141% at 4K, Debye temperature at 0K 228K against 325.4(3.5)K), a fault
-  of the E^2 extension below 5.55 meV, stated in the header.
+  141% at 4K, Debye temperature at 0K 228K against 325.4(3.5)K, and 307K
+  from the elastic constants at 300K), a fault of the E^2 extension below
+  5.55 meV, stated in the header.
   Scaling the curve by 0.978 (to match the entropy of NIST-JANAF at 298K)
   puts its heat capacity 1 to 5% above the measured one at 30 to 100K and
   its msd rise 4% above the measured one: not proposed (section "Heat
   capacity").
 - Our DFPT (unstable, see below) gives U33 1.75-2 times the measured
   value, and U11 14-25% too small, and its dispersion is 19% rms off the
-  phonons measured at 80K by Almqvist and Stedman 1971: not proposed. Its curves and uij are in
+  phonons measured at 80K by Almqvist and Stedman 1971 and 17% off those
+  at room temperature of McDonald et al. 1969 (sound waves along c twice
+  too fast): not proposed. Its curves and uij are in
   `output/Zn_sg194.ncmat`, for comparison.
 - The cell of the file (Wyckoff 1963) is within 0.05% of the 300K cell
   of Nuss et al. (a as measured at 343K, c at 303K): kept.
@@ -79,6 +84,29 @@ and Skelton and Katz 1968 (300K) give:
   THz), cell at 80K a = 2.6596, c = 4.8784 Aa. No force constant model
   published (a central-force fit is mentioned, p. 785). Transcribed into
   `scripts/fetch.py`, rows checked against the pages.
+- D. L. McDonald, M. M. Elcombe and A. W. Pryor, J. Phys. C 2 (1969)
+  1857, https://doi.org/10.1088/0022-3719/2/10/320: phonon frequencies of
+  zinc by inelastic neutron scattering (triple axis at HIFAR, single
+  crystal), temperature not stated (room temperature implied), along
+  Delta, Sigma and T, T' (Table 1, pp. 1860-1861, 238 values, with those
+  of Borgonovi et al. 1963 and Iyengar et al. 1965 printed beside them),
+  and in Table 3 (p. 1864) the elastic constants at 300K of Alers and
+  Neighbours 1958 (C11 16.4, C33 6.35, C44 3.88, C12 3.64, C13 5.30 x1e11
+  dyn/cm2). Both transcribed into `scripts/fetch.py`, rows checked
+  against the pages. Their 17 parameter force constant fit (Table 2) is
+  not used: its parameters are defined in De Wames et al. 1965 (not
+  held), and it gives wrong elastic constants (C12 7.99, C33 4.20, Table
+  3), so its acoustic slopes, and the low energy part of a VDOS from it,
+  would be wrong.
+- M. Merisalo and F. K. Larsen, Acta Cryst. A33 (1977) 351,
+  https://doi.org/10.1107/S0567739477000965: U11, U33 at 295K from
+  neutron diffraction on a single crystal, corrected for extinction and
+  thermal diffuse scattering, harmonic refinement and two anharmonic
+  models (Table 3, p. 354, in `input/merisalo1977_table3.csv`). The text
+  (p. 353) calls the harmonic values parallel and perpendicular to the
+  hexagonal axis in reversed order (Table 3 and p. 354 have U11 in the
+  basal plane the smaller), and gives their esd as (2) and (3) against
+  (3) and (5) in Table 3.
 - H. M. Ledbetter, "Elastic properties of zinc: a compilation and a
   review", J. Phys. Chem. Ref. Data 6 (1977) 1181,
   https://doi.org/10.1063/1.555564: bulk modulus of polycrystals 0.60(3)e11
@@ -96,8 +124,9 @@ between the 300K values of Nuss et al. (a=2.6636, c=4.9457 Aa) and their
 It is kept.
 
 Zn is strongly anisotropic: measured U33/U11 is 1.6 at 40K and 2.4-2.6
-from 240 to 500K (Skelton: 2.31 at 300K, neutron values of Merisalo and
-Larsen quoted by Nuss et al.: 2.25-2.55 at 295K). `results/Zn_sg194.ncmat`
+from 240 to 500K (Skelton: 2.31 at 300K, Merisalo and Larsen 1977,
+neutrons: 2.55 harmonic, 2.30 and 2.25 anharmonic at 295K).
+`results/Zn_sg194.ncmat`
 has the
 shape of Nuss et al. at 300K (first series, U12=U11/2, U13=U23=0, as for
 site 2c). NCrystal scales it to the msd of the VDOS.
@@ -113,11 +142,29 @@ msd (2U11+U33)/3 of the VDOS of the file against the measurements:
 | 40 | 0.0047 (Nuss) | -31% | -38% |
 | 100 | 0.0066 (Nuss) | -15% | -18% |
 | 200 | 0.0112 (Nuss) | -7% | -10% |
+| 295 | 0.0162 (Merisalo, neutrons, all three models) | -7% | -10% |
 | 300 | 0.0163, 0.0167 (Nuss), 0.0161 (Skelton) | -6, -8, -5% | -9, -11, -8% |
 | 400 | 0.0230 (Nuss) | -12% | -15% |
 | 500 | 0.0299 (Nuss) | -15% | -18% |
 
-Near room temperature the file is 5-8% low. At 40-100K the
+Near room temperature the file is 5-8% low. The neutron values of
+Merisalo and Larsen 1977 at 295K, by another method (no X-ray form
+factors, corrected for thermal diffuse scattering), confirm the X-ray
+values (files at 295K):
+
+| Merisalo and Larsen | U11 | U33 [Aa^2] | msd | file | scaled x0.978 | own DFPT |
+| --- | --- | --- | --- | --- | --- | --- |
+| harmonic | 0.0107(3) | 0.0273(5) | 0.01623 | -7.1% (U11 -5%, U33 -9%) | -3.0% (-1%, -5%) | +28.6% (-24%, +70%) |
+| anharmonic 1 | 0.0113(3) | 0.0260(5) | 0.01620 | -7.0% (-10%, -4%) | -2.8% (-6%, 0%) | +28.9% (-28%, +78%) |
+| anharmonic 2 | 0.0114(3) | 0.0257(5) | 0.01617 | -6.8% (-11%, -3%) | -2.6% (-7%, +1%) | +29.2% (-29%, +80%) |
+
+The mean msd is the same in the three models (0.0162 Aa^2, within
+0.0005 Aa^2 of the X-ray values at 300K: 0.0161 of Skelton and Katz,
+0.0163 and 0.0167 of Nuss et al.), so the file is 7% low and the scaled
+curve 3% low, about three and one times the uncertainty of the mean
+(0.0004 Aa^2 from the esd of U11 and U33). The shape of the file
+(U33/U11 2.45 of Nuss et al.) lies between the harmonic (2.55) and
+anharmonic (2.25 to 2.30) refinements. At 40-100K the
 measurements are well above both the file and the model of Sears and
 Shelley (from measured dispersion), so the low-temperature values of
 Nuss et al. probably carry an offset (their fits give U11=0.0030 and
@@ -266,7 +313,65 @@ the lowest measured S and R branches lie at 1.9 to 2.5 THz. Part of the softness
 cell: the DFPT uses the cell of Wyckoff (near 300K), c 1.4% longer than at
 80K. The measured dispersion confirms that the DFPT is not usable. No
 force constant model fitted to these data is published, and `ncdataprep.bvk`
-has no hcp lattices, so no candidate VDOS is built from them. The lowest
+has no hcp lattices, so no candidate VDOS is built from them.
+
+Against the phonons of McDonald et al. 1969 (room temperature, with
+those of Borgonovi et al. and Iyengar et al. printed beside them, grey in
+the plot), (DFPT - measured)/measured, nearest mode, branch names as
+printed:
+
+| branch | points | rms | mean |
+| --- | --- | --- | --- |
+| Delta1(LA) | 22 | 31.6% | +9.2% |
+| Delta2(LO) | 13 | 19.6% | -8.5% |
+| Delta5(TA) | 8 | 42.8% | +26.4% |
+| Delta6(TO) | 12 | 9.1% | -0.2% |
+| Sigma1(LA) | 15 | 2.8% | -0.3% |
+| Sigma1(LO) | 17 | 4.8% | -3.8% |
+| Sigma3(TA_perp) | 28 | 21.8% | -11.2% |
+| Sigma3(TO_perp) | 16 | 12.6% | -8.3% |
+| Sigma4(TA_par) | 15 | 2.3% | -0.7% |
+| Sigma4(TO_par) | 22 | 6.2% | -4.6% |
+| T1(TA_par),T1'(A) | 13 | 4.9% | -1.7% |
+| T1(LO),T1'(O) | 10 | 3.2% | -1.6% |
+| T2(TO_perp),T2' | 12 | 13.1% | -11.3% |
+| T3(TA_perp),T3' | 10 | 14.3% | -9.1% |
+| T4(LA),T4'(A) | 14 | 4.2% | -2.8% |
+| T4(TO_par),T4'(O) | 11 | 4.3% | -3.5% |
+| all | 238 | 16.5% | -2.8% |
+
+The same picture as at 80K: the modes polarised in the basal plane are
+within a few per cent, those polarised along c (Sigma3, T2, T3) 8 to 11%
+too low, and along Delta the acoustic branches far too high. The two
+measurements agree: at the 192 points where Almqvist and Stedman list the
+same branch at the same q, their frequencies at 80K are above those of
+McDonald et al. by 1.5% (median, mean 1.1%, rms 5.2%, Delta 1.6%, Sigma
+1.4%, T 1.4%), the softening expected from 80K to room temperature (the
+entropy implies 2.7% from 100 to 298K for the file, section Heat
+capacity). One pair (Delta1(LA) at q/qmax 0.2 of Borgonovi et al., not
+in Table 1 of Almqvist and Stedman) is left out.
+
+Sound velocities from the elastic constants at 300K (Alers and
+Neighbours 1958, as quoted by McDonald et al., density 7138 kg/m3 of the
+cell of the file) against own DFPT (wave vectors of 0.01 of the
+reciprocal cell vectors):
+
+| direction | mode (elastic constant) | elastic constants [m/s] | own DFPT |
+| --- | --- | --- | --- |
+| Gamma-M | TA polarised along c (C44) | 2332 | 1468 (-37%) |
+| Gamma-M | TA in plane ((C11-C12)/2) | 2990 | 2722 (-9%) |
+| Gamma-M | LA (C11) | 4793 | 4326 (-10%) |
+| Gamma-A | TA (C44) | 2332 | 5075 (+118%) |
+| Gamma-A | LA (C33) | 2983 | 7817 (+162%) |
+
+These elastic constants give a Debye temperature at 0K of 306.7K (1/v^3
+averaged over 4000 directions), a lower bound, as the elastic constants
+stiffen on cooling (328K from those at 0K, Ledbetter 1977, and 325.4(3.5)K
+from the heat capacity of Cetas et al.). The VDOS of the file gives 228K
+(the scaled curve 223K): its E^2 extension below 5.55 meV is too soft
+(section Heat capacity), which the X-ray and neutron msd near room
+temperature do not show, as that part holds 23% of the msd at 293K. The
+DFPT gives 139K, from its soft TA mode along Gamma-M. The lowest
 measured frequencies, 0.59 THz (T3 at qx=0.1) and 0.74 THz (Delta6 at
 qz=0.3), lie well below 5.55 meV (1.34 THz), where the curve of the file
 starts.
@@ -313,12 +418,18 @@ rerunning DFPT.
   runs of this size.
 - Measured data to judge further candidate curves: the U11, U33, heat
   capacities and entropies (msd.svg, thermo.svg), and the phonon dispersion
-  at 80K of Almqvist and Stedman 1971 (dispersion.svg, compared with own
-  DFPT only, as the curve of the file has no dispersion). A Born-von Karman
-  fit to that table would give a candidate with the measured low energy
-  part, but needs an hcp model in `ncdataprep.bvk`.
-- Neutron U11, U33 (Merisalo and Larsen, not read) would check
-  the X-ray values, in particular the low-temperature offset.
+  at 80K of Almqvist and Stedman 1971 and at room temperature of
+  McDonald et al. 1969 (dispersion.svg, compared with own DFPT only, as
+  the curve of the file has no dispersion), and the elastic constants at
+  300K (sound velocities, Debye temperature). A Born-von Karman fit to
+  these tables, constrained by the elastic constants, would give a
+  candidate with the measured low energy part, but needs an hcp model in
+  `ncdataprep.bvk`. The fit of McDonald et al. does not reproduce the
+  elastic constants and is not usable as it stands.
+- The neutron U11, U33 of Merisalo and Larsen 1977 confirm the X-ray
+  values at 295K (file 7% low in msd). The low temperature offset of the
+  values of Nuss et al. remains unchecked: no measured displacements
+  below room temperature other than theirs are held.
 - Not reviewed yet: the header otherwise (title, phase range, the
   Landolt-Boernstein reference), EXFOR comparison in detail.
 
@@ -346,3 +457,7 @@ against EXFOR data:
   https://doi.org/10.1103/PhysRev.182.679
 - L. Almqvist, R. Stedman, J. Phys. F 1, 785 (1971),
   https://doi.org/10.1088/0305-4608/1/6/312
+- D. L. McDonald, M. M. Elcombe, A. W. Pryor, J. Phys. C 2, 1857 (1969),
+  https://doi.org/10.1088/0022-3719/2/10/320
+- M. Merisalo, F. K. Larsen, Acta Cryst. A33, 351 (1977),
+  https://doi.org/10.1107/S0567739477000965

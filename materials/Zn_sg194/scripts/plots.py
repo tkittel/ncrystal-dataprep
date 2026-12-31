@@ -24,13 +24,16 @@
 
 # Plots for the README: VDOS curves (old file, the same scaled by 0.978, own
 # DFPT, also per principal axis of the displacements), msd, U11 and U33
-# against the measured values of Nuss et al. 2010 and Skelton and Katz 1968
-# (and the model of Sears and Shelley 1991), heat capacity and entropy
-# against NBS Monograph 21, Cetas et al. 1969 and NIST-JANAF (less the
-# electronic part and Cp - Cv), the dispersion of own DFPT against Almqvist
-# and Stedman 1971, and total cross sections against EXFOR data. Also the
-# cell against that measured by Nuss et al.
+# against the measured values of Nuss et al. 2010, Skelton and Katz 1968
+# and Merisalo and Larsen 1977 (and the model of Sears and Shelley 1991),
+# heat capacity and entropy against NBS Monograph 21, Cetas et al. 1969 and
+# NIST-JANAF (less the electronic part and Cp - Cv), the dispersion of own
+# DFPT against Almqvist and Stedman 1971 (80 K) and McDonald et al. 1969
+# (room temperature), sound velocities and Debye temperatures against the
+# elastic constants at 300 K, and total cross sections against EXFOR data.
+# Also the cell against that measured by Nuss et al.
 
+import csv
 import json
 import subprocess
 import tarfile
@@ -97,6 +100,22 @@ nuss = ( ( ( 40, 265.90, 486.32, 39, 63 ), ( 50, 265.87, 486.66, 40, 68 ),
            ( 500, 267.02, 500.20, 197, 504 ) ) )
 # Skelton and Katz 1968 (p. 803): U11, U33 (Aa^2) at 300K.
 skelton = ( 300, 0.0112, 0.0259 )
+# M. Merisalo and F. K. Larsen, Acta Cryst. A33 (1977) 351, Table 3
+# (input/merisalo1977_table3.csv): U11, U33 (Aa^2) at 295 K from neutron
+# diffraction on a single crystal, harmonic and two anharmonic models.
+MERISALO = 'Merisalo and Larsen 1977'
+
+def merisalo():
+    # {model: ((U11, esd), (U33, esd))} in Aa^2, at 295 K.
+    f = matutils.subdir( 'input' ) / 'merisalo1977_table3.csv'
+    out = {}
+    for r in f.read_text().splitlines()[1:]:
+        if r.startswith( ( '#', 'model' ) ) or not r:
+            continue
+        m, x, z = r.split( ',' )
+        out[m] = tuple( ( float( v.split( '(' )[0] ), int(
+            v.split( '(' )[1].rstrip( ')' ) ) * 1e-4 ) for v in ( x, z ) )
+    return out
 # Sears and Shelley 1991, Table 1, Zn: M, nu_m (THz), T_m (K), alpha, f_-2,
 # f_-1, f_2 of their model of the Debye-Waller factor (eqs. 14, 15).
 sears = ( 65.39, 6.29, 302, 4.060, 5.991, 2.147, 0.381 )
@@ -167,6 +186,15 @@ def plot_msd( plt ):
                  mfc = 'none', label = compare.measured(
                      'Skelton 1968, X-ray, 300K' ) )
     axs[1].plot( [ t, t ], [ u11, u33 ], 'kd', ms = 5, mfc = 'none' )
+    for k, ( m, ( ( x, ex ), ( z, ez ) ) ) in enumerate(
+            merisalo().items() ):
+        t = 295 + 6 * ( k - 1 )
+        axs[0].errorbar( [ t ], [ ( 2 * x + z ) / 3 ], [ ( 2 * ex + ez ) / 3 ],
+                         fmt = 'k^', ms = 4, mfc = 'k' if k == 0 else 'none',
+                         lw = 0.6, label = compare.measured(
+                             f'Merisalo 1977, neutrons, 295K, {m}' ) )
+        axs[1].errorbar( [ t, t ], [ x, z ], [ ex, ez ], fmt = 'k^', ms = 4,
+                         mfc = 'k' if k == 0 else 'none', lw = 0.6 )
     axs[0].set_ylabel( 'msd [Aa^2]' )
     axs[1].set_ylabel( 'U11 (lower), U33 (upper) [Aa^2]' )
     for ax, top in zip( axs, ( 0.04, 0.06 ), strict = True ):
@@ -183,6 +211,8 @@ def print_msd():
              for ser in nuss for t, _, _, u11, u33 in ser
              if t in ( 40, 100, 200, 300, 400, 500 ) ]
     rows.append( ( 'Skelton 1968', *skelton ) )
+    rows += [ ( f'{MERISALO} ({m})', 295, x, z )
+              for m, ( ( x, _ ), ( z, _ ) ) in merisalo().items() ]
     for src, t, u11, u33 in rows:
         m = ( 2 * u11 + u33 ) / 3
         txt = ', '.join(
@@ -493,6 +523,132 @@ def almqvist():
         out.append( ( ax, q, br, p, float( nu ), float( err ) ) )
     return out
 
+# D. L. McDonald, M. M. Elcombe and A. W. Pryor, J. Phys. C 2 (1969) 1857,
+# Table 1 (input/mcdonald1969_table1.csv): phonon frequencies at room
+# temperature (not stated), their own (source a) and those of Borgonovi et
+# al. 1963 (b) and Iyengar et al. 1965 (c), along Delta (q/qmax 1 at A),
+# Sigma (1 at M) and T, T' (Gamma-K-M, K at 0.667, M at 1).
+MCDONALD = 'McDonald et al. 1969'
+
+def mcdonald():
+    # Rows (axis, q/qmax, branch, source, nu, sigma or None in THz) of Table
+    # 1, with q as a point of the reciprocal cell.
+    f = matutils.subdir( 'input' ) / 'mcdonald1969_table1.csv'
+    out = []
+    for r in csv.DictReader( line for line in f.read_text().splitlines()
+                             if not line.startswith( '#' ) ):
+        q, br = float( r['q_qmax'] ), r['branch']
+        ax = { 'D' : 'Delta', 'S' : 'Sigma' }.get( br[0], 'T' )
+        p = q * { 'Delta' : A_RED, 'Sigma' : M_RED, 'T' : 1.5 * K_RED }[ax]
+        out.append( ( ax, q, br, r['source'], p, float( r['nu_THz'] ),
+                      float( r['sigma_THz'] ) if r['sigma_THz'] else None ) )
+    return out
+
+def print_mcdonald():
+    # Own DFPT and Almqvist and Stedman (80 K, the nearest measured
+    # frequency at the same q) against McDonald et al., per axis and branch
+    # as printed, (calculated or 80 K - room temperature)/room temperature.
+    # Pairs with Almqvist and Stedman more than 25% apart are left out
+    # (and counted): there the branch is not in their table at that q.
+    rows = mcdonald()
+    nu = dfpt_frequencies( [ r[4] for r in rows ] )
+    al = almqvist()
+    res, low, out = {}, {}, []
+    for ( ax, q, br, src, p, f, _ ), n in zip( rows, nu, strict = True ):
+        res.setdefault( br, [] ).append(
+            ( n[np.argmin( np.abs( n - f ) )] - f ) / f )
+        same = [ a[4] for a in al if np.allclose( a[3], p ) ]
+        if same:
+            g = min( same, key = lambda x, f = f: abs( x - f ) )
+            if abs( g / f - 1 ) < 0.25:
+                low.setdefault( ax, [] ).append( ( g - f ) / f )
+            else:
+                out.append( f'{br} {q:g} ({src})' )
+    print( f'left out of the comparison with {ALMQVIST}: ' + ', '.join(
+        out ) )
+    print( f'Own DFPT against {MCDONALD} (all sources):' )
+    print( '| branch | points | rms | mean |' )
+    for b, v in [ *res.items(), ( 'all', np.concatenate(
+            list( res.values() ) ) ) ]:
+        x = np.array( v )
+        print( f'| {b} | {len( x )} | {100 * np.sqrt( ( x**2 ).mean() ):.1f}%'
+               f' | {spct( x.mean() )} |' )
+    for ax, v in [ *low.items(), ( 'all', np.concatenate(
+            list( low.values() ) ) ) ]:
+        x = np.array( v )
+        print( f'{ALMQVIST} (80 K) against {MCDONALD}, {ax}: {len( x )}'
+               f' points at the same q, mean {spct( x.mean() )}, median'
+               f' {spct( np.median( x ) )}, rms'
+               f' {100 * np.sqrt( ( x**2 ).mean() ):.1f}%' )
+
+def elastic():
+    # Elastic constants (Pa) at 300 K of Alers and Neighbours 1958, as
+    # quoted in Table 3 of McDonald et al. 1969 (1e11 dyn/cm^2 = 1e10 Pa),
+    # and the density (kg/m^3) of the cell of the file.
+    f = matutils.subdir( 'input' ) / 'mcdonald1969_table3.csv'
+    C = { r['elastic_constant'] : 1e10 * float( r['value_1e11_dyn_per_cm2'] )
+          for r in csv.DictReader( line for line in f.read_text().splitlines()
+                                   if not line.startswith( '#' ) ) }
+    a, c = produce.cell['a'], produce.cell['c']
+    vol = np.sqrt( 3 ) / 2 * a**2 * c
+    return C, 2 * MASS * 1.66053906660e-27 / ( vol * 1e-30 ), vol / 2
+
+def christoffel( C, rho, n ):
+    # Acoustic velocities (m/s) of a hexagonal crystal along unit vectors n
+    # (cartesian, z along c), sorted.
+    M = np.zeros( ( 6, 6 ) )
+    M[0, 0] = M[1, 1] = C['C11']
+    M[2, 2] = C['C33']
+    M[0, 1] = M[1, 0] = C['C12']
+    M[0, 2] = M[2, 0] = M[1, 2] = M[2, 1] = C['C13']
+    M[3, 3] = M[4, 4] = C['C44']
+    M[5, 5] = ( C['C11'] - C['C12'] ) / 2
+    v = { ( 0, 0 ) : 0, ( 1, 1 ) : 1, ( 2, 2 ) : 2, ( 1, 2 ) : 3, ( 2, 1 ) : 3,
+          ( 0, 2 ) : 4, ( 2, 0 ) : 4, ( 0, 1 ) : 5, ( 1, 0 ) : 5 }
+    T = np.zeros( ( 3, 3, 3, 3 ) )
+    for i in range( 3 ):
+        for j in range( 3 ):
+            for k in range( 3 ):
+                for m in range( 3 ):
+                    T[i, j, k, m] = M[v[i, j], v[k, m]]
+    G = np.einsum( 'ijkl,nj,nl->nik', T, n, n ) / rho
+    return np.sqrt( np.linalg.eigvalsh( G ) )
+
+def print_elastic():
+    # Sound velocities along [100] (Gamma-M) and [001] (Gamma-A) of the
+    # elastic constants at 300 K and of own DFPT (wave vectors of 0.01 of
+    # the reciprocal cell vectors), the Debye temperature at 0 K of these
+    # elastic constants (1/v^3 averaged over 4000 directions) against that
+    # of the VDOS of the file.
+    C, rho, vat = elastic()
+    i = np.arange( 4000 ) + 0.5
+    z = 1 - 2 * i / 4000
+    ph = np.pi * ( 1 + 5**0.5 ) * i
+    n = np.c_[ np.sqrt( 1 - z**2 ) * np.cos( ph ),
+               np.sqrt( 1 - z**2 ) * np.sin( ph ), z ]
+    v = christoffel( C, rho, n )
+    vm = ( 3 / ( 1 / v**3 ).sum( axis = 1 ).mean() )**( 1 / 3 )
+    th = 6.62607015e-34 / 1.380649e-23 * ( 3 / ( 4 * np.pi * vat * 1e-30 )
+                                          )**( 1 / 3 ) * vm
+    a, c = produce.cell['a'], produce.cell['c']
+    meas = { 'Gamma-M' : christoffel( C, rho, np.array( [ [ 1.0, 0, 0 ] ] )
+                                      )[0],
+             'Gamma-A' : christoffel( C, rho, np.array( [ [ 0, 0, 1.0 ] ] )
+                                      )[0] }
+    nu = dfpt_frequencies( [ [ 0.01, 0, 0 ], [ 0, 0, 0.01 ] ] )
+    qlen = { 'Gamma-M' : 0.01 * 2 / ( np.sqrt( 3 ) * a ), 'Gamma-A' : 0.01 / c }
+    for k, ( d, vv ) in enumerate( meas.items() ):
+        vd = np.sort( nu[k] )[:3] * 1e12 / ( qlen[d] * 1e10 )
+        print( f'{d}: sound velocities of the elastic constants at 300 K '
+               + ', '.join( f'{x:.0f}' for x in vv ) + ' m/s, own DFPT '
+               + ', '.join( f'{x:.0f} ({100 * ( x / y - 1 ):+.0f}%)'
+                            for x, y in zip( vd, vv, strict = True ) ) )
+    E, g = compare.full_vdos( matutils.subdir( 'results' ) / fn )
+    print( f'Debye temperature at 0 K of the elastic constants at 300 K'
+           f' (density {rho:.0f} kg/m^3): {th:.1f} K; VDOS of the file'
+           f' {compare.theta0( E, g ):.1f} K, scaled'
+           f' {SCALE * compare.theta0( E, g ):.1f} K' )
+
 def dfpt_frequencies( qpoints ):
     # Frequencies (THz, 6 per point, imaginary ones negative) of own DFPT at
     # points of the reciprocal cell: force constants from the dynamical
@@ -566,10 +722,27 @@ def plot_dispersion( plt ):
     axs[-1].set_xticks( [ 0, 1 ], [ legs[-1][0], legs[-1][2] ] )
     axs[0].set_ylabel( 'Frequency [THz]' )
     axs[0].set_ylim( -1.5, 7 )
+    mc = mcdonald()
+    for ax, ( _, _, _, _, ( axis, q0, q1, br ) ) in zip( axs, legs,
+                                                        strict = True ):
+        for a, q, _, _, _, f, e in mc:
+            if br in ( 'S', 'R' ) or { 'qx' : 'T', 'qy' : 'Sigma',
+                                       'qz' : 'Delta' }[axis] != a:
+                continue
+            x = 1.5 * q if a == 'T' else q
+            lo, hi = sorted( ( q0, q1 ) )
+            if lo <= x <= hi:
+                ax.errorbar( [ ( x - q0 ) / ( q1 - q0 ) ], [ f ],
+                             [ e or 0 ], fmt = 's', ms = 2.2, color = '0.5',
+                             mfc = 'none', lw = 0.5 )
     axs[0].plot( [], [], color = 'C3', label = ALT1 )
     axs[0].errorbar( [], [], [], fmt = 'o', ms = 2.5, mfc = 'none',
                      color = 'k', label = compare.measured(
                          f'{ALMQVIST}, Table 1 (80 K)' ) )
+    axs[0].errorbar( [], [], [], fmt = 's', ms = 2.2, mfc = 'none',
+                     color = '0.5', label = compare.measured(
+                         f'{MCDONALD}, Table 1 (room temperature, with'
+                         ' Borgonovi et al. and Iyengar et al.)' ) )
     fig.legend( loc = 'outside lower center', ncols = 1, frameon = False,
                 fontsize = 7 )
     plots.save( fig, 'dispersion.svg' )
@@ -641,6 +814,8 @@ def main():
     print_thermo( numbers() )
     print_cetas()
     print_dispersion()
+    print_mcdonald()
+    print_elastic()
     plot_dispersion( plt )
     print_extension()
     plot_xs( plt )

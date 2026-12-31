@@ -78,6 +78,9 @@ longer exists.
   https://mdr.nims.go.jp/datasets/adb93835-7a78-4d2b-9817-ed2efcc0bbb4
 - NIST-JANAF table F-021 (LiF, crystal), Cp per mol of LiF.
 - J. Thewlis 1955: cells of natural LiF, 7LiF and 6LiF (p. 37-38).
+- R. P. Lowndes and D. H. Martin 1969, Tables 2, 3 and 6: eps0, TO
+  frequency (infrared transmission of thin films) and eps_inf of LiF at 2
+  and 290 K (`input/lowndes1969_lif.csv`).
 - G. Dolling et al. 1968: measured frequencies at the symmetry points
   (Table I), shell model parameters (Table III) and model frequencies
   (Table IV, to check the recalculation).
@@ -165,6 +168,29 @@ missing in the file: its Li curve ends at 76.5 meV with a peak at 69 meV.
 This carries little weight: the mean energies of the three curves agree
 within 2%, and the msd of the shell model lies between those of the file
 and phonondb (Li 1% and F 8% below the file, phonondb 5% and 12%).
+
+Lowndes and Martin 1969 measured the TO frequency by infrared
+transmission of thin films of natural LiF (0.5%), and eps0 and eps_inf
+(Tables 2, 3 and 6). The LO frequency follows from the
+Lyddane-Sachs-Teller relation, omega_LO = omega_TO sqrt(eps0/eps_inf)
+(about 0.6%). Against the shell model and phonondb with the masses of
+natural Li and F (THz):
+
+| | 290 K | 2 K | shell model | phonondb | file |
+| --- | --- | --- | --- | --- | --- |
+| TO | 9.144 | 9.533 | 9.234 (+1.0%, -3.1%) | 9.635 (+5.4%, +1.1%) | no force constants |
+| LO (Lyddane-Sachs-Teller) | 19.745 | 20.007 | 19.665 (-0.4%, -1.7%) | 19.446 (-1.5%, -2.8%) | no LO-TO splitting, top 18.50 (-6.3%, -7.5%) |
+
+(Differences against 290 K, then 2 K.) At room temperature the infrared
+values agree with the neutron ones of Dolling et al. (TO 9.15(12), LO
+19.70(25) THz at 298 K). The TO frequency falls by 4.1% from 2 to 290 K.
+The shell model, fitted at 298 K, matches the 290 K values within 1%.
+phonondb is 5.4% high in TO at 290 K but within 1.1% of the 2 K value, as
+expected of a static lattice calculation, and its eps_inf (2.09) is 8%
+above the measured 1.93, which lowers its LO. The curves of the file end
+6.3% below the LO frequency. This confirms the comparison with Dolling et
+al. and changes no conclusion: one mode at the zone centre carries little
+weight in the msd and the thermal data.
 
 Measured displacements: Howard and Khadake 1974 (X-ray, Mo Ka, 285
 reflections up to theta = 40 deg, on a sphere of radius 0.14 mm cut from a
@@ -254,7 +280,8 @@ derived from the transmissions of the thin sample of Havens and Rainwater
 sections per Li in EXFOR, with F taken out, are not used), of the msd of
 Li and of F against the B of Howard and Khadake 1974 and those
 recommended by Butt et al. 1993, of the phonon
-dispersion (Table I of Dolling et al. against the branches of the shell
+dispersion (Table I of Dolling et al., and the TO and LO frequencies of
+Lowndes and Martin 1969 at 2 and 290 K, against the branches of the shell
 model and of phonondb, both with the mass of 7Li), and of the phonon
 spectra, with the two variants as extra data files, and the summary of
 `results/summary.md`.
@@ -287,6 +314,8 @@ spectra, with the two variants as extra data files, and the summary of
 - G. Dolling, H. G. Smith, R. M. Nicklow, P. R. Vijayaraghavan and M. K.
   Wilkinson, Phys. Rev. 168, 970 (1968),
   https://doi.org/10.1103/PhysRev.168.970
+- R. P. Lowndes and D. H. Martin, Proc. R. Soc. Lond. A 308, 473 (1969),
+  https://doi.org/10.1098/rspa.1969.0021
 - C. J. Howard and R. G. Khadake, Acta Cryst. A30, 296 (1974),
   https://doi.org/10.1107/S0567739474000623
 - N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49, 171 (1993),

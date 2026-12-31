@@ -67,6 +67,20 @@ B+ (Li),1.05,0.01
 B- (F),0.65,0.01
 B mean,0.76,0.01
 Theta_K,594,4
+''' ),
+    'lowndes1969_lif.csv' : ( '10.1098/rspa.1969.0021', (
+        'R. P. Lowndes and D. H. Martin, Proc. R. Soc. Lond. A 308 (1969)'
+        ' 473' ), '''\
+# Lowndes and Martin, Proc. R. Soc. Lond. A 308 (1969) 473, LiF: static
+# dielectric constant eps0 (Table 2, p. 481, capacitance of single
+# crystals, accurate to better than 0.5%), transverse optic frequency
+# omega0 (cm^-1) from the transmission minimum of thin evaporated films
+# (Table 3, p. 482, uncertainty about 0.5%) and high frequency dielectric
+# constant eps_inf (Table 6, p. 483, from the refractive indices of their
+# Table 4, measured at 4 K and 290 K), at 2 K and 290 K.
+T_K,eps0,omega_TO_invcm,eps_inf
+2,8.50,318,1.93
+290,9.00,305,1.93
 ''' ) }
 
 def tables( p ):

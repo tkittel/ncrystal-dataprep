@@ -108,6 +108,24 @@ def berg():
 def lowndes():
     return { int( r['T_K'] ) : r for r in table( 'lowndes1969_kbr.csv' ) }
 
+def lowndes_modes():
+    # {T: (TO, LO)} in THz from Lowndes and Martin, LO from the
+    # Lyddane-Sachs-Teller relation, omega_LO = omega_TO sqrt(eps0/eps_inf).
+    return { t : ( float( r['omega_TO_invcm'] ) * INVCM,
+                   float( r['omega_TO_invcm'] ) * INVCM * np.sqrt(
+                       float( r['eps0'] ) / float( r['eps_inf'] ) ) )
+             for t, r in lowndes().items() }
+
+def gamma_modes():
+    # {key: (TO, LO)} in THz of the calculations at the zone centre (LO as
+    # the limit along [001]), and the top of the curves of the file (no
+    # LO-TO splitting).
+    out = { k : tuple( float( x ) for x in sorted( m( np.array( [ [
+        0, 0, 1e-3 ] ] ) )[0][0] )[3::2] ) for k, _, m in calcs() }
+    out['file top'] = float( compare.full_vdos( stdlib(), 'K' )[0][-1]
+                             / 4.135667696e-3 )
+    return out
+
 def stdlib():
     return matutils.subdir( 'results' ) / fn
 
@@ -385,12 +403,15 @@ def plot_dispersion( b ):
                       fontsize = 8 )
         ax.set_xlim( 0, s * paths[name][2] )
         ax.set_xlabel( 'aq/2pi', fontsize = 7 )
-    lw = lowndes()
+    lw = lowndes_modes()
     for t, mk in ( ( 2, 's' ), ( 290, 'D' ) ):
-        axs[0].plot( [ 0.0 ], [ float( lw[t]['omega_TO_invcm'] ) * INVCM ],
-                     mk, ms = 4, color = 'k', clip_on = False,
-                     label = compare.measured( f'TO, infrared, {t} K'
-                                               ' (Lowndes and Martin 1969)' ) )
+        axs[0].plot( [ 0.0 ], [ lw[t][0] ], mk, ms = 4, color = 'k',
+                     clip_on = False, label = compare.measured(
+                         f'TO, infrared, {t} K (Lowndes and Martin 1969)' ) )
+        axs[0].plot( [ 0.0 ], [ lw[t][1] ], mk, ms = 4, color = 'k',
+                     mfc = 'none', clip_on = False, label = compare.measured(
+                         f'LO, Lyddane-Sachs-Teller, {t} K (Lowndes and'
+                         ' Martin 1969)' ) )
     axs[0].set_ylabel( 'Frequency [THz]' )
     axs[0].set_ylim( 0, 5.5 )
     fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower'
@@ -419,14 +440,15 @@ def dispersion_numbers():
     for k, ( f, v ) in out.items():
         print( f'{k}: measured {f} THz, ' + ', '.join(
             f'{c} {100 * x:+.1f}%' for c, x in v.items() ) )
-    lw = lowndes()
-    ph = phonondb_modes()
-    to = float( ph( np.array( [ [ 0, 0, 1e-3 ] ] ) )[0][0][3] )
-    for t, r in lw.items():
-        w = float( r['omega_TO_invcm'] ) * INVCM
-        print( f'TO at {t} K (Lowndes and Martin): {w:.3f} THz, phonondb'
-               f' {to:.3f} ({100 * ( to / w - 1 ):+.1f}%), eps_inf'
-               f' {r["eps_inf"]}, eps0 {r["eps0"]}' )
+    lw, g = lowndes_modes(), gamma_modes()
+    for t, ( to, lo ) in lw.items():
+        print( f'Lowndes and Martin, {t} K: TO {to:.3f} THz, LO'
+               f' (Lyddane-Sachs-Teller) {lo:.3f} THz. ' + ', '.join(
+                   f'{k} TO {v[0]:.3f} ({100 * ( v[0] / to - 1 ):+.1f}%) LO'
+                   f' {v[1]:.3f} ({100 * ( v[1] / lo - 1 ):+.1f}%)'
+                   for k, v in g.items() if k != 'file top' )
+               + f'; top of the curves of {fn} {g["file top"]:.3f} THz'
+               f' ({100 * ( g["file top"] / lo - 1 ):+.1f}%)' )
     return dev, out
 
 def plot_xs():
@@ -646,6 +668,7 @@ element = "{el}"
 extra = true
 
 '''
+    lwm, gm = lowndes_modes(), gamma_modes()
     lw = lowndes()
     to_change = ( float( lw[290]['omega_TO_invcm'] )
                   / float( lw[2]['omega_TO_invcm'] ) - 1 )
@@ -664,7 +687,12 @@ extra = true
         f' transverse optic frequency changes by {pc( to_change )} from 2 to'
         ' 290 K: phonondb is closer to room temperature. Without the LO-TO'
         ' splitting (on request) the LO mode of phonondb at the zone centre'
-        f' is {pc( sel["LO(Gamma)"][1]["nonac"] )} off.' )
+        f' is {pc( sel["LO(Gamma)"][1]["nonac"] )} off. The LO frequency from'
+        ' the Lyddane-Sachs-Teller relation with the dielectric constants of'
+        f' Lowndes and Martin is {lwm[290][1]:.2f} THz at 290 K and'
+        f' {lwm[2][1]:.2f} THz at 2 K: at 290 K phonondb is'
+        f' {pc( gm["phonondb"][1] / lwm[290][1] - 1 )} off, the shell model'
+        f' {pc( gm["shell"][1] / lwm[290][1] - 1 )}.' )
     branch_reason = (
         'Each mode is named by its polarisation, which is pure along these'
         ' directions: along the wave vector (L) or across it (T, where along'
@@ -885,15 +913,27 @@ def datalib( b, dev, sel ):
             ' structures of ionic lattices', 'Proceedings of the Royal'
             ' Society of London A 308 (1969) 473-496', 1969,
             '10.1098/rspa.1969.0021' ),
-        'Transverse optic frequency of KBr at the zone centre at 2 and 290 K,'
-        ' from the minimum of the infrared transmission of thin films (Table'
-        ' 3 of the publication, uncertainty about 0.5%).', 'dispersion', [ {
+        'Optic frequencies of KBr at the zone centre at 2 and 290 K: TO from'
+        ' the minimum of the infrared transmission of thin films (Table 3 of'
+        ' the publication, uncertainty about 0.5%), LO from the'
+        ' Lyddane-Sachs-Teller relation omega_LO = omega_TO'
+        ' sqrt(eps0/eps_inf), with the static dielectric constant eps0 of'
+        ' single crystals (Table 2, better than 0.5%) and the high frequency'
+        ' one eps_inf from refractive indices (Table 6), uncertainty about'
+        ' 0.6%.', 'dispersion', [ s for t, r in lw.items() for s in ( {
             'temperature_K' : float( t ), 'direction' : 'Gamma',
             'branch' : 'TO', 'xi' : [ 0.0 ],
             'wavenumber_invcm' : [ float( r['omega_TO_invcm'] ) ],
             'wavenumber_err_invcm' : [ round( 0.005 * float(
-                r['omega_TO_invcm'] ), 2 ) ], 'method' : 'IR' }
-                                     for t, r in lw.items() ] )
+                r['omega_TO_invcm'] ), 2 ) ], 'method' : 'IR' }, {
+            'temperature_K' : float( t ), 'direction' : 'Gamma',
+            'branch' : 'LO', 'xi' : [ 0.0 ], 'wavenumber_invcm' : [ round(
+                float( r['omega_TO_invcm'] ) * np.sqrt( float( r['eps0'] )
+                                                        / float(
+                                                            r['eps_inf'] ) ),
+                1 ) ], 'wavenumber_err_invcm' : [ round(
+                    0.006 * float( r['omega_TO_invcm'] ) * np.sqrt( float(
+                        r['eps0'] ) / float( r['eps_inf'] ) ), 2 ) ] } ) ] )
     along = ( ', along (xi,0,0) (Gamma-X), (xi,xi,0) (Gamma-K-X) and'
               ' (xi,xi,xi) (Gamma-L) in units of 2 pi/a of the cubic cell, xi'
               ' in steps of 0.01 (1e-3 for xi = 0, with the LO-TO splitting'

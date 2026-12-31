@@ -1,0 +1,16 @@
+# M. Merisalo and F. K. Larsen, Acta Cryst. A33 (1977) 351, Table 3
+# (p. 354): mean square amplitudes of zinc (Aa^2) along the principal axes,
+# x in the basal plane (U11), z along the hexagonal axis (U33), from
+# elastic neutron scattering on a single crystal (2.4 x 3.2 x 4.4 mm,
+# 1.070 Aa, Risoe) at 295 K, corrected for extinction, absorption and
+# thermal diffuse scattering: their harmonic refinement (R 1.45%) and two
+# anharmonic models (R 1.18%). Standard deviations in the last digits in
+# brackets as printed in the table (the text, p. 353, gives the harmonic
+# values as 0.0107(2) and 0.0273(3), and calls them parallel and
+# perpendicular to the hexagonal axis, the reverse of Table 3 and of its
+# own axes). The rows for Barron and Munn 1967
+# (calculated) and Skelton and Katz 1968 (X-ray) are left out.
+model,ux2_AA2,uz2_AA2
+harmonic,0.0107(3),0.0273(5)
+anharmonic 1,0.0113(3),0.0260(5)
+anharmonic 2,0.0114(3),0.0257(5)

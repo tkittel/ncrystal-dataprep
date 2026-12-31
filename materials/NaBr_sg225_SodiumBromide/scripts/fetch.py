@@ -192,12 +192,31 @@ T_K,Cp_mJ_per_K_mol
 19.390,3856.5
 """
 
+lowndes = '''\
+# Lowndes and Martin, Proc. R. Soc. Lond. A 308 (1969) 473, NaBr: static
+# dielectric constant eps0 (Table 2, p. 481, capacitance of single
+# crystals, accurate to better than 0.5%), transverse optic frequency
+# omega0 (cm^-1) from the transmission minimum of thin evaporated films
+# (Table 3, p. 482, uncertainty about 0.5%) and high frequency dielectric
+# constant eps_inf (Table 6, p. 483), at 2 K and 290 K. The eps_inf at 290 K
+# is from refractive indices of the literature (Landolt-Bornstein 1962),
+# that at 2 K (marked * in Table 6) derived from it with a correction for
+# thermal expansion.
+T_K,eps0,omega_TO_invcm,eps_inf
+2,5.78,146,2.64
+290,6.27,134,2.60
+'''
+
 def tables( p ):
     reid = ( 'J. S. Reid, T. Smith and W. J. L. Buyers, Phys. Rev. B 1 '
              '(1970) 1833', '10.1103/PhysRevB.1.1833' )
     birch = ( 'J. A. Birch, J. G. Collins and G. K. White, Aust. J. Phys. '
               '32 (1979) 463', '10.1071/PH790463' )
-    notes = { 'birch1979_table1b.csv' : (
+    lowndes1969 = ( 'R. P. Lowndes and D. H. Martin, Proc. R. Soc. Lond. A '
+                    '308 (1969) 473', '10.1098/rspa.1969.0021' )
+    notes = { 'lowndes1969_nabr.csv' : 'values transcribed from Tables 2, '
+              '3 and 6',
+              'birch1979_table1b.csv' : (
         'values transcribed from the table, kept as printed: T = 2.893 K '
         'appears twice (Cp 8.38 and 8.26), and Cp falls from 16.129 to '
         '16.138 K and from 19.260 to 19.390 K' ) }
@@ -207,6 +226,7 @@ def tables( p ):
             ( 'reid1970_table3.csv', reid3, reid ),
             ( 'reid1970_table5.csv', reid5, reid ),
             ( 'birch1979_table1b.csv', birch1b, birch ),
+            ( 'lowndes1969_nabr.csv', lowndes, lowndes1969 ),
             ( 'krishna1998.csv', krishna,
               ( 'P. Geeta Krishna, K. G. Subhadra and D. B. Sirdeshmukh, '
                 'Acta Cryst. A54 (1998) 253', '10.1107/S0108767397017388' ) ),

@@ -63,10 +63,13 @@ divide_by = 2
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-L"]
-comment = "Phonon frequencies of 7LiF at 298 K measured by Dolling et al. 1968 (inelastic neutron scattering on a single crystal), at the symmetry points (Table I of the publication: the measured branches are given in figures only), against the branches of the shell model II of the publication (LiF_sg225_LithiumFlouride_dolling.ncmat) and of phonondb (LiF_sg225_LithiumFlouride_phonondb.ncmat), both with the mass of 7Li. The differences to the measured frequencies (LO at Gamma, TO at Gamma, LO at X, LA at X, TO at X, TA at X, LO at L, LA at L, TO at L, TA at L) are for phonondb -1.7%, +4.9%, +2.0%, +2.2%, +3.6%, -4.9%, -4.2%, -0.8%, +0.6% and +5.1%, and for the shell model -0.6%, +0.5%, -0.6%, +0.4%, -1.7%, -4.0%, -1.1%, -0.8%, -1.6% and -0.6%. The phonondb calculation is made at its relaxed cell, with a lattice parameter 0.8% smaller than measured."
+comment = "Phonon frequencies of 7LiF at 298 K measured by Dolling et al. 1968 (inelastic neutron scattering on a single crystal), at the symmetry points (Table I of the publication: the measured branches are given in figures only), against the branches of the shell model II of the publication (LiF_sg225_LithiumFlouride_dolling.ncmat) and of phonondb (LiF_sg225_LithiumFlouride_phonondb.ncmat), both with the mass of 7Li. The differences to the measured frequencies (LO at Gamma, TO at Gamma, LO at X, LA at X, TO at X, TA at X, LO at L, LA at L, TO at L, TA at L) are for phonondb -1.7%, +4.9%, +2.0%, +2.2%, +3.6%, -4.9%, -4.2%, -0.8%, +0.6% and +5.1%, and for the shell model -0.6%, +0.5%, -0.6%, +0.4%, -1.7%, -4.0%, -1.1%, -0.8%, -1.6% and -0.6%. The phonondb calculation is made at its relaxed cell, with a lattice parameter 0.8% smaller than measured. The transverse optic frequency at the zone centre measured by infrared transmission (Lowndes and Martin 1969) is 9.14 THz at 290 K and 9.53 THz at 2 K, and the LO frequency from the Lyddane-Sachs-Teller relation with their dielectric constants 19.75 and 20.01 THz. At 290 K the shell model (natural Li) is 1.0% above in TO and 0.4% below in LO, phonondb 5.4% above and 1.5% below. The curves of LiF_sg225_LithiumFlouride.ncmat have no LO-TO splitting and end at 18.50 THz, 6.3% below that LO frequency."
 
 [[plot.data]]
 literature = "dolling1968_lif"
+
+[[plot.data]]
+literature = "lowndes1969_lif"
 
 [[plot.data]]
 literature = "dolling1968_lif_model"

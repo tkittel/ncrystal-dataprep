@@ -28,7 +28,8 @@
 # temperatures against Birch et al. 1979, heat capacity and entropy against
 # NIST-JANAF, msd against diffraction, total cross sections, the
 # epithermal cross section against Koester et al., and the phonon
-# dispersion and sound velocities against Reid et al. Printed: the numbers
+# dispersion and sound velocities against Reid et al. and the zone centre
+# optic frequencies of Lowndes and Martin 1969. Printed: the numbers
 # of the README and of the comments of the validation plots. Also the
 # files for ncrystal-datalib, for the proposed file (VDOS of the shell
 # model II) as the data file.
@@ -108,6 +109,34 @@ def table5( q, col = 'T295K' ):
 
 def points():
     return branches.measured_points( rows( 'reid1970_table1.csv' ) )
+
+INVCM = 0.0299792458 # THz per cm^-1
+
+def lowndes():
+    # Lowndes and Martin 1969 (input/lowndes1969_nabr.csv): {T: (TO, LO)}
+    # in THz, TO from infrared transmission, LO from the
+    # Lyddane-Sachs-Teller relation omega_LO = omega_TO sqrt(eps0/eps_inf).
+    out = {}
+    for r in rows( 'lowndes1969_nabr.csv' ):
+        to = float( r['omega_TO_invcm'] ) * INVCM
+        out[int( r['T_K'] )] = ( to, to * np.sqrt( float( r['eps0'] )
+                                                  / float( r['eps_inf'] ) ) )
+    return out
+
+def lowndes_numbers():
+    # {key: (TO, LO)} of the calculations at the zone centre, the top of
+    # the curves of the file of NCrystal 4.4.6 (no LO-TO splitting), and
+    # the relative differences {T: {key: (TO, LO)}}.
+    g = { 'reid' : shell()['II']['gamma'], 'pdb' : phonopy( 'phonondb'
+                                                            )['gamma'],
+          'mp' : phonopy( 'mp' )['gamma'] }
+    g = { k : ( v['TO'], v['LO'] ) for k, v in g.items() }
+    top = float( compare.full_vdos( files()['old'], 'Na' )[0][-1]
+                 / 4.135667696e-3 )
+    rel = { t : { **{ k : ( v[0] / to - 1, v[1] / lo - 1 )
+                      for k, v in g.items() }, 'old' : ( None, top / lo - 1 ) }
+            for t, ( to, lo ) in lowndes().items() }
+    return g, top, rel
 
 def deviations( key ):
     # Calculated/measured - 1 at the points of Table I of Reid et al.
@@ -374,6 +403,13 @@ def plot_dispersion():
                          zorder = 5, label = compare.measured(
                              'sound velocities, elastic constants at 295K' )
                          if dn == 'Gamma-X' and pol == '[100]' else None )
+        if dn == 'Gamma-X':
+            for t, ( to, lo ) in lowndes().items():
+                ax.plot( [ 0.0, 0.0 ], [ to, lo ], 'D' if t == 290 else 'x',
+                         ms = 4, color = 'k', mfc = 'none', clip_on = False,
+                         label = compare.measured(
+                             f'TO, infrared, and LO, Lyddane-Sachs-Teller,'
+                             f' {t}K (Lowndes and Martin 1969)' ) )
         ax.set_title( dn, fontsize = 9 )
         ax.set_xlim( 0, max( calc['reid'][dn]['xi'] ) )
         ax.set_xlabel( 'xi [2 pi/a]' )
@@ -404,6 +440,15 @@ def plot_dispersion():
         r = t3[k]
         print( f'shell model {k}, Table III: TO {r["nu_TO"]}, LO '
                f'{r["nu_LO"]}, C {r["C11"]} {r["C12"]} {r["C44"]}' )
+    g, top, rel = lowndes_numbers()
+    for t, ( to, lo ) in lowndes().items():
+        print( f'Lowndes and Martin, {t}K: TO {to:.3f} THz, LO'
+               f' (Lyddane-Sachs-Teller) {lo:.3f} THz ({4.135667696 * lo:.2f}'
+               ' meV). ' + ', '.join(
+                   f'{k} TO {g[k][0]:.4f} ({100 * rel[t][k][0]:+.1f}%) LO'
+                   f' {g[k][1]:.4f} ({100 * rel[t][k][1]:+.1f}%)' for k in g )
+               + f'; top of the curves of NCrystal 4.4.6 {top:.3f} THz'
+               f' ({100 * rel[t]["old"][1]:+.1f}%)' )
     for i, ( d, p, v ) in enumerate( ev ):
         print( f'sound {d} {p}: elastic constants {v:.3f} km/s, ' + ', '.join(
             f'{k} {sound_deviations( k )[i]:+.1%}'
@@ -545,6 +590,35 @@ def export_dispersion():
         ' (xi,xi,0) matches the one polarised along [001] in the'
         ' calculations.', 'dispersion',
         series )
+    lw = rows( 'lowndes1969_nabr.csv' )
+    compare.export_literature(
+        'lowndes1969_nabr', ref(
+            [ 'R.P.Lowndes', 'D.H.Martin' ], 'Dielectric dispersion and the'
+            ' structures of ionic lattices', 'Proceedings of the Royal'
+            ' Society of London A 308 (1969) 473-496', 1969,
+            '10.1098/rspa.1969.0021' ),
+        'Optic frequencies of NaBr at the zone centre at 2 and 290 K: TO from'
+        ' the minimum of the infrared transmission of thin films (Table 3 of'
+        ' the publication, uncertainty about 0.5%), LO from the'
+        ' Lyddane-Sachs-Teller relation omega_LO = omega_TO'
+        ' sqrt(eps0/eps_inf), with the static dielectric constant eps0 of'
+        ' single crystals (Table 2, better than 0.5%) and the high frequency'
+        ' one eps_inf of Table 6 (at 290 K from refractive indices of the'
+        ' literature, at 2 K derived from it by a correction for thermal'
+        ' expansion), uncertainty about 0.6%.', 'dispersion', [
+            x for r in lw for x in (
+                { 'temperature_K' : float( r['T_K'] ), 'direction' : 'Gamma',
+                  'branch' : 'TO', 'xi' : [ 0.0 ], 'wavenumber_invcm' : [
+                      float( r['omega_TO_invcm'] ) ],
+                  'wavenumber_err_invcm' : [ round( 0.005 * float(
+                      r['omega_TO_invcm'] ), 2 ) ], 'method' : 'IR' },
+                { 'temperature_K' : float( r['T_K'] ), 'direction' : 'Gamma',
+                  'branch' : 'LO', 'xi' : [ 0.0 ], 'wavenumber_invcm' : [
+                      round( float( r['omega_TO_invcm'] ) * np.sqrt(
+                          float( r['eps0'] ) / float( r['eps_inf'] ) ), 1 ) ],
+                  'wavenumber_err_invcm' : [ round( 0.006 * float(
+                      r['omega_TO_invcm'] ) * np.sqrt( float( r['eps0'] )
+                      / float( r['eps_inf'] ) ), 2 ) ] } ) ] )
     sdir = { v[1] : k for k, v in directions.items() }
     c = { k : table5( k ) for k in ( 'C11', 'C12', 'C44' ) }
     compare.export_literature(
@@ -712,6 +786,8 @@ def validation():
     # II, key 'reid') as the data file; 'pdb' and 'mp' are extra data
     # files, 'old' the curves of NCrystal 4.4.6, named by their source.
     n = numbers()
+    lwm = lowndes()
+    _, ltop, lrel = lowndes_numbers()
     T, b = n['T'], n['birch']
     def at( k, t ):
         return b[k][int( np.argmin( np.abs( T - t ) ) )]
@@ -923,10 +999,22 @@ phonons themselves rise more steeply than the ultrasonic sound velocities \
 Reid et al. attribute to that between zero-sound and first-sound elastic \
 constants. The branches of the Materials Project ({fn_mp}, shown on \
 request) are off by rms {100 * rms['mp']:.0f}%, with shear waves \
-{pct( min( sv['mp'] ) )} from the ultrasonic ones."
+{pct( min( sv['mp'] ) )} from the ultrasonic ones. The transverse optic \
+frequency at the zone centre measured by infrared transmission (Lowndes and \
+Martin 1969) is {lwm[290][0]:.2f} THz at 290 K and {lwm[2][0]:.2f} THz at \
+2 K, and the LO frequency from the Lyddane-Sachs-Teller relation with \
+their dielectric constants {lwm[290][1]:.2f} and {lwm[2][1]:.2f} THz. At \
+290 K the shell model is {pct( lrel[290]['reid'][0], 1 )} off in TO and \
+{pct( lrel[290]['reid'][1], 1 )} in LO, phonondb \
+{pct( lrel[290]['pdb'][0], 1 )} and {pct( lrel[290]['pdb'][1], 1 )}. \
+{OCLIMAX[0].upper()}{OCLIMAX[1:]} ends at {ltop:.2f} THz, \
+{pct( -lrel[290]['old'][1], 1 )[1:]} below that LO frequency."
 
 [[plot.data]]
 literature = "reid1970_nabr"
+
+[[plot.data]]
+literature = "lowndes1969_nabr"
 
 [[plot.data]]
 literature = "reid1970_nabr_sound"

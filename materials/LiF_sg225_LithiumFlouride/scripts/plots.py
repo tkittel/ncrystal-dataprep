@@ -31,8 +31,8 @@
 # in EXFOR. Also phonon frequencies at the symmetry points against the
 # measured ones, and the files for ncrystal-datalib: validation plots, the
 # data of NIST-JANAF, Havens and Rainwater 1946, Dolling et al. 1968,
-# Howard and Khadake 1974 and Butt et al. 1993, the branches of the shell
-# model and of phonondb,
+# Howard and Khadake 1974, Butt et al. 1993 and Lowndes and Martin 1969, the
+# branches of the shell model and of phonondb,
 # and the two variants.
 
 import csv
@@ -108,6 +108,53 @@ def butt():
               for x in csv.DictReader( line for line in fh
                                        if not line.startswith( '#' ) ) }
     return { 'Li' : r['B+ (Li)'], 'F' : r['B- (F)'] }
+
+# R. P. Lowndes and D. H. Martin, Proc. R. Soc. Lond. A 308 (1969) 473
+# (input/lowndes1969_lif.csv): eps0, TO frequency (cm^-1, infrared) and
+# eps_inf at 2 and 290 K. The LO frequency follows from the
+# Lyddane-Sachs-Teller relation, omega_LO = omega_TO sqrt(eps0/eps_inf).
+INVCM = 0.0299792458 # THz per cm^-1
+
+def lowndes():
+    f = matutils.subdir( 'input' ) / 'lowndes1969_lif.csv'
+    with f.open() as fh:
+        return { int( r['T_K'] ) : { k : float( v ) for k, v in r.items() }
+                 for r in csv.DictReader( line for line in fh
+                                          if not line.startswith( '#' ) ) }
+
+def lowndes_modes():
+    # {T: (TO, LO)} in THz, LO from the Lyddane-Sachs-Teller relation.
+    return { t : ( r['omega_TO_invcm'] * INVCM, r['omega_TO_invcm'] * INVCM
+                   * np.sqrt( r['eps0'] / r['eps_inf'] ) )
+             for t, r in lowndes().items() }
+
+def gamma_modes():
+    # TO and LO frequencies (THz, LO as the limit along [100]) of the shell
+    # model and of phonondb, with the masses of natural Li and F (the
+    # samples of Lowndes and Martin).
+    p = dict( model, m1 = NC.atomDB( 'Li' ).averageMassAMU(),
+              m2 = NC.atomDB( 'F' ).averageMassAMU() )
+    qs = rocksalt.symmetry_points( model['a'] )
+    to = rocksalt.modes( p, qs['Gamma'][None,:] )[0][0][3]
+    lo = rocksalt.modes( p, qs['Gamma (LO)'][None,:] )[0][0][5]
+    ph = phonons.load( matutils.subdir( 'input' )
+                       / 'phonondb_mp-1138_phonopy_params.yaml.xz' )
+    ph.run_qpoints( [ [ 0, 0, 0 ], [ 1e-4, 0, 0 ] ] )
+    f = ph.qpoints.frequencies
+    return { 'dolling' : ( float( to ), float( lo ) ),
+             'phonondb' : ( float( f[0][3] ), float( f[1][5] ) ) }
+
+def lowndes_numbers():
+    # Lines on the TO and LO frequencies of the candidates against those of
+    # Lowndes and Martin, per temperature, and the top of the curves of the
+    # file (no LO-TO splitting) against the LO frequency.
+    lw, g = lowndes_modes(), gamma_modes()
+    top = compare.full_vdos( files()[1][1], 'Li' )[0][-1] / 4.135667696e-3
+    out = {}
+    for t, ( to, lo ) in lw.items():
+        out[t] = { k : ( v[0] / to - 1, v[1] / lo - 1 ) for k, v in g.items() }
+        out[t]['file top'] = top / lo - 1
+    return lw, g, top, out
 
 def vdos_files():
     # The VDOS candidates, with the structure of the new file.
@@ -208,6 +255,16 @@ def frequencies():
         for lbl, fs in d.items():
             print( f'  {lbl}: ' + ', '.join( f'{f:.2f}' for f in fs[k]
                                              if f > 0.01 ) + ' THz' )
+    lw, g, top, rel = lowndes_numbers()
+    for t, ( to, lo ) in lw.items():
+        mev = 4.135667696
+        print( f'Lowndes and Martin, {t} K: TO {to:.3f} THz ({to * mev:.2f}'
+               f' meV), LO (Lyddane-Sachs-Teller) {lo:.3f} THz'
+               f' ({lo * mev:.2f} meV). ' + ', '.join(
+                   f'{k} TO {g[k][0]:.3f} ({100 * rel[t][k][0]:+.1f}%) LO'
+                   f' {g[k][1]:.3f} ({100 * rel[t][k][1]:+.1f}%)'
+                   for k in g ) + f'; top of the curves of {fn}'
+               f' {top:.3f} THz ({100 * rel[t]["file top"]:+.1f}%)' )
 
 def plot_xs( plt ):
     # Total cross sections of the old and new file, at 293.15 and 77 K.
@@ -512,6 +569,24 @@ def validation( b ):
             ( 'the shell model', 'dolling' ) ) )
     order = ', '.join( f'{br} at {k.split()[0]}' for k, v in measured.items()
                        for br in v )
+    lw, _, top, lrel = lowndes_numbers()
+    r290 = lrel[290]
+    disp_comment_lowndes = (
+        ' The transverse optic frequency at the zone centre measured by'
+        ' infrared transmission (Lowndes and Martin 1969) is'
+        f' {lw[290][0]:.2f} THz at 290 K and {lw[2][0]:.2f} THz at 2 K, and'
+        ' the LO frequency from the Lyddane-Sachs-Teller relation with their'
+        f' dielectric constants {lw[290][1]:.2f} and {lw[2][1]:.2f} THz. At'
+        f' 290 K the shell model (natural Li) is {pct( r290["dolling"][0] )}'
+        f' {"above" if r290["dolling"][0] > 0 else "below"} in TO and'
+        f' {pct( r290["dolling"][1] )}'
+        f' {"above" if r290["dolling"][1] > 0 else "below"} in LO, phonondb'
+        f' {pct( r290["phonondb"][0] )}'
+        f' {"above" if r290["phonondb"][0] > 0 else "below"} and'
+        f' {pct( r290["phonondb"][1] )}'
+        f' {"above" if r290["phonondb"][1] > 0 else "below"}. The curves of'
+        f' {fn} have no LO-TO splitting and end at {top:.2f} THz,'
+        f' {pct( r290["file top"] )} below that LO frequency.' )
     disp_comment = (
         'Phonon frequencies of 7LiF at 298 K measured by Dolling et al. 1968'
         ' (inelastic neutron scattering on a single crystal), at the'
@@ -521,7 +596,7 @@ def validation( b ):
         f' ({fn_phonondb}), both with the mass of 7Li. The differences to the'
         f' measured frequencies ({order}) are for {d_txt}. The phonondb'
         ' calculation is made at its relaxed cell, with a lattice parameter'
-        f' {smaller} smaller than measured.' )
+        f' {smaller} smaller than measured.' + disp_comment_lowndes )
     msd2 = max( d['max_second_difference'] for x in b.values()
                 for d in x.values() )
     line_reason = (
@@ -609,6 +684,9 @@ comment = {q( disp_comment )}
 
 [[plot.data]]
 literature = "dolling1968_lif"
+
+[[plot.data]]
+literature = "lowndes1969_lif"
 
 [[plot.data]]
 literature = "dolling1968_lif_model"
@@ -711,6 +789,34 @@ def datalib():
         ' the publication, with its uncertainties. The measured branches'
         ' between them are given in figures only. One series per branch'
         ' and point.', 'dispersion', series )
+    lr = lowndes()
+    compare.export_literature(
+        'lowndes1969_lif', ref(
+            [ 'R.P.Lowndes', 'D.H.Martin' ], 'Dielectric dispersion and the'
+            ' structures of ionic lattices', 'Proceedings of the Royal'
+            ' Society of London A 308 (1969) 473-496', 1969,
+            '10.1098/rspa.1969.0021' ),
+        'Optic frequencies of LiF (natural Li) at the zone centre at 2 and'
+        ' 290 K: TO from the minimum of the infrared transmission of thin'
+        ' films (Table 3 of the publication, uncertainty about 0.5%), LO'
+        ' from the Lyddane-Sachs-Teller relation omega_LO = omega_TO'
+        ' sqrt(eps0/eps_inf), with the static dielectric constant eps0 of'
+        ' single crystals (Table 2, better than 0.5%) and the high frequency'
+        ' one eps_inf from refractive indices (Table 6), uncertainty about'
+        ' 0.6%.', 'dispersion', [
+            s for t, r in lr.items() for s in (
+                { 'temperature_K' : float( t ), 'direction' : 'Gamma',
+                  'branch' : 'TO', 'xi' : [ 0.0 ],
+                  'wavenumber_invcm' : [ r['omega_TO_invcm'] ],
+                  'wavenumber_err_invcm' : [ round(
+                      0.005 * r['omega_TO_invcm'], 1 ) ], 'method' : 'IR' },
+                { 'temperature_K' : float( t ), 'direction' : 'Gamma',
+                  'branch' : 'LO', 'xi' : [ 0.0 ], 'wavenumber_invcm' : [
+                      round( r['omega_TO_invcm'] * np.sqrt(
+                          r['eps0'] / r['eps_inf'] ), 1 ) ],
+                  'wavenumber_err_invcm' : [ round(
+                      0.006 * r['omega_TO_invcm'] * np.sqrt(
+                          r['eps0'] / r['eps_inf'] ), 1 ) ] } ) ] )
     along = ( ', along (xi,0,0) (Gamma-X) and (xi,xi,xi) (Gamma-L) in units'
               ' of 2 pi/a of the cubic cell, xi in steps of 0.01, one series'
               ' per branch, followed through crossings by the overlap of the'

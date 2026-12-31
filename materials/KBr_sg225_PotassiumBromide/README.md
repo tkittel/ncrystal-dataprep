@@ -182,7 +182,10 @@ along these directions: L along the wave vector, T across it (along [zz0]
 T along [001], the branch measured, which becomes LA at X, and T2 along
 [1-10]), the lower of each pair acoustic, the higher optic. The TO
 frequency at the zone centre measured by infrared transmission (Lowndes and
-Martin 1969) is 3.687 THz at 2K and 3.418 THz at 290K (-7.3%):
+Martin 1969) is 3.687 THz at 2K and 3.418 THz at 290K (-7.3%). The LO
+frequency follows from their dielectric constants (Tables 2 and 6) by the
+Lyddane-Sachs-Teller relation, omega_LO = omega_TO sqrt(eps0/eps_inf)
+(about 0.6%):
 
 ![Dispersion](results/plots/dispersion.svg)
 
@@ -201,6 +204,25 @@ phonondb is about 5% softer than the crystal at 90K, in the acoustic
 calculation, at a cell close to the room temperature one, resembles the
 crystal at room temperature. Woods et al. also note that the frequencies
 fall by a few per cent from 90 to 400K (figures only).
+
+Against Lowndes and Martin (THz):
+
+| | 290 K | 2 K | phonondb | shell model | file |
+| --- | --- | --- | --- | --- | --- |
+| TO | 3.418 | 3.687 | 3.355 (-1.8%, -9.0%) | 3.588 (+5.0%, -2.7%) | 3.355 (same force constants as phonondb) |
+| LO (Lyddane-Sachs-Teller) | 4.925 | 5.071 | 4.776 (-3.0%, -5.8%) | 4.927 (+0.1%, -2.8%) | no LO-TO splitting, top 4.41 (-10.4%, -13.0%) |
+
+(Differences against 290 K, then 2 K.) phonondb is closest to room
+temperature in both modes: its LO is 3.0% low at 290 K, with an eps_inf
+(2.60) 10% above the measured 2.36. The shell model, fitted at 90 K, lies
+between the two temperatures, as expected. The curves of the file end
+10% below the LO frequency at 290 K. Woods et al. measured LO(Gamma) at
+5.00 THz at 90 K, between the 2 and 290 K values.
+
+Table 4 of Lowndes and Martin prints the refractive index of KBr at 4 K
+and 4678 Aa as 1.5738. The neighbouring values and their Sellmeier fit
+(Table 5, within 4e-4 they state) point to 1.5838. The index is not
+used here (eps_inf of Table 6 is).
 
 ### Displacements
 
@@ -310,7 +332,8 @@ Delivered to ncrystal-datalib (`results/datalib/`, written by
 of K and of Br against Butt et al. 1976 and Bacon et al. 1973 (the other
 values of Table 1 of Butt et al. 1976 and Butt et al. 1993 on request), of
 the phonon dispersion (Woods et al. 1963 and the infrared TO frequencies
-of Lowndes and Martin against phonondb and the shell model, phonondb
+of Lowndes and Martin, with the LO frequencies from their dielectric
+constants, against phonondb and the shell model, phonondb
 without NAC on request), and of the phonon spectra (no measured spectrum),
 and the summary of `results/summary.md`. They are written for the proposed
 `output/KBr_sg225_PotassiumBromide.ncmat` as the data file of the

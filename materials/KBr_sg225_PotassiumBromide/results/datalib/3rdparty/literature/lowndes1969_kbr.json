@@ -7,7 +7,7 @@
   "year": 1969,
   "doi": "10.1098/rspa.1969.0021"
  },
- "origin": "Transverse optic frequency of KBr at the zone centre at 2 and 290 K, from the minimum of the infrared transmission of thin films (Table 3 of the publication, uncertainty about 0.5%).",
+ "origin": "Optic frequencies of KBr at the zone centre at 2 and 290 K: TO from the minimum of the infrared transmission of thin films (Table 3 of the publication, uncertainty about 0.5%), LO from the Lyddane-Sachs-Teller relation omega_LO = omega_TO sqrt(eps0/eps_inf), with the static dielectric constant eps0 of single crystals (Table 2, better than 0.5%) and the high frequency one eps_inf from refractive indices (Table 6), uncertainty about 0.6%.",
  "terms": "publication-values",
  "quantity": "dispersion",
  "series": [
@@ -21,6 +21,14 @@
    "method": "IR"
   },
   {
+   "temperature_K": 2.0,
+   "direction": "Gamma",
+   "branch": "LO",
+   "xi": [0.0],
+   "wavenumber_invcm": [169.2],
+   "wavenumber_err_invcm": [1.01]
+  },
+  {
    "temperature_K": 290.0,
    "direction": "Gamma",
    "branch": "TO",
@@ -28,6 +36,14 @@
    "wavenumber_invcm": [114.0],
    "wavenumber_err_invcm": [0.57],
    "method": "IR"
+  },
+  {
+   "temperature_K": 290.0,
+   "direction": "Gamma",
+   "branch": "LO",
+   "xi": [0.0],
+   "wavenumber_invcm": [164.3],
+   "wavenumber_err_invcm": [0.99]
   }
  ]
 }
