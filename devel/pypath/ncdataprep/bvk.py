@@ -26,8 +26,9 @@
 # springs: positive for a stiff first shell), so that M w^2 is an
 # eigenvalue of sum_n Phi_n (1 - cos q.r_n). Energies at chosen q, and the
 # VDOS (histogram on a regular mesh) and msd (sum over the same mesh). Also
-# monatomic hcp crystals (two atoms per cell, hcp_* below), with the same
-# conventions.
+# monatomic hcp crystals (two atoms per cell, hcp_* below, general tensors
+# to third neighbours or the modified axially symmetric model to sixth
+# neighbours), with the same conventions.
 
 import itertools
 
@@ -255,6 +256,14 @@ def hcp_mesh_energies( model, mass, n = 64, k = 8, m = 4 ):
     return _mesh( lambda q: hcp_energies( model, mass, q ),
                   hcp_reciprocal( model ), n, k, m )
 
+def hcp_positions( a, c ):
+    # Typical neighbours 1 to 6 of A (Aa), as in Table II of Wakabayashi et
+    # al. 1982: B, A, B, A, B, A.
+    s3 = np.sqrt( 3 )
+    return { 1 : ( a / s3, 0, c / 2 ), 2 : ( 0, a, 0 ),
+             3 : ( -2 * a / s3, 0, c / 2 ), 4 : ( 0, 0, c ),
+             5 : ( 5 * a / ( 2 * s3 ), a / 2, c / 2 ), 6 : ( a * s3, 0, 0 ) }
+
 def hcp_table2( a, c, p ):
     # Shells (for hcp) of force constants p (N/m) named as in Table II of
     # Wakabayashi et al. 1982: alpha1, beta1, gamma1, delta1 (first
@@ -262,22 +271,109 @@ def hcp_table2( a, c, p ):
     # gamma4, and phi_r5, phi_t5, phi_r6, phi_t6 (axially symmetric). Missing
     # constants are zero, neighbours 4 to 6 only if given.
     g = lambda k: p.get( k, 0.0 ) # noqa: E731
-    s3 = np.sqrt( 3 )
-    out = [ ( ( a / s3, 0, c / 2 ), np.array( [
+    r = hcp_positions( a, c )
+    out = [ ( r[1], np.array( [
                 [ g( 'alpha1' ), 0, g( 'delta1' ) ], [ 0, g( 'beta1' ), 0 ],
                 [ g( 'delta1' ), 0, g( 'gamma1' ) ] ] ) ),
-            ( ( 0, a, 0 ), np.array( [
+            ( r[2], np.array( [
                 [ g( 'alpha2' ), g( 'epsilon2' ), 0 ],
                 [ -g( 'epsilon2' ), g( 'beta2' ), 0 ],
                 [ 0, 0, g( 'gamma2' ) ] ] ) ),
-            ( ( -2 * a / s3, 0, c / 2 ), np.array( [
+            ( r[3], np.array( [
                 [ g( 'alpha3' ), 0, g( 'delta3' ) ], [ 0, g( 'beta3' ), 0 ],
                 [ g( 'delta3' ), 0, g( 'gamma3' ) ] ] ) ) ]
     if 'gamma4' in p:
-        out.append( ( ( 0, 0, c ), np.diag( [ g( 'alpha4' ), g( 'alpha4' ),
-                                              g( 'gamma4' ) ] ) ) )
-    for n, r in ( ( 5, ( 5 * a / ( 2 * s3 ), a / 2, c / 2 ) ),
-                  ( 6, ( a * s3, 0, 0 ) ) ):
-        if f'phi_r{n}' in p:
-            out.append( axial( r, g( f'phi_r{n}' ), g( f'phi_t{n}' ) ) )
+        out.append( ( r[4], np.diag( [ g( 'alpha4' ), g( 'alpha4' ),
+                                       g( 'gamma4' ) ] ) ) )
+    out += [ axial( r[n], g( f'phi_r{n}' ), g( f'phi_t{n}' ) )
+             for n in ( 5, 6 ) if f'phi_r{n}' in p ]
+    return out
+
+def hcp_mas( a, c, p ):
+    # Shells (for hcp) of the modified axially symmetric model of DeWames,
+    # Wolfram and Lehman, Phys. Rev. 138 (1965) A717: p[n] = ( K, C_Bx, C_Bz )
+    # (N/m) for the neighbours n of hcp_positions, matrix K u u^T + diag(
+    # C_Bx, C_Bx, C_Bz ) with u the unit vector of the bond (as written in
+    # Table 3 Zr of Landolt-Boernstein III/13a, p. 177). For n = 4 only K +
+    # C_Bz counts.
+    r = hcp_positions( a, c )
+    out = []
+    for n, ( k, cx, cz ) in sorted( p.items() ):
+        u = np.asarray( r[n], dtype = float )
+        u = u / np.linalg.norm( u )
+        out.append( ( r[n], k * np.outer( u, u ) + np.diag( [ cx, cx, cz ] ) ) )
+    return out
+
+# Branches of hcp models along the symmetry directions of measured
+# dispersion: '[00xi]' (Gamma-A, xi in units of 2pi/c, A at 0.5), '[xi00]'
+# (Gamma-M along x, units of the reciprocal lattice vector 4pi/(sqrt3 a), M
+# at 0.5) and '[xixi0]' (Gamma-K-M along y, units of 4pi/a, K at 1/3, M at
+# 0.5). Branches are named L, T, T(par) or T(perp) (polarised along the wave
+# vector, across it, across it in the basal plane, along c) with A or O.
+
+def hcp_q( model, direction, xi ):
+    # Wave vectors (1/Aa, with the 2pi) at xi along direction.
+    a, c = model[1]
+    v = { '[00xi]' : ( 0, 0, 2 * np.pi / c ),
+          '[xi00]' : ( 4 * np.pi / ( np.sqrt( 3 ) * a ), 0, 0 ),
+          '[xixi0]' : ( 0, 4 * np.pi / a, 0 ) }[direction]
+    return np.outer( np.atleast_1d( xi ), v )
+
+def _hcp_axes( direction, branch ):
+    # Axes (0 x, 1 y, 2 z) of the polarisation of branch: L and T(par) mix
+    # along [xixi0], so both are taken as in the basal plane there.
+    if direction == '[00xi]':
+        return ( 2, ) if branch.startswith( 'L' ) else ( 0, 1 )
+    if branch.endswith( '(perp)' ):
+        return ( 2, )
+    if direction == '[xixi0]':
+        return ( 0, 1 )
+    return ( 0, ) if branch.startswith( 'L' ) else ( 1, )
+
+def hcp_modes( model, mass, q ):
+    # Energies (meV, shape (len(q),6), ascending) and the axis (0 x, 1 y, 2
+    # z) that holds most of the polarisation of each mode.
+    ev, V = np.linalg.eigh( hcp_dynmat( model, mass, q ) )
+    pol = np.abs( V[:, :3, :] )**2 + np.abs( V[:, 3:, :] )**2
+    return ( HBAR * np.sqrt( np.clip( ev, 0.0, None ) ) / MEV,
+             np.argmax( pol, axis = 1 ) )
+
+def hcp_match( model, mass, points ):
+    # Model energies (meV) for measured points (direction, branch, xi,
+    # energy in meV): of the modes polarised as the branch, the one nearest
+    # to the measured energy.
+    out = []
+    for d, b, xi, e in points:
+        E, ax = hcp_modes( model, mass, hcp_q( model, d, xi ) )
+        sel = E[0][ np.isin( ax[0], _hcp_axes( d, b ) ) ]
+        out.append( sel[ np.argmin( np.abs( sel - e ) ) ] )
+    return np.array( out )
+
+def hcp_bands( model, mass, direction, xi ):
+    # Branches (name -> energies in meV at xi, xi ascending from above 0)
+    # along direction, followed through crossings by the overlap of the
+    # eigenvectors at successive xi, named by their polarisation at xi[0]
+    # (A below O within each polarisation). Degenerate branches (T along
+    # [00xi]) are given once.
+    q = hcp_q( model, direction, xi )
+    ev, V = np.linalg.eigh( hcp_dynmat( model, mass, q ) )
+    E = HBAR * np.sqrt( np.clip( ev, 0.0, None ) ) / MEV
+    from scipy.optimize import linear_sum_assignment
+    order = [ np.arange( 6 ) ]
+    for i in range( 1, len( q ) ):
+        ov = np.abs( np.conj( V[i - 1][:, order[-1]] ).T @ V[i] )**2
+        order.append( linear_sum_assignment( -ov )[1] )
+    E = np.array( [ E[i][o] for i, o in enumerate( order ) ] )
+    pol = np.abs( V[0][:3] )**2 + np.abs( V[0][3:] )**2
+    names = { '[00xi]' : ( 'T', 'T', 'L' ), '[xi00]' : ( 'L', 'T(par)',
+                                                       'T(perp)' ),
+              '[xixi0]' : ( 'T(par)', 'L', 'T(perp)' ) }[direction]
+    out = {}
+    for name in dict.fromkeys( names ):
+        k = [ j for j in range( 6 ) if names[np.argmax( pol[:, j] )] == name ]
+        k = sorted( k, key = lambda j: E[:, j].mean() )
+        if direction == '[00xi]' and name == 'T':
+            k = k[::2]
+        for j, ao in zip( k, 'AO', strict = True ):
+            out[ name[0] + ao + name[1:] ] = E[:, j]
     return out
