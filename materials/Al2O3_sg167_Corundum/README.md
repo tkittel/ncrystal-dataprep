@@ -161,7 +161,13 @@ Ref. Data 22, 1441 (1993), an evaluation within 0.1% of NIST-JANAF.
   `input/`. The first row is printed as 273.2K but is at 25C (text p.
   279, see UPSTREAM_ERRORS.md). No density and no axis convention given
   (they refer to Wachtman et al. 1960). Used at 298.2K for sound
-  velocities (see Validation).
+  velocities (see Validation) and Cp - Cv at 298K.
+- G. K. White and R. B. Roberts, High Temp. High Press. 15 (1983) 321,
+  recommended thermal expansion of alpha-Al2O3, as tabulated in the NIST
+  Structural Ceramics Database (NIST SRD 30,
+  https://doi.org/10.18434/T4F30D, citation Z00627, read; the paper
+  itself not held): alpha_ab 5.06 and alpha_c 5.80e-6/K at 293K, 5.15 and
+  5.90e-6/K at 300K, interpolated to 298.15K for Cp - Cv.
 No measured total cross section of a polycrystal or powder of corundum
 was found in EXFOR or the literature.
 
@@ -352,9 +358,11 @@ Own DFPT (LDA, see Own calculation), extra file
 `output/Al2O3_sg167_Corundum_dfpt.ncmat`, against phonondb:
 
 - Heat capacity: within 1.3% of Cp from 10 to 300K (phonondb up to 11%
-  high). At 200 to 298K it is 0.7 to 1.1% below Cp, about the size of
-  Cp - Cv expected there (alpha_V^2 B V T is about 0.6% at 298K with
-  typical values for corundum, not checked against measured data).
+  high). At 200 to 298K it is 0.7 to 1.1% below Cp. At 298K, Cp - Cv
+  is 0.63% of Cv (`scripts/plots.py`: T V alpha.c.alpha / Cp with the
+  expansion of White and Roberts 1983, alpha_V 16.1e-6/K, the elastic
+  constants of Tefft 1966 and Cp of Ditmars et al.), so the own DFPT is
+  about 0.5% below the measured Cv there.
 - Dispersion: optical modes +0.3% (rms 1.3%), acoustic 3.3(13)% soft
   with chi^2/n 0.14 (phonondb -2.3%, rms 2.9%, and 5.4(13)%).
 - Neutron-weighted DOS: mean energy 1.1% below Loong's, rms difference

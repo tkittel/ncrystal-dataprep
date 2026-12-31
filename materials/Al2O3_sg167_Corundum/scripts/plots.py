@@ -156,6 +156,32 @@ def ditmars_cp( T ):
     t, cp = ditmars()
     return np.exp( CubicSpline( np.log( t ), np.log( cp ) )( np.log( T ) ) )
 
+# Linear thermal expansion coefficients (1e-6/K) of alpha-Al2O3 at 293 and
+# 300K, perpendicular (ab) and parallel (c) to the c axis: recommended
+# values of G. K. White and R. B. Roberts, High Temp. High Press. 15 (1983)
+# 321, as tabulated in the NIST Structural Ceramics Database (NIST SRD 30,
+# https://doi.org/10.18434/T4F30D), citation Z00627.
+white_T = ( 293, 300 )
+white_ab = ( 5.06, 5.15 )
+white_c = ( 5.80, 5.90 )
+
+def cp_cv( T = 298.15 ):
+    # Printed: (Cp - Cv)/Cv = T V alpha.c.alpha / Cp at T, which holds exactly
+    # with the adiabatic elastic constants c (Tefft 1966 at 298.2K, Table 1)
+    # and the measured Cp (Ditmars et al.), alpha from white_*, V from the
+    # density of the proposed data file (Cv here: at constant strain).
+    a = np.array( [ np.interp( T, white_T, white_ab ) ] * 2
+                  + [ np.interp( T, white_T, white_c ), 0, 0, 0 ] ) * 1e-6
+    C = stiffness( tefft()[0] )
+    V = 101.9613e-3 / ( 1e3 * NC.createInfo( out( fn ) ).density )
+    aca = a @ C @ a
+    r = T * V * aca / ditmars_cp( T )
+    print( f'Cp - Cv at {T:g}K: alpha_V {1e6 * a.sum():.2f}e-6/K (White and'
+           f' Roberts 1983), alpha.c.alpha/alpha_V^2'
+           f' {aca / a.sum()**2 / 1e9:.1f} GPa (Tefft 1966), V'
+           f' {1e6 * V:.3f} cm^3/mol: (Cp-Cv)/Cv {100 * r:.2f}%, Cv/Cp-1'
+           f' {-100 * r / ( 1 + r ):+.2f}%' )
+
 def plot_heatcapacity():
     # Cv of the candidates against Cp of Ditmars et al. (per mol of atoms),
     # and Cv/Cp-1, from 10K, and below 10K against Cp of Dai et al. 2016,
@@ -175,6 +201,7 @@ def plot_heatcapacity():
            f' {td[~lo][~hi].min():g} to {td[~lo][~hi].max():g}K,'
            f' {100 * rd[hi].min():+.1f} to {100 * rd[hi].max():+.1f}% at'
            f' {td[~lo][hi].min():g} to {td[~lo][hi].max():g}K' )
+    cp_cv()
     Tc = np.geomspace( 1.8, 1050, 300 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ), sharex = True,
                              layout = 'constrained' )
@@ -609,16 +636,21 @@ def tefft():
     return ( np.array( [ float( a ) for a, _ in v ] ),
              np.array( [ float( b ) for _, b in v ] ) )
 
-def christoffel( s, n, rho ):
-    # Phase velocities (m/s, ascending) and polarisations (columns) of plane
-    # waves along n (cartesian, x along a, z along c) from compliances s (as
-    # tefft(), s14 as in these axes) and density rho (kg/m^3).
+def stiffness( s ):
+    # Elastic constants (Pa, 6x6 in Voigt notation, x along a, z along c) of
+    # compliances s (as tefft()).
     s11, s33, s44, s12, s13, s14 = s * 1e-12
     S = np.array( [ [ s11, s12, s13, s14, 0, 0 ], [ s12, s11, s13, -s14, 0, 0 ],
                     [ s13, s13, s33, 0, 0, 0 ], [ s14, -s14, 0, s44, 0, 0 ],
                     [ 0, 0, 0, 0, s44, 2 * s14 ],
                     [ 0, 0, 0, 0, 2 * s14, 2 * ( s11 - s12 ) ] ] )
-    C = np.linalg.inv( S )
+    return np.linalg.inv( S )
+
+def christoffel( s, n, rho ):
+    # Phase velocities (m/s, ascending) and polarisations (columns) of plane
+    # waves along n (cartesian, x along a, z along c) from compliances s (as
+    # tefft(), s14 as in these axes) and density rho (kg/m^3).
+    C = stiffness( s )
     vo = ( ( 0, 5, 4 ), ( 5, 1, 3 ), ( 4, 3, 2 ) )   # Voigt index of ij
     n = np.asarray( n ) / np.linalg.norm( n )
     G = np.array( [ [ sum( C[vo[i][j], vo[k][m]] * n[j] * n[m]
