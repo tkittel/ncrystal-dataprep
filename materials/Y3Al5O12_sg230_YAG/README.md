@@ -69,9 +69,27 @@ g/cm3.
   values with expanded uncertainties from the ThermoML archive of NIST TRC
   (`input/sagi2016_thermoml.json`). At 298 K the two samples give 348.9(7.9)
   and 348.9(6.5) J/(K mol).
-- No NIST-JANAF table for Y3Al5O12. Konings et al. 1998 (adiabatic
-  calorimetry of YAG) is not open access and not in ThermoML. No other
-  table of the low-temperature heat capacity of YAG was found.
+- No NIST-JANAF table for Y3Al5O12. R. J. M. Konings, R. R. van der
+  Laan, A. C. G. van Genderen, J. C. van Miltenburg, Thermochim. Acta 313
+  (1998) 201, https://doi.org/10.1016/S0040-6031(98)00261-5 (adiabatic
+  calorimetry 5 to 420 K, drop calorimetry 470 to 880 K): no open copy
+  (OSTI ETDEWEB 584697 has the abstract only, OpenAlex lists none) and not
+  in ThermoML. No other table of the low-temperature heat capacity of YAG
+  was found.
+- Y. Sato and T. Taira, Study on the specific heat of Y3Al5O12 between
+  129 K and 573 K, Opt. Mater. Express 11 (2021) 551,
+  https://doi.org/10.1364/OME.416480 (open access, Optica open access
+  publishing agreement): Cp of YAG by DSC with a fitted equation (within
+  3% from 129 to 573 K) and a first-principles comparison, from the
+  abstract. Full text not yet read. From 129 to 160 K the two sets of
+  curves differ in Cv by 2 to 3% (0.7% at 298 K), about the accuracy
+  claimed for the fit, so it can check the curves there but
+  hardly decide between them.
+- Y. Sato, T. Taira, T. Takemasa, Opt. Express 33 (2025) 9479,
+  https://doi.org/10.1364/OE.540655 (open access): thermal expansion and
+  thermal diffusivity of single crystal and ceramic YAG measured from 160
+  to 500 K, with tabulated thermal properties (specific heat among them)
+  and fitted equations, from the abstract. Full text not yet read.
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''
   --emax 0`): `'Y3AL5O12|YAG\b|GARNET|Y3AL|YTTRIUM.?AL'`,
   `'Y3|YTTRIUM.?ALUM|Y-AL|AL5|AL5O12'`, `'39-Y-CMP'`. None on YAG.
@@ -186,8 +204,10 @@ K, 30% at 41 K and 17% at 67 K above the measured C).
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
-Measured points scatter too much below 6 K to judge phonondb there. No
-measurement covers 70 to 298 K for pure YAG (Konings et al. 1998 would).
+Measured points scatter too much below 6 K to judge phonondb there. From 70
+to 298 K only the DSC fit of Sato and Taira 2021 (129 to 573 K, within 3%)
+was found, not yet read, and the two sets of curves differ by only 2 to 3%
+at 129 to 160 K. Konings et al. 1998 (5 to 420 K) has no open copy.
 The entropy is not compared, as the measurements read stop at 67 K.
 
 ## Validation
@@ -226,6 +246,9 @@ were read off figures, with their uncertainty.
   low-temperature heat capacity of YAG (Konings et al. 1998, not open
   access) would check them, but is not needed for the decision, as the
   differences are 7 to 60 points.
+- Sato and Taira 2021 (DSC, 129 to 573 K) and Sato et al. 2025 (160 to
+  500 K) are open access but not yet read: whether they give tables of
+  Cp or thermal expansion, and their uncertainties, is open.
 - The file name uses an acronym (FILE_NAMES.md).
 
 ## References
