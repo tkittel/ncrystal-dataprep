@@ -1,0 +1,20 @@
+{
+ "id": "houben2019_sn",
+ "reference": {
+  "authors": ["K.Houben", "J.K.Jochum", "D.P.Lozano", "M.Bisht", "E.Menendez", "D.G.Merkel", "R.Ruffer", "A.I.Chumakov", "S.Roelants", "B.Partoens", "M.V.Milosevic", "F.M.Peeters", "S.Couet", "A.Vantomme", "K.Temst", "M.J.Van Bael"],
+  "title": "In situ study of the alpha-Sn to beta-Sn phase transition in low-dimensional systems: Phonon behavior and thermodynamic properties",
+  "publication": "Physical Review B 100 (2019) 075408",
+  "year": 2019,
+  "doi": "10.1103/PhysRevB.100.075408"
+ },
+ "origin": "Mean squared displacement along the beam of the 119Sn atoms of a beta-Sn reference foil at 110 K, derived from its phonon density of states measured by nuclear inelastic scattering (resolution 1 meV), Table IV of the publication (61(3) pm^2, with a Lamb-Mossbauer factor of 0.41(2)). Its entropy in the same table, 2.9(1) kB, is 8% below that of the measured heat capacity at 110 K.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [110.0],
+   "msd_AA2": [0.0061],
+   "msd_err_AA2": [0.00030000000000000003]
+  }
+ ]
+}

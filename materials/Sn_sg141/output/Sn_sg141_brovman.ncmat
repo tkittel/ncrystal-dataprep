@@ -1,0 +1,72 @@
+NCMAT v8
+#
+# Tin (beta-Sn, white tin, tetragonal, SG-141 / I4_1/amd)
+#
+# Under usual conditions this phase exists from 286 to 505K. Below 286K
+# alpha-Sn (grey tin) is stable, but the transformation is very slow, so
+# beta-Sn is also commonly found at lower temperatures.
+#
+# Structure converted from:
+#
+#    "The precision determination of lattice constants by the powder and
+#     rotating crystal methods and applications"
+#    Straumanis, M. E. [Journal of Applied Physics 20, 1949]
+#    DOI: https://dx.doi.org/10.1063/1.1698520
+#    Crystallography Open Database entry 9012005
+#    https://www.crystallography.net/cod/9012005.html
+#
+# That entry has a=5.83146Aa and c=3.18129Aa at 25C (the values of the
+# paper, converted from kX units). COD 9008570 (Wyckoff 1963) has the same
+# values in kX units as if in Aa (a=5.8197, c=3.17488).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1534488.html
+#    https://www.crystallography.net/cod/7040217.html
+#    https://www.crystallography.net/cod/7222460.html
+#    https://www.materialsproject.org/materials/mp-84
+#
+# The VDOS curve at 300K was extracted by T. Kittelmann using the engauge
+# digitizer software from Fig. 4 (solid curve) of:
+#
+#    "Direct determination of the phonon density of states in beta-Sn"
+#    A. Barla, R. Rueffer, A. I. Chumakov, J. Metge, J. Plessel and
+#    M. M. Abd-Elmeguid, Phys. Rev. B 61 (2000) R14881
+#    https://doi.org/10.1103/PhysRevB.61.R14881
+#
+# It is not the density of states measured there, but the calculation shown
+# with it, of E. G. Brovman and Yu. Kagan, Sov. Phys. Solid State 8 (1966)
+# 1120. The curve is too soft: the measured entropy at 298.15K [1] implies
+# phonon energies 7.8% higher than those of the curve, and its harmonic heat
+# capacity is 65% above the measured one [2] at 10K and 14% at 30K. So its
+# mean squared displacement at 293K, 0.0260Aa^2, is too large: the force
+# constants of the Materials Project (mp-84) give 0.0199Aa^2.
+#
+# The site is anisotropic, but no uij are given.
+#
+# References:
+#  [1]: J. D. Cox, D. D. Wagman and V. A. Medvedev, "CODATA Key Values for
+#       Thermodynamics", Hemisphere, New York (1989)
+#  [2]: R. J. Corruccini and J. J. Gniewek, "Specific heats and enthalpies of
+#       technical solids at low temperatures", NBS Monograph 21 (1960),
+#       https://doi.org/10.6028/NBS.MONO.21
+#
+@CELL
+  lengths 5.83146 !! 3.18129
+  angles 90 90 90
+@SPACEGROUP
+  141:1
+@ATOMSITES
+  Sn 0 0 0
+@DYNINFO
+  element  Sn
+  fraction 1
+  type     vdos
+  vdos_egrid 0.0016759 0.0184349
+  vdos_density .0531392 .0945335 .150109 .213574 .286094 .396231 .503733 .592516
+    .655594 .692495 .689801 .669612 .633298 .588878 .54714 .51319 .48579 .468322
+    .456413 .448441 .441464 .434488 .428441 .42271 .417991 .415075 .411851
+    .407347 .402843 .394486 .386226 .37996 .378779 .382702 .397434 .423217
+    .474034 .543061 .622614 .721921 .819083 .903185 .971724 1 .972552 .896022
+    .796909 .678025 .547771 .432472 .32284 .240839 .17676 .123845 .0778986
+    .0462663 .0247447 .0118274 .00659815 .00298692 0

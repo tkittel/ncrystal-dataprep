@@ -1,0 +1,19 @@
+{
+ "id": "corruccini1960_sn",
+ "reference": {
+  "authors": ["R.J.Corruccini", "J.J.Gniewek"],
+  "title": "Specific heats and enthalpies of technical solids at low temperatures: a compilation from the literature",
+  "publication": "NBS Monograph 21 (1960)",
+  "year": 1960,
+  "doi": "10.6028/NBS.MONO.21"
+ },
+ "origin": "Heat capacity of white tin (beta-Sn) in the normal state from 4 to 300 K, smoothed values of Table 4 of the publication (J/(g K), multiplied by 118.71 g/mol) from the measurements of Corak and Satterthwaite 1956, Goodman 1957, Keesom and van den Ende 1932, Lange 1924 and Rodebush 1923. Stated accuracy at best about 1% up to 20 K and 0.2% above 40 K.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [4.0, 5.0, 6.0, 8.0, 10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 300.0],
+   "cp_J_per_K_mol": [0.02908, 0.0641, 0.1508, 0.4986, 0.9616, 2.683, 4.748, 6.885, 9.022, 12.58, 15.43, 17.57, 19.23, 20.54, 21.61, 22.44, 23.5, 24.22, 24.69, 25.17, 25.4, 25.64, 25.88, 26.12, 26.23, 26.35]
+  }
+ ]
+}

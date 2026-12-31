@@ -1,0 +1,20 @@
+{
+ "id": "corruccini1960_sn_entropy",
+ "reference": {
+  "authors": ["R.J.Corruccini", "J.J.Gniewek"],
+  "title": "Specific heats and enthalpies of technical solids at low temperatures: a compilation from the literature",
+  "publication": "NBS Monograph 21 (1960)",
+  "year": 1960,
+  "doi": "10.6028/NBS.MONO.21"
+ },
+ "origin": "Entropy of white tin (beta-Sn) from 10 to 300 K, integrated from the heat capacities of Table 4 of the publication (Cp/T, with Cp - gamma T interpolated in ln T by monotone cubic splines, gamma = 1.80 mJ/(K^2 mol), and as T^3 below 4 K). S(298.15 K) = 51.40 J/(K mol), 0.4% above the CODATA value of 51.18(8).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 300.0],
+   "s_J_per_K_mol": [0.2878, 0.9894, 2.039, 3.327, 4.773, 7.877, 11.0, 14.02, 16.85, 19.51, 21.99, 24.31, 28.51, 32.19, 35.45, 38.39, 41.06, 43.49, 45.73, 47.81, 49.75, 51.56]
+  }
+ ]
+}

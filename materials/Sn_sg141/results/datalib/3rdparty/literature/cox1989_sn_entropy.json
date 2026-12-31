@@ -1,0 +1,21 @@
+{
+ "id": "cox1989_sn_entropy",
+ "reference": {
+  "authors": ["J.D.Cox", "D.D.Wagman", "V.A.Medvedev"],
+  "title": "CODATA Key Values for Thermodynamics",
+  "publication": "Hemisphere, New York (1989)",
+  "year": 1989,
+  "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440315&Mask=2"
+ },
+ "origin": "Entropy of white tin (beta-Sn) at 298.15 K, the CODATA key value (an evaluation of calorimetry, so shown as calculated), as given by the NIST Chemistry WebBook.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [298.15],
+   "s_J_per_K_mol": [51.18],
+   "s_err_J_per_K_mol": [0.08]
+  }
+ ]
+}

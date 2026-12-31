@@ -1,0 +1,8 @@
+# K. Houben et al., Phys. Rev. B 100 (2019) 075408, Table IV, row beta-Sn
+# foil: properties of the phonon density of states of 119Sn measured by
+# nuclear inelastic scattering at 110K (resolution 1 meV): vibrational
+# entropy S and heat capacity C per atom (kB), mean internal energy per atom
+# Uint (meV), Lamb-Mossbauer factor fLM, mean squared displacement u2 (pm^2)
+# and mean force constant B (N/m), with the errors of the publication.
+T_K,S_kB,S_err,Uint_meV,Uint_err,fLM,fLM_err,u2_pm2,u2_err,B_N_per_m,B_err,C_kB,C_err
+110,2.9,0.1,32,2,0.41,0.02,61,3,69,3,2.6,0.1

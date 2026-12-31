@@ -26,26 +26,30 @@ NCMAT v8
 #    https://www.crystallography.net/cod/7222460.html
 #    https://www.materialsproject.org/materials/mp-84
 #
-# The VDOS curve and the shapes of the anisotropic displacements (uij) were
-# calculated with Phonopy [1] for 293K, from the force constants of the
-# Materials Project [2] (VASP and pheasy, at its relaxed cell a=5.837Aa,
-# c=3.155Aa). Only the shapes of the uij are used, the magnitudes of the
-# displacements follow from the VDOS curve. The measured entropy at 298.15K
-# [3] implies phonon energies 4% lower than those of the curve, and mean
-# squared displacements about 7% larger. The uij have U33/U11=1.13, in line
-# with the anisotropy of the Mossbauer effect in single crystals [4].
+# The VDOS curve at 300K was extracted by T. Kittelmann using the engauge
+# digitizer software from Fig. 4 (solid curve) of:
+#
+#    "Direct determination of the phonon density of states in beta-Sn"
+#    A. Barla, R. Rueffer, A. I. Chumakov, J. Metge, J. Plessel and
+#    M. M. Abd-Elmeguid, Phys. Rev. B 61 (2000) R14881
+#    https://doi.org/10.1103/PhysRevB.61.R14881
+#
+# It is not the density of states measured there, but the calculation shown
+# with it, of E. G. Brovman and Yu. Kagan, Sov. Phys. Solid State 8 (1966)
+# 1120. The curve is too soft: the measured entropy at 298.15K [1] implies
+# phonon energies 7.8% higher than those of the curve, and its harmonic heat
+# capacity is 65% above the measured one [2] at 10K and 14% at 30K. So its
+# mean squared displacement at 293K, 0.0260Aa^2, is too large: the force
+# constants of the Materials Project (mp-84) give 0.0199Aa^2.
+#
+# The site is anisotropic, but no uij are given.
 #
 # References:
-#  [1]: "First principles phonon calculations in materials science",
-#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
-#  [2]: Materials Project, phonons of mp-84,
-#       https://www.materialsproject.org/materials/mp-84
-#  [3]: J. D. Cox, D. D. Wagman and V. A. Medvedev, "CODATA Key Values for
+#  [1]: J. D. Cox, D. D. Wagman and V. A. Medvedev, "CODATA Key Values for
 #       Thermodynamics", Hemisphere, New York (1989)
-#  [4]: A. A. Opalenko and A. A. Kornilova, "Anisotropy of the Mossbauer
-#       Effect in beta-Sn under Pressure and the Lattice Dynamics", Phys.
-#       Status Solidi B 150 (1988) 25,
-#       https://doi.org/10.1002/pssb.2221500104
+#  [2]: R. J. Corruccini and J. J. Gniewek, "Specific heats and enthalpies of
+#       technical solids at low temperatures", NBS Monograph 21 (1960),
+#       https://doi.org/10.6028/NBS.MONO.21
 #
 @CELL
   lengths 5.83146 !! 3.18129
@@ -53,16 +57,16 @@ NCMAT v8
 @SPACEGROUP
   141:1
 @ATOMSITES
-  Sn 0 0 0 uij 0.0185 0.0185 0.02084 0 0 0
+  Sn 0 0 0
 @DYNINFO
-  element Sn
+  element  Sn
   fraction 1
-  type vdos
-  vdos_egrid 0.002 0.01875
-  vdos_density .055393 .071748 .091328 .11477 .14322 .17873 .22615 .29485 .36551
-     .44844 .46423 .52364 .62812 .63753 .53218 .46253 .43327 .42148 .42331 .41619
-     .40461 .39485 .38659 .3794 .37344 .37852 .39234 .39248 .39383 .38272 .30894
-     .35766 .43333 .45142 .44329 .40196 .37581 .36599 .36579 .3771 .39322 .41165
-     .43388 .41118 .3956 .48354 .49959 .51247 .5479 .60799 .71003 .88347 .98916 1
-     .89499 .6689 .42744 .36267 .34627 .33421 .32012 .25867 .18381 .12934 .07229
-     .012642 .00015318 0
+  type     vdos
+  vdos_egrid 0.0016759 0.0184349
+  vdos_density .0531392 .0945335 .150109 .213574 .286094 .396231 .503733 .592516
+    .655594 .692495 .689801 .669612 .633298 .588878 .54714 .51319 .48579 .468322
+    .456413 .448441 .441464 .434488 .428441 .42271 .417991 .415075 .411851
+    .407347 .402843 .394486 .386226 .37996 .378779 .382702 .397434 .423217
+    .474034 .543061 .622614 .721921 .819083 .903185 .971724 1 .972552 .896022
+    .796909 .678025 .547771 .432472 .32284 .240839 .17676 .123845 .0778986
+    .0462663 .0247447 .0118274 .00659815 .00298692 0

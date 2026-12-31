@@ -1,9 +1,25 @@
-# Validation of Sn_sg141.ncmat against measured total cross sections.
+summary = """
+White tin (beta-Sn) with the cell of Straumanis (1949, COD 9012005, a=5.83146Aa, c=3.18129Aa at 25C), stable from 286 to 505K and metastable below. The VDOS and the shape of the anisotropic displacements (U33/U11=1.13) come from phonopy with the force constants of the Materials Project (mp-84, DFT). The heat capacity is within 2% of the measured one from 15 to 80K and the entropy within 0.5% from 40 to 110K, but 1.7% below CODATA at 298K, as the phonons soften on heating. The digitised calculation of Brovman and Kagan (1966) gives a mean squared displacement 31% larger at 293K and heat capacity 38% too high at 15K.
+
+Below 10K the heat capacity is too high (49% at 6K), as the DFT sound velocities are too low. Inelastic scattering uses the incoherent approximation, though tin scatters almost only coherently. Below the Bragg cut-off (2.4meV) three of four measured total cross sections are 12 to 18% below the file, for reasons not known.
+"""
+summary_ncrystal = "4.4.7"
+
+# Validation of Sn_sg141.ncmat against measured total cross sections, heat capacities,
+# entropies and a mean squared displacement.
+
+[[datafile]]
+file = "Sn_sg141_brovman.ncmat"
+label = "Brovman and Kagan (digitised)"
+reason = "The phonon spectrum calculated by Brovman and Kagan 1966, digitised from a figure of Barla et al. 2000, without uij: heat capacity 38% above the measured one at 15 K and 14% at 30 K, entropy 3.9% above that of CODATA at 298 K, and a mean squared displacement at 293 K 31% above that of Sn_sg141.ncmat (Bragg cross section 15% lower at 1.5 Aa wavelength, 24% at 0.8 Aa)."
+extra = true
 
 [[plot]]
 kind = "total_xs"
+title = "total cross section"
 cfg = ["", "bragg=0"]
-comment = "Below the Bragg cut-off (2.4 meV) the measurements of Palevsky, Zhitarev et al. and Knopf et al. are 12-18% below the model, those of Mayer et al. scatter about 10% above it. Above the cut-off Mayer et al. agree with the model within 2%, and the data of Palevsky and of Havens et al. lie between the curves with and without Bragg scattering, as for large crystals."
+extra_cfg = ["temp=478K"]
+comment = "Below the Bragg cut-off (2.4 meV, 5.83 Aa) Palevsky 1954, Zhitarev et al. 1981 and Knopf et al. 1997 are 12 to 18% below the curve, those of Mayer et al. 1981 scatter about 10% above it. Absorption is most of the cross section there (4.45 barn of 4.97 at 0.5 meV): the 0.603(9) barn at 2200 m/s of Mughabghab 2006, 3.7% below that of NCrystal, would lower the curve by 3%, so the difference is not explained. Above the cut-off Mayer et al. agree with the curve within 2% up to 20 eV, and the data of Palevsky and of Havens et al. 1948 lie between the curves with and without Bragg scattering, as for large crystals. The phonon spectra change the total by at most a few percent: inelastic scattering is 2.2 barn of the total at 1.5 Aa."
 
 [[plot.data]]
 exfor = "30592002"
@@ -13,6 +29,7 @@ exfor = "11355003"
 
 [[plot.data]]
 exfor = "11355004"
+extra = true
 
 [[plot.data]]
 exfor = "41323007"
@@ -23,3 +40,53 @@ exfor = "22451016"
 [[plot.data]]
 exfor = "11795003"
 note = "read from a curve"
+extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity"
+cfg = [""]
+comment = "The values of Corruccini and Gniewek 1960 are smoothed from the measurements of five studies (accuracy at best 1% up to 20 K and 0.2% above 40 K), in the normal state (tin is superconducting below 3.72 K). Sn_sg141.ncmat is within 2% of them from 15 to 80 K. Below 10 K it is too high (49% at 6 K, 9% at 8 K): its sound velocities give a Debye temperature of 135 K at 0 K, against 195 K from the measured heat capacity. Above 80 K it falls below the measurements, by 2.6% at 100 K and 4.9% at 300 K, as the phonons soften on heating and Cp rises above Cv: at 200 K Cp - gamma T reaches 3R, the limit of any harmonic Cv."
+xmin = 3
+xmax = 150
+
+[[plot.data]]
+literature = "corruccini1960_sn"
+gamma = [1.75e-03, 1.85e-03]
+gamma_reference = "10.1103/PhysRev.123.491"
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = "The entropy at a temperature tests the mean logarithm of the phonon energies there. Sn_sg141.ncmat is within 0.5% of the entropy integrated from the heat capacity of Corruccini and Gniewek 1960 from 40 to 110 K, and 2.1% below at 298 K (the phonon energies 3.5% too high against CODATA), as the phonons soften on heating. The entropy integrated from the heat capacity is 0.4% above that of CODATA at 298 K."
+xmin = 10
+xmax = 300
+
+[[plot.data]]
+literature = "corruccini1960_sn_entropy"
+gamma = [1.75e-03, 1.85e-03]
+gamma_reference = "10.1103/PhysRev.123.491"
+
+[[plot.data]]
+literature = "cox1989_sn_entropy"
+gamma = [1.75e-03, 1.85e-03]
+gamma_reference = "10.1103/PhysRev.123.491"
+
+[[plot]]
+kind = "msd"
+title = "displacements"
+cfg = [""]
+comment = "Houben et al. 2019 derived the mean squared displacement along the beam from the phonon spectrum of 119Sn in a tin foil measured by nuclear inelastic scattering at 110 K. Sn_sg141.ncmat is 27% above it. That spectrum lacks low energy modes, which carry much of the displacement: its entropy, 2.9(1) kB, is 8% below the one of the measured heat capacity (3.16 kB), which Sn_sg141.ncmat matches within 0.5%. From the measured entropy at 298 K the displacement at room temperature is about 7% above that of Sn_sg141.ncmat, but its low energy modes are too many (see the heat capacity), which acts the other way. Not shown: the Debye temperature of 161 K from X-ray diffraction of Hong et al. 1995 (msd 0.0140 Aa^2 at 293 K), known only from its abstract."
+xmin = 2
+xmax = 505
+
+[[plot.data]]
+literature = "houben2019_sn"
+element = "Sn"
+
+[[plot]]
+kind = "vdos"
+title = "phonon spectrum"
+cfg = [""]
+no_data_reason = "The phonon spectra of tin measured by nuclear inelastic scattering (Barla et al. 2000, Houben et al. 2019) are only shown in figures of the publications."

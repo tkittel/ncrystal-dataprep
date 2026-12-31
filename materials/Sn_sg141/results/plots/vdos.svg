@@ -348,7 +348,7 @@ L 376.139063 207.531032
 L 381.31938 208.189554 
 L 386.499696 208.644319 
 L 391.680013 209.020463 
-" clip-path="url(#pff2975cf06)" style="fill: none; stroke: #1f77b4; stroke-linecap: square"/>
+" clip-path="url(#pff2975cf06)" style="fill: none; stroke: #8c8c8c; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="line2d_20">
     <path d="M 49.779107 209.020463 
@@ -469,7 +469,7 @@ L 383.614187 198.829248
 L 388.250785 207.238234 
 L 392.887383 208.998868 
 L 397.523982 209.020463 
-" clip-path="url(#pff2975cf06)" style="fill: none; stroke: #ff7f0e; stroke-linecap: square"/>
+" clip-path="url(#pff2975cf06)" style="fill: none; stroke: #d62728; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
    <g id="line2d_21">
     <path d="M 49.916799 209.020463 
@@ -617,7 +617,7 @@ L 386.126436 207.765587
 L 388.115842 209.020463 
 L 419.94634 209.020463 
 L 419.94634 209.020463 
-" clip-path="url(#pff2975cf06)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #2ca02c"/>
+" clip-path="url(#pff2975cf06)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1f77b4"/>
    </g>
    <g id="patch_3">
     <path d="M 49.779107 209.020463 
@@ -644,28 +644,28 @@ L 457.79976 3.00024
      <path d="M 56.079107 13.63149 
 L 63.079107 13.63149 
 L 70.079107 13.63149 
-" style="fill: none; stroke: #1f77b4; stroke-linecap: square"/>
+" style="fill: none; stroke: #8c8c8c; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_21">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.679107" y="16.08149" transform="rotate(-0 75.679107 16.08149)">old file (NCrystal 4.4.6) (Brovman and Kagan 1966, digitised), msd(293K)=0.0260Aa^2</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.679107" y="16.08149" transform="rotate(-0 75.679107 16.08149)">NCrystal 4.4.6 stdlib: Brovman and Kagan 1966 (calculation, digitised), msd(293K)=0.0260Aa^2</text>
     </g>
     <g id="line2d_23">
      <path d="M 56.079107 25.601217 
 L 63.079107 25.601217 
 L 70.079107 25.601217 
-" style="fill: none; stroke: #ff7f0e; stroke-linecap: square"/>
+" style="fill: none; stroke: #d62728; stroke-width: 1.6; stroke-linecap: square"/>
     </g>
     <g id="text_22">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.679107" y="28.051217" transform="rotate(-0 75.679107 28.051217)">new file (phonopy, Materials Project force constants), msd(293K)=0.0199Aa^2</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.679107" y="28.051217" transform="rotate(-0 75.679107 28.051217)">PROPOSED: Materials Project mp-84 (DFT, phonopy), msd(293K)=0.0199Aa^2</text>
     </g>
     <g id="line2d_24">
      <path d="M 56.079107 37.570943 
 L 63.079107 37.570943 
 L 70.079107 37.570943 
-" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #2ca02c"/>
+" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1f77b4"/>
     </g>
     <g id="text_23">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.679107" y="40.020943" transform="rotate(-0 75.679107 40.020943)">Materials Project mp-84 (tabulated DOS), msd(293K)=0.0191Aa^2</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="75.679107" y="40.020943" transform="rotate(-0 75.679107 40.020943)">alternative: Materials Project mp-84 (DOS as tabulated), msd(293K)=0.0191Aa^2</text>
     </g>
    </g>
   </g>
