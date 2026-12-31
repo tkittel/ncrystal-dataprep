@@ -23,10 +23,11 @@
 
 
 # Writes ZrO2_sg14_Zirconia.ncmat: structure of Howard et al. (1988, COD
-# 9016714, neutron powder), VDOS curves of the earlier file, and shapes of
-# the displacements (uij) from phonondb (scripts/phonons.py). Also
-# output/ZrO2_sg14_Zirconia_phonondb.ncmat with the VDOS curves of the later
-# phonondb entry instead, a candidate shown on the validation page.
+# 9016714, neutron powder), VDOS curves of the file of NCrystal 4.4.6, and
+# shapes of the displacements (uij) from phonondb (scripts/phonons.py). Also
+# output/ZrO2_sg14_Zirconia.ncmat, the proposed data file, with the VDOS
+# curves of the later phonondb entry instead, which agree better with the
+# heat capacity measured by Kelley (1944).
 
 import json
 import lzma
@@ -39,10 +40,9 @@ from phonons import cell, sites
 from ncdataprep import matutils, phonons
 
 fn = 'ZrO2_sg14_Zirconia.ncmat'
-fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 phonondb_params = 'phonondb_mp-2858_phonopy_params.yaml.xz'
 
-header = """
+head = """
 Zirconium dioxide (ZrO2, zirconia, baddeleyite, monoclinic, SG-14 / P2_1/c)
 
 Under usual conditions this phase exists from 0 to about 1440-1480K, where
@@ -61,13 +61,34 @@ Structure converted from:
 This crystal structure is also compatible with structure obtained from:
 
 COMPATIBLE
+"""
 
+phonopy_ref = """\
+ [1]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)"""
+
+cp_ref = """\
+Kelley, K. K., "Specific heat of zirconium dioxide at low
+      temperatures", Ind. Eng. Chem. 36 (1944) 377,
+      https://doi.org/10.1021/ie50412a022, as evaluated in the
+      NIST-JANAF Thermochemical Tables (table O-052)"""
+
+tail = """
+The shapes of the anisotropic displacements (uij) were calculated with
+Phonopy for 293K, from the PBEsol phonon calculation of mp-2858 in the
+later version of phonondb [2]. Only the shapes are used, the magnitudes of
+the displacements follow from the VDOS curves.
+"""
+
+# The file of NCrystal 4.4.6, with the curves of Ramic:
+header = head + f"""
 The VDOS curves were calculated using Phonopy[1] input files from[2] and
 OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+They are too soft at low energies: their harmonic heat capacity is above
+the measured one [4] by 7.7% at 100K and 3.8% at 200K.
 
 References:
- [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
+{phonopy_ref}
  [2]: Kyoto University database of phonon calculations (phonondb), files
       for ZrO2 (mp-2858) of its version of 2018-04-17. A later version is
       at:
@@ -76,25 +97,29 @@ References:
       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
       Chemical Theory and Computation 16 (2020) 5212,
       https://doi.org/10.1021/acs.jctc.0c00569
+ [4]: {cp_ref}
+""" + tail
 
-The shapes of the anisotropic displacements (uij) were calculated with
-Phonopy for 293K, from the PBEsol phonon calculation of mp-2858 in the
-later version of phonondb [2]. Only the shapes are used, the magnitudes of
-the displacements follow from the VDOS curves.
-"""
+# The proposed file, with the curves of phonondb (output/vdos_phonondb.txt
+# of scripts/phonons.py), at the cell of the phonondb calculation:
+header_phonondb = head + """
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-2858 (with Born charges) in phonondb [2], made at its
+relaxed cell (a={a:.4f}Aa, b={b:.4f}Aa, c={c:.4f}Aa, beta={beta:.2f}deg).
+Their harmonic heat capacity is above the measured one [3] by 2.9% at 100K
+and 2.2% at 200K, and their entropy at 298.15K is 2.0% above.
+
+References:
+PHONOPY,
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
+ [2]: phonondb of A. Togo, ZrO2 (mp-2858):
+    https://mdr.nims.go.jp/datasets/3e0ffbae-6aa5-4053-964b-f33279abc6db
+ [3]: CPREF
+""".replace( 'PHONOPY', phonopy_ref ).replace( 'CPREF', cp_ref ) + tail
 
 compatible = ( 'https://www.crystallography.net/cod/1528984.html',
                'https://www.crystallography.net/cod/2300296.html',
                'https://www.materialsproject.org/materials/mp-2858' )
-
-# The VDOS paragraph of the variant with the curves of phonondb (replacing
-# that of the header and the reference to OCLIMAX):
-vdos_phonondb = """
-The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-calculation of mp-2858 (with Born charges) in the later version of phonondb
-[2], made at its relaxed cell (a={a:.4f}Aa, b={b:.4f}Aa, c={c:.4f}Aa,
-beta={beta:.2f}deg).
-"""
 
 def phonondb_cell():
     # The cell parameters (Aa, degrees) of the unit cell of the phonondb
@@ -109,15 +134,6 @@ def phonondb_cell():
     a, b, c = ( float( np.linalg.norm( v ) ) for v in ( va, vb, vc ) )
     beta = float( np.degrees( np.arccos( va @ vc / ( a * c ) ) ) )
     return { 'a' : a, 'b' : b, 'c' : c, 'beta' : beta }
-
-def phonondb_header( text ):
-    vdos = vdos_phonondb.lstrip( '\n' ).format( **phonondb_cell() )
-    start = text.index( 'The VDOS curves were calculated' )
-    refs = text.index( 'References:' )
-    oclimax = text.index( ' [3]:' )
-    end = text.index( '\n\n', oclimax )
-    return ( text[:start] + vdos + '\n'
-             + text[refs:oclimax].rstrip( '\n' ) + text[end:] )
 
 def uij( site ):
     # Rounded to 4 digits.
@@ -141,21 +157,21 @@ def composer( text, with_uij = True ):
     return comp
 
 def main():
-    text = header.replace( 'COMPATIBLE', '\n'.join( f'   {u}'
-                                                    for u in compatible ) )
-    comp = composer( text )
+    compat = '\n'.join( f'   {u}' for u in compatible )
+    comp = composer( header.replace( 'COMPATIBLE', compat ) )
     old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
     for di in old.dyninfos:
         comp.set_dyninfo_vdos( di.atomData.displayLabel(),
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn )
-    comp = composer( phonondb_header( text ) )
+    comp = composer( header_phonondb.format( **phonondb_cell() )
+                     .replace( 'COMPATIBLE', compat ) )
     curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
     keys = curves.read_text().splitlines()[2].split()[3:]
     for el in ( 'Zr', 'O' ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
             curves, keys.index( el ) + 1 ) )
-    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
+    matutils.write_ncmat( comp, fn, where = 'output' )
 
 if __name__ == '__main__':
     main()

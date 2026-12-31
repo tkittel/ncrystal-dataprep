@@ -1,24 +1,19 @@
 summary = """
-Zirconia in its monoclinic form (baddeleyite), stable up to about 1440-1480K, where it turns tetragonal on heating. The cell (a=5.1505, b=5.2116, c=5.3173Aa, beta=99.23deg) and the atomic positions are those of the neutron powder refinement of Howard et al. (1988) at room temperature. The anisotropic displacements have the shapes of the PBEsol phonons of phonondb (mp-2858). The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files.
+Zirconia in its monoclinic form (baddeleyite), stable up to about 1440-1480K, where it turns tetragonal on heating. The cell (a=5.1505, b=5.2116, c=5.3173Aa, beta=99.23deg) and the atomic positions are those of the neutron powder refinement of Howard et al. (1988) at room temperature. The VDOS curves and the shapes of the anisotropic displacements are those of phonondb entry mp-2858 (DFT, PBEsol).
 
-The harmonic heat capacity is 7.7% above the NIST-JANAF Cp at 100K, 1.4% at 298.15K and within 1% from 400 to 500K, and the entropy 5.3% above at 298.15K and within 1.3% from 1000 to 1400K. The mean squared displacements at 295K are 20% (Zr) and 6% (O) below the Uiso of Howard et al. With the later phonondb calculation the Cp is 2.9% above at 100K, the entropy 2.0% at 298.15K, and the displacements 28% and 15% below.
+Against the calorimetry of Kelley (1944, 54 to 295K, as evaluated in NIST-JANAF) the harmonic heat capacity is 2 to 3% high from 54 to 200K, and the entropy at 298.15K is 2.0% high. Curves made with OCLIMAX from the 2018 version of phonondb are 13% too high at 54K and 7.7% at 100K. No measured heat capacity below 54K is among the data used. The mean squared displacements at 295K are 28% (Zr) and 15% (O) below the Uiso of Howard et al., which can include static disorder.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of ZrO2_sg14_Zirconia.ncmat against the heat capacity and entropy
-# of NIST-JANAF and the displacements from neutron powder diffraction.
-
-[[datafile]]
-file = "ZrO2_sg14_Zirconia_phonondb.ncmat"
-label = "phonondb (PBEsol)"
-reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-2858, with Born charges) from which the curves of ZrO2_sg14_Zirconia.ncmat were made. Its harmonic entropy at 298.15 K is +2.0% from NIST-JANAF (ZrO2_sg14_Zirconia.ncmat: +5.3%), and its mean squared displacements at 295 K are 0.00300 (Zr) and 0.00542 Aa^2 (O), against 0.00334 and 0.00601 Aa^2 of ZrO2_sg14_Zirconia.ncmat and the Uiso of Howard et al. 1988, 0.00418 and 0.00640 Aa^2."
-extra = true
+# of NIST-JANAF (from the calorimetry of Kelley 1944 below 298.15 K) and
+# the displacements from neutron powder diffraction.
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF (table O-052), an evaluation of calorimetry. The harmonic Cv of ZrO2_sg14_Zirconia.ncmat is +7.7%, +3.8%, +1.4%, -0.3% and -0.7% from Cp at 100, 200, 298.15, 400 and 500 K, that of phonondb +2.9%, +2.2%, +0.6%, -0.7% and -1.1%. From 500 K on, Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends there."
+comment = "NIST-JANAF (table O-052), whose values below 298.15 K come from the adiabatic calorimetry of Kelley 1944 (54.3 to 295 K), and the Debye and Einstein functions that Kelley fitted to his measurements (quoted by NIST-JANAF, within 0.4% of its values at 100, 200 and 298.15 K). The harmonic Cv of ZrO2_sg14_Zirconia.ncmat (phonondb mp-2858) is +2.3%, +2.6% and +2.8% from the fit at 54.3, 80 and 100 K, and +2.9%, +2.2% and +0.6% from NIST-JANAF at 100, 200 and 298.15 K: its phonons are slightly too soft (Cv can not exceed Cp, so the excess is a lower bound of the error). The curves made with OCLIMAX from the 2018 version of phonondb mp-2858 are much softer: +13.0%, +9.1% and +7.5% from the fit and +7.7%, +3.8% and +1.4% from NIST-JANAF. NIST-JANAF states no uncertainty for Cp. No measured Cp below 54 K is among the data used. From 500 K on, Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends there."
 xmin = 50
 xmax = 500
 
@@ -27,11 +22,16 @@ literature = "janaf_o052_zro2"
 divide_by = 3
 gamma = [0, 0]
 
+[[plot.data]]
+literature = "kelley1944_zro2_fit"
+divide_by = 3
+gamma = [0, 0]
+
 [[plot]]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF (table O-052), an evaluation of calorimetry, for the monoclinic phase up to its transition at 1478 K. The harmonic entropy of ZrO2_sg14_Zirconia.ncmat is +10.1%, +5.3%, +1.3% and +0.2% from it at 100, 298.15, 1000 and 1400 K, that of phonondb +1.1%, +2.0%, -0.2% and -1.1%. The entropy implies phonon energies 3.6% above those of ZrO2_sg14_Zirconia.ncmat and 1.3% above those of phonondb at 298.15 K, and 2.2% above and 0.3% below them at 1000 K."
+comment = "NIST-JANAF (table O-052), for the monoclinic phase up to its transition at 1478 K: the calorimetry of Kelley 1944 from 54.3 K, extrapolated below with his fit (2.30 J/(K mol) at 54.3 K), with an uncertainty of 0.33 J/(K mol) at 298.15 K. The harmonic entropy of ZrO2_sg14_Zirconia.ncmat is +1.1%, +2.0%, -0.2% and -1.1% from it at 100, 298.15, 1000 and 1400 K, that of the curves made with OCLIMAX from the 2018 version of phonondb mp-2858 +10.1%, +5.3%, +1.3% and +0.2%. The entropy gained from 54.3 to 298.15 K, all measured, is +2.2% and +4.9% from that of NIST-JANAF. The entropy implies phonon energies 1.3% above those of ZrO2_sg14_Zirconia.ncmat and 3.6% above those of the curves made with OCLIMAX at 298.15 K, and 0.3% below and 2.2% above them at 1000 K."
 xmin = 50
 xmax = 1400
 
@@ -44,7 +44,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Zr"
 cfg = [""]
-comment = "Uiso of Zr refined by Howard et al. 1988 (neutron powder diffraction at room temperature, taken as 295 K): 0.00418 Aa^2. ZrO2_sg14_Zirconia.ncmat gives 0.00334 Aa^2 at 295 K (-20%), phonondb 0.00300 (-28%)."
+comment = "Uiso of Zr refined by Howard et al. 1988 (neutron powder diffraction at room temperature, taken as 295 K): 0.00418 Aa^2. ZrO2_sg14_Zirconia.ncmat gives 0.00300 Aa^2 at 295 K (-28%), the curves made with OCLIMAX from the 2018 version of phonondb mp-2858 0.00334 (-20%). Uiso from powder data can include static disorder, and other refinements of ZrO2 scatter widely, so they do not decide between the curves."
 xmin = 5
 xmax = 1000
 
@@ -56,7 +56,7 @@ element = "Zr"
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Mean Uiso of the two O sites (both of multiplicity 4) refined by Howard et al. 1988 (neutron powder diffraction at room temperature, taken as 295 K): 0.00640 Aa^2. ZrO2_sg14_Zirconia.ncmat gives 0.00601 Aa^2 at 295 K (-6%), phonondb 0.00542 (-15%)."
+comment = "Mean Uiso of the two O sites (both of multiplicity 4) refined by Howard et al. 1988 (neutron powder diffraction at room temperature, taken as 295 K): 0.00640 Aa^2. ZrO2_sg14_Zirconia.ncmat gives 0.00542 Aa^2 at 295 K (-15%), the curves made with OCLIMAX from the 2018 version of phonondb mp-2858 0.00601 (-6%). Uiso from powder data can include static disorder, and other refinements of ZrO2 scatter widely, so they do not decide between the curves."
 xmin = 5
 xmax = 1000
 
@@ -68,4 +68,4 @@ element = "O"
 kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
-no_data_reason = "No measured phonon spectrum of ZrO2 is among the data used."
+no_data_reason = "The phonon density of states of monoclinic ZrO2 measured by inelastic neutron scattering from 300 K up (Li et al., Phys. Rev. B 91, 144302, 2015) is only given in figures, so it is not among the data used."

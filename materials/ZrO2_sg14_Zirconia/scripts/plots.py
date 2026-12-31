@@ -22,22 +22,25 @@
 ################################################################################
 
 # Plots for the README: Bragg cross sections of the structures compared (also
-# without uij), Zr-O distances, VDOS curves (of the file, of phonondb and of
-# the Materials Project), heat capacity and entropy against NIST-JANAF, msd
-# against the measured displacements, and total cross sections of the file of
-# NCrystal 4.4.6 and the proposed file. Also a check of the uij orientation
-# with independent structure factors, and the files for ncrystal-datalib:
-# validation plots, the heat capacity and entropy of NIST-JANAF, the
-# displacements of Howard et al. 1988 and the phonondb variant.
+# without uij), Zr-O distances, VDOS curves (of NCrystal 4.4.6, of phonondb
+# and of the Materials Project), heat capacity and entropy against NIST-JANAF
+# from 100 to 1000 K, and below 300 K against the calorimetry of Kelley
+# (1944) as evaluated there, msd against the measured displacements, and
+# total cross sections of the file of NCrystal 4.4.6, the same with the quick
+# fix and the proposed file. Also a check of the uij orientation with
+# independent structure factors, and the files for ncrystal-datalib, for the
+# proposed data file as final: validation plots, the heat capacity and
+# entropy of NIST-JANAF, the fit of Kelley and the displacements of Howard
+# et al. 1988.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 import produce
-from produce import fn, fn_phonondb
+from produce import fn
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import compare, matutils, plots, review
 
 name = 'ZrO2'
 mpid = 2858
@@ -55,16 +58,65 @@ cifs = ( ( 'COD 9016714 (Howard et al. 1988, neutron)', 'cod_9016714.cif' ),
 ref_index = 3
 bonds = ( ( 'Zr', 'O', 7 ), )
 # Uiso of Howard et al. (O: mean of O1 and O2).
-measured = ( ( 'Howard et al. 1988', 295, { 'Zr' : 0.00418, 'O' : 0.00640 } ),
-             )
+measured = ( ( compare.measured( 'Howard 1988, neutron powder (Uiso)' ), 295,
+               { 'Zr' : 0.00418, 'O' : 0.00640 } ), )
+OLD = compare.old( 'Ramic (phonondb 2018, OCLIMAX)' )
+NEW = compare.proposed( 'phonondb mp-2858 (PBEsol)' )
+MP = compare.candidate( 'Materials Project mp-2858 (total DOS)' )
+KELLEY = 'Kelley 1944'
+# Kelley (1944) measured Cp by adiabatic calorimetry from 54.3 to 295 K.
+# NIST-JANAF (text of table O-052) takes its values below 298.15 K from
+# there, and quotes the Debye and Einstein functions fitted by Kelley,
+# D(345/T) + E(513/T) + E(861/T) (each for 3 degrees of freedom, per mol of
+# ZrO2), with which it gives the entropy at 54.3 K, 0.5507 cal/(K mol).
+kelley_theta = ( 345.0, 513.0, 861.0 )
+kelley_range = ( 54.3, 295.0 )
+kelley_s0 = 0.5507 * 4.184
+# Temperatures (K) where the curves are compared with the fit of Kelley.
+kelley_at = ( 54.3, 60, 70, 80, 100, 150, 200, 250, 295 )
 
 def files():
-    return ( ( compare.old( 'Whittle et al. 2006' ),
-               matutils.subdir( 'input' ) / fn ),
-             ( compare.proposed( 'Howard et al. 1988' ),
+    # The file of NCrystal 4.4.6, the same with the quick fix (results/) and
+    # the proposed file (output/).
+    return ( ( 'NCrystal 4.4.6', matutils.subdir( 'input' ) / fn ),
+             ( 'quick fix (VDOS of NCrystal 4.4.6)',
                matutils.subdir( 'results' ) / fn ),
-             ( compare.candidate( 'VDOS of phonondb mp-2858 (PBEsol)' ),
-               matutils.subdir( 'output' ) / fn_phonondb ) )
+             ( 'proposed (VDOS of phonondb mp-2858)',
+               matutils.subdir( 'output' ) / fn ) )
+
+def thermo_files():
+    # The data files with different VDOS curves (the quick fix keeps those
+    # of NCrystal 4.4.6).
+    return ( ( OLD, matutils.subdir( 'results' ) / fn ),
+             ( NEW, matutils.subdir( 'output' ) / fn ) )
+
+def cv_s( T ):
+    # Harmonic Cv and S per mol of atoms at temperatures T of the data files
+    # of thermo_files() and of the total DOS of the Materials Project.
+    Em, gm, _ = compare.mp_phonon_dos( mpid )
+    out = { lbl : ( compare.cv_file( f, T ), compare.entropy_file( f, T ) )
+            for lbl, f in thermo_files() }
+    out[MP] = ( np.array( [ compare.cv( Em, gm, t ) for t in T ] ),
+                np.array( [ compare.entropy( Em, gm, t ) for t in T ] ) )
+    return out
+
+def kelley_cp( T ):
+    # Cp of the fit of Kelley (per mol of ZrO2) at temperatures T.
+    def debye( x ):
+        t = np.linspace( 1e-9, x, 4001 )
+        return 3 / x**3 * np.trapezoid( t**4 * np.exp( t )
+                                        / np.expm1( t )**2, t )
+    def einstein( x ):
+        return x * x * np.exp( x ) / np.expm1( x )**2
+    d, e1, e2 = kelley_theta
+    return np.array( [ 3 * compare.R * ( debye( d / t ) + einstein( e1 / t )
+                                         + einstein( e2 / t ) )
+                       for t in T ] )
+
+def janaf_low():
+    # Temperatures, Cp and S of NIST-JANAF from 100 to 298.15 K (from the
+    # measurements of Kelley), per mol of ZrO2.
+    return compare.janaf( janaf_table, tmin = 100, tmax = 298.15 )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -154,28 +206,27 @@ def check_uij():
         print( f'uij check, {lbl}: max deviation of F^2 {dev:.1e} ({n} hkl,'
                ' d>0.8Aa)' )
 
+
 def plot_vdos( plt ):
     E, ph = read_curves()
-    f = matutils.subdir( 'results' ) / fn
+    f = matutils.subdir( 'input' ) / fn
     n = len( elements ) + 1
     fig, axs = plt.subplots( n, 1, figsize = ( 6.4, 2.0 * n ), sharex = True,
                              layout = 'constrained' )
     tot_file, tot_ph = 0.0, 0.0
     for ax, e in zip( axs, elements, strict = False ):
         Ef, gf = compare.full_vdos( f, e )
-        ax.plot( 1e3 * Ef, gf / 1e3, lw = 1,
-                 label = 'file (phonondb 2018 and OCLIMAX, Ramic)' )
-        ax.plot( 1e3 * E, ph[e] / 1e3, lw = 1, label = 'phonondb mp-2858 '
-                 '(PBEsol, version of NIMS MDR)' )
+        ax.plot( 1e3 * Ef, gf / 1e3, label = OLD, **compare.style( OLD ) )
+        ax.plot( 1e3 * E, ph[e] / 1e3, label = NEW, **compare.style( NEW ) )
         tot_file = tot_file + fractions[e] * np.interp( E, Ef, gf,
                                                         right = 0.0 )
         tot_ph = tot_ph + fractions[e] * ph[e]
         ax.set_title( e, loc = 'left' )
     Em, gm, _ = compare.mp_phonon_dos( mpid )
-    axs[-1].plot( 1e3 * E, tot_file / 1e3, lw = 1, label = 'file' )
-    axs[-1].plot( 1e3 * E, tot_ph / 1e3, lw = 1, label = 'phonondb' )
-    axs[-1].plot( 1e3 * Em, gm / 1e3, lw = 1, label = (
-        f'Materials Project (mp-{mpid}, own relaxed cell)' ) )
+    axs[-1].plot( 1e3 * E, tot_file / 1e3, label = OLD,
+                  **compare.style( OLD ) )
+    axs[-1].plot( 1e3 * E, tot_ph / 1e3, label = NEW, **compare.style( NEW ) )
+    axs[-1].plot( 1e3 * Em, gm / 1e3, label = MP, **compare.style( MP ) )
     axs[-1].set_title( 'Total', loc = 'left' )
     for ax in axs:
         ax.set_ylabel( 'VDOS [1/meV]' )
@@ -185,41 +236,29 @@ def plot_vdos( plt ):
     axs[-1].set_xlim( 0, 1.05e3 * E[ tot_ph > 1e-3 * tot_ph.max() ].max() )
     plots.save( fig, 'vdos.svg' )
 
-def msd_at( f, t ):
-    info = NC.createInfo( f'{f};temp={t}K' )
-    return { ai.atomData.displayLabel() : ai.msd for ai in info.atominfos }
-
-def plot_msd( plt ):
-    T = np.linspace( 5, 1000, 60 )
-    msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in files()[1:] }
+def plot_msd():
+    # msd of the VDOS curves of the file and of phonondb against the
+    # measured Uiso.
     ph = phonondb()['elements']
-    fig, axs = plt.subplots( 1, len( elements ), figsize = ( 6.4, 3.0 ),
-                             layout = 'constrained', sharey = True )
-    for ax, e in zip( axs, elements, strict = True ):
-        for ( lbl, m ), ls in zip( msd.items(), ( '-', ':' ), strict = True ):
-            ax.plot( T, [ v[e] for v in m ], ls, lw = 1, label = lbl )
-        ax.plot( [ 293 ], [ ph[e]['msd'] ], 'ks', ms = 4,
-                 label = 'phonondb (phonopy)' )
-        for ( lbl, t, u ), mk in zip( measured, 'odv^', strict = False ):
-            if e in u:
-                ax.plot( [ t ], [ u[e] ], mk, ms = 5, mfc = 'none',
-                         color = 'C3', label = lbl )
-        ax.set_title( e, loc = 'left' )
-        ax.set_xlabel( 'Temperature [K]' )
-        ax.set_xlim( 0, T[-1] )
-    axs[0].set_ylabel( 'msd [Aa^2]' )
-    axs[0].set_ylim( 0, None )
-    axs[0].legend( frameon = False, fontsize = 6 )
-    plots.save( fig, 'msd.svg' )
+    review.plot_msd( thermo_files(),
+                     elements, measured, ( (
+                         compare.candidate( 'phonondb (phonopy)' ), 293,
+                         { e : v['msd'] for e, v in ph.items() } ), ) )
+    for lbl, t, u in measured:
+        for lf, f in thermo_files():
+            print( f'{lbl} at {t}K: ' + ', '.join(
+                f'{e} {v:.5f} Aa^2 ({v / review.msd_at( f, t )[e]:.2f}x '
+                f'the msd of {lf})' for e, v in u.items() ) )
 
 def plot_xs( plt ):
-    # Total cross sections of the file of NCrystal 4.4.6 and the proposed
-    # file, at 293.15 and 77 K.
+    # Total cross sections of the file of NCrystal 4.4.6, the same with the
+    # quick fix and the proposed file, at 293.15 and 77 K.
     wl = np.linspace( 0.3, 8.0, 771 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
                              layout = 'constrained' )
     for i, t in enumerate( ( '293.15K', '77K' ) ):
-        for ( lbl, f ), ls in zip( files()[:2], ( '--', '-' ), strict = True ):
+        for ( lbl, f ), ls in zip( files(), ( '--', ':', '-' ),
+                                   strict = True ):
             for ax, cfg in zip( axs, ( '', ';bragg=0' ), strict = True ):
                 m = NC.load( f'{f};temp={t}{cfg}' )
                 ax.plot( wl, compare.total_xs( m, wl ), ls, color = f'C{i}',
@@ -234,6 +273,21 @@ def plot_xs( plt ):
         ax.set_ylim( 0, None )
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
+    print_xs()
+
+def print_xs():
+    # Relative change of the total cross section at 293.15 K from the quick
+    # fix (VDOS of NCrystal 4.4.6) to the proposed file, in bands of
+    # wavelength.
+    a, b = ( f for _, f in files()[1:] )
+    for cfg, what in ( ( '', 'polycrystal' ),
+                       ( ';bragg=0', 'without Bragg scattering' ) ):
+        for lo, hi in ( ( 1, 2 ), ( 4, 6 ), ( 8, 12 ) ):
+            wl = np.linspace( lo, hi, 201 )
+            xa, xb = ( compare.total_xs( NC.load(
+                f'{f};temp=293.15K{cfg}' ), wl ) for f in ( a, b ) )
+            print( f'Total cross section at 293.15K, {what}, {lo}-{hi}Aa:'
+                   f' proposed/quick fix-1 {xb.mean() / xa.mean() - 1:+.2%}' )
 
 def summary():
     for lbl, f in files():
@@ -266,16 +320,96 @@ def summary():
                + ', from per-axis VDOS ' + ' '.join(
                    f'{v["U_from_vdos"]:.5f}' for v in s['axes'] ) )
 
+
 def plot_thermo():
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1400 )
     sel = T <= 1000
-    dev = compare.plot_thermo( files()[1:], T[sel], cp[sel] / 3, S[sel] / 3,
-                               'NIST-JANAF', 1000 )
+    dev = compare.plot_thermo( thermo_files(), T[sel], cp[sel] / 3,
+                               S[sel] / 3, 'NIST-JANAF', 1000 )
     for lbl, ( dc, ds ) in dev.items():
         print( f'{lbl}: Cv/Cp-1 and phonon energies from entropy at',
                ', '.join( f'{t:g}K {c:+.3f} {100 * s:+.1f}%' for t, c, s
                           in zip( T[sel], dc, ds, strict = True )
                           if t in ( 100, 200, 298.15, 500, 800 ) ) )
+
+def numbers():
+    # Per curve set of cv_s(): Cv/Cp-1 against the fit of Kelley at the
+    # temperatures of kelley_at, and against NIST-JANAF from 100 to 298.15
+    # K, S/S-1 against NIST-JANAF there, and the same for the entropy gained
+    # from 54.3 K (the measured part).
+    Tj, cpj, Sj = janaf_low()
+    fit = kelley_cp( kelley_at )
+    t0 = kelley_range[0]
+    cs_k, cs_j, cs_0 = cv_s( kelley_at ), cv_s( Tj ), cv_s( [ t0 ] )
+    out = {}
+    for lbl, ( c, s ) in cs_j.items():
+        out[lbl] = { 'fit' : cs_k[lbl][0] / ( fit / 3 ) - 1,
+                     'cv' : c / ( cpj / 3 ) - 1, 's' : s / ( Sj / 3 ) - 1,
+                     'ds' : ( s - cs_0[lbl][1][0] )
+                     / ( ( Sj - kelley_s0 ) / 3 ) - 1 }
+    return Tj, out
+
+def plot_kelley( plt ):
+    # Cv of the curves against the Cp of Kelley (fit and NIST-JANAF values)
+    # below 300 K, Cv/Cp-1 (lines: against the fit, points: against
+    # NIST-JANAF), and the harmonic entropy against NIST-JANAF (points: the
+    # entropy at T, squares: the entropy gained from 54.3 K), per mol of
+    # atoms.
+    Tj, cpj, _ = janaf_low()
+    Tc = np.linspace( 5, 300, 300 )
+    Tk = np.linspace( *kelley_range, 100 )
+    fit = kelley_cp( Tk ) / 3
+    curves, pts = cv_s( Tc ), cv_s( Tk )
+    _, n = numbers()
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.4 ),
+                             layout = 'constrained' )
+    labels = [ OLD, NEW, MP ]
+    for lbl, st in zip( labels, compare.styles( labels ), strict = True ):
+        axs[0].plot( Tc, curves[lbl][0], label = f'Cv, {lbl}', **st )
+        axs[1].plot( Tk, 100 * ( pts[lbl][0] / fit - 1 ), label = lbl, **st )
+        axs[1].plot( Tj, 100 * n[lbl]['cv'], 'o', ms = 4,
+                     color = st['color'] )
+        axs[2].plot( Tj, 100 * n[lbl]['s'], marker = 'o', ms = 4,
+                     label = lbl, **st )
+        axs[2].plot( Tj, 100 * n[lbl]['ds'], 's', ms = 5, mfc = 'none',
+                     color = st['color'] )
+    meas = compare.measured( f'{KELLEY}, as evaluated in NIST-JANAF'
+                             f' {janaf_table}' )
+    axs[0].plot( Tk, fit, 'k--', lw = 1, label = (
+        f'Cp, fit of {KELLEY} (quoted in NIST-JANAF)' ) )
+    axs[0].plot( Tj, cpj / 3, 'o', ms = 4, label = f'Cp, {meas}',
+                 **compare.style( meas ) )
+    axs[1].plot( [], [], 'ko', ms = 4, label = 'against NIST-JANAF'
+                 f' {janaf_table} (lines: against the fit of {KELLEY})' )
+    axs[2].plot( [], [], 'ks', ms = 5, mfc = 'none', label = (
+        f'entropy gained from {kelley_range[0]:g} K (measured part)' ) )
+    axs[0].set_xlim( 0, 300 )
+    axs[0].set_ylim( 0, None )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
+    axs[2].set_ylabel( 'S / S(NIST-JANAF) - 1 [%]' )
+    for ax in axs[1:]:
+        ax.set_xlim( 0, 300 )
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+    for ax in axs:
+        ax.set_xlabel( 'Temperature [K]' )
+        ax.legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'kelley.svg' )
+
+def print_numbers():
+    Tj, n = numbers()
+    fit = kelley_cp( Tj[:2] ) / janaf_low()[1][:2] - 1
+    print( f'Fit of {KELLEY} against NIST-JANAF Cp at 100 and 200 K: '
+           + ', '.join( spct( x ) for x in fit ) )
+    for lbl, d in n.items():
+        print( f'{lbl}:' )
+        print( f'  Cv/Cp-1 against the fit of {KELLEY}: ' + ', '.join(
+            f'{t:g} K {spct( x )}' for t, x
+            in zip( kelley_at, d['fit'], strict = True ) ) )
+        print( '  against NIST-JANAF: ' + ', '.join(
+            f'{t:g} K Cv/Cp-1 {spct( c )}, S/S-1 {spct( s )}, S-S(54.3 K)'
+            f' {spct( ds )}' for t, c, s, ds
+            in zip( Tj, d['cv'], d['s'], d['ds'], strict = True ) ) )
 
 # Files for ncrystal-datalib (the validation page of the data file).
 
@@ -290,6 +424,10 @@ howard_ref = { 'authors' : [ 'C.J.Howard', 'R.J.Hill', 'B.E.Reichert' ],
                'publication' : 'Acta Crystallographica B44 (1988) 116-120',
                'year' : 1988, 'doi' : '10.1107/S0108768187010279' }
 janaf_id = f'janaf_{janaf_table.lower().replace( "-", "" )}_{name.lower()}'
+kelley_ref = { 'authors' : [ 'K.K.Kelley' ], 'title' : 'Specific heat of'
+               ' zirconium dioxide at low temperatures', 'publication' :
+               'Industrial and Engineering Chemistry 36 (1944) 377', 'year'
+               : 1944, 'doi' : '10.1021/ie50412a022' }
 
 def pct( x ):
     # A relative difference as a percentage, without sign.
@@ -330,37 +468,58 @@ def implied( s, s0 ):
     d = ( s - s0 ) / ( 3 * compare.R )
     return f'{pct( d )} {"above" if d > 0 else "below"}'
 
+
 def validation():
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1400 )
     T = list( T )
-    cand = files()[1:]
-    r = [ compare.cv_file( f, T ) / ( cp / 3 ) - 1 for _, f in cand ]
-    s = [ compare.entropy_file( f, T ) for _, f in cand ]
+    new, old = ( f for _, f in thermo_files()[::-1] )
+    r = [ compare.cv_file( f, T ) / ( cp / 3 ) - 1 for f in ( new, old ) ]
+    s = [ compare.entropy_file( f, T ) for f in ( new, old ) ]
     tend = cp_end( T, r )
-    temps = ( 100, 200, 298.15, 400, 500 )
+    _, n = numbers()
+    dn, do = n[NEW], n[OLD]
+    k = { t : i for i, t in enumerate( kelley_at ) }
+    fit3 = lambda d: listed( [ spct( d['fit'][k[t]] ) # noqa: E731
+                               for t in ( 54.3, 80, 100 ) ] )
     cp_comment = (
-        f'NIST-JANAF (table {janaf_table}), an evaluation of calorimetry.'
-        f' The harmonic Cv of {fn} is {at( T, r[0], temps )} from Cp at 100,'
-        f' 200, 298.15, 400 and 500 K, that of phonondb'
-        f' {at( T, r[1], temps )}. From {tend:g} K on, Cp exceeds the'
-        ' harmonic Cv of both by more than they differ (by thermal expansion'
-        ' and anharmonicity), so the plot ends there.' )
+        f'NIST-JANAF (table {janaf_table}), whose values below 298.15 K come'
+        f' from the adiabatic calorimetry of {KELLEY} (54.3 to 295 K), and'
+        ' the Debye and Einstein functions that Kelley fitted to his'
+        ' measurements (quoted by NIST-JANAF, within 0.4% of its values at'
+        f' 100, 200 and 298.15 K). The harmonic Cv of {fn} (phonondb'
+        f' mp-{mpid}) is {fit3( dn )} from the fit at 54.3, 80 and 100 K, and'
+        f' {at( T, r[0], ( 100, 200, 298.15 ) )} from NIST-JANAF at 100, 200'
+        ' and 298.15 K: its phonons are slightly too soft (Cv can not exceed'
+        ' Cp, so the excess is a lower bound of the error). The curves made'
+        f' with OCLIMAX from the 2018 version of phonondb mp-{mpid} are much'
+        f' softer: {fit3( do )} from the fit and'
+        f' {at( T, r[1], ( 100, 200, 298.15 ) )} from NIST-JANAF. NIST-JANAF'
+        ' states no uncertainty for Cp. No measured Cp below 54 K is among'
+        f' the data used. From {tend:g} K on, Cp exceeds the harmonic Cv of'
+        ' both by more than they differ (by thermal expansion and'
+        ' anharmonicity), so the plot ends there.' )
     ts = ( 100, 298.15, 1000, 1400 )
     s0 = { t : S[T.index( t )] / 3 for t in ts }
     sat = { t : [ si[T.index( t )] for si in s ] for t in ts }
-    rs = [ [ sat[t][k] / s0[t] - 1 for t in ts ] for k in range( 2 ) ]
+    rs = [ [ sat[t][j] / s0[t] - 1 for t in ts ] for j in range( 2 ) ]
+    i = list( janaf_low()[0] ).index( 298.15 )
     s_comment = (
-        f'NIST-JANAF (table {janaf_table}), an evaluation of calorimetry,'
-        ' for the monoclinic phase up to its transition at 1478 K. The'
-        f' harmonic entropy of {fn} is {listed( [ spct( x ) for x in rs[0] ] )}'
-        ' from it at 100, 298.15, 1000 and 1400 K, that of phonondb'
-        f' {listed( [ spct( x ) for x in rs[1] ] )}. The entropy implies'
-        f' phonon energies {implied( sat[298.15][0], s0[298.15] )} those of'
-        f' {fn} and {implied( sat[298.15][1], s0[298.15] )} those of'
-        ' phonondb at 298.15 K, and'
+        f'NIST-JANAF (table {janaf_table}), for the monoclinic phase up to its'
+        f' transition at 1478 K: the calorimetry of {KELLEY} from 54.3 K,'
+        ' extrapolated below with his fit (2.30 J/(K mol) at 54.3 K), with'
+        ' an uncertainty of 0.33 J/(K mol) at 298.15 K. The harmonic'
+        f' entropy of {fn} is {listed( [ spct( x ) for x in rs[0] ] )} from'
+        ' it at 100, 298.15, 1000 and 1400 K, that of the curves made with'
+        f' OCLIMAX from the 2018 version of phonondb mp-{mpid}'
+        f' {listed( [ spct( x ) for x in rs[1] ] )}. The entropy gained from'
+        f' 54.3 to 298.15 K, all measured, is {spct( dn["ds"][i] )} and'
+        f' {spct( do["ds"][i] )} from that of NIST-JANAF. The entropy'
+        f' implies phonon energies {implied( sat[298.15][0], s0[298.15] )}'
+        f' those of {fn} and {implied( sat[298.15][1], s0[298.15] )} those of'
+        ' the curves made with OCLIMAX at 298.15 K, and'
         f' {implied( sat[1000][0], s0[1000] )} and'
         f' {implied( sat[1000][1], s0[1000] )} them at 1000 K.' )
-    msd = [ compare_msd( f ) for _, f in cand ]
+    msd = [ review.msd_at( f, measured[0][1] ) for f in ( new, old ) ]
     msd_comments = {}
     for e in elements:
         u = measured[0][2][e]
@@ -370,22 +529,15 @@ def validation():
             f'{what} refined by Howard et al. 1988 (neutron powder'
             f' diffraction at room temperature, taken as 295 K): {u:.5f}'
             f' Aa^2. {fn} gives {msd[0][e]:.5f} Aa^2 at 295 K'
-            f' ({rel( msd[0][e], u )}), phonondb {msd[1][e]:.5f}'
-            f' ({rel( msd[1][e], u )}).' )
-    i = T.index( 298.15 )
-    reason = (
-        'VDOS from the later version of the PBEsol phonon calculation of'
-        f' phonondb (mp-{mpid}, with Born charges) from which the curves of'
-        f' {fn} were made. Its harmonic entropy at 298.15 K is'
-        f' {spct( s[1][i] / ( S[i] / 3 ) - 1 )} from NIST-JANAF ({fn}:'
-        f' {spct( s[0][i] / ( S[i] / 3 ) - 1 )}), and its mean squared'
-        f' displacements at 295 K are {msd[1]["Zr"]:.5f} (Zr) and'
-        f' {msd[1]["O"]:.5f} Aa^2 (O), against {msd[0]["Zr"]:.5f} and'
-        f' {msd[0]["O"]:.5f} Aa^2 of {fn} and the Uiso of Howard et al.'
-        f' 1988, {measured[0][2]["Zr"]:.5f} and {measured[0][2]["O"]:.5f}'
-        ' Aa^2.' )
-    no_vdos = ( f'No measured phonon spectrum of {name} is among the data'
-                ' used.' )
+            f' ({rel( msd[0][e], u )}), the curves made with OCLIMAX from the'
+            f' 2018 version of phonondb mp-{mpid} {msd[1][e]:.5f}'
+            f' ({rel( msd[1][e], u )}). Uiso from powder data can include'
+            ' static disorder, and other refinements of ZrO2 scatter'
+            ' widely, so they do not decide between the curves.' )
+    no_vdos = ( f'The phonon density of states of monoclinic {name} measured'
+                ' by inelastic neutron scattering from 300 K up (Li et al.,'
+                ' Phys. Rev. B 91, 144302, 2015) is only given in figures,'
+                ' so it is not among the data used.' )
     lo = name.lower()
     plots_msd = ''.join( f'''\
 [[plot]]
@@ -403,13 +555,8 @@ element = "{e}"
 ''' for e in elements )
     return f'''\
 # Validation of {fn} against the heat capacity and entropy
-# of NIST-JANAF and the displacements from neutron powder diffraction.
-
-[[datafile]]
-file = "{fn_phonondb}"
-label = "phonondb (PBEsol)"
-reason = {q( reason )}
-extra = true
+# of NIST-JANAF (from the calorimetry of Kelley 1944 below 298.15 K) and
+# the displacements from neutron powder diffraction.
 
 [[plot]]
 kind = "heat_capacity"
@@ -421,6 +568,11 @@ xmax = {tend:g}
 
 [[plot.data]]
 literature = "{janaf_id}"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "kelley1944_{lo}_fit"
 divide_by = 3
 gamma = [0, 0]
 
@@ -443,9 +595,6 @@ title = "phonon spectra"
 cfg = [""]
 no_data_reason = {q( no_vdos )}
 '''
-
-def compare_msd( f ):
-    return msd_at( f, measured[0][1] )
 
 def export_thermo():
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1400 )
@@ -478,13 +627,33 @@ def export_howard():
             [ { 'temperatures_K' : [ float( t ) ],
                 'msd_AA2' : [ u[e] ] } ] )
 
+
+def export_kelley():
+    T = np.r_[ kelley_range[0], np.arange( 60.0, 291.0, 10.0 ),
+               kelley_range[1] ]
+    compare.export_literature(
+        f'kelley1944_{name.lower()}_fit', kelley_ref, f'Heat capacity Cp of'
+        f' monoclinic {name} per mol of {name} from {T[0]:g} to {T[-1]:g} K,'
+        ' the range of the adiabatic calorimetry of the publication, from'
+        ' the sum of Debye and Einstein functions fitted there to the'
+        ' measurements, D(345/T) + E(513/T) + E(861/T), each for 3 degrees'
+        ' of freedom, as quoted in the text of table O-052 of NIST-JANAF'
+        ' (M.W.Chase, J. Phys. Chem. Ref. Data, Monograph 9, 1998). It is'
+        ' within 0.4% of the values of NIST-JANAF at 100, 200 and 298.15 K,'
+        ' which come from the same measurements. A fit, so shown as'
+        ' calculated.', 'heat_capacity',
+        [ { 'temperatures_K' : T.tolist(),
+            'cp_J_per_K_mol' : [ round( float( x ), 3 )
+                                 for x in kelley_cp( T ) ] } ],
+        calculated = True )
+
 def datalib():
-    # Files for ncrystal-datalib: validation plots, the heat capacity and
-    # entropy of NIST-JANAF, the displacements of Howard et al. 1988, and
-    # the data file with the phonon spectra of phonondb.
+    # Files for ncrystal-datalib, for the proposed data file as final:
+    # validation plots, the heat capacity and entropy of NIST-JANAF, the fit
+    # of Kelley and the displacements of Howard et al. 1988.
     compare.export_validation( fn, validation() )
-    compare.export_datafile( fn_phonondb )
     export_thermo()
+    export_kelley()
     export_howard()
 
 def main():
@@ -495,7 +664,9 @@ def main():
     check_uij()
     plot_vdos( plt )
     plot_thermo()
-    plot_msd( plt )
+    plot_kelley( plt )
+    print_numbers()
+    plot_msd()
     plot_xs( plt )
     datalib()
     summary()
