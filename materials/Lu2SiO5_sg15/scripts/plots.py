@@ -120,7 +120,7 @@ def structures():
                load( inp / fn, ';comp=bragg' ), '-' ),
              ( 'COD 2300211 (Cong et al. 2009, X-ray)',
                cif( 'cod_2300211.cif' ), ':' ),
-             ( 'mp-16969 (DFT, PBE)', cif( 'mp-16969.cif' ), '--' ) ]
+             ( 'mp-16969 (DFT)', cif( 'mp-16969.cif' ), '--' ) ]
 
 def print_distances( structs ):
     for lbl, m, _ in structs:

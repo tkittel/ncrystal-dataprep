@@ -20,14 +20,14 @@ The triage claims were checked and hold:
 
 - Structure, cell, density: bcc, a=3.1473 Aa, density 10.2194 g/cm3, as
   in COD 9008543 (Wyckoff 1963, = AMCSD 0011221). COD 9012432 (Jette and
-  Foote, J. Chem. Phys. 3 (1935) 605) gives 3.1410, in kX units (times
+  Foote, J. Chem. Phys. 3 (1935) 605, doi 10.1063/1.1749562) gives 3.1410, in kX units (times
   1.00202: 3.1473). mp-129: 3.1676 (+0.6%).
 - The site (2a, m-3m) is isotropic, so no uij.
 - VDOS: the grid (2.5 to 8.07 THz, 128 points) and shape match Fig. 4 of
   the Mo chapter of Landolt-Boernstein III/13a (Schober and Dederichs,
   pp. 86-92, doi 10.1007/10201666_27), the spectrum at 296K of the
   Born-von Karman fit of Powell, Martel and Woods, Can. J. Phys. 55 (1977)
-  1601. The chapter gives no table, so the curve was read off the figure.
+  1601, doi 10.1139/p77-204. The chapter gives no table, so the curve was read off the figure.
 - msd at 293K: 0.00278 Aa^2 (B 0.220), -12.1% against Butt et al. 1988
   (0.25(2), -1.5 sigma), -0.2% against Sears and Shelley 1991 (fitted to
   the same spectrum of Powell et al.).
@@ -48,7 +48,10 @@ twice, no Materials Project entry, VDOS reference to the volume only.
 - NIST-JANAF Mo-002 (melting point 2896K, Cp and S from 100K).
 - C. Kittel, Introduction to Solid State Physics, 8th ed. (2005), chapter
   6, table 2: gamma 2.0 mJ/(K^2 mol).
-- Butt et al. 1988 and Sears and Shelley 1991 (tables in `input/*.csv`).
+- N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
+  (1988) 396, doi 10.1107/S0108767387011929, and V. F. Sears and S. A.
+  Shelley, Acta Cryst. A47 (1991) 441, doi 10.1107/S0108767391002970
+  (tables in `input/*.csv`).
 - EXFOR search (`ncdataprep exfor '42-MO-0' --emax 10`, EXFOR of
   2026-09-08): 31 subentries. Used: 30413002 (Kropff Moreno et al. 1978),
   11915002 (Levin et al. 1951), 31594002 (Meaze et al. 2007), 31603002

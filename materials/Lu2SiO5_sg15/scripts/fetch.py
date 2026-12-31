@@ -110,7 +110,7 @@ def main():
     fetch.cod_cif( p, 2300211, note = ( 'Cong et al. 2009, single crystal '
                                         'X-ray diffraction at 293K, setting '
                                         'I2/a' ) )
-    fetch.mp_cif( p, 16969, note = 'DFT relaxation (PBE)' )
+    fetch.mp_cif( p, 16969, note = 'DFT relaxation' )
     fetch.phonondb( p, 16969, '91bbc079-90b4-42dc-995c-f660b5808aca',
                     note = 'uij and proposed VDOS curves' )
     phonondb_2018( p, '16969-lu2sio5-c2-c-15', 'source of the VDOS curves '

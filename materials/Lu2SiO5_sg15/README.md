@@ -96,7 +96,7 @@ file unchanged (no `patchid`).
   archive of the WMD group), from which the curves of NCrystal 4.4.6 were
   made, give the same cell (795.69 Aa^3), msd and Cv as the NIMS entry
   (relative differences below 1e-14), with GGA = PS (PBEsol).
-- Materials Project mp-16969 (PBE cell, 801.37 Aa^3, 2.5% smaller than
+- Materials Project mp-16969 (DFT cell, 801.37 Aa^3, 2.5% smaller than
   measured): no phonon DOS or force constants there.
 - **No data found**: NIST-JANAF has no table of Lu2SiO5. EXFOR has no
   measurement on Lu2SiO5 or LYSO (searched for the formula, LSO, LYSO,
@@ -104,7 +104,7 @@ file unchanged (no `patchid`).
   heat capacity below room temperature, no inelastic neutron spectrum and
   no measured phonon dispersion of Lu2SiO5 were found (OpenAlex, Crossref
   and arXiv searches). Kowalski et al. 2021 (J. Chem. Thermodyn. 161
-  106483) give only high temperature enthalpies. Stokey et al. 2020 (J.
+  106483, doi:10.1016/j.jct.2021.106483) give only high temperature enthalpies. Stokey et al. 2020 (J.
   Appl. Phys. 127, 115702, doi:10.1063/1.5135016) measured the infrared
   active modes. These test the force constants, which both sets of curves
   share, so they can not tell them apart. Tian et al. 2015 (J. Eur. Ceram.
@@ -114,10 +114,13 @@ file unchanged (no `patchid`).
   172 GPa (their Table 3, `input/tian2015_table3.csv`). The other columns
   of that table (Poisson ratio 0.25, sound velocities, Debye temperature)
   follow from DFT elastic constants and are not measured.
-- **Total cross sections of Lu** (EXFOR): 21025004 (Brunner and Widder
-  1967), 30224021 (Zimmerman et al. 1967), 14018002 (Young 1968), all
-  measured on Lu2O3 with the O subtracted, and 21498012 (Knorr and Schmatz
-  1970, Lu metal, 0.14 to 3.2 meV).
+- **Total cross sections of Lu** (EXFOR): 21025004 (J. Brunner and F.
+  Widder, Helv. Phys. Acta 37 (1964) 224, report EIR-123, 1967), 30224021
+  (R. L. Zimmerman, L. Q. Amaral and R. Fulfaro, Nucl. Phys. A 95 (1967)
+  683, doi:10.1016/0375-9474(67)90861-5), 14018002 (T. E. Young 1968,
+  private communication), all measured on Lu2O3 with the O subtracted, and
+  21498012 (K. Knorr and W. Schmatz, Atomkernenergie 16 (1970) 49, Lu
+  metal, 0.14 to 3.2 meV).
 
 ## Structure
 
@@ -132,7 +135,7 @@ proposed file unless stated:
 | proposed file without uij | | | | | 0.54% |
 | NCrystal 4.4.6 (own dynamics, no uij) | 821.74 | 7.4043 | 1.614-1.640 | 2.160, 2.252 | 3.43% |
 | COD 2300211 (Cong 2009, X-ray) | 822.91 | 7.3938 | 1.614-1.641 | 2.161, 2.252 | 0.40% |
-| mp-16969 (DFT, PBE) | 801.37 | 7.5925 | 1.616-1.644 | 2.122, 2.224 | 2.31% |
+| mp-16969 (DFT) | 801.37 | 7.5925 | 1.616-1.644 | 2.122, 2.224 | 2.31% |
 
 ![Structures](results/plots/structures.svg)
 
@@ -190,7 +193,7 @@ The curves agree above about 10 meV (peaks within a fraction of a meV),
 but the OCLIMAX curves have more weight at low energy: 21.9% of the Lu
 VDOS below 10 meV against 15.6%, Si 1.8 against 1.2% and O 1.7 against
 1.1%. Their E^2 extension is 2.2 times the low-energy level of the phonopy
-curves (total g/E^2 2.2e5 against 0.99e5 per eV^3 at 1 meV), which would
+curves (total g/E^2 2.2e5 against 1.0e5 per eV^3 at 1 meV), which would
 need a mean sound velocity 23% lower:
 
 ![Low-energy limit](results/plots/lowenergy.svg)
@@ -326,8 +329,8 @@ No extra data file: the only other candidate is the curves of NCrystal
   is known. The Young's modulus of Tian et al. 2015 puts the Debye level
   at 5.7e4 per eV^3 (with a DFT Poisson ratio), 1.75 times below that of
   the proposed curves. Single crystal elastic moduli (of LYSO, Davi and
-  Rinaldi 2012, IEEE Trans. Nucl. Sci. 59, 2106, not obtainable, in
-  `open.json`) would give it without the assumed Poisson ratio.
+  Rinaldi 2012, IEEE Trans. Nucl. Sci. 59, 2106,
+  doi:10.1109/TNS.2012.2185512, not obtainable, in `open.json`) would give it without the assumed Poisson ratio.
 - The neutron and X-ray Ueq disagree by 26 to 43%. A third refinement
   (or a temperature series) would settle which is right.
 - uij of Lu: shapes of phonondb differ from the neutron refinement by up to

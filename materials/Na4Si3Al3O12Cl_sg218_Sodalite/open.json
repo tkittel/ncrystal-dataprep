@@ -1,6 +1,6 @@
 {
  "papers_wanted": [],
  "questions": [
-  "Sodalite: the old VDOS curves start at 4.5 meV and give msd at 293K 1.20-1.38x those of the current phonondb curves, which match measured Al, Si and O displacements (Antao 2008, Hassan 2004). Na and Cl lie between the two. The file uses the phonondb curves. Accept? Not signed off until decided."
+  "Na4Si3Al3O12Cl_sg218_Sodalite: the VDOS curves of NCrystal 4.4.6 (phonondb of 2018 with OCLIMAX) start at 4.5 meV and give msd at 293K 1.20 to 1.38 times those of phonopy on the phonondb entry on NIMS MDR (mp-23145, PBEsol, no imaginary modes). results/Na4Si3Al3O12Cl_sg218_Sodalite.ncmat uses the phonondb curves (output/ has the curves of NCrystal 4.4.6 with the same structure and uij). Against the Ueq of Antao et al. 2008 (synchrotron powder, room temperature) the phonondb curves give -9% (Na), +22% (Al), +15% (Si), -3% (O) and -9% (Cl), those of NCrystal 4.4.6 +7%, +56%, +52%, +20% and +11%. Hassan et al. 2004 (301K) give similar Na and Cl. No heat capacity or measured cross sections of sodalite were found. Accept the phonondb curves? Not signed off until decided."
  ]
 }

@@ -94,7 +94,7 @@ def dyn():
     # the new one, and those of phonondb.
     return ( ( compare.old( 'VDOS of Ramic (phonondb 2018), kept' ),
                matutils.subdir( 'results' ) / fn ),
-             ( compare.candidate( 'VDOS of phonondb (PBEsol, current)' ),
+             ( compare.candidate( 'VDOS of phonondb (PBEsol, NIMS MDR)' ),
                matutils.subdir( 'output' ) / fn_phonondb ) )
 
 def load( f, cfg = '' ):

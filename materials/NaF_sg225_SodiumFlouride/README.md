@@ -120,7 +120,8 @@ parameters of his Table III):
 | Na | 0.01256 | 0.01151 | 0.01122 | 0.01091 Aa^2 | 25.67 | 25.97 | 26.44 meV |
 | F | 0.01214 | 0.01144 | 0.01115 | 0.01089 Aa^2 | 28.48 | 28.76 | 29.18 meV |
 
-(msd from NCrystal for the curves, and directly from phonopy.)
+(msd from NCrystal at 293.15K for the curves, and directly from phonopy
+at 293K.)
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -143,9 +144,10 @@ mode nearest to the measurement. For the two LA rows that is another
 branch: the phonondb LA frequencies are 7.62 at (0,0,0.972) and 7.78 at
 (0.988,0.988,0) (mean deviation over all 20 then -2.6%, rms 3.9%).
 
-and 13 frequencies off the symmetry directions (Table V). Over all 20, the
-model is off by -0.5% on average (rms 2.4%, at most +7%), phonondb by
--2.5% (rms 3.6%, at most -7%). The model reproduces the model frequencies
+Buyers also gives 13 frequencies off the symmetry directions (Table V).
+Over all 20 (modes taken by index as in the table), the model is off by
+-0.5% on average (rms 2.4%, at most +7%), phonondb by -2.5% (rms 3.6%, at
+most -7%). The model reproduces the model frequencies
 of Table V within 0.012 THz only with a=4.62 Aa (with the measured 4.634
 Aa they come out about 0.4% lower), so that cell is used. The LO branch
 reaches 52.3 meV. The file ends at 43.2 meV with a peak at 41 meV, so the

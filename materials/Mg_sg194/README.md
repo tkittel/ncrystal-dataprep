@@ -27,7 +27,7 @@ Changes of `results/Mg_sg194.ncmat` against Mg_sg194.ncmat of NCrystal
 Triage (`triage.json`) found no physics problem, checked here:
 
 - Cell and density (1.7369 g/cm3) are those of Straumanis 1949 at 25C.
-  mp-153 (PBE) is 1% smaller, same pattern (`plots/structures.svg`).
+  mp-153 (DFT) is 1% smaller, same pattern (`plots/structures.svg`).
 - VDOS (290K, 4.1 to 30.2 meV, mean 20.7 meV): Cv at 100, 200, 298.15K
   15.75, 22.02, 23.56 J/(K mol) against NIST-JANAF Cp 15.76, 22.72, 24.87,
   less gamma T with gamma 1.265 mJ/(K^2 mol) (Alcock, Chase and Itkin,
@@ -35,7 +35,7 @@ Triage (`triage.json`) found no physics problem, checked here:
   298.15K within 0.6%. Own phonopy run on the mp-153 force constants
   (`scripts/phonons.py`, no imaginary modes): msd at 293.15K 0.01477 Aa^2
   against 0.01551 (file 5% larger), Cv 15.39, 21.86, 23.48.
-- Debye-Waller factors, now held: Pathak and Desai, phys. stat. sol. (a)
+- Debye-Waller factors: Pathak and Desai, phys. stat. sol. (a)
   64 (1981) 741, Table 2, B 1.278 Aa^2 at 300K, equal along a and c (file
   1.251, -2.1%). The whole table (300 to 900K, B_a, B_c and their mean,
   transcribed and checked against the page) shows B/T rising by 57% from

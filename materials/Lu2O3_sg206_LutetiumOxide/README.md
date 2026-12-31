@@ -13,7 +13,7 @@
 - **uij added** for the three sites (shapes from phonondb, mp-1427).
 - Upper limit of the phase 2762K (melting, Konings et al. 2014) instead
   of 2760K.
-- Header rewritten in the current style, with a note that the 1/v
+- Header rewritten as in docs/ncmat_style.md, with a note that the 1/v
   absorption misses the 0.14 eV resonance of Lu-176.
 - VDOS curves unchanged: they give S(298.15K)=109.68 J/(K mol), measured
   109.96, and Cv within 2.1% of the measured Cp of Justice et al. 1969
@@ -81,10 +81,12 @@ Header: "ncrystal_onlinedb2ncmat" and the dead phonondb address are gone.
   99.97%, error below 0.1% above 30K), typed into `scripts/plots.py`.
 - EXFOR 21025004 (J. Brunner and F. Widder, Helv. Phys. Acta 37 (1964)
   224, report EIR-123, 1967) and 30224021 (R. L. Zimmerman, L. Q. Amaral
-  and R. Fulfaro, Nucl. Phys. A 95 (1967) 683): total cross sections of Lu
-  from Lu2O3 powders, with O subtracted. Likewise EXFOR 14018.002-003 (T.
-  E. Young 1968, private communication) and 21322.002 (A. H. Baston, J. C.
-  Lisle, G. S. G. Tuckey, J. Nucl. Energy A 13 (1960) 35), not plotted.
+  and R. Fulfaro, Nucl. Phys. A 95 (1967) 683,
+  doi:10.1016/0375-9474(67)90861-5): total cross sections of Lu from
+  Lu2O3 powders, with O subtracted. Likewise EXFOR 14018.002-003 (T. E.
+  Young 1968, private communication) and 21322.002 (A. H. Baston, J. C.
+  Lisle, G. S. G. Tuckey, J. Nucl. Energy A 13 (1960) 35,
+  doi:10.1016/s0368-3265(60)80006-0), not plotted.
 - NIST-JANAF has no table of Lu2O3.
 
 ## Structure
@@ -128,7 +130,7 @@ Checks of the method and the series:
   uij of Y2O3, Dy2O3 and Ho2O3 at 293K (synchrotron X-ray, single
   crystals). All their off-diagonal terms have the signs of phonondb, and
   8b is elongated along [111] in both, more so in the measurement (U12/U11
-  0.18-0.21 against 0.13-0.14). Used instead of those of phonondb, they
+  0.17-0.21 against 0.13-0.14). Used instead of those of phonondb, they
   change Bragg cross sections by 0.02-0.04% on average.
 - Their Ueq (8b and 24d weighted 1:3) are below the msd of the files at
   293K for the cations: Y 0.00282, Dy 0.00315, Ho 0.00322 Aa^2, the files
@@ -137,7 +139,7 @@ Checks of the method and the series:
   and -6%. These X-ray Ueq come from a refinement with a goodness of fit of
   7.5-9.2 and small, strongly absorbing crystals, so they may well be low
   for the cations.
-- The phonondb calculations (PBEsol, no Born charges) have cells 1.2-1.5%
+- The phonondb calculations (PBEsol, no Born charges) have cells 1.2-1.6%
   below the measured ones (Y2O3 0.6%). Their mean phonon energies of Ln
   (18.1-18.3 meV) and O (50-53 meV) are within 2% of the VDOS curves of
   the Dy, Ho, Lu and Tm files (from the 2018 version of phonondb). Their
@@ -160,7 +162,7 @@ The Bragg cross sections of old and new file differ by 2.6% on average
 ## Dynamics
 
 The VDOS curves (Ramic, phonondb of 2018 with OCLIMAX) are kept. They
-agree with the current phonondb calculation (`vdos.svg`, mean energies Lu
+agree with the phonondb calculation on NIMS MDR (`vdos.svg`, mean energies Lu
 17.83/18.16 meV, O 53.07/53.33 meV) and with the total DOS of the
 Materials Project. msd at 293.15K: Lu 0.00358, O 0.00487 Aa^2 (phonondb
 in NCrystal: 0.00321, 0.00471). The measured heat capacity favours the
@@ -179,8 +181,8 @@ shift that map the sites onto the phonopy cell, and `phonons.analyse`
 rotates the displacements back. `check_uij` in `scripts/plots.py`
 recomputes all structure factors (d>0.8 Aa) from the listed sites and uij
 with the operations of Ia-3 from spglib: they agree with NCrystal to
-1e-11, while with the off-diagonal uij of O negated the largest relative
-deviation is 0.8 or more. The uij change Bragg cross sections by only
+1e-13, while with the off-diagonal uij of O negated the largest relative
+deviation is 0.31. The uij change Bragg cross sections by only
 0.04-0.06% on average (`uij.svg`), as the displacements are small and only
 moderately anisotropic.
 
@@ -213,7 +215,7 @@ absorption of NCrystal (74 barn at 2200 m/s) fails (`absorption.svg`):
 measured total cross sections of Lu agree with the 1/v absorption plus
 free scattering of Lu at 25 meV (84.6 and 81.7 against 81.1 barn), but the
 resonance of Lu-176 at 0.14 eV raises them to 355 barn at 0.144 eV (1/v
-absorption: 31 barn), and they fall below the model from 0.3 to 1.2 eV.
+absorption: 31 barn), and they fall below the model from 0.3 to 1.3 eV.
 The header says so.
 
 ![Absorption](results/plots/absorption.svg)
@@ -232,8 +234,10 @@ candidates fall far below the measured Cp (-44% and -63% at 10K, -25% and
 
 ## Open issues
 
-- Positions from DFT: the refined coordinates of Zeler et al. (deposited
-  CIF) would replace them (not asked for).
+- Positions from DFT: the refined coordinates of Zeler et al. 2014 (CSD
+  428012, not obtainable) or of Guzik et al. 2014 (Cryst. Growth Des. 14
+  (2014) 3327, doi:10.1021/cg500225v, not requested for release 5.0.0)
+  would replace them.
 - The 1/v absorption is badly wrong for Lu between 0.05 and 0.3 eV
   (resonance of Lu-176): only noted in the header. A tabulated absorption
   would need a change in NCrystal.

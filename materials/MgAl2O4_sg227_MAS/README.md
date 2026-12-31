@@ -85,14 +85,14 @@ small (0.05%):
 ![uij compared](results/plots/uij.svg)
 
 `check_uij` in `scripts/plots.py` compares the structure factors of
-NCrystal (d>0.6 Aa, 1189 hkl) with an independent sum over all atoms with
-transformed uij: they agree to 6e-13. Negating the off-diagonal uij of O
-gives deviations of 0.8.
+NCrystal (d>0.6 Aa, 1149 hkl) with an independent sum over all atoms with
+transformed uij: they agree to 1e-13. Negating the off-diagonal uij of O
+gives deviations of up to 0.38.
 
 ## Dynamics
 
 The VDOS curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic)
-agree with those of the current phonondb entry, but the file is a little
+agree with those of the phonondb entry on NIMS MDR, but the file is a little
 softer:
 
 | | msd at 293K, file | phonondb curve | phonopy | mean energy, file | phonondb |
@@ -150,7 +150,9 @@ the NIST-JANAF entropy includes 8.075 J/(K mol) at 0K (cation disorder).
 ## References
 
 - M. Ishii, J. Hiraishi, T. Yamanaka, Phys. Chem. Miner. 8, 64 (1982),
-  https://doi.org/10.1007/BF00309015
+  https://doi.org/10.1007/BF00309015, COD 9005767.
+- T. Yamanaka, J. Mineral. Soc. Japan 16, 221 (1983),
+  https://doi.org/10.2465/gkk1952.16.221, COD 5000120.
 - P. Carbonin, F. Martignago, G. Menegazzo, A. Dal Negro, Phys. Chem.
   Miner. 29, 503 (2002), https://doi.org/10.1007/s00269-002-0262-6,
   COD 9007115.

@@ -119,7 +119,7 @@ def plot_structures( plt ):
 def plot_vdos( plt ):
     _, Em, gm = mp()
     curves = ( ( kept(), compare.full_vdos( data_file() ) ),
-               ( compare.candidate( f'Materials Project mp-{mpid} (PBE, '
+               ( compare.candidate( f'Materials Project mp-{mpid} (DFT, '
                                     'phonopy)' ), ( Em, gm ) ) )
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
     for ( lbl, ( E, g ) ), st in zip( curves, compare.styles(

@@ -19,7 +19,7 @@
   "orthorombic" reported in review is already fixed in the NCrystal
   sources used as input here.
 - VDOS curves unchanged. They are 2-3% too soft against the measured
-  entropy (the current phonondb curves 1%), and the msd at 293K is within
+  entropy (the phonondb curves on NIMS MDR 1%), and the msd at 293K is within
   2-6% of the displacements of Fujino et al.
 
 ## Review of the existing file
@@ -101,8 +101,8 @@ the VDOS), from phonopy at 293K, as eigenvalues (msd per principal axis):
 | O3 | 0.00402 0.00507 0.00712 | 0.57 |
 
 They change the Bragg cross section by 0.18% on average.
-`compare.check_uij` (d>0.8 Aa, 1057 hkl) agrees to 1e-12. Negating the
-off-diagonal uij of O gives deviations of 17.
+`compare.check_uij` (d>0.8 Aa, 985 hkl) agrees to 1e-13. Negating the
+off-diagonal uij of O gives deviations of up to 0.62.
 
 ## Dynamics
 
@@ -130,7 +130,7 @@ Kirfel et al. give 7-16% lower ones (temperature not stated).
 The curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic) start
 at 15 meV and are extrapolated as E^2 below. They are 2-3% too soft
 against the JANAF entropy from 200 to 800K and give 11% too much heat
-capacity at 100K. The current phonondb curves are closer (1% and 6%).
+capacity at 100K. The phonondb curves on NIMS MDR are closer (1% and 6%).
 The difference is small, and the msd of the file agrees best with Fujino
 et al., so the curves are kept.
 `output/Mg2SiO4_sg62_MagnesiumSilicate_phonondb.ncmat` has the phonondb
@@ -156,7 +156,7 @@ COD entry at 298K is in `input/`.
 
 ## Open issues
 
-- VDOS curves of the file or of the current phonondb entry (about 2%
+- VDOS curves of the file or of the phonondb entry on NIMS MDR (about 2%
   apart in phonon energy): for the maintainer, low priority.
 - Kirfel et al. 2005 (UPSTREAM_ERRORS.md): paper not checked.
 - Melting point: 2163K (header) against 2171K (NIST-JANAF).
@@ -169,8 +169,11 @@ COD entry at 298K is in `input/`.
   https://doi.org/10.1107/S0021889898010206, COD 9015658.
 - Y. Takeuchi, T. Yamanaka, N. Haga, M. Hirano, in Materials Science of
   the Earth's Interior, ed. I. Sunagawa (1984), pp. 191-231, COD 9013093.
-- A. Kirfel et al., Phys. Chem. Miner. 32, 301 (2005), COD 9007377.
-- R. A. Robie, B. S. Hemingway, U.S. Geol. Surv. Bull. 2131 (1995).
+- A. Kirfel, T. Lippmann, P. Blaha, K. Schwarz, D. F. Cox, K. M. Rosso
+  and G. V. Gibbs, Phys. Chem. Miner. 32, 301 (2005),
+  https://doi.org/10.1007/s00269-005-0468-5, COD 9007377.
+- R. A. Robie, B. S. Hemingway, U.S. Geol. Surv. Bull. 2131 (1995),
+  https://doi.org/10.3133/b2131.
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table
   Mg-028.
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,

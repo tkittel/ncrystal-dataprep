@@ -93,6 +93,10 @@ References:
       properties of the monoclinic Lu2SiO5 single crystal: evaluation as
       a new laser matrix", J. Appl. Cryst. 42 (2009) 284,
       https://doi.org/10.1107/S0021889809004269
+ [4]: Z. Tian, L. Sun, J. Wang and J. Wang, "Theoretical prediction and
+      experimental determination of the low lattice thermal conductivity
+      of Lu2SiO5", J. Eur. Ceram. Soc. 35 (2015) 1923,
+      https://doi.org/10.1016/j.jeurceramsoc.2015.01.001
 """
 
 vdos = """

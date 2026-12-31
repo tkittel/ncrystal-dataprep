@@ -2,7 +2,7 @@
 
 ## Summary
 
-- **New VDOS curves**: those of the current phonondb entry (PBEsol,
+- **New VDOS curves**: those of the phonondb entry on NIMS MDR (PBEsol,
   phonopy). The curves of the file (phonondb of 2018 with OCLIMAX) have
   too much weight at low energies, from their smearing and a grid starting
   at 4.5 meV: msd at 293K 18-32% larger. The measured displacements (two
@@ -33,7 +33,7 @@ Confirmed:
 - COD 9003323 is the 543K structure of Hassan et al. 2004 (a=8.91423 Aa).
   It is no longer listed, but the 301K one (COD 9003318) is.
 - msd 1.2-1.4 times DFT: the file has 1.20-1.38 times the msd of the
-  current phonondb entry (phonopy) at 293K. Replaced (see Dynamics).
+  phonondb entry on NIMS MDR (phonopy) at 293K. Replaced (see Dynamics).
 
 ## Sources
 
@@ -93,14 +93,14 @@ phonondb shapes are used. The uij change Bragg cross sections by 0.6%:
 ![uij compared](results/plots/uij.svg)
 
 `check_uij` in `scripts/plots.py` compares the structure factors of
-NCrystal (d>0.6 Aa, 6121 hkl) with an independent sum over all atoms with
-transformed uij: they agree to 9e-13. Negating the off-diagonal uij of O
-gives deviations of 120.
+NCrystal (d>0.6 Aa, 5893 hkl) with an independent sum over all atoms with
+transformed uij: they agree to 2e-13. Negating the off-diagonal uij of O
+gives deviations of up to 9.5.
 
 ## Dynamics
 
 The curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic) have
-the same peaks as those of the current phonondb entry, but start at 4.5
+the same peaks as those of the phonondb entry on NIMS MDR, but start at 4.5
 meV with a smeared density, from which NCrystal extrapolates as E^2 down
 to 0. Below 5 meV this gives 2.6 times the msd contribution of the
 phonondb curves (O: 0.0018 against 0.0007 Aa^2), and more weight also up

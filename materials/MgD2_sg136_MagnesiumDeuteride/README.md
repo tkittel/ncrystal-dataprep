@@ -44,7 +44,7 @@ Cryst. 16, 352 (1963). Its cell is not that of the paper:
 ![Mg-D distances](results/plots/mgd_distances.svg)
 
 Typos in the references of the VDOS: "doi: 10. 1103/..." and "Q. J. Phys."
-(now "J. Phys.").
+(corrected to "J. Phys.").
 
 ## Structure
 
@@ -85,10 +85,14 @@ needs U12 with the opposite sign (with the same uij, F^2(110) changes from
 The VDOS curves of the file (PBE, DFPT, Campi and Bernasconi) agree with
 those of phonondb (PBEsol, H mass set to D):
 
-| | msd at 293K, file | phonondb | mean energy, file | phonondb |
-| --- | --- | --- | --- | --- |
-| Mg | 0.0103 | 0.0103 Aa^2 | 29.7 | 29.9 meV |
-| D | 0.0207 | 0.0221 Aa^2 | 85.4 | 85.0 meV |
+| | msd at 293K, file | phonondb curve | phonopy | mean energy, file | phonondb |
+| --- | --- | --- | --- | --- | --- |
+| Mg | 0.0103 | 0.0106 | 0.0103 Aa^2 | 29.6 | 29.9 meV |
+| D | 0.0207 | 0.0224 | 0.0221 Aa^2 | 85.4 | 85.0 meV |
+
+The phonondb curve column is NCrystal with the curves of phonondb
+(`output/MgD2_sg136_MagnesiumDeuteride_phonondb.ncmat`), the phonopy column
+phonopy itself on the 19x19x27 mesh.
 
 The upper D bands of the file are 2-4 meV lower, and its D modes end at
 130 meV, as expected for D (H would reach about 180 meV):
@@ -133,6 +137,9 @@ summary of `results/summary.md`.
   (1963), https://doi.org/10.1107/S0365110X63000967
 - F. H. Ellinger et al., J. Am. Chem. Soc. 77, 2647 (1955),
   https://doi.org/10.1021/ja01614a094, MgH2.
+- H. G. Schimmel, J. Huot, L. C. Chapon, F. D. Tichelaar, F. M. Mulder,
+  J. Am. Chem. Soc. 127, 14348 (2005), https://doi.org/10.1021/ja051508a,
+  COD 4111967.
 - H. Kohlmann, Y. Zhao, M. F. Nicol, J. McClure, "The crystal structure of
   alpha-MgD2 under high pressure by neutron powder diffraction", Z.
   Kristallogr. 223, 706 (2008), https://doi.org/10.1524/zkri.2008.1126

@@ -64,7 +64,7 @@ Review findings, checked:
   298K of Desgranges 1996 the curves give 1.7x (H), 1.1x (O) and 1.0x
   (Mg), but these Ueq hold a temperature-independent part (Dynamics):
   against their dynamic part, 2.2-3.0x (H) and 1.7x (O, Mg).
-- Unstable DFT: confirmed for the current phonondb (P-3m1: 1572 imaginary
+- Unstable DFT: confirmed for the phonondb entries on NIMS MDR (P-3m1: 1572 imaginary
   modes, lowest -5.48 THz. C2: 1764, -5.52 THz).
 - Catti DOI: it was missing. 10.1007/BF00202300 (Phys. Chem. Minerals 22,
   200, 1995), checked against the title and authors (Semantic Scholar).
@@ -85,7 +85,8 @@ Review findings, checked:
   split-H model (Table 4) without displacements. The paper gives the uij
   of all sites with one H site (Table 2, used here) and with H split
   (Table 4), and the cells at both temperatures.
-- COD 1000054: F. Zigan, R. Rothbauer (1967).
+- COD 1000054: F. Zigan, R. Rothbauer, Neues Jahrb. Mineral. Monatsh.
+  1967, 137 (neutron diffraction).
 - mp-30247 (CC BY 4.0): CIF.
 - phonondb mp-30247 (P-3m1, A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/0cd371ad-3813-43ea-ba14-8aae0c0872b0
@@ -108,8 +109,8 @@ Desgranges et al. 1996, Table 2 (one H site), on the sites of Catti 1995:
 | O (2d, 3m.) | 0.0074, 0.0133 | 0.0048, 0.0098 | 0.63 |
 | H (2d, 3m.) | 0.0484, 0.0181 | 0.0347, 0.0145 | 0.79 |
 
-`compare.check_uij` (d>0.5 Aa, 693 hkl) agrees to 7e-13. With U11 and U33
-of H swapped the deviation is 19. Catti 1995 refined Mg and O
+`compare.check_uij` (d>0.5 Aa, 609 hkl) agrees to 1e-13. With U11 and U33
+of H swapped the deviation is up to 5.1. Catti 1995 refined Mg and O
 isotropically, and gives for H U11 0.04192, U33 0.01039 (anisotropy 1.00),
 a flatter shape than the single crystal data. With H split over three
 sites (x,-x,z) (occupancy 1/3, 0.27 Aa apart, x 0.3616 and z -0.4161 at
@@ -143,7 +144,7 @@ curves have weight down to zero energy from soft, partly unstable modes.)
 ![msd](results/plots/msd.svg)
 
 The old curves (phonondb of 2015 and OCLIMAX) start at 11 meV. Both
-current phonondb calculations give nearly the same curves and agree with
+phonondb calculations on NIMS MDR give nearly the same curves and agree with
 the JANAF entropy, but they leave out many imaginary modes.
 
 Desgranges et al. 1996 measured at 70 and 298K (Ueq in Aa^2, msd of the

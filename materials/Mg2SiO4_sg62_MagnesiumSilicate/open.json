@@ -1,6 +1,6 @@
 {
  "papers_wanted": [],
  "questions": [
-  "ZrO2, Mg2SiO4: VDOS kept, but the current phonondb curves fit the measured entropy better (1.3% against 3.6%, and 1.1% against 2.7%). In `output/`."
+  "Mg2SiO4_sg62_MagnesiumSilicate: the VDOS curves of the file (phonondb of 2018 with OCLIMAX, Ramic) are kept, although those of the phonondb entry on NIMS MDR (mp-2895, PBEsol, output/Mg2SiO4_sg62_MagnesiumSilicate_phonondb.ncmat) fit NIST-JANAF better: the entropy at 298.15K implies phonon energies 2.7% above those of the file and 1.1% above those of phonondb, and the harmonic Cv is 10.6% (file) and 5.6% (phonondb) above Cp at 100K. The msd at 293K of the file are +2% (Mg), +3% (Si) and +6% (O) from the Ueq of Fujino et al. 1981, those of phonondb -5%, -5% and 0%. Keep the curves of the file, or adopt those of phonondb?"
  ]
 }
