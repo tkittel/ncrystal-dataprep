@@ -64,10 +64,10 @@ E^2. Its mean squared displacement at 293K, 0.00278Aa^2 (B=0.220Aa^2), is 12%
 below the measured B=0.25(2)Aa^2 [3] (1.5 standard deviations). Phonons 6.5%
 softer, which match it, would lower the Bragg cross section by 2.8% at 1Aa
 wavelength (6.6% at 0.6Aa), but change the total cross section by less than
-0.2%. Its harmonic heat capacity is within 1.1% of the measured Cp [1] less
-the electronic part (gamma=2.0mJ/(K^2 mol) at low temperatures [4]) from 100
-to 298K, and the measured entropy [1] less the electronic part implies phonon
-energies within 0.2% of those of the curve.
+0.2%. Its harmonic heat capacity is within 0.8% of the recommended Cp of [4]
+less the electronic part (gamma=1.85mJ/(K^2 mol) [4]) and Cp - Cv from 60 to
+298K, and the entropy of [4] implies phonon energies within 0.3% of those of
+the curve.
 
 The site is cubic (m-3m), so its displacements are isotropic (no uij).
 
@@ -80,8 +80,9 @@ References:
  [3]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
       396, https://doi.org/10.1107/S0108767387011929
- [4]: C. Kittel, "Introduction to Solid State Physics", 8th edition,
-      Wiley (2005), chapter 6, table 2
+ [4]: P. D. Desai, "Thermodynamic properties of manganese and
+      molybdenum", J. Phys. Chem. Ref. Data 16 (1987) 91,
+      https://doi.org/10.1063/1.555794
 """
 
 def main():

@@ -797,7 +797,8 @@ def validation():
         ' graphics) by a script, as no table of the values was found: 597'
         ' points of the main panel. The digitisation is good to 0.1% below'
         ' 100 K and 0.8% at 300 K. No uncertainty is given below 300 K (their'
-        ' DSC above it is within 1.5 to 2%), the points scatter by 0.4%. The'
+        ' DSC above it is within 1.5 to 2%), the points scatter by 0.35%'
+        ' (rms). The'
         f' harmonic Cv of the data file is above the measured Cp by'
         f' {over_text( fp )}: its modes below about 20 meV are too soft.'
         f' Curves made with OCLIMAX from the 2015 version of phonondb are'
@@ -811,7 +812,7 @@ def validation():
                         f' {t} K' for t in t_hi )
         + ', as large as the differences between the curves there, so the'
         ' plot stops at 200 K. The heat capacities of Danilchenko et al. 2006'
-        ' (figures only) are left out: below 50 K they are 30 to 100% above'
+        ' (figures only) are left out: at 20 to 50 K they are 27 to 101% above'
         f' those of {KREMER}, and twice the T^3 limit of the elastic'
         ' constants near 10 K.' )
     def msd_comment( el ):

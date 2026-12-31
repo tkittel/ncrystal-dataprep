@@ -62,6 +62,11 @@ ENDF/B-VIII without a reference, the "five decimals" comment.
   10.2355/isijinternational.45.1789 (lattice parameter, formula checked).
 - COD 9008536, 9006588, 9013414, 9013463 (CC0), Materials Project mp-13
   (CC BY 4.0, `input/materialsproject.md`, cell ratio 0.998).
+- C. G. Shull, "Recent magnetic structure studies by neutron diffraction",
+  J. Phys. Radium 20 (1959) 169,
+  https://doi.org/10.1051/jphysrad:01959002002-3016900 (open access): p.
+  172, the magnetic scattering adds 8% of the nuclear scattering to the
+  dominant Bragg reflection of iron, 0.7% for nickel.
 - V. J. Minkiewicz, G. Shirane and R. Nathans, Phys. Rev. 162 (1967) 528,
   https://doi.org/10.1103/PhysRev.162.528 (source of the VDOS, cited as in
   the 4.4.6 file). Not open and not held: its fifth neighbour force
@@ -187,10 +192,8 @@ shown on the validation page as extra data files.
 
 ![msd](results/plots/msd.svg)
 
-Magnetism: with a moment of 2.2 Bohr magnetons, p(0) = 5.9 fm and the Fe
-form factor <j0> (0.553 at (110), 0.341 at (200)), the magnetic Bragg
-intensity of an unpolarised powder is (2/3) p^2 f^2 / b^2 of the nuclear
-one: 8.0% at (110), 3.1% at (200), 1.3% at (211).
+Magnetism: the magnetic Bragg scattering of iron adds 8% of the nuclear
+one to the dominant reflection, (110) (Shull 1959, p. 172).
 
 ## Validation
 

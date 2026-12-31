@@ -29,7 +29,7 @@ exfor = "11443003"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "The values adopted by Alcock et al. 1994 from the calorimetry of potassium, less the electronic part. K_sg229.ncmat is within 3.2% from 10 to 100 K (12% below at 5 K). Above, Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (Cp - Cv is about 2.6 J/(K mol) at 298 K, 9% of Cp), so the heat capacity can not test the phonon spectra near room temperature: the entropy plot does."
+comment = "The values adopted by Alcock et al. 1994 from the calorimetry of potassium, less the electronic part. K_sg229.ncmat is within 3.2% from 10 to 100 K (12% below at 5 K). Above, Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (Cp - Cv is 2.3 J/(K mol) at 298 K, 8% of Cp, from the expansion of Schouten and Swenson 1974 and the bulk modulus of Anderson and Swenson 1983), so the heat capacity can not test the phonon spectra near room temperature: the entropy plot does."
 xmin = 2
 xmax = 300
 

@@ -453,10 +453,11 @@ NIST-JANAF (from 100 K, on request), less the electronic part (gamma = \
 the values of Desai do not agree with each other: below 4 K they follow \
 his Debye temperature at 0 K of 430(20) K, from 6 to 15 K their lattice part \
 falls to 36% below that T^3 law (as for a Debye temperature of 500 K), then \
-rises again. The curve is 17% below them at 2 to 4 K and 24 to 30% above at \
-10 to 15 K. Its Debye temperature at 0 K, 457 K, is the median of the 21 \
-measured values listed by Desai (375 to 527 K). Cp - Cv (0.7% at 298 K, \
-from the thermal expansion and bulk modulus) is not subtracted in the plot."
+rises again. The curve is 17% below them at 2 to 4 K and 24 to 30% above at 10 \
+to 15 K. Its Debye temperature at 0 K, 457 K, is close to the median, 458 K, \
+of the 21 measured values listed by Desai (375 to 527 K). Cp - Cv (0.7% at 298 \
+K, from the thermal expansion and bulk modulus) is not subtracted in the \
+plot."
 xmin = 1
 xmax = 300
 

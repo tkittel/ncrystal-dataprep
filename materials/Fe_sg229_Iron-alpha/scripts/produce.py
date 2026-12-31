@@ -85,11 +85,10 @@ Alpha iron (alpha-Fe, ferrite, bcc, cubic, SG-229 / Im-3m)
 Under usual conditions this phase exists from 0 to 1184K, and again as
 delta-iron from 1665 to 1809K [1]. It is ferromagnetic below its Curie point
 at 1042K [1]. NCrystal does not model magnetic scattering: for unpolarised
-neutrons the magnetic Bragg scattering adds about 8% to the (110) peak and 3%
-to the (200) peak (estimated with a moment of 2.2 Bohr magnetons and the
-magnetic form factor of Fe), and the scattering by spin waves and, over the
-Curie point, the paramagnetic scattering are missing: at 1100K the measured
-cross section below the Bragg cut-off exceeds the calculated one by 19% [2].
+neutrons the magnetic Bragg scattering adds about 8% to the dominant (110)
+peak [{shull}], and the scattering by spin waves and, over the Curie point,
+the paramagnetic scattering are missing: at 1100K the measured cross section
+below the Bragg cut-off exceeds the calculated one by 19% [2].
 
 Can be used to model low-carbon steel, where it is the primary phase.
 
@@ -144,7 +143,8 @@ The mean squared displacement of the curve at 293K, 0.00431Aa^2
 (B=0.340Aa^2), is 2.8% below the measured B=0.35(1)Aa^2 [3]. Its harmonic
 heat capacity is 14 to 18% above the recommended Cp [4] less the electronic
 part (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, 5% at 80K and 2.6% at 100K,
-far beyond the uncertainty of 1.7% stated there: the curve has too many
+far beyond the uncertainty of 1.5% of Cp stated there (1.6 to 1.7% for its
+lattice part, with that of gamma): the curve has too many
 phonons below about 20meV for low temperatures. The spectra of the force
 constants fitted to the phonons measured at room temperature by Minkiewicz
 et al. (as quoted in [6]) and by Abou-Helal [7] give the same excess, within
@@ -179,6 +179,9 @@ References:
  [7]: H. E. Abou-Helal, "Neutron scattering studies of lattice vibrations
       in b.c.c. metals", M.Sc. thesis, McMaster University (1967),
       https://macsphere.mcmaster.ca/bitstream/11375/13146/1/fulltext.pdf
+ [8]: C. G. Shull, "Recent magnetic structure studies by neutron
+      diffraction", J. Phys. Radium 20 (1959) 169,
+      https://doi.org/10.1051/jphysrad:01959002002-3016900
 """
 
 refs_fc = """
@@ -197,6 +200,9 @@ References:
  [5]: H. E. Abou-Helal, "Neutron scattering studies of lattice vibrations
       in b.c.c. metals", M.Sc. thesis, McMaster University (1967),
       https://macsphere.mcmaster.ca/bitstream/11375/13146/1/fulltext.pdf
+ [6]: C. G. Shull, "Recent magnetic structure studies by neutron
+      diffraction", J. Phys. Radium 20 (1959) 169,
+      https://doi.org/10.1051/jphysrad:01959002002-3016900
 """
 
 vdos_mink = """
@@ -228,7 +234,8 @@ room temperature in [5]. The mean squared displacement at 293K is
 {msd}Aa^2 (B={b}Aa^2), {dmsd} below the measured B=0.35(1)Aa^2 [3]. Its
 harmonic heat capacity is {c4060} above the recommended Cp [4] less the
 electronic part (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, far beyond the
-uncertainty of 1.7% stated there, as is that of the curve digitised from
+uncertainty of 1.5% of Cp stated there (1.6 to 1.7% for its lattice part,
+with that of gamma), as is that of the curve digitised from
 Figure 5 of Minkiewicz et al. (Fe_sg229_Iron-alpha.ncmat): either the
 phonons are stiffer at low temperatures, or the recommended Cp is too low
 there ([4] lists measurements deviating from it by up to 30% below 80K). Its
@@ -255,9 +262,10 @@ def fill( text ):
     return '\n\n'.join( textwrap.fill( p, 78 )
                          for p in text.strip( '\n' ).split( '\n\n' ) )
 
-def header( vdos, refs ):
+def header( vdos, refs, shull ):
+    # shull: the number of the reference of Shull 1959 in refs.
     return '\n'.join( x.strip( '\n' ) + '\n' for x in (
-        intro, vdos, site, refs ) )
+        intro.format( shull = shull ), vdos, site, refs ) )
 
 def composer( text ):
     comp = NC.NCMATComposer()
@@ -274,7 +282,7 @@ def main():
     src = matutils.subdir( 'input' ) / fn
     text = matutils.with_header( src, header(
         vdos_old.strip( '\n' ) + '\n\n' + fill( vdos_old_note.format(
-            **quoted_old ) ), refs_old ) )
+            **quoted_old ) ), refs_old, 8 ) )
     old = ( '  #Value calculated (to five decimals) as a0=1.602e-8*T**2'
             '+2.059e-5*T+2.860 with T=300\n  #which is a formula from'
             ' https://doi.org/10.2355/isijinternational.45.1789\n' )
@@ -290,7 +298,7 @@ def main():
         E, g = bvk.curve( model( key, 128 ) )
         comp = composer( header( vdos.strip( '\n' ) + '\n\n'
                                  + fill( vdos_fc.format( **quoted[key] ) ),
-                                 refs_fc ) )
+                                 refs_fc, 6 ) )
         comp.set_dyninfo_vdos( 'Fe', ( E[0], E[-1] ), g )
         matutils.write_ncmat( comp, f, where = 'output' )
 

@@ -46,7 +46,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "The values of Corruccini and Gniewek 1960 are smoothed from the measurements of five studies (accuracy at best 1% up to 20 K and 0.2% above 40 K), in the normal state (tin is superconducting below 3.72 K). Sn_sg141.ncmat is within 2% of them from 15 to 80 K. Below 10 K it is too high (49% at 6 K, 9% at 8 K): its sound velocities give a Debye temperature of 135 K at 0 K, against 195 K from the measured heat capacity. Above 80 K it falls below the measurements, by 2.6% at 100 K and 4.9% at 300 K, as the phonons soften on heating and Cp rises above Cv: at 200 K Cp - gamma T reaches 3R, the limit of any harmonic Cv."
+comment = "The values of Corruccini and Gniewek 1960 are smoothed from the measurements of five studies (accuracy at best 1% up to 20 K and 0.2% above 40 K), in the normal state (tin is superconducting below 3.72 K). Sn_sg141.ncmat is within 2% of them from 15 to 80 K. Below 10 K it is too high (49% at 6 K, 9% at 8 K): its sound velocities give a Debye temperature of 135 K at 0 K, against 195 K from the measured heat capacity. Above 80 K it falls below the measurements, by 2.6% at 100 K and 4.9% at 300 K, as the phonons soften on heating and Cp rises above Cv: at 200 K Cp - gamma T reaches 3R, the limit of any harmonic Cv. The plot ends at 150 K, where Cp - Cv (from the expansion of NBS Monograph 29 and the elastic constants of Rayne and Chandrasekhar 1960) is 1.5% of Cp - gamma T, more than the candidates differ there (1.1%)."
 xmin = 3
 xmax = 150
 

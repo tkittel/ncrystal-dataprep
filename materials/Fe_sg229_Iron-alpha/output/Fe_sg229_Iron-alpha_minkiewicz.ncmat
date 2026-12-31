@@ -5,11 +5,10 @@ NCMAT v8
 # Under usual conditions this phase exists from 0 to 1184K, and again as
 # delta-iron from 1665 to 1809K [1]. It is ferromagnetic below its Curie point
 # at 1042K [1]. NCrystal does not model magnetic scattering: for unpolarised
-# neutrons the magnetic Bragg scattering adds about 8% to the (110) peak and 3%
-# to the (200) peak (estimated with a moment of 2.2 Bohr magnetons and the
-# magnetic form factor of Fe), and the scattering by spin waves and, over the
-# Curie point, the paramagnetic scattering are missing: at 1100K the measured
-# cross section below the Bragg cut-off exceeds the calculated one by 19% [2].
+# neutrons the magnetic Bragg scattering adds about 8% to the dominant (110)
+# peak [6], and the scattering by spin waves and, over the Curie point,
+# the paramagnetic scattering are missing: at 1100K the measured cross section
+# below the Bragg cut-off exceeds the calculated one by 19% [2].
 #
 # Can be used to model low-carbon steel, where it is the primary phase.
 #
@@ -51,9 +50,10 @@ NCMAT v8
 # temperature in [5]. The mean squared displacement at 293K is 0.00429Aa^2
 # (B=0.339Aa^2), 3.2% below the measured B=0.35(1)Aa^2 [3]. Its harmonic heat
 # capacity is 14 to 19% above the recommended Cp [4] less the electronic part
-# (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, far beyond the uncertainty of 1.7%
-# stated there, as is that of the curve digitised from Figure 5 of Minkiewicz et
-# al. (Fe_sg229_Iron-alpha.ncmat): either the phonons are stiffer at low
+# (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, far beyond the uncertainty of 1.5%
+# of Cp stated there (1.6 to 1.7% for its lattice part, with that of gamma), as
+# is that of the curve digitised from Figure 5 of Minkiewicz et al.
+# (Fe_sg229_Iron-alpha.ncmat): either the phonons are stiffer at low
 # temperatures, or the recommended Cp is too low there ([4] lists measurements
 # deviating from it by up to 30% below 80K). Its Debye temperature at 0K is 466K
 # (465(3)K [4]).
@@ -75,6 +75,9 @@ NCMAT v8
 #  [5]: H. E. Abou-Helal, "Neutron scattering studies of lattice vibrations
 #       in b.c.c. metals", M.Sc. thesis, McMaster University (1967),
 #       https://macsphere.mcmaster.ca/bitstream/11375/13146/1/fulltext.pdf
+#  [6]: C. G. Shull, "Recent magnetic structure studies by neutron
+#       diffraction", J. Phys. Radium 20 (1959) 169,
+#       https://doi.org/10.1051/jphysrad:01959002002-3016900
 #
 @CELL
   cubic 2.8676

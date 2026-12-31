@@ -106,10 +106,11 @@ its cell 1% smaller), 403(4)K measured by Rayne 1958.
 
 What it means:
 
-- Cp - Cv is not removed (no measured expansion and bulk modulus in the
-  folder). It grows as T Cp^2: small below 100K, and both curves shift
-  alike, so it does not change their ranking. A Cv above Cp stays an
-  error whatever Cp - Cv is.
+- Cp - Cv = T V beta^2 K_T (expansion of NBS Monograph 29, bulk modulus
+  34.1 GPa of Naimon 1970) is 0.1% of Cp - gamma T at 50K, 0.7% at 100K,
+  2.1% at 200K and 3.4% at 298K. It is not removed in the table and plots.
+  Removed, the file is +1.4 to +4.3% at 30 to 100K and 0.0 to +2.1% at 100
+  to 298K, mp-153 -2.3 to +0.9% and -0.6 to -0.2%: the ranking stays.
 - 5 to 15K: both curves follow the T^3 law of Rayne (Debye temperatures
   405 and 418K against 403(4)K), while the fit to Smith lies 19% and 11%
   above it at 5 and 10K (its Cv/T^3 rises by 15% from 4 to 5K). The lattice
@@ -130,7 +131,19 @@ What it means:
 
 COD 9008506, 9012001 (CC0), mp-153 structure and force constants (CC BY
 4.0), NIST-JANAF Mg-002, EXFOR (see `input/provenance.json`), and the
-publications cited in the header and validation.
+publications cited in the header and validation. For Cp - Cv:
+
+- R. J. Corruccini and J. J. Gniewek, "Thermal expansion of technical
+  solids at low temperatures", NBS Monograph 29 (1961),
+  https://doi.org/10.6028/NBS.MONO.29: Table 2.1 (p. 5), mean linear
+  expansion coefficient of Mg from 10 to 300K (from Ebert 1928, Goens and
+  Schmid 1936 and Head and Laquer 1952, values up to 70K Grueneisen
+  estimates).
+- E. R. Naimon, "The second and third order elastic constants of
+  magnesium", report COO-1198-756, University of Illinois (1970),
+  https://www.osti.gov/servlets/purl/4103605: Table 5 (p. 18), isothermal
+  linear compressibilities at 25C, 0.962e-12 and 1.006e-12 cm^2/dyn,
+  bulk modulus 1/(2 K1 + K3) = 34.1 GPa (used at all temperatures).
 
 ## Validation data (`results/datalib/`)
 

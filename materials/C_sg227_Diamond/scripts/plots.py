@@ -56,8 +56,20 @@ theta0_mono21 = 2200.0
 cp_ranges = ( ( 10, 10 ), ( 15, 40 ), ( 50, 60 ), ( 70, 70 ), ( 80, 100 ),
               ( 120, 140 ), ( 160, 300 ) )
 s_at = ( 100, 200, 300 )
-# Cp - Cv of diamond is below 0.1% of Cp up to 300K (T V beta^2 K_T, see
-# README.md), so Cv is compared with Cp directly.
+# Cp - Cv = T V beta^2 K_T (printed): linear expansion of diamond from R. J.
+# Corruccini and J. J. Gniewek, NBS Monograph 29 (1961), Table 2.1 (p. 4,
+# data of Thewlis and Davey 1956 from 100K, values below 120K are Grueneisen
+# estimates), 1e-6/K, and the bulk modulus (C11+2C12)/3 from the elastic
+# constants at room temperature of Migliori et al. 2008 as quoted by
+# Tanigaki et al., Nat. Commun. 4 (2013) 2343 (p. 3): C11=1078.6, C12=126.6
+# GPa. Adiabatic, which differs from the isothermal by Cp/Cv, negligible
+# for diamond. Cp - Cv stays below 0.1% of Cp up to 300K, so Cv is compared with
+# Cp directly.
+alpha_mono29 = ( ( 100, 120, 140, 160, 180, 200, 220, 240, 260, 273, 280,
+                   293, 300 ),
+                 ( 0.04, 0.08, 0.14, 0.21, 0.30, 0.40, 0.52, 0.65, 0.78,
+                   0.87, 0.92, 1.0, 1.1 ) )
+bulk_diamond = ( 1078.6 + 2 * 126.6 ) / 3 * 1e9
 
 # W. DeSorbo, J. Chem. Phys. 21 (1953) 876, Table II: smoothed Cp and S
 # (cal/(g-atom K)) of his calorimetry, checked against the page. Rows below
@@ -252,6 +264,13 @@ def print_thermo( n ):
             print( f'  S/S-1 and phonon energies from it ({k}):', ', '.join(
                 f'{t:g}K {spct( s )} {100 * x:+.2f}%' for t, s, x in zip(
                     s_at, d[f's_{k}'], d[f'dlnE_{k}'], strict = True ) ) )
+    ta, al = ( np.asarray( x, dtype = float ) for x in alpha_mono29 )
+    d = compare.cp_minus_cv( files()[0][1], ta, 3e-6 * al, bulk_diamond )
+    cpa = np.interp( ta, T, cp )
+    print( f'Cp - Cv (NBS Monograph 29, K={bulk_diamond / 1e9:.1f}GPa) at',
+           ', '.join( f'{t:g}K {x:.2e} J/(K mol) {100 * x / c:.3f}%'
+                      for t, x, c in zip( ta, d, cpa, strict = True )
+                      if t in ( 100, 200, 260, 300 ) ) )
     T = [ 20, 30, 50, 100, 200 ]
     c = { lbl : compare.cv_file( f, T ) for lbl, f in files() }
     a, b = c.values()

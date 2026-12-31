@@ -5,11 +5,10 @@ NCMAT v8
 # Under usual conditions this phase exists from 0 to 1184K, and again as
 # delta-iron from 1665 to 1809K [1]. It is ferromagnetic below its Curie point
 # at 1042K [1]. NCrystal does not model magnetic scattering: for unpolarised
-# neutrons the magnetic Bragg scattering adds about 8% to the (110) peak and 3%
-# to the (200) peak (estimated with a moment of 2.2 Bohr magnetons and the
-# magnetic form factor of Fe), and the scattering by spin waves and, over the
-# Curie point, the paramagnetic scattering are missing: at 1100K the measured
-# cross section below the Bragg cut-off exceeds the calculated one by 19% [2].
+# neutrons the magnetic Bragg scattering adds about 8% to the dominant (110)
+# peak [8], and the scattering by spin waves and, over the Curie point,
+# the paramagnetic scattering are missing: at 1100K the measured cross section
+# below the Bragg cut-off exceeds the calculated one by 19% [2].
 #
 # Can be used to model low-carbon steel, where it is the primary phase.
 #
@@ -56,17 +55,17 @@ NCMAT v8
 # is 2.8% below the measured B=0.35(1)Aa^2 [3]. Its harmonic heat capacity is 14
 # to 18% above the recommended Cp [4] less the electronic part
 # (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, 5% at 80K and 2.6% at 100K, far
-# beyond the uncertainty of 1.7% stated there: the curve has too many phonons
-# below about 20meV for low temperatures. The spectra of the force constants
-# fitted to the phonons measured at room temperature by Minkiewicz et al. (as
-# quoted in [6]) and by Abou-Helal [7] give the same excess, within 0.6% and
-# 0.9% at 40 to 60K, so it does not come from the digitisation: either the
-# phonons are stiffer at low temperatures, or the recommended Cp is too low
-# there ([4] lists measurements deviating from it by up to 30% below 80K). Its
-# Debye temperature at 0K is 458K (465(3)K [4], and 466K from the force
-# constants of Minkiewicz et al.). The entropy [4] less the electronic part
-# implies phonon energies 1.7 to 1.9% higher than those of the curve at 100 to
-# 200K, and 0.9% higher at 298K.
+# beyond the uncertainty of 1.5% of Cp stated there (1.6 to 1.7% for its lattice
+# part, with that of gamma): the curve has too many phonons below about 20meV
+# for low temperatures. The spectra of the force constants fitted to the phonons
+# measured at room temperature by Minkiewicz et al. (as quoted in [6]) and by
+# Abou-Helal [7] give the same excess, within 0.6% and 0.9% at 40 to 60K, so it
+# does not come from the digitisation: either the phonons are stiffer at low
+# temperatures, or the recommended Cp is too low there ([4] lists measurements
+# deviating from it by up to 30% below 80K). Its Debye temperature at 0K is 458K
+# (465(3)K [4], and 466K from the force constants of Minkiewicz et al.). The
+# entropy [4] less the electronic part implies phonon energies 1.7 to 1.9%
+# higher than those of the curve at 100 to 200K, and 0.9% higher at 298K.
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #
@@ -91,6 +90,9 @@ NCMAT v8
 #  [7]: H. E. Abou-Helal, "Neutron scattering studies of lattice vibrations
 #       in b.c.c. metals", M.Sc. thesis, McMaster University (1967),
 #       https://macsphere.mcmaster.ca/bitstream/11375/13146/1/fulltext.pdf
+#  [8]: C. G. Shull, "Recent magnetic structure studies by neutron
+#       diffraction", J. Phys. Radium 20 (1959) 169,
+#       https://doi.org/10.1051/jphysrad:01959002002-3016900
 #
 @CELL
   #a0=1.602e-8*T**2+2.059e-5*T+2.860 at T=300 (to four decimals),

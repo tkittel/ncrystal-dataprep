@@ -81,13 +81,16 @@ compatible, with the cell at 78K stated in the header.
 - M. S. Anderson and C. A. Swenson, "Experimental compressions for
   sodium, potassium, and rubidium metals to 20 kbar from 4.2 to 300 K",
   Phys. Rev. B 28 (1983) 5395, https://doi.org/10.1103/PhysRevB.28.5395:
-  V0(297K) of K (and V0(295K) of Rb), checked against the page.
+  V0(297K) of K (and V0(295K) of Rb), checked against the page, and the
+  isothermal bulk modulus of K at 297K and zero pressure, 29.63(4) kbar
+  (Table III), for Cp - Cv.
 - L.-G. Liu, "Compression and polymorphism of potassium to 400 kbar", J.
   Phys. Chem. Solids 47 (1986) 1067,
   https://doi.org/10.1016/0022-3697(86)90073-9 (COD 9011970).
 - D. R. Schouten and C. A. Swenson, "Linear-thermal-expansion
   measurements on potassium metal from 2 to 320 K", Phys. Rev. B 10 (1974)
-  2175, https://doi.org/10.1103/PhysRevB.10.2175: molar volumes (Table I).
+  2175, https://doi.org/10.1103/PhysRevB.10.2175: molar volumes (Table I),
+  and the expansion coefficients at 290 and 300K (Table I), for Cp - Cv.
 - R. A. Cowley, A. D. B. Woods and G. Dolling, "Crystal dynamics of
   potassium. I. Pseudopotential analysis of phonon dispersion curves at
   0 K", Phys. Rev. 150 (1966) 487, https://doi.org/10.1103/PhysRev.150.487:
@@ -282,9 +285,10 @@ of the force constants.
 
 Heat capacity against NIST-JANAF (K-002, 100 to 300K): -3.8%, -8.8%,
 -11.7% and -15.9% at 100, 200, 250 and 298.15K (x0.88: -2.7%, -8.6%,
--11.5% and -15.8%). Cp-Cv of K is large (about 2.6 J/(K mol) at 298K
-from its expansion and compressibility), so Cv cannot test the curves
-there (the entropy does):
+-11.5% and -15.8%). Cp - Cv of K is large (2.28 J/(K mol), 7.7% of Cp,
+at 298K from the expansion of Schouten and Swenson 1974 and the
+isothermal bulk modulus of Anderson and Swenson 1983, 2.963 GPa), so Cv
+cannot test the curves there (the entropy does):
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 

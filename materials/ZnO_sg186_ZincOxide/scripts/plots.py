@@ -60,6 +60,20 @@ ueq = ( ( 'Sowa and Ahsbahs 2006', 293, { 'Zn' : ( 0.0065, 0.0004 ),
                                           'O' : ( 0.0075, 0.0011 ) } ),
         ( 'Schreyer et al. 2014', 298, { 'Zn' : ( 0.00623, 0.00016 ),
                                          'O' : ( 0.00582, 0.00075 ) } ) )
+# Cp - Cv = T V beta^2 K (printed, not removed), beta = 3 alpha: linear
+# expansion coefficient (1e-6/K) of polycrystalline ZnO (recommended,
+# within 7%) from Y. S. Touloukian, R. K. Kirby, R. E. Taylor and T. Y. R.
+# Lee, Thermal Expansion: Nonmetallic Solids, Thermophysical Properties of
+# Matter 13 (1977), Table 94R (p. 444), and the Reuss bulk modulus
+# [(C11+C12) C33 - 2 C13^2] / (C11 + C12 + 2 C33 - 4 C13) of the elastic
+# constants measured by Brillouin scattering on films by Carlotti et al.
+# 1995 as quoted by P. Gopal and N. A. Spaldin, arXiv:cond-mat/0507217,
+# Table III (p. 7): C11 206, C12 118, C13 118, C33 211 GPa.
+alpha_tprc = ( ( 10, 25, 50, 75, 100, 150, 200, 250, 293, 400 ),
+               ( 0.00, -0.19, -0.56, -0.52, -0.21, 1.2, 2.5, 3.5, 4.3, 5.5 ) )
+c11, c12, c13, c33 = 206e9, 118e9, 118e9, 211e9
+bulk_reuss = ( ( ( c11 + c12 ) * c33 - 2 * c13**2 )
+               / ( c11 + c12 + 2 * c33 - 4 * c13 ) )
 # Smoothed entropies of Ma et al. are used from this temperature (K): below,
 # they are below 0.001 J/(K mol) with relative uncertainties up to 100%.
 ma_tmin_s = 3.0
@@ -291,6 +305,23 @@ def numbers():
     unc = { 'cv' : um[at] / cpm[at], 's' : usm[ats] / Sm[ats],
             'raw' : [ ( u / cp )[x].mean() for x in ranges ] }
     return out, unc
+
+def cp_minus_cv():
+    # Cp - Cv over the smoothed Cp of Ma et al., and Cv/(Cp - (Cp - Cv)) - 1
+    # of the curves, at 100, 150, 200 and 298.15K.
+    Tm, cpm, _ = ma( 2 )
+    at = np.array( [ 100.0, 150.0, 200.0, 298.15 ] )
+    c = np.interp( at, Tm, cpm ) / 2
+    ta, al = ( np.asarray( x, dtype = float ) for x in alpha_tprc )
+    d = compare.cp_minus_cv( files()[2][1], at,
+                             3e-6 * np.interp( at, ta, al ), bulk_reuss )
+    print( f'Cp - Cv (K={bulk_reuss / 1e9:.1f}GPa) over Cp (Ma et al.) at',
+           ', '.join( f'{t:g}K {x:.4f} J/(K mol atoms) {100 * x / y:.2f}%'
+                      for t, x, y in zip( at, d, c, strict = True ) ) )
+    for lbl, f in thermo_files():
+        r = compare.cv_file( f, at ) / ( c - d ) - 1
+        print( f'{lbl}: Cv/(Cp-(Cp-Cv))-1 at', ', '.join(
+            f'{t:g}K {spct( x )}' for t, x in zip( at, r, strict = True ) ) )
 
 def validation():
     n, unc = numbers()
@@ -557,6 +588,7 @@ def main():
     plot_vdos( plt )
     dev = plot_thermo()
     plot_ma( plt )
+    cp_minus_cv()
     plot_msd( plt )
     plot_xs( plt )
     datalib()

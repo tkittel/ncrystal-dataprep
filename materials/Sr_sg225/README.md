@@ -79,7 +79,14 @@ below 30K, so it stays as it is.
   253.01K). Also quoted: the smoothed Cp of Khriplovich and Paukov 1976
   (Table 5-11).
 - U. Buchenau, M. Heiroth, H. R. Schober, J. Evers and G. Oehlinger,
-  Phys. Rev. B 30 (1984) 3502, https://doi.org/10.1103/PhysRevB.30.3502.
+  Phys. Rev. B 30 (1984) 3502, https://doi.org/10.1103/PhysRevB.30.3502:
+  also the elastic constants at 293K (Table I), c'=2.48(10) GPa and
+  c11=15.3 GPa calculated from the known bulk modulus, bulk modulus
+  c11 - 4c'/3 = 12.0 GPa, for Cp - Cv.
+- Y. S. Touloukian, R. K. Kirby, R. E. Taylor and P. D. Desai, Thermal
+  Expansion: Metallic Elements and Alloys, Thermophysical Properties of
+  Matter 12 (IFI/Plenum, 1975): Table 50R (p. 313), provisional linear
+  expansion coefficient of Sr from 5 to 293K (within 7%), for Cp - Cv.
 - EXFOR: no total cross sections of Sr metal or compounds below 1 eV
   (triage search), so no total cross section plot.
 
@@ -151,9 +158,11 @@ Boerio and Westrum give Debye temperatures of 123.2, 124.2 and 126.3K at
 
 What it means:
 
-- Cp - Cv is not removed (no measured expansion and bulk modulus in the
-  folder). It is negligible below 30K and only lowers the measured Cv, so
-  a Cv above it stays an error.
+- Cp - Cv = T V beta^2 K (expansion of Touloukian et al. 1975, bulk
+  modulus 12.0 GPa of Buchenau et al. 1984) is 0.04% of Cp - gamma T at
+  25K, 0.6% at 100K and 2.1% at 293K. It is not removed in the plots.
+  Removed, the file is still 0.5 to 2.0% below Boerio and Westrum from 20
+  to 350K.
 - Below 20K the studies disagree: at 10 to 20K Boerio and Westrum (the
   purer sample) are 18 to 26% above Roberts, Khriplovich and Paukov close
   to Roberts at 10K and 7% above at 20K. Alcock et al. adopt Roberts: a

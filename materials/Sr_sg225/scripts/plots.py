@@ -60,6 +60,17 @@ s_at = ( 20, 50, 100, 200, 298.15 )
 boerio_misprints = { ( 'I', '58.55' ), ( 'V', '128.10' ) }
 bw_ranges = ( ( 6, 10 ), ( 10, 20 ), ( 20, 30 ), ( 30, 100 ), ( 100, 200 ),
               ( 200, 350 ) )
+# Cp - Cv = T V beta^2 K (printed, not removed), beta = 3 alpha: linear
+# expansion coefficient of Sr (1e-6/K, provisional, 7%) from Y. S.
+# Touloukian, R. K. Kirby, R. E. Taylor and P. D. Desai, Thermal Expansion:
+# Metallic Elements and Alloys, Thermophysical Properties of Matter 12
+# (1975), Table 50R (p. 313), and the bulk modulus at 293K, c11 - 4c'/3
+# with c11=15.3 GPa (calculated there from the known bulk modulus) and
+# c'=2.48 GPa, of Buchenau et al., Phys. Rev. B 30 (1984) 3502, Table I.
+# Above 293K Cp - Cv is held at its value there.
+alpha_tprc = ( ( 5, 25, 50, 100, 200, 293 ),
+               ( -0.04, 6.0, 14.5, 19.3, 22.1, 22.5 ) )
+bulk_buchenau = ( 15.3 - 4 * 2.48 / 3 ) * 1e9
 
 def stdlib():
     return matutils.subdir( 'results' ) / fn
@@ -159,6 +170,18 @@ def calorimetry():
             print( f'T={t:g}K: S/(S-gamma T)-1 ({src}) '
                    f'{100 * ( s / v - 1 ):+.1f}%, phonon energies from '
                    f'entropy {100 * ( s - v ) / ( 3 * compare.R ):+.1f}%' )
+    ta, al = ( np.asarray( x, dtype = float ) for x in alpha_tprc )
+    d = compare.cp_minus_cv( stdlib(), ta, 3e-6 * al, bulk_buchenau )
+    c = np.interp( ta, T, cp - gamma * T )
+    print( f'Cp - Cv (K={bulk_buchenau / 1e9:.1f}GPa) over Cp - gamma T at',
+           ', '.join( f'{t:g}K {x:.3f} J/(K mol) {100 * x / y:.2f}%' for
+                      t, x, y in zip( ta, d, c, strict = True ) ) )
+    r = cv_of( E, g, tb ) / ( cb - gamma * tb - np.interp( tb, ta, d ) ) - 1
+    print( 'Cv/(Cp-gamma T-(Cp-Cv))-1 (Boerio and Westrum) at', ', '.join(
+        f'{lo:g} to {hi:g}K {100 * r[k].min():+.1f}% to '
+        f'{100 * r[k].max():+.1f}%' for ( lo, hi ), k in zip(
+            bw_ranges[2:], compare.in_ranges( tb, bw_ranges[2:] ),
+            strict = True ) ) )
     print( 'Boerio and Westrum: S(298.15K) from Table 5-13 '
            f'{boerio_entropy( [ 298.15 ] )[0]:.3f} J/(K mol) (given: 55.702)' )
     print( f'Debye temperature at 0K: file {theta0( E, g ):.1f}K, Roberts '
@@ -307,7 +330,10 @@ comments = {
     of Boerio and Westrum at all temperatures: by 3.5 to 19% at 6 to 10 K,
     1.1 to 7% at 10 to 20 K, 0.9 to 1.8% at 20 to 100 K, and more towards
     room temperature (about 4% from 280 K), as thermal expansion and
-    anharmonicity allow. It is 16 to 37% above Roberts 1957 at 5 to 20 K,
+    anharmonicity allow: Cp - Cv, from the expansion of Touloukian et al.
+    1975 and the bulk modulus of Buchenau et al. 1984, is 0.6% at 100 K and
+    2.1% at 293 K, and with it removed the file is still 0.5 to 2.0% below
+    from 20 to 350 K. It is 19 to 37% above Roberts 1957 at 5 to 20 K,
     where Boerio and Westrum are 18 to 26% above Roberts. Its Debye
     temperature at 0 K is 133 K, against 147.0(12) K from Roberts 1957 at
     2.4 to 4.3 K. Left out: two misprinted points of Boerio and Westrum

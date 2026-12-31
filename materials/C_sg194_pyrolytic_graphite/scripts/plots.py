@@ -832,8 +832,9 @@ title = "entropy, high temperatures"
 cfg = [""]
 comment = "NIST-JANAF (an evaluation of calorimetry, shown as \
 calculated). Above room temperature the harmonic entropy falls below \
-the measured one as the phonons soften with thermal expansion: phonon \
-spectra from different calculations differ by under 2% above 1000K. \
+the measured one as the phonons soften with thermal expansion: the \
+entropies of the phonon spectra from different calculations differ by \
+under 2% above 1000K. \
 {fn}: +0.3% at 500K, -2.1% at 2000K."
 xmin = 300
 xmax = 3000

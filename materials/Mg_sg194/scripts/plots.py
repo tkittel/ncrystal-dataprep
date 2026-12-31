@@ -59,6 +59,21 @@ theta0_rayne = ( 403, 4 )
 cp_ranges = ( ( 5, 20 ), ( 20, 30 ), ( 30, 100 ), ( 100, 298.15 ) )
 s_at = ( 20, 50, 100, 200, 298.15 )
 THZ = 4.135667696e-3 # eV per THz
+# Cp - Cv = T V beta^2 K_T (printed, not removed): mean linear expansion
+# coefficient of Mg (beta/3, 1e-6/K) from R. J. Corruccini and J. J.
+# Gniewek, NBS Monograph 29 (1961), Table 2.1 (p. 5, from Ebert 1928, Goens
+# and Schmid 1936 and Head and Laquer 1952, values up to 70K Grueneisen
+# estimates), and the isothermal bulk modulus 1/(2 K1 + K3) from the linear
+# compressibilities at 25C, K1=0.962e-12 and K3=1.006e-12 cm^2/dyn, of E.
+# R. Naimon, report COO-1198-756, University of Illinois (1970), Table 5
+# (p. 18), https://www.osti.gov/servlets/purl/4103605, used at all
+# temperatures.
+alpha_mono29 = ( ( 30, 40, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200,
+                   220, 240, 260, 273, 280, 293, 300 ),
+                 ( 1.4, 3.3, 5.7, 8.1, 10.3, 12.2, 13.9, 15.4, 17.6, 19.4,
+                   21.0, 22.2, 23.2, 23.9, 24.4, 24.8, 25.1, 25.2, 25.4,
+                   25.5 ) )
+bulk_naimon = 1e-1 / ( 2 * 0.962e-12 + 1.006e-12 )
 # Measured Debye-Waller factors B (Aa^2) at T (K): P. D. Pathak and R. J.
 # Desai, phys. stat. sol. (a) 64 (1981) 741, Table 2 (X-ray, B along a and
 # c and their mean (2 B_a + B_c)/3, accuracy stated as 1 to 2%, checked
@@ -161,6 +176,22 @@ def calorimetry():
             print( f'{lbl}: T={t:g}K: S/(S-gamma T)-1 (Alcock et al.) '
                    f'{100 * ( s / sm - 1 ):+.1f}%, phonon energies from '
                    f'entropy {100 * ( s - sm ) / ( 3 * compare.R ):+.1f}%' )
+    ta, al = ( np.asarray( x, dtype = float ) for x in alpha_mono29 )
+    d = np.interp( T, ta, compare.cp_minus_cv( data_file(), ta, 3e-6 * al,
+                                               bulk_naimon ) )
+    print( f'Cp - Cv (NBS Monograph 29, K={bulk_naimon / 1e9:.1f}GPa) over Cp'
+           ' - gamma T at', ', '.join(
+               f'{t:g}K {x:.3f} J/(K mol) {100 * x / c:.2f}%' for t, x, c in
+               zip( T, d, cp - gamma * T, strict = True )
+               if t in ( 30, 50, 100, 200, 298.15 ) ) )
+    for lbl, ( E, g ) in thermo_curves():
+        cv = np.array( [ compare.cv( E, g, t ) for t in T ] )
+        r = cv / ( cp - gamma * T - d ) - 1
+        print( f'{lbl}: Cv/(Cp-gamma T-(Cp-Cv))-1 at', ', '.join(
+            f'{lo:g} to {hi:g}K {100 * r[k].min():+.1f}% to '
+            f'{100 * r[k].max():+.1f}%' for ( lo, hi ), k in zip(
+                cp_ranges[2:], compare.in_ranges( T, cp_ranges[2:] ),
+                strict = True ) ) )
     print( f'Debye temperature at 0K: file {theta0_file():.0f}K, mp-{mpid} '
            f'(sound velocities) {theta0_mp():.0f}K, Rayne 1958 '
            f'{theta0_rayne[0]}({theta0_rayne[1]})K' )
@@ -485,7 +516,9 @@ temperature (see the entropy). At 5 to 15 K Mg_sg194.ncmat is 8 to 16% \
 below (mp-153 6 to 25%), while its Debye temperature at 0 K, 405 K (418 K \
 for mp-153), agrees with the 403(4) K of Rayne 1958. Towards room \
 temperature Cp exceeds the harmonic Cv by thermal expansion and \
-anharmonicity (3.4% at 298 K). NIST-JANAF is within 0.7% of Alcock et al."
+anharmonicity (3.4% at 298 K, as much as Cp - Cv = T V beta^2 K_T from \
+the expansion of NBS Monograph 29 and the bulk modulus of Naimon 1970). \
+NIST-JANAF is within 0.7% of Alcock et al."
 xmin = 5
 xmax = 600
 

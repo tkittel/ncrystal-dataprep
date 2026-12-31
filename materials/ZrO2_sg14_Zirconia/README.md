@@ -68,6 +68,10 @@ temperature of 1367K). The header of the proposed file says "about
   (2010), X-ray powder, 298K. Compared.
 - COD 9007485: D. K. Smith, H. W. Newkirk, Acta Cryst. 18, 983 (1965).
   Not loadable.
+- Y. S. Touloukian, R. K. Kirby, R. E. Taylor and T. Y. R. Lee, Thermal
+  Expansion: Nonmetallic Solids, Thermophysical Properties of Matter 13
+  (IFI/Plenum, 1977): Table 95R (p. 451), recommended linear expansion of
+  polycrystalline ZrO2 from 293 to 1400K only.
 - mp-2858 (CC BY 4.0): CIF and phonon DOS.
 - phonondb mp-2858 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/3e0ffbae-6aa5-4053-964b-f33279abc6db.
@@ -199,7 +203,9 @@ measured Cp from 54 to 200K and 2.2% above the measured entropy gain,
 still beyond that uncertainty: slightly too soft, like phonondb for HfO2
 (3% above the Cp of Zhou et al. from 20 to 60K). The Materials Project
 DOS is close to phonondb (Cv 0.7% higher at 54.3K). No Cp - Cv correction is
-applied (as for HfO2): below 200K it does not matter for the decision.
+applied: the recommended expansion of Touloukian et al. 1977 (Table 95R,
+p. 451) starts at 293K, and no measured bulk modulus of monoclinic ZrO2 is
+among the sources read, so Cp - Cv is not estimated.
 From 500K on both Cv are below Cp by more than they differ
 (thermal expansion and anharmonicity):
 

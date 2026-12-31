@@ -55,6 +55,18 @@ rh_S = ( 58.70, 58.98, 72.53, 83.50, 92.71, 100.66, 107.66, 113.92, 119.57,
 # of the same publication, which do not follow them. Smoothed entropies are
 # used from 14 K, within the measured range.
 gur_tmin_cp, gur_tmin_s = 19.0, 14.0
+# Cp - Cv = T V beta^2 K (printed, not removed), beta = 3 alpha: linear
+# expansion coefficient (1e-6/K) of hot-pressed polycrystalline ZnS (Irtran
+# 2, recommended, within 5%) from Y. S. Touloukian, R. K. Kirby, R. E.
+# Taylor and T. Y. R. Lee, Thermal Expansion: Nonmetallic Solids,
+# Thermophysical Properties of Matter 13 (1977), Table 337R (p. 1232), and
+# the measured bulk modulus 76.9 GPa quoted in Table I of Cardona et al.,
+# Phys. Rev. B 81 (2010) 075207.
+alpha_tprc = ( ( 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280,
+                 293, 300, 315, 325 ),
+               ( 0.4, 0.8, 1.7, 2.6, 3.4, 4.1, 4.7, 5.2, 5.6, 6.0, 6.3, 6.6,
+                 6.8, 6.9, 7.0, 7.1 ) )
+bulk_cardona = 76.9e9
 
 def files():
     return ( ( OLD, matutils.subdir( 'input' ) / fn ),
@@ -251,6 +263,23 @@ def numbers():
             'raw' : [ ( u / cp )[x].mean() for x in ranges ] }
     return out, unc
 
+def cp_minus_cv():
+    # Cp - Cv over the smoothed Cp of Gurevich et al., and Cv/(Cp - (Cp -
+    # Cv)) - 1 of the curves, at 100, 150, 200 and 300K.
+    Tg, cpg, _ = gurevich( 2 )
+    at = np.array( [ 100.0, 150.0, 200.0, 300.0 ] )
+    c = np.interp( at, Tg, cpg ) / 2
+    ta, al = ( np.asarray( x, dtype = float ) for x in alpha_tprc )
+    d = compare.cp_minus_cv( files()[2][1], at,
+                             3e-6 * np.interp( at, ta, al ), bulk_cardona )
+    print( 'Cp - Cv over Cp (Gurevich et al.) at', ', '.join(
+        f'{t:g}K {x:.3f} J/(K mol atoms) {100 * x / y:.2f}%'
+        for t, x, y in zip( at, d, c, strict = True ) ) )
+    for lbl, f in thermo_files():
+        r = compare.cv_file( f, at ) / ( c - d ) - 1
+        print( f'{lbl}: Cv/(Cp-(Cp-Cv))-1 at', ', '.join(
+            f'{t:g}K {spct( x )}' for t, x in zip( at, r, strict = True ) ) )
+
 gur_at = ( 20, 30, 50, 75, 100, 150, 200, 300 )
 gur_ranges = ( ( 19, 30 ), ( 30, 60 ), ( 60, 90 ), ( 90, 150 ),
                ( 150, 320 ) )
@@ -440,6 +469,7 @@ def main():
     plot_vdos( plt )
     plot_thermo()
     plot_gurevich( plt )
+    cp_minus_cv()
     plot_xs( plt )
     datalib()
     summary()

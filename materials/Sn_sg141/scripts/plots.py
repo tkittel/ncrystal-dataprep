@@ -69,6 +69,20 @@ gamma = 1.80e-3
 gamma_range = [ 1.75e-3, 1.85e-3 ]
 bryant_doi = '10.1103/PhysRev.123.491'
 
+# Cp - Cv = T V beta^2 K (printed), beta = 3 alpha: mean linear expansion
+# coefficient of white tin (1e-6/K) from R. J. Corruccini and J. J.
+# Gniewek, NBS Monograph 29 (1961), Table 2.1 (p. 8, data of Erfling 1939),
+# and the Reuss bulk modulus [(C11+C12) C33 - 2 C13^2] / (C11 + C12 + 2 C33
+# - 4 C13) of the elastic constants of Rayne and Chandrasekhar 1960 as
+# quoted by Tatsumi et al., Modelling Simul. Mater. Sci. Eng. 34 (2026)
+# 065007, Table 2 (p. 6, temperature not stated there): C11 72.3, C12
+# 59.4, C13 35.8, C33 88.4 GPa.
+alpha_mono29 = ( ( 100, 120, 140, 160, 180, 200, 300 ),
+                 ( 15.6, 16.4, 17.1, 17.7, 18.2, 18.7, 20.6 ) )
+c11, c12, c13, c33 = 72.3e9, 59.4e9, 35.8e9, 88.4e9
+bulk_reuss = ( ( ( c11 + c12 ) * c33 - 2 * c13**2 )
+               / ( c11 + c12 + 2 * c33 - 4 * c13 ) )
+
 # Debye temperature at 0K of the heat capacity of white tin (T^3 term), and
 # its error: Corruccini and Gniewek 1960, Table 3 (printed p. 6).
 th0_cal = ( 195.0, 2.0 )
@@ -353,6 +367,18 @@ def plot_heatcapacity( plt, cs ):
                        ' [%]' )
     axs[1].set_xlabel( 'Temperature [K]' )
     plots.save( fig, 'heatcapacity.svg' )
+    ta, al = ( np.asarray( x, dtype = float ) for x in alpha_mono29 )
+    at = np.array( [ 100.0, 150.0, 200.0 ] )
+    d = compare.cp_minus_cv( files()[0][1], at,
+                             3e-6 * np.interp( at, ta, al ), bulk_reuss )
+    c = np.interp( at, Tc, ref )
+    print( f'Cp - Cv (K={bulk_reuss / 1e9:.1f}GPa) over Cp - gamma T at',
+           ', '.join( f'{t:g}K {x:.2f} J/(K mol) {100 * x / y:.1f}%' for
+                      t, x, y in zip( at, d, c, strict = True ) ) )
+    cv = [ cvf( 150.0 ) for _, _, _, cvf, _ in cs ]
+    print( 'Cv of the candidates at 150K over Cp - gamma T: from'
+           f' {100 * ( min( cv ) / c[1] - 1 ):+.1f}% to'
+           f' {100 * ( max( cv ) / c[1] - 1 ):+.1f}%' )
     for t in ( 100, 200, 300 ):
         c = ref[Tc == t][0]
         print( f'Corruccini and Gniewek: Cp - gamma T at {t}K {c:.2f} J/(K'
@@ -660,7 +686,10 @@ high (49% at 6 K, 9% at 8 K): its sound velocities give a Debye temperature \
 of 135 K at 0 K, against 195 K from the measured heat capacity. Above 80 K it \
 falls below the measurements, by 2.6% at 100 K and 4.9% at 300 K, as the \
 phonons soften on heating and Cp rises above Cv: at 200 K Cp - gamma T \
-reaches 3R, the limit of any harmonic Cv."
+reaches 3R, the limit of any harmonic Cv. The plot ends at 150 K, where Cp - \
+Cv (from the expansion of NBS Monograph 29 and the elastic constants of \
+Rayne and Chandrasekhar 1960) is 1.5% of Cp - gamma T, more than the \
+candidates differ there (1.1%)."
 xmin = 3
 xmax = 150
 

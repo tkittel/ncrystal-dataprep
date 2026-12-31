@@ -70,7 +70,14 @@ file's 1293K is kept.
 - M. Cardona et al., Phys. Rev. B 81 (2010) 075207, arXiv:0911.5022 (read
   on arXiv): Cp of ZnS from 2 to 280 K (PPMS), only in figures, so not
   used. Gurevich et al. find these data low above 150 K. Its Table II
-  gives measured mode Grueneisen parameters (TA: -1.2 at X, -1.5 at L).
+  gives measured mode Grueneisen parameters (TA: -1.2 at X, -1.5 at L),
+  and its Table I the measured bulk modulus, 76.9 GPa (from
+  Landolt-Boernstein), for Cp - Cv.
+- Y. S. Touloukian, R. K. Kirby, R. E. Taylor and T. Y. R. Lee, Thermal
+  Expansion: Nonmetallic Solids, Thermophysical Properties of Matter 13
+  (IFI/Plenum, 1977): Table 337R (p. 1232), recommended linear expansion
+  coefficient of hot-pressed polycrystalline ZnS (Irtran 2, within 5%)
+  from 60 to 335K, for Cp - Cv.
 - EXFOR search (`ncdataprep exfor`): `'ZNS\b|ZN-S\b|ZINC.?SULF|SPHALER|
   BLENDE|WURTZ'` (10 subentries, none a total cross section of ZnS),
   `'30-ZN-CMP'` and `'16-S-CMP'` (none). No total cross section of ZnS.
@@ -129,9 +136,10 @@ to 90 K, NCrystal 4.4.6 +14.0%, +6.4%, +2.4% (mean uncertainties 2.5%, 1.2%,
 out: they are 48, 27 and 10% below the smoothed values of the same
 publication, which do not follow them.
 
-No Cp - Cv correction is applied: the folder has no thermal expansion data.
-Below 100 K it does not matter for the decision, since a harmonic Cv above
-the measured Cp is wrong whatever Cp - Cv is. Cardona et al. 2010 see the
+No Cp - Cv correction is applied: Cp - Cv = T V beta^2 K (expansion of
+Touloukian et al. 1977, bulk modulus 76.9 GPa quoted by Cardona et al.
+2010) is 0.02% of Cp at 100K, 0.1% at 150K and 0.5% at 300K, where both
+Cv are still 1.7 to 1.9% below Cp - (Cp - Cv). Cardona et al. 2010 see the
 thermal expansion term between their measured Cp and calculated Cv only
 above about 600 K. From about 150 K both Cv are below the measured Cp by
 more than they differ, as expected from thermal expansion and

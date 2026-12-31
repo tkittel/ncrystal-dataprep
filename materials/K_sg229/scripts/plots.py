@@ -63,6 +63,16 @@ alcock_S = [ 0.1356, 1.0630, 2.8209, 5.1126, 7.6541, 10.241, 12.762, 15.174,
              53.453, 54.773, 56.040, 57.260, 58.438, 59.576, 60.680, 61.753,
              62.797, 63.815, 64.628 ]
 
+# Cp - Cv = T V beta^2 K_T at 298.15K (printed), beta = 3 alpha: alpha and
+# V at 290 and 300K from D. R. Schouten and C. A. Swenson, Phys. Rev. B 10
+# (1974) 2175, Table I (alpha in 1e-5/K, V in cm^3/mol, the measured volume
+# rather than the 78K cell of the file), and the isothermal bulk modulus at
+# 297K and zero pressure, 29.63(4) kbar, of M. S. Anderson and C. A.
+# Swenson, Phys. Rev. B 28 (1983) 5395, Table III.
+schouten = { 'T' : ( 290, 300 ), 'alpha' : ( 7.818e-5, 7.964e-5 ),
+             'V' : ( 45.481e-6, 45.589e-6 ) }
+bulk_anderson = 2.963e9
+
 # N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
 # (1988) 396, Table 1: recommended (measured) B of K at 293K and its
 # uncertainty (Aa^2).
@@ -243,6 +253,14 @@ def plot_cv():
         print( f'{lbl}: Cv/Cp(JANAF)-1 at 100, 200, 250, 298.15K:',
                ' '.join( f'{v:+.3f}' for v in x[:4] ) )
 
+def cp_minus_cv():
+    T = 298.15
+    a, V = ( np.interp( T, schouten['T'], schouten[k] )
+             for k in ( 'alpha', 'V' ) )
+    d = T * V * ( 3 * a )**2 * bulk_anderson
+    print( f'Cp - Cv at {T}K: {d:.2f} J/(K mol), {100 * d / alcock_cp[-1]:.1f}%'
+           ' of the Cp of Alcock et al.' )
+
 def plot_xs( plt ):
     # Total cross sections of the old and new file, at 293.15 and 77 K.
     wl = np.linspace( 0.3, 12.0, 2400 )
@@ -339,10 +357,11 @@ title = "heat capacity"
 cfg = [""]
 comment = "The values adopted by Alcock et al. 1994 from the calorimetry of \
 potassium, less the electronic part. K_sg229.ncmat is within 3.2% from 10 to \
-100 K (12% below at 5 K). Above, Cp exceeds the harmonic Cv by \
-thermal expansion and anharmonicity (Cp - Cv is about 2.6 J/(K mol) at 298 K, \
-9% of Cp), so the heat capacity can not test the phonon spectra near room \
-temperature: the entropy plot does."
+100 K (12% below at 5 K). Above, Cp exceeds the harmonic Cv by thermal \
+expansion and anharmonicity (Cp - Cv is 2.3 J/(K mol) at 298 K, 8% of Cp, from \
+the expansion of Schouten and Swenson 1974 and the bulk modulus of Anderson \
+and Swenson 1983), so the heat capacity can not test the phonon spectra near \
+room temperature: the entropy plot does."
 xmin = 2
 xmax = 300
 
@@ -466,6 +485,7 @@ def main():
     plot_msd( plt, cs )
     tradeoff()
     plot_cv()
+    cp_minus_cv()
     plot_xs( plt )
     plot_xs_exfor( plt )
     datalib()

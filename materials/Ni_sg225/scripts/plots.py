@@ -53,10 +53,6 @@ butt = ( 0.37, 0.01 )
 # T_m in K, f_-2, f_2).
 sears = ( 58.69, 8.97, 430, 3.364, 0.491 )
 
-# Electronic heat capacity coefficient of Ni, 7.02 mJ/(K^2 mol), as compiled
-# by C. Kittel, Introduction to Solid State Physics (range used: 6.8 to 7.3).
-gamma = 7.02e-3
-
 mass = NC.atomDB( el ).averageMassAMU()
 
 # Heat capacity of Corruccini and Gniewek 1960 (Table 4, in input/), and from
@@ -292,7 +288,7 @@ def plot_thermo():
     # electronic part (gamma T), up to 500K (Ni is ferromagnetic below 631K:
     # the magnetic part is not removed).
     T, cp, S = compare.janaf( janaf_table, tmax = 500 )
-    g = gamma * T
+    g = gamma_m21 * T
     dev = compare.plot_thermo( ( ( label(), data_file() ),
                                  ( scaled_label(), scaled() ) ), T, cp - g,
                                S - g, 'NIST-JANAF Ni-001, less gamma T', 500 )
@@ -386,11 +382,11 @@ publication, with the range of its rounding. It includes a magnetic part."
 
 [[plot.data]]
 literature = "janaf_ni001_ni"
-gamma = [6.8e-03, 7.3e-03]
-gamma_reason = "The electronic heat capacity coefficient of nickel, 7.02 \
-mJ/(K^2 mol) as compiled by Kittel (Introduction to Solid State Physics), \
-with a margin for the spread of the measurements. It includes a magnetic \
-part."
+gamma = [{g0:.2e}, {g1:.2e}]
+gamma_reference = "{m21_doi}"
+gamma_reason = "The electronic heat capacity coefficient of nickel, 7.0 \
+mJ/(K^2 mol) of Corruccini and Gniewek 1960 (NBS Monograph 21, Table 3), \
+with the range of its rounding. It includes a magnetic part."
 
 [[plot]]
 kind = "entropy"
@@ -414,11 +410,11 @@ publication, with the range of its rounding. It includes a magnetic part."
 
 [[plot.data]]
 literature = "janaf_ni001_ni_entropy"
-gamma = [6.8e-03, 7.3e-03]
-gamma_reason = "The electronic heat capacity coefficient of nickel, 7.02 \
-mJ/(K^2 mol) as compiled by Kittel (Introduction to Solid State Physics), \
-with a margin for the spread of the measurements. It includes a magnetic \
-part."
+gamma = [{g0:.2e}, {g1:.2e}]
+gamma_reference = "{m21_doi}"
+gamma_reason = "The electronic heat capacity coefficient of nickel, 7.0 \
+mJ/(K^2 mol) of Corruccini and Gniewek 1960 (NBS Monograph 21, Table 3), \
+with the range of its rounding. It includes a magnetic part."
 
 [[plot]]
 kind = "msd"

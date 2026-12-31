@@ -34,7 +34,7 @@ Changes against Ni_sg225.ncmat of NCrystal 4.4.6:
   Butt et al. 1988 (0.00469(13), 3.6 standard deviations) and 11% above the
   Sears and Shelley model (from the DOS of Birgeneau et al. 1964). Against
   NIST-JANAF less gamma T (7.0 mJ/(K^2 mol), NBS Monograph 21): Cv/Cp-1
-  +3.7% at 100K, and
+  +3.6% at 100K, and
   the entropy implies phonon energies 2.1 to 2.8% above those of the file
   from 100 to 300K (a lower bound: magnetic entropy is not removed).
 - Kresch et al. 2007, Fig. 4: measured DOS (markers) with fitted curves at
@@ -44,12 +44,11 @@ Changes against Ni_sg225.ncmat of NCrystal 4.4.6:
   Bragg cross sections at 293.15K +3.2% at 1 Aa and +1.1% at 2 Aa, total
   (with absorption) -0.11% at 1 Aa and +0.22% at 2 Aa, at most 0.3%.
   Against NIST-JANAF less gamma T: Cv/Cp-1 -1.8% at 100K, entropy energies
-  -0.4 to -2.3% from 100 to 300K, which the magnetic heat capacity and Cp -
+  -0.4 to -2.4% from 100 to 300K, which the magnetic heat capacity and Cp -
   Cv allow (see Dynamics). Not adopted: the maintainer decided to keep the
   curve (see Open issues).
-- Magnetic Bragg scattering: magnetic amplitude about 2.7 fm/muB x 0.6 muB
-  = 1.6 fm against b = 10.3 fm, so at most about 2% of the nuclear Bragg
-  intensity (less with the form factor), not modelled by NCrystal.
+- Magnetic Bragg scattering: 0.7% of the nuclear scattering in the
+  dominant reflection (Shull 1959, p. 172), not modelled by NCrystal.
 - Element data (not this file): the free scattering cross section of Ni in
   NCrystal is 17.91 b, Goldberg and Harvey 1953 measured 17.43(5) b (EXFOR
   12599005). At 3 to 10 eV Merrison and Wiblin 1952 agree with NCrystal
@@ -57,6 +56,11 @@ Changes against Ni_sg225.ncmat of NCrystal 4.4.6:
 
 ## Sources
 
+- C. G. Shull, "Recent magnetic structure studies by neutron diffraction",
+  J. Phys. Radium 20 (1959) 169,
+  https://doi.org/10.1051/jphysrad:01959002002-3016900 (open access): p.
+  172, the magnetic scattering adds 0.7% of the nuclear scattering to the
+  dominant Bragg reflection of nickel.
 - COD 9008476, 9012427, 9013024 (CC0), mp-23 structure (CC BY 4.0, no
   phonons), NIST-JANAF table Ni-001, EXFOR subentries in `scripts/fetch.py`.
 - M. Kresch, O. Delaire, R. Stevens, J. Y. Y. Lin and B. Fultz, Phys. Rev.

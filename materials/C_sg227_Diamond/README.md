@@ -63,6 +63,17 @@ claims were checked:
   of the validation page. The entropy is integrated from Cp (log-log
   interpolation, T^3 below 10K): 2.358 J/(K mol) at 298.16K, 0.8% below
   that of DeSorbo.
+- R. J. Corruccini and J. J. Gniewek, "Thermal expansion of technical
+  solids at low temperatures", NBS Monograph 29 (1961),
+  https://doi.org/10.6028/NBS.MONO.29: Table 2.1 (p. 4), linear expansion
+  coefficient of diamond from 100 to 300K (data of Thewlis and Davey
+  1956, values below 120K Grueneisen estimates), for Cp - Cv.
+- K. Tanigaki, H. Ogi, H. Sumiya et al., "Observation of higher stiffness
+  in nanopolycrystal diamond than monocrystal diamond", Nat. Commun. 4
+  (2013) 2343, https://doi.org/10.1038/ncomms3343 (open access): p. 3
+  quotes the elastic constants of monocrystal diamond at room temperature
+  of Migliori et al. 2008, C11=1078.6 and C12=126.6 GPa, bulk modulus
+  (C11+2C12)/3=443.9 GPa, for Cp - Cv.
 - COD 9008564 (Wyckoff 1963, used), 9012290, 9011997, 2300702 (CC0), mp-66
   structure and phonon DOS (pheasy, CC BY 4.0, Materials Project).
 - W. DeSorbo, "Specific heat of diamond at low temperatures", J. Chem.
@@ -117,8 +128,9 @@ pheasy, at a=3.5551 Aa) and the measurements:
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
-Cp - Cv of diamond at 298K is about 0.07% of Cp (T V beta^2 K_T, with
-alpha about 1.0e-6/K and K_T about 443 GPa), so a harmonic Cv above the
+Cp - Cv = T V beta^2 K_T of diamond (expansion of NBS Monograph 29, bulk
+modulus 443.9 GPa from the elastic constants of Migliori et al. 2008) is
+0.02% of Cp at 200K and 0.08% at 300K, so a harmonic Cv above the
 measured Cp is wrong. Cv/Cp - 1 against all of Table 4 of NBS Monograph
 21, by temperature range:
 

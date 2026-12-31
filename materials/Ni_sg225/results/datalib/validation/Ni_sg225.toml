@@ -64,8 +64,9 @@ gamma_reason = "The electronic heat capacity coefficient of Table 3 of the publi
 
 [[plot.data]]
 literature = "janaf_ni001_ni"
-gamma = [6.8e-03, 7.3e-03]
-gamma_reason = "The electronic heat capacity coefficient of nickel, 7.02 mJ/(K^2 mol) as compiled by Kittel (Introduction to Solid State Physics), with a margin for the spread of the measurements. It includes a magnetic part."
+gamma = [6.95e-03, 7.05e-03]
+gamma_reference = "10.6028/NBS.MONO.21"
+gamma_reason = "The electronic heat capacity coefficient of nickel, 7.0 mJ/(K^2 mol) of Corruccini and Gniewek 1960 (NBS Monograph 21, Table 3), with the range of its rounding. It includes a magnetic part."
 
 [[plot]]
 kind = "entropy"
@@ -83,8 +84,9 @@ gamma_reason = "The electronic heat capacity coefficient of Table 3 of the publi
 
 [[plot.data]]
 literature = "janaf_ni001_ni_entropy"
-gamma = [6.8e-03, 7.3e-03]
-gamma_reason = "The electronic heat capacity coefficient of nickel, 7.02 mJ/(K^2 mol) as compiled by Kittel (Introduction to Solid State Physics), with a margin for the spread of the measurements. It includes a magnetic part."
+gamma = [6.95e-03, 7.05e-03]
+gamma_reference = "10.6028/NBS.MONO.21"
+gamma_reason = "The electronic heat capacity coefficient of nickel, 7.0 mJ/(K^2 mol) of Corruccini and Gniewek 1960 (NBS Monograph 21, Table 3), with the range of its rounding. It includes a magnetic part."
 
 [[plot]]
 kind = "msd"

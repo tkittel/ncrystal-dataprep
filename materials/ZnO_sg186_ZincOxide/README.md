@@ -70,6 +70,21 @@ pressure.
   to 4: measured Cp, smoothed Cp, enthalpy and entropy, with uncertainties
   evaluated by NIST TRC). The paper itself is not open access and was not
   read.
+- J. D. Cox, D. D. Wagman and V. A. Medvedev, CODATA Key Values for
+  Thermodynamics (Hemisphere, 1989), final values as tabulated by CODATA
+  at https://www.codata.info/resources/databases/key1.html: S(298.15K) of
+  crystalline ZnO, 43.65(40) J/(K mol).
+- Y. S. Touloukian, R. K. Kirby, R. E. Taylor and T. Y. R. Lee, Thermal
+  Expansion: Nonmetallic Solids, Thermophysical Properties of Matter 13
+  (IFI/Plenum, 1977): Table 94R (p. 444), recommended linear expansion
+  coefficient of polycrystalline ZnO from 10 to 1500K (within 7%), for
+  Cp - Cv.
+- P. Gopal and N. A. Spaldin, "Polarization, piezoelectric constants and
+  elastic constants of ZnO, MgO and CdO", arXiv:cond-mat/0507217: Table
+  III (p. 7) quotes the elastic constants of ZnO measured by Brillouin
+  scattering on polycrystalline films (Carlotti et al. 1995), C11 206,
+  C12 118, C13 118 and C33 211 GPa: Reuss bulk modulus 147.9 GPa, for Cp
+  - Cv.
 - EXFOR search (`ncdataprep exfor`): `'ZNO\b|ZN-O\b|ZINC.?OX|ZINCITE'` (17
   subentries, none a total cross section of ZnO), `'30-ZN-CMP'` and
   `'8-O-CMP'` (none). No total cross section of ZnO.
@@ -156,10 +171,11 @@ The total DOS of the Materials Project (not a data file candidate, a
 coarse histogram at low energies) gives -30%, -18%, +4%, +16%, +15% and
 +5% at 5, 10, 20, 30, 50 and 100 K.
 
-No Cp - Cv correction is applied: the folder has no thermal expansion data.
-Below 150 K it does not matter for the decision, since a harmonic Cv above
-the measured Cp is wrong whatever Cp - Cv is. From about 200 K both curves
-are within the uncertainty of the measured Cp.
+No Cp - Cv correction is applied: Cp - Cv = T V beta^2 K (expansion of
+Touloukian et al. 1977, Reuss bulk modulus 147.9 GPa from the elastic
+constants of Carlotti et al. 1995) is below 0.02% of Cp up to 150K, 0.07%
+at 200K and 0.3% at 298K. From about 200 K both curves are within the
+uncertainty of the measured Cp.
 
 Both curves are too soft at low energies, and neither agrees with the
 measurements within their uncertainty below 150 K. The T^3 limit of the Cv
@@ -184,10 +200,10 @@ positive when the curves are too soft):
 
 At 298.15K the entropy of NCrystal 4.4.6 is 22.70 J/(K mol atoms),
 phonondb 22.49, the Materials Project DOS 22.46, measured 21.60 (Robie and
-Hemingway) and 21.55 (Ma et al.). CODATA's older 43.65 J/(K mol ZnO) would
-give 21.83, still 3.5% for NCrystal 4.4.6. Above about 1200 K the phonons
-soften with thermal expansion, which the softer curves of NCrystal 4.4.6
-match by accident.
+Hemingway) and 21.55 (Ma et al.). The CODATA key value, 43.65(40) J/(K mol
+ZnO), would give 21.83, still 3.5% for NCrystal 4.4.6. Above about 1200 K
+the phonons soften with thermal expansion, which the softer curves of
+NCrystal 4.4.6 match by accident.
 
 ### Displacements
 

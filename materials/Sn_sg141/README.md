@@ -81,6 +81,19 @@ not cited.
   are up to 7% smaller than the trapezoids, as expected for a convex Cp. Their Table 3 gives the
   Debye temperature of the T^3 term at 0K, 195(2)K, and gamma 1.75
   mJ/(K^2 mol).
+- R. J. Corruccini and J. J. Gniewek, "Thermal expansion of technical
+  solids at low temperatures", NBS Monograph 29 (1961),
+  https://doi.org/10.6028/NBS.MONO.29: Table 2.1 (p. 8), mean linear
+  expansion coefficient of white tin from 100 to 300K (data of Erfling
+  1939), for Cp - Cv.
+- H. Tatsumi, A. M. Ito, A. Takayama and H. Nishikawa, "Comparison of
+  elastic constants and surface energies of beta-Sn from density
+  functional theory, universal machine learning potential, and empirical
+  potentials", Modelling Simul. Mater. Sci. Eng. 34 (2026) 065007,
+  https://doi.org/10.1088/1361-651X/ae9568 (open access): Table 2 (p. 6)
+  quotes the measured elastic constants of Rayne and Chandrasekhar 1960,
+  C11 72.3, C12 59.4, C13 35.8 and C33 88.4 GPa: Reuss bulk modulus 54.9
+  GPa, for Cp - Cv.
 - CODATA key values (Cox, Wagman and Medvedev 1989): S(298.15K)=51.18(8)
   J/(K mol) for white tin. The entropy integrated from the Cp of
   Corruccini and Gniewek is 51.40 (+0.43%). No NIST-JANAF table exists for
@@ -169,7 +182,11 @@ Where Cv exceeds the measured Cp it is wrong by at least the excess: the
 curve of NCrystal 4.4.6 has far too many low energy modes. Above 80K
 both fall below the measurements, as Cp rises above Cv and the phonons
 soften: Cp - gamma T reaches 3R, the limit of any harmonic Cv, at 200K
-(0.10 J/(K mol) above it) and is 0.87 J/(K mol) above it at 300K. Below
+(0.10 J/(K mol) above it) and is 0.87 J/(K mol) above it at 300K.
+Cp - Cv = T V beta^2 K (expansion of NBS Monograph 29, Reuss bulk modulus
+54.9 GPa from the elastic constants of Rayne and Chandrasekhar 1960) is
+0.9% of Cp - gamma T at 100K, 1.5% at 150K and 2.2% at 200K: from 150K
+it exceeds the difference between the candidates (1.1% at 150K). Below
 10K the proposal is also too high: its sound velocities (phonopy at
 q=0.002 1/Aa in 4000 directions) give a Debye temperature at 0K of 135K,
 against 195(2)K from the T^3 term of the heat capacity. Its VDOS at 1 to 2

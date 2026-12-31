@@ -111,8 +111,10 @@ held source:
   held).
 - A Grueneisen estimate from the heat content between 78 and 293K
   (5826 J/mol from Table 6.5 of Alcock et al., gamma=1.14 from the
-  abstract of Anderson and Swenson 1985, bulk modulus 1.6 to 2.0 GPa
-  assumed) gives dV/V=4.9 to 6.2%, a=6.165 to 6.189 Aa at 293K.
+  abstract of Anderson and Swenson 1985, bulk modulus 1.6 to 2.0 GPa, a
+  range about the 1.95 GPa of the all-electron PBE equation of state below,
+  as no measured value was read) gives dV/V=4.9 to 6.2%, a=6.165 to 6.189
+  Aa at 293K.
 
 So at room temperature the cell of the file is about 1.6% too small.
 Anderson and Swenson 1985 (closed access) would give the volume at 295K,
