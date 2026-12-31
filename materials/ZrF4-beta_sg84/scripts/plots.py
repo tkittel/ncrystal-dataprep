@@ -45,7 +45,7 @@ from ncdataprep import compare, matutils, plots, review
 elements = ( 'Zr', 'F' )
 fractions = { 'Zr' : 0.2, 'F' : 0.8 }
 OLD = compare.old( 'phonondb 2018 + OCLIMAX' )
-MP = compare.proposed( 'Materials Project mp-561384 (PBE)' )
+MP = compare.proposed( 'Materials Project mp-561384 (DFT)' )
 PDB = compare.candidate( 'phonondb mp-561384 (PBEsol, unstable)' )
 B2U = 1 / ( 8 * np.pi**2 )
 

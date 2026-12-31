@@ -3,7 +3,7 @@ name), which is metastable: it turns irreversibly into the stable
 monoclinic beta form when heated above about 780K. The structure is the
 single crystal X-ray refinement of Papiernik et al. (1982). The VDOS
 curves and the shapes of the anisotropic displacements were calculated
-with Phonopy from the PBE force constants of the Materials Project
+with Phonopy from the DFT force constants of the Materials Project
 (mp-561384), which have no imaginary modes.
 
 At 293K the curves give mean squared displacements 26% (Zr) and 8% (F)

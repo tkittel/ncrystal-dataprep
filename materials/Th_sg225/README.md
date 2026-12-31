@@ -52,7 +52,8 @@ cross sections at 293K 12%, 9% and 7% higher at 0.5, 0.8 and 1 Aa.
 - R. E. Skochdopole, "Low temperature heat capacities of thorium,
   gadolinium and erbium", thesis, Iowa State College (1954),
   https://doi.org/10.31274/rtd-180813-14191 (the measurements of Griffel
-  and Skochdopole, J. Am. Chem. Soc. 75 (1953) 5250): smoothed Cp and Cv
+  and Skochdopole, J. Am. Chem. Soc. 75 (1953) 5250,
+  https://doi.org/10.1021/ja01117a032): smoothed Cp and Cv
   from 20 to 300K (Table 3, 17 rows) and entropy (Table 4, all 7 rows),
   typed into `scripts/plots.py` from the page images. No electronic
   coefficient (assumed negligible from 18 to 28K there).
@@ -130,10 +131,9 @@ xz, xy of the neighbour at a/2 (l,m,n)).
 
 Heat capacity and entropy against Skochdopole 1954 (Cv and entropy),
 less the electronic part gamma T with gamma = 4.69 mJ/(K^2 mol) (Gordon
-et al. and Smith and Wolcott, as quoted by Reese et al.). The earlier
-analysis left the electronic part in (no coefficient was held), which
-gave smaller gaps (Cv +17.5% at 20K, energies 4.0 to 4.3% too low at 50
-to 100K for the file).
+et al. and Smith and Wolcott, as quoted by Reese et al.). With the
+electronic part left in, the gaps would be smaller (Cv +17.5% at 20K,
+energies 4.0 to 4.3% too low at 50 to 100K for the file).
 
 | mean Cv/(Cv-gamma T)(measured)-1 | 20-30K | 30-50K | 50-100K | 100-200K | 200-300K |
 | --- | --- | --- | --- | --- | --- |

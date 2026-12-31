@@ -93,9 +93,9 @@ Both sites are cubic (-43m): displacements are isotropic, no uij.
 ## Dynamics
 
 The VDOS curves of NCrystal 4.4.6 (phonondb of 2018 and OCLIMAX, by K.
-Ramic) against the later phonondb entry (analysed with phonopy,
-`scripts/phonons.py`, no imaginary modes, proposed) and the total DOS of the
-Materials Project:
+Ramic) against phonondb entry mp-10695 as retrieved in 2026 (analysed
+with phonopy, `scripts/phonons.py`, no imaginary modes, proposed) and the
+total DOS of the Materials Project:
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -224,6 +224,8 @@ phonon spectra, and the summary of `results/summary.md`.
   https://doi.org/10.1103/PhysRevB.81.075207, arXiv:0911.5022
 - S. C. Moss, R. K. McMullan and T. F. Koetzle, J. Chem. Phys. 73 (1980)
   495, https://doi.org/10.1063/1.439845 (not read)
+- N. Vagelatos, D. Wehe and J. S. King, J. Chem. Phys. 60 (1974) 3613,
+  https://doi.org/10.1063/1.1681581 (not read)
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-10695,

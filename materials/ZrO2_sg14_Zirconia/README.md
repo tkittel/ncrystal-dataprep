@@ -190,9 +190,10 @@ The phonopy column uses a 17x15x15 mesh and is 2 to 3% low: converged it
 is 0.00297 (Zr) and 0.00539 (O) Aa^2, so the file is 11 to 12% above.
 
 The curves of NCrystal 4.4.6 (phonondb of 2018 and OCLIMAX, by K. Ramic,
-grid from 8.25 meV for Zr and 9.75 meV for O, with E^2 below) against the
-later phonondb entry (analysed with phonopy, `scripts/phonons.py`, no
-imaginary modes, proposed) and the total DOS of the Materials Project:
+grid from 8.25 meV for Zr and 9.75 meV for O, with E^2 below) against
+phonondb entry mp-2858 as retrieved in 2026 (analysed with phonopy,
+`scripts/phonons.py`, no imaginary modes, proposed) and the total DOS of
+the Materials Project:
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -253,18 +254,18 @@ the error whatever Cp - Cv is. The recommended expansion of Touloukian et
 al. 1977 (Table 95R, p. 451) starts at 293K, and no measured bulk modulus
 of monoclinic ZrO2 is among the sources read.
 
-**What Tojo et al. change.** Before, the only measured heat capacity
-below 298K was that of Kelley 1944 from 54.3K, through NIST-JANAF O-052
-and the fit it quotes, against which phonondb seemed 2 to 3% too soft and
-the curves of NCrystal 4.4.6 7.5 to 13%. Kelley's fit is 4.6%, 2.0% and
+**Tojo et al. against Kelley 1944.** Below 298K NIST-JANAF O-052 rests
+on the heat capacity of Kelley 1944 from 54.3K and the fit it quotes,
+against which phonondb is 2 to 3% too soft and the curves of NCrystal
+4.4.6 7.5 to 13%. Kelley's fit is 4.6%, 2.0% and
 0.3% above the Cp of Tojo et al. at 54.3, 100 and 200K (NIST-JANAF: +1.9%
 at 100K, +0.2% at 200K), and NIST-JANAF gives S(298.15K) = 50.36 J/(K
 mol), 1.1% above Tojo et al. (who quote 50.33(33) from Kelley, extrapolated
-below 52K). So both sets of curves are softer against the measurements
-than Kelley's data showed, by 2 to 5 points from 54 to 100K, and below
-54K, newly measured, the curves of NCrystal 4.4.6 are worst (36% from 20
-to 30K), as for the curves made the same way for HfO2 (see
-HfO2_sg14_HafniumOxide). The ranking and the proposal do not change.
+below 52K). So against Tojo et al. both sets of curves are softer than
+against Kelley's data, by 2 to 5 points from 54 to 100K, and below 54K,
+measured only by Tojo et al., the curves of NCrystal 4.4.6 are worst (36%
+from 20 to 30K), as for the curves made the same way for HfO2 (see
+HfO2_sg14_HafniumOxide). The ranking is the same against either.
 
 At higher temperatures, against NIST-JANAF (lower panel: the change of
 all phonon energies which would match the measured entropy, positive when

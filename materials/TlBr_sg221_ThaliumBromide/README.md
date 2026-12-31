@@ -349,10 +349,11 @@ about 2.5 CPU minutes on one core.
   room temperature (3 to 4% on average, not uniform).
 - No precise displacement measurement (single crystal or neutron) of TlBr
   was found. Not checked: the low temperature heat capacity of Lawless
-  1984 (Phys. Rev. B 30, 6057) and J. Phys. C 4 (1971),
-  https://doi.org/10.1088/0022-3719/4/4/003, the thermal expansion of
-  Redmond and Yates 1972 (J. Phys. C 5, 1589) and the elastic constants of
-  1967 (https://doi.org/10.1016/0022-3697(67)90209-0), which would give
+  1984 (Phys. Rev. B 30, 6057) and of Brade and Yates 1971 (J. Phys. C 4,
+  417, https://doi.org/10.1088/0022-3719/4/4/003), the thermal expansion
+  of Redmond and Yates 1972 (J. Phys. C 5, 1589) and the elastic constants
+  of Morse and Lawson 1967 (J. Phys. Chem. Solids 28, 939,
+  https://doi.org/10.1016/0022-3697(67)90209-0), which would give
   Cp-Cv. None would change the decision. Pandey et al. 2020 (Phys. Rev.
   Materials 4, 045403) compare DFT phonons with Cowley and Okazaki in
   figures only.

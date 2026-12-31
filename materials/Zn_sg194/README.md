@@ -312,8 +312,9 @@ branch is imaginary (down to -1.27 THz at the points of Table 1), where
 the lowest measured S and R branches lie at 1.9 to 2.5 THz. Part of the softness in the plane qz=0 is the
 cell: the DFPT uses the cell of Wyckoff (near 300K), c 1.4% longer than at
 80K. The measured dispersion confirms that the DFPT is not usable. No
-force constant model fitted to these data is published, and `ncdataprep.bvk`
-has no hcp lattices, so no candidate VDOS is built from them.
+usable force constant model fitted to these data is published, and no fit
+of our own has been made with the hcp models of `ncdataprep.bvk`, so no
+candidate VDOS is built from them.
 
 Against the phonons of McDonald et al. 1969 (room temperature, with
 those of Borgonovi et al. and Iyengar et al. printed beside them, grey in
@@ -422,10 +423,10 @@ rerunning DFPT.
   McDonald et al. 1969 (dispersion.svg, compared with own DFPT only, as
   the curve of the file has no dispersion), and the elastic constants at
   300K (sound velocities, Debye temperature). A Born-von Karman fit to
-  these tables, constrained by the elastic constants, would give a
-  candidate with the measured low energy part, but needs an hcp model in
-  `ncdataprep.bvk`. The fit of McDonald et al. does not reproduce the
-  elastic constants and is not usable as it stands.
+  these tables, constrained by the elastic constants, made with the hcp
+  models of `ncdataprep.bvk`, would give a candidate with the measured
+  low energy part (not made). The fit of McDonald et al. does not
+  reproduce the elastic constants and is not usable as it stands.
 - The neutron U11, U33 of Merisalo and Larsen 1977 confirm the X-ray
   values at 295K (file 7% low in msd). The low temperature offset of the
   values of Nuss et al. remains unchecked: no measured displacements

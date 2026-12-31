@@ -226,6 +226,9 @@ of Zr are held. Question in `open.json`.
 - C. Stassis, J. Zarestky, D. Arch, O. D. McMasters and B. N. Harmon,
   "Temperature dependence of the normal vibrational modes of hcp Zr",
   Phys. Rev. B 18 (1978) 2632, https://doi.org/10.1103/PhysRevB.18.2632
+- M. I. Mendelev and G. J. Ackland, Phil. Mag. Lett. 87 (2007) 349,
+  https://doi.org/10.1080/09500830701191393 (embedded atom potential behind
+  the curve of NCrystal 4.4.6)
 - R. E. DeWames, T. Wolfram and G. W. Lehman, Phys. Rev. 138 (1965)
   A717, https://doi.org/10.1103/PhysRev.138.A717 (MAS model)
 - H. R. Schober and P. H. Dederichs, Landolt-Boernstein III/13a (1981),

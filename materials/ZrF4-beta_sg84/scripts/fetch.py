@@ -40,11 +40,11 @@ def main():
     fetch.phonondb( p, 561384, 'a65b2458-7a6a-4922-8c8d-dcba2bc3e376',
                     note = 'compared, 1x1x2 supercell, unstable' )
     fetch.mp_force_constants( p, 561384, note = (
-        'DFT (VASP, pheasy, PBE), at its relaxed cell, VDOS and uij of the '
+        'DFT (VASP, pheasy), at its relaxed cell, VDOS and uij of the '
         'proposed data file' ) )
     fetch.mp_born( p, 561384 )
     fetch.mp_force_constants( p, 1194272, note = (
-        'DFT (VASP, pheasy, PBE), monoclinic beta-ZrF4, compared with the '
+        'DFT (VASP, pheasy), monoclinic beta-ZrF4, compared with the '
         'calorimetry of Westrum 1965' ) )
     fetch.mp_born( p, 1194272 )
     fetch.janaf( p, 'F-144', note = 'Cp and S of crystalline ZrF4, per mol '

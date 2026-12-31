@@ -8,8 +8,8 @@ the PBEsol phonons of phonondb. The VDOS curves were calculated by K. Ramic
 with OCLIMAX from phonondb input files.
 
 The harmonic heat capacity is within 1.8% from 50 to 300K of the lattice
-part of Cp estimated by Justice et al. (1969), and 4% below it at 25K (the
-later phonondb calculation: 13%). No measured displacements were found.
+part of Cp estimated by Justice et al. (1969), and 4% below it at 25K (phonondb mp-1767:
+13%). No measured displacements were found.
 Total cross sections are 27 barn per Tm low at 25meV: Zimmerman et al.
 (1967) derive 16 barn of paramagnetic scattering by Tm3+ (not included),
 and absorption and nuclear scattering 5 and 6 barn above the element data.

@@ -304,15 +304,15 @@ index d58f524..a2933ad 100644
  stdlib::ZnF2_sg136_ZincFlouride.ncmat
  stdlib::ZnO_sg186_ZincOxide.ncmat
 diff --git a/tests/scripts/clibrowse.log b/tests/scripts/clibrowse.log
-index 2e9eaef..47ab5ce 100644
+index 5f10664..58937c8 100644
 --- a/tests/scripts/clibrowse.log
 +++ b/tests/scripts/clibrowse.log
 @@ -440,7 +440,7 @@ lazlau: relative paths disabled again
  ============= CLI >>browse state=liquid H<< =============
    -> 2 lines of output
  ============= CLI >>browse -s metal<< =============
--  -> 26 lines of output
-+  -> 29 lines of output
+-  -> 28 lines of output
++  -> 31 lines of output
  ============= CLI >>browse -x Al_sg225.ncmat<< =============
    -> 8 lines of output
  ============= CLI >>browse sg=225<< =============

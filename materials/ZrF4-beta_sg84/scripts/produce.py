@@ -90,7 +90,7 @@ References:
 vdos_mp = """
 The VDOS curves and the shapes of the anisotropic displacements (uij) were
 calculated with Phonopy[1] for 293K, from the force constants of the
-Materials Project[2] (VASP and pheasy, PBE, 2x2x2 supercell, with its Born
+Materials Project[2] (VASP and pheasy, DFT, 2x2x2 supercell, with its Born
 charges), at its relaxed cell (a={a:.4f}Aa, c={c:.4f}Aa), which has no
 imaginary modes. Only the shapes of the uij are used, the magnitudes of
 the displacements follow from the VDOS curves. At 293K these give mean

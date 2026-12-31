@@ -927,8 +927,8 @@ cfg = [""]
 extra_cfg = ["bragg=0", "temp=20K"]
 comment = "Absorption is most of the cross section of tantalum (20.6 barn at \
 25 meV), Bragg scattering most of the rest: at 1 Aa wavelength inelastic \
-scattering is 1.5 barn of the total 17.3 barn, so the phonon spectra change \
-the total by at most 0.3%, through the Bragg peaks. Below 0.1 eV, Schmunk et \
+scattering is 1.6 barn of the total 17.3 barn, so the phonon spectra change \
+the total by at most 0.2%, through the Bragg peaks. Below 0.1 eV, Schmunk et \
 al. 1960 are 4% and Evans 1955 2.6% below the curve (median). Above 0.1 eV \
 the measurements rise above the curve, by 5 to 10% from 0.3 to 1 eV: NCrystal \
 takes absorption as 1/v, while the resonances of 181Ta (the first at 4.28 eV) \

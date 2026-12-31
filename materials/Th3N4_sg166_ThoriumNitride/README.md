@@ -110,7 +110,7 @@ Sources (upstream):
 Element data: the total cross section of Th metal measured by Kobayashi et
 al. (EXFOR 21964002 and 21759002) is 2 to 5% below that of NCrystal's Th
 (free scattering cross section 13.24 b) from 0.1 to 1 eV, as already
-noted for `Th_sg225_Thorium`. This affects all Th files and is not changed
+noted for `Th_sg225`. This affects all Th files and is not changed
 here.
 
 ## Sources
@@ -173,7 +173,7 @@ compound.
 
 ![structures](results/plots/structures.svg)
 
-The data file and mp-467 (DFT, PBE) differ by 2.95% on average (14.8% at
+The data file and mp-467 (DFT) differ by 2.95% on average (14.8% at
 most) in their Bragg cross sections in the same cell, which supports the
 neutron positions. COD 2310341 (X-ray) differs much more (see above). The
 DFT cells: mp-467 a = 3.8754, c = 27.461 Aa (+0.0%, +0.3%), phonondb
@@ -304,8 +304,8 @@ curves as an extra data file.
 
 - A. L. Bowman and G. P. Arnold, Acta Cryst. B 27 (1971) 243-244,
   https://doi.org/10.1107/S0567740871001973
-- R. Benz and W. H. Zachariasen, Acta Cryst. 21 (1966) 838-840 (COD
-  2310341)
+- R. Benz and W. H. Zachariasen, Acta Cryst. 21 (1966) 838-840,
+  https://doi.org/10.1107/S0365110X66004018 (COD 2310341)
 - R. Benz, C. G. Hoffman and G. N. Rupert, J. Am. Chem. Soc. 89 (1967)
   191-197, https://doi.org/10.1021/ja00978a001
 - H. Tagawa, J. At. Energy Soc. Japan 12 (1970) 658-665,

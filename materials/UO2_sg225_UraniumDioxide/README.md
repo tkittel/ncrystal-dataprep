@@ -40,7 +40,9 @@ out (magnetic order below about 30K, the cubic O sites). Its claims were
 checked:
 
 - Cell: 5.4682 Aa (Wyckoff) is 0.06% below the 5.47127(8) Aa of
-  stoichiometric UO2 at 20C (Leinders et al. 2015, from the abstract, not
+  stoichiometric UO2 at 20C (G. Leinders, T. Cardinaels, K. Binnemans and
+  M. Verwerft, J. Nucl. Mater. 459 (2015) 135,
+  https://doi.org/10.1016/j.jnucmat.2015.01.029, from the abstract, not
   checked against the page) and above the 5.465 Aa of natural uraninite (COD
   1541665, Wasserstein 1951, not stoichiometric UO2: not listed as
   compatible). COD 2310001 is at 993K (5.512 Aa, +0.8%). mp-1597 (DFT) has
@@ -197,7 +199,7 @@ curves 11% below for U and 10% above for O. So at room temperature the U
 deficit rests on Willis 1963 alone, and the measurements disagree with
 each other by more than their stated errors. The recommendation again
 favours the 600K curves over those at 300K for U, and for O neither set
-differs by more than 1%. The header now gives both measurements. The
+differs by more than 1%. The header gives both measurements. The
 higher temperatures (213 to 1087C) are only in Willis 1963, where the
 file is 7 to 20% below for U.
 

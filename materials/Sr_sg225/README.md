@@ -53,7 +53,10 @@ below 30K, so it stays as it is.
 
 ## Sources
 
-- COD 9008484, 9012726 (CC0), mp-76 (CC BY 4.0).
+- COD 9008484, 9012726 (CC0), mp-76 (CC BY 4.0). COD 9012726 is R. G.
+  Hirst, A. J. King and F. A. Kanda, "The barium-strontium equilibrium
+  system", J. Phys. Chem. 60 (1956) 302,
+  https://doi.org/10.1021/j150537a011.
 - NIST-JANAF table Sr-002 (alpha Sr, 100 to 820K): Cp and S.
 - C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic properties of
   the group IIA elements", J. Phys. Chem. Ref. Data 22 (1993) 1,

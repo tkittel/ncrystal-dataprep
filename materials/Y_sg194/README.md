@@ -136,8 +136,7 @@ removed. From 10 to 26K the two agree and lie within 2% of Arblaster.
 - From 30 to 60K it is 2.2% above Cp - gamma T of Arblaster (0.6% with
   gamma T/1.74), 3.8% above Jennings et al. (2.1%): Jennings et al., whose
   sample held 0.44% Ta, 0.97% oxyfluoride and up to 0.5% other metals, are
-  1.4 to 2.3% below Arblaster from 40 to 100K. The earlier review, which
-  had only Jennings et al., gave the larger excess.
+  1.4 to 2.3% below Arblaster from 40 to 100K.
 - From 60 to 298K it lies between the two limits of the electronic part
   against Arblaster (+0.3 to +1.7% and -0.6 to -2.5%), as does the
   entropy at 298K (+1.1% and -1.3%, S(298.15K) = 44.826 J/(K mol) of
@@ -229,7 +228,7 @@ delta3, the xz couplings of the first and third neighbours, are not given:
 they "cannot be determined from the data obtained only along the
 principal symmetry directions" (p. 5128).
 
-The hcp model is now in `ncdataprep.bvk` (`hcp`, `hcp_table2`,
+The hcp model is in `ncdataprep.bvk` (`hcp`, `hcp_table2`,
 `hcp_energies`, `hcp_mesh_energies`), checked against the Ti model of the
 same paper (Table I, Figs. 1 and 2, see the README of Sc_sg194). With the
 cell of the file, the natural mass and delta1 = delta3 = 0, overlaid on

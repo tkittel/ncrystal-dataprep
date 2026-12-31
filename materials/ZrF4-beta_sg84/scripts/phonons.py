@@ -22,7 +22,7 @@
 ################################################################################
 
 # Phonons of alpha-ZrF4 from the force constants of the Materials Project
-# (mp-561384, VASP and pheasy, PBE, 2x2x2 supercell, with its Born charges
+# (mp-561384, VASP and pheasy, DFT, 2x2x2 supercell, with its Born charges
 # and dielectric tensor) and from phonondb (mp-561384, PBEsol, 1x1x2
 # supercell, no Born charges, unstable): VDOS per element and per principal
 # axis of the displacements of each site, and the displacements (uij) at
@@ -81,7 +81,7 @@ def main():
     out = matutils.subdir( 'output', create = True )
     info = NC.createInfo( str( inp / 'ZrF4-beta_sg84.ncmat' ) )
     titles = { 'mp' : ( 'alpha-ZrF4 from the force constants of mp-561384 '
-                        '(Materials Project, pheasy, PBE, with Born charges)' ),
+                        '(Materials Project, pheasy, DFT, with Born charges)' ),
                'phonondb' : ( 'alpha-ZrF4 from phonondb mp-561384 (PBEsol, '
                               'no Born charges, unstable)' ) }
     res = {}

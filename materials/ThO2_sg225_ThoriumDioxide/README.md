@@ -80,8 +80,9 @@ Triage (`triage.json`) and this review:
 ## Sources
 
 - Structure: COD 9009046, 1537721 (P. Chiotti and D. W. White, J. Nucl.
-  Mater. 23 (1967) 37), 1541590 (R. Hund and W. Duerrwaechter, Z. Anorg.
-  Allg. Chem. 265 (1951) 67). Materials Project mp-643 (relaxed, a=5.601
+  Mater. 23 (1967) 37, https://doi.org/10.1016/0022-3115(67)90129-8),
+  1541590 (R. Hund and W. Duerrwaechter, Z. Anorg. Allg. Chem. 265 (1951)
+  67, https://doi.org/10.1002/zaac.19512650108). Materials Project mp-643 (relaxed, a=5.601
   Aa).
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
@@ -291,7 +292,7 @@ them to.
 
 ## Own calculation
 
-None (no DFT on this machine by the rules of the review).
+None (no DFT phonon calculation was made).
 
 ## Validation
 

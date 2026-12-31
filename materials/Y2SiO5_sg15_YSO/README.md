@@ -135,8 +135,8 @@ gamma=122.17(4) in B2/b, V=848(1) Aa^3). It is kept.
   (P2_1/c), so not used.
 - D. Serrano, T. Klein, C. Marcenat, P. Goldner, M. T. Hartman, B. Fang,
   Y. Le Coq and S. Seidelin, Phys. Rev. Applied 25 (2026) 044032,
-  https://doi.org/10.1103/vj7j-jp9y (read, arXiv 2504.21422v3, the same
-  PDF as the copy held): specific heat of a 31 mg Czochralski crystal of
+  https://doi.org/10.1103/vj7j-jp9y (read, arXiv 2504.21422v3): specific
+  heat of a 31 mg Czochralski crystal of
   Eu(0.1%):Y2SiO5 from 2 to 250K (relaxation calorimetry, PPMS), and
   from 0.38 to 2.4K (AC calorimetry). The 2 to 250K values are only in
   Fig. 2 (data from the authors on request). **Digitised**: the figure is

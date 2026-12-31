@@ -14,7 +14,8 @@
   compatible entries, COD 9001681 and 9007531 added, dead phonondb address,
   tool name and OCLIMAX authors fixed, a note that the VDOS curves are too
   soft.
-- **VDOS curves unchanged** (policy of this batch), but they are wrong:
+- **VDOS curves unchanged** (a new VDOS is a decision for the
+  maintainer), but they are wrong:
   msd of Ti 0.0166 Aa^2 at 293K against 0.0061 measured, and the measured
   entropy implies phonon energies 6-12% higher.
 - **Proposed** (`output/TiO2_sg136_Rutile.ncmat`, a decision for the

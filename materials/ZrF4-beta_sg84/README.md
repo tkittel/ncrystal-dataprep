@@ -14,7 +14,7 @@
   (misspelt names are collected in FILE_NAMES.md).
 - **Proposed** (`output/ZrF4-beta_sg84.ncmat`, a decision for the
   maintainer): VDOS curves and uij of all sites from the Materials Project
-  phonons of mp-561384 (VASP and pheasy, PBE, 2x2x2 supercell, with its Born
+  phonons of mp-561384 (VASP and pheasy, DFT, 2x2x2 supercell, with its Born
   charges and dielectric tensor, no imaginary modes), at the representative
   positions of COD 2108041. msd at 293K: Zr 0.00367, F 0.00931 Aa^2, i.e.
   1.26 and 1.08 times the X-ray Ueq (0.00291, 0.00861 Aa^2). The released
@@ -28,9 +28,9 @@
   times the Ueq.
 - Heat capacity: only measured on monoclinic beta-ZrF4 (Westrum 1965). The
   Materials Project phonons of beta (mp-1194272) exceed it by 32%, 10% and
-  5.5% at 20, 50 and 100K: PBE puts the lowest modes too low, so the
-  proposed curves are probably still somewhat too soft (as the Zr msd,
-  26% above the Ueq, also suggests).
+  5.5% at 20, 50 and 100K: the calculation puts the lowest modes too low,
+  so the proposed curves are probably still somewhat too soft (as the Zr
+  msd, 26% above the Ueq, also suggests).
 
 ## Review of the existing file
 
@@ -76,7 +76,7 @@ The triage findings were checked:
   parameters were deposited (SUP 36871), not printed. The esd of Beq of
   F1 is printed 0.62(6), the others (1).
 - Materials Project mp-561384 (CC BY 4.0): CIF, force constants (pheasy,
-  PBE, 2x2x2 supercell, at a=7.8999, c=7.7130 Aa, 0.05% and 0.14% from the
+  DFT, 2x2x2 supercell, at a=7.8999, c=7.7130 Aa, 0.05% and 0.14% from the
   measured cell), Born charges and dielectric tensor of the same phonon
   document (`fetch.mp_born`). Without them 0.04% of the modes are
   imaginary (down to -0.81 THz), with them none.

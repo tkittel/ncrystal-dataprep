@@ -15,9 +15,10 @@
   ("Legenbach" -> Lengenbach) of the reference fixed, COD 7206075 added
   to the compatible entries, dead phonondb address replaced, OCLIMAX
   authors fixed, a note that the VDOS curves are too soft.
-- **VDOS curves unchanged** (policy of this batch). They are too soft:
-  their harmonic Cv is 27% above the Cp measured by Shomate 1947 from 52
-  to 70K and 4% from 250 to 300K, the entropy at 298.15K 10% above.
+- **VDOS curves unchanged** (a new VDOS is a decision for the
+  maintainer). They are too soft: their harmonic Cv is 27% above the Cp
+  measured by Shomate 1947 from 52 to 70K and 4% from 250 to 300K, the
+  entropy at 298.15K 10% above.
   msd Ti 0.0064 and O 0.0080 Aa^2 at 293K against Ueq 0.0058 and 0.0072
   (Howard 1991).
 - **Proposed** (`output/TiO2_sg141_Anatase.ncmat`, a decision for the
@@ -146,9 +147,8 @@ The heat capacity of Shomate 1947 makes this firm. Cp - Cv (thermal
 expansion) is not known for anatase here, but it is positive, so Cv above
 Cp is an error of the curves whatever its size, and the excesses (2 to 13%
 for the proposal, 4 to 27% for the old curves, against a precision of
-0.3%) are lower bounds. Earlier the softness rested on the NIST-JANAF
-entropy alone, which equals that of Shomate at 298.15K, and on
-NIST-JANAF Cp from 100K. The measured Debye temperature at 52.5K (527K)
+0.3%) are lower bounds. The NIST-JANAF entropy equals that of Shomate at
+298.15K. The measured Debye temperature at 52.5K (527K)
 is 6% above that of the proposal. No heat capacity below 52K is at hand,
 so the Debye temperature at 0K is not measured. Unlike rutile there are
 no measured dispersion curves at hand to justify a scaling, so the

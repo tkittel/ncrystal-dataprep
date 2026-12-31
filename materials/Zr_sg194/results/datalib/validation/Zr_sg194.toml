@@ -1,7 +1,7 @@
 summary = """
 Zirconium in its alpha (hcp) structure, stable from 0 to 1135K, with the cell of Wyckoff 1963 (COD 9008523, a=3.232Aa, c=5.147Aa). Materials Project mp-131 gives the same structure.
 
-The VDOS is that of the force constants Stassis et al. 1978 fitted to the phonons they measured at 295K, which it reproduces within 2.5% (rms). Its heat capacity is within 1.3% of Cp measured by Skinner and Johnston 1951 from 60 to 150K, but 4 to 5% above it from 25 to 60K, as phonons stiffen on cooling (by 1 to 5% at 5.5K). The curve used before, from an embedded atom potential, was 10% above. msd at 293K B=0.60Aa^2. Total cross sections agree with Joki et al. 1961 within 3%, below the Bragg cut-off Palevsky 1955 measured 11% more at 300K. The site is taken as isotropic.
+The VDOS is that of the force constants Stassis et al. 1978 fitted to the phonons they measured at 295K, which it reproduces within 2.5% (rms). Its heat capacity is within 1.3% of Cp measured by Skinner and Johnston 1951 from 60 to 150K, but 4 to 5% above it from 25 to 60K, as phonons stiffen on cooling (by 1 to 5% at 5.5K). The curve of NCrystal 4.4.6, from an embedded atom potential, is 10% above. msd at 293K B=0.60Aa^2. Total cross sections agree with Joki et al. 1961 within 3%, below the Bragg cut-off Palevsky 1955 measured 11% more at 300K. The site is taken as isotropic.
 """
 summary_ncrystal = "4.4.7"
 

@@ -251,6 +251,13 @@ those of Lu2O3 against its measured Cp.
 
 ## References
 
+- J. Blanusa, M. Mitric, D. Rodic, A. Szytula and M. Slaski, J. Magn.
+  Magn. Mater. 213 (2000) 75, https://doi.org/10.1016/S0304-8853(99)00797-0,
+  COD 1520870.
+- S. V. Ushakov et al., Chem. Mater. 36 (2024) 4868,
+  https://doi.org/10.1021/acs.chemmater.4c00783
+- E. N. Maslen, V. A. Streltsov and N. Ishizawa, Acta Cryst. B 52 (1996)
+  414, https://doi.org/10.1107/S0108768195013371
 - R. L. Zimmerman, L. Q. Amaral, R. Fulfaro, M. C. Mattos, M. Abreu and R.
   Stasiulevicius, "Neutron cross sections of Pr, Yb, Lu, Er, Ho and Tm",
   Nucl. Phys. A 95 (1967) 683,

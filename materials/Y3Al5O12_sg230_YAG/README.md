@@ -310,18 +310,16 @@ the high points of Konings et al. (S(30 K) = 1.656 J/(K mol), from the
 points of Nikitov et al. 1.24): this lowers S(298.15 K) by 0.4 J/(K mol),
 within its uncertainty.
 
-**What the new data change.** The proposal rested on points read off
-figures (Nikitov et al. 2024, to 67 K). Tables of two further
-measurements now confirm those points from 40 to 67 K within 1.5%, and
-show that both sets of curves stay too soft up to room temperature: the
-Cv of phonondb is 7 to 11% above Cp from 30 to 100 K and 4.0% from 100 to
-200 K, that of NCrystal 4.4.6 13 to 28% and 6.7%. Earlier only the DSC
-fit of Sato and Taira 2021 was known in this range, with the two sets of
-curves 2 to 3% apart at 129 to 160 K. The difference between them (5 to
-17 points from 30 to 100 K, 2.7 points in entropy at 298.15 K) is far
-beyond the scatter of the measurements there, which agree with each
-other within 1.5%. The proposal (phonondb) is unchanged, and still does
-not agree with the measurements.
+**What the tabulated data add.** Below 67 K the comparison could rest
+on points read off figures (Nikitov et al. 2024) alone. The tables of
+Konings et al. 1998 confirm those points from 40 to 67 K within 1.5%, and
+with Sato and Taira 2021 show that both sets of curves stay too soft up
+to room temperature: the Cv of phonondb is 7 to 11% above Cp from 30 to
+100 K and 4.0% from 100 to 200 K, that of NCrystal 4.4.6 13 to 28% and
+6.7%. The difference between them (5 to 17 points from 30 to 100 K, 2.7
+points in entropy at 298.15 K) is far beyond the scatter of the
+measurements there, which agree with each other within 1.5%. phonondb
+stays the proposal, and does not agree with the measurements either.
 
 ## Validation
 

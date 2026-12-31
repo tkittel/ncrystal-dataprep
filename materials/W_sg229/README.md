@@ -134,7 +134,9 @@ fixed in `results/W_sg229.ncmat`.
   Phys. Rev. B 31 (1985) 730, https://doi.org/10.1103/PhysRevB.31.730
   (not read).
 - NIST-JANAF W-002 (Cp and entropy of the crystal), COD 9008558 (Wyckoff
-  1963), COD 9006486 (Dubrovinsky and Saxena 1997, 298K), mp-91 with its
+  1963), COD 9006486 (L. S. Dubrovinsky and S. K. Saxena, Phys. Chem.
+  Miner. 24 (1997) 547, https://doi.org/10.1007/s002690050070, 298K),
+  mp-91 with its
   pheasy force constants (CC BY 4.0).
 - Phonons: phonondb has no entry for W. The Materials Project phonons of
   mp-91 are analysed with phonopy by `scripts/phonons.py` (slow script,

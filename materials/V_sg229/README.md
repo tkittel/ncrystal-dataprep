@@ -51,7 +51,8 @@ with the maintainer), and the inconsistency is stated in the header with
 numbers.
 
 Other checks: cell 3.024 Aa as COD 9008557 (Wyckoff 1963, = AMCSD
-0011235) and COD 9012770 (James and Straumanis 1960, 3.0241 at 298.15K).
+0011235) and COD 9012770 (W. J. James and M. E. Straumanis, J.
+Electrochem. Soc. 107 (1960) 69, 3.0241 at 298.15K).
 mp-146: 2.9824 (-1.4%, Bragg cross sections 6% apart). The VDOS is the
 bottom panel of Fig. 1 of Munoz et al., Phys. Rev. Lett. 107 (2011)
 115501 (pure V, ARCS at SNS, incident energy 80 meV, cold-rolled V of
@@ -72,7 +73,10 @@ stated).
   melting point 2201(6)K, gamma 9.67 (9.64 to 9.82 in its Table 1),
   superconducting below 5.4K, Table 17 (Cp, S from 6 to 298.15K) in
   `input/arblaster2017_table17.csv`.
-- Butt et al. 1988 and Sears and Shelley 1991 (tables in `input/*.csv`).
+- N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
+  (1988) 396, https://doi.org/10.1107/S0108767387011929, and V. F. Sears
+  and S. A. Shelley, Acta Cryst. A47 (1991) 441,
+  https://doi.org/10.1107/S0108767391002970 (tables in `input/*.csv`).
 - NIST-JANAF V-002 (fetched, superseded by Arblaster 2017 below 298K).
 - EXFOR search (`ncdataprep exfor '23-V-0' --emax 10` and `'23-V-51'`,
   EXFOR of 2026-09-08): 16 and 12 subentries. Used: 40294002 (Vertebnyi

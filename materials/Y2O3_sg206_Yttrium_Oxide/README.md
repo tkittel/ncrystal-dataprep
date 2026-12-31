@@ -34,10 +34,10 @@ This is an outlier among the Y2O3 structures:
 
 | Entry | T | a [Aa] | Y(8b)-O | Y(24d)-O | Bragg, mean abs. difference |
 | --- | --- | --- | --- | --- | --- |
-| COD 1513300 (Ferreira et al. 2006), new file | 295K | 10.604 | 2.2866 | 2.2425, 2.2733, 2.3279 | |
+| COD 1513300 (Ferreira et al. 2006), proposed | 295K | 10.604 | 2.2866 | 2.2425, 2.2733, 2.3279 | |
 | COD 1009013 (Baldinozzi et al. 1998) | | 10.6056 | 2.2837 | 2.2447, 2.2721, 2.3333 | 0.20% |
 | mp-2652 (DFT) | | 10.6078 | 2.2841 | 2.2471, 2.2697, 2.3347 | 0.28% |
-| COD 7205917 (Park et al. 2011), old file | 298K | 10.6431 | 2.3701 | 2.1628, 2.2556, 2.4083 | 4.78% |
+| COD 7205917 (Park et al. 2011), NCrystal 4.4.6 | 298K | 10.6431 | 2.3701 | 2.1628, 2.2556, 2.4083 | 4.78% |
 
 Maslen et al. (1996, abstract) give 10.5981(7) Aa at 293K (0.06% below
 the file), Antic et al. (1993, Table I, neutron powder) 10.6056(4) Aa,
@@ -59,7 +59,7 @@ and Navrotsky), and melting at 2439(12) C (2712K, Foex 1977, as cited
 there). Swamy et al. 1999 give a transition near 2512(25)K and melting at
 2705K. 2620K is used. The 2700K of the file is about the melting point.
 
-The old header had no space group, no DOI, and the reference to the VDOS
+The header of NCrystal 4.4.6 had no space group, no DOI, and the reference to the VDOS
 without authors' initials. It is rewritten in the style of
 `docs/ncmat_style.md`.
 

@@ -44,7 +44,8 @@ temperature structures:
 | mp-2133 (Materials Project) | | 3.2374 | 5.2221 | |
 | phonondb mp-2133 (PBEsol) | | 3.2375 | 5.2266 | |
 
-COD 9004178 is used (same source as before, at room temperature). The
+COD 9004178 is used (same publication as the file of NCrystal 4.4.6, at
+room temperature). The
 uij of both Kihara entries look wrong (U11 three times U33, Ueq about
 twice the other values, nearly equal for Zn and O. See UPSTREAM_ERRORS.md,
 the paper was not checked). The file does not use them.
@@ -105,9 +106,9 @@ Sowa and Ahsbahs agrees (U11 0.0068, U33 0.0061 for Zn).
 ## Dynamics
 
 The VDOS curves of NCrystal 4.4.6 (phonondb of 2018 and OCLIMAX, by K.
-Ramic) against the later phonondb entry (analysed with phonopy,
-`scripts/phonons.py`, no imaginary modes, proposed) and the total DOS of
-the Materials Project:
+Ramic) against phonondb entry mp-2133 as retrieved in 2026 (analysed
+with phonopy, `scripts/phonons.py`, no imaginary modes, proposed) and the
+total DOS of the Materials Project:
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -269,7 +270,8 @@ and the summary of `results/summary.md`. No neutron displacements are in
 
 ## References
 
-- K. Kihara and G. Donnay, Can. Mineral. 23 (1985) 647
+- K. Kihara and G. Donnay, "Anharmonic thermal vibrations in ZnO", Can.
+  Mineral. 23 (1985) 647 (no DOI)
 - H. Sowa and H. Ahsbahs, J. Appl. Cryst. 39 (2006) 169,
   https://doi.org/10.1107/S0021889805042457
 - M. Schreyer et al., J. Appl. Cryst. 47 (2014) 659,

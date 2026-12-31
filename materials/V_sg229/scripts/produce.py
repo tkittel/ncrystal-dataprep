@@ -52,7 +52,7 @@ This crystal structure is also compatible with structure obtained from:
    https://www.materialsproject.org/materials/mp-146
 
 The lattice parameter, a=3.024Aa, agrees with a=3.0241Aa at 298K of entry
-9012770 (J. W. James and M. E. Straumanis 1960).
+9012770 (W. J. James and M. E. Straumanis 1960).
 
 The VDOS curve was extracted by T. Kittelmann using the engauge digitizer
 software from the bottom panel of Figure 1 of:
