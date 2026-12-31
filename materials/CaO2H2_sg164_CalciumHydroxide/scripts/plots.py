@@ -34,15 +34,12 @@
 import csv
 import json
 
-import NCrystal as NC
 import numpy as np
 import produce
 from produce import fn
-from scipy import constants
-from scipy.optimize import brentq
 from scipy.signal import find_peaks
 
-from ncdataprep import compare, matutils, plots, review
+from ncdataprep import compare, matutils, review
 
 name = 'Ca(OH)2'
 elements = ( 'H', 'O', 'Ca' )
@@ -122,26 +119,11 @@ def measured():
              for lbl, t, u in out ]
 
 def separate():
-    # Static and dynamic parts of the Ueq measured at 80 and 300K: energy
-    # scale s of the VDOS and temperature-independent part u0 for which
-    # u0 + msd(T/s)/s (the msd with all phonon energies times s) gives both.
-    meas = ( ( 'one site', ueq_one( 80 ), ueq_one( 300 ) ),
-             ( 'H split', { 'H' : ueq_split( 80 )['H'] },
-               { 'H' : ueq_split( 300 )['H'] } ) )
-    for lbl, f in dyn():
-        print( f'{lbl}:' )
-        for model, u1, u2 in meas:
-            for e in u1:
-                def m( s, t, e = e, f = f ):
-                    return review.msd_at( f, t / s )[e] / s
-                du = u2[e] - u1[e]
-                s = brentq( lambda s, du = du, m = m: m( s, 300 )
-                            - m( s, 80 ) - du, 0.3, 6, xtol = 1e-4 )
-                m1, m2 = m( 1, 80 ), m( 1, 300 )
-                print( f'  {e} ({model}): msd 80K {m1:.4f}, 300K {m2:.4f}, '
-                       f'difference {m2 - m1:.4f} (measured {du:.4f}): '
-                       f'energies x{s:.2f}, static {u2[e] - m( s, 300 ):.4f},'
-                       f' dynamic at 300K {m( s, 300 ):.4f} Aa^2' )
+    # Static and dynamic parts of the Ueq measured at 80 and 300K.
+    review.static_dynamic(
+        dyn(), ( ( 'one site', ueq_one( 80 ), ueq_one( 300 ) ),
+                 ( 'H split', { 'H' : ueq_split( 80 )['H'] },
+                   { 'H' : ueq_split( 300 )['H'] } ) ), 80, 300 )
 
 # H. Xu et al., J. Solid State Chem. 180 (2007) 1519, neutron powder
 # diffraction on Ca(OD)2 from 308 to 643 K: Uiso of Ca, O and D (Table 3, D
@@ -166,77 +148,11 @@ def xu():
     u['D one site'] = u['D'] + dd**2 / 9
     return T, u
 
-def classical_slope( f, e ):
-    # d(msd)/dT (Aa^2/K) of element e of data file f in the classical limit,
-    # k hbar^2/m times the mean of 1/E^2 over the VDOS: it depends on the
-    # force constants only, not on the mass.
-    E, g = compare.full_vdos( f, e )
-    k = E > 0
-    m = NC.atomDB( e ).averageMassAMU() * constants.u
-    return ( constants.k * constants.hbar**2 / m / constants.e**2
-             * np.trapezoid( g[k] / E[k]**2, E[k] ) * 1e20 )
-
-def xu_slopes( tmin = 0 ):
-    # Slopes d(msd)/dT (Aa^2/K) of straight lines through the Uiso of Xu et
-    # al. 2007 and through the msd of the curves at the same temperatures
-    # (from tmin K), and for H the classical slope of the curves.
-    T, u = xu()
-    k = tmin <= T
-    def slope( y ):
-        return np.polyfit( T[k], np.asarray( y )[k], 1 )[0]
-    meas = { e : slope( v ) for e, v in u.items() }
-    calc = {}
-    for lbl, f in dyn():
-        m = [ review.msd_at( f, t ) for t in T ]
-        calc[lbl] = { e : slope( [ v[e] for v in m ] ) for e in elements }
-        calc[lbl]['H classical'] = classical_slope( f, 'H' )
-    return meas, calc
-
 def xu_check():
     # The rise of the Uiso of Xu et al. 2007 with temperature against that
-    # of the msd of the curves. At these temperatures the rise is nearly
-    # classical, and the classical msd do not depend on the mass, so the rise
-    # of D tests the H curves: it lies between the slope of the curves for H
-    # and their classical slope (heavier D is nearer to the classical limit).
-    T, u = xu()
-    print( f'Xu et al. 2007, Uiso {T[0]:g} to {T[-1]:g}K (Aa^2):', ', '.join(
-        f'{e} {v[0]:.4f} to {v[-1]:.4f}' for e, v in u.items() ) )
-    for tmin in ( 0, 343 ):
-        meas, calc = xu_slopes( tmin )
-        print( f'Slopes from {max( tmin, T[0] ):g}K (1e-5 Aa^2/K), measured:',
-               ', '.join( f'{e} {1e5 * v:.2f}' for e, v in meas.items() ) )
-        for lbl, c in calc.items():
-            print( f'  {lbl}: Ca {1e5 * c["Ca"]:.2f}, O {1e5 * c["O"]:.2f}, H'
-                   f' {1e5 * c["H"]:.2f} (classical'
-                   f' {1e5 * c["H classical"]:.2f}),'
-                   f' measured/curves Ca {meas["Ca"] / c["Ca"]:.2f}, O'
-                   f' {meas["O"] / c["O"]:.2f}, D {meas["D"] / c["H"]:.2f} to'
-                   f' {meas["D one site"] / c["H classical"]:.2f}' )
-    plt = plots.plt()
-    fig, axs = plt.subplots( 1, 3, figsize = ( 6.4, 3.6 ),
-                             layout = 'constrained' )
-    Tc = np.linspace( T[0], T[-1], 12 )
-    lbls = [ lbl for lbl, _ in dyn() ]
-    for ( lbl, f ), st in zip( dyn(), compare.styles( lbls ), strict = True ):
-        m = [ review.msd_at( f, t ) for t in Tc ]
-        for ax, e in zip( axs, ( 'Ca', 'O', 'H' ), strict = True ):
-            ax.plot( Tc, [ v[e] - m[0][e] for v in m ],
-                     label = lbl if e == 'H' else None, **st )
-    for ax, e in zip( axs[:2], ( 'Ca', 'O' ), strict = True ):
-        ax.plot( T, u[e] - u[e][0], 'o', ms = 4, mfc = 'none', color = 'k',
-                 label = 'Xu 2007 (Ca(OD)2, Uiso)' if e == 'Ca' else None )
-        ax.set_title( e, loc = 'left' )
-    axs[2].plot( T, u['D'] - u['D'][0], 'd', ms = 4, mfc = 'none', color = 'k',
-                 label = 'Xu 2007, D (one of three sites)' )
-    axs[2].plot( T, u['D one site'] - u['D one site'][0], 's', ms = 4,
-                 mfc = 'none', color = 'k', label = 'Xu 2007, D (as one site)' )
-    axs[2].set_title( 'H (measured: D)', loc = 'left' )
-    for ax in axs:
-        ax.set_xlabel( 'Temperature [K]' )
-    axs[0].set_ylabel( f'msd - msd({T[0]:g}K) [Aa^2]' )
-    fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
-                fontsize = 6 )
-    plots.save( fig, 'msd_rise.svg' )
+    # of the msd of the curves.
+    review.plot_msd_rise( dyn(), *xu(), 'Xu et al. 2007', 'Xu 2007', 'Ca(OD)2',
+                          343 )
 
 def files():
     # (label, file, line style) of the data files.
@@ -387,7 +303,7 @@ def validation():
                      for k, _ in candidates ) + ' Aa^2' )
     split = ( f' With H split over three sites (their Table 3), the Ueq of'
               f' one site is {s80:.4f} and {s300:.4f} Aa^2.' )
-    xm, xc = xu_slopes()
+    xm, xc = review.msd_slopes( dyn(), *xu() )
     xf = xc[OLD]
     xu_text = {
         e : ( f' Xu et al. 2007 (neutron powder diffraction on Ca(OD)2, Uiso,'

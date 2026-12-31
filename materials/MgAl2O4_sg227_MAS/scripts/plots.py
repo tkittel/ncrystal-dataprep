@@ -424,7 +424,6 @@ def gamma_numbers():
 
 YONEDA = 'Yoneda 1990'
 YAMANAKA = 'Yamanaka 1983'
-HBAR, KB = 1.054571817e-34, 1.380649e-23
 
 def yoneda():
     # Adiabatic elastic constants C11, C12, C44 (GPa) of MgAl2O4 at room
@@ -440,38 +439,19 @@ def yoneda():
     return c, float( d[2] ), 0.01 * float( d[1] ), t2['beta (K^-1)'], \
         t2['KT (GPa)']
 
-def christoffel( c, rho, d ):
-    # Sound velocities (km/s, ascending) along the unit vector d of a cubic
-    # crystal with elastic constants c = (C11, C12, C44) in GPa and density
-    # rho (kg/m3).
-    c11, c12, c44 = c
-    g = np.empty( ( 3, 3 ) )
-    for i in range( 3 ):
-        for j in range( 3 ):
-            g[i, j] = ( ( c11 - c44 ) * d[i]**2 + c44 if i == j
-                        else ( c12 + c44 ) * d[i] * d[j] )
-    return np.sqrt( 1e9 * np.linalg.eigvalsh( g ) / rho ) / 1e3
-
-def directions( n = 4000 ):
-    # n unit vectors spread evenly over the sphere (Fibonacci lattice).
-    i = np.arange( n ) + 0.5
-    phi, th = np.arccos( 1 - 2 * i / n ), np.pi * ( 1 + 5**0.5 ) * i
-    return np.stack( [ np.cos( th ) * np.sin( phi ),
-                       np.sin( th ) * np.sin( phi ), np.cos( phi ) ], 1 )
-
 def elastic():
     # Sound velocities (km/s) along [100], [110], [111] of the elastic
     # constants of Yoneda 1990, and the Debye temperature of the T^3 law
-    # they give (3/v^3 the mean over directions of the sum of v^-3).
+    # they give (from the sound velocities in 4000 directions).
     c, rho, a_s, _, _ = yoneda()
-    v = { k : christoffel( c, rho, np.array( d ) / np.linalg.norm( d ) )
-          for k, d in ( ( '[100]', ( 1, 0, 0 ) ), ( '[110]', ( 1, 1, 0 ) ),
-                        ( '[111]', ( 1, 1, 1 ) ) ) }
-    s = np.mean( [ ( christoffel( c, rho, d )**-3.0 ).sum()
-                   for d in directions() ] )
-    vm = 1e3 * ( s / 3 )**( -1 / 3 )
-    th = HBAR / KB * vm * ( 6 * np.pi**2 * 56e30 / a_s**3 )**( 1 / 3 )
-    return v, float( th )
+    c = compare.elastic_cubic( *( 1e9 * x for x in c ) )
+    v = { k : compare.christoffel( c, rho, np.array( d ) / np.linalg.norm( d ) )
+          / 1e3 for k, d in ( ( '[100]', ( 1, 0, 0 ) ),
+                              ( '[110]', ( 1, 1, 0 ) ),
+                              ( '[111]', ( 1, 1, 1 ) ) ) }
+    th = compare.debye_from_sound( compare.christoffel(
+        c, rho, compare.sphere_directions( 4000 ) ), 56e30 / a_s**3 )
+    return v, th
 
 def gamma_sound():
     # Sound velocities and Debye temperature of the acoustic branches of

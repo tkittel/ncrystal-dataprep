@@ -155,16 +155,9 @@ def sound_velocities( c ):
 def debye_limit( c ):
     # Debye temperature (K) of c11, c12, c44 (GPa), averaging 1/v^3 over
     # directions (Christoffel), at the cell of the data file.
-    c11, c12, c44 = 1e9 * np.asarray( c, dtype = float )
-    d = np.random.default_rng( 1 ).normal( size = ( 20000, 3 ) )
-    d /= np.linalg.norm( d, axis = 1 )[:, None]
-    G = np.einsum( 'ni,nj->nij', d, d ) * ( c12 + c44 )
-    for i in range( 3 ):
-        G[:, i, i] = ( c11 - c44 ) * d[:, i]**2 + c44
-    v = np.sqrt( np.linalg.eigvalsh( G ) / rho() )
-    vm = np.mean( ( v**-3 ).mean( axis = 1 ) )**( -1 / 3 )
-    nd = 2 / ( a * 1e-10 )**3
-    return bvk.HBAR * vm * ( 6 * np.pi**2 * nd )**( 1 / 3 ) / bvk.KB
+    v = compare.christoffel( compare.elastic_cubic( *( 1e9 * x for x in c ) ),
+                             rho(), compare.random_directions( 20000 ) )
+    return compare.debye_from_sound( v, 2 / ( a * 1e-10 )**3 )
 
 def numbers():
     # Deviations from Table 8 per branch and in all, elastic constants and

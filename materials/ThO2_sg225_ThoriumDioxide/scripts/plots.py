@@ -129,21 +129,13 @@ def macedo():
 
 def debye_elastic( c, cell, n = 2000 ):
     # Limiting Debye temperature (K) of cubic elastic constants c (GPa),
-    # from the mean 1/v^3 of the Christoffel equation over n directions
-    # (Fibonacci sphere), at the cubic cell (Aa) of ThO2.
+    # from the sound velocities in n directions, at the cubic cell (Aa) of
+    # ThO2.
     rho = MOLAR_MASS / NA / ( cell**3 / 4 * 1e-24 ) * 1e3
-    i = np.arange( n ) + 0.5
-    z = 1 - 2 * i / n
-    phi = np.pi * ( 1 + 5**0.5 ) * i
-    d = np.c_[ np.sqrt( 1 - z * z ) * np.cos( phi ),
-               np.sqrt( 1 - z * z ) * np.sin( phi ), z ]
-    g = ( c['c12'] + c['c44'] ) * d[:, :, None] * d[:, None, :]
-    k = np.arange( 3 )
-    g[:, k, k] = ( c['c11'] - c['c44'] ) * d**2 + c['c44']
-    v = np.sqrt( np.linalg.eigvalsh( g ) * 1e9 / rho )
-    nv = 12 / ( cell**3 * 1e-30 )
-    return float( 6.62607015e-34 / 1.380649e-23 * (
-        9 * nv / ( 4 * np.pi * np.mean( ( v**-3.0 ).sum( 1 ) ) ) )**( 1 / 3 ) )
+    v = compare.christoffel( compare.elastic_cubic(
+        *( 1e9 * c[k] for k in ( 'c11', 'c12', 'c44' ) ) ), rho,
+                             compare.sphere_directions( n ) )
+    return compare.debye_from_sound( v, 12 / ( cell**3 * 1e-30 ) )
 
 def sound_110( snd ):
     # Sound velocities (m/s) along [110] in the order of macedo().

@@ -169,19 +169,16 @@ def elastic_limit():
     # the VDOS curves of the files (E^2 below their grids).
     a = produce.seki_a( temp )
     rho = 4 * mass() * bvk.AMU / ( 1e-10 * a )**3
-    c11, c12, c44 = elastic()
+    c = compare.elastic_cubic( *elastic() )
     def christoffel( n ):
-        G = ( c12 + c44 ) * np.einsum( 'ni,nj->nij', n, n )
-        G[:, range( 3 ), range( 3 )] = c11 * n**2 + c44 * ( 1 - n**2 )
-        return np.sqrt( np.linalg.eigvalsh( G ) / rho )
+        return compare.christoffel( c, rho, n )
     def slopes( n ):
         dq = 0.002
         return np.sort( bvk.energies( produce.zarestky_shells(), mass(),
                                       dq * n ) * bvk.MEV / bvk.HBAR / (
             2 * np.pi * dq / ( 1e-10 * a ) ), axis = 1 )
     def theta( v ):
-        return ( 2 * np.pi * bvk.HBAR / bvk.KB * ( 3 * 4 / ( 4 * np.pi * (
-            1e-10 * a )**3 ) )**( 1 / 3 ) * np.mean( v**-3.0 )**( -1 / 3 ) )
+        return compare.debye_from_sound( v, 4 / ( 1e-10 * a )**3 )
     e = np.array( [ [ 0, 0, 1 ], [ 1, 1, 0 ], [ 1, 1, 1 ] ], dtype = float )
     e /= np.linalg.norm( e, axis = 1 )[:, None]
     for d, x, y in zip( ( '[001]', '[110]', '[111]' ), christoffel( e ),
@@ -189,8 +186,7 @@ def elastic_limit():
         print( f'Sound velocities along {d} m/s: elastic constants '
                + ' '.join( f'{v:.0f}' for v in x ) + ', model slopes '
                + ' '.join( f'{v:.0f}' for v in y ) )
-    n = np.random.default_rng( 1 ).normal( size = ( 40000, 3 ) )
-    n /= np.linalg.norm( n, axis = 1 )[:, None]
+    n = compare.random_directions( 40000 )
     print( f'Debye temperature at 0K: elastic constants of Table II'
            f' {theta( christoffel( n ) ):.1f}K, model slopes'
            f' {theta( slopes( n ) ):.1f}K, text {zs_theta0}K, '

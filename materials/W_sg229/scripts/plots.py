@@ -474,13 +474,10 @@ def christoffel( c11, c12, c44 ):
     # cartesian q (2pi/a, small), with the density of the data file, for
     # theta0.
     rho = 2 * mass * bvk.AMU / ( produce.a * 1e-10 )**3
+    c = compare.elastic_cubic( 1e9 * c11, 1e9 * c12, 1e9 * c44 )
     def f( q ):
         k = np.linalg.norm( q, axis = 1 )
-        d = q / k[:, None]
-        G = np.einsum( 'ni,nj->nij', d, d ) * ( c12 + c44 )
-        for i in range( 3 ):
-            G[:, i, i] = ( c11 - c44 ) * d[:, i]**2 + c44
-        v = np.sqrt( np.linalg.eigvalsh( G ) * 1e9 / rho )
+        v = compare.christoffel( c, rho, q / k[:, None] )
         kk = 2 * np.pi * k / ( produce.a * 1e-10 )
         return bvk.HBAR * v * kk[:, None] / bvk.MEV
     return f

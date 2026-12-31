@@ -30,6 +30,8 @@ import json
 
 import NCrystal as NC
 import numpy as np
+from scipy import constants
+from scipy.optimize import brentq
 
 from . import compare, matutils, phonons, plots
 
@@ -293,6 +295,107 @@ def plot_msd( files, elements, measured, calculated = (), tmin = 5,
     fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
                 fontsize = 6 )
     plots.save( fig, name )
+
+def static_dynamic( files, meas, t1, t2 ):
+    # Static and dynamic parts of displacements measured at t1 and t2 (K),
+    # meas: (model, {element: Ueq at t1}, {element: Ueq at t2}). Printed for
+    # data files (label, path): the energy scale s of the VDOS and the
+    # temperature-independent part u0 for which u0 + msd(T/s)/s (the msd
+    # with all phonon energies times s) gives both.
+    for lbl, f in files:
+        print( f'{lbl}:' )
+        for model, u1, u2 in meas:
+            for e in u1:
+                def m( s, t, e = e, f = f ):
+                    return msd_at( f, t / s )[e] / s
+                du = u2[e] - u1[e]
+                s = brentq( lambda s, du = du, m = m: m( s, t2 )
+                            - m( s, t1 ) - du, 0.3, 6, xtol = 1e-4 )
+                m1, m2 = m( 1, t1 ), m( 1, t2 )
+                print( f'  {e} ({model}): msd {t1}K {m1:.4f}, {t2}K'
+                       f' {m2:.4f}, difference {m2 - m1:.4f} (measured'
+                       f' {du:.4f}): energies x{s:.2f}, static'
+                       f' {u2[e] - m( s, t2 ):.4f}, dynamic at {t2}K'
+                       f' {m( s, t2 ):.4f} Aa^2' )
+
+def classical_msd_slope( f, e ):
+    # d(msd)/dT (Aa^2/K) of element e of data file f in the classical limit,
+    # k hbar^2/m times the mean of 1/E^2 over the VDOS: it depends on the
+    # force constants only, not on the mass.
+    E, g = compare.full_vdos( f, e )
+    k = E > 0
+    m = NC.atomDB( e ).averageMassAMU() * constants.u
+    return ( constants.k * constants.hbar**2 / m / constants.e**2
+             * np.trapezoid( g[k] / E[k]**2, E[k] ) * 1e20 )
+
+def msd_slopes( files, T, u, tmin = 0 ):
+    # Slopes d(msd)/dT (Aa^2/K) of straight lines through measured Uiso u
+    # ({element: Uiso at the temperatures T}) and through the msd of data
+    # files (label, path) at the same temperatures (from tmin K), and for H
+    # the classical slope of the files: {element: slope} of the
+    # measurement, {label: {element or 'H classical': slope}} of the files.
+    k = tmin <= T
+    def slope( y ):
+        return np.polyfit( T[k], np.asarray( y )[k], 1 )[0]
+    meas = { e : slope( v ) for e, v in u.items() }
+    calc = {}
+    for lbl, f in files:
+        m = [ msd_at( f, t ) for t in T ]
+        calc[lbl] = { e : slope( [ v[e] for v in m ] ) for e in m[0] }
+        calc[lbl]['H classical'] = classical_msd_slope( f, 'H' )
+    return meas, calc
+
+def plot_msd_rise( files, T, u, ref, label, sample, tmin ):
+    # The rise with temperature of the Uiso u measured on a deuterated
+    # hydroxide (as in msd_slopes, with the metal first, D the Uiso of one
+    # of the three D sites and 'D one site' that of D as one site) against
+    # that of the msd of data files (label, path) with H, printed (slopes
+    # from the first temperature and from tmin, ref as the source) and
+    # plotted (label as the source, sample the formula of the sample). At
+    # these temperatures the rise is nearly classical, and the classical
+    # msd do not depend on the mass, so the rise of D tests the H curves: it
+    # lies between the slope of the curves for H and their classical slope
+    # (heavier D is nearer to the classical limit).
+    metal = next( iter( u ) )
+    print( f'{ref}, Uiso {T[0]:g} to {T[-1]:g}K (Aa^2):', ', '.join(
+        f'{e} {v[0]:.4f} to {v[-1]:.4f}' for e, v in u.items() ) )
+    for t0 in ( 0, tmin ):
+        meas, calc = msd_slopes( files, T, u, t0 )
+        print( f'Slopes from {max( t0, T[0] ):g}K (1e-5 Aa^2/K), measured:',
+               ', '.join( f'{e} {1e5 * v:.2f}' for e, v in meas.items() ) )
+        for lbl, c in calc.items():
+            print( f'  {lbl}: {metal} {1e5 * c[metal]:.2f}, O'
+                   f' {1e5 * c["O"]:.2f}, H {1e5 * c["H"]:.2f} (classical'
+                   f' {1e5 * c["H classical"]:.2f}), measured/curves'
+                   f' {metal} {meas[metal] / c[metal]:.2f}, O'
+                   f' {meas["O"] / c["O"]:.2f}, D {meas["D"] / c["H"]:.2f} to'
+                   f' {meas["D one site"] / c["H classical"]:.2f}' )
+    plt = plots.plt()
+    fig, axs = plt.subplots( 1, 3, figsize = ( 6.4, 3.6 ),
+                             layout = 'constrained' )
+    Tc = np.linspace( T[0], T[-1], 12 )
+    lbls = [ lbl for lbl, _ in files ]
+    for ( lbl, f ), st in zip( files, compare.styles( lbls ), strict = True ):
+        m = [ msd_at( f, t ) for t in Tc ]
+        for ax, e in zip( axs, ( metal, 'O', 'H' ), strict = True ):
+            ax.plot( Tc, [ v[e] - m[0][e] for v in m ],
+                     label = lbl if e == 'H' else None, **st )
+    for ax, e in zip( axs[:2], ( metal, 'O' ), strict = True ):
+        ax.plot( T, u[e] - u[e][0], 'o', ms = 4, mfc = 'none', color = 'k',
+                 label = f'{label} ({sample}, Uiso)' if e == metal else None )
+        ax.set_title( e, loc = 'left' )
+    axs[2].plot( T, u['D'] - u['D'][0], 'd', ms = 4, mfc = 'none', color = 'k',
+                 label = f'{label}, D (one of three sites)' )
+    axs[2].plot( T, u['D one site'] - u['D one site'][0], 's', ms = 4,
+                 mfc = 'none', color = 'k',
+                 label = f'{label}, D (as one site)' )
+    axs[2].set_title( 'H (measured: D)', loc = 'left' )
+    for ax in axs:
+        ax.set_xlabel( 'Temperature [K]' )
+    axs[0].set_ylabel( f'msd - msd({T[0]:g}K) [Aa^2]' )
+    fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
+                fontsize = 6 )
+    plots.save( fig, 'msd_rise.svg' )
 
 def plot_xs( files, temps, wl = None, name = 'xs.svg' ):
     # Total cross sections of data files (label, path, line style) at

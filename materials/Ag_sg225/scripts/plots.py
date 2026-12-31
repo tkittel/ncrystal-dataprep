@@ -182,28 +182,20 @@ def elastic_theta( c11, c12, c44, rho, n ):
     # constants (Pa) at density rho (kg/m^3), n atoms per m^3, averaged over
     # 20000 random directions (Christoffel equation), and the velocities
     # (m/s) along [001], [110] and [111].
-    d = np.random.default_rng( 1 ).normal( size = ( 20000, 3 ) )
-    d /= np.linalg.norm( d, axis = 1 )[:, None]
-    def vel( u ):
-        G = ( c12 + c44 ) * np.einsum( 'ni,nj->nij', u, u )
-        G[:, range( 3 ), range( 3 )] = c11 * u**2 + c44 * ( 1 - u**2 )
-        return np.sqrt( np.linalg.eigvalsh( G ) / rho )
-    th = ( 2 * np.pi * bvk.HBAR / bvk.KB * ( 3 * n / ( 4 * np.pi ) )**( 1 / 3 )
-           * np.mean( vel( d )**-3.0 )**( -1 / 3 ) )
-    return th, vel( np.array( list( units.values() ) ) )
+    c = compare.elastic_cubic( c11, c12, c44 )
+    th = compare.debye_from_sound( compare.christoffel(
+        c, rho, compare.random_directions( 20000 ) ), n )
+    return th, compare.christoffel( c, rho, np.array( list( units.values() ) ) )
 
 def model_theta( shells ):
     # The same from the slopes of a Born-von Karman model at q = 0.005
     # (2pi/a).
-    d = np.random.default_rng( 1 ).normal( size = ( 20000, 3 ) )
-    d /= np.linalg.norm( d, axis = 1 )[:, None]
     dq = 0.005
     def vel( u ):
         return bvk.energies( shells, mass, dq * u ) * bvk.MEV / bvk.HBAR / (
             2 * np.pi * dq / ( 1e-10 * a ) )
-    n = 4 / ( 1e-10 * a )**3
-    th = ( 2 * np.pi * bvk.HBAR / bvk.KB * ( 3 * n / ( 4 * np.pi ) )**( 1 / 3 )
-           * np.mean( vel( d )**-3.0 )**( -1 / 3 ) )
+    th = compare.debye_from_sound( vel( compare.random_directions( 20000 ) ),
+                                   4 / ( 1e-10 * a )**3 )
     return th, vel( np.array( list( units.values() ) ) )
 
 def low_t_numbers():

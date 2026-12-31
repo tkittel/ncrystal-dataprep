@@ -302,31 +302,15 @@ def yoneda_c():
               and x['quantity'].startswith( 'C0' ) )
     return tuple( float( r[k] ) for k in ( 'C11', 'C12', 'C44' ) )
 
-def christoffel( c, rho, d ):
-    # Sound velocities (km/s, ascending) along the unit vector d of a cubic
-    # crystal with elastic constants c = (C11, C12, C44) in GPa and density
-    # rho (kg/m3).
-    c11, c12, c44 = c
-    g = np.array( [ [ ( c11 - c44 ) * d[i]**2 + c44 if i == j
-                      else ( c12 + c44 ) * d[i] * d[j] for j in range( 3 ) ]
-                    for i in range( 3 ) ] )
-    return np.sqrt( 1e9 * np.linalg.eigvalsh( g ) / rho ) / 1e3
-
-def elastic_debye( c, n = 4000 ):
+def elastic_debye( c ):
     # Debye temperature (K) of the T^3 law of elastic constants c (GPa) at
-    # the cell (standard atomic weights): 3/v^3 is the mean over n
-    # directions (Fibonacci lattice) of the sum of v^-3 of the three waves.
+    # the cell (standard atomic weights), from the sound velocities in 4000
+    # directions.
     rho = ( 4 * ( 24.305 + 15.999 ) * 1.66053906660e-27
             / ( 1e-10 * cell['a'] )**3 )
-    i = np.arange( n ) + 0.5
-    phi, th = np.arccos( 1 - 2 * i / n ), np.pi * ( 1 + 5**0.5 ) * i
-    dirs = np.stack( [ np.cos( th ) * np.sin( phi ),
-                       np.sin( th ) * np.sin( phi ), np.cos( phi ) ], 1 )
-    s = np.mean( [ ( christoffel( c, rho, d )**-3.0 ).sum() for d in dirs ] )
-    v = 1e3 * ( s / 3 )**( -1 / 3 )
-    na = 1e30 * 8 / cell['a']**3
-    return ( 1.054571817e-34 / 1.380649e-23 * v
-             * ( 6 * np.pi**2 * na )**( 1 / 3 ) )
+    v = compare.christoffel( compare.elastic_cubic( *( 1e9 * x for x in c ) ),
+                             rho, compare.sphere_directions( 4000 ) )
+    return compare.debye_from_sound( v, 1e30 * 8 / cell['a']**3 )
 
 def sound_deviation( calc, rho = None, c = None ):
     # Largest relative deviation of the sound velocities calc (as

@@ -124,6 +124,50 @@ def theta0_e2( f ):
     E, g = full_vdos( f )
     return ( 3 * e0**2 / np.interp( e0, E, g ) )**( 1 / 3 ) / KB
 
+def elastic_cubic( c11, c12, c44 ):
+    # Elastic constants (6x6, Voigt notation) of a cubic crystal.
+    c = np.diag( [ c11, c11, c11, c44, c44, c44 ] ).astype( float )
+    c[:3, :3] += c12 * ( 1 - np.eye( 3 ) )
+    return c
+
+def elastic_hexagonal( c11, c12, c13, c33, c44 ):
+    # Elastic constants (6x6, Voigt notation) of a hexagonal crystal (z
+    # along c).
+    c = np.diag( [ c11, c11, c33, c44, c44, ( c11 - c12 ) / 2 ] )
+    c[0, 1] = c[1, 0] = c12
+    c[0, 2] = c[2, 0] = c[1, 2] = c[2, 1] = c13
+    return c
+
+def christoffel( c, rho, n ):
+    # Sound velocities (ascending) along unit vectors n (cartesian, shape
+    # (..., 3)) of a crystal with elastic constants c (6x6, Voigt notation,
+    # e.g. elastic_cubic) and density rho: m/s for Pa and kg/m^3.
+    voigt = ( 0, 5, 4, 5, 1, 3, 4, 3, 2 )
+    t = np.asarray( c, float )[np.ix_( voigt, voigt )].reshape( 3, 3, 3, 3 )
+    g = np.einsum( 'ijkl,...j,...l->...ik', t, n, n )
+    return np.sqrt( np.linalg.eigvalsh( g ) / rho )
+
+def sphere_directions( n ):
+    # n unit vectors spread evenly over the sphere (Fibonacci lattice).
+    i = np.arange( n ) + 0.5
+    phi, th = np.arccos( 1 - 2 * i / n ), np.pi * ( 1 + 5**0.5 ) * i
+    return np.stack( [ np.cos( th ) * np.sin( phi ),
+                       np.sin( th ) * np.sin( phi ), np.cos( phi ) ], 1 )
+
+def random_directions( n, seed = 1 ):
+    # n random unit vectors (isotropic), from the numpy generator of seed.
+    d = np.random.default_rng( seed ).normal( size = ( n, 3 ) )
+    return d / np.linalg.norm( d, axis = 1 )[:, None]
+
+def debye_from_sound( v, natoms ):
+    # Debye temperature (K) at 0K of the sound velocities v (m/s, those of
+    # all branches in directions spread evenly over the sphere, e.g. from
+    # christoffel) of a crystal with natoms atoms per m^3: the mean of v^-3
+    # gives that of the T^3 law.
+    return float( 1.054571817e-34 / 1.380649e-23
+                  * ( 6 * np.pi**2 * natoms )**( 1 / 3 )
+                  * np.mean( np.asarray( v, float )**-3.0 )**( -1 / 3 ) )
+
 def scaled_msd( f, T, s ):
     # msd (Aa^2) of a data file with a single element at temperatures T, with
     # the phonon energies (VDOS grid or Debye temperature) scaled by s (one
