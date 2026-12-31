@@ -32,9 +32,11 @@
 # measured total cross sections of Hf against the 1/v absorption. Also a
 # check of the uij orientation with independent structure factors, and the
 # files for ncrystal-datalib, for the proposed data file as final:
-# validation plots, the data of Zhou et al., the entropy of Robie and
-# Hemingway and the displacements of Pathak et al. 2020.
+# validation plots, the data of Zhou et al. and of Todd (1953), and the
+# displacements of Pathak et al. 2020. Also the heat capacity of Todd
+# against Zhou et al. and the curves.
 
+import csv
 import json
 
 import NCrystal as NC
@@ -87,6 +89,13 @@ zhou_at = ( 5, 10, 20, 30, 50, 100, 150, 200, 250, 298.15 )
 zhou_ranges = ( ( 1.9, 5 ), ( 5, 10 ), ( 10, 20 ), ( 20, 30 ), ( 30, 60 ),
                 ( 60, 100 ), ( 100, 150 ), ( 150, 200 ), ( 200, 250 ),
                 ( 250, 303 ) )
+# Todd 1953 (input/todd1953_table1_hfo2.csv and ..._table2.csv): Cp from
+# 52 to 298 K and the entropy at 298.16 K, in cal (1 cal = 4.184 J), per
+# mol of HfO2. Ranges (K) of his points averaged.
+TODD = 'Todd 1953'
+CAL = 4.184
+todd_ranges = ( ( 50, 70 ), ( 70, 95 ), ( 95, 150 ), ( 150, 200 ),
+                ( 200, 250 ), ( 250, 300 ) )
 exfor_sets = ( ( '11635007', 'Joki et al. 1961' ),
                ( '12083004', 'Moore 1961' ) )
 
@@ -120,6 +129,118 @@ def zhou( n ):
     # the ThermoML file of Zhou et al. 2011: T (K), value and expanded
     # uncertainty (95%), per mol of HfO2.
     return compare.thermoml( 'zhou2011', n )
+
+def csv_rows( name ):
+    # Rows of a CSV file of input/ (comment lines skipped) as dicts.
+    lines = [ ln for ln in ( matutils.subdir( 'input' ) / name ).read_text()
+              .splitlines() if ln and not ln.startswith( '#' ) ]
+    return list( csv.DictReader( lines ) )
+
+def todd( smooth = False ):
+    # T (K) and Cp (J/(K mol HfO2)) of the measured points of Todd 1953
+    # (Table I, with the value at 298.16 K from the smooth curve only if
+    # smooth), and the entropies of Table II (J/(K mol HfO2)): extrapolated
+    # 0 to 51 K, measured 51 to 298.16 K, total, and the uncertainty of the
+    # total.
+    r = [ x for x in csv_rows( 'todd1953_table1_hfo2.csv' )
+          if smooth or x['parenthesised'] == '0' ]
+    T = np.array( [ float( x['T_K'] ) for x in r ] )
+    cp = CAL * np.array( [ float( x['Cp_cal_per_deg_mole'] ) for x in r ] )
+    s = [ ( CAL * float( x['HfO2_cal_per_deg_mole'] ),
+            CAL * float( x['HfO2_uncertainty'] or 0 ) )
+          for x in csv_rows( 'todd1953_table2.csv' ) ]
+    return T, cp, ( s[0][0], s[1][0], *s[2] )
+
+def zhou_smoothed( t, n = 2 ):
+    # Smoothed Cp (n = 2) or entropy (n = 4) of Zhou et al. at temperatures
+    # t (monotone cubic interpolation of their table), and its expanded
+    # uncertainty, per mol of HfO2.
+    from scipy.interpolate import PchipInterpolator
+    T, v, u = zhou( n )
+    return PchipInterpolator( T, v )( t ), PchipInterpolator( T, u )( t )
+
+def todd_numbers():
+    # Todd 1953 against Zhou et al. (smoothed) and the harmonic Cv of the
+    # curves: per range of todd_ranges, the mean, smallest and largest
+    # relative difference. Also the entropy of both measurements from 0 to
+    # 51 K and from 51 to 298.15 K, with that of the curves and our own
+    # integration of the Cp of Todd.
+    T, cp, ( s_ex, s_meas, s_tot, ds ) = todd()
+    zc, zu = zhou_smoothed( T )
+    ranges = compare.in_ranges( T, todd_ranges )
+    def stats( r ):
+        return [ ( r[x].mean(), r[x].min(), r[x].max() ) for x in ranges ]
+    pts = cv_s( T )
+    out = { 'zhou' : stats( cp / zc - 1 ),
+            'unc' : [ ( zu / zc )[x].mean() for x in ranges ],
+            'n' : [ int( x.sum() ) for x in ranges ],
+            'curves' : { lbl : stats( c / ( cp / 3 ) - 1 )
+                         for lbl, ( c, _ ) in pts.items() } }
+    Ta, cpa, _ = todd( smooth = True )
+    s_int = compare.entropy_of_cp( Ta, cpa )
+    zs = zhou_smoothed( np.array( [ 51.0, 298.15 ] ), 4 )[0]
+    cs = cv_s( [ 51.0, 298.15 ] )
+    out['s'] = {
+        TODD : ( s_ex, s_meas, s_tot, ds ),
+        # From 52.47 K, with Cp(52.47 K) below (an upper bound of the
+        # part from 51 K).
+        'own integration of Todd' : ( None, s_int( 298.16 ) - s_int( Ta[0] )
+                                      + cpa[0] * np.log( Ta[0] / 51.0 ),
+                                      None, None ),
+        ZHOU : ( zs[0], zs[1] - zs[0], zs[1], None ) }
+    for lbl, ( _, s ) in cs.items():
+        out['s'][lbl] = ( 3 * s[0], 3 * ( s[1] - s[0] ), 3 * s[1], None )
+    return out
+
+def print_todd():
+    n = todd_numbers()
+    def fmt( d ):
+        return ', '.join( f'{lo:g}-{hi:g} K {spct( m )} ({spct( a )} to'
+                          f' {spct( b )})' for ( lo, hi ), ( m, a, b ) in
+                          zip( todd_ranges, d, strict = True ) )
+    print( f'{TODD} against {ZHOU} (smoothed), Cp/Cp-1 by range (points'
+           f' {n["n"]}, uncertainty of {ZHOU} ' + ', '.join(
+               pct( u ) for u in n['unc'] ) + '): ' + fmt( n['zhou'] ) )
+    for lbl, d in n['curves'].items():
+        print( f'{lbl}, Cv/Cp-1 against {TODD}: ' + fmt( d ) )
+    for lbl, v in n['s'].items():
+        print( f'{lbl}: S [J/(K mol HfO2)] 0-51 K, 51-298.15 K, total, '
+               'uncertainty: ' + ', '.join(
+                   '-' if x is None else f'{x:.2f}' for x in v ) )
+
+def plot_todd( plt ):
+    # Cp of Todd 1953 against the smoothed Cp of Zhou et al. (with its
+    # uncertainty), and the harmonic Cv of the curves against Todd.
+    T, cp, _ = todd()
+    zc = zhou_smoothed( T )[0]
+    Tz, cz, _ = zhou( 1 )
+    sel = Tz >= 40
+    zs = zhou_smoothed( Tz[sel] )[0]
+    pts = cv_s( T )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.6 ),
+                             layout = 'constrained', sharex = True )
+    Tg = np.linspace( 40, 300, 200 )
+    zg, ug = zhou_smoothed( Tg )
+    axs[0].fill_between( Tg, -100 * ug / zg, 100 * ug / zg, color = '0.85',
+                         label = f'uncertainty of {ZHOU} (95%)' )
+    meas = compare.measured( f'{TODD} (adiabatic calorimetry)' )
+    axs[0].plot( T, 100 * ( cp / zc - 1 ), 'o', ms = 3.5, label = meas,
+                 **compare.style( meas ) )
+    mz = compare.measured( f'{ZHOU}, measured points' )
+    axs[0].plot( Tz[sel], 100 * ( cz[sel] / zs - 1 ), 's', ms = 3,
+                 mfc = 'none', color = 'k', label = mz )
+    axs[0].set_ylabel( f'Cp / Cp({ZHOU}, smoothed) - 1 [%]' )
+    labels = [ OLD, NEW, MP ]
+    for lbl, st in zip( labels, compare.styles( labels ), strict = True ):
+        axs[1].plot( T, 100 * ( pts[lbl][0] / ( cp / 3 ) - 1 ), marker = 'o',
+                     ms = 2.5, label = lbl, **st )
+    axs[1].set_ylabel( f'Cv / Cp({TODD}) - 1 [%]' )
+    for ax in axs:
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+        ax.legend( frameon = False, fontsize = 7 )
+    axs[1].set_xlabel( 'Temperature [K]' )
+    axs[1].set_xlim( 40, 305 )
+    plots.save( fig, 'todd.svg' )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -476,11 +597,11 @@ def print_numbers():
 
 # Files for ncrystal-datalib (the validation page of the data file).
 
-rh_ref = { 'authors' : [ 'R.A.Robie', 'B.S.Hemingway' ], 'title' :
-           'Thermodynamic properties of minerals and related substances at'
-           ' 298.15 K and 1 bar (10^5 pascals) pressure and at higher'
-           ' temperatures', 'publication' : 'U.S. Geological Survey'
-           ' Bulletin 2131 (1995)', 'year' : 1995, 'doi' : '10.3133/b2131' }
+todd_ref = { 'authors' : [ 'S.S.Todd' ], 'title' : 'Heat capacities at low'
+             ' temperatures and entropies at 298.16 K. of hafnium dioxide and'
+             ' hafnium tetrachloride', 'publication' : 'Journal of the'
+             ' American Chemical Society 75 (1953) 3035-3036', 'year' : 1953,
+             'doi' : '10.1021/ja01108a520' }
 pathak_ref = { 'authors' : [ 'S.Pathak', 'P.Das', 'T.Das', 'G.Mandal',
                              'B.Joseph', 'M.Sahu', 'S.D.Kaushik',
                              'V.Siruguri' ],
@@ -534,6 +655,12 @@ def validation():
                                 for t in ( 20, 50, 100 ) )
     raw = lambda d, r: spct( d['raw'][j[r]] ) # noqa: E731
     lo, mid = ( 5, 10 ), ( 10, 20 )
+    tn = todd_numbers()
+    tz = tn['zhou']
+    st = tn['s']
+    def tr( d, k ):
+        # Mean of range k of todd_ranges, as a signed percentage.
+        return spct( d[k][0] )
     cp_comment = (
         f'{ZHOU} (relaxation calorimetry of a 99.95% powder, uncertainties'
         f' of 95% evaluated by NIST TRC: 10% below 20 K, 2% above). The'
@@ -552,13 +679,25 @@ def validation():
         ' J/(K mol HfO2)) and may hold contributions other than phonons.'
         ' From about 200 K both Cv lie below Cp, as expected from thermal'
         f' expansion and anharmonicity ({spct( new["cv"][i[298.15]] )} and'
-        f' {spct( old["cv"][i[298.15]] )} at 298.15 K). The plot ends with'
-        ' the measurements, at 310 K. No measured Cp of HfO2 above 300 K is'
-        ' among the data used.' )
+        f' {spct( old["cv"][i[298.15]] )} at 298.15 K). Also shown: the'
+        f' adiabatic calorimetry of {TODD} (52 to 296 K, sample with 1.66%'
+        ' ZrO2, corrected for it), on average'
+        f' {pct( tz[0][0] )} above the smoothed Cp of {ZHOU} from 50 to 70 K,'
+        f' {pct( tz[2][0] )} from 95 to 150 K and {pct( tz[5][0] )} from 250'
+        ' to 300'
+        ' K, beyond the 2% uncertainty. The two measurements disagree: the'
+        f' harmonic Cv of {fn} is {tr( tn["curves"][NEW], 0 )},'
+        f' {tr( tn["curves"][NEW], 2 )} and {tr( tn["curves"][NEW], 5 )}'
+        f' from the Cp of {TODD} in the same ranges. {ZHOU} are preferred'
+        ' (see the entropy plot). The plot ends with the measurements, at'
+        ' 310 K. No measured Cp of HfO2 above 300 K is among the data used.' )
     s_comment = (
-        f'{ZHOU} (smoothed, from 5 K) and Robie and Hemingway 1995 (59.3'
-        ' J/(K mol) at 298.15 K, the value of the adiabatic calorimetry of'
-        ' Todd 1953 from about 50 K). The harmonic entropy of'
+        f'{ZHOU} (smoothed, from 5 K) and {TODD} ({st[TODD][2]:.2f} J/(K mol)'
+        f' at 298.16 K, uncertainty {st[TODD][3]:.2f}, the value taken by'
+        ' Robie and Hemingway 1995: the part from 0 to 51 K,'
+        f' {st[TODD][0]:.2f} J/(K mol), is extrapolated with Debye and'
+        ' Einstein functions, that from 51 to 298.16 K measured by adiabatic'
+        ' calorimetry). The harmonic entropy of'
         f' {fn} is {spct( new["s"][i[50]] )}, {spct( new["s"][i[100]] )} and'
         f' {spct( new["s"][i[298.15]] )} from that of {ZHOU} at 50, 100 and'
         ' 298.15 K (uncertainties'
@@ -566,12 +705,17 @@ def validation():
         ' that of the curves made with OCLIMAX from the 2018 version of'
         f' phonondb mp-{mpid} {spct( old["s"][i[50]] )},'
         f' {spct( old["s"][i[100]] )} and {spct( old["s"][i[298.15]] )}. At'
-        f' 298.15 K {ZHOU} give 56.15 J/(K mol), 5.3% below Robie and'
-        f' Hemingway, against which {fn} is {spct( new["rh"] )}. The value'
-        f' of {ZHOU} is preferred: it is measured down to 2 K, and phonondb'
+        f' 298.15 K {ZHOU} give {st[ZHOU][2]:.2f} J/(K mol), against which'
+        f' {TODD} is {spct( st[TODD][2] / st[ZHOU][2] - 1 )}: his'
+        f' extrapolation from 0 to 51 K is'
+        f' {pct( st[TODD][0] / st[ZHOU][0] - 1 )} above what {ZHOU}'
+        f' measured there, and his measured part from 51 to 298.15 K'
+        f' {spct( st[TODD][1] / st[ZHOU][1] - 1 )}. {fn} is'
+        f' {spct( st[NEW][2] / st[TODD][2] - 1 )} from {TODD}. The value of'
+        f' {ZHOU} is preferred: it is measured down to 2 K, and phonondb'
         ' gives an entropy 2.0% above the measured one for the isostructural'
-        ' ZrO2 (NIST-JANAF), consistent with it but not with a value 5.3%'
-        ' higher.' )
+        ' ZrO2 (NIST-JANAF), consistent with it but not with a value'
+        f' {pct( st[TODD][2] / st[ZHOU][2] - 1 )} higher.' )
     msd = [ review.msd_at( f, 295 ) for _, f in thermo_files() ]
     msd_comments = {}
     for e in elements:
@@ -616,8 +760,8 @@ extra = true
 ''' for e in elements )
     return f'''\
 # Validation of {fn} against the heat capacity and entropy
-# of Zhou et al. 2011, the entropy of Robie and Hemingway 1995, and the
-# displacements from powder diffraction.
+# of Zhou et al. 2011 and of Todd 1953, and the displacements from powder
+# diffraction.
 
 [[plot]]
 kind = "heat_capacity"
@@ -629,6 +773,11 @@ xmax = 310
 
 [[plot.data]]
 literature = "zhou2011_{lo}"
+divide_by = 3
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "todd1953_{lo}"
 divide_by = 3
 gamma = [0, 0]
 
@@ -646,7 +795,7 @@ divide_by = 3
 gamma = [0, 0]
 
 [[plot.data]]
-literature = "robie1995_{lo}_entropy"
+literature = "todd1953_{lo}_entropy"
 divide_by = 3
 gamma = [0, 0]
 
@@ -686,8 +835,8 @@ zhou_src = ( f' of monoclinic {name} (99.95%, purity stated by the supplier)'
 
 def datalib():
     # Files for ncrystal-datalib, for the proposed data file as final:
-    # validation plots, the data of Zhou et al. 2011, the entropy of Robie
-    # and Hemingway and the displacements of Pathak et al. 2020.
+    # validation plots, the data of Zhou et al. 2011 and Todd 1953, and the
+    # displacements of Pathak et al. 2020.
     compare.export_validation( fn, validation() )
     lo = name.lower()
     T, cp, u = zhou( 1 )
@@ -706,16 +855,29 @@ def datalib():
         [ { 'temperatures_K' : Ts[sel], 's_J_per_K_mol' : S[sel],
             's_err_J_per_K_mol' : us[sel] } ],
         stated_at = 'https://www.nist.gov/open/license' )
+    T, cp, ( s_ex, s_meas, s_tot, ds ) = todd()
+    todd_src = ( f' of monoclinic {name} per mol of {name}, from adiabatic'
+                 ' calorimetry of 339.96 g from the Bureau of Mines (Albany,'
+                 ' Oregon) with 1.66% ZrO2 and 0.37% other impurities, the'
+                 ' results corrected for the ZrO2 content (0.09 to 0.99% of'
+                 ' Cp).' )
     compare.export_literature(
-        f'robie1995_{lo}_entropy', rh_ref, 'Standard entropy of'
-        f' monoclinic {name} at 298.15 K per mol of {name}, from the'
-        ' publication, which takes it from Pankratz, U.S. Bureau of Mines'
-        ' Bulletin 672 (1982). It is the value of the adiabatic calorimetry'
-        ' of Todd, J. Am. Chem. Soc. 75 (1953) 3035, from about 50 K. An'
-        ' evaluation, so shown as calculated.', 'entropy',
-        [ { 'temperatures_K' : [ 298.15 ],
-            's_J_per_K_mol' : [ round( 3 * S298, 2 ) ] } ],
-        calculated = True )
+        f'todd1953_{lo}', todd_ref, 'Heat capacity Cp' + todd_src + ' All'
+        f' measured points, {T[0]:g} to {T[-1]:g} K, Table I of the'
+        ' publication (cal/(deg mol) times 4.184).', 'heat_capacity',
+        [ { 'temperatures_K' : T,
+            'cp_J_per_K_mol' : [ float( f'{x:.5g}' ) for x in cp ] } ] )
+    compare.export_literature(
+        f'todd1953_{lo}_entropy', todd_ref, 'Entropy at 298.16 K'
+        + todd_src + f' Table II of the publication: {s_meas:.2f} J/(K mol)'
+        ' integrated from the measured Cp from 51 to 298.16 K, and'
+        f' {s_ex:.2f} J/(K mol) from 0 to 51 K extrapolated with Debye and'
+        ' Einstein functions fitted to the measured Cp. Robie and'
+        ' Hemingway, U.S. Geol. Surv. Bull. 2131 (1995), give the same'
+        ' value (59.3(4) J/(K mol)).', 'entropy',
+        [ { 'temperatures_K' : [ 298.16 ],
+            's_J_per_K_mol' : [ round( s_tot, 2 ) ],
+            's_err_J_per_K_mol' : [ round( ds, 2 ) ] } ] )
     export_pathak()
 
 def main():
@@ -728,6 +890,8 @@ def main():
     plot_vdos( plt )
     plot_zhou( plt )
     print_numbers()
+    plot_todd( plt )
+    print_todd()
     plot_msd()
     plot_xs( plt )
     plot_absorption( plt )

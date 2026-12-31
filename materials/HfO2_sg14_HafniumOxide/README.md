@@ -25,9 +25,11 @@
   harmonic Cv of the curves of NCrystal 4.4.6 is 27.5%, 11.7% and 3.5%
   above Cp at 20, 50 and 100K, that of phonondb 3.0%, 2.2% and -0.2%
   (uncertainties 1.6 to 2.0%). Entropy at 298.15K: phonondb -0.3%,
-  NCrystal 4.4.6 +2.8% from Zhou et al. (56.15 J/(K mol)). The 59.3 J/(K
-  mol) of Robie and Hemingway 1995 (from Todd 1953) is 5.3% higher: Zhou
-  et al. are preferred (see Dynamics). `results/` keeps the curves of
+  NCrystal 4.4.6 +2.8% from Zhou et al. (56.15 J/(K mol)). The adiabatic
+  calorimetry of Todd 1953 is 4 to 9% above the Cp of Zhou et al. from 52
+  to 296K, and his entropy at 298.16K (59.33 J/(K mol), the value of Robie
+  and Hemingway 1995) 5.7% higher: Zhou et al. are preferred (see
+  Dynamics). `results/` keeps the curves of
   NCrystal 4.4.6, with a header note that they are too soft at low
   energies, until the maintainer decides.
 - **For the maintainer**: the VDOS curves (see Dynamics), and the cell.
@@ -86,14 +88,27 @@ transition).
   Mesh 17x17x15, no imaginary modes. Same setting as the CIF entries
   (checked by the positions).
 - Robie and Hemingway 1995: S at 298.15K (59.3(4) J/(K mol), from
-  Pankratz 1982) and molar volume (20.82 cm3). NIST-JANAF has no HfO2
-  table.
+  Pankratz 1982, the value of Todd 1953) and molar volume (20.82 cm3).
+  NIST-JANAF has no HfO2 table.
+- S. S. Todd, J. Am. Chem. Soc. 75 (1953) 3035: adiabatic calorimetry of
+  339.96 g of HfO2 from the Bureau of Mines (1.66% ZrO2 and 0.37% other
+  impurities, results corrected for the ZrO2 with the data of Kelley,
+  0.09 to 0.99% of Cp). Cp at 29 points from 52.47 to 296.34K and at
+  298.16K from the smooth curve (Table I, p. 3036, cal/(deg mol), 1 cal =
+  4.1840 J), and S(298.16K) = 14.18(10) cal/(deg mol) = 59.33(42) J/(K
+  mol), of which 0.89 cal (3.72 J) extrapolated from 0 to 51K with D(266/T)
+  + E(479/T) + E(794/T) and 13.29 cal (55.61 J) integrated from 51 to
+  298.16K (Table II). Transcribed into `input/todd1953_table1_hfo2.csv`
+  and `..._table2.csv` (written by `scripts/fetch.py`), rows checked
+  against the page. Our integration of his Cp (monotone cubic in ln T,
+  from 52.47K with Cp(52.47K) below) gives 55.62 J/(K mol) from 51 to
+  298.16K, as printed. No uncertainty of the single points is given.
 - Zhou et al. 2011 (ThermoML archive of NIST TRC, `input/zhou2011_thermoml.json`):
   Cp from 1.92 to 302.5K (59 measured points), smoothed Cp, enthalpy and
   entropy from 2 to 298.15K, with uncertainties evaluated by NIST TRC.
   Used. The publication itself is not held (not open access). Other
   measurements searched (Crossref, OpenAlex, the works citing Zhou et
-  al.): below 300K only Todd 1953 (not held, see Dynamics). Above 300K
+  al.): below 300K only Todd 1953 (see Dynamics). Above 300K
   the high temperature enthalpies of Orr 1953 (not held): the heat
   capacity plot ends with the data of Zhou et al.
 - EXFOR: total cross sections of natural Hf metal, Joki et al. 1961
@@ -232,34 +247,46 @@ no longer tells the curves apart (they differ by 0.7% there).
 ### Entropy at 298.15K: Zhou et al. or Robie and Hemingway
 
 Zhou et al. give S(298.15K) = 56.15 J/(K mol) (+-0.57 in the publication,
-1.68 at 95% by NIST TRC). Robie and Hemingway 1995 give 59.3(4), 5.3%
-higher. Against Robie and Hemingway the harmonic entropy of phonondb is
+1.68 at 95% by NIST TRC). Robie and Hemingway 1995 give 59.3(4), 5.6%
+higher, Todd 1953 59.33(42), 5.7% higher. Against Robie and Hemingway the
+harmonic entropy of phonondb is
 -5.6% and that of NCrystal 4.4.6 -2.7% (phonon energies 4.5% and 2.1% too
 high), against Zhou et al. -0.3% and +2.8%. Why the two differ, and which
 is better:
 
 - **Sources.** Robie and Hemingway take the value from Pankratz, U.S.
   Bur. Mines Bull. 672 (1982) (their reference 319). It equals that of
-  Todd 1953 (59.33, as quoted by Low et al. 2021), adiabatic calorimetry
-  from about 50 to 298K (Zhou et al.), with the part below 50K
-  extrapolated. Todd 1953 was the only low temperature measurement before
-  Zhou et al., so Pankratz and Robie and Hemingway are not independent of
-  it, and both predate Zhou et al. Todd 1953 is not held: his sample and
-  Cp table could not be compared.
+  Todd 1953 (59.33), adiabatic calorimetry from 52 to 298K, with the
+  part below 51K extrapolated. Todd 1953 was the only low temperature
+  measurement before Zhou et al., so Pankratz and Robie and Hemingway are
+  not independent of it, and both predate Zhou et al.
 - **Zr content.** HfO2 usually holds some ZrO2 (Pathak et al. 2020 refine
   an Hf occupancy of 0.9979(17) for a commercial powder). It can not
   explain the difference: ZrO2 has S(298.15K) = 50.36 J/(K mol)
   (NIST-JANAF), so 1% ZrO2 lowers S by 0.06 to 0.09 J/(K mol), and
-  going from 59.3 to 56.15 would need about 35% ZrO2 in Zhou's sample. Zr in Todd's sample would
-  lower his value, not raise it.
-- **Extrapolation.** Below 50K Zhou et al. measured: S(50K) = 3.10 J/(K
-  mol). A Debye model with their Cp(50K) of 7.72 J/(K mol) (Debye
-  temperature 447K) gives 2.67, so an extrapolation of Todd from 50K would
-  lower his value, not raise it. The difference must come from Cp between
-  50 and 298K: Todd's must be about 7% above that of Zhou et al. on
-  average (56.7 against 53.05 J/(K mol) for S(298.15K)-S(50K)), well
-  beyond the 2% that NIST TRC gives for Zhou et al. The uncertainty of
-  Todd is not known.
+  going from 59.3 to 56.15 would need about 35% ZrO2 in Zhou's sample.
+  Todd corrected his values for his 1.66% ZrO2 (by 0.09 to 0.99%), and
+  uncorrected Zr would lower them, not raise them.
+- **Both parts of Todd's entropy are high** (J/(K mol HfO2), from
+  `scripts/plots.py`, Zhou et al. interpolated in their smoothed
+  entropy):
+
+  | | 0 to 51K | 51 to 298.15K | S(298.15K) |
+  | --- | --- | --- | --- |
+  | Todd 1953 | 3.72 (extrapolated) | 55.61 | 59.33(42) |
+  | Zhou et al. 2011 | 3.26 | 52.89 | 56.15 |
+  | phonondb mp-352 (proposed) | 3.34 | 52.62 | 55.96 |
+  | NCrystal 4.4.6 | 3.81 | 53.89 | 57.70 |
+  | Materials Project mp-352 | 3.39 | 52.69 | 56.08 |
+
+  His Debye and Einstein extrapolation from 0 to 51K gives 14% more than
+  Zhou et al. measured there, and his measured part from 51 to 298K is
+  5.1% above theirs. So an extrapolation does not explain the
+  difference, and his Cp itself is high: on average 8.8% above the
+  smoothed Cp of Zhou et al. from 52 to 70K, 4.4 to 6.1% from 70 to
+  150K and 4.5 to 5.3% from 150 to 296K (table below), two to four times
+  the 2% that NIST TRC gives for Zhou et al. Todd gives no uncertainty of
+  his points (his fit functions match them within 1.0% to 200K).
 - **Consistency with ZrO2.** The same PBEsol calculation of phonondb gives
   for isostructural ZrO2 an entropy 2.0% above NIST-JANAF (51.35 against
   50.36 J/(K mol), see ZrO2_sg14_Zirconia), and for HfO2 0.3% below Zhou
@@ -268,7 +295,7 @@ is better:
   Hemingway. The PBEsol cell of HfO2 is 2.1% below the measured volume,
   that of ZrO2 0.8%, which can make the HfO2 phonons relatively stiffer by
   1 to 3% (for Grueneisen parameters of 1 to 2, an assumption), lowering
-  the entropy by 1.3 to 4%. This fits Zhou et al., not a value 5.3% higher.
+  the entropy by 1.3 to 4%. This fits Zhou et al., not a value 5.6% higher.
   The curves made with OCLIMAX agree: +5.3% against NIST-JANAF for ZrO2,
   +2.8% against Zhou et al. for HfO2 (-2.7% against Robie and Hemingway).
 - **Assessments.** NIST-JANAF has no HfO2 table, the OECD-NEA review
@@ -281,8 +308,33 @@ is better:
 So Zhou et al. are the better reference: measured down to 2K, with no
 extrapolation, a stated purity and published uncertainties, and
 consistent with the same calculation for ZrO2. Robie and Hemingway rest on
-Todd 1953 alone. The entropy of Robie and Hemingway stays on the
-validation page, with this explained in the comment.
+Todd 1953 alone. Why Todd's Cp is 4 to 9% high is not known (the cause is
+not in his paper).
+
+**Heat capacity of Todd 1953.** Cp/Cp(Zhou et al., smoothed) - 1 and the
+harmonic Cv of the curves against Todd's Cp, per range of his points
+(mean, and range):
+
+| T [K] | points | Todd / Zhou - 1 | uncertainty of Zhou | phonondb | NCrystal 4.4.6 | MP |
+| --- | --- | --- | --- | --- | --- | --- |
+| 52-70 | 4 | +8.8% (+8.5 to +9.9) | 1.9% | -6.2% | +1.0% | -5.6% |
+| 70-95 | 5 | +6.1% (+4.5 to +7.8) | 2.0% | -5.1% | -0.4% | -4.7% |
+| 95-150 | 5 | +4.4% (+4.2 to +4.5) | 2.0% | -4.6% | -2.0% | -4.5% |
+| 150-200 | 5 | +5.2% (+4.9 to +5.4) | 2.0% | -5.3% | -3.7% | -5.3% |
+| 200-250 | 5 | +5.3% (+5.0 to +5.5) | 2.0% | -5.7% | -4.6% | -5.7% |
+| 250-296 | 5 | +4.5% (+4.2 to +4.7) | 2.0% | -6.1% | -5.4% | -6.1% |
+
+![Todd 1953](results/plots/todd.svg)
+
+All curves have Cv below Todd's Cp, which is allowed, so Todd rules out
+none of them. Below 95K, where Cp - Cv is small, phonondb would be 5 to 6%
+too stiff if Todd were right, and is 0.6 to 3% too soft against Zhou et
+al. The curves of NCrystal 4.4.6 match Todd within 1% from 52 to 95K, but
+they are 14 to 27% above Zhou et al. from 5 to 60K, where Todd has no
+data.
+Todd's data are on the validation page as a second data set (heat
+capacity, and his entropy at 298.16K instead of that of Robie and
+Hemingway, which is the same value).
 
 ### Displacements
 
@@ -336,11 +388,13 @@ notes this. The absorption physics is unchanged.
 Delivered to ncrystal-datalib (`results/datalib/`, written by
 `scripts/plots.py`), for the proposed data file as final: plots of the heat
 capacity against all 59 measured points of Zhou et al. 2011 (2 to 310K,
-the measured range), of the entropy against the smoothed entropy of Zhou
-et al. (5 to 298.15K) and S(298.15K) of Robie and Hemingway 1995 (shown as
-calculated), of the msd of Hf and O against the Uiso of Pathak et al. 2020
-at 295K (combined refinement, and the neutron refinement on request, with
-uncertainties, O the mean of O1 and O2), and of the phonon spectra, and the
+the measured range) and the 29 of Todd 1953 (52 to 296K), of the
+entropy against the smoothed entropy of Zhou et al. (5 to 298.15K) and
+S(298.16K) of Todd 1953 (59.33(42) J/(K mol), the value Robie and
+Hemingway 1995 give), of the msd of Hf and O against the Uiso of Pathak
+et al. 2020 at 295K (combined refinement, and the neutron refinement on
+request, with uncertainties, O the mean of O1 and O2), and of the phonon
+spectra, and the
 summary of `results/summary.md`. Not shown: the overall Uiso of Ruh and
 Corfield (one constrained value for all atoms), and the total cross
 sections of Hf metal (no data of the oxide). No measured Cp above 300K, no
@@ -357,11 +411,11 @@ phonon spectra.
   2.2 by the VDOS: the shapes are
   for 293K. Harmless, as for Y2SiO5.
 - VDOS curves of NCrystal 4.4.6 or of phonondb mp-352 (proposed), and
-  the entropy reference (Zhou et al. 2011 preferred to Robie and Hemingway
-  1995): for the maintainer.
-- Todd 1953 (the only other low temperature Cp) is not held, so the cause
-  of the 5.3% difference in S(298.15K) is not known. Not requested: the
-  choice of the curves does not depend on it.
+  the entropy reference (Zhou et al. 2011 preferred to Todd 1953 and Robie
+  and Hemingway 1995): for the maintainer.
+- The Cp of Todd 1953 is 4 to 9% above that of Zhou et al. from 52 to
+  296K, and his entropy at 298.16K 5.7%: the cause is not known. Both his
+  extrapolated and his measured part are high.
 - phonondb is still 3% above the measured Cp from 20 to 60K: perhaps its
   PBEsol cell, 2.1% below the measured volume (not checked).
 
@@ -395,8 +449,7 @@ phonon spectra.
 - L. B. Pankratz, U.S. Bur. Mines Bull. 672 (1982), as cited by Robie and
   Hemingway 1995.
 - S. S. Todd, J. Am. Chem. Soc. 75, 3035 (1953),
-  https://doi.org/10.1021/ja01108a520, as quoted by Low et al. 2021 and
-  Zhou et al. 2011.
+  https://doi.org/10.1021/ja01108a520
 - W. Zhou, Q. Shi, B. F. Woodfield, A. Navrotsky, J. Chem. Thermodyn. 43,
   970 (2011), https://doi.org/10.1016/j.jct.2011.02.002, data from the
   ThermoML archive of NIST TRC.

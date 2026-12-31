@@ -26,12 +26,14 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared, the
-# VDOS curves of the file and of the Materials Project, msd, heat capacity
+# VDOS curves of the file and of the Materials Project (also against the
+# measured phonon energies of Warren et al. 1967), msd, heat capacity
 # and entropy against NBS Monograph 21 and DeSorbo 1953, and total cross
 # sections of carbon above 1 eV against EXFOR. Also the files for
 # ncrystal-datalib: validation plots, data from publications and the data
 # file with the VDOS of the Materials Project.
 
+import csv
 import json
 
 import NCrystal as NC
@@ -134,6 +136,78 @@ def plot_vdos():
         print( f'{lbl}: mean phonon energy {1e3 * np.trapezoid( E * g, E ):.2f}'
                f' meV, weight below 40.5 meV '
                f'{np.trapezoid( g[E <= 0.0405], E[E <= 0.0405] ):.4f}' )
+
+# Warren et al., Phys. Rev. 158 (1967) 805, Tables I and II
+# (input/warren1967_table1.csv and ..._table2.csv): phonon frequencies
+# along Sigma and Z at 296 K, 1e14 rad/s. HBAR in meV per 1e14 rad/s.
+HBAR = 65.82119569
+
+def warren( n ):
+    # Rows of Table n (1 or 2) as dicts of floats (None where blank).
+    lines = [ ln for ln in ( matutils.subdir( 'input' )
+                             / f'warren1967_table{n}.csv' ).read_text()
+              .splitlines() if ln and not ln.startswith( '#' ) ]
+    return [ { k : float( v ) if v else None for k, v in r.items() }
+             for r in csv.DictReader( lines ) ]
+
+def warren_x():
+    # The three distinct energies (meV, with errors) at the zone boundary
+    # point X (q/qmax = 1 of Table I), and the highest measured energy (all
+    # columns of Tables I and II).
+    r = warren( 1 )[-1]
+    assert r['q_over_qmax'] == 1.0
+    x = sorted( { ( r[k], r[f'err_{k}'] ) for k in ( 'Sigma4', 'Sigma1_A',
+                                                      'Sigma3_O' ) } )
+    top = max( ( v, r[f'err_{k}'] ) for n in ( 1, 2 ) for r in warren( n )
+               for k, v in r.items() if k.startswith( ( 'Sigma', 'Z_' ) )
+               and v is not None )
+    return [ ( HBAR * v, HBAR * e ) for v, e in x ], ( HBAR * top[0],
+                                                       HBAR * top[1] )
+
+def vdos_peaks( E, g ):
+    # Energies (meV) of the peaks of a VDOS curve above 50 meV, with a
+    # prominence of at least 2% of its maximum (not the wiggles of the
+    # digitised curve).
+    from scipy.signal import find_peaks
+    i = find_peaks( g, prominence = 0.02 * g.max() )[0]
+    return 1e3 * E[i][E[i] > 0.05]
+
+def plot_dispersion( plt ):
+    # The VDOS curves against the measured energies at X and the highest
+    # measured energy (Warren et al. 1967), and the VDOS peaks nearest to
+    # the energies at X. The curves have no branches, so only their
+    # critical points can be compared.
+    x, top = warren_x()
+    fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
+    labels = [ lbl for lbl, _ in files() ]
+    for ( lbl, f ), st in zip( files(), compare.styles( labels ),
+                               strict = True ):
+        E, g = compare.full_vdos( f )
+        ax.plot( 1e3 * E, g / 1e3, label = lbl, **st )
+        pk = vdos_peaks( E, g )
+        near = [ pk[np.argmin( abs( pk - v ) )] for v, _ in x ]
+        print( f'{lbl}: VDOS peaks [meV] ' + ' '.join(
+            f'{v:.1f}' for v in pk ) + '. Nearest to the energies at X of'
+            ' Warren et al. 1967: ' + ', '.join(
+                f'{p:.1f} ({spct( p / v - 1 )}, {abs( p - v ) / e:.1f}'
+                ' sigma)' for p, ( v, e ) in zip( near, x, strict = True ) )
+               + f'. Highest energy of the curve {1e3 * E[-1]:.1f} meV.' )
+    meas = compare.measured( 'Warren et al. 1967, at X (296K)' )
+    for k, ( v, e ) in enumerate( x ):
+        ax.axvspan( v - e, v + e, color = '0.85',
+                    label = meas if k == 0 else None )
+        ax.axvline( v, color = 'k', lw = 0.8 )
+    ax.axvline( top[0], color = 'k', lw = 0.8, ls = ':', label = (
+        'highest measured energy (Sigma, q/qmax = 0.2)' ) )
+    print( 'Warren et al. 1967: energies at X ' + ', '.join(
+        f'{v:.1f}({e:.1f})' for v, e in x ) + f' meV, highest measured'
+        f' {top[0]:.1f}({top[1]:.1f}) meV' )
+    ax.set_xlim( 60, 180 )
+    ax.set_ylim( 0, None )
+    ax.set_xlabel( 'Energy [meV]' )
+    ax.set_ylabel( 'VDOS [1/meV]' )
+    ax.legend( frameon = False, fontsize = 7, loc = 'upper left' )
+    plots.save( fig, 'dispersion.svg' )
 
 def plot_msd():
     review.plot_msd( files(), [ 'C' ], [ ( compare.measured(
@@ -547,6 +621,7 @@ def main():
     plt = plots.plt()
     plot_structures()
     plot_vdos()
+    plot_dispersion( plt )
     plot_msd()
     plot_thermo( plt )
     print_thermo( numbers() )

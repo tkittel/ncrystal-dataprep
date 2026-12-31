@@ -1,0 +1,6 @@
+{
+ "papers_wanted": [],
+ "questions": [
+  "Heat capacity data for PEEK: M. Varma-Nair and B. Wunderlich, J. Phys. Chem. Ref. Data 20 (1991) 349, doi 10.1063/1.555882 (ATHAS recommended values, J/(K mol) of repeating unit), Table 50 (p. 394), recommended Cp of crystalline and amorphous PEEK below the glass transition (130 to 410 K), Table 49 (p. 394) Cp at 340 to 410 K from fits against crystallinity, and Table 51 (p. 395) Cp of the melt (419 to 680 K). The file of NCrystal 4.4.6 (34 atoms per repeating unit, C and O with Debye VDOS at 400 K, H a VDOS of group vibrations) gives a harmonic Cv of 2.42 times the Cp of Table 50 at 130 K, 2.14 at 200 K, 1.73 (amorphous) and 1.76 (crystalline) at 298.15 K and 1.42 and 1.48 at 410 K. A harmonic Cv can not exceed Cp: the Debye heavy atoms carry far too much heat capacity, since most skeletal modes of the chain are far above 400 K and frozen. Information for a later review, no change to the triage. Should the review compare against these data, and replace the Debye heavy atoms by a VDOS from a calculation or from group and skeletal (Tarasov) frequencies?"
+ ]
+}

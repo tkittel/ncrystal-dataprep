@@ -1,0 +1,16 @@
+# S. S. Todd, J. Am. Chem. Soc. 75 (1953) 3035, Table II (p. 3036),
+# column HfO2: entropy at 298.16 K (cal/(deg mol) of HfO2), the part from
+# 0 to 51 K extrapolated with D(266/T) + E(479/T) + E(794/T) (Debye and
+# Einstein functions, p. 3036, which fit the measured Cp within 1.0% up to
+# 200 K and 3.2% up to 298.16 K), and the measured part from 51 to 298.16
+# K (Simpson integration of Cp against log T). The column of HfCl4 is not
+# used. unsure: 0 read without doubt.
+# Sample (p. 3035): HfO2 from the Bureau of Mines, Albany, Oregon, 339.96 g,
+# with 1.66% ZrO2 and 0.37% other impurities. Results corrected for the
+# ZrO2 content with the data of Kelley (0.09 to 0.99% of Cp, p. 3036).
+# Adiabatic calorimetry. Defined calorie: 1 cal = 4.1840 absolute joules.
+# Mol. wt. 210.60 (1951 atomic weights).
+row,HfO2_cal_per_deg_mole,HfO2_uncertainty,unsure
+0-51 K (extrap.),0.89,,0
+51-298.16 K (meas.),13.29,,0
+S298.16,14.18,0.10,0

@@ -1,0 +1,20 @@
+{
+ "id": "todd1953_hfo2_entropy",
+ "reference": {
+  "authors": ["S.S.Todd"],
+  "title": "Heat capacities at low temperatures and entropies at 298.16 K. of hafnium dioxide and hafnium tetrachloride",
+  "publication": "Journal of the American Chemical Society 75 (1953) 3035-3036",
+  "year": 1953,
+  "doi": "10.1021/ja01108a520"
+ },
+ "origin": "Entropy at 298.16 K of monoclinic HfO2 per mol of HfO2, from adiabatic calorimetry of 339.96 g from the Bureau of Mines (Albany, Oregon) with 1.66% ZrO2 and 0.37% other impurities, the results corrected for the ZrO2 content (0.09 to 0.99% of Cp). Table II of the publication: 55.61 J/(K mol) integrated from the measured Cp from 51 to 298.16 K, and 3.72 J/(K mol) from 0 to 51 K extrapolated with Debye and Einstein functions fitted to the measured Cp. Robie and Hemingway, U.S. Geol. Surv. Bull. 2131 (1995), give the same value (59.3(4) J/(K mol)).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [298.16],
+   "s_J_per_K_mol": [59.33],
+   "s_err_J_per_K_mol": [0.42]
+  }
+ ]
+}

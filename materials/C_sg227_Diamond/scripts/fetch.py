@@ -30,7 +30,8 @@
 # temperature, the neutron refinement of Houben et al. 2023), the structure
 # and phonons of the Materials Project, and total cross sections of carbon
 # above 1 eV from EXFOR (see README.md), and writes the values of the heat
-# capacity table of NBS Monograph 21. input/materialsproject.md is kept.
+# capacity table of NBS Monograph 21 and of the measured dispersion of
+# Warren et al. 1967. input/materialsproject.md is kept.
 
 from ncdataprep import fetch
 
@@ -38,6 +39,17 @@ EXFOR = [ '11026005', '11361002', '11020003', '21144002' ]
 
 MONO21 = ( '10.6028/NBS.MONO.21', (
     'R. J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960)' ) )
+
+WARREN = ( '10.1103/PhysRev.158.805', (
+    'J. L. Warren, J. L. Yarnell, G. Dolling and R. A. Cowley, Phys. Rev.'
+    ' 158 (1967) 805' ) )
+WARREN_SAMPLE = '''\
+# Sample (p. 805): the Oppenheimer diamond, 253.7 carat, pale yellow,
+# uncut gem-quality type I single crystal, mosaic about 0.22 deg, a =
+# 3.5672 Aa. Inelastic neutron scattering at 296 K. Errors (err_ columns)
+# as printed. The labels Sigma1(O) and Sigma3(O) rest on model
+# eigenvectors (p. 806). unsure: 0 read without doubt.
+'''
 
 TABLES = {
     'corruccini1960_diamond.csv' : ( *MONO21, '''\
@@ -72,6 +84,42 @@ T (K),Cp (J/(g K)),H-H0 (J/g)
 260,.380,76.5
 280,.447,100
 300,.518,128
+''' ),
+    'warren1967_table1.csv' : ( *WARREN, '''\
+# J. L. Warren et al., Phys. Rev. 158 (1967) 805, Table I (p. 807):
+# angular frequency omega (1e14 rad/s) against the reduced wave vector
+# q/qmax for phonons along Sigma, [110], branches Sigma4, Sigma3 (acoustic
+# A and optic O), Sigma1 (A and O) and Sigma2. q/qmax = 1 is the zone
+# boundary point X. Blank: no entry. At q/qmax = 1 the value 2.23 is
+# printed between the Sigma3(O) and Sigma2 columns.
+''' + WARREN_SAMPLE + '''\
+q_over_qmax,Sigma4,err_Sigma4,Sigma3_A,err_Sigma3_A,Sigma1_A,err_Sigma1_A,\
+Sigma3_O,err_Sigma3_O,Sigma2,err_Sigma2,Sigma1_O,err_Sigma1_O,unsure
+0.2,,,,,,,2.45,0.03,,,2.46,0.08,0
+0.3,0.82,0.03,0.85,0.05,1.18,0.08,2.41,0.03,2.37,0.02,2.42,0.04,0
+0.4,1.01,0.02,1.09,0.09,1.44,0.04,2.40,0.07,,,2.37,0.03,0
+0.5,1.17,0.02,1.39,0.05,1.61,0.03,2.32,0.02,2.22,0.02,2.32,0.06,0
+0.6,1.31,0.02,1.62,0.04,1.74,0.02,2.15,0.02,,,2.34,0.10,0
+0.65,,,1.74,0.04,,,,,,,,,0
+0.7,1.41,0.03,1.87,0.03,1.85,0.02,1.97,0.02,2.11,0.04,2.32,0.06,0
+0.75,,,1.83,0.03,,,1.97,0.04,,,,,0
+0.8,1.46,0.05,1.72,0.01,1.98,0.02,2.07,0.03,,,2.32,0.04,0
+0.85,,,1.67,0.07,,,2.15,0.03,,,,,0
+0.9,1.50,0.07,1.58,0.09,2.00,0.04,,,2.02,0.04,2.28,0.04,0
+1.0,1.52,0.06,1.52,0.06,2.02,0.05,2.23,0.04,,,2.23,0.04,0
+''' ),
+    'warren1967_table2.csv' : ( *WARREN, '''\
+# J. L. Warren et al., Phys. Rev. 158 (1967) 805, Table II (p. 807):
+# angular frequency omega (1e14 rad/s) against zeta for phonons along the
+# symmetry line Z, q = 2 pi (1,zeta,0)/a, lower (L), middle (M) and upper
+# (U) branches. Blank: no entry.
+''' + WARREN_SAMPLE + '''\
+zeta,Z_L,err_Z_L,Z_M,err_Z_M,Z_U,err_Z_U,unsure
+0.16,,,1.98,0.10,,,0
+0.33,1.62,0.02,,,2.2,0.1,0
+0.50,1.73,0.02,1.87,0.1,,,0
+0.67,,,1.97,0.06,,,0
+0.84,,,2.01,0.06,,,0
 ''' ),
 }
 

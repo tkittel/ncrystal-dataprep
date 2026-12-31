@@ -1,0 +1,24 @@
+# J. L. Warren et al., Phys. Rev. 158 (1967) 805, Table I (p. 807):
+# angular frequency omega (1e14 rad/s) against the reduced wave vector
+# q/qmax for phonons along Sigma, [110], branches Sigma4, Sigma3 (acoustic
+# A and optic O), Sigma1 (A and O) and Sigma2. q/qmax = 1 is the zone
+# boundary point X. Blank: no entry. At q/qmax = 1 the value 2.23 is
+# printed between the Sigma3(O) and Sigma2 columns.
+# Sample (p. 805): the Oppenheimer diamond, 253.7 carat, pale yellow,
+# uncut gem-quality type I single crystal, mosaic about 0.22 deg, a =
+# 3.5672 Aa. Inelastic neutron scattering at 296 K. Errors (err_ columns)
+# as printed. The labels Sigma1(O) and Sigma3(O) rest on model
+# eigenvectors (p. 806). unsure: 0 read without doubt.
+q_over_qmax,Sigma4,err_Sigma4,Sigma3_A,err_Sigma3_A,Sigma1_A,err_Sigma1_A,Sigma3_O,err_Sigma3_O,Sigma2,err_Sigma2,Sigma1_O,err_Sigma1_O,unsure
+0.2,,,,,,,2.45,0.03,,,2.46,0.08,0
+0.3,0.82,0.03,0.85,0.05,1.18,0.08,2.41,0.03,2.37,0.02,2.42,0.04,0
+0.4,1.01,0.02,1.09,0.09,1.44,0.04,2.40,0.07,,,2.37,0.03,0
+0.5,1.17,0.02,1.39,0.05,1.61,0.03,2.32,0.02,2.22,0.02,2.32,0.06,0
+0.6,1.31,0.02,1.62,0.04,1.74,0.02,2.15,0.02,,,2.34,0.10,0
+0.65,,,1.74,0.04,,,,,,,,,0
+0.7,1.41,0.03,1.87,0.03,1.85,0.02,1.97,0.02,2.11,0.04,2.32,0.06,0
+0.75,,,1.83,0.03,,,1.97,0.04,,,,,0
+0.8,1.46,0.05,1.72,0.01,1.98,0.02,2.07,0.03,,,2.32,0.04,0
+0.85,,,1.67,0.07,,,2.15,0.03,,,,,0
+0.9,1.50,0.07,1.58,0.09,2.00,0.04,,,2.02,0.04,2.28,0.04,0
+1.0,1.52,0.06,1.52,0.06,2.02,0.05,2.23,0.04,,,2.23,0.04,0

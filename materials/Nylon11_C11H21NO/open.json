@@ -1,4 +1,6 @@
 {
  "papers_wanted": [],
- "questions": []
+ "questions": [
+  "Heat capacity data for nylon 11: A. Xenopoulos and B. Wunderlich, Polymer 31 (1990) 1260, doi 10.1016/0032-3861(90)90217-M, Table 4 (p. 1264), DSC Cp of semicrystalline commercial samples (crystallinity 30 to 40%, repeats within 2%) at 230 to 320 K (glass transition near 316 to 321 K), J/(K mol) of repeating unit, and Table 3 (p. 1263) Tarasov parameters theta1 = 419.8(101) K, theta3 = 67.4 K (taken from nylon 6), 24 skeletal modes (its error range is printed 203-300 K, the text gives 230-300 K). M. Varma-Nair and B. Wunderlich, J. Phys. Chem. Ref. Data 20 (1991) 349, doi 10.1063/1.555882 (ATHAS recommended values, J/(K mol) of repeating unit), Table 20 (p. 379), gives the same values below the glass transition as its recommended data. Cv of the file of NCrystal 4.4.6 (34 atoms per repeating unit) over that Cp: 1.43 at 230 K, 1.30 at 270 K, 1.21 at 300 K, 1.15 at 310 K. The heavy atoms of the file (C, N, O) have Debye VDOS at 400 K, H a VDOS of group vibrations. Its harmonic Cv per repeating unit lies above the measured Cp, which a harmonic model can not do: the Debye heavy atoms carry nearly 3R each at room temperature, while most skeletal modes of a chain are far above 400 K and frozen. Information for a later review, no change to the triage. Should the review of this file compare against these data, and replace the Debye heavy atoms by a VDOS from a calculation or from group and skeletal (Tarasov) frequencies?"
+ ]
 }

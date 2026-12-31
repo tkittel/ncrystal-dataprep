@@ -1,0 +1,15 @@
+# J. L. Warren et al., Phys. Rev. 158 (1967) 805, Table II (p. 807):
+# angular frequency omega (1e14 rad/s) against zeta for phonons along the
+# symmetry line Z, q = 2 pi (1,zeta,0)/a, lower (L), middle (M) and upper
+# (U) branches. Blank: no entry.
+# Sample (p. 805): the Oppenheimer diamond, 253.7 carat, pale yellow,
+# uncut gem-quality type I single crystal, mosaic about 0.22 deg, a =
+# 3.5672 Aa. Inelastic neutron scattering at 296 K. Errors (err_ columns)
+# as printed. The labels Sigma1(O) and Sigma3(O) rest on model
+# eigenvectors (p. 806). unsure: 0 read without doubt.
+zeta,Z_L,err_Z_L,Z_M,err_Z_M,Z_U,err_Z_U,unsure
+0.16,,,1.98,0.10,,,0
+0.33,1.62,0.02,,,2.2,0.1,0
+0.50,1.73,0.02,1.87,0.1,,,0
+0.67,,,1.97,0.06,,,0
+0.84,,,2.01,0.06,,,0

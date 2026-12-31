@@ -1,0 +1,19 @@
+{
+ "id": "todd1953_hfo2",
+ "reference": {
+  "authors": ["S.S.Todd"],
+  "title": "Heat capacities at low temperatures and entropies at 298.16 K. of hafnium dioxide and hafnium tetrachloride",
+  "publication": "Journal of the American Chemical Society 75 (1953) 3035-3036",
+  "year": 1953,
+  "doi": "10.1021/ja01108a520"
+ },
+ "origin": "Heat capacity Cp of monoclinic HfO2 per mol of HfO2, from adiabatic calorimetry of 339.96 g from the Bureau of Mines (Albany, Oregon) with 1.66% ZrO2 and 0.37% other impurities, the results corrected for the ZrO2 content (0.09 to 0.99% of Cp). All measured points, 52.47 to 296.34 K, Table I of the publication (cal/(deg mol) times 4.184).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [52.47, 56.55, 60.7, 65.29, 70.13, 74.9, 80.36, 85.12, 94.99, 104.57, 114.6, 124.63, 136.02, 146.13, 156.02, 166.07, 176.11, 187.91, 196.35, 206.35, 216.37, 226.34, 236.13, 245.94, 256.36, 266.38, 276.25, 286.5, 296.34],
+   "cp_J_per_K_mol": [9.2717, 10.456, 11.791, 13.293, 14.749, 16.121, 17.728, 19.087, 21.84, 24.455, 27.225, 29.928, 32.815, 35.292, 37.656, 39.844, 42.007, 44.392, 45.94, 47.781, 49.455, 51.087, 52.426, 53.932, 55.271, 56.526, 57.781, 59.036, 59.957]
+  }
+ ]
+}

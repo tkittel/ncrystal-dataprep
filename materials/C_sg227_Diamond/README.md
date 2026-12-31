@@ -92,6 +92,17 @@ claims were checked:
   diamond powder at 293K (neutron time of flight, Rietveld), from COD
   2300702. COD 2300703 (other data of the same sample) has Uiso 0.00050(3)
   Aa^2 and a=3.571622 Aa, 0.14% above all other measurements: left out.
+- J. L. Warren, J. L. Yarnell, G. Dolling and R. A. Cowley, "Lattice
+  dynamics of diamond", Phys. Rev. 158 (1967) 805,
+  https://doi.org/10.1103/PhysRev.158.805: phonon frequencies of a type I
+  single crystal (the Oppenheimer diamond) at 296 K by inelastic neutron
+  scattering, along Sigma (Table I, p. 807) and Z (Table II), in 1e14
+  rad/s with errors (`input/warren1967_table1.csv` and `..._table2.csv`,
+  written by `scripts/fetch.py`, rows checked against the page). At the
+  zone boundary point X: 1.52(6), 2.02(5) and 2.23(4) (100.0, 133.0 and
+  146.8 meV). In Table I the value 2.23 at X is printed between the
+  Sigma3(O) and Sigma2 columns. The Delta and Lambda data and the sound
+  velocities are not in this paper.
 - EXFOR (`ncdataprep exfor`, EXFOR of 2026-09-08): `'DIAMOND' --process ''
   --emax 0` (10 subentries: the diamond dust of Rayburn and Wollan 1965 at
   1.44 eV, a fast neutron polarisation measurement, the nanodiamond powder
@@ -172,6 +183,30 @@ which NCrystal uses E^2. Cv of the kept curve is 46%, 34% and 17% above
 that of the Materials Project at 20, 30 and 50K, equal at 100K and 4%
 below at 200K.
 
+**Measured dispersion.** Neither curve comes with force constants (the
+VDOS of Xie et al. is digitised from a figure, and only the DOS of mp-66
+is held: its force constants need a Materials Project API key, and
+phonondb has no mp-66), so the branches of Warren et al. 1967 can not be
+compared one by one. What a VDOS does show is the critical points, where
+branches are flat: the peaks nearest to the three measured energies at X,
+and the upper end of the curve against the highest measured energy
+(optic branches at q/qmax = 0.2 along Sigma, below the top at Gamma).
+From `scripts/plots.py`:
+
+| | measured (296 K) | Xie et al. 1999 (kept) | Materials Project mp-66 |
+| --- | --- | --- | --- |
+| at X, Table I column Sigma4 | 100.0(3.9) meV | 96.7 (-3.3%) | 96.0 (-4.0%) |
+| at X, column Sigma1(A) | 133.0(3.3) meV | 127.8 or 138.2 (-3.9% or +3.9%) | 135.5 (+1.9%) |
+| at X, column Sigma3(O) | 146.8(2.6) meV | 147.6 (+0.5%) | 144.5 (-1.6%) |
+| highest measured, upper end | 161.9(5.3) meV | 168.3 | 165.0 |
+
+Both curves match the energies at X within 1.6 times the errors (2 to 4%),
+and both end above the highest measured energy. The measured dispersion
+thus confirms both, and does not tell them apart. This test is weak: it
+rests on peak positions, not on whole branches.
+
+![Measured energies at X](results/plots/dispersion.svg)
+
 The measured Uiso of Houben et al. is from an instrument test (a second
 refinement of the same sample differs by a factor of 3.4), so it is weak
 evidence. No other measured displacement of diamond was found among the
@@ -202,7 +237,10 @@ On the validation page (`results/datalib/`):
 
 Missing: heat capacities below 15K (the 10K row of NBS Monograph 21 is
 doubtful), thermal total cross sections of bulk diamond (none in EXFOR),
-and measured displacements at other temperatures.
+and measured displacements at other temperatures. The measured dispersion
+of Warren et al. 1967 is not on the page: a dispersion plot needs
+candidates with force constants, which neither curve has (README plot
+only).
 
 ## Open issues
 
@@ -212,5 +250,9 @@ and measured displacements at other temperatures.
   header-only pass: the effect on cross sections is small, and the only
   other candidate (Materials Project mp-66) is 10 to 27% below at 15 to
   40K and 1.1 to 2.6% above from 120 to 300K. Question in `open.json`.
+- The measured dispersion (Warren et al. 1967) tests only the critical
+  points of the curves (energies at X within 4% for both). A branch by
+  branch test would need the force constants of mp-66 (Materials Project
+  API key).
 - Upstream: the H-H0 column of diamond in Table 4 of NBS Monograph 21 is
   in cal/mol, not J/g as printed (2.87 times the integral of Cp).
