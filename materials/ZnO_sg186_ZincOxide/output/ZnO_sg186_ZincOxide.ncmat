@@ -22,20 +22,25 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-2133
 #
 # The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-# calculation of mp-2133 (with Born charges) in the later version of
-# phonondb [2], made at its relaxed cell (a=3.23753, c=5.22656Aa).
+# calculation of mp-2133 (with Born charges) in phonondb [2], made at its
+# relaxed cell (a=3.23753, c=5.22656Aa). Their harmonic heat capacity
+# is above the measured one [3] by 27% at 10K, 15% at 50K and 4% at 100K
+# (acoustic phonons too soft), and their entropy at 298.15K is 4.4% above
+# the measured one.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
-#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
-#  [2]: Kyoto University database of phonon calculations (phonondb), files
-#       for ZnO (mp-2133) of its version of 2018-04-17. A later version is
-#       at:
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: phonondb of A. Togo, ZnO (mp-2133):
 #     https://mdr.nims.go.jp/datasets/b6e707f8-ae4c-4315-a365-12c1de2a7a9e
+#  [3]: Ma, C., Shi, Q., Woodfield, B. F. and Navrotsky, A., "Low
+#       temperature heat capacity of bulk and nanophase ZnO and Zn1-xCoxO
+#       wurtzite phases", J. Chem. Thermodyn. 60 (2013) 191,
+#       https://doi.org/10.1016/j.jct.2013.01.004
 #
 # The displacements of both sites are nearly isotropic (largest and smallest
-# msd differ by 2% for Zn and 1% for O in the later version of phonondb
-# [2]), so they have no uij.
+# msd differ by 2% for Zn and 1% for O in phonondb [2]), so they have no uij.
 #
 @CELL
   lengths 3.2494 !! 5.2038

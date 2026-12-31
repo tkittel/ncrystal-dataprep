@@ -10,14 +10,21 @@
 - Header: mineral name, phase range "0 to 2242K" (melting point of Robie
   and Hemingway 1995, was "Valid temperatures ... 0 to 2200 K"), more
   compatible entries, dead phonondb address replaced, OCLIMAX authors
-  corrected, tool name dropped, note on the omitted uij.
+  corrected, tool name dropped, note on the omitted uij, note that the
+  VDOS curves are too soft at low energies (Ma et al. 2013).
 - No uij: both sites are nearly isotropic in phonondb (largest and
   smallest msd differ by 2.3% for Zn and 0.6% for O, below
   `matutils.ANISO_THRESHOLD`).
-- VDOS curves unchanged. They are about 4% too soft against the measured
-  entropy, and the msd of Zn is 28-33% above the X-ray displacements.
-  The later phonondb entry (PBEsol, with Born charges) is not better.
-  Noted as an open issue.
+- **VDOS, proposed** (`output/ZnO_sg186_ZincOxide.ncmat`, a decision for
+  the maintainer): the curves of phonondb mp-2133 (PBEsol, with Born
+  charges) instead of those of NCrystal 4.4.6 (phonondb of 2018 through
+  OCLIMAX). Against the heat capacity of bulk ZnO measured by Ma et al.
+  2013 (1.9 to 303K), both are too soft at low energies, those of NCrystal
+  4.4.6 more: harmonic Cv above the measured Cp by 27% and 50% at 10K, 32%
+  and 43% at 20K, 15% and 18% at 50K (uncertainty 2%), entropy 4.4% and
+  5.4% above at 298.15K. The msd of phonondb at 293K is 5% (Zn) and 3% (O)
+  smaller, closer to the X-ray values of Zn. `results/` keeps the curves of
+  NCrystal 4.4.6 until then.
 - No measured total cross sections of ZnO were found in EXFOR.
 
 ## Review of the existing file
@@ -57,6 +64,12 @@ pressure.
   zincite, p. 227, Cp and S from 298.15 to 1800K (typed into
   `scripts/plots.py`). Their S(298.15K)=43.20 J/(K mol) is from the
   low-temperature calorimetry of Robie, Haselton and Hemingway (1989).
+- C. Ma, Q. Shi, B. F. Woodfield and A. Navrotsky, J. Chem. Thermodyn. 60
+  (2013) 191: heat capacity of bulk ZnO from 1.9 to 303K, from the
+  ThermoML archive of NIST TRC (`input/ma2013_thermoml.json`, data sets 1
+  to 4: measured Cp, smoothed Cp, enthalpy and entropy, with uncertainties
+  evaluated by NIST TRC). The paper itself is not open access and was not
+  read.
 - EXFOR search (`ncdataprep exfor`): `'ZNO\b|ZN-O\b|ZINC.?OX|ZINCITE'` (17
   subentries, none a total cross section of ZnO), `'30-ZN-CMP'` and
   `'8-O-CMP'` (none). No total cross section of ZnO.
@@ -76,74 +89,166 @@ Sowa and Ahsbahs agrees (U11 0.0068, U33 0.0061 for Zn).
 
 ## Dynamics
 
-The VDOS curves of the file (phonondb of 2018 and OCLIMAX, by K. Ramic)
-against the later phonondb entry (no imaginary modes) and the total DOS
-of the Materials Project:
+The VDOS curves of NCrystal 4.4.6 (phonondb of 2018 and OCLIMAX, by K.
+Ramic) against the later phonondb entry (analysed with phonopy,
+`scripts/phonons.py`, no imaginary modes, proposed) and the total DOS of
+the Materials Project:
 
 ![VDOS](results/plots/vdos.svg)
 
-| | msd at 293.15K, file | phonondb curve | phonopy | mean energy, file | phonondb |
+| | msd at 293.15K, NCrystal 4.4.6 | phonondb curve | phonopy | mean energy, NCrystal 4.4.6 | phonondb |
 | --- | --- | --- | --- | --- | --- |
 | Zn | 0.00829 | 0.00785 | 0.00763 Aa^2 | 22.30 | 22.49 meV |
 | O | 0.00759 | 0.00736 | 0.00715 Aa^2 | 54.71 | 54.98 meV |
 
 The phonopy column (mesh 29x29x15) is 2.7 to 2.9% low: converged values
-are Zn 0.00784, O 0.00736 Aa^2.
+are Zn 0.00784, O 0.00736 Aa^2. The curves of NCrystal 4.4.6 start at 7.25
+meV, with E^2 below, those of phonondb at 2 meV.
 
-Heat capacity and entropy against Robie and Hemingway (per mol of atoms, and
-the lower panel gives the change of all phonon energies which would match
-the measured entropy, positive when the curves are too soft):
+### Heat capacity and entropy
+
+Ma et al. 2013 measured the heat capacity of bulk ZnO (commercial, 99.99%
+as stated by the supplier, oven dried) from 1.906 to 302.585 K by
+relaxation calorimetry (PPMS), 59 points. The ThermoML archive of NIST TRC
+holds these and the smoothed Cp, enthalpy and entropy (1 to 300 K), with
+expanded uncertainties (95%) evaluated by NIST TRC: 2% for Cp from 11 K,
+4 to 25% below, 3% for the entropy (the publication gives 43.1(4) J/(K mol
+ZnO) at 298.15 K, 0.9%). The sample is bulk: its entropy at 298.15 K is
+the value the abstract gives for bulk ZnO, and the nanophase samples of
+the same publication are not in the archive (only a solid solution with
+17.6% CoO, not used). The measured Cp follows T^3 from 3 to 9 K with a
+constant Debye temperature of 410 to 412 K, with no sign of extra low
+energy modes (nanocrystals would raise the low temperature Cp, not lower
+it). Its entropy at 298.15 K agrees with Robie and Hemingway (43.09 against
+43.20 J/(K mol ZnO), from the adiabatic calorimetry of Robie, Haselton and
+Hemingway 1989).
+
+The measured Cp against the harmonic Cv of both curves (log scales),
+Cv/Cp-1 with the uncertainty of the measurement, and the entropy against
+the smoothed entropy of the same publication (per mol of atoms):
+
+![Ma et al. 2013](results/plots/ma.svg)
+
+| T [K] | Cv/Cp-1, phonondb | NCrystal 4.4.6 | uncertainty | S/S-1, phonondb | NCrystal 4.4.6 | uncertainty |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5 | +24.4% | +51.3% | 4.3% | +26.6% | +53.5% | 8.7% |
+| 10 | +26.7% | +50.0% | 2.1% | +25.5% | +51.2% | 3.2% |
+| 20 | +32.0% | +42.9% | 2.0% | +30.2% | +46.1% | 3.0% |
+| 30 | +26.2% | +32.1% | 2.0% | +29.4% | +39.2% | 3.0% |
+| 50 | +15.2% | +17.8% | 2.0% | +21.9% | +27.1% | 3.0% |
+| 75 | +8.2% | +9.5% | 2.0% | +15.8% | +19.0% | 3.0% |
+| 100 | +4.4% | +5.3% | 2.0% | +12.1% | +14.5% | 3.0% |
+| 150 | +2.4% | +2.9% | 2.0% | +8.2% | +9.8% | 3.0% |
+| 200 | +1.5% | +1.9% | 2.0% | +6.4% | +7.7% | 3.0% |
+| 298.15 | -0.6% | -0.4% | 2.0% | +4.4% | +5.4% | 3.0% |
+
+Against the smoothed values (data sets 2 and 4). The mean over the
+measured points (all 59 used), phonondb against NCrystal 4.4.6, with the
+mean uncertainty:
+
+| T [K] | 1.9-5 | 5-10 | 10-20 | 20-40 | 40-70 | 70-100 | 100-200 | 200-305 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| phonondb | +25.9% | +25.1% | +30.0% | +26.8% | +13.8% | +6.3% | +2.5% | +0.4% |
+| NCrystal 4.4.6 | +52.7% | +51.0% | +46.8% | +33.5% | +16.2% | +7.4% | +3.1% | +0.7% |
+| uncertainty | 10.3% | 4.2% | 2.1% | 2.0% | 2.0% | 2.0% | 2.0% | 2.0% |
+
+The total DOS of the Materials Project (not a data file candidate, a
+coarse histogram at low energies) gives -30%, -18%, +4%, +16%, +15% and
++5% at 5, 10, 20, 30, 50 and 100 K.
+
+No Cp - Cv correction is applied: the folder has no thermal expansion data.
+Below 150 K it does not matter for the decision, since a harmonic Cv above
+the measured Cp is wrong whatever Cp - Cv is. From about 200 K both curves
+are within the uncertainty of the measured Cp.
+
+Both curves are too soft at low energies, and neither agrees with the
+measurements within their uncertainty below 150 K. The T^3 limit of the Cv
+of phonondb corresponds to a Debye temperature of 381 K (measured 410 K):
+its acoustic phonons are about 7% too soft. The curves of NCrystal 4.4.6
+give 358 K: they are extrapolated as E^2 below 7.25 meV from a point where
+their VDOS already rises faster than E^2. The candidates differ by more
+than the uncertainty only below about 50 K (heat capacity) and 60 K
+(entropy). Near room temperature the entropy of both is too high (4.4% and
+5.4% at 298.15 K, Robie and Hemingway: 4.1% and 5.1%).
+
+At higher temperatures, against Robie and Hemingway (lower panel: the
+change of all phonon energies which would match the measured entropy,
+positive when the curves are too soft):
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
-| | Cv/Cp-1 at 298K | 600K | phonon energies from S at 298K | 400K | 600K | 1000K |
-| --- | --- | --- | --- | --- | --- | --- |
-| file | -0.005 | -0.024 | +4.4% | +4.1% | +3.5% | +1.4% |
-| phonondb | -0.007 | -0.025 | +3.6% | +3.3% | +2.6% | +0.4% |
+| | Cv/Cp-1 at 298K | 600K | phonon energies from S at 298K | 400K | 600K | 1000K | 1800K |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| NCrystal 4.4.6 | -0.005 | -0.024 | +4.4% | +4.1% | +3.5% | +1.4% | -5.4% |
+| phonondb | -0.007 | -0.025 | +3.6% | +3.3% | +2.6% | +0.4% | -6.3% |
 
-At 298.15K the entropy of the file is 22.70 J/(K mol atoms), phonondb
-22.49, the Materials Project DOS 22.46, measured 21.60 (CODATA's older
-43.65 J/(K mol ZnO) would give 21.83, still 3.5% for the file). All
-calculations are a few percent too soft. The measured displacements at
-room temperature are smaller still:
+At 298.15K the entropy of NCrystal 4.4.6 is 22.70 J/(K mol atoms),
+phonondb 22.49, the Materials Project DOS 22.46, measured 21.60 (Robie and
+Hemingway) and 21.55 (Ma et al.). CODATA's older 43.65 J/(K mol ZnO) would
+give 21.83, still 3.5% for NCrystal 4.4.6. Above about 1200 K the phonons
+soften with thermal expansion, which the softer curves of NCrystal 4.4.6
+match by accident.
+
+### Displacements
+
+The measured displacements at room temperature are smaller still:
 
 ![msd](results/plots/msd.svg)
 
-Zn: file 0.0083, phonondb 0.0079 against Ueq 0.0065(4) (Sowa and Ahsbahs)
-and Uiso 0.0062(2) (Schreyer et al.). O: file 0.0076, phonondb 0.0074
-against 0.0075(11) and 0.0058(8). Scaling the phonon energies of the file
-by 1.045 (to match the entropy at 298K) gives 0.0076 (Zn) and 0.0070 (O):
-it removes a third of the difference for Zn. X-ray displacements can be
-biased low (thermal diffuse scattering, absorption), and those of the
-neutron study of Kisi and Elcombe (1989) and of Albertsson et al. (1989)
-were not read. The evidence does not make the
-curves clearly wrong, so they are kept. The phonondb variant is in
-`output/ZnO_sg186_ZincOxide_phonondb.ncmat` for comparison.
+Zn: NCrystal 4.4.6 0.0083, phonondb 0.0078 against Ueq 0.0065(4) (Sowa and
+Ahsbahs) and Uiso 0.0062(2) (Schreyer et al.). O: 0.0076 and 0.0074
+against 0.0075(11) and 0.0058(8). Scaling the phonon energies to match the
+entropy at 298K (by 1.045 for NCrystal 4.4.6, 1.036 for phonondb) gives
+0.0076 and 0.0073 (Zn), 0.0070 and 0.0069 (O): it removes about 40% of the
+difference for Zn. X-ray displacements can be biased low (thermal diffuse
+scattering, absorption), and those of the neutron study of Kisi and
+Elcombe (1989) and of Albertsson et al. (1989) were not read.
+
+### Choice
+
+phonondb mp-2133 is proposed (`output/ZnO_sg186_ZincOxide.ncmat`): its
+heat capacity and entropy are closer to Ma et al. 2013 at all temperatures
+measured, beyond the uncertainties below 50 to 60 K (half the excess of
+the curves of NCrystal 4.4.6 from 2 to 10 K), and its msd is closer to the
+measured displacements of Zn (O: both within the uncertainty of Sowa and
+Ahsbahs). The curves of NCrystal 4.4.6 are closer only to the entropy of
+Robie and Hemingway above about 1200 K, where neither harmonic curve holds.
+Neither candidate agrees with the measurements within their uncertainties
+below 150 K. `results/ZnO_sg186_ZincOxide.ncmat` keeps the curves of
+NCrystal 4.4.6, with a header note that they are too soft, until the
+maintainer decides.
 
 ## Validation
 
-The file of NCrystal 4.4.6, the proposed file and the phonondb variant,
-at 293.15 and 77K: the Bragg edges move slightly:
+NCrystal 4.4.6, the same with the structure at 293K, and the proposed file,
+at 293.15 and 77K. The structure moves the Bragg edges slightly. The curves
+of phonondb (smaller msd) lower the cross section without Bragg scattering
+by 3 to 4.3% at 1 to 2 Aa and that beyond the Bragg cut-off by 1.4% at 8
+Aa (293.15K, 1.5% at 77K):
 
 ![Cross sections](results/plots/xs.svg)
 
 No total cross section of ZnO is in EXFOR. Delivered to ncrystal-datalib
-(`results/datalib/`, written by `scripts/plots.py`): plots of the heat
-capacity (to 400K: Cp - Cv is larger than the differences between the
-candidates from 298.15K) and entropy (to 1800K) against Robie and
-Hemingway 1995, of the msd of Zn and O against the Ueq of Sowa and Ahsbahs
-2006 (the Uiso of Schreyer et al. 2014, from a powder mixture, on
-request), and of the phonon spectra, with the phonondb variant as an extra
-data file, and the summary of `results/summary.md`. No heat capacities
-below 298.15K and no neutron displacements are in `input/`, so they are
-not shown.
+(`results/datalib/`, written by `scripts/plots.py`) for the proposed file
+as final: plots of the heat capacity against the measured Cp of Ma et al.
+2013 (1.9 to 303 K, with uncertainties) and Robie and Hemingway 1995 (to
+310 K, the end of the measurements: from about 200 K both candidates are
+within the uncertainty of the measured Cp), of the entropy against Ma et
+al. (smoothed, from 3 K) and Robie and Hemingway (to 1800K), of the msd of
+Zn and O against the Ueq of Sowa and Ahsbahs 2006 (the Uiso of Schreyer et
+al. 2014, from a powder mixture, on request), and of the phonon spectra,
+and the summary of `results/summary.md`. No neutron displacements are in
+`input/`, so they are not shown.
 
 ## Open issues
 
-- VDOS curves about 4% too soft (entropy) with Zn msd 28-33% above X-ray
-  values: worth a look with the neutron displacements of Kisi and Elcombe
-  1989 and Albertsson et al. 1989 (not read). A scaling of the
-  phonon energies would be a simple fix if they confirm it.
+- Question in `open.json`: the curves of phonondb mp-2133 (proposed) or
+  those of NCrystal 4.4.6.
+- Both candidates too soft: acoustic phonons about 7% too soft in
+  phonondb (heat capacity from 2 to 150 K), entropy 4.4% too high at
+  298.15K, Zn msd 21% above X-ray values. The neutron displacements of
+  Kisi and Elcombe 1989 and Albertsson et al. 1989 (not read) could
+  test the msd.
 - The uij of COD 9004178/9004179 (UPSTREAM_ERRORS.md).
 
 ## References
@@ -155,6 +260,9 @@ not shown.
   https://doi.org/10.1107/S1600576714003379
 - R. A. Robie and B. S. Hemingway, U.S. Geological Survey Bulletin 2131
   (1995), https://doi.org/10.3133/b2131
+- C. Ma, Q. Shi, B. F. Woodfield and A. Navrotsky, J. Chem. Thermodyn. 60
+  (2013) 191, https://doi.org/10.1016/j.jct.2013.01.004 (values from the
+  ThermoML archive of NIST TRC, paper not read)
 - E. H. Kisi and M. M. Elcombe, Acta Cryst. C45 (1989) 1867,
   https://doi.org/10.1107/S0108270189004269 (not read)
 - J. Albertsson, S. C. Abrahams and A. Kvick, Acta Cryst. B45 (1989) 34,

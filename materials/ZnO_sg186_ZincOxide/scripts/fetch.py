@@ -24,8 +24,9 @@
 
 
 # Fetches the input files: the data file as it was, CIF files of the
-# structures compared, and the phonons of phonondb and of the Materials
-# Project.
+# structures compared, the phonons of phonondb and of the Materials Project,
+# and the heat capacities and entropies measured by Ma et al. (2013) from the
+# ThermoML archive of NIST TRC.
 
 from ncdataprep import fetch
 
@@ -42,6 +43,15 @@ def main():
     fetch.mp_cif( p, 2133, note = 'DFT' )
     fetch.phonondb( p, 2133, 'b6e707f8-ae4c-4315-a365-12c1de2a7a9e' )
     fetch.mp_phonon_dos( p, 2133, note = 'total phonon DOS' )
+    fetch.thermoml( p, '10.1016/j.jct.2013.01.004', 'ma2013_thermoml.json',
+                    'Ma et al., J. Chem. Thermodyn. 60 (2013) 191, bulk'
+                    ' ZnO (commercial, 99.99% stated by the supplier, oven'
+                    ' dried), relaxation calorimetry (PPMS): data set 1 the'
+                    ' measured Cp (59 points, 1.906 to 302.585 K), 2 to 4'
+                    ' the smoothed Cp, enthalpy and entropy (1 to 300 K),'
+                    ' per mol of ZnO, with expanded uncertainties (95%)'
+                    ' evaluated by NIST TRC. Data sets 5 and 6 (the solid'
+                    ' solution with 17.6% CoO) are not used.' )
     p.write()
 
 if __name__ == '__main__':
