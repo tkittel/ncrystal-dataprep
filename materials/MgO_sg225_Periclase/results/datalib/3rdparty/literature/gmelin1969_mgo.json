@@ -1,0 +1,19 @@
+{
+ "id": "gmelin1969_mgo",
+ "reference": {
+  "authors": ["E.Gmelin"],
+  "title": "Thermal properties of alcaline-earth-oxides. I. Specific heat measurements",
+  "publication": "Zeitschrift fuer Naturforschung A 24 (1969) 1794-1800",
+  "year": 1969,
+  "doi": "10.1515/zna-1969-1120"
+ },
+ "origin": "Heat capacity Cp of sintered MgO powder (adiabatic calorimetry) from 4 to 320 K, per mol of MgO, smoothed values of the table printed on p. 1799 (with the caption of Table 5, the captions of Tables 4 and 5 being interchanged), uncertainty below 0.8%. Left out: 150 K (printed 1820 for 18200), 180 and 210 K (steps that break the smooth curve), and the second of the two rows of 6 K.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [4.0, 6.0, 7.0, 8.0, 9.0, 10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 160.0, 170.0, 190.0, 200.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 280.0, 290.0, 300.0, 310.0, 320.0],
+   "cp_J_per_K_mol": [0.0002936, 0.0009953, 0.001592, 0.002415, 0.003421, 0.00475, 0.01595, 0.03822, 0.07665, 0.1372, 0.3684, 0.8292, 1.612, 2.809, 4.398, 6.327, 8.281, 10.2, 12.3, 14.29, 16.3, 20.51, 21.87, 25.23, 26.75, 29.4, 30.65, 31.75, 32.81, 33.88, 34.76, 35.66, 36.55, 37.39, 38.1, 38.77]
+  }
+ ]
+}

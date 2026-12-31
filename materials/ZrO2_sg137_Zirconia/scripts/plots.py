@@ -33,6 +33,7 @@
 # ncrystal-datalib: validation plots, the data behind them and the candidate
 # data files.
 
+import csv
 import functools
 import json
 
@@ -74,9 +75,7 @@ def read_csv( name ):
     # Rows of a CSV file of input/ (comment lines skipped) as dicts.
     lines = [ ln for ln in ( matutils.subdir( 'input' ) / name ).read_text()
               .splitlines() if ln and not ln.startswith( '#' ) ]
-    keys = lines[0].split( ',' )
-    return [ dict( zip( keys, ln.split( ',' ), strict = True ) )
-             for ln in lines[1:] ]
+    return list( csv.DictReader( lines ) )
 
 def num( v ):
     return float( v ) if v.strip() else None
@@ -120,6 +119,71 @@ def measured_b( el ):
     return ( ( 298.0, *d ), *( ( r['T_K'], r[f'{el}_B'],
                                   r.get( f'{el}_B_err' ) )
                                 for r in igawa2001() ) )
+
+T_BOYSEN_MIN = 1190 # lowest temperature used of Boysen et al. 1991 (see boysen)
+
+def boysen():
+    # Tetragonal ZrO2 of Boysen et al. 1991 (neutron powder diffraction on
+    # cooling, deposited supplement): {el: [(T, U, U_err, B, B_err)]}, U the
+    # displacements (Aa^2) along a, b and c of the primitive cell (a = A /
+    # sqrt(2), the cell of the data file, the same axes for O at
+    # (0,1/2,0.203)) from the beta_ij, B the isotropic temperature factor
+    # (Aa^2). Not below 1190 K: at 1150 and 1100 K the tetragonal phase is
+    # the minority, with large uncertainties and a negative B22 of O.
+    lat = { r['T'] : ( float( r['a'] ) / np.sqrt( 2 ), float( r['c'] ) )
+            for r in read_csv( 'boysen1991_lattice_tetragonal.csv' ) }
+    b = { ( r['site'], r['T'] ) : ( float( r['B'] ), float( r['B_sd'] ) )
+          for r in read_csv( 'boysen1991_positions_tetragonal.csv' ) }
+    res = { el : [] for el in elements }
+    for r in read_csv( 'boysen1991_tempfactors_tetragonal.csv' ):
+        if int( r['T'] ) < T_BOYSEN_MIN:
+            continue
+        a, c = lat[r['T']]
+        L2 = np.array( [ a * a, a * a, c * c ] ) / ( 2 * np.pi**2 )
+        U = L2 * [ float( r[f'B{i}{i}'] ) for i in ( 1, 2, 3 ) ]
+        E = L2 * [ float( r[f'B{i}{i}_sd'] ) for i in ( 1, 2, 3 ) ]
+        res[r['site']].append( ( float( r['T'] ), U, E,
+                                 *b[( r['site'], r['T'] )] ) )
+    return { el : sorted( v, key = lambda x : x[0] ) for el, v in res.items() }
+
+@functools.cache
+def zr_uij_effect():
+    # Largest change of the coherent elastic cross section at 293.15 K below
+    # 6 Aa when the proposed file gets a uij of Zr of the mean shape of
+    # Boysen et al. 1991 (U33/U11), and that ratio.
+    k = float( np.mean( [ r[1][2] / r[1][0] for r in boysen()['Zr'] ] ) )
+    text = out( fn ).read_text().replace(
+        '\n  Zr 0 0 0\n', f'\n  Zr 0 0 0 uij 1 1 {k:.3f} 0 0 0\n' )
+    assert 'Zr 0 0 0 uij' in text
+    NC.registerInMemoryFileData( 'zr_uij.ncmat', text )
+    wl = np.linspace( 0.3, 6.0, 1141 )
+    x0, x1 = ( NC.load( f'{f};temp=293.15K;comp=coh_elas' ).scatter.xsect(
+        wl = wl ) for f in ( out( fn ), 'zr_uij.ncmat' ) )
+    sel = x0 > 0
+    return float( np.abs( x1[sel] / x0[sel] - 1 ).max() ), k
+
+def frey_ratios():
+    # U33/U11 of Zr and U11 : U22 : U33 of O of the tetragonal phase in
+    # Frey et al. 1990 (neutron powder diffraction on heating, deposited
+    # supplement), from 1545 K, with the cell of the nearest temperature of
+    # its lattice table (the labels of its tables differ): {el: [(T, ratios)]}.
+    lat = [ ( float( r['T_K'] ), float( r['a'] ) / np.sqrt( 2 ),
+              float( r['c'] ) )
+            for r in read_csv( 'frey1990_lattice_tetragonal.csv' ) ]
+    def cell( t ):
+        return min( lat, key = lambda x : abs( x[0] - t ) )[1:]
+    res = { 'Zr' : [], 'O' : [] }
+    for el, tk in ( ( 'O', 'T_label_K' ), ( 'Zr', 'T_K' ) ):
+        for r in read_csv( f'frey1990_tempfactors_tetragonal_{el}.csv' ):
+            t = float( r[tk] )
+            if t < 1545:
+                continue
+            a, c = cell( t )
+            U = [ float( r['b11'] ) * a * a, float( r['b22'] ) * a * a,
+                  float( r['b33'] ) * c * c ]
+            res[el].append( ( t, [ x / U[1 if el == 'O' else 0]
+                                   for x in U ] ) )
+    return res
 
 def cif_b( name ):
     # B (or 8 pi^2 Uiso) of the sites of a CIF file of input/, by element.
@@ -317,6 +381,14 @@ def plot_axes( plt ):
         axs[1].plot( tb[:, 0], tb[:, 1] / s, mk, mfc = 'none', ms = 5,
                      label = compare.measured( 'B/(8 pi^2) of O, Igawa et'
                                                ' al. 1993 and 2001' ) )
+    rows = boysen()['O']
+    for i, ( k, j ) in enumerate( ( ( 'O[001]', 2 ), ( 'O[010]', 1 ),
+                                    ( 'O[100]', 0 ) ) ):
+        axs[1].errorbar( [ r[0] for r in rows ], [ r[1][j] for r in rows ],
+                         [ r[2][j] for r in rows ], fmt = 's',
+                         color = f'C{i}', mfc = 'none', ms = 4,
+                         label = compare.measured( f'{k}, Boysen et al.'
+                                                   ' 1991' ) )
     axs[0].set_xlabel( 'Energy [meV]' )
     axs[0].set_ylabel( 'VDOS of O along the axis [1/meV]' )
     axs[0].set_xlim( 0, 95 )
@@ -324,13 +396,13 @@ def plot_axes( plt ):
     axs[0].legend( frameon = False, fontsize = 6 )
     axs[1].set_xlabel( 'Temperature [K]' )
     axs[1].set_ylabel( 'msd of O along the axis [Aa^2]' )
-    axs[1].set_xlim( 0, 1500 )
+    axs[1].set_xlim( 0, 2000 )
     axs[1].set_ylim( 0, None )
-    axs[1].legend( frameon = False, fontsize = 6 )
+    axs[1].legend( frameon = False, fontsize = 6, ncols = 2 )
     plots.save( fig, 'uij.svg' )
 
 def plot_msd( plt ):
-    T = np.linspace( 10, 1500, 75 )
+    T = np.linspace( 10, 2000, 100 )
     vf = vdos_files()
     msd = [ [ msd_at( f, t ) for t in T ] for _, f in vf ]
     others = { 'COD 2300612 (Lutterotti and Scardi 1990, X-ray, 9 nm)' :
@@ -355,13 +427,18 @@ def plot_msd( plt ):
             e = [ ( x[2] or 0.0 ) / s for x in sel ]
             ax.errorbar( t, b, e, fmt = mk, color = 'k', ms = 4,
                          label = compare.measured( src ) if first else None )
+        rows = boysen()[el]
+        ax.errorbar( [ r[0] for r in rows ], [ r[3] / s for r in rows ],
+                     [ r[4] / s for r in rows ], fmt = 's', color = 'k',
+                     mfc = 'none', ms = 4, label = compare.measured(
+                         'Boysen et al. 1991 (neutron)' ) if first else None )
         for lbl, ( t, b, mk ) in others.items():
             ax.plot( [ t ], [ b[el] / s ], mk, color = '0.4', mfc = 'none',
                      ms = 4, label = compare.measured( lbl ) if first
                      else None )
         ax.set_title( el, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
-        ax.set_xlim( 0, 1500 )
+        ax.set_xlim( 0, 2000 )
         ax.set_ylim( 0, None )
     axs[0].set_ylabel( 'msd [Aa^2]' )
     fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
@@ -589,6 +666,28 @@ def summary():
         print( f'measured B of {el}: ' + ', '.join(
             f'{t:g}K {b:.3f} (msd {b / ( 8 * np.pi**2 ):.5f})'
             for t, b, _ in measured_b( el ) ) )
+    f0 = out( fn )
+    for el, rows in boysen().items():
+        for t, U, E, b, _ in rows:
+            m = msd_at( f0, t )[el]
+            ue = ' '.join( f'{u:.4f}({e:.4f})'
+                           for u, e in zip( U, E, strict = True ) )
+            print( f'Boysen et al. 1991, {el} at {t:g} K: U11, U22, U33'
+                   f' {ue}, Ueq {U.mean():.5f} (B/(8 pi^2)'
+                   f' {b / ( 8 * np.pi**2 ):.5f}),'
+                   f' {fn} {m:.5f} ({100 * ( U.mean() / m - 1 ):+.0f}%),'
+                   f' U11 : U22 : U33 = {U[0] / U[1]:.2f} : 1 :'
+                   f' {U[2] / U[1]:.2f}, U33/U11 {U[2] / U[0]:.3f},'
+                   f' anisotropy {matutils.anisotropy( U ):.3f}' )
+    for el, rows in frey_ratios().items():
+        print( f'Frey et al. 1990, {el} ratios: ' + ', '.join(
+            f'{t:g} K {":".join( f"{x:.2f}" for x in r )}' for t, r in rows ) )
+    print( 'largest change of the coherent elastic cross section with a uij'
+           ' of Zr (U33/U11 = {1:.3f}): {0:.4f}'.format( *zr_uij_effect() ) )
+    for k in calcs:
+        pm = ph_results()[k]['principal_msd']['1473']['axes']
+        print( f'phonopy {k} at 1473 K: ' + ', '.join(
+            f'{a} {v:.5f}' for d in pm.values() for a, v in d.items() ) )
     print( 'B of COD 2300612:', cif_b( 'cod_2300612.cif' ),
            'COD 9015117:', cif_b( 'cod_9015117.cif' ) )
     for k in calcs:
@@ -651,6 +750,11 @@ refs = {
                             ' Rietveld method', 'Journal of Applied'
                             ' Crystallography 23 (1990) 246-252', 1990,
                             '10.1107/S0021889890002382' ),
+    'boysen1991' : ref( [ 'H.Boysen', 'F.Frey', 'T.Vogt' ], 'Neutron powder'
+                        ' investigation of the tetragonal to monoclinic phase'
+                        ' transformation in undoped zirconia', 'Acta'
+                        ' Crystallographica B47 (1991) 881-886', 1991,
+                        '10.1107/S010876819100856X' ),
     'kuwabara2005' : ref( [ 'A.Kuwabara', 'T.Tohei', 'T.Yamamoto',
                             'I.Tanaka' ], 'Ab initio lattice dynamics and'
                           ' phase transformations of ZrO2', 'Physical Review'
@@ -709,6 +813,36 @@ def export_data():
             ' Database entry 2300612 (the structure of the data file).',
             'debye_waller_b', [ { 'temperatures_K' : [ 293.0 ], 'b_AA2' : [
                 cif_b( 'cod_2300612.cif' )[el] ] } ] )
+    boy = boysen()
+    boy_origin = (
+        ' in undoped ZrO2 (stable tetragonal above about 1440 K, metastable'
+        ' below on cooling), from Rietveld refinement of high-resolution'
+        ' neutron powder diffraction (D2B, ILL) with anisotropic temperature'
+        f' factors on cooling from {boy["O"][0][0]:g} to'
+        f' {boy["O"][-1][0]:g} K (deposited supplement SUP 54414, pp. 3 and'
+        ' 5). Below 1190 K the tetragonal phase is the minority (left out).' )
+    for el in elements:
+        rows = boy[el]
+        compare.export_literature(
+            f'boysen1991_zro2_{el.lower()}', refs['boysen1991'],
+            f'Isotropic temperature factor B of {el}' + boy_origin
+            + ' The refinement gives O/Zr = 1.06 at all temperatures.',
+            'debye_waller_b', [ {
+                'temperatures_K' : [ r[0] for r in rows ],
+                'b_AA2' : [ r[3] for r in rows ],
+                'b_err_AA2' : [ r[4] for r in rows ] } ] )
+    rows = boy['O']
+    compare.export_literature(
+        'boysen1991_zro2_o_uij', refs['boysen1991'], 'Anisotropic'
+        ' displacements of O at (0,1/2,z) (in the setting of the data file)'
+        + boy_origin + ' Converted as U_ii = beta_ii a_i^2 / (2 pi^2) with'
+        ' the primitive cell (a = A/sqrt(2) of the printed C-centred cell),'
+        ' which reproduces the printed isotropic B.', 'uij',
+        [ { 'site' : 'O', 'component' : f'U{i + 1}{i + 1}',
+            'temperatures_K' : [ r[0] for r in rows ],
+            'uij_AA2' : [ round( float( r[1][i] ), 5 ) for r in rows ],
+            'uij_err_AA2' : [ round( float( r[2][i] ), 5 ) for r in rows ] }
+          for i in range( 3 ) ] )
     iu, ie = igawa1993_uij()['O'], igawa1993_uij( err = True )['O']
     compare.export_literature(
         'igawa1993_zro2_o_uij', refs['igawa1993'], 'Anisotropic'
@@ -810,6 +944,12 @@ def validation():
     mp_dev = max( abs( ua['mp'][k] / ua['phonondb'][k] - 1 ) for k in ua['mp'] )
     bonds = compare.neighbours( NC.createInfo( str( f0 ) ), 'O', 'Zr', 4 )[0]
     iu, ie = igawa1993_uij(), igawa1993_uij( err = True )
+    bo = boysen()['O']
+    bo_r = [ f'{r[1][0] / r[1][1]:.2f} : 1 : {r[1][2] / r[1][1]:.2f}'
+             for r in bo ]
+    bo_a = [ matutils.anisotropy( r[1] ) for r in bo ]
+    bz = [ r[1][2] / r[1][0] for r in boysen()['Zr'] ]
+    zr_eff = zr_uij_effect()[0]
     def ue( el, k ):
         return f'{iu[el][k]:.4f}({round( 1e4 * ie[el][k] ):.0f})'
     uij_comment = (
@@ -831,7 +971,16 @@ def validation():
         f' {ue( "O", "U33" )} Aa^2) and for Zr (U11 = {ue( "Zr", "U11" )},'
         f' U33 = {ue( "Zr", "U33" )} Aa^2), and give O a U13 of'
         f' {ue( "O", "U13" )} Aa^2, which the symmetry of its site does'
-        ' not allow.' )
+        ' not allow. Neutron powder diffraction of undoped ZrO2 from'
+        f' {bo[0][0]:g} to {bo[-1][0]:g} K (Boysen et al. 1991) gives the'
+        ' calculated order of the axes for O, largest along a and smallest'
+        f' along b, U11 : U22 : U33 = {bo_r[0]} at {bo[0][0]:g} K to'
+        f' {bo_r[-1]} at {bo[-1][0]:g} K (anisotropy'
+        f' {min( bo_a ):.2f} to {max( bo_a ):.2f}, phonondb'
+        f' {u[0] / u[1]:.2f} : 1 : {u[2] / u[1]:.2f} at 293 K), and Zr'
+        f' elongated along c, U33/U11 = {min( bz ):.2f} to'
+        f' {max( bz ):.2f}. A uij of Zr with that shape changes the coherent'
+        f' elastic cross section at 293 K by at most {pct( zr_eff )}.' )
     def reason_vdos( name, k ):
         c = phonondb_cell() if name == 'phonondb' else mp_cell()
         what = ( 'the PBEsol phonon calculation of phonondb (mp-2574) in its'
@@ -868,6 +1017,8 @@ def validation():
                           mb[el][1:] )
         r = [ b / s8 / msd_at( f0, t )[el] - 1 for t, b, _ in mb[el][1:] ]
         lut = cif_b( 'cod_2300612.cif' )[el]
+        bo_el = boysen()[el]
+        rb = [ x[3] / s8 / msd_at( f0, x[0] )[el] - 1 for x in bo_el ]
         return (
             f'Temperature factors B = 8 pi^2 msd of {el} in undoped'
             ' tetragonal ZrO2 from neutron powder diffraction: Igawa et al.'
@@ -880,7 +1031,13 @@ def validation():
             ' crystallites small enough (about 16 nm at room temperature)'
             ' to stay tetragonal below the transition, and refined'
             ' temperature factors of such samples also take up static'
-            f' disorder. On request: B = {lut:.2f} Aa^2 of the X-ray'
+            f' disorder. Boysen et al. 1991 (coarse powder, on cooling from'
+            f' {bo_el[-1][0]:g} K) give B = {bo_el[0][3]:.2f} Aa^2 at'
+            f' {bo_el[0][0]:g} K to {bo_el[-1][3]:.2f} Aa^2 at'
+            f' {bo_el[-1][0]:g} K, {100 * min( rb ):+.0f}% to'
+            f' {100 * max( rb ):+.0f}% from the msd of {fn}, close to Igawa'
+            f' and Ishii where they overlap. On request: B = {lut:.2f} Aa^2'
+            ' of the X-ray'
             ' refinement of Lutterotti and Scardi 1990 behind the structure'
             f' of {fn}.' )
     lo = { k : lo_modes( k ) for k in calcs }
@@ -949,10 +1106,14 @@ title = "displacements of {el}"
 cfg = [""]
 comment = {q( msd_comment( el ) )}
 xmin = 5
-xmax = 1500
+xmax = 2000
 
 [[plot.data]]
 literature = "igawa1993_zro2_{el.lower()}"
+element = "{el}"
+
+[[plot.data]]
+literature = "boysen1991_zro2_{el.lower()}"
 element = "{el}"
 
 [[plot.data]]
@@ -970,10 +1131,13 @@ title = "anisotropic displacements of O"
 cfg = [""]
 comment = {q( uij_comment )}
 xmin = 5
-xmax = 1500
+xmax = 2000
 
 [[plot.data]]
 literature = "igawa1993_zro2_o_uij"
+
+[[plot.data]]
+literature = "boysen1991_zro2_o_uij"
 
 [[plot]]
 kind = "dispersion"

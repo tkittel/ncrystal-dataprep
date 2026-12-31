@@ -177,6 +177,45 @@ def barron_cv():
                                        - float( x['CpCv'] or 0 ) )
              for x in rows( 'barron1959_table2.csv' ) }
 
+def gmelin():
+    # T (K) and Cp (J/(K mol MgO)) of the heat capacity table of Gmelin 1969
+    # (smoothed, sintered powder), flagged rows left out.
+    r = [ x for x in rows( 'gmelin1969_cp.csv' ) if not x['flag'] ]
+    return ( np.array( [ float( x['T_K'] ) for x in r ] ),
+             1e-3 * np.array( [ float( x['Cp_mJ_per_K_mol'] ) for x in r ] ) )
+
+def gmelin_numbers():
+    # Cv of the candidates against Gmelin's Cp, his Cp against Barron et al.
+    # (Table 2, Cp), and the entropy at 273.15 K.
+    Tg, cpg = gmelin()
+    cpb = { float( x['T'] ) : CAL * float( x['Cp'].strip( '()' ) )
+            for x in rows( 'barron1959_table2.csv' ) }
+    common = [ t for t in Tg if t in cpb and t >= 10 ]
+    print( 'Cp(Gmelin)/Cp(Barron et al., Table 2)-1: ' + ', '.join(
+        f'{t:g}K {cpg[Tg == t][0] / cpb[t] - 1:+.1%}' for t in common ) )
+    sel = [ 4, 10, 20, 30, 50, 70, 90, 100, 200, 270, 300, 320 ]
+    txt = { r['quantity'] : float( r['value'] )
+            for r in rows( 'gmelin1969_text.csv' ) }
+    # Entropy of the Cp table (T^3 law below 4 K, Cp/T interpolated
+    # linearly), at 273.15 K, where Gmelin prints 27.2 J/(K mol), and
+    # 298.15 K.
+    x = np.linspace( Tg[0], 298.15, 30000 )
+    y = np.interp( x, Tg, cpg / Tg )
+    sg = { t : cpg[0] / 3 + np.trapezoid( y[x <= t], x[x <= t] )
+           for t in ( 273.15, 298.15 ) }
+    print( f'entropy of the Cp of Gmelin: {sg[273.15]:.2f} at 273.15K,'
+           f' {sg[298.15]:.2f} J/(K mol) at 298.15K (printed'
+           f' {txt["S_273.15K"]:g} for 273.15K)' )
+    out = {}
+    for lbl, f in dyn():
+        d = 2 * compare.cv_file( f, Tg ) / cpg - 1
+        out[lbl] = dict( zip( Tg, d, strict = True ) )
+        s298 = 2 * compare.entropy_file( f, [ 298.15 ] )[0]
+        print( f'{lbl}: Cv/Cp(Gmelin)-1 ' + ', '.join(
+            f'{t:g}K {out[lbl][t]:+.1%}' for t in sel ) + f'; S(298.15K)'
+            f' {s298:.2f} J/(K mol)' )
+    return out
+
 def barron_ratio( f, t ):
     # Harmonic Cv of data file f over Cv of Table 2 of Barron et al. - 1.
     return 2 * compare.cv_file( f, [ t ] )[0] / barron_cv()[t] - 1
@@ -211,6 +250,9 @@ def plot_heatcapacity():
             + f'; Debye temperature at 2K {theta:.0f}K' )
     axs[0].plot( Tb, cpb, 'ks', ms = 2.5, mfc = 'none',
                  label = compare.measured( 'Cp, Barron et al. 1959' ) )
+    Tg, cpg = gmelin()
+    axs[0].plot( Tg, cpg / 2, 'k^', ms = 3, mfc = 'none',
+                 label = compare.measured( 'Cp, Gmelin 1969 (smoothed)' ) )
     axs[0].plot( T, cp, 'ko', ms = 3, label = compare.measured(
         'Cp, NIST-JANAF Mg-008 (evaluation of calorimetry)' ) )
     axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
@@ -727,6 +769,24 @@ BARRON = ref( [ 'T.H.K.Barron', 'W.T.Berg', 'J.A.Morrison' ], 'On the heat'
               ' Royal Society of London A 250 (1959) 70-83', 1959,
               '10.1098/rspa.1959.0051' )
 
+GMELIN = ref( [ 'E.Gmelin' ], 'Thermal properties of alcaline-earth-oxides.'
+              ' I. Specific heat measurements', 'Zeitschrift fuer'
+              ' Naturforschung A 24 (1969) 1794-1800', 1969,
+              '10.1515/zna-1969-1120' )
+
+def export_gmelin():
+    T, cp = gmelin()
+    compare.export_literature(
+        'gmelin1969_mgo', GMELIN, 'Heat capacity Cp of sintered MgO powder'
+        ' (adiabatic calorimetry) from 4 to 320 K, per mol of MgO, smoothed'
+        ' values of the table printed on p. 1799 (with the caption of Table'
+        ' 5, the captions of Tables 4 and 5 being interchanged), uncertainty'
+        ' below 0.8%. Left out: 150 K (printed 1820 for 18200), 180 and'
+        ' 210 K (steps that break the smooth curve), and the second of the'
+        ' two rows of 6 K.', 'heat_capacity',
+        [ { 'temperatures_K' : T.tolist(), 'cp_J_per_K_mol' : [
+            float( f'{x:.5g}' ) for x in cp ] } ] )
+
 def export_barron():
     T, cp = barron()
     compare.export_literature(
@@ -745,6 +805,7 @@ def datalib():
     compare.export_datafile( fn_pdb )
     export_janaf()
     export_barron()
+    export_gmelin()
     export_msd()
     export_butt()
     export_cod_msd()
@@ -783,6 +844,10 @@ def numbers():
              'cv': { k : ( cvr( k, 100 ), cvr( k, 298.15 ) ) for k in f },
              'cvb' : { k : tuple( barron_ratio( f[k], t )
                                   for t in ( 20.0, 50.0, 100.0 ) )
+                       for k in f },
+             'cvg' : { k : tuple( 2 * compare.cv_file( f[k], [ t ] )[0]
+                                  / gmelin()[1][gmelin()[0] == t][0] - 1
+                                  for t in ( 4.0, 10.0, 90.0, 100.0 ) )
                        for k in f },
              'theta' : 2 * ( 12 * np.pi**4 / 5 * 8.314462618 / compare.cv_file(
                  f['new'], [ 2.0 ] )[0] )**( 1 / 3 ),
@@ -893,12 +958,22 @@ derive at 0K, so Cv is 4% high below 30K. The Materials Project gives \
 {b['pdb'][2]:+.1%}. They have shear waves \
 {100 * abs( n['c44']['mp'] ):.1f}% and \
 {100 * abs( n['c44']['phonondb'] ):.1f}% slower than those of the measured \
-elastic constants (see the phonon dispersion)."
+elastic constants (see the phonon dispersion). The smoothed Cp of sintered \
+powder of Gmelin 1969 extends the measurements down to 4K: {fn} is \
+{n['cvg']['new'][0]:+.1%} and {n['cvg']['new'][1]:+.1%} from it at 4 and 10K. \
+From 80 to 100K Gmelin's table is 5 to 7% above Barron et al. (his text says \
+at most 3%), so all curves dip by about 5% against it there ({fn} \
+{n['cvg']['new'][2]:+.1%} at 90K)."
 xmin = 5
 xmax = 320
 
 [[plot.data]]
 literature = "barron1959_mgo"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "gmelin1969_mgo"
 divide_by = 2
 gamma = [0, 0]
 
@@ -1100,6 +1175,7 @@ def main():
     structures()
     plot_vdos()
     plot_heatcapacity()
+    gmelin_numbers()
     shell_table()
     plot_thermo()
     plot_msd()

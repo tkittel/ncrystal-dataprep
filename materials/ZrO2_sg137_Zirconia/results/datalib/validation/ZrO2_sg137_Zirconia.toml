@@ -1,7 +1,7 @@
 summary = """
-Undoped tetragonal zirconia, with the structure of Lutterotti and Scardi 1990 (X-ray, crystallites of about 9 nm, tetragonal at room temperature) and phonon spectra from the PBEsol calculation of phonondb (mp-2574). The displacements of O are anisotropic, from the same calculation (U11, U22, U33 = 0.0086, 0.0043, 0.0053 Aa^2 at 293 K), those of Zr isotropic. The six Raman frequencies of the calculation are 1.6 to 7.4% from those of Merle et al. 2002, its lowest infrared mode 28% below the measured 164 cm-1.
+Undoped tetragonal zirconia, with the structure of Lutterotti and Scardi 1990 (X-ray, crystallites of about 9 nm, tetragonal at room temperature) and phonon spectra from the PBEsol calculation of phonondb (mp-2574). The displacements of O are anisotropic, from the same calculation (U11, U22, U33 = 0.0086, 0.0043, 0.0053 Aa^2 at 293 K), with the order of axes measured by neutron diffraction from 1190 to 1900 K (Boysen et al. 1991). Zr is isotropic (measured U33/U11 = 1.25 changes Bragg intensities by at most 0.23%). Raman frequencies agree within 1.6 to 7.4%.
 
-Above the transition at 1478 K the entropy of NIST-JANAF implies phonon energies 2.2% lower, as expected from thermal expansion. Neutron temperature factors of nanocrystalline powder are 15% above (Zr) and 11% below (O) the msd at room temperature (Igawa et al. 1993), and 30 to 60% above for O at 773 to 1473 K (Igawa and Ishii 2001), where static disorder adds to them. phonondb and the Materials Project (both with LO-TO splitting) give msd within 4% and entropies within 0.3%.
+Above the transition at 1478 K the entropy of NIST-JANAF implies phonon energies 2.2% lower, as expected from thermal expansion. Measured temperature factors exceed the msd by 11 to 18% (Zr) and 45 to 55% (O) at 1190 to 1900 K, where static disorder adds to them, and differ by +15% (Zr) and -11% (O) at room temperature (Igawa et al. 1993, nanocrystals).
 """
 summary_ncrystal = "4.4.7"
 
@@ -38,12 +38,16 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Zr"
 cfg = [""]
-comment = "Temperature factors B = 8 pi^2 msd of Zr in undoped tetragonal ZrO2 from neutron powder diffraction: Igawa et al. 1993 at room temperature, B = 0.40 Aa^2 (msd 0.0051 Aa^2, against 0.0044 Aa^2 at 298 K from ZrO2_sg137_Zirconia.ncmat, -13%), and Igawa and Ishii 2001, 0.99 Aa^2 at 773 K, 1.03 Aa^2 at 973 K, 1.68 Aa^2 at 1273 K, 1.95 Aa^2 at 1473 K, which differ from the msd of ZrO2_sg137_Zirconia.ncmat by -6% to +18%. Both samples were made by the alkoxide method, which gives crystallites small enough (about 16 nm at room temperature) to stay tetragonal below the transition, and refined temperature factors of such samples also take up static disorder. On request: B = 0.18 Aa^2 of the X-ray refinement of Lutterotti and Scardi 1990 behind the structure of ZrO2_sg137_Zirconia.ncmat."
+comment = "Temperature factors B = 8 pi^2 msd of Zr in undoped tetragonal ZrO2 from neutron powder diffraction: Igawa et al. 1993 at room temperature, B = 0.40 Aa^2 (msd 0.0051 Aa^2, against 0.0044 Aa^2 at 298 K from ZrO2_sg137_Zirconia.ncmat, -13%), and Igawa and Ishii 2001, 0.99 Aa^2 at 773 K, 1.03 Aa^2 at 973 K, 1.68 Aa^2 at 1273 K, 1.95 Aa^2 at 1473 K, which differ from the msd of ZrO2_sg137_Zirconia.ncmat by -6% to +18%. Both samples were made by the alkoxide method, which gives crystallites small enough (about 16 nm at room temperature) to stay tetragonal below the transition, and refined temperature factors of such samples also take up static disorder. Boysen et al. 1991 (coarse powder, on cooling from 1900 K) give B = 1.48 Aa^2 at 1190 K to 2.43 Aa^2 at 1900 K, +11% to +18% from the msd of ZrO2_sg137_Zirconia.ncmat, close to Igawa and Ishii where they overlap. On request: B = 0.18 Aa^2 of the X-ray refinement of Lutterotti and Scardi 1990 behind the structure of ZrO2_sg137_Zirconia.ncmat."
 xmin = 5
-xmax = 1500
+xmax = 2000
 
 [[plot.data]]
 literature = "igawa1993_zro2_zr"
+element = "Zr"
+
+[[plot.data]]
+literature = "boysen1991_zro2_zr"
 element = "Zr"
 
 [[plot.data]]
@@ -59,12 +63,16 @@ extra = true
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Temperature factors B = 8 pi^2 msd of O in undoped tetragonal ZrO2 from neutron powder diffraction: Igawa et al. 1993 at room temperature, B = 0.44 Aa^2 (msd 0.0056 Aa^2, against 0.0063 Aa^2 at 298 K from ZrO2_sg137_Zirconia.ncmat, +12%), and Igawa and Ishii 2001, 1.84 Aa^2 at 773 K, 2.15 Aa^2 at 973 K, 2.42 Aa^2 at 1273 K, 3.09 Aa^2 at 1473 K, which differ from the msd of ZrO2_sg137_Zirconia.ncmat by +30% to +60%. Both samples were made by the alkoxide method, which gives crystallites small enough (about 16 nm at room temperature) to stay tetragonal below the transition, and refined temperature factors of such samples also take up static disorder. On request: B = 0.86 Aa^2 of the X-ray refinement of Lutterotti and Scardi 1990 behind the structure of ZrO2_sg137_Zirconia.ncmat."
+comment = "Temperature factors B = 8 pi^2 msd of O in undoped tetragonal ZrO2 from neutron powder diffraction: Igawa et al. 1993 at room temperature, B = 0.44 Aa^2 (msd 0.0056 Aa^2, against 0.0063 Aa^2 at 298 K from ZrO2_sg137_Zirconia.ncmat, +12%), and Igawa and Ishii 2001, 1.84 Aa^2 at 773 K, 2.15 Aa^2 at 973 K, 2.42 Aa^2 at 1273 K, 3.09 Aa^2 at 1473 K, which differ from the msd of ZrO2_sg137_Zirconia.ncmat by +30% to +60%. Both samples were made by the alkoxide method, which gives crystallites small enough (about 16 nm at room temperature) to stay tetragonal below the transition, and refined temperature factors of such samples also take up static disorder. Boysen et al. 1991 (coarse powder, on cooling from 1900 K) give B = 2.71 Aa^2 at 1190 K to 4.08 Aa^2 at 1900 K, +45% to +55% from the msd of ZrO2_sg137_Zirconia.ncmat, close to Igawa and Ishii where they overlap. On request: B = 0.86 Aa^2 of the X-ray refinement of Lutterotti and Scardi 1990 behind the structure of ZrO2_sg137_Zirconia.ncmat."
 xmin = 5
-xmax = 1500
+xmax = 2000
 
 [[plot.data]]
 literature = "igawa1993_zro2_o"
+element = "O"
+
+[[plot.data]]
+literature = "boysen1991_zro2_o"
 element = "O"
 
 [[plot.data]]
@@ -80,12 +88,15 @@ extra = true
 kind = "uij"
 title = "anisotropic displacements of O"
 cfg = [""]
-comment = "The shape of the anisotropic displacements of O in ZrO2_sg137_Zirconia.ncmat (on its site of symmetry mm2 at (0,1/2,0.203)) is that of the PBEsol phonon calculation of phonondb (mp-2574) at 293 K, U11 : U22 : U33 = 0.008605 : 0.004325 : 0.005288 Aa^2, largest along a, in the plane of the two longer Zr-O bonds (2.37 Aa), smallest along b, in the plane of the two shorter ones (2.08 Aa). NCrystal scales it to the msd of the phonon spectrum. The force constants of the Materials Project give principal displacements within 1.6% of these. Zr has no uij: its largest and smallest msd differ by 0.1% (phonondb) and 1.6% (Materials Project). The only measured anisotropic displacements found, from neutron powder diffraction of crystallites of about 16 nm at room temperature (Igawa et al. 1993), are largest along c for O (U11, U22, U33 = 0.0037(13), 0.0041(13), 0.0091(14) Aa^2) and for Zr (U11 = 0.0025(7), U33 = 0.0103(14) Aa^2), and give O a U13 of 0.0043(19) Aa^2, which the symmetry of its site does not allow."
+comment = "The shape of the anisotropic displacements of O in ZrO2_sg137_Zirconia.ncmat (on its site of symmetry mm2 at (0,1/2,0.203)) is that of the PBEsol phonon calculation of phonondb (mp-2574) at 293 K, U11 : U22 : U33 = 0.008605 : 0.004325 : 0.005288 Aa^2, largest along a, in the plane of the two longer Zr-O bonds (2.37 Aa), smallest along b, in the plane of the two shorter ones (2.08 Aa). NCrystal scales it to the msd of the phonon spectrum. The force constants of the Materials Project give principal displacements within 1.6% of these. Zr has no uij: its largest and smallest msd differ by 0.1% (phonondb) and 1.6% (Materials Project). The only measured anisotropic displacements found, from neutron powder diffraction of crystallites of about 16 nm at room temperature (Igawa et al. 1993), are largest along c for O (U11, U22, U33 = 0.0037(13), 0.0041(13), 0.0091(14) Aa^2) and for Zr (U11 = 0.0025(7), U33 = 0.0103(14) Aa^2), and give O a U13 of 0.0043(19) Aa^2, which the symmetry of its site does not allow. Neutron powder diffraction of undoped ZrO2 from 1190 to 1900 K (Boysen et al. 1991) gives the calculated order of the axes for O, largest along a and smallest along b, U11 : U22 : U33 = 1.72 : 1 : 1.14 at 1190 K to 2.65 : 1 : 1.41 at 1900 K (anisotropy 0.56 to 0.98, phonondb 1.99 : 1 : 1.22 at 293 K), and Zr elongated along c, U33/U11 = 1.20 to 1.28. A uij of Zr with that shape changes the coherent elastic cross section at 293 K by at most 0.2%."
 xmin = 5
-xmax = 1500
+xmax = 2000
 
 [[plot.data]]
 literature = "igawa1993_zro2_o_uij"
+
+[[plot.data]]
+literature = "boysen1991_zro2_o_uij"
 
 [[plot]]
 kind = "dispersion"

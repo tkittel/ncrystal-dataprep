@@ -114,6 +114,24 @@
   (Table 3: a = 1.096e-6 cal/(K^4 mol)), and 949K from the elastic
   constants at 0K of Durand (1936), and Cp-Cv 0.077 cal/(K mol) (0.9%) at
   270K.
+- Heat capacity: E. Gmelin, Z. Naturforsch. A 24 (1969) 1794,
+  doi:10.1515/zna-1969-1120, adiabatic calorimetry on sintered powder
+  (1.3038 mol, impurities below 1000 ppm, Table 3) from 1.2 to 340K.
+  Smoothed Cp from 4 to 320K in the table printed on p. 1799 (called
+  Table 4 in the text, the captions of Tables 4 and 5 are interchanged on
+  the page), uncertainty of the smoothed curve below 0.8% (Table 2),
+  Debye temperature at 0K 945(1)K from 1.2 to 4.2K (p. 1797). In
+  `input/gmelin1969_cp.csv` and `input/gmelin1969_text.csv` (two
+  independent transcriptions, the MgO column checked against the page).
+  Left out: 150K (printed 1820, 18200 meant), 180 and 210K (steps of
+  1360, 2020, 1340 and of 330, 2320 in a smooth curve), the second of the
+  two rows of 6K, and 5K (no value printed). Two inconsistencies of the
+  paper: from 80 to 100K the table is 5 to 7% above the measured points of
+  Barron et al. (+6.1% at 100K against their Table 2), while the text (p.
+  1799) says Barron's values are lower by at most 3% near 100K. And the
+  entropy printed for 273.15K, 27.2(1) J/(K mol) (27.19 in the abstract),
+  is that of the table integrated to 298.15K (27.21, computed here), not
+  to 273.15K (24.05). The same holds for CaO (38.3).
 - Heat capacity and entropy: NIST-JANAF table Mg-008. Per its text, Cp
   below 270K is from Barron et al. The table gives Cp at 100, 200, 250
   and 298.15K below room temperature.
@@ -280,6 +298,27 @@ validation. Measured elastic constants (Table 4): C11 289.17, C12 87.96, C44
 154.61 GPa. Sound velocities with 3.585 g/cm3: [100] L 8.981, T 6.567,
 [110] L 9.784, T[1-10] 5.297, [111] L 10.037, T 5.752 km/s.
 
+Against the heat capacity of Gmelin 1969 (sintered powder, smoothed),
+Cv/Cp-1:
+
+| VDOS | 4K | 10K | 20K | 30K | 50K | 70K | 90K | 100K | 200K | 270K | 300K | 320K |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NCrystal 4.4.6 | +462% | +313% | +136% | +84% | +43% | +21% | +7.8% | +6.4% | +3.2% | +1.4% | +0.3% | -0.1% |
+| **shell D** | +4.3% | +1.4% | +3.8% | +4.3% | +3.3% | -0.2% | -4.7% | -3.8% | 0.0% | -0.5% | -1.4% | -1.6% |
+| Materials Project | -2.7% | -0.1% | +3.8% | +5.3% | +6.0% | +1.9% | -3.4% | -2.6% | +0.5% | -0.2% | -1.1% | -1.3% |
+| phonondb | +4.3% | +6.8% | +12.1% | +14.7% | +14.7% | +8.3% | +1.3% | +1.5% | +2.1% | +0.8% | -0.3% | -0.6% |
+
+Gmelin's Cp agrees with Barron et al. within 1% from 15 to 50K and from
+200 to 270K (+2.6% at 10K), and his Debye temperature at 0K, 945(1)K,
+with their 946(4)K. So below 10K, where Barron et al. did not measure,
+model D is 4% above the measured Cp as at 20 to 50K, as expected of room
+temperature phonons. From 80 to 100K Gmelin's table is 5 to 7% above
+Barron et al. (see Sources), and all candidates dip by about 5% against
+it there: these rows do not decide. The entropy of Gmelin's table at 298.15K,
+27.21 J/(K mol), against 26.924 of NIST-JANAF: model D 27.07, the
+Materials Project 27.24, phonondb 27.85, NCrystal 4.4.6 28.56. Gmelin
+does not change the choice.
+
 Total cross sections at 293K: the single crystal of Harvey and Smith lies
 between the polycrystal curves with and without Bragg scattering below 1
 eV (a crystal reflects neutrons at all wavelengths below 0.49 nm), so it
@@ -349,10 +388,9 @@ file), with the Materials Project and phonondb files as extra data files:
   (9% above) and gives the fit of Thiyagarajan et al. at 77K. Missing:
   any measurement below the Bragg cut-off, and at 77K. EXFOR 13761004
   left out (see Sources).
-- heat_capacity: Barron et al. 1959 (125 points, 9.8 to 270K) and
-  NIST-JANAF Mg-008 (100 to 1500K, from Barron et al. below 270K), plot
-  from 5 to 320K. Missing: measurements below 9.8K (Table 2 of Barron et
-  al. gives extrapolated values at 2.5 and 5K, not shown).
+- heat_capacity: Barron et al. 1959 (125 points, 9.8 to 270K), Gmelin
+  1969 (smoothed, 4 to 320K, flagged rows left out) and NIST-JANAF Mg-008
+  (100 to 1500K, from Barron et al. below 270K), plot from 5 to 320K.
 - entropy: NIST-JANAF Mg-008, 100 to 1500K.
 - msd of Mg and of O: Zuo et al. 1997 (B), Tsirelson et al. 1998 (X-ray
   and electron), Sasaki et al. 1979 (B), Boiocchi et al. 2001 and Merli
@@ -367,7 +405,7 @@ file), with the Materials Project and phonondb files as extra data files:
   held, see Sources), said so in the comment.
 
 README plots in `results/plots/`: `structures.svg`, `vdos.svg`,
-`heatcapacity.svg` (Cv from 5 to 320K against Barron et al. and
+`heatcapacity.svg` (Cv from 5 to 320K against Barron et al., Gmelin and
 NIST-JANAF, with Cv/Cp-1 at the measured points), `thermo.svg`,
 `msd.svg`, `xs.svg` (NCrystal 4.4.6 file against the proposed one, 293
 and 77K), `xs_exfor.svg`, `xs_cold.svg` (single crystal curves at 77K
@@ -416,6 +454,8 @@ is adopted, `produce.py` writes it to `results/`, and `changelog` and
   https://doi.org/10.1107/S0108767392006974
 - T. H. K. Barron, W. T. Berg, J. A. Morrison, Proc. R. Soc. A 250 (1959)
   70, https://doi.org/10.1098/rspa.1959.0051
+- E. Gmelin, Z. Naturforsch. A 24 (1969) 1794,
+  https://doi.org/10.1515/zna-1969-1120
 - W. F. Giauque, R. C. Archibald, J. Am. Chem. Soc. 59 (1937) 561,
   https://doi.org/10.1021/ja01282a039 (not held)
 - L. Koester, K. Knopf, W. Waschkowski, Z. Phys. A 292 (1979) 95

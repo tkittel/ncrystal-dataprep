@@ -11,14 +11,18 @@
   following `docs/ncmat_style.md`. The validation page is written for this
   file. Cross sections change little: coherent elastic by -0.3% to +1.7%
   below 6 Aa (rms 0.4%), total by at most 0.27%.
-- The two measurements of anisotropic displacements found do not support
-  the calculated shape: Igawa et al. 1993 (neutron, room temperature,
+- The measured anisotropic displacements of the stable tetragonal phase,
+  Boysen et al. 1991 (neutron powder, 1190 to 1900 K, deposited
+  supplement), support the calculated shape of O: largest along a,
+  smallest along b, U11 : U22 : U33 = 1.98 : 1 : 1.14 to 2.65 : 1 : 1.41
+  against 1.99 : 1 : 1.22 (phonondb, 293 K). Frey et al. 1990 (1545 to
+  1800 K) agree. Igawa et al. 1993 (neutron, room temperature,
   nanocrystalline) give O and Zr largest along c, with a U13 for O which
-  the site symmetry forbids. Frey, Boysen and Vogt 1990 (neutron, 1100 to
-  1800 K) give their anisotropic values only in figures and a deposited
-  supplement. Both calculations (phonondb and the Materials Project)
-  agree on the shape within 1.6%. A decision for the maintainer
-  (`open.json`).
+  the site symmetry forbids. Zr is measured elongated along c (U33/U11
+  1.20 to 1.28), calculated isotropic: a uij of Zr of that shape changes
+  the coherent elastic cross section by at most 0.23%. Both calculations
+  (phonondb and the Materials Project) agree on the shape within 1.6%. A
+  decision for the maintainer (`open.json`).
 - The VDOS curves of the file are good: the PBEsol calculation of phonondb
   and the force constants of the Materials Project (both with LO-TO
   splitting from their Born charges) give msd within 4%, Cv within 0.9% at 100 K and entropies within 0.3% at
@@ -124,13 +128,27 @@ the maintainer decides (`open.json`). The proposed file fixes all of them.
   ZrO2. In `input/kuwabara2005_table2.csv` and
   `input/kuwabara2005_table3.csv`, from an independent transcription. The
   original papers were not read.
+- H. Boysen, F. Frey and T. Vogt, Acta Cryst. B47 (1991) 881, doi
+  10.1107/S010876819100856X: neutron powder diffraction (D2B, ILL, 60 um
+  undoped powder) on cooling from 1900 to 1100 K, Rietveld refinement
+  with anisotropic displacements. Deposited supplement SUP 54414: z of O,
+  isotropic B and occupations (p. 3), anisotropic temperature factors
+  beta_ij (p. 5) and lattice constants (p. 6, C-centred cell) of the
+  tetragonal phase, in `input/boysen1991_*_tetragonal.csv` (two
+  independent transcriptions, spot-checked against the page). The betas
+  refer to the primitive cell (a = A/sqrt(2)): with it, 4/3 (B11 a^2 + B22
+  a^2 + B33 c^2) gives the printed B at every temperature. At 1150 and 1100
+  K the tetragonal phase is the minority (large uncertainties, B22 of O
+  negative at 1100 K): left out. O/Zr refines to 1.06 at all temperatures
+  (text, p. 883).
 - F. Frey, H. Boysen and T. Vogt, Acta Cryst. B46 (1990) 724, doi
-  10.1107/S0108768190007509: neutron powder diffraction of undoped
-  zirconia from 1100 to 1800 K, with anisotropic displacements. The
-  values are in figures and in the deposited supplement SUP 53479 only.
-  For the tetragonal phase above 1600 K the text calls the anisotropy of
-  the ellipsoids very small, right after discussing Zr, so possibly of Zr
-  only. Not used for numbers.
+  10.1107/S0108768190007509: the same kind of sample on heating from 1100
+  to 1800 K. Deposited supplement SUP 53479 (a poor microfilm, many digits
+  doubtful): lattice constants and anisotropic temperature factors of the
+  tetragonal phase, in `input/frey1990_*_tetragonal*.csv`. The
+  temperature labels of the tables differ, the O values flip between axes
+  near the transition (1445 and 1450 K): used only as a check of the
+  shapes from 1545 K, Boysen et al. 1991 preferred.
 - L. Koester, K. Knopf and W. Waschkowski, Z. Phys. A 301 (1981) 215,
   EXFOR 21842023 (total) and 21842032 (scattering) of Zr at 1.26 and 5.19
   eV, a check of the element data of NCrystal (see Validation).
@@ -207,6 +225,35 @@ O measured by Igawa et al.:
 
 ![uij](results/plots/uij.svg)
 
+Boysen et al. 1991 measured the stable tetragonal phase on cooling
+(primitive cell, the axes of the file for this O site, uncertainties
+from those of the betas):
+
+| T [K] | O U11 | O U22 | O U33 | U11 : U22 : U33 | Zr U11 | Zr U33 | U33/U11 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1190 | 0.0459(27) | 0.0267(26) | 0.0304(13) | 1.72 : 1 : 1.14 | 0.0172(11) | 0.0220(15) | 1.28 |
+| 1270 | 0.0504(14) | 0.0255(13) | 0.0290(7) | 1.98 : 1 : 1.14 | 0.0186(6) | 0.0234(8) | 1.26 |
+| 1450 | 0.0593(17) | 0.0240(13) | 0.0335(8) | 2.47 : 1 : 1.40 | 0.0224(7) | 0.0280(10) | 1.25 |
+| 1600 | 0.0667(18) | 0.0273(14) | 0.0365(8) | 2.45 : 1 : 1.34 | 0.0236(7) | 0.0294(11) | 1.25 |
+| 1900 | 0.0813(19) | 0.0306(14) | 0.0432(10) | 2.65 : 1 : 1.41 | 0.0285(7) | 0.0352(11) | 1.24 |
+
+(all eight temperatures in the output of `scripts/plots.py`). phonopy
+at 1473 K: O 0.0393, 0.0181, 0.0228 Aa^2 (2.18 : 1 : 1.26, phonondb) and
+2.14 : 1 : 1.25 (Materials Project), Zr isotropic within 0.1% and 1.7%.
+The order of the axes of O is that of the calculations at every
+temperature, the measured anisotropy (0.71 to 0.98 from 1220 K) is
+larger than the calculated one (0.70 at 293 K, 0.80 at 1473 K). Frey et
+al. 1990 give 2.18 : 1 : 1.23 to 2.32 : 1 : 1.30 from 1545 to 1800 K (1.72
+: 1 : 1.12 in two runs at 1590 K). Zr is elongated along c in both:
+U33/U11 = 1.20 to 1.28 (Boysen et al., 1190 to 1900 K, no trend with
+temperature) and 1.14 to 1.29 (Frey et al., 1553 to 1800 K), while both
+calculations keep it isotropic. A shape that does not change while the
+displacements grow by 60% points to thermal motion rather than static
+displacements, but these are measurements of the stable phase at high
+temperature, not of the metastable phase at room temperature. A uij of
+Zr with U33/U11 = 1.246 (the mean of Boysen et al.) changes the coherent
+elastic cross section at 293.15 K by at most 0.23% below 6 Aa.
+
 Igawa et al. 1993 refined anisotropic temperature factors of both sites:
 converted with their cell to U11, U22, U33 (and U13) they give Zr
 0.0025(7), 0.0025(7), 0.0103(14) Aa^2 and O 0.0037(13), 0.0041(13),
@@ -220,8 +267,9 @@ within 1.6% in both calculations, comes out four times larger along c. Their
 equivalent B (0.40 and 0.44 Aa^2) is close to the harmonic msd, but the
 shape looks like that of static displacements along c (the free z of O
 is the coordinate of the tetragonal distortion, and crystallites of 16 nm
-are strained). Frey et al. 1990 give no numbers in the text (see
-Sources). With uij of phonondb, NCrystal
+are strained). Boysen et al. 1991 and Frey et al. 1990 also find
+Zr elongated along c, but by 25%, not by a factor of four, and O
+largest along a. With uij of phonondb, NCrystal
 scales the shape to the msd of the VDOS, and `check_uij` (structure
 factors against an independent sum, spglib Hall number 420) agrees to
 7e-14.
@@ -248,9 +296,13 @@ Displacements: Igawa et al. 1993 (room temperature) give B = 0.40 Aa^2
 for Zr and 0.44 Aa^2 for O, against 0.35 and 0.49 Aa^2 from the file at
 298 K (msd 0.00439 and 0.00626 Aa^2: -13% and +12%). Igawa and Ishii 2001
 give, at 773 to 1473 K, Zr within -6% to +18% of the file, but O 30 to
-60% above it (3.09 Aa^2 at 1473 K against 2.15 Aa^2): the O site of
-metastable tetragonal zirconia near the transition has static or
-anharmonic displacements that no harmonic VDOS gives. The phonondb and
+60% above it (3.09 Aa^2 at 1473 K against 2.15 Aa^2). Boysen et al.
+1991 (coarse powder, 1190 to 1900 K) agree with Igawa and Ishii where
+they overlap: Zr 11 to 18% and O 45 to 55% above the msd of the file
+(O 3.08 Aa^2 at 1450 K, 4.08 Aa^2 at 1900 K against 2.12 and 2.77 Aa^2).
+The O site of tetragonal zirconia at high temperature has static or
+anharmonic displacements that no harmonic VDOS gives (Boysen et al.
+refine 6% excess O at all temperatures). The phonondb and
 Materials Project curves give 3% smaller msd for Zr and 1% smaller for O,
 which do not change this.
 
@@ -305,18 +357,20 @@ this. Not pursued here (no total cross sections of ZrO2 to compare with).
 
 Validation page (`results/datalib/`), written for the proposed file:
 entropy (NIST-JANAF, tetragonal phase), msd of Zr and of O (Igawa et al.
-1993 and Igawa and Ishii 2001, Lutterotti and Scardi 1990 on request),
-uij of O (Igawa et al. 1993, U11, U22 and U33), dispersion (Raman and
+1993, Igawa and Ishii 2001 and Boysen et al. 1991, Lutterotti and Scardi
+1990 on request), uij of O (Igawa et al. 1993 and Boysen et al. 1991,
+U11, U22 and U33), dispersion (Raman and
 infrared frequencies as collected by Kuwabara et al. 2005, branches of
 phonondb and of the Materials Project) and phonon spectra (no measured
 data). Extra data files: the phonondb and Materials Project curves.
 
 ## Open issues
 
-- The uij of O: see `open.json`. The deposited supplement of Frey et al.
-  1990 (SUP 53479, anisotropic displacements of tetragonal ZrO2 from 1350
-  to 1800 K) would settle whether the measured shape at high temperature
-  agrees with the calculations. It is not available online.
+- The uij of O and Zr: see `open.json`. The measured shapes are of the
+  stable phase from 1190 K up (Boysen et al. 1991, Frey et al. 1990): O
+  agrees in the order of its axes with the calculations, Zr is elongated
+  along c by about 25%. No measurement of the metastable phase at room
+  temperature other than that of nanocrystals (Igawa et al. 1993).
 - No measured heat capacity, phonon dispersion, inelastic spectrum or
   total cross section of undoped tetragonal ZrO2 was found. Tetragonal
   zirconia used in practice is doped (Y, Ce), which this file does not
@@ -333,7 +387,9 @@ data). Extra data files: the phonondb and Materials Project curves.
 - N. Igawa and Y. Ishii, J. Am. Ceram. Soc. 84 (2001) 1169, doi
   10.1111/j.1151-2916.2001.tb00808.x.
 - F. Frey, H. Boysen and T. Vogt, Acta Cryst. B46 (1990) 724, doi
-  10.1107/S0108768190007509.
+  10.1107/S0108768190007509, deposited supplement SUP 53479.
+- H. Boysen, F. Frey and T. Vogt, Acta Cryst. B47 (1991) 881, doi
+  10.1107/S010876819100856X, deposited supplement SUP 54414.
 - B. Bondars, G. Heidemane, J. Grabis, K. Laschke, H. Boysen, J. Schneider
   and F. Frey, J. Mater. Sci. 30 (1995) 1621, doi 10.1007/BF00375275.
 - C. J. Howard, R. J. Hill and B. E. Reichert, Acta Cryst. B44 (1988)

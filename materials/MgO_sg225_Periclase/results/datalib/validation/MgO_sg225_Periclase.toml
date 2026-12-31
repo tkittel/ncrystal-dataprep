@@ -44,12 +44,17 @@ note = "form of the sample not stated"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Heat capacity of a single crystal measured by Barron et al. from 9.8 to 270K, and of NIST-JANAF (an evaluation of calorimetry, from Barron et al. below 270K). MgO_sg225_Periclase.ncmat is +4.0% from the measurements at 20K, +2.7% at 50K and +2.2% at 100K, and -1.0% from NIST-JANAF at 298.15K, where Cp exceeds the harmonic Cv by about 1%. The curves describe the phonons at room temperature: their Debye temperature (934K, that of the measured elastic constants at room temperature) is below the 946K that Barron et al. derive at 0K, so Cv is 4% high below 30K. The Materials Project gives +4.0%, +5.4% and +3.4% at 20, 50 and 100K, phonondb +12.2%, +14.0% and +7.8%. They have shear waves 3.4% and 4.5% slower than those of the measured elastic constants (see the phonon dispersion)."
+comment = "Heat capacity of a single crystal measured by Barron et al. from 9.8 to 270K, and of NIST-JANAF (an evaluation of calorimetry, from Barron et al. below 270K). MgO_sg225_Periclase.ncmat is +4.0% from the measurements at 20K, +2.7% at 50K and +2.2% at 100K, and -1.0% from NIST-JANAF at 298.15K, where Cp exceeds the harmonic Cv by about 1%. The curves describe the phonons at room temperature: their Debye temperature (934K, that of the measured elastic constants at room temperature) is below the 946K that Barron et al. derive at 0K, so Cv is 4% high below 30K. The Materials Project gives +4.0%, +5.4% and +3.4% at 20, 50 and 100K, phonondb +12.2%, +14.0% and +7.8%. They have shear waves 3.4% and 4.5% slower than those of the measured elastic constants (see the phonon dispersion). The smoothed Cp of sintered powder of Gmelin 1969 extends the measurements down to 4K: MgO_sg225_Periclase.ncmat is +4.3% and +1.4% from it at 4 and 10K. From 80 to 100K Gmelin's table is 5 to 7% above Barron et al. (his text says at most 3%), so all curves dip by about 5% against it there (MgO_sg225_Periclase.ncmat -4.7% at 90K)."
 xmin = 5
 xmax = 320
 
 [[plot.data]]
 literature = "barron1959_mgo"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "gmelin1969_mgo"
 divide_by = 2
 gamma = [0, 0]
 

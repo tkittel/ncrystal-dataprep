@@ -1,0 +1,19 @@
+{
+ "id": "frey1990_zro2_zr",
+ "reference": {
+  "authors": ["F.Frey", "H.Boysen", "T.Vogt"],
+  "title": "Neutron powder investigation of the monoclinic to tetragonal phase transformation in undoped zirconia",
+  "publication": "Acta Crystallographica B46 (1990) 724-730",
+  "year": 1990,
+  "doi": "10.1107/S0108768190007509"
+ },
+ "origin": "Ueq of Zr in monoclinic ZrO2, from the isotropic B of a Rietveld refinement of neutron powder diffraction (D2B, ILL) at room temperature (293 K in the computer listing of the deposited supplement SUP 53479, p. 2), after the heating run. The publication finds static disorder in the monoclinic phase.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.00663]
+  }
+ ]
+}

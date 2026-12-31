@@ -96,8 +96,18 @@ def cif_ueq( name ):
                    / sum( multiplicity[lbl] for lbl in lbls ) )
     return out
 
-measured = tuple( ( lbl, t, cif_ueq( name ) )
-                  for lbl, ( name, t ) in refinements.items() )
+def jarosch_ueq():
+    # {element: Ueq (Aa^2)} of the neutron refinement of Jarosch and Heger
+    # 1986 (Table 1, room temperature, taken as 293 K), O averaged over its
+    # sites by multiplicity.
+    u = { k : np.trace( U ) / 3
+          for k, ( _, U ) in uij_compare.jarosch_sites()[1].items() }
+    return { 'Ca' : u['Ca'], 'C' : u['C'],
+             'O' : ( 4 * u['O1'] + 8 * u['O2'] ) / 12 }
+
+measured = ( *( ( lbl, t, cif_ueq( name ) )
+                for lbl, ( name, t ) in refinements.items() ),
+             ( uij_compare.NEUTRON, 293.0, jarosch_ueq() ) )
 
 # Labels of the VDOS curves (see compare.old).
 OLD = compare.old( 'phonondb 2018 + OCLIMAX' )
@@ -374,9 +384,15 @@ def thermo_numbers():
 def uij_comment():
     # The shapes of the uij against the refinements (scripts/uij_compare.py),
     # for the comments of the msd plots, which can not show them.
-    meas = uij_compare.measured()
-    d, pairs = uij_compare.numbers( meas, uij_compare.calculated()[0] )
+    calc = uij_compare.calculated()[0]
+    meas = uij_compare.measured( neutron = False )
+    d, pairs = uij_compare.numbers( meas, calc )
     mp, pd = d['Materials Project'], d['phonondb']
+    neu = uij_compare.measured()[uij_compare.NEUTRON]
+    dn = { k : uij_compare.overall( c, neu ) for k, c in calc.items() }
+    dx = [ uij_compare.overall( neu, m ) for m in meas.values() ]
+    an = { k : uij_compare.anisotropy( neu[k] ) for k in ( 'Ca', 'O1', 'O2' ) }
+    acp = uij_compare.anisotropy( calc['Materials Project']['Ca'] )
     assert len( meas ) == 7
     i = list( meas ).index( 'Caspi 2005' )
     def rng( x ):
@@ -391,9 +407,14 @@ def uij_comment():
         f' ({pd[i]:.2f}), and the refinements among themselves by'
         f' {min( pairs ):.2f} to {max( pairs ):.2f} (Frobenius norm of the'
         ' difference of uij/Ueq over the square root of 3, rms over the sites'
-        ' by multiplicity). They are'
-        ' compared in the README of the material, as no plot here shows'
-        ' them.' )
+        ' by multiplicity). The neutron refinement of Jarosch and Heger 1986'
+        f' is {dn["Materials Project"]:.2f} from {fn} and'
+        f' {dn["phonondb"]:.2f} from phonondb, and {min( dx ):.2f} to'
+        f' {max( dx ):.2f} from the X-ray refinements. It has Ca nearly'
+        f' isotropic (anisotropy {an["Ca"]:.2f}, {fn} {acp:.2f}) and O1 and O2'
+        f' as anisotropic as the best X-ray refinement ({an["O1"]:.2f},'
+        f' {an["O2"]:.2f}). They are compared in the README of the material,'
+        ' as no plot here shows them.' )
 
 def validation():
     T, ( ( c, sr, s ), ( cpd, srpd, spd ) ) = thermo_numbers()
@@ -448,7 +469,10 @@ def validation():
         ' X-ray refinements at room temperature (without uncertainties in the'
         ' CIF files): Antao and Hassan 2009 (COD 9013799, taken as 293 K),'
         ' Dal Negro and Ungaretti 1971 (COD 9000229, taken as 293 K) and de'
-        ' Villiers 1971 (COD 5000085, 294 K): ' + ', '.join(
+        ' Villiers 1971 (COD 5000085, 294 K), and of the single crystal'
+        ' neutron refinement of Jarosch and Heger 1986 (Table 1, room'
+        ' temperature, taken as 293 K, final cycles without extinction'
+        ' correction): ' + ', '.join(
             f'{u[e]:.4f}' for u in ue.values() ) + f' Aa^2. {fn} gives'
         f' {m[e]:.4f} Aa^2 at 293 K ({vs( m, e )}), phonondb {mpd[e]:.4f}'
         f' Aa^2 ({vs( mpd, e )}). Pokroy et al. 2007 (COD 4001361 and'
@@ -457,7 +481,8 @@ def validation():
         for e in elements }
     ids = { 'Antao 2009' : 'antao2009_aragonite',
             'Dal Negro 1971' : 'dalnegro1971_aragonite',
-            'de Villiers 1971' : 'devilliers1971_aragonite' }
+            'de Villiers 1971' : 'devilliers1971_aragonite',
+            uij_compare.NEUTRON : 'jarosch1986_aragonite' }
     plots_msd = ''.join( f'''\
 [[plot]]
 kind = "msd"
@@ -473,7 +498,7 @@ xmax = 1000
     return f'''\
 # Validation of {fn} against the heat capacity and entropy
 # of Staveley and Linford 1969 and Robie and Hemingway 1995, and the
-# displacements of three X-ray refinements.
+# displacements of three X-ray refinements and a neutron refinement.
 
 [[datafile]]
 file = "{fn_phonondb}"
@@ -607,6 +632,22 @@ def datalib():
                 ' uncertainties).',
                 'msd', [ { 'temperatures_K' : [ t ],
                            'msd_AA2' : [ round( u[e], 5 ) ] } ] )
+    jref = { 'authors' : [ 'D.Jarosch', 'G.Heger' ], 'title' : 'Neutron'
+             ' diffraction refinement of the crystal structure of aragonite',
+             'publication' : 'TMPM Tschermaks Mineralogische und'
+             ' Petrographische Mitteilungen 35 (1986) 127-131', 'year' : 1986,
+             'doi' : '10.1007/BF01140844' }
+    u = jarosch_ueq()
+    for e in elements:
+        compare.export_literature(
+            f'jarosch1986_aragonite_{e.lower()}', jref, 'Mean squared'
+            ' displacement (Ueq, the trace over 3 of the anisotropic'
+            f' displacements) of {what[e]}, in aragonite, from a single'
+            ' crystal neutron refinement at room temperature (taken as'
+            ' 293 K), converted from the anisotropic betas of Table 1 of the'
+            ' publication with its cell (a = 4.9611, b = 7.9672, c = 5.7407'
+            ' Aa).', 'msd', [ { 'temperatures_K' : [ 293.0 ],
+                               'msd_AA2' : [ round( u[e], 5 ) ] } ] )
 
 def main():
     plt = plots.plt()

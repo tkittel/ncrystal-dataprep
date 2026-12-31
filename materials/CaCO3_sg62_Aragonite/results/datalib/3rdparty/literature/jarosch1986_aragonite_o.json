@@ -1,0 +1,19 @@
+{
+ "id": "jarosch1986_aragonite_o",
+ "reference": {
+  "authors": ["D.Jarosch", "G.Heger"],
+  "title": "Neutron diffraction refinement of the crystal structure of aragonite",
+  "publication": "TMPM Tschermaks Mineralogische und Petrographische Mitteilungen 35 (1986) 127-131",
+  "year": 1986,
+  "doi": "10.1007/BF01140844"
+ },
+ "origin": "Mean squared displacement (Ueq, the trace over 3 of the anisotropic displacements) of O, averaged over its sites 4c and 8d by multiplicity, in aragonite, from a single crystal neutron refinement at room temperature (taken as 293 K), converted from the anisotropic betas of Table 1 of the publication with its cell (a = 4.9611, b = 7.9672, c = 5.7407 Aa).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.01023]
+  }
+ ]
+}

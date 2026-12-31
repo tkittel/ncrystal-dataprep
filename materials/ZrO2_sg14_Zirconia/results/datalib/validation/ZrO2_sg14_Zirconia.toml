@@ -1,5 +1,5 @@
 summary = """
-Zirconia in its monoclinic form (baddeleyite), stable up to about 1440-1480K, where it turns tetragonal on heating. The cell (a=5.1505, b=5.2116, c=5.3173Aa, beta=99.23deg) and the atomic positions are those of the neutron powder refinement of Howard et al. (1988) at room temperature. The VDOS curves and the shapes of the anisotropic displacements are those of phonondb entry mp-2858 (DFT, PBEsol).
+Zirconia in its monoclinic form (baddeleyite), stable up to about 1440-1480K, where it turns tetragonal on heating. The cell (a=5.1505, b=5.2116, c=5.3173Aa, beta=99.23deg) and the atomic positions are those of the neutron powder refinement of Howard et al. (1988) at room temperature. The VDOS curves and the shapes of the anisotropic displacements are those of phonondb entry mp-2858 (DFT, PBEsol), the strongly elongated O1 as measured by neutron diffraction (Boysen et al. 1991).
 
 Against the adiabatic calorimetry of pure ZrO2 by Tojo et al. (1999, 14 to 301K) the harmonic heat capacity is 6 to 9% high from 20 to 100K and the entropy at 298.15K 3.1% high: the phonons are somewhat too soft. Curves made with OCLIMAX from the 2018 version of phonondb are 13 to 36% too high from 14 to 100K. The mean squared displacements at 295K are 28% (Zr) and 15% (O) below the Uiso of Howard et al., which can include static disorder.
 """
@@ -49,25 +49,45 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Zr"
 cfg = [""]
-comment = "Uiso of Zr refined by Howard et al. 1988 (neutron powder diffraction at room temperature, taken as 295 K): 0.00418 Aa^2. ZrO2_sg14_Zirconia.ncmat gives 0.00300 Aa^2 at 295 K (-28%), the curves made with OCLIMAX from the 2018 version of phonondb mp-2858 0.00334 (-20%). Uiso from powder data can include static disorder, and other refinements of ZrO2 scatter widely, so they do not decide between the curves."
+comment = "Uiso of Zr refined by Howard et al. 1988 (neutron powder diffraction at room temperature, taken as 295 K): 0.00418 Aa^2. ZrO2_sg14_Zirconia.ncmat gives 0.00300 Aa^2 at 295 K (-28%), the curves made with OCLIMAX from the 2018 version of phonondb mp-2858 0.00334 (-20%). Uiso from powder data can include static disorder, and other refinements of ZrO2 scatter widely, so they do not decide between the curves. On request: Boysen et al. 1991 (neutron powder, after the transformation from the tetragonal phase) give 0.00742 Aa^2 at 300 K (+148% against ZrO2_sg14_Zirconia.ncmat) and 0.01558 Aa^2 at 1100 K (+46%), Frey et al. 1990 0.00663 Aa^2 at room temperature after heating (+121%): both publications find static disorder in the monoclinic phase."
 xmin = 5
-xmax = 1000
+xmax = 1200
 
 [[plot.data]]
 literature = "howard1988_zro2_zr"
 element = "Zr"
 
+[[plot.data]]
+literature = "boysen1991_zro2_zr"
+element = "Zr"
+extra = true
+
+[[plot.data]]
+literature = "frey1990_zro2_zr"
+element = "Zr"
+extra = true
+
 [[plot]]
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Mean Uiso of the two O sites (both of multiplicity 4) refined by Howard et al. 1988 (neutron powder diffraction at room temperature, taken as 295 K): 0.00640 Aa^2. ZrO2_sg14_Zirconia.ncmat gives 0.00542 Aa^2 at 295 K (-15%), the curves made with OCLIMAX from the 2018 version of phonondb mp-2858 0.00601 (-6%). Uiso from powder data can include static disorder, and other refinements of ZrO2 scatter widely, so they do not decide between the curves."
+comment = "Mean Uiso of the two O sites (both of multiplicity 4) refined by Howard et al. 1988 (neutron powder diffraction at room temperature, taken as 295 K): 0.00640 Aa^2. ZrO2_sg14_Zirconia.ncmat gives 0.00542 Aa^2 at 295 K (-15%), the curves made with OCLIMAX from the 2018 version of phonondb mp-2858 0.00601 (-6%). Uiso from powder data can include static disorder, and other refinements of ZrO2 scatter widely, so they do not decide between the curves. On request: Boysen et al. 1991 (neutron powder, after the transformation from the tetragonal phase) give 0.01147 Aa^2 at 300 K (+111% against ZrO2_sg14_Zirconia.ncmat) and 0.02966 Aa^2 at 1100 K (+70%), Frey et al. 1990 0.01015 Aa^2 at room temperature after heating (+87%): both publications find static disorder in the monoclinic phase."
 xmin = 5
-xmax = 1000
+xmax = 1200
 
 [[plot.data]]
 literature = "howard1988_zro2_o"
 element = "O"
+
+[[plot.data]]
+literature = "boysen1991_zro2_o"
+element = "O"
+extra = true
+
+[[plot.data]]
+literature = "frey1990_zro2_o"
+element = "O"
+extra = true
 
 [[plot]]
 kind = "vdos"

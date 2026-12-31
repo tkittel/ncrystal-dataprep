@@ -26,9 +26,11 @@
 # of the measured refinements at room temperature (transformed to the
 # setting and representative positions of the data file) against those of
 # phonondb and of the Materials Project (scripts/uij_shapes.py, several
-# meshes and cut-offs). Prints the differences, and plots the principal
-# values.
+# meshes and cut-offs). Also the neutron refinement of Jarosch and Heger
+# 1986 (input/jarosch1986_table1.csv). Prints the differences, and plots
+# the principal values.
 
+import csv
 import itertools
 import json
 import re
@@ -53,6 +55,8 @@ refinements = {
     'Caspi 2005' : ( 'cod_2100187.cif', ( 'O2', ) ),
     'Pokroy 2007 (COD 4001361)' : ( 'cod_4001361.cif', () ),
     'Pokroy 2007 (COD 4001363)' : ( 'cod_4001363.cif', () ) }
+NEUTRON = 'Jarosch 1986 (neutron)'
+JAROSCH_CELL = ( 4.9611, 7.9672, 5.7407 )
 CANDIDATES = { 'mp' : 'Materials Project', 'phonondb' : 'phonondb' }
 # Mesh (index in output/uij_shapes.json) and cut-off (THz) of the shapes
 # compared:
@@ -109,6 +113,23 @@ def cif_sites( name ):
         out[lbl] = ( pos[lbl], matrix( u ) )
     return abc, out
 
+def jarosch_sites():
+    # Cell lengths and {label: (fractional position, uij as a 3x3 matrix)} of
+    # Table 1 of Jarosch and Heger 1986 (values x 1e-5). Orthorhombic, so
+    # U_ij = beta_ij a_i a_j / (2 pi^2).
+    lines = [ ln for ln in ( matutils.subdir( 'input' )
+                             / 'jarosch1986_table1.csv' ).read_text()
+              .splitlines() if not ln.startswith( '#' ) ]
+    a = np.array( JAROSCH_CELL )
+    out = {}
+    for r in csv.DictReader( lines ):
+        b = [ 1e-5 * float( r[f'beta{c}'] )
+              for c in ( '11', '22', '33', '12', '13', '23' ) ]
+        B = matrix( b )
+        out[r['atom']] = ( 1e-5 * np.array( [ float( r[c] ) for c in 'xyz' ] ),
+                           B * np.outer( a, a ) / ( 2 * np.pi**2 ) )
+    return JAROSCH_CELL, out
+
 def matrix( u ):
     return np.array( [ [ u[0], u[3], u[4] ], [ u[3], u[1], u[5] ],
                        [ u[4], u[5], u[2] ] ] )
@@ -158,8 +179,9 @@ def to_setting( abc, cs, tol = 0.03 ):
                     for k in r )
     return found[0]
 
-def measured():
-    # {refinement: {site: uij (3x3)}}, in the setting of the data file.
+def measured( neutron = True ):
+    # {refinement: {site: uij (3x3)}}, in the setting of the data file: the
+    # X-ray refinements, and the neutron one with neutron = True.
     out = {}
     for lbl, ( name, skip ) in refinements.items():
         u = to_setting( *cif_sites( name ) )
@@ -167,6 +189,8 @@ def measured():
         for s, U in u.items():
             assert s in skip or np.linalg.eigvalsh( U ).min() > 0, ( lbl, s )
         out[lbl] = { s : U for s, U in u.items() if s not in skip }
+    if neutron:
+        out[NEUTRON] = to_setting( *jarosch_sites() )
     return out
 
 def calculated( mesh = MESH, fmin = FMIN ):
@@ -285,7 +309,7 @@ def plot( meas, calc, raw ):
     fig, axs = plt.subplots( 1, len( sites ), figsize = ( 7.0, 4.0 ),
                              sharey = True, layout = 'constrained' )
     for ax, s in zip( axs, sites, strict = True ):
-        for ( lbl, m ), mk in zip( meas.items(), 'osDv^<>', strict = True ):
+        for ( lbl, m ), mk in zip( meas.items(), 'osDv^<>*', strict = True ):
             if s in m:
                 ax.plot( range( 3 ), np.linalg.eigvalsh( shape( m[s] ) ),
                          mk, ms = 4, mfc = 'none', color = 'k',

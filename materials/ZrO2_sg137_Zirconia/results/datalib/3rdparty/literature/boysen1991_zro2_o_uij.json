@@ -1,0 +1,36 @@
+{
+ "id": "boysen1991_zro2_o_uij",
+ "reference": {
+  "authors": ["H.Boysen", "F.Frey", "T.Vogt"],
+  "title": "Neutron powder investigation of the tetragonal to monoclinic phase transformation in undoped zirconia",
+  "publication": "Acta Crystallographica B47 (1991) 881-886",
+  "year": 1991,
+  "doi": "10.1107/S010876819100856X"
+ },
+ "origin": "Anisotropic displacements of O at (0,1/2,z) (in the setting of the data file) in undoped ZrO2 (stable tetragonal above about 1440 K, metastable below on cooling), from Rietveld refinement of high-resolution neutron powder diffraction (D2B, ILL) with anisotropic temperature factors on cooling from 1190 to 1900 K (deposited supplement SUP 54414, pp. 3 and 5). Below 1190 K the tetragonal phase is the minority (left out). Converted as U_ii = beta_ii a_i^2 / (2 pi^2) with the primitive cell (a = A/sqrt(2) of the printed C-centred cell), which reproduces the printed isotropic B.",
+ "terms": "publication-values",
+ "quantity": "uij",
+ "series": [
+  {
+   "site": "O",
+   "component": "U11",
+   "temperatures_K": [1190.0, 1220.0, 1270.0, 1380.0, 1450.0, 1550.0, 1600.0, 1900.0],
+   "uij_AA2": [0.04591, 0.05014, 0.05041, 0.05575, 0.05933, 0.06356, 0.06672, 0.08126],
+   "uij_err_AA2": [0.00274, 0.0016, 0.0014, 0.00168, 0.00168, 0.00175, 0.00175, 0.0019]
+  },
+  {
+   "site": "O",
+   "component": "U22",
+   "temperatures_K": [1190.0, 1220.0, 1270.0, 1380.0, 1450.0, 1550.0, 1600.0, 1900.0],
+   "uij_AA2": [0.02666, 0.02193, 0.02547, 0.02392, 0.02403, 0.0263, 0.02727, 0.03063],
+   "uij_err_AA2": [0.00261, 0.0014, 0.00127, 0.00141, 0.00134, 0.00141, 0.00141, 0.00142]
+  },
+  {
+   "site": "O",
+   "component": "U33",
+   "temperatures_K": [1190.0, 1220.0, 1270.0, 1380.0, 1450.0, 1550.0, 1600.0, 1900.0],
+   "uij_AA2": [0.03041, 0.02917, 0.02904, 0.03151, 0.03354, 0.03519, 0.03651, 0.0432],
+   "uij_err_AA2": [0.00126, 0.00084, 0.0007, 0.00084, 0.00085, 0.00085, 0.00085, 0.001]
+  }
+ ]
+}

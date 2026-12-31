@@ -3,7 +3,8 @@ Zirconia in its monoclinic form (baddeleyite), stable up to about
 b=5.2116, c=5.3173Aa, beta=99.23deg) and the atomic positions are those of
 the neutron powder refinement of Howard et al. (1988) at room temperature.
 The VDOS curves and the shapes of the anisotropic displacements are those
-of phonondb entry mp-2858 (DFT, PBEsol).
+of phonondb entry mp-2858 (DFT, PBEsol), the strongly elongated O1 as
+measured by neutron diffraction (Boysen et al. 1991).
 
 Against the adiabatic calorimetry of pure ZrO2 by Tojo et al. (1999, 14
 to 301K) the harmonic heat capacity is 6 to 9% high from 20 to 100K and

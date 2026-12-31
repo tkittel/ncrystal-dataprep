@@ -1,13 +1,13 @@
 summary = """
-Aragonite (CaCO3, orthorhombic), the high pressure form of calcium carbonate. At ambient pressure it is metastable, and turns into calcite when heated above about 700K. The structure is that of Antao and Hassan (2009). The VDOS curves and the shapes of the anisotropic displacements come from the force constants of the Materials Project (mp-4626, imaginary modes left out). The shapes match the refinement of Bevan et al. (2002) better than those of phonondb (rms difference of uij/Ueq 0.06 against 0.25).
+Aragonite (CaCO3, orthorhombic), metastable at ambient pressure, turns into calcite above about 700K. The structure is that of Antao and Hassan (2009). The VDOS curves and the shapes of the anisotropic displacements come from the force constants of the Materials Project (mp-4626). The shapes match the X-ray refinement of Bevan et al. (2002) and the neutron one of Jarosch and Heger (1986) better than those of phonondb (rms difference of uij/Ueq 0.06 and 0.15 against 0.25 and 0.32).
 
-Mean squared displacements at 293K are 13 to 15% above the Ueq of three refinements for Ca, and -16 to +23% from them for C and O. The entropy of Robie and Hemingway (1995) implies phonon energies 2.3% above those of the curves at 298.15K. Too many modes below 5meV: the heat capacity is 33% above that of Staveley and Linford (1969) at 30K, 8% at 70K (phonondb 40% and 8%). OCLIMAX curves from the 2018 version of phonondb give 63% at 30K, and displacements 1.4 to 1.6 times those measured.
+Mean squared displacements at 293K are 13 to 15% above the Ueq of four refinements for Ca, and -16 to +43% from them for C and O. The entropy of Robie and Hemingway (1995) implies phonon energies 2.3% above those of the curves at 298.15K. Too many modes below 5meV: the heat capacity is 33% above that of Staveley and Linford (1969) at 30K, 8% at 70K (phonondb 40% and 8%). The old curves (phonondb 2018, OCLIMAX) give 63% at 30K and displacements 1.4 to 1.6 times those measured.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of CaCO3_sg62_Aragonite.ncmat against the heat capacity and entropy
 # of Staveley and Linford 1969 and Robie and Hemingway 1995, and the
-# displacements of three X-ray refinements.
+# displacements of three X-ray refinements and a neutron refinement.
 
 [[datafile]]
 file = "CaCO3_sg62_Aragonite_phonondb.ncmat"
@@ -55,7 +55,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Ca"
 cfg = [""]
-comment = "Ueq of Ca, from the anisotropic displacements of three X-ray refinements at room temperature (without uncertainties in the CIF files): Antao and Hassan 2009 (COD 9013799, taken as 293 K), Dal Negro and Ungaretti 1971 (COD 9000229, taken as 293 K) and de Villiers 1971 (COD 5000085, 294 K): 0.0083, 0.0085, 0.0083 Aa^2. CaCO3_sg62_Aragonite.ncmat gives 0.0096 Aa^2 at 293 K (+15%, +13%, +15%), phonondb 0.0095 Aa^2 (+14%, +13%, +14%). Pokroy et al. 2007 (COD 4001361 and 4001363) are left out: a study of biogenic aragonite, whose COD entries do not say which sample they are. The shapes of the anisotropic displacements (uij divided by Ueq) of CaCO3_sg62_Aragonite.ncmat, from the force constants of the Materials Project, differ from those of seven X-ray refinements at room temperature by 0.06 to 0.20 (0.50 for Caspi et al. 2005, whose uij of O2 are not positive definite), those of phonondb by 0.25 to 0.34 (0.60), and the refinements among themselves by 0.11 to 0.65 (Frobenius norm of the difference of uij/Ueq over the square root of 3, rms over the sites by multiplicity). They are compared in the README of the material, as no plot here shows them."
+comment = "Ueq of Ca, from the anisotropic displacements of three X-ray refinements at room temperature (without uncertainties in the CIF files): Antao and Hassan 2009 (COD 9013799, taken as 293 K), Dal Negro and Ungaretti 1971 (COD 9000229, taken as 293 K) and de Villiers 1971 (COD 5000085, 294 K), and of the single crystal neutron refinement of Jarosch and Heger 1986 (Table 1, room temperature, taken as 293 K, final cycles without extinction correction): 0.0083, 0.0085, 0.0083, 0.0084 Aa^2. CaCO3_sg62_Aragonite.ncmat gives 0.0096 Aa^2 at 293 K (+15%, +13%, +15%, +13%), phonondb 0.0095 Aa^2 (+14%, +13%, +14%, +13%). Pokroy et al. 2007 (COD 4001361 and 4001363) are left out: a study of biogenic aragonite, whose COD entries do not say which sample they are. The shapes of the anisotropic displacements (uij divided by Ueq) of CaCO3_sg62_Aragonite.ncmat, from the force constants of the Materials Project, differ from those of seven X-ray refinements at room temperature by 0.06 to 0.20 (0.50 for Caspi et al. 2005, whose uij of O2 are not positive definite), those of phonondb by 0.25 to 0.34 (0.60), and the refinements among themselves by 0.11 to 0.65 (Frobenius norm of the difference of uij/Ueq over the square root of 3, rms over the sites by multiplicity). The neutron refinement of Jarosch and Heger 1986 is 0.15 from CaCO3_sg62_Aragonite.ncmat and 0.32 from phonondb, and 0.13 to 0.43 from the X-ray refinements. It has Ca nearly isotropic (anisotropy 0.06, CaCO3_sg62_Aragonite.ncmat 0.20) and O1 and O2 as anisotropic as the best X-ray refinement (0.71, 0.77). They are compared in the README of the material, as no plot here shows them."
 xmin = 5
 xmax = 1000
 
@@ -71,11 +71,15 @@ element = "Ca"
 literature = "devilliers1971_aragonite_ca"
 element = "Ca"
 
+[[plot.data]]
+literature = "jarosch1986_aragonite_ca"
+element = "Ca"
+
 [[plot]]
 kind = "msd"
 title = "displacements of C"
 cfg = [""]
-comment = "Ueq of C, from the anisotropic displacements of three X-ray refinements at room temperature (without uncertainties in the CIF files): Antao and Hassan 2009 (COD 9013799, taken as 293 K), Dal Negro and Ungaretti 1971 (COD 9000229, taken as 293 K) and de Villiers 1971 (COD 5000085, 294 K): 0.0077, 0.0102, 0.0070 Aa^2. CaCO3_sg62_Aragonite.ncmat gives 0.0086 Aa^2 at 293 K (+12%, -16%, +23%), phonondb 0.0087 Aa^2 (+14%, -14%, +25%). Pokroy et al. 2007 (COD 4001361 and 4001363) are left out: a study of biogenic aragonite, whose COD entries do not say which sample they are. The shapes of the anisotropic displacements (uij divided by Ueq) of CaCO3_sg62_Aragonite.ncmat, from the force constants of the Materials Project, differ from those of seven X-ray refinements at room temperature by 0.06 to 0.20 (0.50 for Caspi et al. 2005, whose uij of O2 are not positive definite), those of phonondb by 0.25 to 0.34 (0.60), and the refinements among themselves by 0.11 to 0.65 (Frobenius norm of the difference of uij/Ueq over the square root of 3, rms over the sites by multiplicity). They are compared in the README of the material, as no plot here shows them."
+comment = "Ueq of C, from the anisotropic displacements of three X-ray refinements at room temperature (without uncertainties in the CIF files): Antao and Hassan 2009 (COD 9013799, taken as 293 K), Dal Negro and Ungaretti 1971 (COD 9000229, taken as 293 K) and de Villiers 1971 (COD 5000085, 294 K), and of the single crystal neutron refinement of Jarosch and Heger 1986 (Table 1, room temperature, taken as 293 K, final cycles without extinction correction): 0.0077, 0.0102, 0.0070, 0.0060 Aa^2. CaCO3_sg62_Aragonite.ncmat gives 0.0086 Aa^2 at 293 K (+12%, -16%, +23%, +43%), phonondb 0.0087 Aa^2 (+14%, -14%, +25%, +45%). Pokroy et al. 2007 (COD 4001361 and 4001363) are left out: a study of biogenic aragonite, whose COD entries do not say which sample they are. The shapes of the anisotropic displacements (uij divided by Ueq) of CaCO3_sg62_Aragonite.ncmat, from the force constants of the Materials Project, differ from those of seven X-ray refinements at room temperature by 0.06 to 0.20 (0.50 for Caspi et al. 2005, whose uij of O2 are not positive definite), those of phonondb by 0.25 to 0.34 (0.60), and the refinements among themselves by 0.11 to 0.65 (Frobenius norm of the difference of uij/Ueq over the square root of 3, rms over the sites by multiplicity). The neutron refinement of Jarosch and Heger 1986 is 0.15 from CaCO3_sg62_Aragonite.ncmat and 0.32 from phonondb, and 0.13 to 0.43 from the X-ray refinements. It has Ca nearly isotropic (anisotropy 0.06, CaCO3_sg62_Aragonite.ncmat 0.20) and O1 and O2 as anisotropic as the best X-ray refinement (0.71, 0.77). They are compared in the README of the material, as no plot here shows them."
 xmin = 5
 xmax = 1000
 
@@ -91,11 +95,15 @@ element = "C"
 literature = "devilliers1971_aragonite_c"
 element = "C"
 
+[[plot.data]]
+literature = "jarosch1986_aragonite_c"
+element = "C"
+
 [[plot]]
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Ueq of O, averaged over its sites by multiplicity (4c and 8d), from the anisotropic displacements of three X-ray refinements at room temperature (without uncertainties in the CIF files): Antao and Hassan 2009 (COD 9013799, taken as 293 K), Dal Negro and Ungaretti 1971 (COD 9000229, taken as 293 K) and de Villiers 1971 (COD 5000085, 294 K): 0.0119, 0.0154, 0.0113 Aa^2. CaCO3_sg62_Aragonite.ncmat gives 0.0133 Aa^2 at 293 K (+12%, -14%, +17%), phonondb 0.0138 Aa^2 (+16%, -10%, +22%). Pokroy et al. 2007 (COD 4001361 and 4001363) are left out: a study of biogenic aragonite, whose COD entries do not say which sample they are. The shapes of the anisotropic displacements (uij divided by Ueq) of CaCO3_sg62_Aragonite.ncmat, from the force constants of the Materials Project, differ from those of seven X-ray refinements at room temperature by 0.06 to 0.20 (0.50 for Caspi et al. 2005, whose uij of O2 are not positive definite), those of phonondb by 0.25 to 0.34 (0.60), and the refinements among themselves by 0.11 to 0.65 (Frobenius norm of the difference of uij/Ueq over the square root of 3, rms over the sites by multiplicity). They are compared in the README of the material, as no plot here shows them."
+comment = "Ueq of O, averaged over its sites by multiplicity (4c and 8d), from the anisotropic displacements of three X-ray refinements at room temperature (without uncertainties in the CIF files): Antao and Hassan 2009 (COD 9013799, taken as 293 K), Dal Negro and Ungaretti 1971 (COD 9000229, taken as 293 K) and de Villiers 1971 (COD 5000085, 294 K), and of the single crystal neutron refinement of Jarosch and Heger 1986 (Table 1, room temperature, taken as 293 K, final cycles without extinction correction): 0.0119, 0.0154, 0.0113, 0.0102 Aa^2. CaCO3_sg62_Aragonite.ncmat gives 0.0133 Aa^2 at 293 K (+12%, -14%, +17%, +30%), phonondb 0.0138 Aa^2 (+16%, -10%, +22%, +35%). Pokroy et al. 2007 (COD 4001361 and 4001363) are left out: a study of biogenic aragonite, whose COD entries do not say which sample they are. The shapes of the anisotropic displacements (uij divided by Ueq) of CaCO3_sg62_Aragonite.ncmat, from the force constants of the Materials Project, differ from those of seven X-ray refinements at room temperature by 0.06 to 0.20 (0.50 for Caspi et al. 2005, whose uij of O2 are not positive definite), those of phonondb by 0.25 to 0.34 (0.60), and the refinements among themselves by 0.11 to 0.65 (Frobenius norm of the difference of uij/Ueq over the square root of 3, rms over the sites by multiplicity). The neutron refinement of Jarosch and Heger 1986 is 0.15 from CaCO3_sg62_Aragonite.ncmat and 0.32 from phonondb, and 0.13 to 0.43 from the X-ray refinements. It has Ca nearly isotropic (anisotropy 0.06, CaCO3_sg62_Aragonite.ncmat 0.20) and O1 and O2 as anisotropic as the best X-ray refinement (0.71, 0.77). They are compared in the README of the material, as no plot here shows them."
 xmin = 5
 xmax = 1000
 
@@ -109,6 +117,10 @@ element = "O"
 
 [[plot.data]]
 literature = "devilliers1971_aragonite_o"
+element = "O"
+
+[[plot.data]]
+literature = "jarosch1986_aragonite_o"
 element = "O"
 
 [[plot]]

@@ -12,7 +12,9 @@
   sections change by 0.49% on average. These shapes are closer than those
   of phonondb to all seven room temperature refinements with uij, and
   within 0.06 of the best one (Bevan et al. 2002), less than any two
-  refinements differ (see Structure).
+  refinements differ (see Structure). The single crystal neutron
+  refinement of Jarosch and Heger 1986 confirms them (0.15, phonondb
+  0.32), with Ca nearly isotropic (anisotropy 0.06 against 0.20).
 - **Header**: title with crystal system and space group, phase statement
   corrected ("0 to 1100 K" -> metastable at ambient pressure, turns into
   calcite on heating), structure reference as COD entry with DOI, COD
@@ -26,7 +28,8 @@
   maintainer): the curves of the Materials Project force constants, not
   scaled. They have 200 imaginary modes on a 15x17x11 mesh (lowest -1.92
   THz), more than phonondb (108, lowest -0.98 THz). msd 13-15% above the
-  measured values for Ca, -16 to +23% from them for C and O, entropy
+  measured values for Ca, -16 to +23% from the X-ray ones for C and O
+  (+43% and +30% from the neutron refinement), entropy
   within 2.3% in phonon energy (298-1000K). Still too soft at low
   temperature (Cv 33% above the measured Cp at 30K, 8% at 70K).
 
@@ -75,6 +78,19 @@ Review findings, checked:
 - COD 2103119: D. J. M. Bevan, E. Rossmanith, D. K. Mylrea et al., Acta
   Cryst. B 58, 448 (2002). Single crystal, 293K, refined in P-1: uij
   shapes compared.
+- D. Jarosch and G. Heger, TMPM Tschermaks Mineral. Petrogr. Mitt. 35,
+  127 (1986), https://doi.org/10.1007/BF01140844: single crystal neutron
+  diffraction at room temperature (0.8314 Aa, 666 reflections, Rw 0.014),
+  natural crystal with 0.15 wt% SrO, cell a 4.9611(4), b 7.9672(6), c
+  5.7407(4) Aa (X-ray). Positions and anisotropic betas (Table 1) and
+  r.m.s. amplitudes with their axes (Table 3), in
+  `input/jarosch1986_table1.csv` and `input/jarosch1986_table3.csv` (two
+  independent transcriptions, Table 1 checked against the page). The
+  betas converted with the cell give the amplitudes of Table 3 (Ca 0.092
+  Aa along a, b and c). The final cycles were run without extinction
+  correction, after correcting the intensities for anisotropic
+  extinction and rejecting two reflections (p. 128 to 129), so some
+  extinction bias may remain in the displacements. Not in COD.
 - The papers of de Villiers and of Dal Negro and Ungaretti (free at
   minsocam.org) were read for their uij: Table 1 and 3 of de Villiers
   (beta23 of O2 misprinted, see Structure), Table 3 of Dal Negro and
@@ -163,6 +179,7 @@ sites by multiplicity ("all"), with the uij of phonopy at 293K on
 | Caspi et al. 2005 (no O2) | 0.52 0.37 0.58 -, **0.50** | 0.63 0.40 0.74 -, **0.60** |
 | Pokroy et al. 2007, COD 4001361 | 0.29 0.12 0.25 0.11, **0.19** | 0.31 0.34 0.16 0.19, **0.25** |
 | Pokroy et al. 2007, COD 4001363 | 0.25 0.07 0.24 0.10, **0.17** | 0.22 0.37 0.30 0.14, **0.25** |
+| Jarosch and Heger 1986 (neutron) | 0.10 0.05 0.13 0.21, **0.15** | 0.24 0.37 0.37 0.30, **0.32** |
 
 ![Shapes of the uij compared](results/plots/uij_shapes.svg)
 
@@ -177,6 +194,17 @@ Caspi et al. aside). phonondb (anisotropy Ca 0.55, C 0.73, O1 1.40, O2
 0.39: O1 much too elongated) is 0.25 to 0.34 from every refinement but
 Caspi et al., outside the scatter of the four. So the shapes of the
 Materials Project are kept.
+
+The neutron refinement of Jarosch and Heger 1986 (uij from the betas of
+Table 1, in the setting of the file) is 0.13 from Bevan et al., 0.16
+from Antao and Hassan and Dal Negro and Ungaretti, 0.19 from de Villiers.
+Its anisotropy: Ca 0.06, C 0.37, O1 0.71, O2 0.77. The Materials Project
+is 0.15 from it (Ca 0.10, C 0.05, O1 0.13, O2 0.21), phonondb 0.32. So
+the neutron data confirm the choice. They give Ca nearly isotropic, as
+Bevan et al. (0.15) and Dal Negro and Ungaretti (0.16), where the
+Materials Project has 0.20: the shape of Ca is the main difference
+besides O2. Ueq: Ca 0.0084, C 0.0060, O1 0.0108, O2 0.0100 Aa^2 (O
+0.0102), C lower than in any X-ray refinement (0.0070 to 0.0102).
 
 Mesh and cut-off (`scripts/uij_shapes.py`, sums over the irreducible
 wave vectors, checked against phonopy on 15x17x11 to 1e-8 Aa^2): the
@@ -199,8 +227,8 @@ off-diagonal uij of O negated the deviation is 9.1.
 | | old file | proposed (MP) | phonondb | measured |
 | --- | --- | --- | --- | --- |
 | msd Ca at 293K [Aa^2] | 0.0126 | 0.0096 | 0.0095 | 0.008-0.009 |
-| msd C at 293K [Aa^2] | 0.0127 | 0.0086 | 0.0087 | 0.0066-0.0102 |
-| msd O at 293K [Aa^2] | 0.0181 | 0.0133 | 0.0139 | 0.0110-0.0153 |
+| msd C at 293K [Aa^2] | 0.0127 | 0.0086 | 0.0087 | 0.0060-0.0102 |
+| msd O at 293K [Aa^2] | 0.0181 | 0.0133 | 0.0139 | 0.0102-0.0153 |
 | S at 298.15K [J/(K mol atoms)] | 18.42 | 18.18 | 18.23 | 17.60 (R&H) |
 | phonon energies from S, 298/1000K | +3.3/+0.4% | +2.3/-0.5% | +2.5/-0.3% | |
 | Cv/Cp-1 at 30, 50, 70K (S&L) | +0.63 +0.20 +0.09 | +0.33 +0.14 +0.08 | +0.40 +0.16 +0.08 | |
@@ -245,7 +273,8 @@ plots of the heat capacity (to 300K: from there Cp exceeds Cv by more than
 the candidates differ) and entropy (to 1000K) against Staveley and Linford
 (30-290K) and Robie and Hemingway (298.15-1000K), of the msd of each
 element against the Ueq of Antao and Hassan 2009, Dal Negro and Ungaretti
-1971 and de Villiers 1971 (room temperature), and of the phonon spectra,
+1971, de Villiers 1971 and the neutron refinement of Jarosch and Heger
+1986 (room temperature), and of the phonon spectra,
 with the phonondb variant (`output/CaCO3_sg62_Aragonite_phonondb.ncmat`)
 as an extra data file, and the summary of `results/summary.md`. Pokroy et
 al. 2007 (COD 4001361 and 4001363) are left out of the msd plots: a study
@@ -277,6 +306,8 @@ plot kind of ncrystal-datalib can show.
   https://doi.org/10.1107/S0108768105005240, COD 2100187.
 - D. J. M. Bevan, E. Rossmanith, D. K. Mylrea et al., Acta Cryst. B 58,
   448 (2002), https://doi.org/10.1107/S0108768102003294, COD 2103119.
+- D. Jarosch, G. Heger, TMPM Tschermaks Mineral. Petrogr. Mitt. 35, 127
+  (1986), https://doi.org/10.1007/BF01140844
 - R. A. Robie, B. S. Hemingway, U.S. Geol. Surv. Bull. 2131 (1995),
   https://doi.org/10.3133/b2131
 - L. A. K. Staveley, R. G. Linford, J. Chem. Thermodyn. 1, 1 (1969),

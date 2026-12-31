@@ -335,7 +335,74 @@ B mean,0.35,0.01
 Theta_K,697,10
 """
 
+gmelin_cp = """\
+# E. Gmelin, Z. Naturforsch. A 24 (1969) 1794, heat capacity table (p.
+# 1799; the text calls it Table 4, the captions of Tables 4 and 5 are
+# interchanged on the page): smoothed heat capacity Cp of MgO in mJ/(mol K),
+# adiabatic calorimetry on a sintered powder (1.3038 mol, impurities below
+# 1000 ppm, Table 3), total uncertainty of the smoothed curve below 0.8%
+# (Table 2). Flags: blank, no value printed at 5 K. duplicate, the row of 6
+# K printed a second time (0.9953 then 0.9952). misprint, 1820 at 150 K
+# between 16300 at 140 K and 20510 at 160 K (18200 meant). irregular, steps
+# that break the smooth curve (180 K: 1360, 2020, 1340 from 170 to 190 K.
+# 210 K: 330 then 2320 from 200 to 220 K). All four left out.
+T_K,Cp_mJ_per_K_mol,flag
+4,0.2936,
+5,,blank
+6,0.9953,
+6,0.9952,duplicate
+7,1.592,
+8,2.415,
+9,3.421,
+10,4.750,
+15,15.95,
+20,38.22,
+25,76.65,
+30,137.2,
+40,368.4,
+50,829.2,
+60,1612,
+70,2809,
+80,4398,
+90,6327,
+100,8281,
+110,10200,
+120,12300,
+130,14290,
+140,16300,
+150,1820,misprint
+160,20510,
+170,21870,
+180,23890,irregular
+190,25230,
+200,26750,
+210,27080,irregular
+220,29400,
+230,30650,
+240,31750,
+250,32810,
+260,33880,
+270,34760,
+280,35660,
+290,36550,
+300,37390,
+310,38100,
+320,38770,
+"""
+
+gmelin_text = """\
+# E. Gmelin, Z. Naturforsch. A 24 (1969) 1794: Debye temperature of MgO at
+# 0 K from the T^3 law fitted from 1.2 to 4.2 K (p. 1797), and the entropy
+# of MgO at 273.15 K (entropy table, p. 1798, printed with the caption of
+# Table 4; the abstract gives 27.19), J/(mol K).
+quantity,value,error,unit
+Theta0,945,1,K
+S_273.15K,27.2,0.1,J/(K mol)
+"""
+
 def tables( p ):
+    gmelin = ( 'E. Gmelin, Z. Naturforsch. A 24 (1969) 1794',
+               '10.1515/zna-1969-1120' )
     sangster = ( 'M. J. L. Sangster, G. Peckham and D. H. Saunderson, J. '
                  'Phys. C 3 (1970) 1026', '10.1088/0022-3719/3/5/017' )
     barron = ( 'T. H. K. Barron, W. T. Berg and J. A. Morrison, Proc. R. '
@@ -361,6 +428,8 @@ def tables( p ):
               ( 'J. G. Barker, D. F. R. Mildner, J. A. Rodriguez and P. '
                 'Thiyagarajan, J. Appl. Cryst. 41 (2008) 1003',
                 '10.1107/S0021889808032858' ) ),
+            ( 'gmelin1969_cp.csv', gmelin_cp, gmelin ),
+            ( 'gmelin1969_text.csv', gmelin_text, gmelin ),
             ( 'butt1993_table1_mgo.csv', butt,
               ( 'N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49'
                 ' (1993) 171', '10.1107/S0108767392006974' ) )

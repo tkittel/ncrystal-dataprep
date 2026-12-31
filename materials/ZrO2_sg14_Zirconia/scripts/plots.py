@@ -33,6 +33,7 @@
 # validation plots, the heat capacity and entropy of Tojo et al. 1999 and of
 # NIST-JANAF, and the displacements of Howard et al. 1988.
 
+import csv
 import json
 
 import NCrystal as NC
@@ -139,6 +140,80 @@ def tojo_smoothed():
     # T (K), Cp and S (per mol of ZrO2) of Table 3 of Tojo et al.
     T, cp, _, S, _ = read_table( 'tojo1999_table3.csv' )
     return T, cp, S
+
+def read_csv( name ):
+    # Rows of a CSV file of input/ (comment lines skipped) as dicts.
+    lines = [ ln for ln in ( matutils.subdir( 'input' ) / name ).read_text()
+              .splitlines() if ln and not ln.startswith( '#' ) ]
+    return list( csv.DictReader( lines ) )
+
+def cell_matrix( a, b, c, beta ):
+    # Lattice vectors (columns, Aa) of a monoclinic cell (unique axis b).
+    be = np.radians( beta )
+    return np.array( [ [ a, 0, c * np.cos( be ) ], [ 0, b, 0 ],
+                       [ 0, 0, c * np.sin( be ) ] ] )
+
+def cartesian( u, A, beta = False ):
+    # Cartesian U (Aa^2) of uij (U11, U22, U33, U12, U13, U23) in the CIF
+    # convention, or of beta_ij (exp(-sum beta_ij h_i h_j), each off-diagonal
+    # term counted twice), in the cell of lattice vectors A.
+    u11, u22, u33, u12, u13, u23 = u
+    m = np.array( [ [ u11, u12, u13 ], [ u12, u22, u23 ], [ u13, u23, u33 ] ] )
+    n = np.linalg.norm( np.linalg.inv( A ), axis = 1 ) # a*, b*, c*
+    if beta:
+        m = m / ( 2 * np.pi**2 ) / np.outer( n, n )
+    N = np.diag( n )
+    return A @ N @ m @ N @ A.T
+
+def phonondb_axes():
+    # Principal msd (ascending) and axes (columns) of the uij of phonondb at
+    # 293 K, by site.
+    ph = phonondb()
+    A = np.array( ph['cell'] ).T
+    return { s : np.linalg.eigh( cartesian( v['uij'], A ) )
+             for s, v in ph['sites'].items() }
+
+def boysen_mono():
+    # Monoclinic ZrO2 of Boysen et al. 1991 (neutron powder diffraction on
+    # cooling from the tetragonal phase, 1270 to 1100 K, and at 300 K after
+    # the transformation, deposited supplement): {site: [(T, principal msd
+    # ascending, axes, B, B_err)]}. The Ueq of the beta_ij reproduce the
+    # printed B.
+    lat = { r['T'] : cell_matrix( *( float( r[k] ) for k in
+                                     ( 'a', 'b', 'c', 'beta' ) ) )
+            for r in read_csv( 'boysen1991_lattice_monoclinic.csv' ) }
+    b = { ( r['site'], r['T'] ) : ( float( r['B'] ), float( r['B_sd'] ) )
+          for r in read_csv( 'boysen1991_positions_monoclinic.csv' ) }
+    res = {}
+    for r in read_csv( 'boysen1991_tempfactors_monoclinic.csv' ):
+        u = [ float( r[k] ) for k in ( 'B11', 'B22', 'B33', 'B12', 'B13',
+                                       'B23' ) ]
+        w, v = np.linalg.eigh( cartesian( u, lat[r['T']], beta = True ) )
+        res.setdefault( r['site'], [] ).append(
+            ( float( r['T'] ), w, v, *b[( r['site'], r['T'] )] ) )
+    return { k : sorted( v, key = lambda x : x[0] ) for k, v in res.items() }
+
+def ueq_by_element( rows_by_site ):
+    # {T: {element: Ueq}} from {site: [(T, ..., B, B_err)]}, O the mean of O1
+    # and O2 (both of multiplicity 4).
+    res = {}
+    for site, rows in rows_by_site.items():
+        for t, *_, bb, _ in rows:
+            res.setdefault( t, {} ).setdefault( site.rstrip( '12' ),
+                                                [] ).append( bb )
+    return { t : { e : float( np.mean( v ) ) / ( 8 * np.pi**2 )
+                   for e, v in d.items() } for t, d in res.items() }
+
+def frey_rt():
+    # Ueq by element of Frey et al. 1990 at room temperature (293 K in the
+    # listings, after the heating run), from the printed B.
+    rows = { r['site'] : [ ( 293.0, float( r['B'] ), float( r['B_sd'] ) ) ]
+             for r in read_csv( 'frey1990_positions_monoclinic.csv' )
+             if r['T_listing_K'] == '293' }
+    return ueq_by_element( rows )[293.0]
+
+def axis_angle( v1, v2 ):
+    return float( np.degrees( np.arccos( min( 1.0, abs( v1 @ v2 ) ) ) ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -258,19 +333,52 @@ def plot_vdos( plt ):
     axs[-1].set_xlim( 0, 1.05e3 * E[ tot_ph > 1e-3 * tot_ph.max() ].max() )
     plots.save( fig, 'vdos.svg' )
 
+T_BOYSEN_MAX = 1200 # above, the monoclinic phase is the minority (on cooling)
+
+def measured_more():
+    # Ueq by element of Boysen et al. 1991 (300 K and the lowest high
+    # temperature, 1100 K) and of Frey et al. 1990 (room temperature), for
+    # the msd plot.
+    ue = ueq_by_element( boysen_mono() )
+    return ( ( compare.measured( 'Boysen 1991, neutron powder, after the'
+                                 ' transformation' ), 300, ue[300.0] ),
+             ( compare.measured( 'Frey 1990, neutron powder, after heating' ),
+               293, frey_rt() ),
+             ( compare.measured( 'Boysen 1991, on cooling' ), 1100,
+               ue[1100.0] ) )
+
 def plot_msd():
     # msd of the VDOS curves of the file and of phonondb against the
     # measured Uiso.
     ph = phonondb()['elements']
     review.plot_msd( thermo_files(),
-                     elements, measured, ( (
+                     elements, measured + measured_more(), tmax = 1200,
+                     calculated = ( (
                          compare.candidate( 'phonondb (phonopy)' ), 293,
                          { e : v['msd'] for e, v in ph.items() } ), ) )
-    for lbl, t, u in measured:
+    for lbl, t, u in measured + measured_more():
         for lf, f in thermo_files():
             print( f'{lbl} at {t}K: ' + ', '.join(
                 f'{e} {v:.5f} Aa^2 ({v / review.msd_at( f, t )[e]:.2f}x '
                 f'the msd of {lf})' for e, v in u.items() ) )
+
+def print_shapes():
+    # Principal msd, anisotropy, and the angle of the largest (O2: smallest)
+    # axis to that of phonondb, of Boysen et al. 1991 against phonondb.
+    ref = phonondb_axes()
+    for site, ( w, _ ) in ref.items():
+        print( f'phonondb {site} at 293 K: principal msd'
+               f' {" ".join( f"{x:.5f}" for x in w )}, anisotropy'
+               f' {matutils.anisotropy( w ):.2f}' )
+    for site, rows in boysen_mono().items():
+        k = 0 if site == 'O2' else -1
+        for t, w, v, bb, _ in rows:
+            print( f'Boysen et al. 1991, {site} at {t:g} K: principal msd'
+                   f' {" ".join( f"{x:.5f}" for x in w )}, Ueq {w.mean():.5f}'
+                   f' (B/(8 pi^2) {bb / ( 8 * np.pi**2 ):.5f}), anisotropy'
+                   f' {matutils.anisotropy( w ):.2f}, angle of the'
+                   f' {"smallest" if k == 0 else "largest"} axis to phonondb'
+                   f' {axis_angle( v[:, k], ref[site][1][:, k] ):.0f} deg' )
 
 def plot_xs( plt ):
     # Total cross sections of the file of NCrystal 4.4.6, the same with the
@@ -592,6 +700,7 @@ def validation():
         ' OCLIMAX.' )
     msd = [ review.msd_at( f, measured[0][1] ) for f in ( new, old ) ]
     msd_comments = {}
+    bf, fr = ueq_by_element( boysen_mono() ), frey_rt()
     for e in elements:
         u = measured[0][2][e]
         what = ( f'Uiso of {e}' if e == 'Zr' else
@@ -604,7 +713,15 @@ def validation():
             f' 2018 version of phonondb mp-{mpid} {msd[1][e]:.5f}'
             f' ({rel( msd[1][e], u )}). Uiso from powder data can include'
             ' static disorder, and other refinements of ZrO2 scatter'
-            ' widely, so they do not decide between the curves.' )
+            ' widely, so they do not decide between the curves. On request:'
+            ' Boysen et al. 1991 (neutron powder, after the transformation'
+            f' from the tetragonal phase) give {bf[300.0][e]:.5f} Aa^2 at'
+            f' 300 K ({rel( bf[300.0][e], msd[0][e] )} against {fn}) and'
+            f' {bf[1100.0][e]:.5f} Aa^2 at 1100 K'
+            f' ({rel( bf[1100.0][e], review.msd_at( new, 1100 )[e] )}), Frey'
+            f' et al. 1990 {fr[e]:.5f} Aa^2 at room temperature after heating'
+            f' ({rel( fr[e], msd[0][e] )}): both publications find static'
+            ' disorder in the monoclinic phase.' )
     no_vdos = ( f'The phonon density of states of monoclinic {name} measured'
                 ' by inelastic neutron scattering from 300 K up (Li et al.,'
                 ' Phys. Rev. B 91, 144302, 2015) is only given in figures,'
@@ -617,11 +734,21 @@ title = "displacements of {e}"
 cfg = [""]
 comment = {q( msd_comments[e] )}
 xmin = 5
-xmax = 1000
+xmax = 1200
 
 [[plot.data]]
 literature = "howard1988_{lo}_{e.lower()}"
 element = "{e}"
+
+[[plot.data]]
+literature = "boysen1991_{lo}_{e.lower()}"
+element = "{e}"
+extra = true
+
+[[plot.data]]
+literature = "frey1990_{lo}_{e.lower()}"
+element = "{e}"
+extra = true
 
 ''' for e in elements )
     return f'''\
@@ -704,6 +831,45 @@ def export_howard():
                 'msd_AA2' : [ u[e] ] } ] )
 
 
+def export_boysen_frey():
+    ue = ueq_by_element( boysen_mono() )
+    temps = [ t for t in sorted( ue ) if t < T_BOYSEN_MAX ]
+    ref = { 'authors' : [ 'H.Boysen', 'F.Frey', 'T.Vogt' ], 'title' :
+            'Neutron powder investigation of the tetragonal to monoclinic'
+            ' phase transformation in undoped zirconia', 'publication' :
+            'Acta Crystallographica B47 (1991) 881-886', 'year' : 1991,
+            'doi' : '10.1107/S010876819100856X' }
+    for e in elements:
+        what = ( f'Ueq of {e}' if e == 'Zr' else 'Mean Ueq of the two O sites'
+                 ' (both of multiplicity 4)' )
+        compare.export_literature(
+            f'boysen1991_{name.lower()}_{e.lower()}', ref,
+            f'{what} in monoclinic {name}, from the isotropic B of a Rietveld'
+            ' refinement of high-resolution neutron powder diffraction (D2B,'
+            ' ILL) with anisotropic temperature factors (deposited supplement'
+            ' SUP 54414, p. 2), on cooling from the tetragonal phase at'
+            f' {listed( [ f"{t:g}" for t in temps[1:] ] )} K (where the'
+            ' monoclinic phase is the majority), and at 300 K after the'
+            ' transformation. The publication finds static disorder and'
+            ' microstrain at 300 K (B extrapolates to a non-zero value at'
+            ' 0 K), so these are upper bounds of the thermal msd.', 'msd',
+            [ { 'temperatures_K' : temps,
+                'msd_AA2' : [ round( ue[t][e], 5 ) for t in temps ] } ] )
+        compare.export_literature(
+            f'frey1990_{name.lower()}_{e.lower()}', dict(
+                ref, authors = [ 'F.Frey', 'H.Boysen', 'T.Vogt' ], title =
+                'Neutron powder investigation of the monoclinic to'
+                ' tetragonal phase transformation in undoped zirconia',
+                publication = 'Acta Crystallographica B46 (1990) 724-730',
+                year = 1990, doi = '10.1107/S0108768190007509' ),
+            f'{what} in monoclinic {name}, from the isotropic B of a Rietveld'
+            ' refinement of neutron powder diffraction (D2B, ILL) at room'
+            ' temperature (293 K in the computer listing of the deposited'
+            ' supplement SUP 53479, p. 2), after the heating run. The'
+            ' publication finds static disorder in the monoclinic phase.',
+            'msd', [ { 'temperatures_K' : [ 293.0 ],
+                       'msd_AA2' : [ round( frey_rt()[e], 5 ) ] } ] )
+
 def export_tojo():
     lo = name.lower()
     T, cp = tojo()
@@ -728,6 +894,7 @@ def datalib():
     export_thermo()
     export_tojo()
     export_howard()
+    export_boysen_frey()
 
 def main():
     plt = plots.plt()
@@ -742,6 +909,7 @@ def main():
     plot_msd()
     plot_xs( plt )
     datalib()
+    print_shapes()
     summary()
 
 if __name__ == '__main__':

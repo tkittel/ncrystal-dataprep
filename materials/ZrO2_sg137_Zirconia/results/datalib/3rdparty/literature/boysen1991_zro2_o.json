@@ -1,0 +1,20 @@
+{
+ "id": "boysen1991_zro2_o",
+ "reference": {
+  "authors": ["H.Boysen", "F.Frey", "T.Vogt"],
+  "title": "Neutron powder investigation of the tetragonal to monoclinic phase transformation in undoped zirconia",
+  "publication": "Acta Crystallographica B47 (1991) 881-886",
+  "year": 1991,
+  "doi": "10.1107/S010876819100856X"
+ },
+ "origin": "Isotropic temperature factor B of O in undoped ZrO2 (stable tetragonal above about 1440 K, metastable below on cooling), from Rietveld refinement of high-resolution neutron powder diffraction (D2B, ILL) with anisotropic temperature factors on cooling from 1190 to 1900 K (deposited supplement SUP 54414, pp. 3 and 5). Below 1190 K the tetragonal phase is the minority (left out). The refinement gives O/Zr = 1.06 at all temperatures.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [1190.0, 1220.0, 1270.0, 1380.0, 1450.0, 1550.0, 1600.0, 1900.0],
+   "b_AA2": [2.7103, 2.6647, 2.7613, 2.9264, 3.0768, 3.2912, 3.4344, 4.0819],
+   "b_err_AA2": [0.1739, 0.1013, 0.0888, 0.1033, 0.1017, 0.1055, 0.1056, 0.1137]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+# D. Jarosch and G. Heger, TMPM Tschermaks Mineral. Petrogr. Mitt. 35 (1986)
+# 127, Table 1 (p. 129): positions and anisotropic displacement parameters
+# beta (T = exp[-(h^2 beta11 + ... + 2hk beta12 + ...)]) of aragonite (Pmcn)
+# from single crystal neutron diffraction at room temperature (0.8314 Aa,
+# 666 reflections, Rw 0.014), natural crystal with 0.15 wt% SrO. All values
+# and their sd are the printed integers, true value = entry x 1e-5. Cell (p.
+# 128, X-ray): a = 4.9611(4), b = 7.9672(6), c = 5.7407(4) Aa.
+atom,x,x_sd,y,y_sd,z,z_sd,beta11,beta11_sd,beta22,beta22_sd,beta33,beta33_sd,beta12,beta12_sd,beta13,beta13_sd,beta23,beta23_sd
+Ca,25000,,41508,5,24046,8,676,12,264,5,505,9,0,,0,,11,6
+C,25000,,76211,4,8518,6,450,8,226,3,304,6,0,,0,,4,4
+O1,25000,,92224,4,9557,8,1152,12,213,4,664,8,0,,0,,-32,5
+O2,47347,5,68065,3,8726,5,518,7,365,3,700,6,114,4,-12,6,46,3

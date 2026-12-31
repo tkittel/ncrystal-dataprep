@@ -135,7 +135,11 @@ decided in `elements/Ca`), which lowers the scattering of CaO by about
   1354 at 40K and 4720 at 60K: a misprint, kept in the CSV file with the
   flag `misprint` and left out of the comparisons and of the literature
   data (said in its origin). The value at 230K (36790) is used as
-  printed.
+  printed. A second independent transcription of the table agrees in
+  every value. The entropy printed for 273.15K, 38.3 J/(K mol) (also in
+  the abstract), equals the integral of the CaO column to 298.15K (38.2),
+  not to 273.15K (34.6), as for MgO (see MgO_sg225_Periclase). It is not
+  used here.
 - D. H. Saunderson and G. E. Peckham, J. Phys. C 4 (1971) 2009: phonon
   frequencies of a single crystal at 293K by inelastic neutron scattering
   along [100], [110] and [111] (Table 1), the elastic and dielectric

@@ -1,0 +1,19 @@
+{
+ "id": "boysen1991_zro2_o",
+ "reference": {
+  "authors": ["H.Boysen", "F.Frey", "T.Vogt"],
+  "title": "Neutron powder investigation of the tetragonal to monoclinic phase transformation in undoped zirconia",
+  "publication": "Acta Crystallographica B47 (1991) 881-886",
+  "year": 1991,
+  "doi": "10.1107/S010876819100856X"
+ },
+ "origin": "Mean Ueq of the two O sites (both of multiplicity 4) in monoclinic ZrO2, from the isotropic B of a Rietveld refinement of high-resolution neutron powder diffraction (D2B, ILL) with anisotropic temperature factors (deposited supplement SUP 54414, p. 2), on cooling from the tetragonal phase at 1100, 1150 and 1190 K (where the monoclinic phase is the majority), and at 300 K after the transformation. The publication finds static disorder and microstrain at 300 K (B extrapolates to a non-zero value at 0 K), so these are upper bounds of the thermal msd.",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [300.0, 1100.0, 1150.0, 1190.0],
+   "msd_AA2": [0.01147, 0.02966, 0.02985, 0.02844]
+  }
+ ]
+}

@@ -121,8 +121,9 @@
   "1 936" without decimal point (above the values at 5 to 10K), 130K
   35 980 is 300 below the mean of 120 and 140K where the table is smooth
   within 30, and 300K 47 500 is 810 above 290K (steps of 300 to 360 from
-  250 to 290K, NIST-JANAF 47 329 at 300K). The entropy at 273.15K is
-  65.9(0.1) in the table and 66.9 in the abstract. E. Gmelin, Z.
+  250 to 290K, NIST-JANAF 47 329 at 300K). A second independent
+  transcription of the table agrees in every value. The entropy at
+  273.15K is 65.9(0.1) in the table and 66.9 in the abstract. E. Gmelin, Z.
   Naturforsch. A 25 (1970) 887, doi:10.1515/zna-1970-0614: moments of
   the spectrum derived from Cp (not used).
 - Heat capacity and entropy: NIST-JANAF table Ba-034. Per its text, Cp
