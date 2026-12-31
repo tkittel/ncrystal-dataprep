@@ -337,7 +337,9 @@ def plot_xs_exfor( plt ):
 
 comment = ( 'Below the Bragg cut-off (2.4 meV) the measurements of Palevsky, '
             'Zhitarev et al. and Knopf et al. are 12-18% below the model, '
-            'Mayer et al. agree with it. Above it, the data of Palevsky and '
+            'those of Mayer et al. scatter about 10% above it. Above the '
+            'cut-off Mayer et al. agree with the model within 2%, and the '
+            'data of Palevsky and '
             'of Havens et al. lie between the curves with and without Bragg '
             'scattering, as for large crystals.' )
 

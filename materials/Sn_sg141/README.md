@@ -46,7 +46,7 @@ The old header names neither a temperature nor a phase range. White tin is
 the stable form from 286K (13C, below which grey tin, alpha-Sn, is stable)
 up to the melting point 505K. The transformation is so slow that beta-Sn
 is usually found at lower temperatures as well, so the file is still used
-there. The header now says so. The old VDOS paragraph names only three of
+there. The header of the new file says so. The old VDOS paragraph names only three of
 the six authors of Barla et al. (2000), and the curve is not their
 measurement but the theory curve shown with it (Brovman and Kagan 1966).
 
@@ -58,7 +58,8 @@ measurement but the theory curve shown with it (Brovman and Kagan 1966).
 - CODATA key values (Cox, Wagman and Medvedev 1989): S(298.15K)=51.18(8)
   J/(K mol) for white tin. No NIST-JANAF table exists for Sn.
 - Electronic heat capacity coefficient 1.80 mJ/(K^2 mol): C. A. Bryant and
-  P. H. Keesom, Phys. Rev. 123, 491 (1961) (abstract).
+  P. H. Keesom, Phys. Rev. 123, 491 (1961),
+  https://doi.org/10.1103/PhysRev.123.491 (abstract).
 - Mossbauer anisotropy f(001)/f(100)=0.65(2) at zero pressure: A. A.
   Opalenko and A. A. Kornilova, Phys. Status Solidi B 150, 25 (1988),
   https://doi.org/10.1002/pssb.2221500104 (abstract).
@@ -176,7 +177,7 @@ in the datalib checkout (which has five of them, without Zhitarev et al.).
   asked for).
 - The cold neutron data are 12-18% below the model (absorption). Worth
   checking the absorption cross section of Sn in NCrystal's element data
-  (0.626 barn) against current evaluations.
+  (0.626 barn) against nuclear data evaluations.
 - Hong et al. give a Debye temperature (161K) that implies a msd 30% lower
   than the curves, but the paper itself could not be read.
 - COD 9008570, 9017494 and 1540069 have wrong cells or space groups, COD

@@ -122,7 +122,7 @@ def plot_vdos( plt ):
         ax.plot( 1e3 * Ef, gf / 1e3, lw = 1,
                  label = 'file (phonondb 2018 and OCLIMAX, Ramic)' )
         ax.plot( 1e3 * E, ph[e] / 1e3, lw = 1, label = 'phonondb (PBEsol, '
-                 'current version)' )
+                 'NIMS, retrieved 2026-12-13)' )
         tot_file = tot_file + fractions[e] * np.interp( E, Ef, gf,
                                                         right = 0.0 )
         tot_ph = tot_ph + fractions[e] * ph[e]

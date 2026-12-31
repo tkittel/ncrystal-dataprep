@@ -1,5 +1,5 @@
 summary = """
-Tantalum in its bcc structure (Mueller 1977, COD 1541266, a=3.30256Aa), stable from 0 to 3258K. The VDOS comes from a Born-von Karman model of seven force constants fitted to the phonon frequencies measured at the zone boundary (H and N) and to the elastic constants of Katahara et al. (1976). Its mean squared displacement at 293K is 2.2% below B=0.32(1)Aa^2 of Butt et al. (1988), as is the one of the spectrum of Woods (1964). Entropy 1.1% below NIST-JANAF at 298K. Machine-learned potentials (MACE-OMAT-0 and others) give a 40% larger one, from too soft transverse phonons.
+Tantalum in its bcc structure (Mueller 1977, COD 1541266, a=3.30256Aa), stable from 0 to 3258K. The VDOS comes from a Born-von Karman model of seven force constants fitted to the phonon frequencies measured at the zone boundary (H and N) and to the elastic constants of Katahara et al. (1976). Its mean squared displacement at 293K is 2.2% below both B=0.32(1)Aa^2 of Butt et al. (1988) and the same value from the spectrum of Woods (1964). Entropy 1.1% below NIST-JANAF at 298K. Machine-learned potentials (MACE-OMAT-0 and others) give a 40% larger one, from too soft transverse phonons.
 
 Absorption is taken as 1/v: from the resonances of 181Ta (4.28eV and above) the capture cross section of ENDF/B-VIII.0 is higher by 2% at 0.1eV, 5% at 0.2eV, 16% at 0.5eV and 42% at 1eV, so the file is not suited to epithermal neutrons. One harmonic spectrum is used at all temperatures.
 """
@@ -12,7 +12,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Ta_sg229_mace-omat-0.ncmat"
 label = "MACE-OMAT-0 (machine-learned potential)"
-reason = "Harmonic phonons of the universal machine-learned potential MACE-OMAT-0 at the measured cell: zone boundary frequencies within 5% of the measured ones, but transverse acoustic branches far too soft (c44 = 33 GPa against 82 to 87 GPa measured), so the mean squared displacement at 293 K is 41% above the one of Butt et al. 1988 (Bragg cross section 12% below that of Ta_sg229.ncmat at 1 Aa wavelength, 23% at 0.6 Aa) and the entropy 5.5% above NIST-JANAF at 298 K. Seven other potentials tried are as soft or softer."
+reason = "Harmonic phonons of the universal machine-learned potential MACE-OMAT-0 at the measured cell: zone boundary frequencies within 5% of the measured ones, but transverse acoustic branches far too soft (c44 = 33 GPa against 82 to 87 GPa measured), so the mean squared displacement at 293 K is 41% above the one of Butt et al. 1988 (Bragg cross section 12% below that of Ta_sg229.ncmat at 1 Aa wavelength, 23% at 0.6 Aa) and the entropy 5.5% above NIST-JANAF at 298 K. The seven other potentials tried give mean squared displacements 37 to 155% above the one of Butt et al."
 
 [[datafile]]
 file = "Ta_sg229_sevennet-omat.ncmat"

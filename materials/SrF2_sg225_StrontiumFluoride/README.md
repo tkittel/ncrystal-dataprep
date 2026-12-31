@@ -10,7 +10,7 @@
   (NBS Circular 539), phonondb entry named SrF2 (was "Files for CaO"),
   dead phonondb address replaced, tool name dropped, OCLIMAX reference
   fixed, note that both sites are cubic (no uij).
-- VDOS curves checked against the current phonondb entry, NIST-JANAF
+- VDOS curves checked against the later phonondb entry, NIST-JANAF
   heat capacities and the displacement of Sr measured by Forsyth et al.
   1989: kept.
 
@@ -64,7 +64,8 @@ and not listed:
 ## Dynamics
 
 The VDOS curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic)
-agree with those of the current phonondb entry, analysed with phonopy
+agree with those of the later phonondb entry (NIMS, retrieved
+2026-12-13), analysed with phonopy
 (`scripts/phonons.py`, mesh 25x25x25, no imaginary modes):
 
 | | msd at 293K, file | phonondb curve | phonopy | mean energy, file | phonondb |

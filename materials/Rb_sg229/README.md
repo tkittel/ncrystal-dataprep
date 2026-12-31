@@ -197,8 +197,8 @@ scaling of the 120K curve, with the shape of measured phonons:
 | msd at 293.15K [Aa^2] | |
 | --- | --- |
 | NCrystal 4.4.6 (kept) | 0.1761 |
-| 205K | 0.2131 |
-| 205K extrapolated to 293K | 0.2367 |
+| 205K | 0.2132 |
+| 205K extrapolated to 293K | 0.2368 |
 | 120K curve scaled to the entropy at 298.15K | 0.2029 |
 | model of Sears and Shelley 1991 (from the 120K distribution) | 0.1680 |
 
@@ -269,7 +269,7 @@ On the validation page (`results/datalib/`):
   from 1 to 5 eV), treated as K_sg229 treats the potassium data of the
   same work (9% above). In this range the cross section hardly depends
   on the VDOS. About half of the offset may come from NCrystal's element
-  data (element data audit of the manager, December 2026): the
+  data (checked in December 2026): the
   incoherent cross section of Rb, 0.5 b, is the estimate of Sears 1992,
   while Koester, Knopf and Waschkowski 1981 (EXFOR 21842) measured a free
   coherent cross section of 6.26(4) b and an incoherent one of about 0

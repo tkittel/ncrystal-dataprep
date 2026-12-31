@@ -23,7 +23,7 @@ Changes against Pd_sg225.ncmat of NCrystal 4.4.6:
 
 - Cell a=3.8898 Aa, density 12.010 g/cm3: agrees with Owen and Yates 1933
   (3.8824 kX = 3.8902 Aa at 18C) and Ellner 1981, Bragg cross sections
-  within 0.4 to 0.7% (`results/plots/structures.svg`). mp-2 (PBE) is 0.7%
+  within 0.4 to 0.7% (`results/plots/structures.svg`). mp-2 (DFT, a=3.917 Aa) is 0.7%
   larger. No quick fix needed.
 - The VDOS was digitised from Fig. 4 (296K) of the Landolt-Boernstein
   chapter, not taken from its Table 4: compared with the tabulated 296K

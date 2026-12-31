@@ -209,7 +209,7 @@ def main():
     fetch.cod_cif( p, 1541266, note = ( 'Mueller 1977, precision lattice'
                                         ' parameter, used' ) )
     fetch.cod_cif( p, 9008552, note = 'Wyckoff 1963' )
-    fetch.mp_cif( p, 50, note = 'DFT (PBE), relaxed cell' )
+    fetch.mp_cif( p, 50, note = 'DFT, relaxed cell' )
     fetch.janaf( p, 'Ta-002', note = 'Cp and S of crystalline Ta' )
     fetch.exfor( p, EXFOR )
     endf_resonances( p )

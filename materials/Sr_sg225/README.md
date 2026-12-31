@@ -33,7 +33,7 @@ Changes of `results/Sr_sg225.ncmat` against Sr_sg225.ncmat of NCrystal
   shifted by half a lattice vector, identical cross sections. Kept, as
   the data lines of a header-only fix are not rewritten (the header says
   so). COD 9012726 (Hirst, King and Kanda 1956, X-ray at 298K, a=6.076 Aa,
-  -0.14%) and mp-76 (PBE, a=6.0672 Aa, -0.29%) agree (Bragg cross sections
+  -0.14%) and mp-76 (DFT, a=6.0672 Aa, -0.29%) agree (Bragg cross sections
   0.7% and 1.3% apart on average from 0.5 to 8 Aa, from the cell alone).
   Alcock et al. 1993 (Table 1.1) give a=0.6084 nm at 298K.
 - Phase range: alpha (fcc) Sr up to 820K (NIST-JANAF Sr-002, Alcock et

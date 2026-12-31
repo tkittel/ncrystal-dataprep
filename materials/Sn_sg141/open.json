@@ -1,7 +1,7 @@
 {
  "papers_wanted": [],
  "questions": [
-  "Sn: the VDOS of the file (Brovman and Kagan 1966 theory) has phonon energies 7.8% below the measured entropy, a new one from the force constants of mp-84 3.5% above (msd at 293K 0.0260 against 0.0199, from the entropy about 0.022). Use the new one with its uij, or keep the old? Not signed off until decided.",
-  "Sn: cold-neutron cross sections (Palevsky, Zhitarev, Knopf) suggest an absorption cross section of about 0.55 b instead of 0.626 b."
+  "Sn: the VDOS of the file (theory of Brovman and Kagan 1966, digitised from a figure) has phonon energies 7.8% below those the measured entropy at 298.15K implies, a new one from the Materials Project force constants of mp-84 (phonopy) 3.5% above (msd at 293K 0.0260 against 0.0199 Aa^2, from the entropy about 0.022 Aa^2). The new one comes with uij (U33/U11=1.13, in line with the anisotropy of the Mossbauer effect). Use the new curve with its uij, or keep the old one without uij? Not signed off until decided.",
+  "Sn: below the Bragg cut-off (2.4 meV) the total cross sections of Palevsky 1954, Zhitarev et al. 1981 and Knopf et al. 1997 are 12 to 18% below the file (the new dynamics changes this by 1%). At 0.5 meV the file has 4.97 b, of which 4.45 b is absorption (NCrystal's 0.626 b at 2200 m/s), and Zhitarev et al. measure 4.3 b, less than the absorption alone: the data suggest about 0.55 b. Mayer et al. 1981 are 10% above the file there. Check the absorption cross section of Sn in NCrystal's element data against nuclear data evaluations, or leave it?"
  ]
 }

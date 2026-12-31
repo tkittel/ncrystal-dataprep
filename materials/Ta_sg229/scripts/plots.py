@@ -673,7 +673,8 @@ measured ones, but transverse acoustic branches far too soft (c44 = 33 GPa \
 against 82 to 87 GPa measured), so the mean squared displacement at 293 K is \
 41% above the one of Butt et al. 1988 (Bragg cross section 12% below that of \
 Ta_sg229.ncmat at 1 Aa wavelength, 23% at 0.6 Aa) and the entropy 5.5% above \
-NIST-JANAF at 298 K. Seven other potentials tried are as soft or softer."
+NIST-JANAF at 298 K. The seven other potentials tried give mean squared \
+displacements 37 to 155% above the one of Butt et al."
 
 [[datafile]]
 file = "Ta_sg229_sevennet-omat.ncmat"

@@ -45,7 +45,7 @@ None: a new file.
   Aa (precision lattice parameter, paper closed access, not held: the
   temperature and purity are not in the CIF). COD 9008552: Wyckoff 1963,
   a=3.3058 Aa. The other entries of Ta alone in COD are beta-Ta (P-42_1m)
-  or calculated fcc structures. Materials Project mp-50 (PBE, cubic
+  or calculated fcc structures. Materials Project mp-50 (DFT, cubic
   a=3.3098 Aa) has no phonons (neither pheasy nor DFPT), phonondb has no
   elements.
 - Woods 1964 (Phys. Rev. 136, A781, closed access, not held, in
@@ -94,7 +94,7 @@ None: a new file.
 
 Im-3m, Ta at 2a (0,0,0), a=3.30256 Aa (COD 1541266). The site is cubic, so
 the displacements are isotropic. The cell of Wyckoff 1963 is 0.1% larger
-(density 0.29% lower), that of mp-50 (PBE) 0.22% larger. Bragg cross
+(density 0.29% lower), that of mp-50 (DFT) 0.22% larger. Bragg cross
 sections at 293.15K with the dynamics of the proposal:
 
 ![Structures](results/plots/structures.svg)
@@ -130,7 +130,7 @@ its MPA head (larger supercells ran out of memory), force constants
 symmetrised. `scripts/phonons.py` makes the VDOS and msd at 293K (mesh of
 120 Aa). In the measured cell the potentials are under 1.9 (MACE-OMAT-0)
 to 3.8 GPa (CHGNet) of compression, none has imaginary modes. MACE-OMAT-0
-with 4x4x4, 6x6x6 and 8x8x8 supercells gives msd at 293K within 3% of each
+with 4x4x4, 6x6x6 and 8x8x8 supercells gives msd at 293K within 3.3% of each
 other (0.00555, 0.00573, 0.00559 Aa^2).
 
 ### Candidates against the measurements
@@ -171,10 +171,10 @@ branches (measured: about 266, 158 to 161, 82 to 87 GPa):
 | CHGNet 0.3.0 | 3.32 | 4.15 | 1.11 | 2.42 | 35% | 203 | 147 | 33 |
 
 The best potentials are close to the measured frequencies at the zone
-boundary, but all have transverse acoustic branches far too soft (c44 33
+boundary, but all have transverse acoustic branches far too soft (c44 9
 to 61 GPa against 82 to 87 GPa, PBE itself gives 71 to 75 GPa according to
-Thompson et al.). That weights the low energies (alpha 2 to 3 times that
-of Woods) and raises the msd. Sound velocities, measured frequencies and
+Thompson et al.). That weights the low energies (alpha of the best ones 2
+to 3 times that of Woods) and raises the msd. Sound velocities, measured frequencies and
 branches:
 
 ![Dispersion](results/plots/dispersion.svg)
@@ -190,7 +190,7 @@ section at 293.15K and 1 Aa against the proposal:
 | fit, Featherston and Neighbours | 0.00392 | -3.4% (-1.1 sigma) | +0.3% |
 | MACE-OMAT-0 | 0.00572 | +41% | -11.6% |
 | SevenNet-MF-ompa, OMat24 head | 0.00568 | +40% | -11.4% |
-| other potentials | 0.0055 to 0.0101 | +35 to +150% | |
+| other potentials | 0.0056 to 0.0103 | +37 to +155% | |
 
 The model of Sears and Shelley from the spectrum of Woods gives the same
 B=0.32 Aa^2 as Butt et al. With the msd of Butt et al. the Bragg cross

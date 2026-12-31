@@ -10,7 +10,7 @@
 - Header: reference of the cell, names the COD entries as older
   measurements, adds "3C-SiC", replaces the dead phonondb address, drops
   the tool name.
-- VDOS curves unchanged: they agree with the current phonondb entry and
+- VDOS curves unchanged: they agree with the later phonondb entry and
   with the heat capacity and entropy of NIST-JANAF.
 - No measured total cross sections of SiC were found in EXFOR.
 
@@ -70,7 +70,8 @@ the displacements are isotropic (no uij). Only the cell changes:
 ## Dynamics
 
 The VDOS curves of the file (phonondb of 2015 and OCLIMAX, by K. Ramic)
-agree with the current phonondb entry, analysed here with phonopy
+agree with the later phonondb entry (NIMS, retrieved 2026-12-13),
+analysed here with phonopy
 (`scripts/phonons.py`, Born charges included). The C curve of the file
 has its optical peaks a little higher:
 

@@ -23,7 +23,7 @@ Changes against Pt_sg225.ncmat of NCrystal 4.4.6:
 - Cell a=3.9231 Aa, density 21.460 g/cm3: agrees with Owen and Yates 1933
   (3.9158 kX = 3.9237 Aa at 18C), Bragg cross sections within 1%
   (`results/plots/structures.svg`, the 1% from 3.9158 read as Aa). mp-126
-  (PBE) is 0.5% larger. No quick fix needed.
+  (DFT, a=3.943 Aa) is 0.5% larger. No quick fix needed.
 - The VDOS was digitised from Fig. 3 (90K) of the chapter, calculated
   from the sixth neighbour force constants fitted to the phonons of
   Dutton, Brockhouse and Miiller 1972. Table 5 of the chapter tabulates
