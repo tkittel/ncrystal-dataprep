@@ -1,0 +1,20 @@
+{
+ "id": "desai1986_fe_entropy",
+ "reference": {
+  "authors": ["P.D.Desai"],
+  "title": "Thermodynamic properties of iron and silicon",
+  "publication": "Journal of Physical and Chemical Reference Data 15 (1986) 967",
+  "year": 1986,
+  "doi": "10.1063/1.555761"
+ },
+ "origin": "Entropy of iron from 1 to 298.15 K, integrated from the recommended heat capacities of Table 1 (p. 968) of the publication (trapezoids of Cp/T, from gamma T + beta T^3 at 1 K with the gamma and Debye temperature at 0 K recommended there): 27.088 J/(K mol) at 298.15 K against 27.085 J/(K mol) printed there.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 75.0, 80.0, 90.0, 100.0, 110.0, 120.0, 125.0, 130.0, 140.0, 150.0, 160.0, 170.0, 175.0, 180.0, 190.0, 200.0, 210.0, 220.0, 225.0, 230.0, 240.0, 250.0, 260.0, 270.0, 273.15, 280.0, 290.0, 298.15],
+   "s_J_per_K_mol": [0.004948, 0.009939, 0.01501, 0.02019, 0.02553, 0.03104, 0.03673, 0.04267, 0.04895, 0.05568, 0.09613, 0.1511, 0.2287, 0.3362, 0.6541, 1.128, 1.784, 2.625, 3.11, 3.627, 4.734, 5.911, 7.131, 8.367, 8.987, 9.605, 10.83, 12.05, 13.24, 14.41, 14.99, 15.55, 16.67, 17.76, 18.82, 19.85, 20.36, 20.86, 21.84, 22.8, 23.73, 24.64, 24.92, 25.53, 26.4, 27.09]
+  }
+ ]
+}

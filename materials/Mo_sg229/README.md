@@ -13,6 +13,11 @@
   reference with chapter, figure and DOI and the force constants it comes
   from, note that its msd is 12% below the measured B and what that does
   to Bragg scattering, with numbers.
+- Heat capacity and entropy compared from 1K with the recommended values of
+  Desai 1987 (see Validation): the curve agrees within 0.8% from 60 to
+  298K and within -4.4 to +2.5% from 20 to 50K. Below 20K Desai's values
+  disagree with each other. No fault of the curve, so the data file is
+  unchanged. The question is in `open.json`.
 
 ## Review of the existing file
 
@@ -32,8 +37,10 @@ The triage claims were checked and hold:
   (0.25(2), -1.5 sigma), -0.2% against Sears and Shelley 1991 (fitted to
   the same spectrum of Powell et al.).
 - Heat capacity against NIST-JANAF Mo-002 with gamma T removed (gamma 2.0
-  mJ/(K^2 mol), Kittel): +0.7% (100K), -0.3% (200K), -1.1% (298K).
-  Entropy: phonon energies within 0.2% of the curve from 100 to 298K.
+  mJ/(K^2 mol), Kittel, as in the header): +0.7% (100K), -0.3% (200K),
+  -1.1% (298K). Entropy: phonon energies within 0.2% of the curve from 100
+  to 298K. With gamma 1.85 mJ/(K^2 mol) of Desai 1987 and Cp - Cv removed:
+  +0.7%, 0.0%, -0.6%, and within 0.3%.
 
 Header problems found and fixed: title, no phase range, one source cited
 twice, no Materials Project entry, VDOS reference to the volume only.
@@ -47,7 +54,29 @@ twice, no Materials Project entry, VDOS reference to the volume only.
   identify it).
 - NIST-JANAF Mo-002 (melting point 2896K, Cp and S from 100K).
 - C. Kittel, Introduction to Solid State Physics, 8th ed. (2005), chapter
-  6, table 2: gamma 2.0 mJ/(K^2 mol).
+  6, table 2: gamma 2.0 mJ/(K^2 mol) (cited in the header).
+- K. W. Katahara, M. H. Manghnani, L. C. Ming and E. S. Fisher, "b.c.c.
+  transition metals under pressure: results from ultrasonic interferometry
+  and diamond-cell experiments", report CONF-760716-4 (Argonne National
+  Laboratory, 1976), https://www.osti.gov/biblio/7317845, Table 2, p. 19:
+  isothermal bulk modulus of molybdenum from ultrasonic measurements,
+  2.6099 Mbar (261.0 GPa) at 25C, for Cp - Cv.
+- P. D. Desai, "Thermodynamic properties of manganese and molybdenum", J.
+  Phys. Chem. Ref. Data 16 (1987) 91, https://doi.org/10.1063/1.555794
+  (free reprint at https://srd.nist.gov/jpcrdreprint/1.555794.pdf): Table 9
+  (p. 98), recommended Cp from 0.4 to 298.15K (normal state, below 0.912K
+  in a magnetic field, the superconducting values not used), gamma 1.85(2)
+  mJ/(K^2 mol), Debye temperature at 0K 430(20)K (Table 8, with 21
+  measured values from 375 to 527K), S(298.15K) 28.592(80) J/(K mol),
+  uncertainty of Cp 3% below 10K and 1.5% from 10 to 298.15K (p. 101).
+  Transcribed into `input/desai1987_table9.csv` (rows checked against the
+  page, the values at 10, 15 and 20K among them). Desai bases it on
+  calorimetry (Horowitz and Daunt, Wolcott, Morin and Maita, Taylor and
+  Finch, Clusius and Franzosini and others from 4K), not held.
+- R. J. Corruccini and J. J. Gniewek, "Thermal expansion of technical
+  solids at low temperatures", NBS Monograph 29 (1961),
+  https://doi.org/10.6028/NBS.MONO.29, Table 2.1: linear expansion
+  coefficient of molybdenum (10 to 300K), for Cp - Cv = T V beta^2 K_T.
 - N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
   (1988) 396, doi 10.1107/S0108767387011929, and V. F. Sears and S. A.
   Shelley, Acta Cryst. A47 (1991) 441, doi 10.1107/S0108767391002970
@@ -81,7 +110,8 @@ Phonon energies 6.5% lower (all scaled) would match B=0.25 Aa^2: the Bragg
 cross section at 293K would drop by 2.8% at 1 Aa (6.6% at 0.6 Aa, 0.9% at
 1.8 Aa), inelastic scattering rise by 13% at 1 Aa, and the total change by
 less than 0.2% from 0.6 to 6 Aa. Heat capacity and entropy, which agree
-within 1.1% and 0.2%, speak against such a softening, so the curve is kept.
+within 0.8% from 60 to 298K and imply phonon energies within 0.3% of the
+curve (Desai 1987), speak against such a softening, so the curve is kept.
 
 ## Validation
 
@@ -95,13 +125,61 @@ cut-off. Levin et al. 1951: 1.003 (0.1-1 eV). Meaze et al. 2007: 0.940,
 Mazher 1984: 0.861, 0.919, 0.916. Over 10 eV the resonances are not in the
 file.
 
+Heat capacity and entropy: the curve against Desai 1987 (Table 9) less
+gamma T (1.85(2) mJ/(K^2 mol), Desai 1987) and Cp - Cv (T V beta^2 K_T,
+0.13% at 100K, 0.44% at 200K, 0.71% at 298K), by range of the rows from 1K
+(mean, range, uncertainty of the lattice part from those of Cp and gamma,
+mean share of Cp - Cv):
+
+| T [K] | Cv / Cv(measured) - 1 | range | uncertainty | Cp - Cv |
+| --- | --- | --- | --- | --- |
+| 1 to 4 | -12.6% | -18.7 to +1.7% | 18 to 300% | 0.00% |
+| 5 to 10 | +11.4% | -10.8 to +30.4% | 3.5 to 13% | 0.00% |
+| 15 to 20 | +11.0% | -2.5 to +24.5% | 1.8 to 2.3% | 0.00% |
+| 25 to 50 | -0.5% | -4.4 to +2.5% | 1.5 to 1.7% | 0.01% |
+| 60 to 100 | +0.2% | -0.2 to +0.7% | 1.5% | 0.08% |
+| 110 to 200 | +0.2% | -0.1 to +0.8% | 1.5% | 0.30% |
+| 210 to 298.15 | -0.4% | -0.6 to -0.2% | 1.5% | 0.61% |
+
+Single rows: -18.7% (2K, uncertainty 62%), -10.8% (5K, 13%), +30.4% (10K,
+3.5%), +24.5% (15K, 2.3%), -2.5% (20K, 1.8%), -2.4% (30K), +2.5% (40K),
++1.9% (50K), -0.2% (60K), +0.7% (100K), -0.1% (200K), -0.5% (298.15K).
+Entropy integrated from the table (28.581 J/(K mol) at 298.15K, 28.592(80)
+printed), less gamma T, against the curve (S/S-1, uncertainty for fully
+correlated errors of Cp, phonon energies implied): +9.9% (15%) at 10K,
++9.1% (4.1%) at 20K, +0.9% (1.7%) at 50K, +0.6% (1.6%, +0.2%) at 100K,
++0.2% (1.6%, +0.2%) at 200K, -0.2% (1.6%, -0.2%) at 298K. NIST-JANAF gives
+an entropy 0.08% higher at 298.15K.
+
+Debye temperature at 0K: 457.3K for the curve (from its E^2 part below the
+grid at 10.34 meV, an extrapolation), 430(20)K recommended by Desai: Cv
+17% lower in the T^3 limit (the Debye temperatures 1.4 standard
+deviations apart). The 21 measured values Desai lists (his Table 8) range from
+375 to 527K, with median 458K.
+
+The table of Desai is not consistent below 20K (its values at 10, 15 and
+20K, 0.0341, 0.0834 and 0.213 J/(K mol), as printed): below 4K it is gamma
+T + beta T^3 with 430K, from 5 to 10K its lattice part per T^3 falls to
+0.0156 mJ/(K^4 mol) (0.0165 at 15K), 36% below that T^3 law (a Debye
+temperature of 500K), and at 20 to 50K it rises to 0.029. A lattice Cv/T^3 that first falls far
+below its T^3 limit and then rises again is not expected: the T^3 part
+below 4K (from the recommended 430K, at the low end of the measured
+values) and the measured values from 5 to 15K can not both be right. The
+curve lies between them, and agrees from 20K on. Below 20K the comparison
+does not decide.
+
 Delivered to ncrystal-datalib (`results/datalib/`): total cross sections
-(5 sets shown, 2 on request), heat capacity and entropy (NIST-JANAF from
-100K), msd (Butt et al., Sears and Shelley). Missing: heat capacity below
-100K (no measurements held), the measured dispersion (Powell et al. 1977,
-not held).
+(5 sets shown, 2 on request), heat capacity and entropy (Desai 1987 from
+0.4K, NIST-JANAF from 100K on request), msd (Butt et al., Sears and
+Shelley). Missing: the measured dispersion (Powell et al. 1977, not
+held).
 
 ## Open issues
+
+- Below 20K the recommended heat capacities of Desai 1987 disagree with
+  each other (see Validation), so the heat capacity of the curve there is
+  not tested. The measurements behind them are not held. Question in
+  `open.json`.
 
 - The 12% (1.5 sigma) gap between the msd and B of Butt et al. 1988 is
   not resolved: thermodynamics favour the curve.

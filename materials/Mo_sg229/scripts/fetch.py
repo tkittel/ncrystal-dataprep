@@ -36,6 +36,13 @@ BUTT = ( '10.1107/S0108767387011929', (
     ' (1988) 396' ) )
 SEARS = ( '10.1107/S0108767391002970', (
     'V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441' ) )
+DESAI = ( '10.1063/1.555794', (
+    'P. D. Desai, J. Phys. Chem. Ref. Data 16 (1987) 91' ) )
+
+# Free reprints of the publications, where the table was read.
+REPRINTS = {
+    'desai1987_table9.csv' : 'https://srd.nist.gov/jpcrdreprint/1.555794.pdf',
+}
 
 TABLES = {
     'butt1988_table1.csv' : ( *BUTT, '''\
@@ -55,12 +62,78 @@ Mo,0.25(2),0.098(4),388(15)
 element,M,nu_m_THz,T_m_K,alpha,f_m2,f_m1,f_2,B293_model,B293_measured
 Mo,95.94,7.96,382,1.841,2.607,1.461,0.578,0.220(7),0.25(2)
 ''' ),
+    'desai1987_table9.csv' : ( *DESAI, '''\
+# Desai, Thermodynamic properties of manganese and molybdenum, J. Phys.
+# Chem. Ref. Data 16 (1987) 91, Table 9 (p. 98): recommended low-temperature
+# heat capacity Cp (J/(K mol)) of molybdenum in the normal state (below
+# 0.912 K the column "nonsuperconductor in magnetic field", the
+# superconducting values left out), all other rows. Below the table:
+# electronic heat capacity gamma T with gamma = 1.85 +- 0.02 mJ/(K^2 mol),
+# H(298.15 K) - H(0 K) = 4585 +- 10 J/mol and S(298.15 K) = 28.592 +- 0.08
+# J/(K mol). Text of p. 98: Debye temperature at 0 K 430 +- 20 K (Table 8),
+# the values below 4 K from Cp = gamma T + (1943.75/theta_D^3) T^3. Text of
+# p. 101: uncertainty of Cp 3% below 10 K and 1.5% from 10 to 298.15 K.
+T_K,Cp
+0.4,0.000741
+0.5,0.000928
+0.6,0.00112
+0.8,0.00149
+0.912,0.00171
+1,0.00187
+2,0.00390
+3,0.00621
+4,0.00896
+5,0.0121
+6,0.0156
+7,0.0194
+8,0.0237
+9,0.0284
+10,0.0341
+15,0.0834
+20,0.213
+25,0.428
+30,0.770
+35,1.265
+40,1.909
+50,3.698
+60,5.912
+70,8.079
+75,9.112
+80,10.094
+90,11.910
+100,13.498
+110,14.875
+120,16.101
+125,16.658
+130,17.178
+140,18.099
+150,18.889
+160,19.571
+170,20.154
+175,20.420
+180,20.662
+190,21.113
+200,21.521
+210,21.890
+220,22.228
+225,22.388
+230,22.540
+240,22.821
+250,23.064
+260,23.275
+270,23.461
+273.15,23.515
+280,23.626
+290,23.777
+298.15,23.900
+''' ),
 }
 
 def tables( p ):
     # Tables of publications, transcribed as printed (see the headers).
     for fn, ( doi, origin, text ) in TABLES.items():
-        p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
+        p.add( fn, origin = origin,
+               url = REPRINTS.get( fn, f'https://doi.org/{doi}' ), doi = doi,
                terms = 'publication-values',
                note = 'values transcribed from the publication'
                ).write_text( text )

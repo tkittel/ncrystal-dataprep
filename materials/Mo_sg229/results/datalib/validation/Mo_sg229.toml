@@ -1,5 +1,5 @@
 summary = """
-Molybdenum in its bcc structure (Wyckoff 1963, COD 9008543, a=3.1473Aa), stable from 0 to 2896K. The VDOS was read off the spectrum at 296K that Schober and Dederichs (Landolt-Boernstein III/13a) calculated from force constants fitted to the phonons measured by Powell et al. 1977. Its heat capacity and entropy agree with NIST-JANAF within 1.1% from 100 to 298K once the electronic part is removed.
+Molybdenum in its bcc structure (Wyckoff 1963, COD 9008543, a=3.1473Aa), stable from 0 to 2896K. The VDOS was read off the spectrum at 296K that Schober and Dederichs (Landolt-Boernstein III/13a) calculated from force constants fitted to the phonons measured by Powell et al. 1977. Less the electronic part, its heat capacity agrees with the evaluation of Desai 1987 within 0.8% from 60 to 298K and within 4.4% from 20K, and its Debye temperature at 0K, 457K, is the median of the measured ones.
 
 Its msd at 293K is 12% below the measured B=0.25(2)Aa^2 (1.5 standard deviations). Phonons 6.5% softer, which match it, would lower the Bragg cross section by 2.8% at 1Aa wavelength (6.6% at 0.6Aa), but change the total cross section by less than 0.2%.
 """
@@ -41,27 +41,39 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF gives Cp of molybdenum from 100 K, with the electronic part (gamma = 2.0 mJ/(K^2 mol) at low temperatures, Kittel, subtracted in the plot). Mo_sg229.ncmat is within 1.1% of Cp - gamma T from 100 to 298 K. No measurements at lower temperatures are shown. Over 300 K, Cp - Cv grows larger than these differences, so the plot ends at 300 K."
-xmin = 50
+comment = "Recommended heat capacities of Desai 1987 (an evaluation of calorimetry, normal state, uncertainty 3% below 10 K and 1.5% above) and of NIST-JANAF (from 100 K, on request), less the electronic part (gamma = 1.85(2) mJ/(K^2 mol), Desai 1987). Mo_sg229.ncmat is within 0.8% of Desai 1987 from 60 to 298 K and within -4.4 to +2.5% from 20 to 50 K. Below 20 K the values of Desai do not agree with each other: below 4 K they follow his Debye temperature at 0 K of 430(20) K, from 6 to 15 K their lattice part falls to 36% below that T^3 law (as for a Debye temperature of 500 K), then rises again. The curve is 17% below them at 2 to 4 K and 24 to 30% above at 10 to 15 K. Its Debye temperature at 0 K, 457 K, is the median of the 21 measured values listed by Desai (375 to 527 K). Cp - Cv (0.7% at 298 K, from the thermal expansion and bulk modulus) is not subtracted in the plot."
+xmin = 1
 xmax = 300
 
 [[plot.data]]
+literature = "desai1987_mo"
+gamma = [1.83e-3, 1.87e-3]
+gamma_reference = "10.1063/1.555794"
+
+[[plot.data]]
 literature = "janaf_mo002_mo"
-gamma = [2.0e-3, 2.0e-3]
-gamma_reason = "Low-temperature value of C. Kittel, Introduction to Solid State Physics, 8th edition (2005), chapter 6, table 2."
+extra = true
+gamma = [1.83e-3, 1.87e-3]
+gamma_reference = "10.1063/1.555794"
 
 [[plot]]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy at a temperature tests the phonon energies there. Less the electronic part, the entropies of NIST-JANAF imply phonon energies within 0.2% of those of Mo_sg229.ncmat from 100 to 298 K."
-xmin = 50
+comment = "Entropies integrated from the heat capacities of Desai 1987 (28.581 J/(K mol) at 298.15 K, 28.592(80) printed there) and of NIST-JANAF (on request), less the electronic part. The entropy at a temperature tests the phonon energies there. The entropy of Mo_sg229.ncmat is within 1% of that of Desai 1987 from 50 to 298 K (uncertainty 1.6%), and both imply phonon energies within 0.3% of those of the curve from 20 to 298 K. At 20 K it is 9% higher, from the disagreement of the values of Desai below 20 K."
+xmin = 2
 xmax = 300
 
 [[plot.data]]
+literature = "desai1987_mo_entropy"
+gamma = [1.83e-3, 1.87e-3]
+gamma_reference = "10.1063/1.555794"
+
+[[plot.data]]
 literature = "janaf_mo002_mo_entropy"
-gamma = [2.0e-3, 2.0e-3]
-gamma_reason = "Low-temperature value of C. Kittel, Introduction to Solid State Physics, 8th edition (2005), chapter 6, table 2."
+extra = true
+gamma = [1.83e-3, 1.87e-3]
+gamma_reference = "10.1063/1.555794"
 
 [[plot]]
 kind = "msd"

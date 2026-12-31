@@ -24,8 +24,9 @@
 
 # Writes results/Fe_sg229_Iron-alpha.ncmat: the data file of NCrystal 4.4.6
 # with its header rewritten (lattice parameter of Seki and Nagata 2005 at
-# 300K, VDOS digitised from Minkiewicz et al. 1967), and the comment on the
-# lattice parameter in its data lines corrected (four decimals, not five).
+# 300K, VDOS digitised from Minkiewicz et al. 1967, its heat capacity above
+# the measured one at 40 to 100K), and the comment on the lattice parameter
+# in its data lines corrected (four decimals, not five).
 
 from ncdataprep import matutils
 
@@ -85,11 +86,13 @@ Nilsson): the two are roughly compatible in shape, and the curve of
 Minkiewicz et al. is more detailed.
 
 The mean squared displacement of the curve at 293K, 0.00431Aa^2
-(B=0.340Aa^2), is 2.8% below the measured B=0.35(1)Aa^2 [3]. The measured
-entropy [1] less the electronic part (gamma=4.98mJ/(K^2 mol) at low
-temperatures [4]) implies phonon energies 1.1 to 1.2% higher than those of
-the curve at 100 to 200K, and equal to them at 298K, ignoring the magnetic
-part of the entropy.
+(B=0.340Aa^2), is 2.8% below the measured B=0.35(1)Aa^2 [3]. Its harmonic
+heat capacity is 14 to 18% above the recommended Cp [4] less the electronic
+part (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, 5% at 80K and 2.6% at 100K,
+far beyond the uncertainty of 1.7%: the curve has too many phonons below
+about 20meV. Its Debye temperature at 0K is 458K (465(3)K [4]). The entropy
+[4] less the electronic part implies phonon energies 1.7 to 1.9% higher than
+those of the curve at 100 to 200K, and 0.9% higher at 298K.
 
 The site is cubic (m-3m), so its displacements are isotropic (no uij).
 
@@ -102,8 +105,9 @@ References:
  [3]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
       396, https://doi.org/10.1107/S0108767387011929
- [4]: C. Kittel, "Introduction to Solid State Physics", 8th edition,
-      Wiley (2005), chapter 6, table 2
+ [4]: P. D. Desai, "Thermodynamic Properties of Iron and Silicon",
+      J. Phys. Chem. Ref. Data 15 (1986) 967,
+      https://doi.org/10.1063/1.555761
  [5]: D. A. Brown et al., "ENDF/B-VIII.0: The 8th Major Release of the
       Nuclear Reaction Data Library with CIELO-project Cross Sections, New
       Standards and Thermal Scattering Data", Nucl. Data Sheets 148 (2018)

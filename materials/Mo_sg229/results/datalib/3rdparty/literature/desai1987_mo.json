@@ -1,0 +1,21 @@
+{
+ "id": "desai1987_mo",
+ "reference": {
+  "authors": ["P.D.Desai"],
+  "title": "Thermodynamic properties of manganese and molybdenum",
+  "publication": "Journal of Physical and Chemical Reference Data 16 (1987) 91",
+  "year": 1987,
+  "doi": "10.1063/1.555794"
+ },
+ "origin": "Heat capacity Cp of molybdenum from 0.4 to 298.15 K, the recommended values of Table 9 (p. 98) of the publication (with the electronic part), from an evaluation of calorimetry, so shown as calculated. Normal state (below 0.912 K in a magnetic field), below 4 K from gamma T + beta T^3, with the gamma and Debye temperature at 0 K recommended there. Uncertainties as stated there: 3% below 10 K, 1.5% from 10 to 298.15 K.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [0.4, 0.5, 0.6, 0.8, 0.912, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 50.0, 60.0, 70.0, 75.0, 80.0, 90.0, 100.0, 110.0, 120.0, 125.0, 130.0, 140.0, 150.0, 160.0, 170.0, 175.0, 180.0, 190.0, 200.0, 210.0, 220.0, 225.0, 230.0, 240.0, 250.0, 260.0, 270.0, 273.15, 280.0, 290.0, 298.15],
+   "cp_J_per_K_mol": [0.000741, 0.000928, 0.00112, 0.00149, 0.00171, 0.00187, 0.0039, 0.00621, 0.00896, 0.0121, 0.0156, 0.0194, 0.0237, 0.0284, 0.0341, 0.0834, 0.213, 0.428, 0.77, 1.265, 1.909, 3.698, 5.912, 8.079, 9.112, 10.094, 11.91, 13.498, 14.875, 16.101, 16.658, 17.178, 18.099, 18.889, 19.571, 20.154, 20.42, 20.662, 21.113, 21.521, 21.89, 22.228, 22.388, 22.54, 22.821, 23.064, 23.275, 23.461, 23.515, 23.626, 23.777, 23.9],
+   "cp_err_J_per_K_mol": [2.223e-05, 2.784e-05, 3.36e-05, 4.47e-05, 5.13e-05, 5.61e-05, 0.000117, 0.0001863, 0.0002688, 0.000363, 0.000468, 0.000582, 0.000711, 0.000852, 0.0005115, 0.001251, 0.003195, 0.00642, 0.01155, 0.01897, 0.02864, 0.05547, 0.08868, 0.1212, 0.1367, 0.1514, 0.1787, 0.2025, 0.2231, 0.2415, 0.2499, 0.2577, 0.2715, 0.2833, 0.2936, 0.3023, 0.3063, 0.3099, 0.3167, 0.3228, 0.3283, 0.3334, 0.3358, 0.3381, 0.3423, 0.346, 0.3491, 0.3519, 0.3527, 0.3544, 0.3567, 0.3585]
+  }
+ ]
+}

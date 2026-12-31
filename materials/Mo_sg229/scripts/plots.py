@@ -23,10 +23,11 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared, the
-# VDOS curve, heat capacity and entropy against NIST-JANAF Mo-002, and msd
-# against measured and modelled Debye-Waller factors. Printed: the numbers
-# of the README (also the total cross sections against EXFOR). Also the
-# files for ncrystal-datalib: validation plots and data from publications.
+# VDOS curve, heat capacity and entropy against Desai 1987 and NIST-JANAF
+# Mo-002, and msd against measured and modelled Debye-Waller factors.
+# Printed: the numbers of the README (also the total cross sections against
+# EXFOR). Also the files for ncrystal-datalib: validation plots and data
+# from publications.
 
 import csv
 
@@ -47,23 +48,52 @@ cifs = [
     ( 'mp-129 (DFT, a=3.1676)',
       'mp-129.cif' ) ]
 janaf_table = 'Mo-002'
-thermo_table = None
-thermo_src = 'NIST-JANAF Mo-002'
-gamma = 0.002
-print_temps = ( 10, 20, 30, 40, 50, 60, 70, 80, 100, 120, 150, 200, 250,
-                298.15 )
+# P. D. Desai, J. Phys. Chem. Ref. Data 16 (1987) 91: recommended Cp of
+# Table 9 (input/desai1987_table9.csv, normal state, from gamma T + beta T^3
+# below 4K), gamma (J/(K^2 mol)) and Debye temperature at 0K (K) with their
+# uncertainties (p. 98), S(298.15K) (J/(K mol), table), relative
+# uncertainty of Cp (p. 101).
+desai_csv = 'desai1987_table9.csv'
+desai_src = 'Desai 1987'
+desai_id = 'desai1987_mo'
+desai_title = 'Thermodynamic properties of manganese and molybdenum'
+desai_pub, desai_year, desai_doi = '16 (1987) 91', 1987, '10.1063/1.555794'
+desai_where = 'Table 9 (p. 98)'
+desai_note = ( 'Normal state (below 0.912 K in a magnetic field), below 4 K'
+               ' from gamma T + beta T^3, with the gamma and Debye'
+               ' temperature at 0 K recommended there.' )
+gamma, gamma_err = 1.85e-3, 0.02e-3
+theta0 = ( 430.0, 20.0 )
+s298 = 28.592
+
+def cp_unc( T ):
+    return np.where( np.asarray( T ) < 10, 0.03, 0.015 )
+
+# R. J. Corruccini and J. J. Gniewek, NBS Monograph 29 (1961), Table 2.1:
+# linear thermal expansion coefficient alpha (1e-6/K) of molybdenum from 10
+# to 300K (zero at 0K), and K. W. Katahara, M. H. Manghnani, L. C. Ming and
+# E. S. Fisher, report CONF-760716-4 (Argonne National Laboratory, 1976),
+# https://www.osti.gov/biblio/7317845, Table 2 (p. 19): isothermal bulk
+# modulus K_T of molybdenum from ultrasonic measurements, 2.6099 Mbar at
+# 25C (GPa).
+alpha = ( ( 0, 0.0 ), ( 10, 0.01 ), ( 20, 0.06 ), ( 30, 0.2 ), ( 40, 0.5 ),
+          ( 50, 0.8 ), ( 60, 1.2 ), ( 70, 1.7 ), ( 80, 2.1 ), ( 90, 2.48 ),
+          ( 100, 2.80 ), ( 120, 3.39 ), ( 140, 3.77 ), ( 160, 4.13 ),
+          ( 180, 4.42 ), ( 200, 4.63 ), ( 220, 4.78 ), ( 240, 4.89 ),
+          ( 260, 4.98 ), ( 273, 5.02 ), ( 280, 5.04 ), ( 293, 5.07 ),
+          ( 300, 5.09 ) )
+bulk = 261.0
+# Comparisons: ranges of temperature (K) of the rows of Desai, and the
+# temperatures (K) of the entropy.
+cp_ranges = ( ( 1, 4 ), ( 5, 10 ), ( 15, 20 ), ( 25, 50 ), ( 60, 100 ),
+              ( 110, 200 ), ( 210, 298.15 ) )
+s_at = ( 10, 20, 50, 100, 200, 298.15 )
 exfor = [
            '30413002', '21278015', '21376005', '31594002', '11915002',
            '30795002', '31603002' ]
 name = 'molybdenum'
 sears_dos = ( 'Powell, Martel and Woods, '
               'Canadian Journal of Physics 55 (1977) 1601' )
-thermo_id = 'janaf_mo002_mo'
-thermo_title = ''
-thermo_pub = ''
-thermo_year = 0
-thermo_doi = ''
-thermo_where = ''
 
 def table( name ):
     # Rows of a CSV table in input/ (comment lines starting with #).
@@ -91,15 +121,6 @@ def sears_msd( T ):
                   - float( r['f_2'] ) / ( 360 * y**3 ) )
     return 39.904 * J / ( float( r['M'] ) * float( r['nu_m_THz'] ) ) / (
         8 * np.pi**2 )
-
-def thermo_ref():
-    # Measured (evaluated) T, Cp and S (J/(K mol)) up to 300K.
-    if thermo_table:
-        rows = table( thermo_table )
-        return tuple( np.array( [ float( r[k] ) for r in rows ] )
-                      for k in ( 'T_K', 'Cp', 'S' ) )
-    T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 300 )
-    return T, cp, S
 
 def files():
     return ( ( compare.old( vdos_label ), matutils.subdir( 'input' ) / fn ), )
@@ -151,55 +172,166 @@ def plot_vdos( plt ):
            'msd at 293.15K '
            f'{np.trapezoid( w[lo], E[lo] ) / np.trapezoid( w, E ):.2%}' )
 
-def plot_thermo( plt ):
-    # Cv against Cp and Cp - gamma T, and the mean shift of the phonon
-    # energies implied by the entropy (with and without gamma T).
-    T, cp, S = thermo_ref()
+def janaf_ref():
+    # T, Cp and S (J/(K mol)) of NIST-JANAF from 100 to 300K.
+    return compare.janaf( janaf_table, tmin = 100, tmax = 300 )
+
+def desai_cp( tmin = 1.0 ):
+    # T (K) and Cp (J/(K mol)) of the table of Desai, from tmin (the lattice
+    # part below 1K is lost in the rounding of Cp).
+    r = table( desai_csv )
+    t, cp = ( np.array( [ float( x[k] ) for x in r ] )
+              for k in ( 'T_K', 'Cp' ) )
+    return t[t >= tmin], cp[t >= tmin]
+
+def desai_s():
+    # Entropy (J/(K mol)) integrated from the Cp of Desai (trapezoids of
+    # Cp/T), from that of gamma T + beta T^3 (theta0) at the first row.
+    T, cp = desai_cp( 0.0 )
+    beta = 12 * np.pi**4 / 5 * compare.R / theta0[0]**3
+    s0 = gamma * T[0] + beta * T[0]**3 / 3
+    return T, s0 + np.concatenate( ( [ 0.0 ], np.cumsum(
+        0.5 * ( cp[1:] / T[1:] + cp[:-1] / T[:-1] ) * np.diff( T ) ) ) )
+
+def cp_minus_cv( T ):
+    # Cp - Cv = T V beta^2 K_T (J/(K mol)), beta = 3 alpha.
+    s = NC.createInfo( str( files()[0][1] ) ).structure_info
+    v = 1e-30 * s['volume'] / s['n_positions'] * 6.02214076e23
+    ta, a = np.array( alpha ).T
+    return np.asarray( T ) * v * ( 3e-6 * np.interp( T, ta, a ) )**2 * (
+        1e9 * bulk )
+
+def lattice( T, cp ):
+    # Measured Cp as the harmonic Cv of the lattice (less gamma T and Cp -
+    # Cv), and its relative uncertainty (from those of Cp and gamma).
+    cv = cp - gamma * T - cp_minus_cv( T )
+    return cv, np.hypot( cp_unc( T ) * cp, gamma_err * T ) / cv
+
+def cv_of( E, g, T ):
+    return np.array( [ compare.cv( E, g, t ) for t in np.atleast_1d( T ) ] )
+
+def theta_zero( E, g ):
+    # Debye temperature at 0K of a VDOS curve, from its Cv at 1K (in the E^2
+    # part of the curve).
+    return ( 12 * np.pi**4 / 5 * compare.R / compare.cv( E, g, 1.0 ) )**(
+        1 / 3 )
+
+def thermo_numbers():
+    # Cv of the curve against the lattice part of the Cp of Desai: mean
+    # Cv/Cv(measured)-1, its range, the mean uncertainty and the mean share
+    # of Cp - Cv over the rows in cp_ranges; the entropy against that of
+    # Desai less gamma T at s_at (S/S-1, and the change of the phonon
+    # energies it implies), and the same against NIST-JANAF.
+    T, cp = desai_cp()
+    cvm, u = lattice( T, cp )
     E, g = compare.full_vdos( files()[0][1] )
-    cv = np.array( [ compare.cv( E, g, t ) for t in T ] )
-    d0 = compare.softening( E, g, T, S )
-    dg = compare.softening( E, g, T, S, gamma )
-    lbl, st = files()[0][0], compare.style( files()[0][0] )
-    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 7.0 ), sharex = True,
+    r = cv_of( E, g, T ) / cvm - 1
+    rows = []
+    for lo, hi in cp_ranges:
+        k = ( lo <= T ) & ( hi >= T )
+        rows.append( ( lo, hi, r[k].mean(), r[k].min(), r[k].max(),
+                       u[k].min(), u[k].max(),
+                       ( cp_minus_cv( T[k] ) / cvm[k] ).mean() ) )
+    ts, S = desai_s()
+    at = np.asarray( s_at, dtype = float )
+    sm = np.interp( at, ts, S ) - gamma * at
+    sc = np.array( [ compare.entropy( E, g, t ) for t in at ] )
+    # Uncertainty of the entropy, for fully correlated errors of Cp.
+    w = cp_unc( T ) * cp / T
+    su = w[0] * T[0] + np.concatenate( ( [ 0.0 ], np.cumsum(
+        0.5 * ( w[1:] + w[:-1] ) * np.diff( T ) ) ) )
+    su = np.interp( at, T, su ) + gamma_err * at
+    Tj, cpj, Sj = janaf_ref()
+    cvj, _ = lattice( Tj, cpj )
+    return { 'rows' : rows, 's' : sc / sm - 1, 'su' : su / sm,
+             'dlnE' : ( sc - sm ) / ( 3 * compare.R ),
+             'theta0' : theta_zero( E, g ), 'T' : T, 'r' : r, 'u' : u,
+             'janaf' : ( Tj, cv_of( E, g, Tj ) / cvj - 1,
+                         compare.softening( E, g, Tj, Sj, gamma ) ) }
+
+def plot_thermo( plt ):
+    # Cv of the curve against the lattice part of the Cp of Desai and of
+    # NIST-JANAF (less gamma T and Cp - Cv): Cv/T^3, Cv/Cv(measured)-1 with
+    # the uncertainty of Desai, and the change of the phonon energies
+    # implied by the entropies less gamma T. Printed: the numbers of the
+    # README.
+    T, cp = desai_cp()
+    cvm, u = lattice( T, cp )
+    Tj, cpj, _ = janaf_ref()
+    cvj, _ = lattice( Tj, cpj )
+    ts, S = desai_s()
+    lbl = files()[0][0]
+    E, g = compare.full_vdos( files()[0][1] )
+    st = compare.style( lbl )
+    n = thermo_numbers()
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.4 ), sharex = True,
                              layout = 'constrained' )
-    Tc = np.linspace( 2, 300, 300 )
-    axs[0].plot( Tc, [ compare.cv( E, g, t ) for t in Tc ], label = lbl,
-                 **st )
-    axs[0].plot( T, cp, 'ko', ms = 3, mfc = 'none',
-                 label = compare.measured( f'Cp, {thermo_src}' ) )
-    axs[0].plot( T, cp - gamma * T, 'ko', ms = 3, label = compare.measured(
-        f'Cp - gamma T, gamma={1e3 * gamma:g} mJ/(K^2 mol)' ) )
-    axs[1].plot( T, cv / cp - 1, marker = 'o', ms = 3, mfc = 'none',
-                 label = 'against Cp', **st )
-    axs[1].plot( T, cv / ( cp - gamma * T ) - 1, marker = 'o', ms = 3,
-                 label = 'against Cp - gamma T', **st )
-    axs[2].plot( T, 100 * d0, marker = 'o', ms = 3, mfc = 'none',
-                 label = 'from S', **st )
-    axs[2].plot( T, 100 * dg, marker = 'o', ms = 3,
-                 label = 'from S - gamma T', **st )
-    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol)]' )
-    axs[1].set_ylabel( 'Cv / Cp - 1' )
+    Tc = np.geomspace( 1, 300, 200 )
+    axs[0].plot( Tc, 1e3 * cv_of( E, g, Tc ) / Tc**3, label = lbl, **st )
+    axs[0].plot( T, 1e3 * cvm / T**3, 'ko', ms = 3, label = compare.measured(
+        f'{desai_src}, Cp - gamma T - (Cp - Cv)' ) )
+    axs[0].plot( Tj, 1e3 * cvj / Tj**3, 'ks', ms = 3, mfc = 'none',
+                 label = compare.measured( f'NIST-JANAF {janaf_table},'
+                                           ' likewise' ) )
+    axs[0].axhline( 1e3 * 12 * np.pi**4 / 5 * compare.R / theta0[0]**3,
+                    color = 'k', ls = ':', lw = 0.8, label = 'T^3 law of'
+                    f' theta_D(0)={theta0[0]:g}({theta0[1]:g})K, {desai_src}' )
+    axs[1].fill_between( T, -100 * u, 100 * u, color = '0.85',
+                         label = f'uncertainty of {desai_src}' )
+    axs[1].plot( T, 100 * n['r'], marker = 'o', ms = 3,
+                 label = f'{lbl}, against {desai_src}', **st )
+    axs[1].plot( Tj, 100 * n['janaf'][1], 's', ms = 3, mfc = 'none',
+                 color = st['color'], label = 'against NIST-JANAF' )
+    sel = ts >= 20
+    axs[2].plot( ts[sel], 100 * compare.softening( E, g, ts[sel], S[sel],
+                                                   gamma ),
+                 marker = 'o', ms = 3, label = f'from {desai_src}', **st )
+    axs[2].plot( Tj, 100 * n['janaf'][2], 's', ms = 3, mfc = 'none',
+                 color = st['color'], label = 'from NIST-JANAF' )
+    axs[0].set_ylim( 0, None )
+    axs[0].set_ylabel( 'Cv / T^3 of the lattice\n[mJ/(K^4 mol)]' )
+    axs[1].set_ylabel( 'Cv / Cv(measured) - 1 [%]' )
+    axs[1].set_ylim( -30, 30 )
     axs[2].set_ylabel( 'Phonon energies\nfrom entropy [%]' )
+    axs[2].set_xscale( 'log' )
+    axs[2].set_xlim( 1, 300 )
     axs[2].set_xlabel( 'Temperature [K]' )
-    axs[2].set_xlim( 0, 300 )
-    for ax in axs:
-        ax.legend( frameon = False, fontsize = 7 )
     for ax in axs[1:]:
         ax.axhline( 0, color = 'k', lw = 0.5 )
+    for ax in axs:
+        ax.legend( frameon = False, fontsize = 6 )
     plots.save( fig, 'thermo.svg' )
-    for t, c, p, x, y in zip( T, cv, cp, d0, dg, strict = True ):
-        if t in print_temps:
-            print( f'T={t:g}K: Cv {c:.3f}, Cp {p:.3f}, Cp-gamma T '
-                   f'{p - gamma * t:.3f} J/(K mol), Cv/Cp-1 {c / p - 1:+.3f},'
-                   f' Cv/(Cp-gamma T)-1 {c / ( p - gamma * t ) - 1:+.3f}; S '
-                   f'{compare.entropy( E, g, t ):.3f} against '
-                   f'{S[t == T][0]:.3f}'
-                   f'; energies from S {100 * x:+.1f}%, from S-gamma T '
-                   f'{100 * y:+.1f}%' )
-    th = compare.debye_from_entropy( T[T >= 50], S[T >= 50], gamma )
-    print( 'Debye temperatures from S - gamma T:', ' '.join(
-        f'{t:g}K {x:.0f}' for t, x in zip( T[T >= 50], th, strict = True )
-        if t in ( 50, 100, 200, 298.15 ) ) )
+    print( f'Entropy integrated from {desai_src} at 298.15K: {S[-1]:.3f}'
+           f' (printed {s298:g})' )
+    print( f'Debye temperature at 0K: curve {n["theta0"]:.1f}K, {desai_src}'
+           f' {theta0[0]:g}({theta0[1]:g})K' )
+    print( f'| T [K] | Cv / Cv({desai_src}) - 1 | range | uncertainty |'
+           ' Cp - Cv |' )
+    for lo, hi, m, a, b, e0, e1, c in n['rows']:
+        print( f'| {lo:g} to {hi:g} | {100 * m:+.1f}% | {100 * a:+.1f} to'
+               f' {100 * b:+.1f}% | {100 * e0:.1f} to {100 * e1:.1f}% |'
+               f' {100 * c:.2f}% |' )
+    print( f'Cv/Cv({desai_src})-1 (uncertainty):', ', '.join(
+        f'{t:g}K {100 * x:+.1f}% ({100 * e:.1f}%)' for t, x, e
+        in zip( n['T'], n['r'], n['u'], strict = True )
+        if t in ( 2, 5, 10, 15, 20, 30, 40, 50, 60, 80, 100, 150, 200,
+                  298.15 ) ) )
+    print( f'Entropy at 298.15K of NIST-JANAF against {desai_src}:'
+           f' {janaf_ref()[2][-2] / S[-1] - 1:+.2%}' )
+    print( 'Entropy against Desai less gamma T, S/S-1 (uncertainty) and'
+           ' phonon energies:', ', '.join(
+               f'{t:g}K {100 * s:+.1f}% ({100 * e:.1f}%) {100 * d:+.1f}%'
+               for t, s, e, d in zip( s_at, n['s'], n['su'], n['dlnE'],
+                                      strict = True ) ) )
+    Tj, rj, dj = n['janaf']
+    print( 'Against NIST-JANAF less gamma T and Cp - Cv, Cv/Cv-1 and phonon'
+           ' energies from S:', ', '.join(
+               f'{t:g}K {100 * x:+.1f}% {100 * y:+.1f}%'
+               for t, x, y in zip( Tj, rj, dj, strict = True ) ) )
+    print( 'Cp - Cv at 100, 200, 298.15K:', ', '.join(
+        f'{x:.3f} J/(K mol) ({x / c:.2%})' for x, c in zip(
+            cp_minus_cv( [ 100, 200, 298.15 ] ),
+            np.interp( [ 100, 200, 298.15 ], T, cp ), strict = True ) ) )
 
 def plot_msd( plt ):
     T = np.linspace( 2, 600, 120 )
@@ -321,35 +453,57 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF gives Cp of molybdenum from 100 K, with the electronic \
-part (gamma = 2.0 mJ/(K^2 mol) at low temperatures, Kittel, subtracted in \
-the plot). Mo_sg229.ncmat is within 1.1% of Cp - gamma T from 100 to 298 K. \
-No measurements at lower temperatures are shown. Over 300 K, Cp - Cv grows \
-larger than these differences, so the plot ends at 300 K."
-xmin = 50
+comment = "Recommended heat capacities of Desai 1987 (an evaluation of \
+calorimetry, normal state, uncertainty 3% below 10 K and 1.5% above) and of \
+NIST-JANAF (from 100 K, on request), less the electronic part (gamma = \
+1.85(2) mJ/(K^2 mol), Desai 1987). Mo_sg229.ncmat is within 0.8% of Desai \
+1987 from 60 to 298 K and within -4.4 to +2.5% from 20 to 50 K. Below 20 K \
+the values of Desai do not agree with each other: below 4 K they follow \
+his Debye temperature at 0 K of 430(20) K, from 6 to 15 K their lattice part \
+falls to 36% below that T^3 law (as for a Debye temperature of 500 K), then \
+rises again. The curve is 17% below them at 2 to 4 K and 24 to 30% above at \
+10 to 15 K. Its Debye temperature at 0 K, 457 K, is the median of the 21 \
+measured values listed by Desai (375 to 527 K). Cp - Cv (0.7% at 298 K, \
+from the thermal expansion and bulk modulus) is not subtracted in the plot."
+xmin = 1
 xmax = 300
 
 [[plot.data]]
+literature = "desai1987_mo"
+gamma = [1.83e-3, 1.87e-3]
+gamma_reference = "10.1063/1.555794"
+
+[[plot.data]]
 literature = "janaf_mo002_mo"
-gamma = [2.0e-3, 2.0e-3]
-gamma_reason = "Low-temperature value of C. Kittel, Introduction to Solid \
-State Physics, 8th edition (2005), chapter 6, table 2."
+extra = true
+gamma = [1.83e-3, 1.87e-3]
+gamma_reference = "10.1063/1.555794"
 
 [[plot]]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy at a temperature tests the phonon energies there. \
-Less the electronic part, the entropies of NIST-JANAF imply phonon energies \
-within 0.2% of those of Mo_sg229.ncmat from 100 to 298 K."
-xmin = 50
+comment = "Entropies integrated from the heat capacities of Desai 1987 \
+(28.581 J/(K mol) at 298.15 K, 28.592(80) printed there) and of NIST-JANAF \
+(on request), less the electronic part. The entropy at a temperature tests \
+the phonon energies there. The entropy of Mo_sg229.ncmat is within 1% of \
+that of Desai 1987 from 50 to 298 K (uncertainty 1.6%), and both imply \
+phonon energies within 0.3% of those of the curve from 20 to 298 K. At 20 \
+K it is 9% higher, from the disagreement of the values of Desai below 20 \
+K."
+xmin = 2
 xmax = 300
 
 [[plot.data]]
+literature = "desai1987_mo_entropy"
+gamma = [1.83e-3, 1.87e-3]
+gamma_reference = "10.1063/1.555794"
+
+[[plot.data]]
 literature = "janaf_mo002_mo_entropy"
-gamma = [2.0e-3, 2.0e-3]
-gamma_reason = "Low-temperature value of C. Kittel, Introduction to Solid \
-State Physics, 8th edition (2005), chapter 6, table 2."
+extra = true
+gamma = [1.83e-3, 1.87e-3]
+gamma_reference = "10.1063/1.555794"
 
 [[plot]]
 kind = "msd"
@@ -388,30 +542,42 @@ def r4( v ):
     return [ float( f'{x:.4g}' ) for x in v ]
 
 def export_thermo():
-    # Heat capacity and entropy up to 298.15K: the selected values of
-    # Arblaster where held, else NIST-JANAF.
-    T, cp, S = thermo_ref()
-    if thermo_table:
-        r = ref( [ 'J.W.Arblaster' ], thermo_title, thermo_pub, thermo_year,
-                 thermo_doi )
-        what = ( f'of {name} from {T[0]:g} to 298.15 K, the selected values'
-                 f' of {thermo_where} of the publication (with the electronic'
-                 ' part), from an evaluation of calorimetry, so shown as'
-                 ' calculated. Copied from the text layer of the PDF of the'
-                 ' publisher.' )
-    else:
-        r = ref( [ 'M.W.Chase' ], 'NIST-JANAF Thermochemical Tables, Fourth'
-                 f' Edition, table {janaf_table} ({name}, crystal)',
-                 'Journal of Physical and Chemical Reference Data, Monograph'
-                 ' 9 (1998)', 1998, '10.18434/T42S31' )
-        what = ( f'of {name} from 100 to 298.15 K, from table {janaf_table}'
-                 ' of NIST-JANAF. An evaluation of calorimetry, so shown as'
-                 ' calculated.' )
+    # Heat capacity and entropy: the recommended values of Desai (the
+    # entropy integrated from them) and NIST-JANAF from 100K.
+    T, cp = desai_cp( 0.0 )
+    ts, S = desai_s()
+    r = ref( [ 'P.D.Desai' ], desai_title, 'Journal of Physical and Chemical'
+             f' Reference Data {desai_pub}', desai_year, desai_doi )
+    compare.export_literature(
+        desai_id, r, f'Heat capacity Cp of {name} from {T[0]:g} to 298.15 K,'
+        f' the recommended values of {desai_where} of the publication (with'
+        ' the electronic part), from an evaluation of calorimetry, so shown'
+        f' as calculated. {desai_note} Uncertainties as stated there: 3%'
+        ' below 10 K, 1.5% from 10 to 298.15 K.', 'heat_capacity',
+        [ { 'temperatures_K' : T, 'cp_J_per_K_mol' : cp,
+            'cp_err_J_per_K_mol' : r4( cp_unc( T ) * cp ) } ],
+        calculated = True )
+    compare.export_literature(
+        f'{desai_id}_entropy', r, f'Entropy of {name} from {T[0]:g} to'
+        f' 298.15 K, integrated from the recommended heat capacities of'
+        f' {desai_where} of the publication (trapezoids of Cp/T, from gamma T'
+        f' + beta T^3 at {T[0]:g} K with the gamma and Debye temperature at 0'
+        f' K recommended there): {S[-1]:.3f} J/(K mol) at 298.15 K against'
+        f' {s298:g} J/(K mol) printed there.', 'entropy',
+        [ { 'temperatures_K' : ts, 's_J_per_K_mol' : r4( S ) } ],
+        calculated = True )
+    T, cp, S = janaf_ref()
+    r = ref( [ 'M.W.Chase' ], 'NIST-JANAF Thermochemical Tables, Fourth'
+             f' Edition, table {janaf_table} ({name}, crystal)',
+             'Journal of Physical and Chemical Reference Data, Monograph'
+             ' 9 (1998)', 1998, '10.18434/T42S31' )
+    what = ( f'of {name} from 100 to 298.15 K, from table {janaf_table}'
+             ' of NIST-JANAF. An evaluation of calorimetry, so shown as'
+             ' calculated.' )
+    jid = f'janaf_{janaf_table.replace( "-", "" ).lower()}_{el.lower()}'
     for ident, q, k, v, w in (
-            ( thermo_id, 'heat_capacity', 'cp_J_per_K_mol', cp,
-              'Heat capacity' ),
-            ( f'{thermo_id}_entropy', 'entropy', 's_J_per_K_mol', S,
-              'Entropy' ) ):
+            ( jid, 'heat_capacity', 'cp_J_per_K_mol', cp, 'Heat capacity' ),
+            ( f'{jid}_entropy', 'entropy', 's_J_per_K_mol', S, 'Entropy' ) ):
         compare.export_literature(
             ident, r, f'{w} {what}', q,
             [ { 'temperatures_K' : T.tolist(), k : v.tolist() } ],

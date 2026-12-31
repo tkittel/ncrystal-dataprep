@@ -1,4 +1,6 @@
 {
  "papers_wanted": [],
- "questions": []
+ "questions": [
+  "Fe_sg229_Iron-alpha.ncmat keeps the VDOS of NCrystal 4.4.6 (digitised from Fig. 5 of Minkiewicz, Shirane and Nathans, Phys. Rev. 162 (1967) 528). Against the recommended heat capacity of P. D. Desai, J. Phys. Chem. Ref. Data 15 (1986) 967 (an evaluation of calorimetry, uncertainty 1.5% from 10 to 298 K), less the electronic part (gamma = 4.942(110) mJ/(K^2 mol)), its harmonic Cv is 4.7 to 6.0% too high at 20 to 30 K, 14 to 18% at 40 to 60 K, 5.0% at 80 K and 2.6% at 100 K, and within -2.4 to +2.1% from 110 to 298 K (Cp - Cv 1.7% at 298 K). Its entropy is 12% too high at 50 K and 8% at 100 K: the measured entropy implies phonon energies 1.7 to 1.9% higher at 100 to 200 K and 0.9% higher at 298 K. Its Debye temperature at 0 K is 458 K against 465(3) K. The spin-wave heat capacity is left in the measured Cp, so the excess is a lower bound. The curve has too many phonons below about 20 meV. Its msd at 293 K is 2.8% below the measured B = 0.35(1) Aa^2 (Butt et al. 1988, 1.0 standard deviation), and a stiffer curve would lower it further. No other candidate exists: phonondb and the Materials Project have no phonons of alpha-iron that were used (magnetic). The header of the data file now states the excess (data lines unchanged). Should a new VDOS be made for release 5.0.0 (for example from Born-von Karman force constants fitted to the measured dispersion, or from a spin-polarised DFT calculation), or is the header note enough?"
+ ]
 }
