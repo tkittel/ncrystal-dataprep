@@ -150,3 +150,7 @@ entry, what is wrong, the evidence, and the material where it was found.
 | Kuwabara et al., Phys. Rev. B 71 (2005) 064301, doi:10.1103/PhysRevB.71.064301 (tetragonal ZrO2) | Ref. 55 gives Pecharroman et al. as J. Appl. Phys. 80, 15 (1996) | Crossref: Pecharroman et al., J. Appl. Phys. 80 (1996) 3479, doi:10.1063/1.363218 | ZrO2_sg137_Zirconia |
 | COD 5000085 (de Villiers, Am. Mineral. 56 (1971) 758, aragonite) | U23 of O2 is -0.00695 Aa^2, ten times too large | Table 1 of the paper prints beta23 -0.003(4), but its r.m.s. amplitudes of Table 3 (0.079, 0.106, 0.119 Aa) need -0.0003, which gives -0.000695 | CaCO3_sg62_Aragonite |
 | COD 2103119 (Bevan et al., Acta Cryst. B 58 (2002) 448, aragonite in P-1) | The Ueq given for C1 (0.0058) and C2 (0.0101) do not match the uij of the entry, whose trace/3 is 0.0078 for both | The uij of the entry | CaCO3_sg62_Aragonite |
+| Alcock, Chase and Itkin, J. Phys. Chem. Ref. Data 22 (1993) 1, p. 56, Eq. 5-5 (Sr, 100 to 298.15K) | Printed "17.609 - 8.795e-2 T" | "+" as in Sec. 5.7, the only sign that reproduces Table 5-8 | Sr_sg225 |
+| Same, p. 62, Table 5-10 (Roberts 1957) | 0.122 J/(K mol) at 2.0K | 0.0122, between 0.00752 at 1.5K and 0.0186 at 2.5K, and given by Eq. 5-1 | Sr_sg225 |
+| Same, p. 62, Table 5-11 (Khriplovich and Paukov) | 0.962 J/(K mol) at 5K | Probably 0.0962 (0.180 at 6K) | Sr_sg225 |
+| Same, p. 31, Table 3-7 (Mg) | H-H0 at 5K 0.020 J/mol | 0.0208 from Eqs. 3-1 and 3-2 | Mg_sg194 |
