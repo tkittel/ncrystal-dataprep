@@ -196,26 +196,13 @@ def plot_thermo():
                ', '.join( f'{t:g}K {c:+.3f} {100 * s:+.1f}%' for t, c, s
                           in zip( T, dc, ds, strict = True ) ) )
 
-def thermoml( name, n ):
-    # Data set n of input/<name>_thermoml.json: T (K), value and expanded
-    # uncertainty (95%).
-    d = json.loads( ( matutils.subdir( 'input' )
-                      / f'{name}_thermoml.json' ).read_text() )
-    p = next( p for p in d['PureOrMixtureData']
-              if p['nPureOrMixtureDataNumber'] == n )
-    return np.array( [ ( v['VariableValue'][0]['nVarValue'],
-                         v['PropertyValue'][0]['nPropValue'],
-                         v['PropertyValue'][0]['CombinedUncertainty']
-                         ['nCombExpandUncertValue'] )
-                       for v in p['NumValues'] ] ).T
-
 def measured_cp():
     # The measured Cp used: {label: (T, Cp, uncertainty)}.
-    t, cp, u = thermoml( 'stevens2004', 1 )
+    t, cp, u = compare.thermoml( 'stevens2004', 1 )
     sel = t >= ste_tmin
     return { STE : ( t[sel], cp[sel], u[sel] ),
-             BIS : thermoml( 'bissengaliyeva2011', 1 ),
-             DAI : thermoml( 'dai2016', 6 ) }
+             BIS : compare.thermoml( 'bissengaliyeva2011', 1 ),
+             DAI : compare.thermoml( 'dai2016', 6 ) }
 
 def refeq_cp( T ):
     return 1e-3 * sum( a * np.asarray( T )**( 2 * i + 1 )
@@ -265,7 +252,7 @@ def numbers():
     m = measured_cp()
     t, cp, u = m[STE]
     cvm, ucv = lattice_cv( t, cp, u )
-    ranges = [ ( t >= lo ) & ( t < hi ) for lo, hi in cp_ranges ]
+    ranges = compare.in_ranges( t, cp_ranges )
     low = {}
     for k in ( BIS, DAI ):
         tk, ck, uk = m[k]
@@ -326,7 +313,7 @@ def plot_calorimetry( plt ):
                                                     - gamma * tr ) - 1 ),
                      label = f'{lbl}, against the reference equation', **st )
     ts, S, us = stevens_s()
-    tb, Sb, _ = thermoml( 'bissengaliyeva2011', 4 )
+    tb, Sb, _ = compare.thermoml( 'bissengaliyeva2011', 4 )
     for ( lbl, c ), st in zip( curves, sts, strict = True ):
         for k, ( tk, sk ), mk in ( ( STE, ( ts, S ), 'o' ),
                                    ( BIS, ( tb, Sb ), 'x' ) ):
@@ -616,7 +603,7 @@ def datalib():
         ' (99.995%), measured by vacuum adiabatic calorimetry from 4.34 to'
         ' 323.56 K (data set 1),' + src( doi ), 'heat_capacity', ser( BIS ),
         stated_at = nist )
-    tb, Sb, ub = thermoml( 'bissengaliyeva2011', 4 )
+    tb, Sb, ub = compare.thermoml( 'bissengaliyeva2011', 4 )
     compare.export_literature(
         'bissengaliyeva2011_cu_entropy', bref, 'Entropy of copper'
         ' (99.995%), the smoothed values of the publication (data set 4)'
@@ -657,7 +644,7 @@ def summary():
     print( f'mean phonon energy {1e3 * np.trapezoid( E * g, E ):.2f} meV' )
     n, unc = numbers()
     ts, S, _ = stevens_s()
-    tb, Sb, _ = thermoml( 'bissengaliyeva2011', 4 )
+    tb, Sb, _ = compare.thermoml( 'bissengaliyeva2011', 4 )
     print( f'Entropy integrated from {STE} against the smoothed one of {BIS}:',
            ', '.join( f'{t:g}K {spct( np.interp( t, ts, S ) / s - 1 )}'
                       for t, s in zip( tb, Sb, strict = True )

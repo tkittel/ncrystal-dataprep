@@ -269,15 +269,7 @@ def sagi( n = 2, tmax = 1700 ):
     # Data set n of the ThermoML file of Sagi and Hayun 2016 (1: sample
     # noted "high temperature treatment", 2: "treated with oxygen"): T (K),
     # Cp and its expanded uncertainty (J/(K mol Y3Al5O12)), up to tmax.
-    d = json.loads( ( matutils.subdir( 'input' )
-                      / 'sagi2016_thermoml.json' ).read_text() )
-    p = d['PureOrMixtureData'][n-1]
-    assert p['nPureOrMixtureDataNumber'] == n
-    out = np.array( [ ( v['VariableValue'][0]['nVarValue'],
-                        v['PropertyValue'][0]['nPropValue'],
-                        v['PropertyValue'][0]['CombinedUncertainty']
-                        ['nCombExpandUncertValue'] )
-                      for v in p['NumValues'] ] ).T
+    out = compare.thermoml( 'sagi2016', n )
     return out[:, out[0] <= tmax]
 
 def cv_mol( f, T ):
@@ -286,7 +278,7 @@ def cv_mol( f, T ):
 
 def debye_t3( c_over_t3 ):
     # Debye temperature (K) of C/T^3 (J/(K^4 mol Y3Al5O12)) for T -> 0.
-    return ( 12 * np.pi**4 / 5 * compare.R * 20 / c_over_t3 )**( 1 / 3 )
+    return compare.debye_from_t3( c_over_t3, 20 )
 
 def plot_heat_capacity( plt ):
     # Cv/T^3 of the VDOS curves against C/T^3 of Nikitov et al. 2024, and

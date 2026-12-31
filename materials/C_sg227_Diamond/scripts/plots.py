@@ -134,11 +134,7 @@ def plot_msd():
 
 def mono21():
     # T (K) and Cp (J/(K mol)) of NBS Monograph 21.
-    rows = [ line.split( ',' ) for line in ( matutils.subdir( 'input' )
-             / 'corruccini1960_diamond.csv' ).read_text().splitlines()
-             if not line.startswith( '#' ) ][1:]
-    T, cp = np.array( [ ( float( r[0] ), float( r[1] ) ) for r in rows ] ).T
-    return T, MASS * cp
+    return compare.mono21( 'corruccini1960_diamond.csv', MASS )[:2]
 
 def mono21_entropy( at ):
     # Entropy (J/(K mol)) at temperatures at from the Cp of NBS Monograph 21:
@@ -150,14 +146,6 @@ def mono21_entropy( at ):
     S = cp[0] / 3 + np.concatenate( ( [ 0.0 ], np.cumsum(
         0.5 * ( y[1:] + y[:-1] ) * np.diff( Tf ) ) ) )
     return np.interp( at, Tf, S )
-
-def theta0( f ):
-    # Debye temperature at 0K of the VDOS of a data file: that of the E^2
-    # law which NCrystal uses below the first point of the curve.
-    info = NC.createInfo( str( f ) )
-    e0 = info.dyninfos[0].vdosOrigEgrid()[0]
-    E, g = compare.full_vdos( f )
-    return ( 3 * e0**2 / np.interp( e0, E, g ) )**( 1 / 3 ) / compare.KB
 
 def numbers():
     # Per data file: Cv/Cp-1 at the rows of NBS Monograph 21 (and the
@@ -178,13 +166,13 @@ def numbers():
         sc = compare.entropy_file( f, at )
         out[lbl] = {
             'mono21' : r,
-            'ranges' : [ ( r[sel].min(), r[sel].max() ) for sel in (
-                ( lo <= tm ) & ( tm <= hi ) for lo, hi in cp_ranges ) ],
+            'ranges' : [ ( r[k].min(), r[k].max() ) for k in
+                          compare.in_ranges( tm, cp_ranges, closed = True ) ],
             'desorbo' : compare.cv_file( f, dT ) / ( CAL * np.asarray(
                 desorbo_cp ) ) - 1,
             's_mono21' : sc / sm - 1, 'dlnE_mono21' : ( sc - sm ) / ( 3 * R ),
             's_desorbo' : sc / sd - 1, 'dlnE_desorbo' : ( sc - sd ) / ( 3 * R ),
-            'theta0' : theta0( f ) }
+            'theta0' : compare.theta0_e2( f ) }
     return out
 
 def plot_thermo( plt ):
@@ -206,7 +194,7 @@ def plot_thermo( plt ):
     for ( lbl, f ), st in zip( files(), sts, strict = True ):
         axs[0].plot( Tc, 1e6 * compare.cv_file( f, Tc ) / Tc**3,
                      label = f'{lbl}, Debye temperature at 0K '
-                     f'{theta0( f ):.0f}K', **st )
+                     f'{compare.theta0_e2( f ):.0f}K', **st )
         axs[1].plot( T, 100 * ( compare.cv_file( f, T ) / cp - 1 ), 'o',
                      ms = 3, mfc = 'none', color = st['color'] )
         axs[1].plot( dT, 100 * ( compare.cv_file( f, dT ) / dcp - 1 ), 'x',
@@ -216,7 +204,7 @@ def plot_thermo( plt ):
                      color = st['color'] )
         axs[2].plot( dTS, 100 * ( compare.entropy_file( f, dTS ) - dS )
                      / ( 3 * R ), 'x', ms = 3, color = st['color'] )
-    axs[0].axhline( 1e6 * 12 * np.pi**4 / 5 * R / theta0_mono21**3,
+    axs[0].axhline( 1e6 * compare.debye_t3( theta0_mono21 ),
                     color = 'k', ls = ':', lw = 1, label = f'T^3 law of '
                     f'{MONO21}, Debye temperature at 0K '
                     f'{theta0_mono21:.0f}K' )

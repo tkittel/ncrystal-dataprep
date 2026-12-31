@@ -33,7 +33,6 @@
 
 import csv
 import functools
-import json
 import tarfile
 import tempfile
 
@@ -436,24 +435,11 @@ def giauque():
     m, s = ( table( f'giauque1941_table{n}.csv' ) for n in ( 1, 3 ) )
     return ( m[:, 0], 4.184 * m[:, 1] ), ( s[:, 0], *( 4.184 * s[:, 1:].T ) )
 
-def thermoml( name, n ):
-    # Data set n of input/<name>_thermoml.json: T (K), Cp (J/(K mol)) and
-    # expanded uncertainty (95%).
-    d = json.loads( ( matutils.subdir( 'input' )
-                      / f'{name}_thermoml.json' ).read_text() )
-    p = next( p for p in d['PureOrMixtureData']
-              if p['nPureOrMixtureDataNumber'] == n )
-    return np.array( [ ( v['VariableValue'][0]['nVarValue'],
-                         v['PropertyValue'][0]['nPropValue'],
-                         v['PropertyValue'][0]['CombinedUncertainty']
-                         ['nCombExpandUncertValue'] )
-                       for v in p['NumValues'] ] ).T
-
 def checks_cp():
     # The Cp measured by Dickson et al. 2019 (data set 2) and Morishita et
     # al. 2011 (data set 10), as {label: (T, Cp, uncertainty)}.
-    return { 'Dickson et al. 2019' : thermoml( 'dickson2019', 2 ),
-             'Morishita et al. 2011' : thermoml( 'morishita2011', 10 ) }
+    return { 'Dickson et al. 2019' : compare.thermoml( 'dickson2019', 2 ),
+             'Morishita et al. 2011' : compare.thermoml( 'morishita2011', 10 ) }
 
 def lattice_sel( T, c, u ):
     # Points whose lattice part Cp - gamma T is known to 10% or better.

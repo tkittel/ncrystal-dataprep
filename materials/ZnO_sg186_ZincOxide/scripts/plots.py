@@ -83,16 +83,7 @@ def ma( n ):
     # Data set n (1: measured Cp, 2: smoothed Cp, 4: smoothed entropy) of
     # the ThermoML file of Ma et al. 2013: T (K), value and expanded
     # uncertainty (95%), per mol of ZnO.
-    d = json.loads( ( matutils.subdir( 'input' )
-                      / 'ma2013_thermoml.json' ).read_text() )
-    p = d['PureOrMixtureData'][n-1]
-    assert p['nPureOrMixtureDataNumber'] == n
-    assert [ c['RegNum']['nOrgNum'] for c in p['Component'] ] == [ 1 ]
-    return np.array( [ ( v['VariableValue'][0]['nVarValue'],
-                         v['PropertyValue'][0]['nPropValue'],
-                         v['PropertyValue'][0]['CombinedUncertainty']
-                         ['nCombExpandUncertValue'] )
-                       for v in p['NumValues'] ] ).T
+    return compare.thermoml( 'ma2013', n )
 
 def ma_s():
     t, S, u = ma( 4 )

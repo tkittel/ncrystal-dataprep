@@ -119,15 +119,7 @@ def zhou( n ):
     # Data set n (1: measured Cp, 2: smoothed Cp, 4: smoothed entropy) of
     # the ThermoML file of Zhou et al. 2011: T (K), value and expanded
     # uncertainty (95%), per mol of HfO2.
-    d = json.loads( ( matutils.subdir( 'input' )
-                      / 'zhou2011_thermoml.json' ).read_text() )
-    p = d['PureOrMixtureData'][n-1]
-    assert p['nPureOrMixtureDataNumber'] == n
-    return np.array( [ ( v['VariableValue'][0]['nVarValue'],
-                         v['PropertyValue'][0]['nPropValue'],
-                         v['PropertyValue'][0]['CombinedUncertainty']
-                         ['nCombExpandUncertValue'] )
-                       for v in p['NumValues'] ] ).T
+    return compare.thermoml( 'zhou2011', n )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -401,7 +393,7 @@ def numbers():
     assert np.array_equal( Tg, Ts )
     at = [ int( np.argmin( abs( Tg - t ) ) ) for t in zhou_at ]
     t, cp, u = zhou( 1 )
-    ranges = [ ( t >= lo ) & ( t < hi ) for lo, hi in zhou_ranges ]
+    ranges = compare.in_ranges( t, zhou_ranges )
     cs_at, cs_pts = cv_s( Tg[at] ), cv_s( t )
     cs_rh = cv_s( [ 298.15 ] )
     out = {}

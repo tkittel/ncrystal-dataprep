@@ -141,14 +141,7 @@ def ditmars():
 def dai():
     # Cp of sapphire measured by Dai et al. 2016 (data set 5 of the ThermoML
     # file), per mol of Al2O3: T (K), Cp and expanded uncertainty (95%).
-    d = json.loads( inp( 'dai2016_thermoml.json' ).read_text() )
-    p = next( p for p in d['PureOrMixtureData']
-              if p['nPureOrMixtureDataNumber'] == 5 )
-    return np.array( [ ( v['VariableValue'][0]['nVarValue'],
-                         v['PropertyValue'][0]['nPropValue'],
-                         v['PropertyValue'][0]['CombinedUncertainty']
-                         ['nCombExpandUncertValue'] )
-                       for v in p['NumValues'] ] ).T
+    return compare.thermoml( 'dai2016', 5 )
 
 def ditmars_cp( T ):
     # Cp of Ditmars et al. at T (10 to 1020K), interpolated as ln Cp against

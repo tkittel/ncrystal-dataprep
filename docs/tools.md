@@ -46,3 +46,29 @@ Pseudopotentials: SG15 ONCV (PBE, norm-conserving, CC BY-SA 4.0), fetched
 into `input/` with `fetch.sg15`. Check the cutoff for each element: SG15
 potentials often include semicore states (Al: 11 electrons, Zn: 20, both
 need 80 Ry for converged stress).
+
+## Heat capacity at low temperatures
+
+Helpers in `ncdataprep.compare` for comparisons of VDOS curves with
+measured heat capacities, per mol of atoms unless stated:
+
+- `mono21(filename, mass)`: T, Cp and H - H0 of a table of NBS Monograph
+  21 (Corruccini and Gniewek 1960, Table 4, transcribed per gram), and
+  `mono21_check(T, cp, h)` prints Cp integrated against H - H0 (a check of
+  the transcription).
+- `thermoml(name, n)`: T, value and expanded uncertainty of data set `n`
+  of `input/<name>_thermoml.json` (from `fetch.thermoml`).
+- `entropy_of_cp(T, c)`: entropy of measured rows c (e.g. Cp - gamma T),
+  as a function of T: monotone cubic interpolation in ln T, integrated in
+  ln T, with a T^3 law below the first row.
+- `theta0(E, g)`: Debye temperature at 0K of a VDOS (as NCrystal extends
+  it, E^2 below its grid), from Cv/T^3 at 1K. `theta0_e2(f)`: the same
+  for the data file `f` with one element, from the E^2 law at the first
+  point of its curve.
+- `debye_t3(th, natoms)` and `debye_from_t3(c, natoms)`: Cv/T^3 of the T^3
+  law of a Debye temperature at 0K, and back. `debye_from_cv(T, C)`: Debye
+  temperatures of heat capacities C at T.
+- `cp_minus_cv(f, T, beta, bulk)`: Cp - Cv = T V beta^2 K, with V per mol
+  of atoms of the cell of data file `f` (`molar_volume(f)`).
+- `in_ranges(T, ranges, closed)`: masks of rows in temperature ranges, for
+  tables of the mean Cv/Cp - 1 per range.

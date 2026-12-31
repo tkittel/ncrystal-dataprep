@@ -70,15 +70,7 @@ def gurevich( n ):
     # Data set n (1: measured Cp, 2: smoothed Cp, 3: smoothed entropy) of
     # the ThermoML file of Gurevich et al. 2016: T (K), value and expanded
     # uncertainty (95%), per mol of ZnS.
-    d = json.loads( ( matutils.subdir( 'input' )
-                      / 'gurevich2016_thermoml.json' ).read_text() )
-    p = d['PureOrMixtureData'][n-1]
-    assert p['nPureOrMixtureDataNumber'] == n
-    return np.array( [ ( v['VariableValue'][0]['nVarValue'],
-                         v['PropertyValue'][0]['nPropValue'],
-                         v['PropertyValue'][0]['CombinedUncertainty']
-                         ['nCombExpandUncertValue'] )
-                       for v in p['NumValues'] ] ).T
+    return compare.thermoml( 'gurevich2016', n )
 
 def gurevich_cp():
     # Measured Cp, with the points used (sel).

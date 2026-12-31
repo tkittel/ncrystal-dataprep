@@ -226,7 +226,7 @@ def kremer_entropy( tmax = 298.15 ):
     # panel, smoothed), with Cp/T^3 linear in T from the value of the
     # elastic constants of Polian et al. at 0 K to the first point.
     grid, r = kremer_smooth()
-    c0 = 12 * np.pi**4 / 5 * compare.R * 2 / debye_polian()**3 * 1e6
+    c0 = compare.debye_t3( debye_polian(), 2 ) * 1e6
     t_lo = np.linspace( 0, grid[0], 200 )
     r_lo = c0 + ( r[0] - c0 ) * t_lo / grid[0]
     m = grid <= tmax
@@ -271,8 +271,8 @@ def plot_heat_capacity():
     axs[0].plot( T2, 1e6 * C2 / T2**3, 'v', ms = 1.5, color = 'C4',
                  label = f'Cp, {DANILCHENKO}, Fig. 2 (not used)' )
     th = debye_polian()
-    axs[0].plot( [ 0, 12 ], [ 12 * np.pi**4 / 5 * compare.R * 2 / th**3 * 1e6 ]
-                 * 2, 'k-', lw = 2, label = 'T -> 0, elastic constants of'
+    axs[0].plot( [ 0, 12 ], [ compare.debye_t3( th, 2 ) * 1e6 ] * 2, 'k-',
+                 lw = 2, label = 'T -> 0, elastic constants of'
                  f' Polian et al. 1996 ({th:.0f} K)' )
     axs[0].set_xlim( 0, 300 )
     axs[0].set_ylim( 0, 55 )
@@ -334,8 +334,7 @@ def heat_capacity_numbers():
     print( f'{DANILCHENKO}, Fig. 2: mean Cp/T^3 below 15 K'
            f' {1e6 * np.mean( C2[lo] / T2[lo]**3 ):.1f} uJ/(K^4 mol),'
            ' elastic constants'
-           f' {12 * np.pi**4 / 5 * compare.R * 2 / debye_polian()**3 * 1e6:.1f}'
-           )
+           f' {compare.debye_t3( debye_polian(), 2 ) * 1e6:.1f}' )
 
 def files():
     # The file of NCrystal 4.4.6, that of results/ (u corrected, VDOS of

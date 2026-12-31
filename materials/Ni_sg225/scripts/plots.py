@@ -31,15 +31,11 @@
 # cross sections against EXFOR. Also the files for ncrystal-datalib:
 # validation plots and data from publications.
 
-import csv
 import functools
 
 import NCrystal as NC
 import numpy as np
 import produce
-from scipy.integrate import cumulative_trapezoid
-from scipy.interpolate import PchipInterpolator
-from scipy.optimize import brentq
 
 from ncdataprep import compare, matutils, plots
 
@@ -117,19 +113,10 @@ def curves():
     return ( ( label(), compare.full_vdos( data_file() ) ),
              ( scaled_label(), compare.full_vdos( scaled() ) ) )
 
-def table( name ):
-    # Rows of a CSV table in input/ (comment lines skipped), as dicts.
-    lines = ( matutils.subdir( 'input' ) / name ).read_text().splitlines()
-    return list( csv.DictReader( r for r in lines
-                                 if not r.startswith( '#' ) ) )
-
 def corruccini():
     # Table 4 of Corruccini and Gniewek: T (K), Cp (J/(K mol)) and H - H0
-    # (J/mol), from J/g.
-    rows = table( m21_file )
-    T, cp, h = ( np.array( [ float( r[k] ) for r in rows ] ) for k in
-                 ( 'T (K)', 'Cp (J/(g K))', 'H-H0 (J/g)' ) )
-    return T, mass * cp, mass * h
+    # (J/mol).
+    return compare.mono21( m21_file, mass )
 
 def corruccini_lattice():
     # Rows from m21_tmin: T and Cp - gamma T (J/(K mol)).
@@ -140,43 +127,19 @@ def corruccini_lattice():
 @functools.cache
 def corruccini_entropy():
     # Entropy of the lattice (J/(K mol)) from the Cp of Corruccini and
-    # Gniewek less gamma T: (Cp - gamma T)/T integrated in ln T (monotone
-    # cubic interpolation) from m21_tmin, T^3 below. Also printed: the
-    # enthalpy of the table against its Cp integrated the same way.
-    T, cl = corruccini_lattice()
-    f = PchipInterpolator( np.log( T ), cl )
-    x = np.linspace( np.log( T[0] ), np.log( T[-1] ), 20001 )
-    s = cl[0] / 3 + cumulative_trapezoid( f( x ), x, initial = 0 )
-    Tt, cp, h = corruccini()
-    fc = PchipInterpolator( Tt, cp )
-    tt = np.linspace( Tt[0], Tt[-1], 30001 )
-    hc = h[0] + cumulative_trapezoid( fc( tt ), tt, initial = 0 )
-    print( 'Corruccini and Gniewek: Cp integrated against H - H0 at', ' '.join(
-        f'{t:g}K {100 * ( np.interp( t, tt, hc ) / v - 1 ):+.1f}%'
-        for t, v in zip( Tt, h, strict = True ) if t in ( 20, 50, 100, 300 ) ) )
-    return lambda t: np.interp( np.log( t ), x, s )
-
-def debye_of_cv( T, cv ):
-    # Debye temperatures of the Debye models with heat capacity cv at T.
-    return np.array( [ brentq( lambda th, t = t, c = c: compare.cv(
-        *compare.debye_vdos( th ), t ) - c, 20, 3000 )
-                       for t, c in zip( T, cv, strict = True ) ] )
-
-def theta0( c ):
-    # Debye temperature at 0K of a VDOS (as NCrystal extends it, E^2 below
-    # its grid), from Cv/T^3 at 1K.
-    return ( 12 * np.pi**4 * compare.R / 5 / compare.cv( *c, 1.0 ) )**( 1 / 3 )
+    # Gniewek less gamma T, from m21_tmin (T^3 below), as a function of T.
+    # Also printed: the check of the table against its enthalpy.
+    compare.mono21_check( *corruccini() )
+    return compare.entropy_of_cp( *corruccini_lattice() )
 
 def cp_minus_cv():
     # Cp - Cv = T V beta^2 K (J/(K mol)), beta = 3 alpha, at the rows of
     # alpha_m29, V per atom from the cell of data_file(), printed against the Cp
     # of Corruccini and Gniewek 1960 at the same temperatures.
-    s = NC.createInfo( str( data_file() ) ).structure_info
-    v = 1e-30 * s['volume'] / s['n_positions'] * 6.02214076e23
     T, cp = corruccini()[:2]
     out = []
     for t, a in alpha_m29:
-        d = t * v * ( 3e-6 * a )**2 * 1e9 * bulk_gpa
+        d = compare.cp_minus_cv( data_file(), t, 3e-6 * a, 1e9 * bulk_gpa )
         out.append( ( t, d, d / np.interp( t, T, cp ) ) )
     print( f'Cp - Cv (alpha of NBS Monograph 29, K = {bulk_gpa:.1f} GPa):',
            ', '.join( f'{t:g}K {d:.3f} J/(K mol) ({100 * r:.2f}% of Cp)'
@@ -199,20 +162,20 @@ def m21_numbers( cs ):
     k = T <= 100
     print( 'Corruccini and Gniewek: Debye temperatures from Cp - gamma T at',
            ' '.join( f'{t:g}K {x:.0f}K' for t, x in zip(
-               T[k], debye_of_cv( T[k], cl[k] ), strict = True ) ) )
+               T[k], compare.debye_from_cv( T[k], cl[k] ), strict = True ) ) )
     for lbl, c in cs:
         cv = np.array( [ compare.cv( *c, t ) for t in T ] )
         r = cv / cl - 1
-        rr = [ r[( lo <= T ) & ( ( hi > T ) | ( hi == T[-1] ) )].mean()
-               for lo, hi in m21_ranges ]
+        rr = [ r[m].mean() for m in compare.in_ranges( T, m21_ranges ) ]
         rs = np.array( [ compare.entropy( *c, t ) for t in at ] ) / sm( at ) - 1
-        print( f'| {lbl} | {theta0( c ):.0f} | ' + ' | '.join(
+        print( f'| {lbl} | {compare.theta0( *c ):.0f} | ' + ' | '.join(
             f'{100 * x:+.1f}%' for x in ( *rr, *rs ) ) + ' |' )
         print( f'{lbl}: Cv/(Cp-gamma T)-1 at', ' '.join(
             f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, r, strict = True ) ),
                '; Debye temperatures from Cv', ' '.join(
                    f'{t:g}K {x:.0f}K' for t, x in zip(
-                       T[k], debye_of_cv( T[k], cv[k] ), strict = True ) ) )
+                       T[k], compare.debye_from_cv( T[k], cv[k] ),
+                       strict = True ) ) )
 
 def plot_lowtemp( plt, cs ):
     # Against Corruccini and Gniewek: the Debye temperatures of Cv of the
@@ -227,17 +190,17 @@ def plot_lowtemp( plt, cs ):
                              layout = 'constrained' )
     for ( lbl, c ), st in zip( cs, compare.styles( [ lb for lb, _ in cs ] ),
                                strict = True ):
-        axs[0].plot( Tc, debye_of_cv( Tc, [ compare.cv( *c, t ) for t in Tc ] ),
-                     label = lbl, **st )
+        axs[0].plot( Tc, compare.debye_from_cv(
+            Tc, [ compare.cv( *c, t ) for t in Tc ] ), label = lbl, **st )
         axs[1].plot( T, 100 * ( np.array( [ compare.cv( *c, t ) for t in T ] )
                                 / cl - 1 ), marker = 'o', ms = 2.5, **st )
         axs[2].plot( Ts, 100 * ( np.array( [ compare.entropy( *c, t )
                                              for t in Ts ] ) / sm( Ts ) - 1 ),
                      **st )
     k = T <= 100
-    axs[0].plot( T[k], debye_of_cv( T[k], cl[k] ), 'ko', ms = 3, mfc = 'none',
-                 label = compare.measured( 'Corruccini and Gniewek 1960, Cp'
-                                           ' - gamma T' ) )
+    axs[0].plot( T[k], compare.debye_from_cv( T[k], cl[k] ), 'ko', ms = 3,
+                 mfc = 'none', label = compare.measured(
+                     'Corruccini and Gniewek 1960, Cp - gamma T' ) )
     axs[0].plot( [ 1, m21_tmax ], [ th0_m21 ] * 2, 'k', lw = 2.5,
                  label = compare.measured( 'Corruccini and Gniewek 1960, T^3'
                                            ' term at 0 K' ) )

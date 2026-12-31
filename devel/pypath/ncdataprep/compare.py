@@ -24,10 +24,13 @@
 (NIST-JANAF, publications) and total cross sections (EXFOR), from files
 fetched into input/."""
 
+import csv
 import json
 
 import NCrystal as NC
 import numpy as np
+from scipy.integrate import cumulative_trapezoid
+from scipy.interpolate import PchipInterpolator
 from scipy.optimize import brentq
 
 from . import matutils, paths, plots
@@ -90,6 +93,37 @@ def debye_from_entropy( T, S, gamma = 0.0 ):
                        for t, s in zip( T, np.asarray( S ) - gamma
                                         * np.asarray( T ), strict = True ) ] )
 
+def debye_from_cv( T, C ):
+    # Debye temperatures (20 to 3000K) of the Debye models with the heat
+    # capacities C (J/(K mol atoms)) at temperatures T.
+    return np.array( [ brentq( lambda th, t = t, c = c:
+                               cv( *debye_vdos( th ), t ) - c, 20, 3000 )
+                       for t, c in zip( T, C, strict = True ) ] )
+
+def debye_t3( th, natoms = 1 ):
+    # Cv/T^3 (J/(K^4 mol)) of the T^3 law of the Debye temperature th at 0K,
+    # per mol of formula units of natoms atoms.
+    return 12 * np.pi**4 / 5 * R * natoms / th**3
+
+def debye_from_t3( c, natoms = 1 ):
+    # Debye temperature at 0K of the T^3 law Cv/T^3 = c (J/(K^4 mol)), per
+    # mol of formula units of natoms atoms.
+    return ( 12 * np.pi**4 / 5 * R * natoms / c )**( 1 / 3 )
+
+def theta0( E, g ):
+    # Debye temperature at 0K of a VDOS (as NCrystal extends it, E^2 below
+    # its grid, e.g. from full_vdos), from its Cv/T^3 at 1K.
+    return debye_from_t3( cv( E, g, 1.0 ) )
+
+def theta0_e2( f ):
+    # Debye temperature at 0K of the VDOS of a data file with one element:
+    # that of the E^2 law which NCrystal uses below the first point of the
+    # curve.
+    info = NC.createInfo( str( f ) )
+    e0 = info.dyninfos[0].vdosOrigEgrid()[0]
+    E, g = full_vdos( f )
+    return ( 3 * e0**2 / np.interp( e0, E, g ) )**( 1 / 3 ) / KB
+
 def scaled_msd( f, T, s ):
     # msd (Aa^2) of a data file with a single element at temperatures T, with
     # the phonon energies (VDOS grid or Debye temperature) scaled by s (one
@@ -122,6 +156,76 @@ def janaf( table, tmin = 0.0, tmax = None ):
         if p[1].strip() and tmin <= float( p[0] ) <= ( tmax or np.inf ):
             rows.append( ( float( p[0] ), float( p[1] ), float( p[2] ) ) )
     return np.array( rows ).T
+
+def mono21( filename, mass ):
+    # T (K), Cp (J/(K mol)) and H - H0 (J/mol) of a table of R. J. Corruccini
+    # and J. J. Gniewek, NBS Monograph 21 (1960), Table 4, transcribed per
+    # gram into input/<filename> (columns "T (K)", "Cp (J/(g K))" and
+    # "H-H0 (J/g)", comment lines first), with the molar mass (g/mol).
+    lines = ( matutils.subdir( 'input' ) / filename ).read_text().splitlines()
+    rows = list( csv.DictReader( r for r in lines
+                                 if not r.startswith( '#' ) ) )
+    T, cp, h = ( np.array( [ float( r[k] ) for r in rows ] ) for k in
+                 ( 'T (K)', 'Cp (J/(g K))', 'H-H0 (J/g)' ) )
+    return T, mass * cp, mass * h
+
+def mono21_check( T, cp, h ):
+    # Printed: Cp of a table of NBS Monograph 21 (as from mono21) integrated
+    # in T (monotone cubic interpolation) against its H - H0, at 20, 50, 100
+    # and 300K: a check of the transcription.
+    f = PchipInterpolator( T, cp )
+    tt = np.linspace( T[0], T[-1], 30001 )
+    hc = h[0] + cumulative_trapezoid( f( tt ), tt, initial = 0 )
+    print( 'Corruccini and Gniewek: Cp integrated against H - H0 at', ' '.join(
+        f'{t:g}K {100 * ( np.interp( t, tt, hc ) / v - 1 ):+.1f}%'
+        for t, v in zip( T, h, strict = True ) if t in ( 20, 50, 100, 300 ) ) )
+
+def entropy_of_cp( T, c ):
+    # Entropy (J/(K mol)) of a measured heat capacity c at temperatures T
+    # (rows of a table, e.g. Cp less gamma T), as a function of T: c/T
+    # integrated from T[0] (monotone cubic interpolation of c in ln T, and
+    # integration in ln T), plus c/3 at T[0] (a T^3 law below).
+    f = PchipInterpolator( np.log( T ), c )
+    x = np.linspace( np.log( T[0] ), np.log( T[-1] ), 20001 )
+    s = c[0] / 3 + cumulative_trapezoid( f( x ), x, initial = 0 )
+    return lambda t: np.interp( np.log( t ), x, s )
+
+def thermoml( name, n ):
+    # Data set n of input/<name>_thermoml.json (fetch.thermoml), of one
+    # compound: T (K), value and its expanded uncertainty (95%), in the units
+    # of the file (e.g. J/(K mol) of the formula).
+    d = json.loads( ( matutils.subdir( 'input' )
+                      / f'{name}_thermoml.json' ).read_text() )
+    p = next( p for p in d['PureOrMixtureData']
+              if p['nPureOrMixtureDataNumber'] == n )
+    assert len( p['Component'] ) == 1, f'{name}: data set {n} is a mixture'
+    return np.array( [ ( v['VariableValue'][0]['nVarValue'],
+                         v['PropertyValue'][0]['nPropValue'],
+                         v['PropertyValue'][0]['CombinedUncertainty']
+                         ['nCombExpandUncertValue'] )
+                       for v in p['NumValues'] ] ).T
+
+def molar_volume( f ):
+    # Volume (m^3) per mol of atoms of the cell of a data file.
+    s = NC.createInfo( str( f ) ).structure_info
+    return 1e-30 * s['volume'] / s['n_positions'] * 6.02214076e23
+
+def cp_minus_cv( f, T, beta, bulk ):
+    # Cp - Cv = T V beta^2 K (J/(K mol atoms)) at temperatures T, with the
+    # volume expansion coefficient beta (1/K, 3 alpha for cubic crystals and
+    # mean linear expansions), the bulk modulus K (Pa) and V per mol of atoms
+    # of the cell of data file f.
+    return np.asarray( T ) * molar_volume( f ) * beta**2 * bulk
+
+def in_ranges( T, ranges, closed = False ):
+    # Masks of the temperatures T (rows of a table) in each of ranges (lo,
+    # hi): lo <= T < hi (with the last row of T where hi is that row), or lo
+    # <= T <= hi if closed. E.g. for the mean Cv/Cp - 1 in each range.
+    T = np.asarray( T )
+    if closed:
+        return [ ( lo <= T ) & ( hi >= T ) for lo, hi in ranges ]
+    return [ ( lo <= T ) & ( ( hi > T ) | ( hi == T[-1] ) )
+             for lo, hi in ranges ]
 
 # Energy units of EXFOR, in eV (MEV is MeV).
 EXFOR_EV = { 'EV' : 1.0, 'MILLI-EV' : 1e-3, 'MICRO-EV' : 1e-6, 'KEV' : 1e3,

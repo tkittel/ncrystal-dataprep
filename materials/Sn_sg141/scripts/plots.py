@@ -40,8 +40,6 @@ import json
 
 import NCrystal as NC
 import numpy as np
-from scipy.integrate import cumulative_trapezoid
-from scipy.interpolate import PchipInterpolator
 
 from ncdataprep import compare, matutils, phonons, plots
 
@@ -100,11 +98,8 @@ def table( name ):
 
 def corruccini():
     # Table 4 of Corruccini and Gniewek: T (K), Cp (J/(K mol)) and H - H0
-    # (J/mol) of white tin, from J/g.
-    rows = table( 'corruccini1960_tin.csv' )
-    T, cp, h = ( np.array( [ float( r[k] ) for r in rows ] ) for k in
-                 ( 'T (K)', 'Cp (J/(g K))', 'H-H0 (J/g)' ) )
-    return T, mass * cp, mass * h
+    # (J/mol) of white tin.
+    return compare.mono21( 'corruccini1960_tin.csv', mass )
 
 def houben():
     # Table IV of Houben et al. (beta-Sn foil, 110K), as a dict of floats.
@@ -126,14 +121,11 @@ def check_corruccini():
 @functools.cache
 def entropy_table():
     # Entropy (J/(K mol)) of white tin from the Cp of Corruccini and Gniewek:
-    # the lattice part (Cp - gamma T)/T integrated in ln T (monotone cubic
-    # interpolation), T^3 below 4K, plus gamma T. Returns a function of T.
+    # that of the lattice part Cp - gamma T (T^3 below 4K), plus gamma T.
+    # Returns a function of T.
     T, cp, _ = corruccini()
-    cl = cp - gamma * T
-    f = PchipInterpolator( np.log( T ), cl )
-    x = np.linspace( np.log( T[0] ), np.log( T[-1] ), 20001 )
-    s = cl[0] / 3 + cumulative_trapezoid( f( x ), x, initial = 0 )
-    return lambda t: np.interp( np.log( t ), x, s ) + gamma * np.asarray( t )
+    sl = compare.entropy_of_cp( T, cp - gamma * T )
+    return lambda t: sl( t ) + gamma * np.asarray( t )
 
 def curves():
     # Label, VDOS (E in eV, g), msd(T), Cv(T) and S(T) of each candidate.

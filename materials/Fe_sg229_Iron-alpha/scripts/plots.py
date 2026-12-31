@@ -37,7 +37,6 @@ import NCrystal as NC
 import numpy as np
 import produce
 from produce import fn_abou, fn_mink, mass
-from scipy.optimize import brentq
 
 from ncdataprep import bvk, compare, matutils, plots
 
@@ -213,18 +212,16 @@ def desai_s():
     # Entropy (J/(K mol)) integrated from the Cp of Desai (trapezoids of
     # Cp/T), from that of gamma T + beta T^3 (theta0) at the first row.
     T, cp = desai_cp( 0.0 )
-    beta = 12 * np.pi**4 / 5 * compare.R / theta0[0]**3
+    beta = compare.debye_t3( theta0[0] )
     s0 = gamma * T[0] + beta * T[0]**3 / 3
     return T, s0 + np.concatenate( ( [ 0.0 ], np.cumsum(
         0.5 * ( cp[1:] / T[1:] + cp[:-1] / T[:-1] ) * np.diff( T ) ) ) )
 
 def cp_minus_cv( T ):
     # Cp - Cv = T V beta^2 K_T (J/(K mol)), beta = 3 alpha.
-    s = NC.createInfo( str( files()[0][1] ) ).structure_info
-    v = 1e-30 * s['volume'] / s['n_positions'] * 6.02214076e23
     ta, a = np.array( alpha ).T
-    return np.asarray( T ) * v * ( 3e-6 * np.interp( T, ta, a ) )**2 * (
-        1e9 * bulk )
+    return compare.cp_minus_cv( files()[0][1], T, 3e-6 * np.interp( T, ta, a ),
+                                1e9 * bulk )
 
 def lattice( T, cp ):
     # Measured Cp as the harmonic Cv of the lattice (less gamma T and Cp -
@@ -234,17 +231,6 @@ def lattice( T, cp ):
 
 def cv_of( E, g, T ):
     return np.array( [ compare.cv( E, g, t ) for t in np.atleast_1d( T ) ] )
-
-def theta_cv( cv, t ):
-    # Debye temperature (K) with the heat capacity cv at t.
-    return brentq( lambda th: compare.cv( *compare.debye_vdos( th ), t ) - cv,
-                   100.0, 900.0 )
-
-def theta_zero( E, g ):
-    # Debye temperature at 0K of a VDOS curve, from its Cv at 1K (in the E^2
-    # part of the curve).
-    return ( 12 * np.pi**4 / 5 * compare.R / compare.cv( E, g, 1.0 ) )**(
-        1 / 3 )
 
 def thermo_numbers( f ):
     # Cv of the curve against the lattice part of the Cp of Desai: mean
@@ -276,7 +262,7 @@ def thermo_numbers( f ):
     cvj, _ = lattice( Tj, cpj )
     return { 'rows' : rows, 's' : sc / sm - 1, 'su' : su / sm,
              'dlnE' : ( sc - sm ) / ( 3 * compare.R ),
-             'theta0' : theta_zero( E, g ), 'T' : T, 'r' : r, 'u' : u,
+             'theta0' : compare.theta0( E, g ), 'T' : T, 'r' : r, 'u' : u,
              'janaf' : ( Tj, cv_of( E, g, Tj ) / cvj - 1,
                          compare.softening( E, g, Tj, Sj, gamma ) ) }
 
@@ -318,7 +304,7 @@ def plot_thermo( plt ):
     axs[0].plot( Tj, 1e3 * cvj / Tj**3, 'ks', ms = 3, mfc = 'none',
                  label = compare.measured( f'NIST-JANAF {janaf_table},'
                                            ' likewise' ) )
-    axs[0].axhline( 1e3 * 12 * np.pi**4 / 5 * compare.R / theta0[0]**3,
+    axs[0].axhline( 1e3 * compare.debye_t3( theta0[0] ),
                     color = 'k', ls = ':', lw = 0.8, label = 'T^3 law of'
                     f' theta_D(0)={theta0[0]:g}({theta0[1]:g})K, {desai_src}' )
     axs[0].set_ylim( 0, None )
@@ -374,11 +360,13 @@ def plot_thermo( plt ):
                    f' |difference| {100 * abs( d ).max():.1f}%' )
     print( 'Debye temperatures from Cv (K), of the lattice part of'
            f' {desai_src} and of the curves:' )
-    for t, c in zip( T, cvm, strict = True ):
-        if t in ( 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 100, 150, 200 ):
-            print( f'  {t:g}K {theta_cv( c, t ):.0f}', ' '.join(
-                f'{theta_cv( compare.cv( *compare.full_vdos( f ), t ), t ):.0f}'
-                for _, f in files() ) )
+    k = np.isin( T, ( 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 100, 150, 200 ) )
+    th = [ compare.debye_from_cv( T[k], cvm[k] ) ] + [
+        compare.debye_from_cv( T[k], cv_of( *compare.full_vdos( f ), T[k] ) )
+        for _, f in files() ]
+    for i, t in enumerate( T[k] ):
+        print( f'  {t:g}K {th[0][i]:.0f}', ' '.join( f'{x[i]:.0f}'
+                                                    for x in th[1:] ) )
     print( 'Cp - Cv at 100, 200, 298.15K:', ', '.join(
         f'{x:.3f} J/(K mol) ({x / c:.2%})' for x, c in zip(
             cp_minus_cv( [ 100, 200, 298.15 ] ),

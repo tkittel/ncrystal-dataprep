@@ -191,11 +191,7 @@ def print_cell():
 
 def mono21():
     # T (K) and Cp (J/(K mol)) of NBS Monograph 21.
-    rows = [ line.split( ',' ) for line in ( matutils.subdir( 'input' )
-             / 'corruccini1960_zinc.csv' ).read_text().splitlines()
-             if not line.startswith( '#' ) ][1:]
-    T, cp = np.array( [ ( float( r[0] ), float( r[1] ) ) for r in rows ] ).T
-    return T, MASS * cp
+    return compare.mono21( 'corruccini1960_zinc.csv', MASS )[:2]
 
 def mono21_entropy( at ):
     # Entropy (J/(K mol)) at temperatures at from the Cp of NBS Monograph 21:
@@ -234,14 +230,6 @@ def lattice( T, cp ):
     # Measured Cp less gamma T and Cp - Cv, to compare with harmonic Cv.
     return cp - gamma * T - nl_a()[0] * cp**2 * T
 
-def theta0( f ):
-    # Debye temperature at 0K of the VDOS of a data file: that of the E^2
-    # law which NCrystal uses below the first point of the curve.
-    info = NC.createInfo( str( f ) )
-    e0 = info.dyninfos[0].vdosOrigEgrid()[0]
-    E, g = compare.full_vdos( f )
-    return ( 3 * e0**2 / np.interp( e0, E, g ) )**( 1 / 3 ) / compare.KB
-
 def msd_slope( f ):
     # Slope (Aa^2/K) of the msd from 100 to 300K, of a data file and of the
     # measurements of Nuss et al. (first series), and the msd measured less
@@ -273,13 +261,13 @@ def numbers():
         r = compare.cv_file( f, tm ) / lat - 1
         sc = compare.entropy_file( f, at )
         out[lbl] = {
-            'r' : r, 'ranges' : [ ( r[sel].min(), r[sel].max() ) for sel in (
-                ( lo <= tm ) & ( tm <= hi ) for lo, hi in cp_ranges ) ],
+            'r' : r, 'ranges' : [ ( r[k].min(), r[k].max() ) for k in
+                          compare.in_ranges( tm, cp_ranges, closed = True ) ],
             'r_gamma' : compare.cv_file( f, tm ) / ( cp - gamma * tm ) - 1,
             'janaf' : compare.cv_file( f, Tj ) / lattice( Tj, cpj ) - 1,
             'dlnE_mono21' : ( sc - sm ) / ( 3 * compare.R ),
             'dlnE_janaf' : ( sc - Sj + gamma * Tj ) / ( 3 * compare.R ),
-            'theta0' : theta0( f ), 'slope' : msd_slope( f ) }
+            'theta0' : compare.theta0_e2( f ), 'slope' : msd_slope( f ) }
     return out
 
 def plot_thermo( plt ):
@@ -300,7 +288,7 @@ def plot_thermo( plt ):
     for ( lbl, f ), st in zip( dyn(), sts, strict = True ):
         axs[0].plot( Tc, 1e3 * compare.cv_file( f, Tc ) / Tc**3,
                      label = f'{lbl}, Debye temperature at 0K '
-                     f'{theta0( f ):.0f}K', **st )
+                     f'{compare.theta0_e2( f ):.0f}K', **st )
         axs[1].plot( T, 100 * ( compare.cv_file( f, T ) / lat - 1 ), 'o',
                      ms = 3, mfc = 'none', color = st['color'] )
         axs[1].plot( Tj, 100 * ( compare.cv_file( f, Tj ) / lattice(
@@ -313,7 +301,7 @@ def plot_thermo( plt ):
                      ms = 4, color = st['color'] )
     for th, ls, src in ( ( theta0_mono21, ':', MONO21 ),
                          ( theta0_elastic, '-.', 'Ledbetter 1977 (elastic)' ) ):
-        axs[0].axhline( 1e3 * 12 * np.pi**4 / 5 * compare.R / th**3,
+        axs[0].axhline( 1e3 * compare.debye_t3( th ),
                         color = 'k', ls = ls, lw = 1, label = f'T^3 law, '
                         f'Debye temperature at 0K {th:.0f}K ({src})' )
     axs[0].plot( T, 1e3 * lat / T**3, 'ko', ms = 3, mfc = 'none',
