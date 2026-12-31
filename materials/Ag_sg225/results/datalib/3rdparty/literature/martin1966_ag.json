@@ -1,0 +1,19 @@
+{
+ "id": "martin1966_ag",
+ "reference": {
+  "authors": ["D.R.Smith", "F.R.Fickett"],
+  "title": "Low-temperature properties of silver",
+  "publication": "Journal of Research of the National Institute of Standards and Technology 100 (1995) 119-171",
+  "year": 1995,
+  "doi": "10.6028/jres.100.012"
+ },
+ "origin": "Heat capacity Cp of silver (99.999%) from 3 to 30 K, measured by D. L. Martin, Phys. Rev. 141 (1966) 576, as compiled in Table 7 of the publication (J/(K g-atom) column), including the electronic part.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0, 21.0, 22.0, 23.0, 24.0, 25.0, 26.0, 27.0, 28.0, 29.0, 30.0],
+   "cp_J_per_K_mol": [0.00645, 0.01327, 0.0241, 0.04004, 0.06243, 0.09263, 0.1322, 0.1832, 0.2468, 0.3253, 0.4213, 0.5351, 0.6699, 0.8276, 1.0042, 1.2016, 1.4171, 1.6527, 1.9075, 2.1769, 2.4614, 2.7627, 3.0757, 3.3974, 3.73, 4.0702, 4.4183, 4.7698]
+  }
+ ]
+}

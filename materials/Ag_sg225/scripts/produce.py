@@ -24,11 +24,18 @@
 
 # Writes results/Ag_sg225.ncmat: the header rewritten, the data lines as in
 # the file of NCrystal 4.4.6 (cell of Wyckoff 1963, COD 9008459, and the VDOS
-# curve of Hart et al. 2017).
+# curve of Hart et al. 2017). For comparisons only (output/): the VDOS of
+# the eighth neighbour Born-von Karman model of silver of Table 5 of Dutton
+# et al. 1972, computed here.
 
-from ncdataprep import matutils
+import csv
+import functools
+
+from ncdataprep import bvk, matutils
 
 fn = 'Ag_sg225.ncmat'
+fn_bvk = 'Ag_sg225_bvk_dutton1972.ncmat'
+mass = 107.87
 
 header = """
 Silver (Ag, fcc, cubic, SG-225 / Fm-3m)
@@ -84,10 +91,71 @@ References:
       396, https://doi.org/10.1107/S0108767387011929
 """
 
+vdos_bvk = """
+The VDOS curve was calculated for NCrystal from the force constants of the
+eighth neighbour Born-von Karman model of silver of Table 5 of:
+
+   "Crystal dynamics of platinum by inelastic neutron scattering"
+   D. H. Dutton, B. N. Brockhouse and A. P. Miiller
+   Can. J. Phys. 50 (1972) 2915
+   https://doi.org/10.1139/p72-385
+
+where they are compared with those of other fcc metals (their origin is
+not stated). It fits the phonons measured at room temperature by Drexel
+(Z. Physik 255 (1972) 281) with an rms deviation of 0.15THz. Against the
+heat capacities evaluated in [1], its harmonic heat capacity is 4 to 8%
+too high from 10 to 30K (phonons at room temperature are softer than at
+low temperature). Its mean squared displacement at 293K, 0.0089Aa^2, is
+11% below that of the measured Debye-Waller factor, B=0.79(2)Aa^2 [2]
+(0.0100(3)Aa^2).
+"""
+
+def dutton_shells():
+    # Force constant matrices (N/m) of silver, Table 5 of Dutton et al. 1972
+    # (dyn/cm), matrices as under their Table 4 for the neighbour at a/2
+    # (h,k,l), h >= k >= l >= 0.
+    f = matutils.subdir( 'input' ) / 'dutton1972_table5.csv'
+    rows = csv.DictReader( r for r in f.read_text().splitlines()
+                           if not r.startswith( '#' ) )
+    c = { r['AFC'] : 1e-3 * float( r['Ag'] ) for r in rows }
+    return [ bvk.shell( ( 1, 1, 0 ), xx = c['1XX'], xy = c['1XY'],
+                        zz = c['1ZZ'] ),
+             bvk.shell( ( 2, 0, 0 ), xx = c['2XX'], yy = c['2YY'] ),
+             bvk.shell( ( 2, 1, 1 ), xx = c['3XX'], yy = c['3YY'],
+                        xy = c['3XZ'], xz = c['3XZ'], yz = c['3YZ'] ),
+             bvk.shell( ( 2, 2, 0 ), xx = c['4XX'], xy = c['4XY'],
+                        zz = c['4ZZ'] ),
+             bvk.shell( ( 3, 1, 0 ), xx = c['5XX'], yy = c['5YY'],
+                        zz = c['5ZZ'], xy = c['5XY'] ),
+             bvk.shell( ( 2, 2, 2 ), xx = c['6XX'], xy = c['6YZ'],
+                        xz = c['6YZ'], yz = c['6YZ'] ),
+             bvk.shell( ( 3, 2, 1 ), xx = c['7XX'], yy = c['7YY'],
+                        zz = c['7ZZ'], xy = c['7XY'], xz = c['7XZ'],
+                        yz = c['7YZ'] ),
+             bvk.shell( ( 4, 0, 0 ), xx = c['8XX'], yy = c['8YY'] ) ]
+
+@functools.cache
+def dutton_model( n = 64 ):
+    # Mesh energies and weights on an n^3 mesh (64 for sums such as the msd,
+    # 192 for the curve of the data file).
+    return bvk.mesh_energies( dutton_shells(), mass, 'fcc', n, n // 8, 4 )
+
 def main():
     # Only the header changes: the data lines stay as in the earlier file.
     src = matutils.subdir( 'input' ) / fn
     matutils.write_ncmat_text( matutils.with_header( src, header ), fn )
+    import NCrystal as NC
+    E, g = bvk.curve( dutton_model( 192 ) )
+    i = header.index( 'The VDOS curve was extracted' )
+    j = header.index( 'The site is cubic' )
+    h = header[:i] + vdos_bvk.lstrip( '\n' ) + '\n' + header[j:]
+    c = NC.NCMATComposer()
+    c.add_comments( [ '<<disableautotitle>>', '',
+                      *h.strip( '\n' ).split( '\n' ) ] )
+    c.set_cellsg_cubic( 4.0862, spacegroup = 225 )
+    c.set_atomsites( [ ( 'Ag', 0, 0, 0 ) ] )
+    c.set_dyninfo_vdos( 'Ag', ( E[0], E[-1] ), g )
+    matutils.write_ncmat( c, fn_bvk, where = 'output' )
 
 if __name__ == '__main__':
     main()

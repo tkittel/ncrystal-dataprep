@@ -53,6 +53,15 @@ Dynamics). Re-evaluating it is outside a quick fix (see Open issues).
   to 300K (Table 4, 18 rows typed into `scripts/plots.py`, checked against
   the page), selected electronic coefficient gamma=0.650(5) mJ/(K^2 mol)
   (Fig. 3). An evaluation of the calorimetry in the literature.
+- D. R. Smith and F. R. Fickett, J. Res. Natl. Inst. Stand. Technol. 100
+  (1995) 119, https://doi.org/10.6028/jres.100.012: a compilation. Table 7
+  (p. 125): Cp of 99.999% silver from 3 to 30 K measured by D. L. Martin,
+  Phys. Rev. 141 (1966) 576, with the calorimetric Debye temperature
+  (226.6 K at 3 to 5 K). Table 9 (p. 128): adiabatic elastic constants
+  from 0 to 300 K of Neighbours and Alers 1958. In
+  `input/smith1995_table7.csv` and `input/smith1995_table9.csv` (two
+  independent transcriptions, Table 9 checked against the page). Its
+  Table 8 is Furukawa et al. 1968, already used.
 - N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
   (1988) 396, https://doi.org/10.1107/S0108767387011929: recommended
   B=0.79(2) Aa^2 at 293K (Table 1).
@@ -62,6 +71,26 @@ Dynamics). Re-evaluating it is outside a quick fix (see Open issues).
 - EXFOR 11762003 (Allen 1954), 11139004 (Havens 1946), 31550002 (Kim
   2004), 11947002 (Wood 1956), 30852002 (Shin 2018): total cross sections,
   as on the validation page of NCrystal 4.4.6 (EXFOR search of the triage).
+- W. Drexel, Z. Physik 255 (1972) 281, https://doi.org/10.1007/BF01392533:
+  phonons of silver at room temperature by time of flight (Table 1, 54
+  phonons along [001], [011] and [111]) and the force constants of
+  Born-von Karman models with 1 to 4 neighbour shells fitted to them
+  (Table 2, units printed as "10^3 dyn cm", meant 10^3 dyn/cm). In
+  `input/drexel1972_table1.csv` and `input/drexel1972_table2.csv`. Three
+  printed values of Table 1 can not be right (checked on the page) and
+  are left out: [011] T2 0.123 at q = 0.950 1/Aa (neighbours 1.16 and
+  1.73), [111] T 10.8 at q = 0.860 (neighbours 1.08 and 1.36), and [111]
+  T q = 1.117 after 1.180.
+- D. H. Dutton, B. N. Brockhouse and A. P. Miiller, Can. J. Phys. 50
+  (1972) 2915, https://doi.org/10.1139/p72-385: force constants of an
+  eighth neighbour Born-von Karman model of silver, Table 5, compared
+  there with those of Pt, Pd, Cu and Ni (the paper does not say where
+  those of Ag come from). In `input/dutton1972_table5.csv`.
+- W. A. Kamitakahara and B. N. Brockhouse, Phys. Lett. A 29 (1969) 639,
+  https://doi.org/10.1016/0375-9601(69)91142-6: phonons at 296 K (figure
+  only) and fourth neighbour force constants fitted to them (Table 1, not
+  yet transcribed). The authors disagree with the time of flight results
+  of Drexel at high frequencies.
 - Phonons: phonondb has no elemental metals, and the Materials Project
   has no phonons for mp-124 (triage). No own calculation (quick fix).
 
@@ -109,6 +138,65 @@ temperature heat capacity and the room temperature msd, so a new curve
 (e.g. from the measured dispersion of Kamitakahara and Brockhouse 1969)
 needs a full pass.
 
+### Force constants fitted to the measured dispersion
+
+The models of Drexel 1972 (Table 2) and of Table 5 of Dutton et al. 1972
+are computed with `ncdataprep.bvk` (64^3 mesh), the latter also as the
+data file `output/Ag_sg225_bvk_dutton1972.ncmat` (192^3 mesh, not
+adopted). Against the 51 phonons of Drexel (nearest branch), Furukawa et
+al. less gamma T, and Butt et al. (msd 0.0100(3) Aa^2 at 293 K):
+
+| | file | Drexel, 1 shell | 2 | 3 | 4 | Dutton et al., 8 |
+| --- | --- | --- | --- | --- | --- | --- |
+| rms, phonons [THz] | | 0.178 | 0.175 | 0.186 | 0.170 | 0.147 |
+| Cv/(Cp-gamma T)-1, 5 K | +29.1% | +38% | +51% | +189% | -25% | +1.1% |
+| 10 K | +31.0% | +45% | +57% | +108% | -19% | +4.5% |
+| 20 K | +31.4% | +40% | +45% | +44% | -4.3% | +7.6% |
+| 30 K | +22.4% | +26% | +27% | +23% | 0.0% | +5.6% |
+| 50 K | +10.8% | +12% | +12% | +9.0% | +0.5% | +2.2% |
+| 100 K | +3.0% | +3.1% | +3.0% | +2.2% | 0.0% | +0.3% |
+| 298.15 K | -3.0% | -3.0% | -3.0% | -3.1% | -3.4% | -3.4% |
+| S/S-1, 20 K | +33% | +44% | +52% | +72% | -10% | +6.7% |
+| 100 K | +10.5% | +12% | +12% | +11% | -0.1% | +2.2% |
+| 298.15 K | +4.0% | +4.6% | +4.7% | +3.9% | -1.0% | 0.0% |
+| Debye temperature at 0 K [K] | 145.9 | 204.6 | 198.4 | 138.2 | 252.2 | 225.6 |
+| msd at 293.15 K [Aa^2] | 0.01089 | 0.01072 | 0.01103 | 0.01303 | 0.00817 | 0.00894 |
+
+The models of Drexel, with the constants rounded to 0.1 N/m as printed,
+are poor at low energies: with 1 to 3 shells the transverse branches are
+too soft near q = 0 (the third shell model is nearly unstable), with 4
+shells too stiff. The model of Table 5 fits the phonons best, and is far
+closer to the calorimetry than the file: its entropy agrees within 0 to
+2.2% from 100 to 298 K, but its harmonic Cv is 4 to 8% above the
+measured Cp from 10 to 30 K, as expected of phonons measured at room
+temperature (softer than at low temperature). Its msd at 293 K is 11%
+below Butt et al. (4.2 standard deviations), and 3% below the model of
+Sears and Shelley. No candidate agrees with all measurements, so none is
+proposed: the question is in `open.json`.
+
+![Dispersion](results/plots/dispersion.svg)
+
+### Low temperatures and the elastic limit
+
+The Cp of Martin 1966 (Smith and Fickett, Table 7) agrees with the
+evaluation of Furukawa et al. within 0.8% from 5 to 30 K. Less gamma T,
+Cv/(Cp-gamma T)-1:
+
+| T [K] | 3 | 5 | 10 | 15 | 20 | 25 | 30 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| file | +54% | +30% | +31% | +34% | +31% | +27% | +22% |
+| Dutton et al., Table 5 | +1.5% | +2.0% | +4.4% | +7.5% | +7.2% | +6.5% | +5.6% |
+
+Debye temperatures at 0 K: calorimetric 226.6 K (Martin), 227.0 K from
+the elastic constants at 0 K (215.2 K at 300 K, sound velocities averaged
+over 20000 directions, density of the file's cell), file 145.9 K, model
+of Table 5 225.6 K (225.9 K from its slopes at q = 0.005, transverse
+sound along [001] 2224 m/s against 2206 at 0 K and 2096 at 300 K). So the
+model has the sound waves of silver at low temperature, and its excess
+of 4 to 8% from 10 to 30 K comes from softer phonons away from the zone
+centre. The file is 36% low in Debye temperature: its excess of Cv
+starts in the elastic limit.
+
 ## Validation
 
 On the validation page (`results/datalib/`):
@@ -125,16 +213,18 @@ On the validation page (`results/datalib/`):
 - B of Butt et al. 1988 at 293K.
 
 Missing: measured msd at other temperatures, inelastic neutron spectra,
-and the measured dispersion (Kamitakahara and Brockhouse 1969, Drexel
-1972, not held).
+and a tabulated dispersion at low temperature.
 
 ![EXFOR](results/plots/xs_exfor.svg)
 
 ## Open issues
 
-- The VDOS is too soft (above). A full pass would replace it, e.g. by
-  the phonons of force constants fitted to the measured dispersion, or
-  a calculation judged against the heat capacity and the msd. Until then
-  the header says so with numbers.
+- The VDOS is too soft (above). The Born-von Karman model of Table 5 of
+  Dutton et al. 1972, fitted to the measured dispersion, is much closer
+  to the calorimetry but gives an msd 11% below the measured one
+  (`open.json`). Until a decision the header says so with numbers.
+- The fourth neighbour force constants of Kamitakahara and Brockhouse
+  1969 (Table 1, p. 639, 296 K) are not transcribed yet: a third set to
+  compare.
 - The Ag-109 resonance (5.19 eV) is not modelled by NCrystal (as for Lu,
   see STATUS.md).

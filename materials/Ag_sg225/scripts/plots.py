@@ -28,13 +28,18 @@
 # Debye-Waller factor, and total cross sections against EXFOR. Also the
 # files for ncrystal-datalib: validation plots and data from publications.
 
+import csv
 import itertools
 
 import NCrystal as NC
 import numpy as np
+import produce
 from produce import fn
 
-from ncdataprep import compare, matutils, plots, review
+from ncdataprep import bvk, compare, matutils, plots, review
+
+THZ = 4.135667696 # meV per THz
+a = 4.0862 # Aa
 
 el = 'Ag'
 mass = 107.87
@@ -70,6 +75,201 @@ exfor_sets = ( ( '11762003', 'Allen 1954' ), ( '11139004', 'Havens 1946' ),
 def stdlib():
     return matutils.subdir( 'results' ) / fn
 
+def bvk_file():
+    return matutils.subdir( 'output' ) / produce.fn_bvk
+
+def bvk_label():
+    return compare.candidate( 'Born-von Karman, 8 neighbours, Dutton et al.'
+                              ' 1972 (Table 5)' )
+
+def read_csv( name ):
+    lines = [ ln for ln in ( matutils.subdir( 'input' ) / name ).read_text()
+              .splitlines() if ln and not ln.startswith( '#' ) ]
+    return list( csv.DictReader( lines ) )
+
+units = { '[001]' : np.array( [ 0, 0, 1. ] ),
+          '[011]' : np.array( [ 0, 1, 1. ] ) / np.sqrt( 2 ),
+          '[111]' : np.array( [ 1, 1, 1. ] ) / np.sqrt( 3 ) }
+
+def drexel_points():
+    # (branch, q in 2pi/a, nu in THz, error) of Table 1 of Drexel 1972, the
+    # three misprinted rows left out.
+    return [ ( r['direction'] + r['branch'], units[r['direction']]
+               * float( r['q_invA'] ) * a / ( 2 * np.pi ),
+               float( r['omega_1e13rad_s'] ) * 10 / ( 2 * np.pi ),
+               float( r['omega_err'] ) * 10 / ( 2 * np.pi ) )
+             for r in read_csv( 'drexel1972_table1.csv' )
+             if r['misprint'] == '0' ]
+
+def drexel_shells( col ):
+    # Force constant matrices (N/m) of the models of Table 2 of Drexel 1972
+    # (10^3 dyn/cm) with col = 'lmax1' to 'lmax4' neighbour shells.
+    c = { r['l'] + r['Phi'][4:].upper() : float( r[col] )
+          for r in read_csv( 'drexel1972_table2.csv' ) if r['l'] and r[col] }
+    out = [ bvk.shell( ( 1, 1, 0 ), xx = c['1XX'], xy = c['1XY'],
+                       zz = c['1ZZ'] ) ]
+    if '2XX' in c:
+        out.append( bvk.shell( ( 2, 0, 0 ), xx = c['2XX'], yy = c['2YY'] ) )
+    if '3XX' in c:
+        out.append( bvk.shell( ( 2, 1, 1 ), xx = c['3XX'], yy = c['3YY'],
+                               xy = c['3XZ'], xz = c['3XZ'],
+                               yz = c['3YZ'] ) )
+    if '4XX' in c:
+        out.append( bvk.shell( ( 2, 2, 0 ), xx = c['4XX'], xy = c['4XY'],
+                               zz = c['4ZZ'] ) )
+    return out
+
+def model_rms( shells ):
+    # rms deviation (THz) from the phonons of Drexel (nearest branch), by
+    # branch and in all.
+    d = {}
+    for br, q, nu, _ in drexel_points():
+        E = bvk.energies( shells, mass, [ q ] )[0] / THZ
+        d.setdefault( br, [] ).append( float( np.min( np.abs( E - nu ) ) ) )
+    rms = lambda v: float( np.sqrt( np.mean( np.square( v ) ) ) ) # noqa: E731
+    every = [ x for v in d.values() for x in v ]
+    return { k : rms( v ) for k, v in d.items() }, rms( every )
+
+def bvk_numbers():
+    # The models of Drexel 1972 (Table 2) and of Table 5 of Dutton et al.
+    # 1972 against the phonons of Drexel, the evaluated heat capacity and
+    # entropy less gamma T, and the msd of Butt et al.
+    T = np.asarray( furukawa_T, dtype = float )
+    g = furukawa['gamma']
+    cp = np.asarray( furukawa_cp ) - g * T
+    S = np.asarray( furukawa_S ) - g * T
+    at = [ 5, 10, 20, 30, 50, 100, 200, 298.15 ]
+    sel = [ furukawa_T.index( t ) for t in at ]
+    print( 'Cv/(Cp-gamma T)-1 and S/S-1 at ' + ', '.join(
+        f'{t:g}' for t in at ) + ' K' )
+    th = compare.theta0( *compare.full_vdos( stdlib() ) )
+    print( f'  {fn}: ' + ' '.join( f'{x:+.3f}' for x in (
+        compare.cv_file( stdlib(), T ) / cp - 1 )[sel] ) + ' S ' + ' '.join(
+            f'{x:+.3f}' for x in ( compare.entropy_file( stdlib(), T ) / S
+                                   - 1 )[sel] ) + f', theta0 {th:.1f} K' )
+    models = [ ( f'Drexel lmax={k}', drexel_shells( f'lmax{k}' ) )
+               for k in range( 1, 5 ) ]
+    models.append( ( 'Dutton et al. Table 5', produce.dutton_shells() ) )
+    for name, sh in models:
+        Ew = bvk.mesh_energies( sh, mass, 'fcc', 64, 8, 4 )
+        x, gx = bvk.vdos( Ew, 0.05 )
+        dc = np.array( [ compare.cv( x, gx, t ) for t in T ] ) / cp - 1
+        ds = np.array( [ compare.entropy( x, gx, t ) for t in T ] ) / S - 1
+        br, tot = model_rms( sh )
+        print( f'  {name}: ' + ' '.join( f'{v:+.3f}' for v in dc[sel] )
+               + ' S ' + ' '.join( f'{v:+.3f}' for v in ds[sel] )
+               + f', theta0 {compare.theta0( x, gx ):.1f} K, msd at 293.15 K'
+               f' {bvk.msd( Ew, mass, 293.15 ):.5f} Aa^2, phonons rms'
+               f' {tot:.3f} THz (' + ', '.join(
+                   f'{k} {v:.3f}' for k, v in br.items() ) + ')' )
+
+def martin():
+    # T (K) and Cp (J/(K mol)) of D. L. Martin 1966 as compiled in Table 7 of
+    # Smith and Fickett 1995 (3 to 30 K), and the calorimetric Debye
+    # temperature there.
+    r = read_csv( 'smith1995_table7.csv' )
+    return ( np.array( [ float( x['T_K'] ) for x in r ] ),
+             np.array( [ float( x['Cp_J_per_K_mol'] ) for x in r ] ),
+             np.array( [ float( x['theta_cal_K'] ) for x in r ] ) )
+
+def elastic_theta( c11, c12, c44, rho, n ):
+    # Debye temperature (K) of the sound velocities of cubic elastic
+    # constants (Pa) at density rho (kg/m^3), n atoms per m^3, averaged over
+    # 20000 random directions (Christoffel equation), and the velocities
+    # (m/s) along [001], [110] and [111].
+    d = np.random.default_rng( 1 ).normal( size = ( 20000, 3 ) )
+    d /= np.linalg.norm( d, axis = 1 )[:, None]
+    def vel( u ):
+        G = ( c12 + c44 ) * np.einsum( 'ni,nj->nij', u, u )
+        G[:, range( 3 ), range( 3 )] = c11 * u**2 + c44 * ( 1 - u**2 )
+        return np.sqrt( np.linalg.eigvalsh( G ) / rho )
+    th = ( 2 * np.pi * bvk.HBAR / bvk.KB * ( 3 * n / ( 4 * np.pi ) )**( 1 / 3 )
+           * np.mean( vel( d )**-3.0 )**( -1 / 3 ) )
+    return th, vel( np.array( list( units.values() ) ) )
+
+def model_theta( shells ):
+    # The same from the slopes of a Born-von Karman model at q = 0.005
+    # (2pi/a).
+    d = np.random.default_rng( 1 ).normal( size = ( 20000, 3 ) )
+    d /= np.linalg.norm( d, axis = 1 )[:, None]
+    dq = 0.005
+    def vel( u ):
+        return bvk.energies( shells, mass, dq * u ) * bvk.MEV / bvk.HBAR / (
+            2 * np.pi * dq / ( 1e-10 * a ) )
+    n = 4 / ( 1e-10 * a )**3
+    th = ( 2 * np.pi * bvk.HBAR / bvk.KB * ( 3 * n / ( 4 * np.pi ) )**( 1 / 3 )
+           * np.mean( vel( d )**-3.0 )**( -1 / 3 ) )
+    return th, vel( np.array( list( units.values() ) ) )
+
+def low_t_numbers():
+    # The file and the model of Table 5 of Dutton et al. against the Cp of
+    # Martin 1966 (less gamma T of Furukawa et al.), and the Debye
+    # temperatures at 0 K: calorimetric, of the elastic constants at 0 and
+    # 300 K (Table 9 of Smith and Fickett, with the density of the file's
+    # cell, a=4.0862 Aa), and of the model's slopes.
+    T, cp, th = martin()
+    cl = cp - furukawa['gamma'] * T
+    Ew = produce.dutton_model()
+    x, gx = bvk.vdos( Ew, 0.05 )
+    dm = np.array( [ compare.cv( x, gx, t ) for t in T ] ) / cl - 1
+    df = compare.cv_file( stdlib(), T ) / cl - 1
+    at = [ 3, 5, 10, 15, 20, 25, 30 ]
+    sel = [ list( T ).index( t ) for t in at ]
+    print( 'Cv/(Cp-gamma T)-1 against Martin 1966 at ' + ', '.join(
+        f'{t:g}' for t in at ) + ' K: file ' + ' '.join(
+            f'{v:+.3f}' for v in df[sel] ) + ', Dutton et al. Table 5 '
+           + ' '.join( f'{v:+.3f}' for v in dm[sel] ) )
+    fur = dict( zip( furukawa_T, furukawa_cp, strict = True ) )
+    print( 'Cp of Martin over Furukawa et al. - 1 at ' + ', '.join(
+        f'{t:g}K {cp[list( T ).index( t )] / fur[t] - 1:+.3f}'
+        for t in ( 5, 10, 15, 20, 25, 30 ) ) )
+    rho = 4 * mass * bvk.AMU / ( 1e-10 * a )**3
+    n = 4 / ( 1e-10 * a )**3
+    out = { 'cal' : th[0] }
+    for r in read_csv( 'smith1995_table9.csv' ):
+        if r['T_K'] in ( '0', '300' ):
+            t, v = elastic_theta( *( 1e9 * float( r[k] ) for k in (
+                'C11_GPa', 'C12_GPa', 'C44_GPa' ) ), rho, n )
+            out[f'el{r["T_K"]}'] = t
+            print( f'elastic constants at {r["T_K"]} K: Debye temperature'
+                   f' {t:.1f} K, sound velocities [001], [110], [111] (m/s) '
+                   + ', '.join( ' '.join( f'{w:.0f}' for w in u ) for u in v ) )
+    t, v = model_theta( produce.dutton_shells() )
+    out['model'] = t
+    print( f'Dutton et al. Table 5, slopes: Debye temperature {t:.1f} K,'
+           ' sound velocities ' + ', '.join(
+               ' '.join( f'{w:.0f}' for w in u ) for u in v ) )
+    print( f'Debye temperature at 0 K: calorimetric (Martin) {th[0]:g} K,'
+           f' file {compare.theta0( *compare.full_vdos( stdlib() ) ):.1f} K,'
+           f' Dutton et al. Table 5 {compare.theta0( x, gx ):.1f} K' )
+    return out
+
+def plot_dispersion( plt ):
+    # Phonons of Drexel 1972 and the branches of the model of Table 5 of
+    # Dutton et al. 1972 along the three directions of the measurement.
+    fig, axs = plt.subplots( 1, 3, figsize = ( 6.4, 3.6 ), sharey = True,
+                             layout = 'constrained' )
+    pts = drexel_points()
+    for ax, ( d, u ) in zip( axs, units.items(), strict = True ):
+        qmax = max( np.linalg.norm( p[1] ) for p in pts if p[0][:5] == d )
+        s = np.linspace( 0, qmax * 1.03, 101 )
+        ax.plot( s * 2 * np.pi / a, bvk.energies(
+            produce.dutton_shells(), mass, s[:, None] * u ) / THZ, '-',
+                 color = 'C0', lw = 0.8 )
+        sel = [ p for p in pts if p[0][:5] == d ]
+        ax.errorbar( [ np.linalg.norm( p[1] ) * 2 * np.pi / a for p in sel ],
+                     [ p[2] for p in sel ], [ p[3] for p in sel ], fmt = 'o',
+                     ms = 3, color = 'k', mfc = 'none' )
+        ax.set_title( d, fontsize = 8 )
+        ax.set_xlabel( 'q [1/Aa]' )
+    axs[0].set_ylabel( 'Frequency [THz]' )
+    axs[0].plot( [], [], '-', color = 'C0', label = bvk_label() )
+    axs[0].plot( [], [], 'o', color = 'k', mfc = 'none',
+                 label = compare.measured( 'Drexel 1972, room temperature' ) )
+    fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
+                fontsize = 6 )
+    plots.save( fig, 'dispersion.svg' )
+
 def sears_msd( T ):
     # Eqs. 14 and 15 of Sears and Shelley (above T=0.2 T_m), msd in Aa^2.
     nu, tm, fm2, f2 = sears
@@ -93,7 +293,8 @@ def thermo():
     T = np.asarray( furukawa_T, dtype = float )
     g = furukawa['gamma']
     lbl = compare.old( 'Hart et al. 2017 (DFT, 0 K)' )
-    dev = compare.plot_thermo( [ ( lbl, stdlib() ) ],
+    dev = compare.plot_thermo( [ ( lbl, stdlib() ),
+                                 ( bvk_label(), bvk_file() ) ],
                                T, np.asarray( furukawa_cp ) - g * T,
                                np.asarray( furukawa_S ) - g * T,
                                'Furukawa et al. 1968, less gamma T', 300 )
@@ -135,7 +336,7 @@ def effect( d ):
 def plot_msd():
     b = 8 * np.pi**2
     review.plot_msd( [ ( compare.old( 'Hart et al. 2017 (DFT, 0 K)' ),
-                         stdlib() ) ], [ el ],
+                         stdlib() ), ( bvk_label(), bvk_file() ) ], [ el ],
                      [ ( compare.measured( f'B={butt[0]}({butt[1]*100:.0f})'
                                            'Aa^2, Butt et al. 1988' ), 293,
                          { el : butt[0] / b } ) ],
@@ -220,6 +421,11 @@ literature = "furukawa1968_ag"
 gamma = [6.45e-04, 6.55e-04]
 gamma_reference = "10.6028/NBS.NSRDS.18"
 
+[[plot.data]]
+literature = "martin1966_ag"
+gamma = [6.45e-04, 6.55e-04]
+gamma_reference = "10.6028/NBS.NSRDS.18"
+
 [[plot]]
 kind = "entropy"
 title = "entropy"
@@ -263,7 +469,16 @@ comments = {
     harmonic heat capacity exceeds the measured one by 27 to 34% from 5
     to 25 K, 11% at 50 K and 3% at 100 K, which a harmonic heat capacity
     can not do. Above, Cp exceeds the harmonic Cv by thermal expansion
-    and anharmonicity, so the entropy plot is the better test there.""",
+    and anharmonicity, so the entropy plot is the better test there. The
+    Born-von Karman model of Table 5 of Dutton et al. 1972, fitted to the
+    dispersion measured at room temperature, is 1, 5, 8 and 6% above the
+    measured Cp at 5, 10, 20 and 30 K and 2% at 50 K. It is not proposed
+    for its displacements (below). The measured Cp of Martin 1966 from 3
+    to 30 K (as compiled by Smith and Fickett 1995) agrees with the
+    evaluation within 0.8% and confirms the excess of Ag_sg225.ncmat
+    (+54% at 3 K, +30% at 5 to 20 K). Its Debye temperature at 0 K, 226.6
+    K, agrees with 227.0 K from the elastic constants at 0 K, against
+    145.9 K of Ag_sg225.ncmat and 225.6 K of the model.""",
     'COMMENT_S' : """The entropy at a temperature tests the phonon
     energies there. Ag_sg225.ncmat is above the evaluated entropy at all
     temperatures: its phonon energies are too low by 4.5% at 50 K, 7.2%
@@ -276,7 +491,10 @@ comments = {
     expected from its too soft phonon spectrum. Scaled to the evaluated
     entropy at 298 K, the spectrum gives 0.0095 Aa^2 (5% below the
     measurement), and a model fitted to the phonon density of states from
-    the measured dispersion (Sears and Shelley 1991) 0.0093 Aa^2.""",
+    the measured dispersion (Sears and Shelley 1991) 0.0093 Aa^2. The
+    Born-von Karman model of Table 5 of Dutton et al. 1972, fitted to the
+    measured dispersion, gives 0.0089 Aa^2, 11% below the
+    measurement.""",
 }
 
 def ref( authors, title, publication, year, doi ):
@@ -321,14 +539,33 @@ def datalib():
                               'b_AA2' : [ butt[0] ],
                               'b_err_AA2' : [ butt[1] ] } ] )
 
+def export_martin():
+    T, cp, _ = martin()
+    compare.export_literature(
+        'martin1966_ag', ref( [ 'D.R.Smith', 'F.R.Fickett' ], 'Low-'
+                              'temperature properties of silver', 'Journal of'
+                              ' Research of the National Institute of'
+                              ' Standards and Technology 100 (1995) 119-171',
+                              1995, '10.6028/jres.100.012' ),
+        'Heat capacity Cp of silver (99.999%) from 3 to 30 K, measured by'
+        ' D. L. Martin, Phys. Rev. 141 (1966) 576, as compiled in Table 7 of'
+        ' the publication (J/(K g-atom) column), including the electronic'
+        ' part.', 'heat_capacity',
+        [ { 'temperatures_K' : T.tolist(),
+            'cp_J_per_K_mol' : cp.tolist() } ] )
+
 def main():
     plt = plots.plt()
     plot_structures()
     d = thermo()
     effect( d )
+    bvk_numbers()
+    low_t_numbers()
+    plot_dispersion( plt )
     plot_msd()
     plot_exfor( plt )
     datalib()
+    export_martin()
     review.summary( [ ( 'Ag_sg225.ncmat', stdlib() ) ], [ el ] )
 
 if __name__ == '__main__':

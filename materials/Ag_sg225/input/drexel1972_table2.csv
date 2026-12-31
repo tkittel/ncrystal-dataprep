@@ -1,0 +1,18 @@
+# W. Drexel, Z. Physik 255 (1972) 281, Table 2 (p. 289): force constants
+# (10^3 dyn/cm, printed as 10^3 dyn cm) of Born-von Karman models of silver
+# with lmax = 1 to 4 neighbour shells fitted to the phonons of Table 1, with
+# errors. Q^2: mean squared error of the fit.
+l,Phi,lmax1,lmax1_err,lmax2,lmax2_err,lmax3,lmax3_err,lmax4,lmax4_err
+1,Phi_xx,10.1,0.2,10.3,0.3,10.4,0.2,10.4,0.3
+1,Phi_zz,-1.8,0.3,-1.8,0.3,-0.4,0.5,-1.0,0.9
+1,Phi_xy,11.3,0.3,11.6,0.4,12.3,0.5,12.1,0.6
+2,Phi_xx,,,0.8,0.5,2.1,0.6,1.6,1.0
+2,Phi_yy,,,-0.7,0.2,-0.7,0.3,-0.5,0.6
+3,Phi_xx,,,,,-0.3,0.3,-0.1,0.5
+3,Phi_yy,,,,,-0.2,0.1,0.3,0.2
+3,Phi_yz,,,,,0.1,0.1,0.0,0.2
+3,Phi_xz,,,,,0.1,0.1,0.1,0.2
+4,Phi_xx,,,,,,,0.3,0.3
+4,Phi_zz,,,,,,,-0.3,0.4
+4,Phi_xy,,,,,,,0.2,0.4
+,Q^2,16.5,,14.1,,10.6,,10.2,

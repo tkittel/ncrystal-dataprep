@@ -1,7 +1,7 @@
 summary = """
 Silver in its fcc structure, stable from 0 to 1235K, with a=4.0862Aa (Wyckoff 1963, COD 9008459). The site is cubic, so displacements are isotropic.
 
-The VDOS is a calculation at 0K with the PBE functional (Hart et al. 2017), at a lattice parameter 1.8% above the measured one, and is too soft. Against the evaluated calorimetry of Furukawa et al. (1968) its harmonic heat capacity is 27 to 34% too high from 5 to 25K, and its entropy implies phonon energies 7 to 8% too low from 100 to 298K. Its mean squared displacement at 293K, 0.0109Aa^2, is 9% above the measured 0.0100(3)Aa^2 (Butt et al. 1988). With energies scaled by 1.070 to fit the entropy at 298K, Bragg cross sections at 293K would be 15% higher at 0.5Aa and 8% at 1Aa wavelength. Total cross sections are dominated by absorption, which NCrystal models as 1/v, so the Ag-109 resonance at 5.19eV is missing (measured cross sections 10 to 20% higher at 0.6 to 1eV).
+The VDOS is a calculation at 0K with the PBE functional (Hart et al. 2017), at a lattice parameter 1.8% above the measured one, and is too soft. Against the calorimetry evaluated by Furukawa et al. (1968) and of Martin (1966) its heat capacity is 27 to 34% too high from 5 to 25K (Debye temperature 146K, measured 227K), and its entropy implies phonon energies 7 to 8% too low from 100 to 298K. Its mean squared displacement at 293K, 0.0109Aa^2, is 9% above the measured 0.0100(3)Aa^2 (Butt et al. 1988). Force constants fitted to the measured dispersion (Dutton et al. 1972, Table 5) give a heat capacity within 8% from 5K and an entropy within 2.2% from 100 to 298K, but an msd of 0.0089Aa^2, 11% below the measurement. NCrystal models absorption as 1/v, so the Ag-109 resonance at 5.19eV is missing.
 """
 summary_ncrystal = "4.4.7"
 
@@ -35,12 +35,17 @@ exfor = "30852002"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "The values selected by Furukawa et al. 1968 from the calorimetry of silver, less the electronic part. The phonon spectrum of Ag_sg225.ncmat, a calculation at 0 K with the PBE functional at a lattice parameter 1.8% above the measured one, is too soft: its harmonic heat capacity exceeds the measured one by 27 to 34% from 5 to 25 K, 11% at 50 K and 3% at 100 K, which a harmonic heat capacity can not do. Above, Cp exceeds the harmonic Cv by thermal expansion and anharmonicity, so the entropy plot is the better test there."
+comment = "The values selected by Furukawa et al. 1968 from the calorimetry of silver, less the electronic part. The phonon spectrum of Ag_sg225.ncmat, a calculation at 0 K with the PBE functional at a lattice parameter 1.8% above the measured one, is too soft: its harmonic heat capacity exceeds the measured one by 27 to 34% from 5 to 25 K, 11% at 50 K and 3% at 100 K, which a harmonic heat capacity can not do. Above, Cp exceeds the harmonic Cv by thermal expansion and anharmonicity, so the entropy plot is the better test there. The Born-von Karman model of Table 5 of Dutton et al. 1972, fitted to the dispersion measured at room temperature, is 1, 5, 8 and 6% above the measured Cp at 5, 10, 20 and 30 K and 2% at 50 K. It is not proposed for its displacements (below). The measured Cp of Martin 1966 from 3 to 30 K (as compiled by Smith and Fickett 1995) agrees with the evaluation within 0.8% and confirms the excess of Ag_sg225.ncmat (+54% at 3 K, +30% at 5 to 20 K). Its Debye temperature at 0 K, 226.6 K, agrees with 227.0 K from the elastic constants at 0 K, against 145.9 K of Ag_sg225.ncmat and 225.6 K of the model."
 xmin = 2
 xmax = 300
 
 [[plot.data]]
 literature = "furukawa1968_ag"
+gamma = [6.45e-04, 6.55e-04]
+gamma_reference = "10.6028/NBS.NSRDS.18"
+
+[[plot.data]]
+literature = "martin1966_ag"
 gamma = [6.45e-04, 6.55e-04]
 gamma_reference = "10.6028/NBS.NSRDS.18"
 
@@ -61,7 +66,7 @@ gamma_reference = "10.6028/NBS.NSRDS.18"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Butt et al. 1988 recommend B = 0.79(2) Aa^2 at 293 K from several diffraction studies, a mean squared displacement of 0.0100(3) Aa^2. Ag_sg225.ncmat gives 0.0109 Aa^2, 9% more, as expected from its too soft phonon spectrum. Scaled to the evaluated entropy at 298 K, the spectrum gives 0.0095 Aa^2 (5% below the measurement), and a model fitted to the phonon density of states from the measured dispersion (Sears and Shelley 1991) 0.0093 Aa^2."
+comment = "Butt et al. 1988 recommend B = 0.79(2) Aa^2 at 293 K from several diffraction studies, a mean squared displacement of 0.0100(3) Aa^2. Ag_sg225.ncmat gives 0.0109 Aa^2, 9% more, as expected from its too soft phonon spectrum. Scaled to the evaluated entropy at 298 K, the spectrum gives 0.0095 Aa^2 (5% below the measurement), and a model fitted to the phonon density of states from the measured dispersion (Sears and Shelley 1991) 0.0093 Aa^2. The Born-von Karman model of Table 5 of Dutton et al. 1972, fitted to the measured dispersion, gives 0.0089 Aa^2, 11% below the measurement."
 xmin = 2
 xmax = 1235
 
