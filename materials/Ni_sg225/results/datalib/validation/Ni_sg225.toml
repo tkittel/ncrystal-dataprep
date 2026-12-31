@@ -1,12 +1,13 @@
 summary = """
-Nickel in its fcc structure (Wyckoff 1963, COD 9008476, a=3.52387Aa), stable from 0 to 1728K and ferromagnetic below 631K. Magnetic scattering is not included: at most 2% of the Bragg intensity. The site is cubic, so displacements are isotropic. The VDOS was digitised from the phonon density of states measured by Kresch et al. (2007), at a temperature not known. It is too soft: the mean squared displacement at 293K, 0.0051Aa^2, is 10% above the 0.0047(1)Aa^2 recommended by Butt et al. (1988), and the heat capacity at 100K is 3.7% above NIST-JANAF, less the electronic part. Energies scaled by 1.05 would fit the displacement, with Bragg cross sections at 293K 3.2% higher at 1Aa wavelength and 1.1% at 2Aa, and total cross sections changed by at most 0.3%.
+Nickel in its fcc structure (Wyckoff 1963, COD 9008476, a=3.52387Aa), stable from 0 to 1728K and ferromagnetic below 631K. Magnetic scattering is not included: at most 2% of the Bragg intensity. The site is cubic, so displacements are isotropic. The VDOS was digitised from the phonon density of states measured by Kresch et al. (2007), at a temperature not known. It is too soft: the mean squared displacement at 293K, 0.0051Aa^2, is 10% above the 0.0047(1)Aa^2 recommended by Butt et al. (1988), and the heat capacity is 20 to 32% above the measured one (Corruccini and Gniewek 1960, less the electronic part) from 10 to 30K and 3.8% at 100K. Energies scaled by 1.05 would fit the displacement, with Bragg cross sections at 293K 3.2% higher at 1Aa wavelength.
 
 The measured total cross sections spread by about 10%. The more consistent sets are 1 to 4% below the curve from 0.01 to 1eV, and within 1% at 3 to 10eV.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of Ni_sg225.ncmat against measured total cross sections and
-# Debye-Waller factor, and evaluated heat capacities and entropies.
+# Validation of Ni_sg225.ncmat against measured total cross sections, heat
+# capacities and Debye-Waller factor, and evaluated heat capacities and
+# entropies.
 
 [[plot]]
 kind = "total_xs"
@@ -51,9 +52,15 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table Ni-001 (an evaluation), less the electronic part. At 100 K Cv of Ni_sg225.ncmat is 3.7% above Cp: its phonons are too soft. Above, Cp exceeds the harmonic Cv by thermal expansion, anharmonicity and the magnetic heat capacity, which rises to the Curie point at 631 K (not shown)."
-xmin = 2
+comment = "Corruccini and Gniewek 1960 smoothed the measurements of Busey and Giauque 1952, Keesom and Clark 1935 and Rayne and Kemp 1956, with gamma = 7.0 mJ/(K^2 mol) and a Debye temperature at 0 K of 440 K. NIST-JANAF table Ni-001 (an evaluation) agrees with them within 0.3% from 100 to 300 K. The magnetic heat capacity (spin waves) is not removed: it raises Cp - gamma T. Cv of Ni_sg225.ncmat is 20 to 32% above Cp - gamma T from 10 to 30 K, 11% at 50 K and 3.8% at 100 K (Debye temperature from Cv 401 K at 0 K against 440 K measured): its phonons are too soft, by more than these numbers as the magnetic part acts the other way. With the energies scaled by 1.05 (the curve that fits the measured displacement at 293 K, shown in the README) Cv is 3 to 14% above from 10 to 30 K and 1.5 to 2.3% below from 50 to 200 K, where Cp - Cv and the magnetic heat capacity make up the difference. Above, Cp exceeds the harmonic Cv by thermal expansion, anharmonicity and the magnetic heat capacity, which rises to the Curie point at 631 K (not shown)."
+xmin = 10
 xmax = 500
+
+[[plot.data]]
+literature = "corruccini1960_ni"
+gamma = [6.95e-03, 7.05e-03]
+gamma_reference = "10.6028/NBS.MONO.21"
+gamma_reason = "The electronic heat capacity coefficient of Table 3 of the publication, with the range of its rounding. It includes a magnetic part."
 
 [[plot.data]]
 literature = "janaf_ni001_ni"
@@ -64,9 +71,15 @@ gamma_reason = "The electronic heat capacity coefficient of nickel, 7.02 mJ/(K^2
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy at a temperature tests the mean phonon energies there: NIST-JANAF, less the electronic part, implies phonon energies 2 to 3% above those of Ni_sg225.ncmat from 100 to 300 K, a lower bound, as the magnetic entropy is not removed."
-xmin = 5
+comment = "The entropy at a temperature tests the mean phonon energies there. Ni_sg225.ncmat is 28% above the entropy integrated from the heat capacity of Corruccini and Gniewek 1960 at 20 K, 16% at 50 K, 8.0% at 100 K and 2.0% at 298 K, which implies phonon energies 2.2% above those of the curve at 100 and 298 K, a lower bound, as the magnetic entropy is not removed. NIST-JANAF agrees with the integrated entropy within 0.1% at 298 K."
+xmin = 10
 xmax = 500
+
+[[plot.data]]
+literature = "corruccini1960_ni_entropy"
+gamma = [6.95e-03, 7.05e-03]
+gamma_reference = "10.6028/NBS.MONO.21"
+gamma_reason = "The electronic heat capacity coefficient of Table 3 of the publication, with the range of its rounding. It includes a magnetic part."
 
 [[plot.data]]
 literature = "janaf_ni001_ni_entropy"

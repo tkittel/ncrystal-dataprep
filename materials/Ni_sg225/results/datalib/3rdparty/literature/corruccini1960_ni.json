@@ -1,0 +1,19 @@
+{
+ "id": "corruccini1960_ni",
+ "reference": {
+  "authors": ["R.J.Corruccini", "J.J.Gniewek"],
+  "title": "Specific heats and enthalpies of technical solids at low temperatures: a compilation from the literature",
+  "publication": "NBS Monograph 21 (1960)",
+  "year": 1960,
+  "doi": "10.6028/NBS.MONO.21"
+ },
+ "origin": "Heat capacity of nickel from 10 to 300 K, smoothed values of Table 4 of the publication (J/(g K), multiplied by 58.688 g/mol) from the measurements of Busey and Giauque 1952, Keesom and Clark 1935 and Rayne and Kemp 1956. Stated accuracy at best about 1% up to 20 K and 0.2% above 40 K. The rows below 10 K (Cp = gamma T + alpha T^3 of Table 3 below 4 K, the lattice less than a quarter of Cp) are left out. The magnetic part is included.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 300.0],
+   "cp_J_per_K_mol": [0.09507, 0.1819, 0.3404, 0.5927, 0.9801, 2.236, 4.003, 6.045, 8.158, 10.15, 11.97, 13.62, 16.32, 18.43, 20.07, 21.42, 22.48, 23.3, 24.06, 24.77, 25.41, 26.12]
+  }
+ ]
+}

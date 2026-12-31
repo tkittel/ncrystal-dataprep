@@ -29,10 +29,12 @@
 # moments against those of the spectrum of Woods 1964 (as given by Sears
 # and Shelley 1991), their phonon branches against the measured
 # frequencies and sound velocities, heat capacity and entropy against
-# NIST-JANAF, msd against Butt et al. 1988 and the model of Sears and
-# Shelley, total cross sections against EXFOR, and the capture cross section
-# of ENDF/B-VIII.0 against 1/v. Also the validation plots and data for
-# ncrystal-datalib. Prints the numbers quoted in the README and the headers.
+# NIST-JANAF and against Corruccini and Gniewek 1960 (with the Debye
+# temperatures of Cv down to 0K), msd against Butt et al. 1988 and the
+# model of Sears and Shelley, total cross sections against EXFOR, and the
+# capture cross section of ENDF/B-VIII.0 against 1/v. Also the validation
+# plots and data for ncrystal-datalib. Prints the numbers quoted in the
+# README and the headers.
 
 import functools
 import re
@@ -41,6 +43,9 @@ import NCrystal as NC
 import numpy as np
 import produce
 from produce import fn, mass, table
+from scipy.integrate import cumulative_trapezoid
+from scipy.interpolate import PchipInterpolator
+from scipy.optimize import brentq
 
 from ncdataprep import bvk, compare, matutils, phonons, plots
 
@@ -56,6 +61,37 @@ gamma = float( table( 'savrasov1996_table2.csv' )[0]['gamma_mJ_per_K2_mol']
                ) * 1e-3
 gamma_range = [ 0.97 * gamma, 1.03 * gamma ]
 savrasov_doi = '10.1103/PhysRevB.54.16487'
+
+# Heat capacity of Corruccini and Gniewek 1960 (Table 4, in input/), and from
+# their Table 3 the electronic heat capacity coefficient gamma (J/(K^2 mol),
+# range used: the rounding of the table) and the Debye temperature at 0K (K)
+# of Cp = gamma T + alpha T^3 below 4K. The rows are compared from 4K, where
+# the lattice is a quarter of Cp (below, the rounding of the table exceeds
+# the lattice part), in the temperature ranges (K) below, and the entropy
+# at the temperatures (K) below. lambda_tun: the electron-phonon coupling
+# constant of Ta from tunnelling as given by Savrasov and Savrasov 1996
+# (0.78, calculated 0.86): the enhancement 1 + lambda of the electronic heat
+# capacity at low temperatures fades above the Debye temperature.
+m21_doi = '10.6028/NBS.MONO.21'
+gamma_m21 = 5.7e-3
+gamma_m21_range = [ 5.65e-3, 5.75e-3 ]
+th0_m21 = 250.0
+m21_tmin = 4.0
+m21_ranges = ( ( 4, 10 ), ( 10, 30 ), ( 30, 60 ), ( 60, 100 ), ( 100, 200 ),
+               ( 200, 300 ) )
+m21_s_at = ( 10, 20, 50, 100, 200, 298.15 )
+lambda_tun = 0.78
+
+# Cp - Cv. alpha_m29: linear thermal expansion coefficient (1e-6/K) of
+# tantalum at 100, 200 and 300K, from R. J. Corruccini and J. J. Gniewek,
+# NBS Monograph 29 (1961), doi 10.6028/NBS.MONO.29, Table 2.1 (p. 8, data
+# of Nix and MacNair 1942). bulk_gpa: K = (c11 + 2 c12)/3 (GPa) from the
+# elastic constants of Katahara et al. 1976 in input/thompson2015_elastic.csv
+# (Thompson et al. 2015, p. 14 of the preprint, temperature not stated).
+alpha_m29 = ( ( 100, 5.2 ), ( 200, 6.1 ), ( 300, 6.6 ) )
+bulk_gpa = next( ( float( r['c11_GPa'] ) + 2 * float( r['c12_GPa'] ) ) / 3
+                 for r in table( 'thompson2015_elastic.csv' )
+                 if r['source'].startswith( 'Katahara' ) )
 
 # Directions of the phonons, as named in ncrystal-datalib: q = xi times the
 # vector (units 2pi/a), the largest xi, and the polarisations of the
@@ -271,6 +307,134 @@ def plot_heat( plt, cs ):
         print( f'{lbl}: Debye temperature from the entropy at 100, 298.15,'
                ' 1000K', ' '.join( f'{x:.1f}K' for t, x in zip(
                    Tj, thc, strict = True ) if t in ( 100, 298.15, 1000 ) ) )
+
+def corruccini():
+    # Table 4 of Corruccini and Gniewek: T (K), Cp (J/(K mol)) and H - H0
+    # (J/mol) of tantalum in the normal state, from J/g.
+    rows = table( 'corruccini1960_tantalum.csv' )
+    T, cp, h = ( np.array( [ float( r[k] ) for r in rows ] ) for k in
+                 ( 'T (K)', 'Cp (J/(g K))', 'H-H0 (J/g)' ) )
+    return T, mass * cp, mass * h
+
+def corruccini_lattice():
+    # Rows from m21_tmin: T and Cp - gamma T (J/(K mol)).
+    T, cp, _ = corruccini()
+    k = m21_tmin <= T
+    return T[k], cp[k] - gamma_m21 * T[k]
+
+@functools.cache
+def corruccini_entropy():
+    # Entropy of the lattice (J/(K mol)) from the Cp of Corruccini and
+    # Gniewek less gamma T: (Cp - gamma T)/T integrated in ln T (monotone
+    # cubic interpolation) from m21_tmin, T^3 below. Also printed: the
+    # enthalpy of the table against its Cp integrated the same way.
+    T, cl = corruccini_lattice()
+    f = PchipInterpolator( np.log( T ), cl )
+    x = np.linspace( np.log( T[0] ), np.log( T[-1] ), 20001 )
+    s = cl[0] / 3 + cumulative_trapezoid( f( x ), x, initial = 0 )
+    Tt, cp, h = corruccini()
+    fc = PchipInterpolator( Tt, cp )
+    tt = np.linspace( Tt[0], Tt[-1], 30001 )
+    hc = h[0] + cumulative_trapezoid( fc( tt ), tt, initial = 0 )
+    print( 'Corruccini and Gniewek: Cp integrated against H - H0 at', ' '.join(
+        f'{t:g}K {100 * ( np.interp( t, tt, hc ) / v - 1 ):+.1f}%'
+        for t, v in zip( Tt, h, strict = True ) if t in ( 20, 50, 100, 300 ) ) )
+    return lambda t: np.interp( np.log( t ), x, s )
+
+def debye_of_cv( T, cv ):
+    # Debye temperatures of the Debye models with heat capacity cv at T.
+    return np.array( [ brentq( lambda th, t = t, c = c: compare.cv(
+        *compare.debye_vdos( th ), t ) - c, 20, 3000 )
+                       for t, c in zip( T, cv, strict = True ) ] )
+
+def theta0( c ):
+    # Debye temperature at 0K of a VDOS (as NCrystal extends it, E^2 below
+    # its grid), from Cv/T^3 at 1K.
+    return ( 12 * np.pi**4 * compare.R / 5 / compare.cv( *c, 1.0 ) )**( 1 / 3 )
+
+def cp_minus_cv():
+    # Cp - Cv = T V beta^2 K (J/(K mol)), beta = 3 alpha, at the rows of
+    # alpha_m29, V per atom from the cell of the file, printed against the Cp
+    # of Corruccini and Gniewek 1960 at the same temperatures.
+    s = NC.createInfo( str( res_dir / fn ) ).structure_info
+    v = 1e-30 * s['volume'] / s['n_positions'] * 6.02214076e23
+    T, cp = corruccini()[:2]
+    out = []
+    for t, a in alpha_m29:
+        d = t * v * ( 3e-6 * a )**2 * 1e9 * bulk_gpa
+        out.append( ( t, d, d / np.interp( t, T, cp ) ) )
+    print( f'Cp - Cv (alpha of NBS Monograph 29, K = {bulk_gpa:.1f} GPa):',
+           ', '.join( f'{t:g}K {d:.3f} J/(K mol) ({100 * r:.2f}% of Cp)'
+                      for t, d, r in out ) )
+    return out
+
+def m21_numbers( cs ):
+    # Per candidate: theta0, the mean of Cv/(Cp - gamma T) - 1 over the rows
+    # in each of m21_ranges, and S/(S - gamma T) - 1 at m21_s_at. Printed as
+    # rows of a table in markdown.
+    T, cl = corruccini_lattice()
+    sm = corruccini_entropy()
+    at = np.asarray( m21_s_at )
+    print( '| VDOS | theta0 [K] | ' + ' | '.join(
+        f'Cv {lo}-{hi}K' for lo, hi in m21_ranges ) + ' | ' + ' | '.join(
+            f'S {t:g}K' for t in m21_s_at ) + ' |' )
+    print( f'| Corruccini and Gniewek 1960 | {th0_m21:g} |' + ' |' * (
+        len( m21_ranges ) + len( at ) ) )
+    out = {}
+    for lbl, c, _, cvf, sf in cs:
+        r = np.array( [ cvf( t ) for t in T ] ) / cl - 1
+        rr = [ r[( lo <= T ) & ( ( hi > T ) | ( hi == T[-1] ) )].mean()
+               for lo, hi in m21_ranges ]
+        rs = np.array( [ sf( t ) for t in at ] ) / sm( at ) - 1
+        out[lbl] = ( theta0( c ), r, rr, rs )
+        print( f'| {lbl} | {theta0( c ):.0f} | ' + ' | '.join(
+            f'{100 * x:+.1f}%' for x in ( *rr, *rs ) ) + ' |' )
+        print( f'{lbl}: Cv/(Cp-gamma T)-1 at', ' '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, r, strict = True ) ) )
+    for t in ( 100, 200, 300 ):
+        c = cl[t == T][0]
+        e = lambda_tun / ( 1 + lambda_tun ) * gamma_m21 * t
+        print( f'Corruccini and Gniewek: Cp - gamma T at {t}K {c:.2f} J/(K'
+               f' mol); with gamma/(1+lambda) {c + e:.2f}'
+               f' ({100 * e / c:+.1f}%)' )
+    return out
+
+def plot_lowtemp( plt, cs ):
+    # Against Corruccini and Gniewek: the Debye temperatures of Cv of the
+    # candidates and of Cp - gamma T (with that of the T^3 term at 0K), Cv
+    # against Cp - gamma T, and the entropy against that of Cp - gamma T.
+    T, cl = corruccini_lattice()
+    sm = corruccini_entropy()
+    Tc = np.geomspace( 1, 100, 60 )
+    Ts = np.geomspace( 6, 300, 60 )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 9.0 ), sharex = True,
+                             layout = 'constrained' )
+    for ( lbl, _, _, cvf, sf ), st in styled( cs ):
+        axs[0].plot( Tc, debye_of_cv( Tc, [ cvf( t ) for t in Tc ] ),
+                     label = lbl, **st )
+        axs[1].plot( T, 100 * ( np.array( [ cvf( t ) for t in T ] ) / cl - 1 ),
+                     marker = 'o', ms = 2.5, **st )
+        axs[2].plot( Ts, 100 * ( np.array( [ sf( t ) for t in Ts ] ) / sm( Ts )
+                                 - 1 ), **st )
+    k = T <= 100
+    axs[0].plot( T[k], debye_of_cv( T[k], cl[k] ), 'ko', ms = 3, mfc = 'none',
+                 label = compare.measured( 'Corruccini and Gniewek 1960, Cp'
+                                           ' - gamma T' ) )
+    axs[0].plot( [ 1, 4 ], [ th0_m21 ] * 2, 'k', lw = 2.5, label = compare.
+                 measured( 'Corruccini and Gniewek 1960, T^3 term at 0 K' ) )
+    axs[0].set_ylabel( 'Debye temperature\nfrom Cv [K]' )
+    fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower'
+                ' center', ncols = 1, frameon = False, fontsize = 6.5 )
+    axs[1].set_ylabel( 'Cv against\nCp - gamma T [%]' )
+    axs[1].set_ylim( -40, 60 )
+    axs[2].set_ylabel( 'S against S of\nCp - gamma T [%]' )
+    axs[2].set_ylim( -40, 60 )
+    axs[2].set_xscale( 'log' )
+    axs[2].set_xlim( 1, 300 )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    for ax in axs[1:]:
+        ax.axhline( 0, color = 'k', lw = 0.5 )
+    plots.save( fig, 'lowtemp.svg' )
 
 def plot_msd( plt, cs ):
     T = np.linspace( 2, 1000, 120 )
@@ -744,16 +908,29 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF is an evaluation of calorimetry. The electronic part \
-gamma T is subtracted with gamma = 5.84 mJ/(K^2 mol) (from Gschneidner 1964, \
-as listed by Savrasov and Savrasov 1996), the value at low temperatures. \
-Ta_sg229.ncmat is 0.2% above at 100 K and 2.7% at 298 K. At higher \
-temperatures the harmonic Cv is further above Cp - gamma T (12.6% at 1000 K): \
-a constant gamma removes too much there, as the electronic heat capacity of \
-tantalum does not grow in proportion to the temperature, so these points do \
-not test the phonons."
-xmin = 10
+comment = "Corruccini and Gniewek 1960 smoothed the measurements of Kelley \
+1940 and of White, Chou and Johnston 1958 (normal state, from 1.3 K), with \
+gamma = 5.7 mJ/(K^2 mol) and a Debye temperature at 0 K of 250 K. Below 100 \
+K Ta_sg229.ncmat lacks low energy modes: its Cv is 26% below Cp - gamma T \
+from 10 to 30 K and 12% from 30 to 60 K (Debye temperatures from Cv 259 K at \
+0 K and 247 K at 20 K, against 250 K and 224 K measured), within 4% from 60 \
+to 300 K. The machine-learned potential MACE-OMAT-0 is far too soft: 29% \
+above from 10 to 30 K, Debye temperature at 0 K 185 K. NIST-JANAF is an \
+evaluation of calorimetry, 1.7% below Corruccini and Gniewek at 100 K, with \
+gamma = 5.84 mJ/(K^2 mol) (from Gschneidner 1964, as listed by Savrasov and \
+Savrasov 1996). Above 150 K the harmonic Cv of Ta_sg229.ncmat is above Cp - \
+gamma T (2.4% at 300 K, 12.6% at 1000 K): a constant gamma removes too much \
+there, as the electron-phonon enhancement of the electronic heat capacity \
+(1 + lambda, lambda = 0.78 from tunnelling) fades above the Debye \
+temperature (3.2% of Cp - gamma T at 300 K), so these points do not test the \
+phonons."
+xmin = 4
 xmax = 1000
+
+[[plot.data]]
+literature = "corruccini1960_ta"
+gamma = [{m21_lo}, {m21_hi}]
+gamma_reference = "{m21_ref}"
 
 [[plot.data]]
 literature = "janaf_ta002_ta_cp"
@@ -765,15 +942,22 @@ kind = "entropy"
 title = "entropy"
 cfg = [""]
 comment = "The entropy at a temperature tests the phonon energies there. \
-Ta_sg229.ncmat is 4.8% below NIST-JANAF at 100 K, 1.1% below at 298 K and \
-2.0% above at 1000 K: the Debye temperatures from the evaluated entropy rise \
-from 229 K at 100 K to 251 K at 1000 K (likely as a constant gamma \
-overestimates the electronic entropy when hot), while those of the curve stay \
-at 238 K. The machine-learned potentials (MACE-OMAT-0, and SevenNet-MF-ompa on \
-request) are 5 to 10% above from 100 to 1000 K, with Debye temperatures of \
-213 K."
-xmin = 20
+Ta_sg229.ncmat is 27% below the entropy integrated from the heat capacity of \
+Corruccini and Gniewek 1960 at 20 K, 14% at 50 K, 6.7% at 100 K and 2.3% at \
+298 K, the machine-learned potentials (MACE-OMAT-0, and SevenNet-MF-ompa on \
+request) 33%, 13%, 7.4% and 4.3% above. Against NIST-JANAF (whose entropy \
+at 298 K is 1.0% below the integrated one) Ta_sg229.ncmat is 4.8% below at \
+100 K, 1.1% below at 298 K and 2.0% above at 1000 K: the Debye temperatures \
+from the evaluated entropy rise from 229 K at 100 K to 251 K at 1000 K \
+(likely as a constant gamma overestimates the electronic entropy when hot), \
+while those of the curve stay at 238 K."
+xmin = 10
 xmax = 1000
+
+[[plot.data]]
+literature = "corruccini1960_ta_entropy"
+gamma = [{m21_lo}, {m21_hi}]
+gamma_reference = "{m21_ref}"
 
 [[plot.data]]
 literature = "janaf_ta002_ta_entropy"
@@ -869,7 +1053,8 @@ def datalib():
     # and the data files of the other candidates.
     compare.export_validation( fn, VALIDATION.format(
         gamma_lo = f'{gamma_range[0]:.3e}', gamma_hi = f'{gamma_range[1]:.3e}',
-        gamma_ref = savrasov_doi ) )
+        gamma_ref = savrasov_doi, m21_lo = f'{gamma_m21_range[0]:.3e}',
+        m21_hi = f'{gamma_m21_range[1]:.3e}', m21_ref = m21_doi ) )
     for f in ( 'Ta_sg229_fn.ncmat', 'Ta_sg229_mace-omat-0.ncmat',
                'Ta_sg229_sevennet-omat.ncmat' ):
         compare.export_datafile( f )
@@ -893,6 +1078,33 @@ def datalib():
         ' calorimetry, so shown as calculated.', 'entropy',
         [ { 'temperatures_K' : T[k], 's_J_per_K_mol' : S[k] } ],
         calculated = True )
+    m21_ref = ref( [ 'R.J.Corruccini', 'J.J.Gniewek' ], 'Specific heats and'
+                   ' enthalpies of technical solids at low temperatures: a'
+                   ' compilation from the literature', 'NBS Monograph 21'
+                   ' (1960)', 1960, m21_doi )
+    T, cp, _ = corruccini()
+    k = m21_tmin <= T
+    compare.export_literature(
+        'corruccini1960_ta', m21_ref,
+        'Heat capacity of tantalum in the normal state from 4 to 300 K,'
+        ' smoothed values of Table 4 of the publication (J/(g K), multiplied'
+        f' by {mass} g/mol) from the measurements of Kelley 1940 and of White,'
+        ' Chou and Johnston 1958. Stated accuracy at best about 1% up to 20 K'
+        ' and 0.2% above 40 K. The rows below 4 K (Cp = gamma T + alpha T^3'
+        ' of Table 3, the lattice less than a quarter of Cp) are left out.',
+        'heat_capacity', [ { 'temperatures_K' : T[k],
+                             'cp_J_per_K_mol' : r4( cp[k] ) } ] )
+    s = corruccini_entropy()
+    k = T >= 10
+    compare.export_literature(
+        'corruccini1960_ta_entropy', m21_ref,
+        'Entropy of tantalum from 10 to 300 K, integrated from the heat'
+        ' capacities of Table 4 of the publication from 4 K (Cp - gamma T'
+        ' divided by T, interpolated in ln T by monotone cubic splines, gamma'
+        ' = 5.7 mJ/(K^2 mol) of Table 3, and as T^3 below 4 K), plus gamma T.'
+        f' S(298.15 K) = {s( 298.15 ) + gamma_m21 * 298.15:.2f} J/(K mol).',
+        'entropy', [ { 'temperatures_K' : T[k], 's_J_per_K_mol' : r4(
+            s( T[k] ) + gamma_m21 * T[k] ) } ], calculated = True )
     b, db = butt()
     compare.export_literature(
         'butt1988_ta', ref( [ 'N.M.Butt', 'J.Bashir', 'B.T.M.Willis',
@@ -1003,6 +1215,9 @@ def main():
     plot_vdos( plt, cs )
     print_moments( cs )
     plot_heat( plt, cs )
+    m21_numbers( cs )
+    cp_minus_cv()
+    plot_lowtemp( plt, cs )
     plot_msd( plt, cs )
     plot_dispersion( plt )
     bragg()

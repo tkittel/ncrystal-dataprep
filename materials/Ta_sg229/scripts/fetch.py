@@ -26,7 +26,8 @@
 # capacity and entropy of NIST-JANAF, total cross sections from EXFOR,
 # the resolved resonance parameters of 181Ta of ENDF/B-VIII.0 (to quantify
 # where absorption departs from 1/v), and numbers printed in publications
-# (transcribed as printed, in CSV files). phonondb has no entry for Ta (see
+# (transcribed as printed, in CSV files), among them the heat capacity from
+# 1 to 300K of Corruccini and Gniewek 1960. phonondb has no entry for Ta (see
 # README.md).
 
 import io
@@ -43,6 +44,8 @@ SEARS = ( '10.1107/S0108767391002970', (
     'V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441' ) )
 SAVRASOV = ( '10.1103/PhysRevB.54.16487', (
     'S. Y. Savrasov and D. Y. Savrasov, Phys. Rev. B 54 (1996) 16487' ) )
+CORRUCCINI = ( '10.6028/NBS.MONO.21', (
+    'R. J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960)' ) )
 THOMPSON = ( '10.1016/j.jcp.2014.12.018', (
     'A. P. Thompson, L. P. Swiler, C. R. Trott, S. M. Foiles and G. J.'
     ' Tucker, J. Comput. Phys. 285 (2015) 316' ) )
@@ -92,6 +95,46 @@ N,T2,4.18,4.35
 # Gschneidner, Solid State Physics 16 (1964) 275.
 element,gamma_mJ_per_K2_mol
 Ta,5.84
+''' ),
+    'corruccini1960_tantalum.csv' : ( *CORRUCCINI, '''\
+# R. J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), Table 4
+# (printed p. 13), columns Tantalum: smoothed specific heat Cp (J/(g K))
+# and enthalpy H-H0 (J/g) of the normal state from 1 to 300K (the rows of
+# the superconducting state at 1 to 4.39K, the transition temperature, left
+# out), from Kelley 1940 and White, Chou and Johnston 1958. Stated accuracy
+# at best about 1% up to 20K and 0.2% above 40K. Table 3 (printed p. 6)
+# gives Cp = gamma T + alpha T^3 below 4K, with gamma = 5.7 mJ/(K^2 g-atom)
+# and the Debye temperature at 0K 250K.
+T (K),Cp (J/(g K)),H-H0 (J/g)
+1,.000032,.000016
+2,.000068,.000065
+3,.000112,.000155
+4,.000171,.000295
+4.39,.000201,.000368
+6,.000333,.000776
+8,.000648,.00173
+10,.00117,.00352
+15,.00360,.0145
+20,.00823,.0432
+25,.0153,.102
+30,.0240,.202
+40,.0430,.540
+50,.0604,1.06
+60,.0754,1.74
+70,.0879,2.56
+80,.0976,3.49
+90,.105,4.50
+100,.111,5.58
+120,.119,7.88
+140,.125,10.4
+160,.128,12.9
+180,.131,15.5
+200,.134,18.1
+220,.136,20.8
+240,.137,23.6
+260,.138,26.3
+280,.139,29.1
+300,.140,31.9
 ''' ),
     'thompson2015_elastic.csv' : ( *THOMPSON, '''\
 # Thompson, Swiler, Trott, Foiles and Tucker, J. Comput. Phys. 285 (2015)

@@ -61,9 +61,12 @@ software from Figure 5 of:
 It is the frequency distribution of the force constants fitted there to
 the phonon dispersion measured by neutron scattering at 295K. The phonons
 of Ti stiffen on cooling, so the curve is somewhat soft at low
-temperatures: at 100K its heat capacity (14.26J/(K mol)) almost equals Cp
-of NIST-JANAF (14.33J/(K mol)), which also contains the electronic part.
-Its mean squared displacement at 293K is 0.00668Aa^2 (B=0.527Aa^2).
+temperatures: against the heat capacity of R. J. Corruccini and J. J.
+Gniewek, NBS Monograph 21 (1960), less gamma T, its Cv is 2 to 6% above
+from 25 to 90K. Below 20K it is 5 to 19% below, from the part below 5meV,
+where the curve is extended as E^2 (Debye temperature at 0K 445K, against
+420K measured). Its mean squared displacement at 293K is 0.00668Aa^2
+(B=0.527Aa^2).
 
 The site (-6m2) allows different displacements in the basal plane and
 along c. No measured values were found, and they are taken as isotropic

@@ -1,0 +1,38 @@
+# R. J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), Table 4
+# (printed p. 13), columns Tantalum: smoothed specific heat Cp (J/(g K))
+# and enthalpy H-H0 (J/g) of the normal state from 1 to 300K (the rows of
+# the superconducting state at 1 to 4.39K, the transition temperature, left
+# out), from Kelley 1940 and White, Chou and Johnston 1958. Stated accuracy
+# at best about 1% up to 20K and 0.2% above 40K. Table 3 (printed p. 6)
+# gives Cp = gamma T + alpha T^3 below 4K, with gamma = 5.7 mJ/(K^2 g-atom)
+# and the Debye temperature at 0K 250K.
+T (K),Cp (J/(g K)),H-H0 (J/g)
+1,.000032,.000016
+2,.000068,.000065
+3,.000112,.000155
+4,.000171,.000295
+4.39,.000201,.000368
+6,.000333,.000776
+8,.000648,.00173
+10,.00117,.00352
+15,.00360,.0145
+20,.00823,.0432
+25,.0153,.102
+30,.0240,.202
+40,.0430,.540
+50,.0604,1.06
+60,.0754,1.74
+70,.0879,2.56
+80,.0976,3.49
+90,.105,4.50
+100,.111,5.58
+120,.119,7.88
+140,.125,10.4
+160,.128,12.9
+180,.131,15.5
+200,.134,18.1
+220,.136,20.8
+240,.137,23.6
+260,.138,26.3
+280,.139,29.1
+300,.140,31.9

@@ -1,0 +1,20 @@
+{
+ "id": "corruccini1960_ni_entropy",
+ "reference": {
+  "authors": ["R.J.Corruccini", "J.J.Gniewek"],
+  "title": "Specific heats and enthalpies of technical solids at low temperatures: a compilation from the literature",
+  "publication": "NBS Monograph 21 (1960)",
+  "year": 1960,
+  "doi": "10.6028/NBS.MONO.21"
+ },
+ "origin": "Entropy of nickel from 10 to 300 K, integrated from the heat capacities of Table 4 of the publication from 10 K (Cp - gamma T divided by T, interpolated in ln T by monotone cubic splines, gamma = 7.0 mJ/(K^2 mol) of Table 3, and as T^3 below 10 K), plus gamma T. S(298.15 K) = 29.85 J/(K mol). The magnetic part is included.",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 300.0],
+   "s_J_per_K_mol": [0.07836, 0.1313, 0.2034, 0.3044, 0.4442, 0.8867, 1.568, 2.475, 3.566, 4.787, 6.09, 7.438, 10.17, 12.85, 15.42, 17.87, 20.18, 22.36, 24.42, 26.38, 28.24, 30.01]
+  }
+ ]
+}

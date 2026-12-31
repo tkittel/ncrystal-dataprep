@@ -42,7 +42,11 @@ NCMAT v8
 # https://doi.org/10.1107/S0108767391002970: its moments <E^-2> and <E^-1>,
 # which set the msd at high and low temperatures, are 2.6% and 2.7% above
 # those of this curve. The entropy is 1.1% below that of NIST-JANAF (an
-# evaluation) at 298K. Harmonic phonons of universal machine-learned
+# evaluation) at 298K. Below 100K the curve lacks low energy modes: against
+# the heat capacity of the normal state of R. J. Corruccini and J. J.
+# Gniewek, NBS Monograph 21 (1960), less gamma T, its Cv is 26% below from
+# 10 to 30K and 12% below from 30 to 60K, and its Debye temperature at 0K is
+# 259K, against 250K measured. Harmonic phonons of universal machine-learned
 # potentials (e.g. MACE-OMAT-0) give 40% more msd: their transverse acoustic
 # branches are far too soft (c44 below half the measured one).
 #

@@ -15,8 +15,10 @@ Changes of `results/Ti_sg194.ncmat` against Ti_sg194.ncmat of NCrystal
 - VDOS reference with authors, journal, volume, year and DOI (4.4.6 gave
   "Published 1 January 1979"), and what the curve is: the frequency
   distribution of the force constants fitted to the dispersion measured
-  at 295K. Note on its heat capacity at 100K and msd at 293K, and why the
-  site is isotropic. Lines within 80 characters.
+  at 295K. Note on its heat capacity against the measured one below 100K
+  (Corruccini and Gniewek 1960: 2 to 6% too high from 25 to 90K, 5 to 19%
+  too low below 20K), its msd at 293K, and why the site is isotropic.
+  Lines within 80 characters.
 
 ## Review
 
@@ -26,9 +28,11 @@ Triage found no physics problem of the file, checked here:
   2013, same cell) and 9016190 (c 0.13% smaller). mp-46 1% smaller.
 - VDOS (5.0 to 36.1 meV, mean 23.1 meV): Cv at 100, 200, 298.15K 14.26,
   21.33, 23.21 J/(K mol), NIST-JANAF Cp 14.33, 22.37, 25.24 (with the
-  electronic part, its seven studies scatter by up to 2.5%). msd at
-  293.15K 0.00668 Aa^2, Sears and Shelley 1991 model of the same data
-  0.3% lower.
+  electronic part, its seven studies scatter by up to 2.5%), so Cv against
+  Cp - gamma T (gamma 3.4 mJ/(K^2 mol), Corruccini and Gniewek 1960) +1.9%,
+  -1.6%, -4.2%. msd at 293.15K 0.00668 Aa^2, Sears and Shelley 1991 model
+  of the same data 0.3% lower.
+- Heat capacity below 300K: see Dynamics below.
 - Materials Project: own phonopy run on the mp-46 force constants
   (`scripts/phonons.py`) gives 8 imaginary modes on a 33x33x17 mesh
   (lowest -0.60 THz near q=(1/3,1/3,0.47)), msd 0.00880 Aa^2 at 293.15K
@@ -45,18 +49,91 @@ Triage found no physics problem of the file, checked here:
 COD 9008517, 9016190, 9017383 (CC0), mp-46 structure and force constants
 (CC BY 4.0), NIST-JANAF Ti-002, EXFOR (see `input/provenance.json`).
 
+Heat capacity of alpha-titanium from 1 to 300K: R. J. Corruccini and J. J.
+Gniewek, Specific heats and enthalpies of technical solids at low
+temperatures, NBS Monograph 21 (1960), Table 4 (printed p. 13),
+https://doi.org/10.6028/NBS.MONO.21 (free from NIST), smoothed from Aven,
+Craig, Waite and Wallace 1956, Kothen and Johnston 1953 and Wolcott 1955,
+stated accuracy at best about 1% up to 20K and 0.2% above 40K. Transcribed
+into `scripts/fetch.py`, all rows checked against the page image. Its
+enthalpies match its Cp integrated by monotone cubic interpolation within
+1.6% at 20K (the two digits of the enthalpy) and 0.1% from 50 to 300K.
+Table 3 (p. 6): Cp = gamma T + alpha T^3 below 10K, gamma = 3.4 mJ/(K^2
+mol), Debye temperature at 0K 420K. No more recent open compilation of
+the heat capacity of titanium below 100K was found.
+
+For Cp - Cv: the linear expansion coefficient of titanium (polycrystal
+mean), 4.5, 7.3 and 8.4e-6/K at 100, 200 and 300K, from R. J. Corruccini
+and J. J. Gniewek, Thermal expansion of technical solids at low
+temperatures, NBS Monograph 29 (1961), Table 2.1 (printed p. 8),
+https://doi.org/10.6028/NBS.MONO.29 (from Altman, Rubin and Johnston 1954
+and Erfling 1942), and the elastic constants of alpha-Ti measured at 4K
+(c11, c12, c13, c33 = 176, 87, 68, 191 GPa, Simmons and Wang) as given in
+Table III of R. G. Hennig, T. J. Lenosky, D. R. Trinkle, S. P. Rudin and
+J. W. Wilkins, Phys. Rev. B 78 (2008) 054121,
+https://doi.org/10.1103/PhysRevB.78.054121 (arXiv 0706.1764), whose Voigt
+average is K = 110 GPa (Reuss the same), used unchanged at all
+temperatures.
+
+## Dynamics
+
+Not re-evaluated in depth: the curve of NCrystal 4.4.6 is kept. Its Cv
+and entropy against Corruccini and Gniewek 1960, Cp less gamma T (gamma =
+3.4 mJ/(K^2 mol) of its Table 3), entropy integrated from it from 6K
+(`results/plots/lowtemp.svg`), with the phonons of Materials Project mp-46
+(own phonopy run, 8 imaginary modes, curve from 2 meV as a data file would
+hold it). Rows below 6K are left out: they are the formula of Table 3,
+and the lattice is less than a fifth of Cp there (the Debye temperature at
+0K stands for them). Cv: mean of Cv/(Cp - gamma T) - 1 over the rows in
+each range. theta0: Debye temperature at 0K, from Cv/T^3 at 1K (E^2 below
+the grid, as in NCrystal):
+
+| VDOS | theta0 | Cv 6-15K | 15-30K | 30-60K | 60-100K | 100-200K | 200-300K | S 20K | S 50K | S 100K | S 298K |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| measured | 420K | | | | | | | | | | |
+| NCrystal 4.4.6 (Stassis et al. 1979) | 445K | -13.1% | -6.2% | +4.8% | +2.8% | +0.6% | -2.1% | -14.7% | +3.6% | +2.9% | +0.3% |
+| mp-46 (DFT, imaginary modes) | 291K | +114% | +68.7% | +29.5% | +6.7% | +1.4% | -1.9% | +75.7% | +33.1% | +12.2% | +3.1% |
+
+The Debye temperature from the measured Cp - gamma T is 420 to 426K up to
+10K, falls to 394K at 15K and 355K at 60K, and is 362K at 100K. That of
+the curve is 441 to 445K up to 10K, falls to 395K at 20K and 349K at 50K,
+and is 356K at 100K. So the curve is too stiff below 20K (Cv 5 to 19%
+low), which comes from the part below 5 meV, where NCrystal extends it as
+E^2, and too soft from 25 to 90K (Cv 2 to 6% high, entropy 3.6% high at
+50K): where Cv is above the measured Cp the excess is a lower bound of the
+error (Cp - Cv is below 0.15% there). This is expected of phonons measured
+at 295K in a material whose phonons stiffen on cooling. The two faults act
+in opposite ways on the msd at low temperatures, which is mostly
+zero-point motion. Above 150K Cv falls below Cp - gamma T, by 1.1% at
+200K and 3.1% at 300K. Cp - Cv = T V beta^2 K is 0.11 and 0.22 J/(K mol)
+there (0.5 and 0.9% of Cp), with the linear expansion 7.3 and 8.4e-6/K of
+NBS Monograph 29 (Table 2.1, p. 8) and K = 110 GPa from elastic constants
+measured at 4K (Table III of Hennig et al. 2008). It explains half of the
+gap at 200K and a third at 300K. The rest, 0.6% at 200K and 2.2% at 300K,
+is not explained here. The entropy at 298K is within 0.3% of the
+measured one (NIST-JANAF, 0.4% above the integrated entropy, gives
+-0.1%). mp-46 is far too soft at low temperatures (imaginary modes,
+theta0 291K).
+
+No candidate is better than the curve of NCrystal 4.4.6, so it is kept,
+and its header states the fault with these numbers.
+
 ## Validation data (`results/datalib/`)
 
 - Total cross sections: Schmunk et al. 1960 (11634002), Joki et al. 1961
   (11635004), Koester et al. 1993 (22241011), Kim et al. 2003 (31581003,
   on request). Not shown, reason in the TOML: Gabriel and Robson 1982
   (12747002, three ultracold points).
-- Heat capacity and entropy: NIST-JANAF Ti-002, electronic part not
-  removed (no evaluated gamma at hand, `gamma_reason`).
+- Heat capacity: Corruccini and Gniewek 1960 from 6K, and NIST-JANAF
+  Ti-002 (as calculated), both with gamma = 3.4 mJ/(K^2 mol) of
+  Corruccini and Gniewek. Entropy: integrated from Corruccini and Gniewek
+  (as calculated), and NIST-JANAF.
 - Missing: a measured Debye-Waller factor of Ti with thermal diffuse
-  correction, Cp below 100K.
+  correction.
 
 ## Open issues
 
-None for the maintainer from this file. Element data of Ti are assessed
-separately.
+- The VDOS is too stiff below 20K and too soft from 25 to 90K (numbers
+  above, question in `open.json`). A curve from phonons measured at low
+  temperature, or force constants fitted to them, would settle it.
+- Element data of Ti are assessed separately.

@@ -1,0 +1,19 @@
+{
+ "id": "corruccini1960_ti",
+ "reference": {
+  "authors": ["R.J.Corruccini", "J.J.Gniewek"],
+  "title": "Specific heats and enthalpies of technical solids at low temperatures: a compilation from the literature",
+  "publication": "NBS Monograph 21 (1960)",
+  "year": 1960,
+  "doi": "10.6028/NBS.MONO.21"
+ },
+ "origin": "Heat capacity of alpha-titanium from 6 to 300 K, smoothed values of Table 4 of the publication (J/(g K), multiplied by 47.868 g/mol) from the measurements of Aven, Craig, Waite and Wallace 1956, Kothen and Johnston 1953 and Wolcott 1955. Stated accuracy at best about 1% up to 20 K and 0.2% above 40 K. The rows below 6 K (Cp = gamma T + alpha T^3 of Table 3, the lattice less than a fifth of Cp) are left out.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [6.0, 8.0, 10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 300.0],
+   "cp_J_per_K_mol": [0.02585, 0.04021, 0.06031, 0.158, 0.3351, 0.6414, 1.173, 2.733, 4.749, 7.022, 9.047, 11.01, 12.78, 14.36, 16.85, 18.72, 20.2, 21.35, 22.26, 22.98, 23.6, 24.13, 24.6, 24.99]
+  }
+ ]
+}

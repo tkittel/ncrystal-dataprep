@@ -20,6 +20,11 @@ tantalum) and for windows.
   al. 1988 (0.7 standard deviations) and below the model of Sears and
   Shelley 1991 made from the spectrum of Woods. Entropy 1.1% below
   NIST-JANAF at 298K.
+- **Known fault, below 100K**: against the heat capacity of Corruccini and
+  Gniewek 1960 (NBS Monograph 21) less gamma T, the curve lacks low energy
+  modes: Cv 26% below from 10 to 30K, 12% from 30 to 60K, Debye
+  temperature at 0K 259K against 250K. Said in the header. The
+  machine-learned potentials are worse (29 to 34% above from 10 to 30K).
 - **Absorption** as 1/v (NCrystal, 20.6 barn at 2200 m/s). The resonances
   of 181Ta (the first at 4.28 eV) make the capture cross section of
   ENDF/B-VIII.0 higher by 1% at 0.05 eV, 2% at 0.1 eV, 5% at 0.2 eV, 16%
@@ -69,9 +74,24 @@ None: a new file.
   3.061, f_-1 1.573, f_2 0.514), which give B=0.32 Aa^2 at 293K. Both
   transcribed in `input/`.
 - NIST-JANAF Ta-002 (crystal): Cp and S from 100K (an evaluation).
-  OpenAlex and Crossref searches found no openly available measured heat
-  capacity of tantalum below 300K with tables (the measurements of 1958 at
-  1.3 to 25K and the pulse heating data above 300K are closed access).
+- Heat capacity of tantalum in the normal state from 1 to 300K: R. J.
+  Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), Table 4 (printed
+  p. 13), https://doi.org/10.6028/NBS.MONO.21 (free from NIST), smoothed
+  from Kelley 1940 and White, Chou and Johnston 1958 (the measurements of
+  1.3 to 25K, normal state in a magnetic field), stated accuracy at best
+  about 1% up to 20K and 0.2% above 40K. Transcribed into
+  `scripts/fetch.py`, all rows checked against the page image, the rows of
+  the superconducting state (1 to 4.39K) left out. Its enthalpies match its
+  Cp integrated by monotone cubic interpolation within 0.7% (20 to 300K).
+  Table 3 (p. 6): Cp = gamma T + alpha T^3 below 4K, gamma = 5.7 mJ/(K^2
+  mol), Debye temperature at 0K 250K. The rows below 4K are that formula
+  (at 1K the lattice is 1.6% of Cp), so the comparisons start at 4K, and
+  the Debye temperature at 0K stands for them. The pulse heating data
+  above 300K are closed access.
+- Thermal expansion: R. J. Corruccini and J. J. Gniewek, NBS Monograph 29
+  (1961), Table 2.1 (printed p. 8), https://doi.org/10.6028/NBS.MONO.29
+  (free from NIST): linear expansion coefficient of tantalum, 5.2, 6.1 and
+  6.6e-6/K at 100, 200 and 300K (from Nix and MacNair 1942), for Cp - Cv.
 - ENDF/B-VIII.0, 181Ta, file 2: the resolved resonances (multi-level
   Breit-Wigner, l=0) up to 60 eV, read from the library of NNDC, to compute
   the capture cross section at 0K (single-level terms, which is what
@@ -199,8 +219,51 @@ and 1.4% at 0.6 Aa.
 
 ![msd](results/plots/msd.svg)
 
+Heat capacity and entropy against Corruccini and Gniewek 1960, Cp less
+gamma T with gamma = 5.7 mJ/(K^2 mol) of its Table 3, entropy integrated
+from it (`results/plots/lowtemp.svg`). Cv: mean of Cv/(Cp - gamma T) - 1
+over the rows in each range. theta0: Debye temperature at 0K, from Cv/T^3
+at 1K (of the curve as NCrystal extends it, E^2 below the grid):
+
+| VDOS | theta0 | Cv 4-10K | 10-30K | 30-60K | 60-100K | 100-200K | 200-300K | S 20K | S 50K | S 100K | S 298K |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| measured | 250K | | | | | | | | | | |
+| fit, Katahara et al. (proposed) | 259K | -13.7% | -25.8% | -11.5% | -2.9% | -0.1% | +1.7% | -27.3% | -14.3% | -6.7% | -2.3% |
+| fit, Featherston and Neighbours | 264K | -18.5% | -27.6% | -11.7% | -2.9% | -0.1% | +1.7% | -29.4% | -14.7% | -6.9% | -2.3% |
+| MACE-OMAT-0 | 185K | +115% | +29.4% | +10.1% | +4.5% | +2.3% | +2.4% | +33.2% | +12.8% | +7.4% | +4.3% |
+| SevenNet-MF-ompa, OMat24 head | 196K | +101% | +33.6% | +10.8% | +4.6% | +2.3% | +2.4% | +37.4% | +13.9% | +7.8% | +4.5% |
+
+The Debye temperature from the measured Cp - gamma T falls from 250K at
+0K to 222K at 25 to 30K and is 228K from 60 to 100K. That of the fits stays
+at 258 to 264K up to 10K and falls to 247K at 20K and 235K at 100K: their
+transverse acoustic branches, interpolated between the elastic constants
+and the zone boundary, lack the bending down that the measured heat
+capacity shows (Woods found long-range forces were needed). That of the
+potentials is 185 to 215K. The rows from 4 to 8K scatter by about 6% in the
+lattice part, from the three digits of the table. No candidate agrees
+below 100K: the fits are too stiff, the potentials too soft by as much or
+more. The entropy of the fits stays below the measured one up to 300K
+(phonon energies 3.0% too high at 50K, 4.3% at 100K, 3.6% at 298K, from
+`compare.softening`), which agrees with their msd being 2.2% below Butt
+et al.
+
+Above 150K the Cv of all candidates is above Cp - gamma T, by 1.7 to 2.4%
+from 200 to 300K, an excess that Cp - Cv only enlarges. Cp - Cv = T V
+beta^2 K is 0.05, 0.14 and 0.25 J/(K mol) at 100, 200 and 300K (0.3, 0.6
+and 1.0% of Cp), with the linear expansion 5.2, 6.1 and 6.6e-6/K of NBS
+Monograph 29 (Table 2.1, p. 8) and K = (c11 + 2 c12)/3 = 196 GPa from the
+elastic constants of Katahara et al. A constant gamma removes too much
+there: the enhancement 1 + lambda of the electronic heat capacity at low
+temperatures (lambda = 0.78 from tunnelling, 0.86 calculated, Savrasov and
+Savrasov 1996) fades above the Debye temperature. With gamma/(1 + lambda)
+the lattice part is 1.3% higher at 100K, 2.2% at 200K and 3.2% at 300K,
+which roughly covers both. So from 150 to 300K the data do not tell the
+candidates apart (they differ by 0.7%).
+
 Heat capacity and entropy against NIST-JANAF, with gamma T subtracted
-(gamma = 5.84 mJ/(K^2 mol)):
+(gamma = 5.84 mJ/(K^2 mol)). NIST-JANAF is 1.7% below Corruccini and
+Gniewek at 100K, 0.7% at 200K and 1.0% at 298K in entropy (41.47 against
+41.91 J/(K mol)):
 
 | VDOS | Cv 100K | Cv 298K | S 100K | S 298K | S 1000K |
 |---|---|---|---|---|---|
@@ -213,11 +276,11 @@ The Debye temperatures from the evaluated entropy rise from 229K at 100K
 to 234K at 298K and 251K at 1000K, those of the fit are 238K throughout,
 those of the potentials 213K. Above room temperature Cv is further above
 Cp - gamma T (12.6% at 1000K for all): a constant gamma removes too much
-there, so these points do not test the phonons. Low temperature heat
-capacities, which would test the acoustic branches best, were not found
-openly.
+there, so these points do not test the phonons.
 
 ![Heat capacity and entropy](results/plots/heatcapacity.svg)
+
+![Heat capacity below 300K](results/plots/lowtemp.svg)
 
 ### Choice
 
@@ -228,8 +291,15 @@ and within 2.2% of the spectrum of Woods (whose moments it matches within
 3%), and its entropy is within 1.1% of NIST-JANAF at 298K. The fit with
 Featherston and Neighbours is as good (msd 1.2% lower): the temperatures
 of the two sets of elastic constants are not known here. No potential
-agrees with the measurements, so none is proposed. A decision for the
-maintainer (`open.json`).
+agrees with the measurements, so none is proposed. No candidate agrees with
+the heat capacity below 100K (Corruccini and Gniewek 1960): the fits lack
+low energy modes (Cv 26% low from 10 to 30K), the potentials have far too
+many (29 to 34% high). The fit stays proposed, as it matches what matters
+most for cross sections near room temperature (msd, zone boundary
+phonons), and the header states the fault. A splice of curves was not
+tried: the measured dispersion that would show where the modes are
+missing is not openly available (Woods 1964, in `papers_wanted`). A
+decision for the maintainer (`open.json`).
 
 ## Absorption
 
@@ -274,7 +344,9 @@ At 293.15K and 1 Aa: absorption 11.46 barn, Bragg 4.36 barn, inelastic
 
 `results/datalib/` (checked with `ncdatalibtool check -n biome` in a clone
 of ncrystal-datalib): total cross sections (Schmunk, Evans, Christensen,
-others on request), heat capacity and entropy (NIST-JANAF, as calculated),
+others on request), heat capacity (Corruccini and Gniewek 1960 from 4K,
+NIST-JANAF as calculated) and entropy (integrated from Corruccini and
+Gniewek and NIST-JANAF, both as calculated),
 msd (Butt et al., and Sears and Shelley as calculated), vdos without data,
 and the dispersion (the four measured frequencies, sound velocities of
 Katahara et al. on request, the branches of the proposal and of
@@ -290,13 +362,17 @@ others on request.
   Debye temperatures rise from 229K at 100K to 251K at 1000K, likely as a
   constant gamma overestimates the electronic entropy when hot.
 - Between the zone boundary points the model interpolates: the whole
-  measured dispersion is not openly available.
+  measured dispersion is not openly available. Below 100K the curve lacks
+  low energy modes (Cv 26% below the measured heat capacity from 10 to
+  30K), so displacements and inelastic scattering at low temperatures are
+  somewhat underestimated.
 - Inelastic scattering in the incoherent approximation (Ta scatters
   almost only coherently, 6.0 of 6.01 barn).
 
 ## Open issues
 
-- The choice of the VDOS and of the elastic constants (`open.json`).
+- The choice of the VDOS and of the elastic constants (`open.json`), and
+  the low energy modes missing below 100K.
 - The 1/v absorption (`open.json`), which the energy dependent absorption
   from ENDF-8 resonances being added to NCrystal would remove.
 - The temperature of the cell of Mueller 1977.
@@ -327,6 +403,12 @@ others on request.
   Ta-002, https://janaf.nist.gov/tables/Ta-002.html
 - D. A. Brown et al., ENDF/B-VIII.0, Nucl. Data Sheets 148 (2018) 1,
   https://doi.org/10.1016/j.nds.2018.02.001
+- R. J. Corruccini and J. J. Gniewek, Specific heats and enthalpies of
+  technical solids at low temperatures, NBS Monograph 21 (1960),
+  https://doi.org/10.6028/NBS.MONO.21
+- R. J. Corruccini and J. J. Gniewek, Thermal expansion of technical
+  solids at low temperatures, NBS Monograph 29 (1961),
+  https://doi.org/10.6028/NBS.MONO.29
 - Materials Project, mp-50,
   https://www.materialsproject.org/materials/mp-50
 - EXFOR subentries as listed under Sources.

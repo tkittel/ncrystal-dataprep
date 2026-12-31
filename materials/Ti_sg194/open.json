@@ -1,4 +1,6 @@
 {
  "papers_wanted": [],
- "questions": []
+ "questions": [
+  "Ti_sg194: the heat capacity of alpha-titanium of Corruccini and Gniewek, NBS Monograph 21 (1960, smoothed from Aven et al. 1956, Kothen and Johnston 1953 and Wolcott 1955), less gamma T (3.4 mJ/(K^2 mol)), shows the VDOS of NCrystal 4.4.6 (Stassis et al. 1979, force constants fitted to the dispersion measured at 295K, digitised) too soft from 25 to 90K (Cv 2 to 6% above, entropy 3.6% above at 50K) and too stiff below 20K (Cv 5 to 19% below, Debye temperature at 0K 445K against 420K measured), from the part below 5meV that NCrystal extends as E^2. From 100 to 300K it agrees (entropy within 0.3% at 298K, where Cp - Cv is larger than any difference). The only other curve held, from the force constants of Materials Project mp-46, has imaginary modes and is 30 to 110% too high from 6 to 60K. The header of results/Ti_sg194.ncmat (data lines of 4.4.6 kept) now states the fault with these numbers. Keep the curve as it is, or plan a curve from phonons at low temperature (own calculation or a measured low temperature dispersion) for a later round?"
+ ]
 }

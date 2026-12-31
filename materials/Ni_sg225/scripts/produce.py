@@ -74,11 +74,14 @@ a phonon density of states measured by inelastic neutron scattering (the
 figure has curves from 10 to 1275K, the one used is not known). The curve
 is too soft: its mean squared displacement at 293K, 0.00515Aa^2, is 10%
 above the 0.0047(1)Aa^2 measured by diffraction (B=0.37(1)Aa^2 [1]), and its
-harmonic heat capacity at 100K is 3.7% above that of NIST-JANAF (table
-Ni-001) less the electronic part. With its energies scaled by 1.05 to fit
-the measured displacement, Bragg cross sections at 293K would be 3.2% higher
-at 1Aa wavelength and 1.1% at 2Aa, and total cross sections change by at
-most 0.3%.
+harmonic heat capacity is 20 to 32% above the measured one less the
+electronic part [2] from 10 to 30K, 11% at 50K and 3.8% at 100K (Debye
+temperature at 0K 401K, against 440K measured). These are lower bounds, as
+the magnetic heat capacity is not removed. With its energies scaled by 1.05
+to fit the measured displacement, the heat capacity is 3 to 14% above from
+10 to 30K and within 2.3% from 40 to 200K, Bragg cross sections at 293K
+would be 3.2% higher at 1Aa wavelength and 1.1% at 2Aa, and total cross
+sections change by at most 0.3%.
 
 The site is cubic (m-3m), so its displacements are isotropic (no uij).
 
@@ -86,6 +89,9 @@ References:
  [1]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
       396, https://doi.org/10.1107/S0108767387011929
+ [2]: R. J. Corruccini and J. J. Gniewek, "Specific heats and enthalpies
+      of technical solids at low temperatures", NBS Monograph 21 (1960),
+      https://doi.org/10.6028/NBS.MONO.21
 """
 
 def scaled( src ):

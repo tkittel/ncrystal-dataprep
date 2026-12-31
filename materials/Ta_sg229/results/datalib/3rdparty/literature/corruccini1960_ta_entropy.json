@@ -1,0 +1,20 @@
+{
+ "id": "corruccini1960_ta_entropy",
+ "reference": {
+  "authors": ["R.J.Corruccini", "J.J.Gniewek"],
+  "title": "Specific heats and enthalpies of technical solids at low temperatures: a compilation from the literature",
+  "publication": "NBS Monograph 21 (1960)",
+  "year": 1960,
+  "doi": "10.6028/NBS.MONO.21"
+ },
+ "origin": "Entropy of tantalum from 10 to 300 K, integrated from the heat capacities of Table 4 of the publication from 4 K (Cp - gamma T divided by T, interpolated in ln T by monotone cubic splines, gamma = 5.7 mJ/(K^2 mol) of Table 3, and as T^3 below 4 K), plus gamma T. S(298.15 K) = 41.91 J/(K mol).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 300.0],
+   "s_J_per_K_mol": [0.1032, 0.264, 0.556, 1.019, 1.659, 3.381, 5.462, 7.702, 9.981, 12.22, 14.39, 16.45, 20.24, 23.65, 26.71, 29.47, 32.0, 34.33, 36.47, 38.47, 40.32, 42.06]
+  }
+ ]
+}

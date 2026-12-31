@@ -187,9 +187,14 @@ constants fitted to the full measured dispersion ({ref_woods}) gives
 B=0.32Aa^2 too, by the model of {ref_sears}: its moments <E^-2> and <E^-1>,
 which set the msd at high and low temperatures, are {{fm2}}% and {{fm1}}%
 above those of this curve. The entropy is {{s298}} that of NIST-JANAF
-(an evaluation) at 298K. Harmonic phonons of universal machine-learned
-potentials (e.g. MACE-OMAT-0) give 40% more msd: their transverse acoustic
-branches are far too soft (c44 below half the measured one).
+(an evaluation) at 298K. Below 100K the curve lacks low energy modes:
+against the heat capacity of the normal state of R. J. Corruccini and J.
+J. Gniewek, NBS Monograph 21 (1960), less gamma T, its Cv is {{cv10}}% below
+from 10 to 30K and {{cv30}}% below from 30 to 60K, and its Debye
+temperature at 0K is {{th0}}K, against {{th0m}}K measured. Harmonic
+phonons of universal machine-learned potentials (e.g. MACE-OMAT-0) give
+40% more msd: their transverse acoustic branches are far too soft (c44
+below half the measured one).
 """
 
 dyn_fn = f"""
@@ -260,7 +265,8 @@ quoted = {
     'bvk' : { 'elastic' : 'of Katahara et al. 1976 (c11, c12, c44 = 266,'
               ' 161.1, 82.5GPa)', 'msd' : '0.00396', 'b' : '0.313',
               'butt' : '2.2', 'fm2' : '2.6', 'fm1' : '2.7',
-              's298' : '1.1% below' },
+              's298' : '1.1% below', 'cv10' : '26', 'cv30' : '12',
+              'th0' : '259', 'th0m' : '250' },
     'fn' : { 'msd' : '0.00392', 'b' : '0.309' },
     'mace-omat-0' : { 'pot' : 'MACE-OMAT-0', 'n' : 6, 'msd' : '0.00572',
                       'butt' : '41', 'c11' : '223', 'c12' : '176',

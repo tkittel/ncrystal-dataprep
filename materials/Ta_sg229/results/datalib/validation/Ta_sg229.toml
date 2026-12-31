@@ -1,7 +1,7 @@
 summary = """
-Tantalum in its bcc structure (Mueller 1977, COD 1541266, a=3.30256Aa), stable from 0 to 3258K. The VDOS comes from a Born-von Karman model of seven force constants fitted to the phonon frequencies measured at the zone boundary (H and N) and to the elastic constants of Katahara et al. (1976). Its mean squared displacement at 293K is 2.2% below both B=0.32(1)Aa^2 of Butt et al. (1988) and the same value from the spectrum of Woods (1964). Entropy 1.1% below NIST-JANAF at 298K. Machine-learned potentials (MACE-OMAT-0 and others) give a 40% larger one, from too soft transverse phonons.
+Tantalum in its bcc structure (Mueller 1977, COD 1541266, a=3.30256Aa), stable from 0 to 3258K. The VDOS comes from a Born-von Karman model of seven force constants fitted to the phonon frequencies measured at the zone boundary (H and N) and to the elastic constants of Katahara et al. (1976). Its mean squared displacement at 293K is 2.2% below B=0.32(1)Aa^2 of Butt et al. (1988). Below 100K it lacks low energy modes: its heat capacity is 26% below the measured one (Corruccini and Gniewek 1960) from 10 to 30K. Machine-learned potentials (MACE-OMAT-0 and others) are too soft: 40% larger displacement, heat capacity 29% above from 10 to 30K.
 
-Absorption is taken as 1/v: from the resonances of 181Ta (4.28eV and above) the capture cross section of ENDF/B-VIII.0 is higher by 2% at 0.1eV, 5% at 0.2eV, 16% at 0.5eV and 42% at 1eV, so the file is not suited to epithermal neutrons. One harmonic spectrum is used at all temperatures.
+Absorption is taken as 1/v: from the resonances of 181Ta (4.28eV and above) the capture cross section of ENDF/B-VIII.0 is higher by 2% at 0.1eV, 16% at 0.5eV and 42% at 1eV, so the file is not suited to epithermal neutrons.
 """
 summary_ncrystal = "4.4.7"
 
@@ -60,9 +60,14 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF is an evaluation of calorimetry. The electronic part gamma T is subtracted with gamma = 5.84 mJ/(K^2 mol) (from Gschneidner 1964, as listed by Savrasov and Savrasov 1996), the value at low temperatures. Ta_sg229.ncmat is 0.2% above at 100 K and 2.7% at 298 K. At higher temperatures the harmonic Cv is further above Cp - gamma T (12.6% at 1000 K): a constant gamma removes too much there, as the electronic heat capacity of tantalum does not grow in proportion to the temperature, so these points do not test the phonons."
-xmin = 10
+comment = "Corruccini and Gniewek 1960 smoothed the measurements of Kelley 1940 and of White, Chou and Johnston 1958 (normal state, from 1.3 K), with gamma = 5.7 mJ/(K^2 mol) and a Debye temperature at 0 K of 250 K. Below 100 K Ta_sg229.ncmat lacks low energy modes: its Cv is 26% below Cp - gamma T from 10 to 30 K and 12% from 30 to 60 K (Debye temperatures from Cv 259 K at 0 K and 247 K at 20 K, against 250 K and 224 K measured), within 4% from 60 to 300 K. The machine-learned potential MACE-OMAT-0 is far too soft: 29% above from 10 to 30 K, Debye temperature at 0 K 185 K. NIST-JANAF is an evaluation of calorimetry, 1.7% below Corruccini and Gniewek at 100 K, with gamma = 5.84 mJ/(K^2 mol) (from Gschneidner 1964, as listed by Savrasov and Savrasov 1996). Above 150 K the harmonic Cv of Ta_sg229.ncmat is above Cp - gamma T (2.4% at 300 K, 12.6% at 1000 K): a constant gamma removes too much there, as the electron-phonon enhancement of the electronic heat capacity (1 + lambda, lambda = 0.78 from tunnelling) fades above the Debye temperature (3.2% of Cp - gamma T at 300 K), so these points do not test the phonons."
+xmin = 4
 xmax = 1000
+
+[[plot.data]]
+literature = "corruccini1960_ta"
+gamma = [5.650e-03, 5.750e-03]
+gamma_reference = "10.6028/NBS.MONO.21"
 
 [[plot.data]]
 literature = "janaf_ta002_ta_cp"
@@ -73,9 +78,14 @@ gamma_reference = "10.1103/PhysRevB.54.16487"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy at a temperature tests the phonon energies there. Ta_sg229.ncmat is 4.8% below NIST-JANAF at 100 K, 1.1% below at 298 K and 2.0% above at 1000 K: the Debye temperatures from the evaluated entropy rise from 229 K at 100 K to 251 K at 1000 K (likely as a constant gamma overestimates the electronic entropy when hot), while those of the curve stay at 238 K. The machine-learned potentials (MACE-OMAT-0, and SevenNet-MF-ompa on request) are 5 to 10% above from 100 to 1000 K, with Debye temperatures of 213 K."
-xmin = 20
+comment = "The entropy at a temperature tests the phonon energies there. Ta_sg229.ncmat is 27% below the entropy integrated from the heat capacity of Corruccini and Gniewek 1960 at 20 K, 14% at 50 K, 6.7% at 100 K and 2.3% at 298 K, the machine-learned potentials (MACE-OMAT-0, and SevenNet-MF-ompa on request) 33%, 13%, 7.4% and 4.3% above. Against NIST-JANAF (whose entropy at 298 K is 1.0% below the integrated one) Ta_sg229.ncmat is 4.8% below at 100 K, 1.1% below at 298 K and 2.0% above at 1000 K: the Debye temperatures from the evaluated entropy rise from 229 K at 100 K to 251 K at 1000 K (likely as a constant gamma overestimates the electronic entropy when hot), while those of the curve stay at 238 K."
+xmin = 10
 xmax = 1000
+
+[[plot.data]]
+literature = "corruccini1960_ta_entropy"
+gamma = [5.650e-03, 5.750e-03]
+gamma_reference = "10.6028/NBS.MONO.21"
 
 [[plot.data]]
 literature = "janaf_ta002_ta_entropy"
