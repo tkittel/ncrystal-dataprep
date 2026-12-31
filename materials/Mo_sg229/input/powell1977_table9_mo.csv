@@ -1,0 +1,26 @@
+# Powell, Martel and Woods, Can. J. Phys. 55 (1977) 1601, Table 9 (p.
+# 1609), column Mo: force constants (N/m) of the seventh-neighbour tensor
+# Born-von Karman model fitted to Table 8 (296 K), with their errors, in
+# the notation of Woods et al. (1962): neighbour position in units of a/2
+# and the component of the force constant matrix. The alloy columns left
+# out.
+neighbour,constant,component,value_N_per_m,err_N_per_m
+(111)a/2,alpha1,xx,16.51,0.41
+(111)a/2,beta1,xy,11.78,0.54
+(200)a/2,alpha2,xx,44.57,0.89
+(200)a/2,beta2,yy,-2.69,0.42
+(220)a/2,alpha3,xx,3.60,0.22
+(220)a/2,beta3,zz,0.69,0.47
+(220)a/2,gamma3,xy,1.72,0.37
+(311)a/2,alpha4,xx,-2.65,0.42
+(311)a/2,beta4,yy,-0.43,0.26
+(311)a/2,gamma4,yz,0.71,0.32
+(311)a/2,delta4,xy,0.26,0.24
+(222)a/2,alpha5,xx,0.57,0.23
+(222)a/2,beta5,xy,0.69,0.30
+(400)a/2,alpha6,xx,3.97,0.56
+(400)a/2,beta6,yy,0.85,0.43
+(133)a/2,alpha7,xx,-0.75,0.21
+(133)a/2,beta7,yy,0.29,0.16
+(133)a/2,gamma7,yz,0.16,0.27
+(133)a/2,delta7,xy,-0.06,0.20

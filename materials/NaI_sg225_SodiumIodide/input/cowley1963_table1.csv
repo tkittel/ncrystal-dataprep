@@ -1,0 +1,14 @@
+# Cowley, Cochran, Brockhouse and Woods, Phys. Rev. 131 (1963) 1030, Table I
+# (p. 1032): the parameters of each shell model, F varied in the fit, 0 or 1
+# fixed, C the crystal polarizability of Born and Huang (NaI: alpha1 =
+# 0.28e-24 cm^3), alpha1*d2/alpha2 tied. A, B'': nearest neighbour forces
+# (B'' non-central), A', B': second neighbour forces between the negative
+# ions (text p. 1031).
+# Columns: model, A, B'', A', B', Z, alpha1, alpha2, d1, d2.
+model,A,B'',A',B',Z,alpha1,alpha2,d1,d2
+I,F,0,0,0,1,0,F,0,F
+II,F,F,F,F,1,C,F,0,F
+III,F,F,F,F,F,C,F,0,F
+IV,F,F,F,F,F,F,F,alpha1*d2/alpha2,F
+V,F,F,F,F,F,C,F,F,F
+VI,F,F,F,F,F,F,F,F,F

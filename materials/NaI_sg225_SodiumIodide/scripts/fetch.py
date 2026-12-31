@@ -40,11 +40,12 @@ krishna = """\
 # in the abstract: Debye-Waller factors B (Aa^2) of NaI from integrated X-ray
 # powder intensities (Cu Ka, all-even and all-odd reflections), measured at
 # room temperature, 295(3)K (text), corrected for thermal diffuse scattering
-# (raising B by about 2%, text). Esd in the last digits in brackets. Table 1
-# of the publication prints the esd of B(Na) as 0.25 Aa^2.
+# (raising B by about 2%, text). Esd in the last digits in brackets, as in
+# Table 1 of the publication (the abstract prints the esd of B(Na) as 0.20
+# Aa^2).
 # Columns: element, B.
 element,B
-Na,2.63(20)
+Na,2.63(25)
 I,1.81(15)
 """
 
@@ -111,6 +112,74 @@ T,Cp_NaI,CpmCv_NaI
 225,12.095,0.594
 250,12.245,0.670
 270,12.360,0.730
+"""
+
+# R. A. Cowley, W. Cochran, B. N. Brockhouse and A. D. B. Woods, Phys. Rev.
+# 131 (1963) 1030, Tables I, III, IV and VI.
+cowley1 = """\
+# Cowley, Cochran, Brockhouse and Woods, Phys. Rev. 131 (1963) 1030, Table I
+# (p. 1032): the parameters of each shell model, F varied in the fit, 0 or 1
+# fixed, C the crystal polarizability of Born and Huang (NaI: alpha1 =
+# 0.28e-24 cm^3), alpha1*d2/alpha2 tied. A, B'': nearest neighbour forces
+# (B'' non-central), A', B': second neighbour forces between the negative
+# ions (text p. 1031).
+# Columns: model, A, B'', A', B', Z, alpha1, alpha2, d1, d2.
+model,A,B'',A',B',Z,alpha1,alpha2,d1,d2
+I,F,0,0,0,1,0,F,0,F
+II,F,F,F,F,1,C,F,0,F
+III,F,F,F,F,F,C,F,0,F
+IV,F,F,F,F,F,F,F,alpha1*d2/alpha2,F
+V,F,F,F,F,F,C,F,F,F
+VI,F,F,F,F,F,F,F,F,F
+"""
+cowley3 = """\
+# Cowley, Cochran, Brockhouse and Woods, Phys. Rev. 131 (1963) 1030, Table
+# III (p. 1032): least-squares results for NaI at 100K, fitted to the
+# dispersion of Woods et al. 1963, the elastic constants and eps_inf (no
+# model V). A, B'', A', B' in e^2/2v (v = 2 r0^3), Z, d1, d2 in units of e,
+# alpha1, alpha2 in 1e-24 cm^3, with their errors. Empty: not varied (see
+# Table I). error_ratio: error of the model over the estimated
+# experimental error.
+# Columns: model, then per parameter value and error, error_ratio.
+model,A,A_err,Bpp,Bpp_err,Ap,Ap_err,Bp,Bp_err,Z,Z_err,alpha1,alpha1_err,\
+alpha2,alpha2_err,d1,d1_err,d2,d2_err,error_ratio
+I,11.43,0.12,,,,,,,,,,,6.59,0.39,,,0.322,0.037,15.4
+II,11.12,0.18,-0.171,0.213,0.440,0.287,0.037,0.150,,,,,6.30,0.36,,,0.315,\
+0.033,11.0
+III,8.93,0.25,-0.102,0.110,1.058,0.157,-0.164,0.077,0.806,0.023,,,5.87,0.20,\
+,,0.201,0.024,2.92
+IV,7.77,0.19,-0.051,0.076,1.33,0.112,-0.371,0.061,0.662,0.02,2.74,0.33,3.30,\
+0.28,,,0.116,0.027,1.40
+VI,9.94,1.03,-0.026,0.068,0.618,0.379,-0.041,0.064,0.890,0.077,1.98,0.32,\
+4.34,0.14,-0.112,0.076,0.136,0.021,0.97
+"""
+cowley4 = """\
+# Cowley, Cochran, Brockhouse and Woods, Phys. Rev. 131 (1963) 1030, Table IV
+# (p. 1034), NaI columns: measured (from the literature, their refs. 8 to 10
+# and 14) and model VI dielectric and elastic constants, polarizabilities,
+# and the volume of the primitive cell v = 2 r0^3.
+# Columns: quantity, measured, model VI.
+quantity,measured,model_VI
+C11_1e12_dyn_per_cm2,0.353,0.353
+C12_1e12_dyn_per_cm2,0.0825,0.0797
+C44_1e12_dyn_per_cm2,0.0767,0.0767
+eps_inf,2.91,2.85
+alpha1_1e-24_cm3,0.28,1.98
+alpha2_1e-24_cm3,6.41,4.34
+v_1e-24_cm3,66.0,
+"""
+cowley6 = """\
+# Cowley, Cochran, Brockhouse and Woods, Phys. Rev. 131 (1963) 1030, Table VI
+# (p. 1035), NaI column: specific heat (cal/(g atom K)) of NaI at 100K of
+# models I, II, III and VI, and the measured value (their ref. 14, Berg and
+# Morrison 1957).
+# Columns: model, Cv.
+model,Cv
+I,5.0474
+II,5.0867
+III,5.0773
+VI,5.0665
+measured,5.0465
 """
 
 # A. D. B. Woods, B. N. Brockhouse, R. A. Cowley and W. Cochran, Phys. Rev.
@@ -183,6 +252,9 @@ T,f
 225,0.017(1)
 """
 
+COWLEY = ( 'R. A. Cowley, W. Cochran, B. N. Brockhouse and A. D. B. Woods,'
+           ' Phys. Rev. 131 (1963) 1030' )
+
 def tables( p ):
     # The tables above, with their provenance.
     for fn, text, doi, origin in (
@@ -195,6 +267,14 @@ def tables( p ):
             ( 'woods1963_table2.csv', woods2, '10.1103/PhysRev.131.1025',
               'A. D. B. Woods, B. N. Brockhouse, R. A. Cowley and W.'
               ' Cochran, Phys. Rev. 131 (1963) 1025' ),
+            ( 'cowley1963_table1.csv', cowley1, '10.1103/PhysRev.131.1030',
+              COWLEY ),
+            ( 'cowley1963_table3.csv', cowley3, '10.1103/PhysRev.131.1030',
+              COWLEY ),
+            ( 'cowley1963_table4.csv', cowley4, '10.1103/PhysRev.131.1030',
+              COWLEY ),
+            ( 'cowley1963_table6.csv', cowley6, '10.1103/PhysRev.131.1030',
+              COWLEY ),
             ( 'kemerink1986_table4.csv', kemerink,
               '10.1088/0022-3719/19/25/009', 'G. J. Kemerink, N. Ravi and'
               ' H. de Waard, J. Phys. C 19 (1986) 4897' ) ):

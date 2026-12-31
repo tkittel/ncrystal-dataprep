@@ -31,8 +31,12 @@
 # 213). Writes the fitted parameters and residuals
 # (output/shellmodel_fit.json), and the VDOS per element and the msd of the
 # model (output/vdos_shellmodel.txt, output/shellmodel.json). Also the
-# helpers to name the modes of the model and of the DFT calculations at the
-# measured wave vectors, used by plots.py.
+# published models I to III of Elcombe (her Table 2) recalculated, against
+# her frequencies and her model elastic constants and eps_inf (Table 3),
+# written to output/shellmodel_fit.json (model IV has the extra parameters
+# alpha_s and beta_T of Cochran et al. for PbTe, which rocksalt does not
+# take). Also the helpers to name the modes of the model and of the DFT
+# calculations at the measured wave vectors, used by plots.py.
 
 import csv
 import functools
@@ -245,13 +249,49 @@ def fit():
                 'eps_inf' : eps_inf( p ), 'elastic' : model_elastic( p ),
                 'nfev' : int( r.nfev ), 'status' : int( r.status ) }
 
+def rows( name ):
+    with ( matutils.subdir( 'input' ) / name ).open() as fh:
+        return list( csv.DictReader( line for line in fh
+                                     if not line.startswith( '#' ) ) )
+
+def published():
+    # Elcombe's models I to III (Table 2) at the cell of the data file:
+    # deviations from the fitted frequencies of Table 1, elastic constants
+    # and eps_inf against those she gives for them (Table 3).
+    t = rows( 'elcombe1967_table2.csv' )
+    t3 = { r['constant'] : r for r in rows( 'elcombe1967_table3.csv' ) }
+    key = { 'A' : 'A12', 'B' : 'B12', 'A1' : 'A11', 'B1' : 'B11',
+            'A2' : 'A22', 'B2' : 'B22' }
+    pts = elcombe( fitted = True )
+    meas = np.array( [ p['frequency'] for p in pts ] )
+    err = np.array( [ p['err'] for p in pts ] )
+    out = {}
+    for m in ( 'I', 'II', 'III' ):
+        v = { r['parameter'] : float( r[m] ) for r in t }
+        p = model_of( [ v[key.get( n, n )] for n in names ] )
+        calc = at_points( model_modes( p ), pts )
+        dev = calc / meas - 1
+        out[m] = {
+            'rms_deviation' : float( np.sqrt( np.mean( dev**2 ) ) ),
+            'mean_deviation' : float( dev.mean() ),
+            'chi2_per_point_frequencies' : float(
+                np.mean( ( ( calc - meas ) / err )**2 ) ),
+            'elastic' : model_elastic( p ),
+            'elastic_printed' : { k : float( t3[k][f'model_{m}'] )
+                                  for k in ( 'C11', 'C12', 'C44' ) },
+            'eps_inf' : eps_inf( p ) if v['alpha1'] or v['alpha2'] else 1.0,
+            'eps_inf_printed' : float( t3['eps_inf'][f'model_{m}'] ) }
+        print( f'Elcombe model {m}:', out[m] )
+    return out
+
 def main():
     p, res = fit()
     print( 'fitted:', { k : round( p[k], 4 ) for k in names } )
     print( 'fit:', res )
     out = matutils.subdir( 'output', create = True )
     ( out / 'shellmodel_fit.json' ).write_text( json.dumps(
-        { 'model' : p, 'fit' : res }, indent = 1 ) + '\n' )
+        { 'model' : p, 'fit' : res, 'elcombe_models' : published() },
+        indent = 1 ) + '\n' )
     qs = rocksalt.symmetry_points( a )
     rocksalt.write( p, 'shellmodel', 'PbS from a shell model fitted to the'
                     ' phonon frequencies of Elcombe 1967 (296 K)',

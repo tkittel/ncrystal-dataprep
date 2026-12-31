@@ -10,7 +10,7 @@
   splitting, with excess weight below 5 meV. Their Debye temperature as
   T -> 0 is 126 K, against 163(1) K measured (Claytor and Marshall 1960),
   and their harmonic Cv is 1.5 to 2.1 times the Cv of Berg and Morrison
-  1957 from 3 to 10 K. Their msd at 295 K are 22% (Na, 2.9 sigma) and 41%
+  1957 from 3 to 10 K. Their msd at 295 K are 22% (Na, 2.3 sigma) and 41%
   (I, 4.9 sigma) above the X-ray values of Geeta Krishna et al. 1998, and
   the msd of I is on average 23% above the 129I Moessbauer values of
   Kemerink et al. 1986 from 30 to 225 K. With the curves proposed below, Bragg
@@ -21,8 +21,9 @@
   in its TA modes: C44 is 19% below the measured value and the TA mode at
   X 13% below the frequency of Woods et al. 1963, so its Cv is still 29%
   above the measured one at 3 to 10 K.
-- **Proposed, not applied**, an empirical correction (no lattice
-  dynamical model fitted to the measured dispersion is held): the
+- **Proposed, not applied**, an empirical correction (the shell model
+  below, the only lattice dynamical candidate, misses the heat capacity
+  at 10 K by 8%): the
   phonondb curves with the LO-TO splitting and their energies below 7 meV
   scaled up by 8.4%, tapering to no change at 10 meV, fitted to the Cv of
   Berg and Morrison from 3 to 30 K (`output/NaI_sg225_SodiumIodide.ncmat`,
@@ -33,8 +34,14 @@
   harmonic scaled curves lack the softening by thermal expansion, about 4%
   in phonon energy at 298 K by the entropy). Plus header fixes (title, melting
   point, dead phonondb address, OCLIMAX reference, DOIs, tool name, I at
-  1/2,1/2,1/2). Alternative: the phonondb curves unscaled
-  (`output/NaI_sg225_SodiumIodide_phonondb.ncmat`).
+  1/2,1/2,1/2). Alternatives: the phonondb curves unscaled
+  (`output/NaI_sg225_SodiumIodide_phonondb.ncmat`), and the shell model VI
+  of Cowley et al. 1963, fitted to the measured dispersion and
+  recalculated (`output/NaI_sg225_SodiumIodide_cowley.ncmat`): the
+  frequencies of Woods et al. within 1.9% rms, msd of I on average 1.7%
+  below Kemerink et al. (chi2 per point 2.9, scaled curves 10.6), msd at
+  295 K -0.7 and +1.4 sigma from Geeta Krishna et al., but Cv +2.6 to
+  +8.0% from Berg and Morrison from 3 to 20 K (limits of error 0.5 to 2%).
 - No measured total cross sections of NaI exist in EXFOR. The I and Na
   element data agree with the total cross sections of Koester et al. at
   1.26 and 5.19 eV within 1 sigma.
@@ -95,7 +102,8 @@ too soft for the measurements below.
   T -> 0 from Cp (2.4 to 8 K) and from the elastic constants, elastic
   constants at 4.2 K, in `input/claytor1960_text.csv`.
 - P. Geeta Krishna, K. G. Subhadra and D. B. Sirdeshmukh 1998: B of Na and
-  I at 295 K (abstract), in `input/krishna1998_text.csv`.
+  I at 295 K (Table 1, the abstract prints the esd of B(Na) as 0.20
+  instead of 0.25 Aa^2), in `input/krishna1998_text.csv`.
 - G. J. Kemerink, N. Ravi and H. de Waard 1986: recoilless fraction of
   129I in NaI from 4.2 to 225 K (Tables 3 and 4), in
   `input/kemerink1986_table4.csv`.
@@ -103,6 +111,13 @@ too soft for the measurements below.
   phonon frequencies of NaI at 100 K (Table I) and the optical modes and
   dielectric constants (Table II), in `input/woods1963_table1.csv` and
   `input/woods1963_table2.csv`.
+- R. A. Cowley, W. Cochran, B. N. Brockhouse and A. D. B. Woods 1963: the
+  parameters varied in each shell model (Table I), the shell models I to
+  IV and VI fitted to the dispersion of NaI at 100 K (Table III), the
+  measured and model VI elastic and dielectric constants and the cell
+  volume (Table IV) and the heat capacity of the models at 100 K (Table
+  VI), in `input/cowley1963_table*.csv`. Their dispersion curves and
+  frequency distribution are in figures only.
 - M. E. Manley et al. 2009 (also arXiv:0810.2823): LA mode at L from 300
   to 768 K (text), in `input/manley2009_text.csv`. Their phonon spectra
   are in figures only.
@@ -148,13 +163,14 @@ Measured phonon frequencies (Woods et al. 1963, inelastic neutron
 scattering at about 100 K, Table I, read from smoothed curves) against
 phonondb (THz, 1 THz = 4.136 meV):
 
-| | measured | phonondb | |
-| --- | --- | --- | --- |
-| Gamma TO, LO | 3.60(10), 5.17(10) | 3.580, 5.172 | -0.6%, 0.0% |
-| X TA, LA | 1.24(3), 1.87(4) | 1.078, 1.685 | -13.0%, -9.9% |
-| X TO, LO | 3.80(10), 3.91(10) | 3.692, 3.862 | -2.8%, -1.2% |
-| L TA, LA | 1.58(5), 2.31(5) | 1.554, 2.281 | -1.7%, -1.3% |
-| L TO, LO | 3.50(10), 5.17(10) | 3.453, 5.175 | -1.4%, +0.1% |
+| | measured | phonondb | | shell model VI | |
+| --- | --- | --- | --- | --- | --- |
+| Gamma TO, LO | 3.60(10), 5.17(10) | 3.580, 5.172 | -0.6%, 0.0% | 3.562, 5.114 | -1.1%, -1.1% |
+| X TA, LA | 1.24(3), 1.87(4) | 1.078, 1.685 | -13.0%, -9.9% | 1.231, 1.943 | -0.7%, +3.9% |
+| X TO, LO | 3.80(10), 3.91(10) | 3.692, 3.862 | -2.8%, -1.2% | 3.675, 3.890 | -3.3%, -0.5% |
+| L TA, LA | 1.58(5), 2.31(5) | 1.554, 2.281 | -1.7%, -1.3% | 1.542, 2.306 | -2.4%, -0.2% |
+| L TO, LO | 3.50(10), 5.17(10) | 3.453, 5.175 | -1.4%, +0.1% | 3.517, 5.139 | +0.5%, -0.6% |
+| rms, mean | | | 5.3%, -3.2% | | 1.9%, -0.5% |
 
 Manley et al. 2009 give the LA mode at L as 9.7(2) meV at 300 K
 (phonondb 9.43 meV, -2.7%). The elastic constants of the force constants
@@ -167,7 +183,10 @@ and in the optical branches, but the acoustic modes along [100] (TA and LA
 at X, governed by C44 and C11 - C12) are 10 to 13% too low. The LO/TO
 ratio at Gamma, 1.445, agrees with the measured 1.44(5) (Table II of
 Woods et al.), though the high-frequency dielectric constant of phonondb,
-3.498, is 19% above the value they list, 2.94(3):
+3.498, is 19% above the value they list, 2.94(3). The shell model VI of
+Cowley et al. (see Own calculation) gives C11, C12, C44 = 35.19, 7.93,
+7.64 GPa (-6.4%, -0.7%, -2.1% from Claytor and Marshall at 4.2 K, it was
+fitted to the constants of their Table IV, 35.3, 8.25, 7.67 GPa):
 
 ![Dispersion](results/plots/dispersion.svg)
 
@@ -184,19 +203,19 @@ phonondb) by about 4%, in line with the LA mode at X, 9.9% above phonondb.
 
 Measured displacements: Geeta Krishna et al. 1998 (X-ray powder, Cu Ka,
 295(3) K, corrected for thermal diffuse scattering, which raised B by
-about 2%) give B(Na) = 2.63(20) and B(I) = 1.81(15) Aa^2 (abstract),
-msd 0.0333(25) and 0.0229(19) Aa^2. Their Table 1 prints the esd of B(Na)
-as 0.25 Aa^2. Kemerink et al. 1986 measured the recoilless fraction of
+about 2%) give B(Na) = 2.63(25) and B(I) = 1.81(15) Aa^2 (Table 1, the
+abstract prints 2.63(20)), msd 0.0333(32) and 0.0229(19) Aa^2. Kemerink et al. 1986 measured the recoilless fraction of
 the 27.77 keV line of 129I in NaI from 4.2 to 225 K, f(4.2 K) =
 0.60(4), with the uncertainty relative to 4.2 K at other temperatures:
 msd = -ln(f)/k^2 with k = 14.073/Aa. At 295 K:
 
 | | Na | I |
 | --- | --- | --- |
-| Geeta Krishna et al. 1998 | 0.0333(25) | 0.0229(19) |
-| file | 0.04058 (+2.9 sigma) | 0.03224 (+4.9 sigma) |
-| phonondb | 0.03629 (+1.2 sigma) | 0.02787 (+2.6 sigma) |
+| Geeta Krishna et al. 1998 | 0.0333(32) | 0.0229(19) |
+| file | 0.04058 (+2.3 sigma) | 0.03224 (+4.9 sigma) |
+| phonondb | 0.03629 (+0.9 sigma) | 0.02787 (+2.6 sigma) |
 | scaled phonondb | 0.03362 (+0.1 sigma) | 0.02413 (+0.6 sigma) |
+| shell model VI | 0.03124 (-0.7 sigma) | 0.02550 (+1.4 sigma) |
 
 The uncertainties of Kemerink et al. away from 4.2 K are relative to the
 value at 4.2 K only. As their caption of Fig. 9 says, the total
@@ -207,9 +226,10 @@ below the one at 30 K (0.481(13)) and far below 4.2 K: kept as printed,
 but left out of the averages. The points scatter by more than their
 uncertainties (92 K and 105 K: msd 0.00833 and 0.01019 Aa^2). From 30 to
 225 K the msd of I is on average +22.8% from the measured one for the file
-(chi2 per point 79), +6.9% for phonondb (7.9) and -6.7% for the scaled
-curves (10.6). At 4.2 K (msd 0.00258(34) Aa^2) the file is 9.7% above,
-phonondb 4.5% above, the scaled curves 2.4% below:
+(chi2 per point 79), +6.9% for phonondb (7.9), -6.7% for the scaled
+curves (10.6) and -1.7% for the shell model VI (2.9). At 4.2 K (msd
+0.00258(34) Aa^2) the file is 9.7% above, phonondb 4.5% above, the
+scaled curves 2.4% below, the shell model 1.2% above:
 
 ![msd](results/plots/msd.svg)
 
@@ -221,10 +241,15 @@ percent, as the Moessbauer values do. The X-ray values at 295 K are
 nevertheless at or below those of the scaled curves (they and the
 Moessbauer values extrapolated to 295 K differ by about 2 sigma). So the
 msd do not separate phonondb from the scaled curves, the heat capacity
-below 30 K does, by far. The curves of the file are kept. Proposed, not
-applied: the scaled phonondb curves (`output/NaI_sg225_SodiumIodide.ncmat`),
-an empirical correction. A shell model fitted to the measured dispersion
-(Cowley et al. 1963, requested) would be the better basis.
+below 30 K does, by far. The shell model VI of Cowley et al. 1963 is the
+only candidate from a lattice dynamical model fitted to the measured
+dispersion. It is closest to the Moessbauer values and to the dispersion,
+but its Cv is 4.5% and 8.0% above the measured one at 5 and 10 K (limits
+of error 2% and 0.5%), where the scaled curves are fitted. So no single
+candidate agrees with all the measurements, and the scaled curves stay
+the proposal. The curves of the file are kept. Proposed, not applied: the
+scaled phonondb curves (`output/NaI_sg225_SodiumIodide.ncmat`), an
+empirical correction, with the shell model as the alternative.
 
 ## Validation
 
@@ -239,12 +264,20 @@ Debye temperatures, and Cv/Cv(measured) - 1:
 | file | +112% | +94% | +54% | +16% | +8.1% | +1.2% | +0.2% |
 | phonondb | +28% | +30% | +29% | +11% | +5.8% | +0.9% | +0.2% |
 | scaled phonondb | +0.9% | +0.5% | +0.6% | -0.9% | +0.4% | +0.5% | +0.1% |
+| shell model VI | +2.6% | +4.5% | +8.0% | +3.8% | +2.2% | +0.3% | +0.1% |
+
+The Cv of the shell model gives a Debye temperature of 161.9 K at 2 K
+(scaled curves 161.1 K, phonondb 148.8 K, file 125.7 K, measured 163(1)
+K as T -> 0). At 100 K Cowley et al. give 5.0665 cal/(g atom K) for their
+model VI against 5.0465 measured (+0.4%, Table VI), the recalculated
+model +0.3% (Cv of Berg and Morrison).
 
 Against NIST-JANAF (Cp and S per mol of atoms): Cv is 0.7 to 1.4% below
 Cp at 100 K for all three, 6.2 to 6.3% at 298.15 K (thermal expansion).
 The entropy implies phonon energies higher than those of the curves by
 5.1%, 3.5% and 1.5% at 100, 200 and 298.15 K (file), 3.1%, 1.4% and -0.7%
-(phonondb) and -0.2%, -1.9% and -4.0% (scaled phonondb). At 298.15 K the
+(phonondb), -0.2%, -1.9% and -4.0% (scaled phonondb) and +0.6%, -1.2%
+and -3.3% (shell model VI). At 298.15 K the
 harmonic entropy of the file exceeds the measured one, which includes the
 softening by thermal expansion: the file is too soft. The scaled curves
 fit the entropy at 100 K within 0.2% and fall below it at higher
@@ -253,15 +286,16 @@ Morrison):
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
-No measured total cross sections of NaI (see Sources). The three files at
+No measured total cross sections of NaI (see Sources). The files at
 293.15 and 77 K: the total cross sections of the polycrystal differ by at
 most 0.5%, without Bragg scattering the scaled phonondb curves are up to
 3.7% (293.15 K, near 1.5 Aa) and 4.6% (77 K, near 0.85 Aa) below the
-file, the phonondb curves 1.9% and 2.4%. The
+file, the phonondb curves 1.9% and 2.4%, the shell model 3.5% and 4.3%.
+The
 Bragg intensities (F^2 with the Debye-Waller factors) of the scaled
 phonondb curves are 33 to 80% above those of the file at d = 0.79 to 1.02
 Aa at 293.15 K (8 to 18% at 77 K), those of the phonondb curves 18 to 32%
-(4 to 8%):
+(4 to 8%), those of the shell model 12 to 63% (2 to 14%):
 
 ![Cross sections](results/plots/xs.svg)
 
@@ -281,9 +315,34 @@ NIST-JANAF up to 900 K, of the msd of Na (Geeta Krishna et al.) and of I
 of Claytor and Marshall, against the branches of phonondb), and of the
 phonon spectra, and the summary of `results/summary.md`. These files are
 written for the proposed `output/NaI_sg225_SodiumIodide.ncmat` (the scaled
-phonondb curves) as the data file, with the unscaled phonondb curves as an
-extra data file. The curves of NCrystal 4.4.6 appear only in the plots of
+phonondb curves) as the data file, with the unscaled phonondb curves and
+the shell model VI as extra data files (the branches of the shell model
+on request in the dispersion plot). The curves of NCrystal 4.4.6 appear only in the plots of
 this README.
+
+## Own calculation
+
+`scripts/shellmodel.py` recalculates the shell models IV and VI of
+Cowley et al. 1963 (Table III, NaI at 100 K) with `ncdataprep.rocksalt`.
+Their notation: A and B'' are the nearest neighbour short-range forces
+(B'' non-central), A' and B' the second neighbour forces between the
+negative ions only (text p. 1031), in units of e^2/2v with v = 2 r0^3 =
+66.0e-24 cm^3 (Table IV), so a = (4v)^(1/3) = 6.4151 Aa. The tangential
+constant B follows from the equilibrium of the lattice, B + 2B' =
+-(2/3) alpha_M Z^2, and the equations of motion take B + B''. The
+polarisabilities are converted from 1e-24 cm^3 to units of v. Model IV
+ties d1 = alpha1 d2/alpha2. Models I to III (and V, not given for NaI)
+fix d1 = 0 with a polarisable Na, short-range forces acting on its core,
+which `rocksalt` does not take, so they are not recalculated. Checks:
+model VI gives C11, C12, C44 = 35.19, 7.93, 7.64 GPa against the printed
+35.3, 7.97, 7.67 GPa of the model (Table IV), model IV 35.29, 8.24, 7.67
+against the measured 35.3, 8.25, 7.67 GPa it was fitted to, and both give
+the frequencies of Woods et al. within 4%. The VDOS per element of model
+VI is sampled on a Gamma-centred 100^3 mesh reduced by the cubic symmetry
+(Gaussian broadening 0.1 meV), with the E^2 law below 1 meV in
+`output/NaI_sg225_SodiumIodide_cowley.ncmat` (model IV on a 48^3 mesh,
+`output/vdos_cowleyIV.txt`, not judged further). The script takes about
+40 s.
 
 ## Open issues
 
@@ -292,10 +351,10 @@ this README.
   default (keep) was taken (see `open.json`). If one is taken, the
   validation page is to be written for it as the data file.
 - The scaled curves are an empirical correction, one parameter fitted to
-  the heat capacity, not a lattice dynamical model. The shell models
-  fitted by Cowley et al. 1963 (Phys. Rev. 131, 1030) to the dispersion of
-  Woods et al. would give a better candidate: requested in `open.json`
-  (closed access, not read).
+  the heat capacity, not a lattice dynamical model. The shell model VI of
+  Cowley et al. 1963 is the lattice dynamical alternative (closer to the
+  Moessbauer msd and the dispersion, 8% above the heat capacity at 10 K):
+  see `open.json`.
 - The point at 12 K of Kemerink et al. (f below the one at 30 K) looks
   like a misprint or an outlier: kept as printed, flagged.
 - All candidates are harmonic. The temperature dependence of the msd of I
@@ -311,6 +370,8 @@ this README.
   https://doi.org/10.1103/PhysRev.120.332
 - A. D. B. Woods, B. N. Brockhouse, R. A. Cowley and W. Cochran, Phys.
   Rev. 131, 1025 (1963), https://doi.org/10.1103/PhysRev.131.1025
+- R. A. Cowley, W. Cochran, B. N. Brockhouse and A. D. B. Woods, Phys.
+  Rev. 131, 1030 (1963), https://doi.org/10.1103/PhysRev.131.1030
 - G. J. Kemerink, N. Ravi and H. de Waard, J. Phys. C 19, 4897 (1986),
   https://doi.org/10.1088/0022-3719/19/25/009
 - P. Geeta Krishna, K. G. Subhadra and D. B. Sirdeshmukh, Acta Cryst. A54,

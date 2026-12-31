@@ -8,9 +8,8 @@ Morrison (1957) from 3 to 30K.
 
 In phonondb the acoustic modes at X are 10 to 13% below those measured
 by Woods et al. (1963), and its heat capacity is 28 to 30% too high from
-3 to 10K. The scaled curves give it within 1% from 3 to 270K. At 295K
-their mean squared displacements are within 0.6 times the uncertainty of
-the X-ray values of Geeta Krishna et al. (1998) (phonondb 1.2 and 2.6),
-those of I 7% below the Moessbauer values of Kemerink et al. (1986) from
-30 to 225K (phonondb 7% above), as harmonic curves lack thermal
-expansion. EXFOR has no total cross sections of NaI.
+3 to 10K. The scaled curves give it within 1% from 3 to 270K, the shell
+model of Cowley et al. (1963) within 8%. At 295K their displacements are
+within 0.6 times the uncertainty of the X-ray values of Geeta Krishna et
+al. (1998), those of I 7% below the Moessbauer values of Kemerink et al.
+(1986) from 30 to 225K (shell model 2% below).

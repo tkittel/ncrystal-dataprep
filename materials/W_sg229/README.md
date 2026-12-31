@@ -93,6 +93,10 @@ fixed in `results/W_sg229.ncmat`.
   Chen 1964, a without and b with the elastic constants of Featherston and
   Neighbours 1963. Their other frequencies (Table 1) were deposited with
   the Depository of Unpublished Data (CISTI), not printed.
+- F. H. Featherston and J. R. Neighbours, "Elastic constants of tantalum,
+  tungsten, and molybdenum", Phys. Rev. 130 (1963) 1324,
+  https://doi.org/10.1103/PhysRev.130.1324: elastic constants of W from 0
+  to 300 K by ultrasound (Table III, `input/featherston1963_table3.csv`).
 - G. K. White and S. J. Collocott, J. Phys. Chem. Ref. Data 13 (1984)
   1251, https://doi.org/10.1063/1.555728 (free reprint at
   https://srd.nist.gov/jpcrdreprint/1.555728.pdf): recommended Cp of W
@@ -191,7 +195,24 @@ The other fits of Table 2: fit Ba (msd 0.00200, S(298K) +0.1%, Cv at 10K
 without the elastic constants (A, Ba, Ca) have too little heat capacity
 below 20K: their sound velocities are too high, Debye temperatures at 0K
 of 401 to 414K against 383K from the T^3 term of Triplett et al. Those
-with them (Bb, Cb) give 390 and 391K.
+with them (Bb, Cb) give 390 and 391K. The elastic constants of
+Featherston and Neighbours 1963 (Table III,
+`input/featherston1963_table3.csv`) give 384.6K at 0K (their Table VII:
+384.3K), in line with Triplett et al. (elastic constants in GPa, Debye
+temperature at 0K from the sound velocities in all directions):
+
+| | c11 | c12 | c44 | c' | Debye limit [K] |
+| --- | --- | --- | --- | --- | --- |
+| Featherston and Neighbours, 0K | 532.5 | 205.0 | 163.1 | 163.8 | 384.6 |
+| Featherston and Neighbours, 300K | 523.3 | 204.5 | 160.7 | 159.4 | 380.8 |
+| fit C b (proposed) | 522.0 | 195.9 | 174.4 | 163.0 | 391.3 |
+| fit B b | 522.6 | 195.3 | 172.5 | 163.7 | 390.4 |
+| fit A (Chen and Brockhouse) | 525.2 | 168.1 | 198.4 | 178.5 | 412.4 |
+| mp-91 | 345.2 | 47.8 | 253.6 | 148.7 | 415.8 |
+
+Fit C b, fitted with the constants of Featherston and Neighbours, has c44
+8.5% above their value at 300K (sound velocity 4%), so its Debye
+temperature at 0K is 1.7% above theirs.
 
 ![VDOS](results/plots/vdos.svg)
 

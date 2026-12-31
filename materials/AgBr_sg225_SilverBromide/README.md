@@ -101,14 +101,15 @@ grid has a Debye temperature of 103.8K (phonondb 129.8K).
 ## Sources
 
 Read in full (held, cited by DOI): Dorner, von der Osten and Buhrer 1976
-(dispersion at 85 K, Table 1), Buhrer 1975 (dispersion at 80 and 295 K,
-Tables 1, 2a, 2b and 3), Eastman and Milner 1933 (Cp 24 to 289K,
-Table III, and S(298)), Barber, Buchanan and Cain 1985 (elastic constants
-77 to 300K, Table 1), Srinivas and Sirdeshmukh 1984 (mean B, Tables 1 and
-2), Hull and Keen 1999 (Table II), Keen, Hayes and McGreevy 1990, Roulet
-et al. 1976. Open: the NBS tables (Wagman et al. 1982, p. 2-160), NBS
-Circular 539 vol. IV. From existing transcriptions: Lowndes and Martin
-1969 (TO and eps at 2 and 290K) and Butt et al. 1993 (Table 1).
+(dispersion at 85 K, Table 1, shell models, Table 2), Buhrer 1975
+(dispersion at 80 and 295 K, Tables 1, 2a, 2b and 3), Eastman and Milner
+1933 (Cp 24 to 289K, Table III, and S(298)), Barber, Buchanan and Cain
+1985 (elastic constants 77 to 300K, Table 1), Srinivas and Sirdeshmukh
+1984 (mean B, Tables 1 and 2), Hull and Keen 1999 (Table II), Keen, Hayes
+and McGreevy 1990, Roulet et al. 1976. Open: the NBS tables (Wagman et al.
+1982, p. 2-160), NBS Circular 539 vol. IV. From existing transcriptions:
+Lowndes and Martin 1969 (TO and eps at 2 and 290K) and Butt et al. 1993
+(Table 1).
 
 All tables were transcribed independently and checked against the
 page images where the transcriber flagged values (`input/*.csv`, with
@@ -387,7 +388,15 @@ the published branches by polarisation. The fit gives:
 with chi^2 per point 5.2, rms deviation 5.3% (largest +16.3%, TA at L),
 eps_inf 4.61. Adding Ag-Ag forces (A1, B1) gives rms 5.2%: not worth two
 more parameters. The model of Dorner et al. needs quadrupolar terms on
-Ag+ for the remaining misfit. The VDOS per element and the msd come from a
+Ag+ for the remaining misfit: their Table 2 (`input/dorner1976_table2.csv`)
+gives for model I (both ions polarisable, SE 0.06 THz) A, B, A2, B2, Z =
+11.697, -1.737, 2.364, -0.195, 0.880, alpha 1.996 and 5.027 Aa^3 (0.042
+and 0.107 v at their a = 5.735 Aa), d -0.04 and 0.106, with a quadrupolar
+deformation constant S(Gamma12+) = 1.054 and a rigid rotation constant
+S(Gamma15+) = 0.229 e^2/2v on Ag+. Those terms are not in
+`ncdataprep.rocksalt`, so their models are not recalculated. The own fit
+has a larger Z (1.046), stiffer Br-Br forces (A2 3.101, B2 -0.806) and
+larger short range polarisabilities (d -0.154 and 0.263) in their place. The VDOS per element and the msd come from a
 36^3 shifted mesh with a Gaussian broadening of 0.3 meV
 (`output/vdos_shellmodel.txt`, `output/shellmodel.json`), and
 `scripts/produce.py` writes the proposed file from them. As a check of

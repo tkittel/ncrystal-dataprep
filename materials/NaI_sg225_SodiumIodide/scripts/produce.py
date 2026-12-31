@@ -30,8 +30,10 @@
 # VDOS curves of phonondb mp-23268 (with the LO-TO splitting from its Born
 # charges), and NaI_sg225_SodiumIodide_scaled.ncmat with the same curves,
 # their energies below 4meV scaled up to fit the measured heat capacity
-# below 20K (scripts/phonons.py), and the proposed data file
-# NaI_sg225_SodiumIodide.ncmat (the second, see README.md).
+# below 20K (scripts/phonons.py), NaI_sg225_SodiumIodide_cowley.ncmat with
+# the VDOS curves of the shell model VI of Cowley et al. 1963
+# (scripts/shellmodel.py), and the proposed data file
+# NaI_sg225_SodiumIodide.ncmat (the scaled curves, see README.md).
 
 import json
 import lzma
@@ -43,6 +45,7 @@ from ncdataprep import matutils, phonons
 fn = 'NaI_sg225_SodiumIodide.ncmat'
 fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 fn_scaled = fn.replace( '.ncmat', '_scaled.ncmat' )
+fn_cowley = fn.replace( '.ncmat', '_cowley.ncmat' )
 a = 6.4728
 phonondb_url = ( 'https://mdr.nims.go.jp/datasets/b7d4b9cc-2889-44ae-9d62-'
                  'bb87943802b4' )
@@ -102,6 +105,25 @@ from 3 to 30K [4]: an empirical correction, not a model of the phonon
 dispersion.
 """
 
+vdos_cowley = """\
+The VDOS curves were calculated from the shell model VI of Cowley et al.
+[3] (parameters of their Table III), fitted to the phonon dispersion of NaI
+measured by inelastic neutron scattering at 100K [4] and to the elastic and
+high frequency dielectric constants, at the cell of their Table IV
+(a={a_model:.4f}Aa), on a {mesh}x{mesh}x{mesh} mesh of the Brillouin zone,
+with the E^2 law of sound waves below {emin:.1f}meV.
+"""
+
+refs_cowley = """\
+ [3]: R. A. Cowley, W. Cochran, B. N. Brockhouse and A. D. B. Woods,
+      "Lattice dynamics of alkali halide crystals. III. Theoretical", Phys.
+      Rev. 131 (1963) 1030, https://doi.org/10.1103/PhysRev.131.1030
+ [4]: A. D. B. Woods, B. N. Brockhouse, R. A. Cowley and W. Cochran,
+      "Lattice dynamics of alkali halide crystals. II. Experimental studies
+      of KBr and NaI", Phys. Rev. 131 (1963) 1025,
+      https://doi.org/10.1103/PhysRev.131.1025
+"""
+
 refs_scaled = """\
  [3]: R. N. Claytor and B. J. Marshall, "Specific heat and elastic
       constants of sodium iodide at low temperatures", Phys. Rev. 120
@@ -124,9 +146,10 @@ def scaling():
     return json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
                        .read_text() )['scaled']
 
-def curves():
-    # VDOS curves of phonondb (element -> (egrid, density)), from emin.
-    f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
+def curves( key = 'phonondb' ):
+    # VDOS curves of output/vdos_<key>.txt (element -> (egrid, density)),
+    # from emin.
+    f = matutils.subdir( 'output' ) / f'vdos_{key}.txt'
     keys = f.read_text().splitlines()[2].split()[3:]
     return { el : phonons.ncmat_vdos( f, keys.index( el ) + 1, emin = emin )
              for el in ( 'Na', 'I' ) }
@@ -139,6 +162,13 @@ def scaled_curves():
 def composer( vdos, refs, cv ):
     comp = NC.NCMATComposer()
     text = header.format( vdos = vdos, url = phonondb_url, refs = refs )
+    if 'Cowley' in vdos:
+        # The phonondb references are not cited by the shell model.
+        text = text.replace( text[text.index( ' [1]:' ):text.index(
+            ' [3]:' )], '' ).replace( ' [3]:', ' [1]:' ).replace(
+                ' [4]:', ' [2]:' ).replace( 'Cowley et al.\n[3]', 'Cowley'
+                                            ' et al.\n[1]' ).replace(
+                    'at 100K [4]', 'at 100K [2]' )
     comp.add_comments( [ '<<disableautotitle>>', '',
                          *text.strip( '\n' ).split( '\n' ) ] )
     comp.set_cellsg( a = a, b = a, c = a, alpha = 90, beta = 90, gamma = 90,
@@ -164,6 +194,12 @@ def main():
                      scaled_curves() )
     for f in ( fn, fn_scaled ):
         matutils.write_ncmat( comp, f, where = 'output' )
+    sm = json.loads( ( matutils.subdir( 'output' ) / 'shellmodel.json' )
+                     .read_text() )['models']['VI']
+    matutils.write_ncmat( composer( vdos_cowley.format(
+        a_model = sm['parameters']['a'], mesh = sm['mesh'],
+        emin = 1e3 * emin ), refs_cowley, curves( 'cowleyVI' ) ), fn_cowley,
+                          where = 'output' )
 
 if __name__ == '__main__':
     main()

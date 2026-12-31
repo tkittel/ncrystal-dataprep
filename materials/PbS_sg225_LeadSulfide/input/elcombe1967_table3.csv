@@ -1,0 +1,10 @@
+# Elcombe, Proc. R. Soc. Lond. A 300 (1967) 210, Table 3 (p. 214): elastic
+# constants (1e11 dyn/cm^2) and eps_inf of PbS, measured (elastic constants:
+# averages of Huntington 1958 and Chudinov 1963 with their errors, eps_inf:
+# 17.2(0.34) of Schoolar and Zemel 1964, while the fits used 17.3(6), text
+# of p. 213) and those of her models I to IV.
+constant,experiment,experiment_err,model_I,model_II,model_III,model_IV
+C11,12.4,0.6,6.97,10.27,10.85,11.39
+C12,3.3,0.3,2.72,3.70,2.84,2.89
+C44,2.3,0.2,1.51,1.89,2.25,2.72
+eps_inf,17.2,0.34,1.00,10.22,13.79,17.03

@@ -1,0 +1,13 @@
+# Cowley, Cochran, Brockhouse and Woods, Phys. Rev. 131 (1963) 1030, Table IV
+# (p. 1034), NaI columns: measured (from the literature, their refs. 8 to 10
+# and 14) and model VI dielectric and elastic constants, polarizabilities,
+# and the volume of the primitive cell v = 2 r0^3.
+# Columns: quantity, measured, model VI.
+quantity,measured,model_VI
+C11_1e12_dyn_per_cm2,0.353,0.353
+C12_1e12_dyn_per_cm2,0.0825,0.0797
+C44_1e12_dyn_per_cm2,0.0767,0.0767
+eps_inf,2.91,2.85
+alpha1_1e-24_cm3,0.28,1.98
+alpha2_1e-24_cm3,6.41,4.34
+v_1e-24_cm3,66.0,

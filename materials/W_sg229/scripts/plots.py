@@ -462,6 +462,29 @@ def theta0( energies, a ):
     ed3 = 18 * np.pi**2 / ( a**3 / 2 * ( hv**-3.0 ).sum( axis = 1 ).mean() )
     return ed3**( 1 / 3 ) * 1e-3 / compare.KB
 
+def featherston( t ):
+    # c11, c12, c44 (GPa) of Table III of Featherston and Neighbours at t (K).
+    r = next( r for r in table( 'featherston1963_table3.csv' )
+              if float( r['T_K'] ) == t )
+    return tuple( 100 * float( r[k] ) for k in ( 'C11', 'C12',
+                                                 'rhoV2sq_C44' ) )
+
+def christoffel( c11, c12, c44 ):
+    # Energies (meV) of the sound waves of elastic constants (GPa) at
+    # cartesian q (2pi/a, small), with the density of the data file, for
+    # theta0.
+    rho = 2 * mass * bvk.AMU / ( produce.a * 1e-10 )**3
+    def f( q ):
+        k = np.linalg.norm( q, axis = 1 )
+        d = q / k[:, None]
+        G = np.einsum( 'ni,nj->nij', d, d ) * ( c12 + c44 )
+        for i in range( 3 ):
+            G[:, i, i] = ( c11 - c44 ) * d[:, i]**2 + c44
+        v = np.sqrt( np.linalg.eigvalsh( G ) * 1e9 / rho )
+        kk = 2 * np.pi * k / ( produce.a * 1e-10 )
+        return bvk.HBAR * v * kk[:, None] / bvk.MEV
+    return f
+
 def elastic_constants():
     # Printed: elastic constants and Debye temperatures at 0K of the models,
     # and the Debye temperature at 0K of the heat capacity (T^3 term of the
@@ -485,6 +508,12 @@ def elastic_constants():
     print( f'mp-91 (a={amp:.4f}): c11 {c11:.1f} c44 {c44:.1f} c\' {cp:.1f}'
            f' GPa, c12 {c11 - 2 * cp:.1f} GPa, Debye temperature at 0K'
            f' {theta0( emp, amp ):.1f}K' )
+    for t in ( 0, 300 ):
+        c11, c12, c44 = featherston( t )
+        print( f'Featherston and Neighbours at {t}K: c11 {c11:.1f} c44'
+               f' {c44:.1f} c\' {( c11 - c12 ) / 2:.1f} GPa, c12 {c12:.1f}'
+               ' GPa, Debye temperature at 0K of these'
+               f' {theta0( christoffel( c11, c12, c44 ), produce.a ):.1f}K' )
     print( 'Triplett et al.: Debye temperature at 0K'
            f' {( 12 * np.pi**4 * compare.R / 5 / 0.0346e-3 )**( 1 / 3 ):.1f}K' )
 

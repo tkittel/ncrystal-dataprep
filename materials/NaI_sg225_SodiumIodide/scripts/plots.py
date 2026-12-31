@@ -23,16 +23,16 @@
 
 
 
-# Plots for the README: Bragg cross sections of the structures compared,
-# VDOS curves (of the file, of phonondb and of phonondb with its lowest
-# energies scaled), msd against measured displacements (Krishna et al. 1998,
-# Kemerink et al. 1986), heat capacity and Debye temperatures against Berg
-# and Morrison 1957, heat capacity and entropy against NIST-JANAF, and total
-# cross sections of the three files. Also phonon frequencies against those
-# measured by Woods et al. 1963, Bragg intensities, the cross sections of
-# I and Na against EXFOR, and the files for ncrystal-datalib: validation
-# plots, the measured data, the branches of phonondb, and the two
-# candidates.
+# Plots for the README: Bragg cross sections of the structures compared, VDOS
+# curves (of the file, of phonondb, of phonondb with its lowest energies
+# scaled and of the shell model VI of Cowley et al. 1963), msd against
+# measured displacements (Krishna et al. 1998, Kemerink et al. 1986), heat
+# capacity and Debye temperatures against Berg and Morrison 1957, heat
+# capacity and entropy against NIST-JANAF, and total cross sections of the
+# files. Also phonon frequencies against those measured by Woods et al. 1963,
+# Bragg intensities, the cross sections of I and Na against EXFOR, and the
+# files for ncrystal-datalib: validation plots, the measured data, the
+# branches of phonondb and of the shell model, and the candidates.
 
 import csv
 import functools
@@ -40,6 +40,7 @@ import json
 
 import NCrystal as NC
 import numpy as np
+import produce
 from produce import cell_phonondb, fn, fn_phonondb, fn_scaled, phonondb_url
 from scipy.optimize import linear_sum_assignment
 
@@ -133,7 +134,8 @@ def files():
     return ( ( f'NCrystal {matutils.release_version()}',
                matutils.subdir( 'results' ) / fn ),
              ( 'phonondb', out / fn_phonondb ),
-             ( 'phonondb, scaled', out / fn_scaled ) )
+             ( 'phonondb, scaled', out / fn_scaled ),
+             ( 'shell model VI', out / produce.fn_cowley ) )
 
 def scaling():
     return json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
@@ -150,7 +152,14 @@ def vdos_files():
     return ( ( compare.old( 'phonondb 2018, OCLIMAX (Ramic)' ), f[0][1] ),
              ( compare.candidate( 'phonondb mp-23268 (PBEsol, with LO-TO)' ),
                f[1][1] ),
-             ( compare.proposed( scaled_desc() ), f[2][1] ) )
+             ( compare.proposed( scaled_desc() ), f[2][1] ),
+             ( compare.candidate( 'shell model VI, Cowley et al. 1963' ),
+               f[3][1] ) )
+
+def shell():
+    # The shell model VI of Cowley et al. 1963 (output/shellmodel.json).
+    return json.loads( ( matutils.subdir( 'output' ) / 'shellmodel.json' )
+                       .read_text() )['models']['VI']
 
 def msd_at( f, t ):
     info = NC.createInfo( f'{f};temp={t}K' )
@@ -271,7 +280,8 @@ def plot_thermo():
 
 def plot_xs():
     review.plot_xs( [ ( lbl, f, ls ) for ( lbl, f ), ls in zip(
-        files(), ( '-', '--', ':' ), strict = True ) ], ( 293.15, 77 ) )
+        files(), ( '-', '--', ':', '-.' ), strict = True ) ],
+                    ( 293.15, 77 ) )
 
 def xs_differences():
     # Largest relative differences of the total cross sections (0.3 to
@@ -388,6 +398,12 @@ def deviations():
     return [ ( k, br, f, e, calc[k][br], calc[k][br] / f - 1 )
              for k, v in woods().items() for br, ( f, e ) in v.items() ]
 
+def deviations_shell():
+    # As deviations(), for the shell model VI of Cowley et al. 1963.
+    calc = shell()['points']
+    return [ ( k, br, f, e, calc[k][br], calc[k][br] / f - 1 )
+             for k, v in woods().items() for br, ( f, e ) in v.items() ]
+
 def frequencies():
     for k, br, f, e, c, d in deviations():
         print( f'{br} at {k}: Woods et al. 1963 {f:.2f}({1e2 * e:.0f}) THz'
@@ -407,6 +423,24 @@ def frequencies():
     c = at_points()['L']['LA'] * THZ_MEV
     print( f'LA at L: Manley et al. 2009 {E[0]} meV at {T[0]:g}K, phonondb'
            f' {c:.2f} meV ({c / E[0] - 1:+.1%})' )
+    d = np.array( [ x[5] for x in deviations() ] )
+    ds = np.array( [ x[5] for x in deviations_shell() ] )
+    print( 'Against Woods et al. 1963 (10 modes): phonondb rms'
+           f' {np.sqrt( np.mean( d**2 ) ):.1%}, mean {d.mean():+.1%}; shell'
+           f' model VI rms {np.sqrt( np.mean( ds**2 ) ):.1%}, mean'
+           f' {ds.mean():+.1%}: ' + ', '.join(
+               f'{br} at {k} {c:.3f} ({x:+.1%})'
+               for k, br, _, _, c, x in deviations_shell() ) )
+    sm = shell()
+    c = claytor()
+    print( 'Elastic constants (GPa) of the shell model VI: ' + ', '.join(
+        f'{k} {x:.2f} ({x / ( 10 * c[k][0] ) - 1:+.1%} from Claytor and'
+        ' Marshall 1960)' for k, x in zip( ( 'C11', 'C12', 'C44' ),
+                                          sm['elastic_GPa'], strict = True ) )
+           + '; sound velocities ' + ', '.join(
+               f'{d} {b} {v:.3f}' for d, b, v in sm['sound'] ) + ' km/s' )
+    for dn, br, v in sound_velocities():
+        print( f'Claytor and Marshall 1960, sound {dn} {br}: {v:.0f} m/s' )
 
 def sound_velocities():
     # Sound velocities (m/s) of the elastic constants of Claytor and Marshall
@@ -422,7 +456,8 @@ def sound_velocities():
              ( 'Gamma-L', 'TA', np.sqrt( ( c11 - c12 + c44 ) / ( 3 * rho ) ) ) )
 
 def plot_dispersion():
-    # Branches of phonondb along Gamma-X and Gamma-L against the frequencies
+    # Branches of phonondb and of the shell model VI of Cowley et al. 1963
+    # along Gamma-X and Gamma-L against the frequencies
     # of Woods et al. 1963 (about 100K), the LA mode at L of Manley et al.
     # 2009 (300K), and the sound velocities of the elastic constants of
     # Claytor and Marshall 1960 (4.2K) as lines from Gamma.
@@ -439,6 +474,12 @@ def plot_dispersion():
         for i, br in enumerate( d['branches'] ):
             ax.plot( d['xi'], THZ_MEV * np.asarray( br ), 'C0-', lw = 1,
                      label = compare.candidate( 'phonondb mp-23268' )
+                     if i == 0 else None )
+        d = shell()['bands'][dn]
+        for i, br in enumerate( d['branches'] ):
+            ax.plot( d['xi'], THZ_MEV * np.asarray( br ), 'C2--', lw = 1,
+                     label = compare.candidate(
+                         'shell model VI, Cowley et al. 1963 (100 K)' )
                      if i == 0 else None )
         for k, ( pdn, xi ) in points.items():
             if pdn not in ( dn, 'Gamma' ) or k not in w:
@@ -568,10 +609,10 @@ def validation( b ):
     # (output/NaI_sg225_SodiumIodide.ncmat) as the data file of the
     # material, with the unscaled phonondb curves as an extra data file.
     Tb, T, th = thermo_numbers()
-    _, lp, ls = [ lbl for lbl, _ in files() ]
-    labels = [ ls, lp ]
+    _, lp, ls, lc = [ lbl for lbl, _ in files() ]
+    labels = [ ls, lp, lc ]
     fs = dict( files() )
-    names = { ls : fn, lp : 'phonondb' }
+    names = { ls : fn, lp : 'phonondb', lc : 'the shell model' }
     ib = { t : Tb.index( t ) for t in ( 3, 5, 10, 20, 100, 270 ) }
     ij = { t : T.index( t ) for t in ( 100, 200, 298.15, 500, 900 ) }
     s = scaling()
@@ -608,10 +649,12 @@ def validation( b ):
         ' 270 K (thermal expansion, Cp - Cv of the publication). '
         + scaled_txt + ' Against their Cv (Cp minus Cp - Cv) at 3, 10, 20,'
         f' 100 and 270 K, the harmonic Cv of {fn} is {bt( ls )}, that of the'
-        f' unscaled phonondb curves {bt( lp )}. Claytor and Marshall 1960'
-        f' give a Debye temperature for T -> 0 of {th0:.0f}({eth0:.0f}) K'
-        f' from Cp from 2.4 to 8 K, the Cv of {fn} gives {d2[ls]:.0f} K at'
-        f' 2 K, phonondb {d2[lp]:.0f} K.' )
+        f' unscaled phonondb curves {bt( lp )}, that of the shell model VI'
+        ' of Cowley et al. 1963 (fitted to the dispersion, not to the heat'
+        f' capacity) {bt( lc )}. Claytor and Marshall 1960 give a Debye'
+        f' temperature for T -> 0 of {th0:.0f}({eth0:.0f}) K from Cp from'
+        f' 2.4 to 8 K, the Cv of {fn} gives {d2[ls]:.0f} K at 2 K, phonondb'
+        f' {d2[lp]:.0f} K, the shell model {d2[lc]:.0f} K.' )
     def st( lbl ):
         return signed( th[lbl]['s'][ij[t]] for t in ( 100, 298.15, 900 ) )
     s_comment = (
@@ -646,7 +689,8 @@ def validation( b ):
                 ' more than their uncertainties. From 30 to'
                 f' {Tk[-1]:g} K the msd of I of {fn} is on average'
                 f' {ks[ls]["mean"]:+.1%} from the measured one, that of'
-                f' phonondb {ks[lp]["mean"]:+.1%}. The curves are harmonic and'
+                f' phonondb {ks[lp]["mean"]:+.1%}, that of the shell model'
+                f' {ks[lc]["mean"]:+.1%}. The curves are harmonic and'
                 ' lack the softening by thermal expansion. At 4.2 K (f ='
                 ' 0.60(4), msd uncertainty 13%) the msd of I of '
                 + ', that of '.join( kt( lbl ) for lbl in labels ) + '.' )
@@ -668,7 +712,10 @@ def validation( b ):
         f' {10 * c["C12"][0]:.1f} and {10 * c["C44"][0]:.2f} GPa measured.'
         ' The acoustic modes along [100] are too soft, so the VDOS curves of'
         f' {fn} raise the energies below {1e3 * s["e2"]:.0f} meV (no'
-        ' dispersion is calculated for them).' )
+        ' dispersion is calculated for them). On request: the branches of'
+        ' the shell model VI of Cowley et al. 1963, fitted to the frequencies'
+        ' of Woods et al. and to the elastic constants, which differ from'
+        f' them by {signed( d[5] for d in deviations_shell() )}.' )
     msd2 = max( d['max_second_difference'] for d in b.values() )
     line_reason = (
         'Branches at steps of 0.01 in xi, followed through crossings by'
@@ -696,6 +743,34 @@ def validation( b ):
         ' the entropy of NIST-JANAF implies phonon energies'
         f' {th[lp]["s"][ij[298.15]]:+.1%} from its own at 298.15 K ({fn}:'
         f' {th[ls]["s"][ij[298.15]]:+.1%}).' )
+    sm = shell()
+    d2s = max( sm['bands'][dn]['max_second_difference'] for dn in directions )
+    line_reason_shell = (
+        'Branches at steps of 0.01 in xi, followed through crossings by'
+        ' eigenvector overlap: the largest second difference along a branch'
+        f' is {d2s:.3f}'
+        ' THz, and the curves were checked by eye.' )
+    ds = deviations_shell()
+    reason_cowley = (
+        'The VDOS of the shell model VI of Cowley et al. 1963 (Table III of'
+        ' the publication), fitted by the authors to the phonon dispersion'
+        ' measured by Woods et al. 1963 at 100 K and to the elastic and'
+        ' dielectric constants, recalculated at their cell (a ='
+        f' {sm["parameters"]["a"]:.4f} Aa). It gives the frequencies of'
+        f' Woods et al. ({disp_order}) within {signed( d[5] for d in ds )},'
+        f' elastic constants C11, C12, C44 = {sm["elastic_GPa"][0]:.1f},'
+        f' {sm["elastic_GPa"][1]:.1f} and {sm["elastic_GPa"][2]:.2f} GPa'
+        ' (Claytor and Marshall 1960 at 4.2 K:'
+        f' {10 * c["C11"][0]:.1f}, {10 * c["C12"][0]:.1f} and'
+        f' {10 * c["C44"][0]:.2f} GPa), and a harmonic Cv'
+        f' {th[lc]["berg"][ib[10]]:+.1%} from that of Berg and Morrison 1957'
+        f' at 10 K ({fn}: {th[ls]["berg"][ib[10]]:+.1%}). At 295 K its msd'
+        f' are {msd[lc]["Na"]:.4f} Aa^2 (Na) and {msd[lc]["I"]:.4f} Aa^2 (I)'
+        f' ({fn}: {msd[ls]["Na"]:.4f} and {msd[ls]["I"]:.4f} Aa^2), its msd'
+        f' of I is on average {ks[lc]["mean"]:+.1%} from the values of'
+        f' Kemerink et al. 1986 from 30 to 225 K, and the entropy of'
+        ' NIST-JANAF implies phonon energies'
+        f' {th[lc]["s"][ij[298.15]]:+.1%} from its own at 298.15 K.' )
     plots_msd = ''.join( f'''\
 [[plot]]
 kind = "msd"
@@ -722,6 +797,12 @@ element = "I"
 file = "{fn_phonondb}"
 label = "phonondb (PBEsol)"
 reason = {q( reason_pdb )}
+extra = true
+
+[[datafile]]
+file = "{produce.fn_cowley}"
+label = "shell model VI, Cowley et al. 1963"
+reason = {q( reason_cowley )}
 extra = true
 
 [[plot]]
@@ -779,6 +860,13 @@ line = true
 line_reason = {q( line_reason )}
 vdos_of_datafile = "{fn_phonondb}"
 
+[[plot.data]]
+literature = "cowley1963_nai_model6"
+line = true
+line_reason = {q( line_reason_shell )}
+vdos_of_datafile = "{produce.fn_cowley}"
+extra = true
+
 [[plot]]
 kind = "vdos"
 title = "phonon spectra"
@@ -796,6 +884,7 @@ def datalib():
     b = bands()
     compare.export_validation( fn, validation( b ) )
     compare.export_datafile( fn_phonondb )
+    compare.export_datafile( produce.fn_cowley )
     jref = ref( [ 'M.W.Chase' ], 'NIST-JANAF Thermochemical Tables, Fourth'
                 ' Edition, table I-015 (sodium iodide)', 'Journal of'
                 ' Physical and Chemical Reference Data, Monograph 9 (1998)',
@@ -848,10 +937,10 @@ def datalib():
                 '10.1107/S0108767397017388' ),
             f'Debye-Waller factor B of {e} in NaI from integrated X-ray'
             ' powder intensities (Cu Ka) at room temperature, 295(3) K,'
-            ' corrected for thermal diffuse scattering, as given in the'
-            ' abstract of the publication' + (
-                ' (Table 1 of the publication prints the esd as'
-                ' 0.25 Aa^2).' if e == 'Na' else '.' ), 'debye_waller_b',
+            ' corrected for thermal diffuse scattering, as given in Table 1'
+            ' of the publication' + (
+                ' (the abstract prints the esd as 0.20 Aa^2).'
+                if e == 'Na' else '.' ), 'debye_waller_b',
             [ { 'temperatures_K' : [ 295.0 ], 'b_AA2' : [ kr[e][0] ],
                 'b_err_AA2' : [ kr[e][1] ] } ] )
     Tk, uk, ek = kemerink_msd()
@@ -953,6 +1042,24 @@ def datalib():
             'frequency_THz' : [ round( float( y ), 3 ) + 0.0 for y in br ] }
           for dn, d in b.items() for br in d['branches'] ],
         terms = 'CC-BY-4.0', stated_at = f'https://mdr.nims.go.jp/datasets/{uuid}',
+        calculated = True )
+    sm = shell()
+    compare.export_literature(
+        'cowley1963_nai_model6', ref(
+            [ 'R.A.Cowley', 'W.Cochran', 'B.N.Brockhouse', 'A.D.B.Woods' ],
+            'Lattice dynamics of alkali halide crystals. III. Theoretical',
+            'Physical Review 131 (1963) 1030-1039', 1963,
+            '10.1103/PhysRev.131.1030' ),
+        'Phonon branches of NaI calculated in ncrystal-dataprep'
+        ' (materials/NaI_sg225_SodiumIodide, scripts/shellmodel.py) from'
+        ' the parameters of the shell model VI of Table III of the'
+        ' publication, fitted by the authors to the dispersion measured at'
+        ' 100 K, at the cell of its Table IV (a ='
+        f' {sm["parameters"]["a"]:.4f} Aa), the calculation behind the phonon'
+        f' spectra of {produce.fn_cowley}' + along, 'dispersion',
+        [ { 'direction' : dn, 'xi' : sm['bands'][dn]['xi'],
+            'frequency_THz' : [ round( float( y ), 3 ) + 0.0 for y in br ] }
+          for dn in directions for br in sm['bands'][dn]['branches'] ],
         calculated = True )
 
 def main():

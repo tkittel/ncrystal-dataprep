@@ -111,6 +111,47 @@ zzz,0.5,LA,3.05,0.10,
 zzz,0.5,TO,5.82,0.17,
 zzz,0.5,LO,7.13,0.15,
 ''' ),
+    'elcombe1967_table2.csv' : ( '10.1098/rspa.1967.0166', (
+        'M. M. Elcombe, Proc. R. Soc. Lond. A 300 (1967) 210' ), '''\
+# Elcombe, Proc. R. Soc. Lond. A 300 (1967) 210, Table 2 (p. 213): the
+# parameters of her models fitted to the frequencies of Table 1, to the
+# elastic constants and to eps_inf, with the errors as printed (empty:
+# fixed). I rigid ion, II to IV shell models. Force constants in e^2/2v (v
+# the volume of the primitive cell), (12) nearest neighbours, (11) Pb-Pb,
+# (22) S-S. Z in e, alpha in units of v, d in e. alpha_s, beta_T(12) and
+# beta_T(21) are the extra parameters of model IV (the form of Cochran et
+# al. for PbTe), 1 in the others, beta_T(21) tied to beta_T(12) in model IV
+# (printed "="). chi: fitting error.
+parameter,I,I_err,II,II_err,III,III_err,IV,IV_err
+A12,16.4,2.1,27.9,1.0,42,5,29.3,1.9
+B12,-3.2,0.7,-4.4,0.2,-7.2,1.1,-2.6,0.4
+A11,6.3,1.1,0,,-5.4,1.9,-2.6,0.7
+B11,-0.7,0.3,0,,0.6,0.3,-0.07,0.10
+A22,-4.9,0.7,0,,0.3,0.7,2.6,0.4
+B22,0.9,0.3,0,,0.12,0.08,-0.22,0.09
+Z,1.29,0.10,1.65,0.03,2.14,0.15,1.63,0.08
+alpha1,0,,0.089,0.009,0.098,0.011,0.080,0.008
+d1,0,,-0.29,0.09,-0.38,0.13,0.06,0.03
+alpha2,0,,0.107,0.008,0.121,0.006,0.188,0.004
+d2,0,,0.56,0.08,1.09,0.18,1.01,0.08
+alpha_s,1,,1,,1,,-21,16
+beta_T12,1,,1,,1,,3.8,0.5
+beta_T21,1,,1,,1,,3.8,
+chi,7.87,,3.48,,2.59,,1.31,
+''' ),
+    'elcombe1967_table3.csv' : ( '10.1098/rspa.1967.0166', (
+        'M. M. Elcombe, Proc. R. Soc. Lond. A 300 (1967) 210' ), '''\
+# Elcombe, Proc. R. Soc. Lond. A 300 (1967) 210, Table 3 (p. 214): elastic
+# constants (1e11 dyn/cm^2) and eps_inf of PbS, measured (elastic constants:
+# averages of Huntington 1958 and Chudinov 1963 with their errors, eps_inf:
+# 17.2(0.34) of Schoolar and Zemel 1964, while the fits used 17.3(6), text
+# of p. 213) and those of her models I to IV.
+constant,experiment,experiment_err,model_I,model_II,model_III,model_IV
+C11,12.4,0.6,6.97,10.27,10.85,11.39
+C12,3.3,0.3,2.72,3.70,2.84,2.89
+C44,2.3,0.2,1.51,1.89,2.25,2.72
+eps_inf,17.2,0.34,1.00,10.22,13.79,17.03
+''' ),
     'noda1987_table1_pbs.csv' : ( '10.1107/S0108270187091509', (
         'Y. Noda, K. Masumoto, S. Ohba, Y. Saito, K. Toriumi, Y. Iwata and'
         ' I. Shibuya, Acta Cryst. C 43 (1987) 1443' ), '''\

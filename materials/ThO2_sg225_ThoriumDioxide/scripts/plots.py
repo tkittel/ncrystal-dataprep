@@ -118,6 +118,50 @@ def bulk_modulus():
     c12 = 2 * rho * s['[110]', '[110]']**2 - c11 - 2 * c44
     return ( c11 + 2 * c12 ) / 3 / 1e9, c11 / 1e9, c12 / 1e9, c44 / 1e9
 
+def macedo():
+    # Elastic constants (GPa) of Macedo et al. 1964 at 25 C and their sound
+    # velocities (m/s) along [110]: L, T polarised [001], T polarised
+    # [1-10].
+    r = { x['quantity'] : float( x['value'] )
+          for x in rows( 'macedo1964_text.csv' ) }
+    return ( { k : 100 * r[k] for k in ( 'c11', 'c12', 'c44' ) },
+             [ r['v_L_110'], r['v_T_110_pol_001'], r['v_T_110_pol_1-10'] ] )
+
+def debye_elastic( c, cell, n = 2000 ):
+    # Limiting Debye temperature (K) of cubic elastic constants c (GPa),
+    # from the mean 1/v^3 of the Christoffel equation over n directions
+    # (Fibonacci sphere), at the cubic cell (Aa) of ThO2.
+    rho = MOLAR_MASS / NA / ( cell**3 / 4 * 1e-24 ) * 1e3
+    i = np.arange( n ) + 0.5
+    z = 1 - 2 * i / n
+    phi = np.pi * ( 1 + 5**0.5 ) * i
+    d = np.c_[ np.sqrt( 1 - z * z ) * np.cos( phi ),
+               np.sqrt( 1 - z * z ) * np.sin( phi ), z ]
+    g = ( c['c12'] + c['c44'] ) * d[:, :, None] * d[:, None, :]
+    k = np.arange( 3 )
+    g[:, k, k] = ( c['c11'] - c['c44'] ) * d**2 + c['c44']
+    v = np.sqrt( np.linalg.eigvalsh( g ) * 1e9 / rho )
+    nv = 12 / ( cell**3 * 1e-30 )
+    return float( 6.62607015e-34 / 1.380649e-23 * (
+        9 * nv / ( 4 * np.pi * np.mean( ( v**-3.0 ).sum( 1 ) ) ) )**( 1 / 3 ) )
+
+def sound_110( snd ):
+    # Sound velocities (m/s) along [110] in the order of macedo().
+    s = { ( p, w ) : 1e3 * v for p, w, v in snd }
+    return [ s['[110]', '[110]'], s['[110]', '[001]'], s['[110]', '[1-10]'] ]
+
+def elastic_check():
+    c, v = macedo()
+    print( f'Macedo et al. 1964: c11, c12, c44 {c} GPa, Debye temperature'
+           f' {debye_elastic( c, a ):.1f} K at a={a} Aa, [110] velocities'
+           f' {v} m/s' )
+    for lbl, snd in ( ( 'phonondb', phonopy()['sound'] ),
+                      ( 'Materials Project', phonopy( 'mp' )['sound'] ),
+                      ( 'shell model', shellmodel()['sound'] ) ):
+        print( f'{lbl}: [110] velocities / Macedo et al. - 1: ' + ', '.join(
+            f'{x / y - 1:+.1%}' for x, y in zip( sound_110( snd ), v,
+                                                 strict = True ) ) )
+
 def cp_minus_cv( T ):
     # (Cp-Cv) (J/(K mol ThO2)) at T: T V beta^2 K, with the volume
     # expansion beta at 298 K from the linear expansion of Hoch and Momin
@@ -171,6 +215,7 @@ def plot_heatcapacity():
     K, c11, c12, c44 = bulk_modulus()
     print( f'phonondb elastic constants c11 {c11:.1f}, c12 {c12:.1f}, c44 '
            f'{c44:.1f} GPa, bulk modulus {K:.1f} GPa' )
+    elastic_check()
     tt = np.array( [ 50, 100, 150, 200, 250, 298.15 ] )
     print( '(Cp-Cv)/Cp (estimated): ' + ', '.join(
         f'{t:g}K {100 * x:.2f}%' for t, x in zip(
@@ -656,6 +701,7 @@ def comments():
     sm = shellmodel()
     ph = phonopy()
     K, c11, c12, c44 = bulk_modulus()
+    cm, _ = macedo()
     t150 = np.array( [ 150.0, 298.15 ] )
     d150, d298 = cp_minus_cv( t150 ) / np.interp( t150, T, cp )
     g = { key : gamma_energies( key ) for key in ( 'phonondb', 'clausen',
@@ -680,9 +726,14 @@ def comments():
         ' K. At 10 and 15 K the measured values are above all calculations'
         f' shown: at 10 K they give a Debye temperature of {th10:.0f} K,'
         f' while the phonons of {fn} give {ph["debye0"]:.0f} K at low'
-        ' temperatures. The shell model of Clausen et al. 1987 is'
-        f' {cvs( s )}: its acoustic phonons are too stiff, with elastic'
-        f' constants c11, c12 and c44 of {sm["elastic_GPa"]["c11"]:.0f},'
+        ' temperatures and the elastic constants measured at 25 C by Macedo'
+        f' et al. 1964 (c11, c12 and c44 of {cm["c11"]:.0f}, {cm["c12"]:.0f}'
+        f' and {cm["c44"]:.1f} GPa) {debye_elastic( cm, a ):.0f} K, so the'
+        ' acoustic phonons of the calculation agree with the measured ones'
+        ' and the heat capacity measured below 15 K is the doubtful side.'
+        f' The shell model of Clausen et al. 1987 is {cvs( s )}: its'
+        ' acoustic phonons are too stiff, with elastic constants c11, c12 and'
+        f' c44 of {sm["elastic_GPa"]["c11"]:.0f},'
         f' {sm["elastic_GPa"]["c12"]:.0f} and {sm["elastic_GPa"]["c44"]:.0f}'
         f' GPa, against {c11:.0f}, {c12:.0f} and {c44:.0f} GPa from the'
         f' phonons of {fn}. The Materials Project is {cvs( m )}. Cp - Cv,'

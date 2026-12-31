@@ -253,6 +253,38 @@ T_K,eps0,omega_TO_invcm,eps_inf
 compound,B_plus,B_minus,B_mean,theta_K
 AgBr,2.42,1.89,2.20,128
 ''' ),
+    'dorner1976_table2.csv' : ( '10.1088/0022-3719/9/5/013', (
+        'B. Dorner, W. von der Osten and W. Buhrer, J. Phys. C 9 (1976) 723' ),
+                                '''\
+# Dorner, von der Osten and Buhrer, J. Phys. C 9 (1976) 723, Table 2 (p.
+# 727), AgBr columns: least-squares parameters of their shell models I
+# (both ions polarisable) and II (Br polarisable), fitted to the frequencies
+# at 85 K of their Table 1, and the AgBr model of Fischer 1972 they compare
+# with. 1 = Ag, 2 = Br, force constants in e^2/2v (v the volume of the
+# primitive cell), alpha in Aa^3, charges in e. S_Gamma12+ and S_Gamma15+:
+# the quadrupolar deformation (Gamma12+) and rigid rotation (Gamma15+)
+# terms of Ag+. Y: shell charges, K: core-shell force constants. SE:
+# standard error of the frequencies, chi^2 per point. Empty: not in the
+# model.
+parameter,units,model_I,model_II,Fischer1972_AgBr
+A12,e^2/2v,11.697,11.615,11.25
+B12,e^2/2v,-1.737,-1.906,-1.79
+A22,e^2/2v,2.364,2.330,4.07
+B22,e^2/2v,-0.195,-0.272,-0.889
+Z,e,0.880,0.928,0.96
+alpha1,Aa^3,1.996,,
+d1,e,-0.04,,
+alpha2,Aa^3,5.027,3.497,4.07
+d2,e,0.106,0.149,0.211
+S_Gamma12+,e^2/2v,1.054,0.581,0.369
+S_Gamma15+,e^2/2v,0.229,0.288,0.369
+Y1,e,7.94,,
+Y2,e,-5.36,-3.88,-3.07
+K1,e^2/2v,1543.0,,
+K2,e^2/2v,406.0,196.0,103.7
+SE,THz,0.06,0.09,
+chi^2,,0.14,0.32,
+''' ),
     'dorner1976_table1.csv' : ( '10.1088/0022-3719/9/5/013', (
         'B. Dorner, W. von der Osten and W. Buhrer, J. Phys. C 9 (1976) 723' ),
                                 '''\

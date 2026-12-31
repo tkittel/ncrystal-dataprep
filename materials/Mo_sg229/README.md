@@ -18,6 +18,13 @@
   298K and within -4.4 to +2.5% from 20 to 50K. Below 20K Desai's values
   disagree with each other. No fault of the curve, so the data file is
   unchanged. The question is in `open.json`.
+- The Born-von Karman model behind the curve (Powell et al. 1977, Table
+  9), recalculated, gives the 139 frequencies they measured at 296 K
+  (Table 8) within 2.4% (rms) and the msd of the curve within 0.04% at
+  293K: the curve is confirmed. Its Debye temperature at 0K, 457K (E^2
+  below the grid), is 3.6% below the 474.5K of the elastic constants of
+  Featherston and Neighbours 1963 at 0K, and well above the 430(20)K
+  recommended by Desai.
 
 ## Review of the existing file
 
@@ -76,6 +83,21 @@ twice, no Materials Project entry, VDOS reference to the volume only.
   solids at low temperatures", NBS Monograph 29 (1961),
   https://doi.org/10.6028/NBS.MONO.29, Table 2.1: linear expansion
   coefficient of molybdenum (10 to 300K), for Cp - Cv = T V beta^2 K_T.
+- B. M. Powell, P. Martel and A. D. B. Woods, "Phonon properties of
+  niobium, molybdenum, and their alloys", Can. J. Phys. 55 (1977) 1601,
+  doi 10.1139/p77-204: Table 8 (pp. 1606-1608), 139 phonon frequencies of
+  Mo measured by inelastic neutron scattering at 296 K along [xi00],
+  [xixi0] and [xixixi], in `input/powell1977_table8.csv`, and the Mo
+  column of Table 9 (p. 1609), the force constants of their
+  seventh-neighbour Born-von Karman model at 296 K (fitted to Table 8 and
+  the elastic constants of Hubbell and Brotzen 1972), in
+  `input/powell1977_table9_mo.csv`. Their g(v) is in a figure only.
+- F. H. Featherston and J. R. Neighbours, "Elastic constants of tantalum,
+  tungsten, and molybdenum", Phys. Rev. 130 (1963) 1324, doi
+  10.1103/PhysRev.130.1324, Table IV (p. 1327): elastic constants of Mo
+  from 0 to 300 K by ultrasound (single observations about 0.5%), in
+  `input/featherston1963_table4.csv`. From the constants at 0K they give a
+  Debye temperature of 474.2K (Table VII).
 - N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
   (1988) 396, doi 10.1107/S0108767387011929, and V. F. Sears and S. A.
   Shelley, Acta Cryst. A47 (1991) 441, doi 10.1107/S0108767391002970
@@ -102,6 +124,50 @@ COD 9012432 differs by 1.0% on average (kX cell), mp-129 by 3.0%.
 Grid from 10.34 meV, mean energy 24.4 meV. The 1.8% of modes below the
 grid carry 20% of the msd at 293K. No phonondb entry and no Materials
 Project phonons were used.
+
+![Dispersion](results/plots/dispersion.svg)
+
+The model behind the curve, recalculated from the force constants of Table
+9 of Powell et al. (`scripts/powell.py`, see Own calculation), against the
+frequencies of their Table 8 (296 K):
+
+| branch | modes | mean | rms | chi^2 per mode |
+| --- | --- | --- | --- | --- |
+| [xi00] L (Delta1) | 24 | -0.2% | 2.3% | 4.25 |
+| [xi00] T (Delta5) | 13 | -0.3% | 2.6% | 4.90 |
+| [xixi0] L (Sigma1) | 14 | -0.4% | 1.5% | 0.60 |
+| [xixi0] T1, [1-10] (Sigma4) | 5 | +0.1% | 0.9% | 0.19 |
+| [xixi0] T2, [001] (Sigma3) | 7 | +0.4% | 4.0% | 4.20 |
+| [xixixi] L (Lambda1, F1) | 53 | -1.0% | 2.6% | 4.27 |
+| [xixixi] T (Lambda3, F3) | 23 | +0.9% | 2.0% | 1.67 |
+| all | 139 | -0.3% | 2.4% | 3.38 |
+
+A seventh-neighbour model misses the Kohn anomalies, hence chi^2 above 1.
+The VDOS of the model on a 128^3 mesh (`output/vdos_powell.txt`) has a msd
+of 0.002784 Aa^2 at 293K (curve of the file 0.002783), a mean energy of
+24.31 meV (file 24.43) and a Debye temperature at 0K of 464.8K (file
+457.3K, from the E^2 law below its grid). Its Cv is within 1.3% of the
+lattice part of Desai from 60 to 298K (file 0.8%) and 3.2% (file 2.5%)
+from 25 to 50K, and its entropy implies phonon energies within 0.6% of
+its own from 20 to 298K (file 0.2%). The curve read off the figure of
+Landolt-Boernstein is thus confirmed, and kept.
+
+Elastic constants (GPa) and the Debye temperatures they give (Christoffel
+equation, mean 1/v^3 over directions, at the cell of the file):
+
+| | c11 | c12 | c44 | Debye limit [K] |
+| --- | --- | --- | --- | --- |
+| Featherston and Neighbours, 0K | 450.0 | 172.9 | 125.0 | 474.5 |
+| Featherston and Neighbours, 300K | 440.8 | 172.4 | 121.6 | 467.8 |
+| model of Powell et al. (slopes) | 466.4 | 161.3 | 109.8 | 464.8 |
+| curve of the file (E^2 law) | | | | 457.3 |
+| Desai 1987, recommended | | | | 430(20) |
+
+Against the values at 300K, the model has c44 10% and c12 6% lower and
+c11 6% higher: its sound velocity of c44 is 5% low, that of (c11 - c12)/2
+7% high. Yet its transverse branch along [xixi0] polarised along [001] is
+6.6% above the measured 1.40 THz at xi = 0.1. Featherston and Neighbours give 474.2K
+in their Table VII.
 
 ![msd](results/plots/msd.svg)
 
@@ -154,7 +220,10 @@ Debye temperature at 0K: 457.3K for the curve (from its E^2 part below the
 grid at 10.34 meV, an extrapolation), 430(20)K recommended by Desai: Cv
 17% lower in the T^3 limit (the Debye temperatures 1.4 standard
 deviations apart). The 21 measured values Desai lists (his Table 8) range from
-375 to 527K, with median 458K.
+375 to 527K, with median 458K. The elastic constants of Featherston and
+Neighbours at 0K give 474.5K (see Dynamics), 2.2 standard deviations above
+the value of Desai: in the T^3 limit the curve is then 11% above the Cv
+of the elastic constants, and the T^3 part of Desai below 4K 30% above.
 
 The table of Desai is not consistent below 20K (its values at 10, 15 and
 20K, 0.0341, 0.0834 and 0.213 J/(K mol), as printed): below 4K it is gamma
@@ -164,14 +233,33 @@ temperature of 500K), and at 20 to 50K it rises to 0.029. A lattice Cv/T^3 that 
 below its T^3 limit and then rises again is not expected: the T^3 part
 below 4K (from the recommended 430K, at the low end of the measured
 values) and the measured values from 5 to 15K can not both be right. The
-curve lies between them, and agrees from 20K on. Below 20K the comparison
-does not decide.
+curve lies between them, and agrees from 20K on. The elastic constants
+(474.5K) favour the measured values from 5 to 15K, which point to 500K,
+over the T^3 law of 430K. Below 20K the comparison does not decide.
 
 Delivered to ncrystal-datalib (`results/datalib/`): total cross sections
 (5 sets shown, 2 on request), heat capacity and entropy (Desai 1987 from
 0.4K, NIST-JANAF from 100K on request), msd (Butt et al., Sears and
-Shelley). Missing: the measured dispersion (Powell et al. 1977, not
-held).
+Shelley), the measured dispersion (Powell et al. 1977, Table 8) with the
+branches of their model and the sound velocities of Featherston and
+Neighbours at 300K, and the VDOS of the model for the VDOS comparison.
+
+## Own calculation
+
+`scripts/powell.py` recalculates the seventh-neighbour tensor Born-von
+Karman model of Powell et al. 1977 from the Mo column of their Table 9
+(`ncdataprep.bvk`, force constant matrices of the shells (111), (200),
+(220), (311), (222), (400) and (133) in units of a/2, in the notation of
+Woods et al. 1962: alpha xx, beta yy (xy for (111) and (222), zz for
+(220)), gamma xy for (220) and yz for (311) and (133), delta xy), with
+NCrystal's mass of Mo (95.95) and the cell of the file. The branches
+along [xi00], [xixi0] and [xixixi] follow from the polarisations fixed by
+symmetry. The measured branches Sigma3 and Sigma4 are the transverse
+ones polarised along [001] and [1-10] (by their frequencies at N, 4.56 and
+5.73 THz, against 4.70 and 5.73 THz of the model). Elastic constants come
+from the slopes at xi = 1e-4. The VDOS and msd come from a jittered 128^3
+mesh (the 32^3 cells nearest to Gamma 4 times finer), histogram bins of
+1/200 of the largest energy. The script takes about half a minute.
 
 ## Open issues
 
@@ -181,4 +269,5 @@ held).
   `open.json`.
 
 - The 12% (1.5 sigma) gap between the msd and B of Butt et al. 1988 is
-  not resolved: thermodynamics favour the curve.
+  not resolved: thermodynamics and the dispersion measured at 296K (the
+  model fitted to it gives the msd of the curve) favour the curve.

@@ -100,6 +100,11 @@ proposed file):
   296K along [00z], [zz0] and [zzz] (`input/elcombe1967_table1.csv`), and
   from the text the elastic constants and eps_inf used for her models,
   C11=12.4(6), C12=3.3(3), C44=2.3(2) x 1e11 dyn/cm^2 and eps_inf=17.3(6).
+  Table 2: the parameters of her rigid ion model I and shell models II to
+  IV (`input/elcombe1967_table2.csv`), Table 3: the elastic constants and
+  eps_inf of the models (`input/elcombe1967_table3.csv`, its column of
+  measured values lists eps_inf = 17.2(0.34) of Schoolar and Zemel 1964,
+  which the text calls in excellent agreement with the 17.3(6) used).
   The crystal had (1 to 2) x 1e19 free carriers per cm^3, which screen the
   LO mode at small wave vectors: at the zone centre and at (0.1,0.1,0.1)
   the table gives the observed value and one estimated without free
@@ -362,6 +367,29 @@ from a 36^3 shifted mesh with a Gaussian broadening of 0.3 meV
 `scripts/produce.py` writes `output/PbS_sg225_LeadSulfide.ncmat` from
 them. The fit takes a few seconds, the whole script about a minute on one
 core.
+
+The same script recalculates Elcombe's models I to III from her Table 2
+(`elcombe_models` in `output/shellmodel_fit.json`), with (12) as A, B,
+(11) as A1, B1 and (22) as A2, B2:
+
+| | rms | mean | chi^2 per frequency | C11, C12, C44 [1e11 dyn/cm^2] | printed (Table 3) | eps_inf | printed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| model I (rigid ion) | 20.6% | -7.9% | 61.0 | 7.05, 2.81, 1.53 | 6.97, 2.72, 1.51 | 1 | 1.00 |
+| model II | 9.3% | -1.4% | 9.4 | 10.39, 3.73, 1.90 | 10.27, 3.70, 1.89 | 10.27 | 10.22 |
+| model III | 7.0% | -1.1% | 6.4 | 10.56, 2.92, 2.25 | 10.85, 2.84, 2.25 | 13.54 | 13.79 |
+| own fit | 6.8% | +0.4% | 5.1 | 11.09, 2.82, 2.32 | | 14.00 | |
+
+The recalculated elastic constants and eps_inf agree with the printed
+ones within 3% (the parameters are printed to two or three digits, A(12)
+of model III as 42(5)), so the conventions match. The own fit is
+Elcombe's model III refitted (A, B, A1, B1, A2, B2, Z = 43.2, -7.32,
+-5.74, 0.69, 0.47, 0.11, 2.16 against her 42, -7.2, -5.4, 0.6, 0.3, 0.12,
+2.14, polarisabilities within 1%), a little closer to the frequencies.
+Her best model IV (chi 1.31 against 2.59 for model III, C11, C12, C44 =
+11.39, 2.89, 2.72 and eps_inf 17.03) adds a shell-shell ratio alpha_s =
+-21(16) and the parameters beta_T(12) = beta_T(21) = 3.8(5) of the form of
+Cochran et al. for PbTe, which `ncdataprep.rocksalt` does not take: not
+recalculated, its VDOS is in a figure only.
 
 ## Open issues
 

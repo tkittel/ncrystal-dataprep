@@ -1,6 +1,6 @@
 stdlib = [ "Mo_sg229.ncmat" ]
 slow = [ "fetch.py" ]
-quick = [ "produce.py", "plots.py" ]
+quick = [ "powell.py", "produce.py", "plots.py" ]
 patchid = 54
 changelog = """Mo_sg229.ncmat: header updated (title, phase range 0 to \
 2896K, structure reference in the usual form, Materials Project mp-129 as a \

@@ -1,7 +1,7 @@
 summary = """
 Sodium iodide (rock salt structure), stable up to its melting point at 933K. The lattice parameter a=6.4728Aa is the NBS Circular 539 (1955) value at 26C. Both sites are cubic, so the displacements are isotropic. The VDOS curves are those of phonondb mp-23268 (PBEsol) with the energies below 7meV raised by 8.4%, tapering to no change at 10meV: an empirical correction fitted to the heat capacity measured by Berg and Morrison (1957) from 3 to 30K.
 
-In phonondb the acoustic modes at X are 10 to 13% below those measured by Woods et al. (1963), and its heat capacity is 28 to 30% too high from 3 to 10K. The scaled curves give it within 1% from 3 to 270K. At 295K their mean squared displacements are within 0.6 times the uncertainty of the X-ray values of Geeta Krishna et al. (1998) (phonondb 1.2 and 2.6), those of I 7% below the Moessbauer values of Kemerink et al. (1986) from 30 to 225K (phonondb 7% above), as harmonic curves lack thermal expansion. EXFOR has no total cross sections of NaI.
+In phonondb the acoustic modes at X are 10 to 13% below those measured by Woods et al. (1963), and its heat capacity is 28 to 30% too high from 3 to 10K. The scaled curves give it within 1% from 3 to 270K, the shell model of Cowley et al. (1963) within 8%. At 295K their displacements are within 0.6 times the uncertainty of the X-ray values of Geeta Krishna et al. (1998), those of I 7% below the Moessbauer values of Kemerink et al. (1986) from 30 to 225K (shell model 2% below).
 """
 summary_ncrystal = "4.4.7"
 
@@ -11,14 +11,20 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "NaI_sg225_SodiumIodide_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "The VDOS of phonondb mp-23268 (PBEsol, with the LO-TO splitting from its Born charges, at its relaxed cell, a = 6.4014 Aa) without the empirical scaling of NaI_sg225_SodiumIodide.ncmat. Its TA mode at X is 13.0% below the one measured by Woods et al. 1963, its elastic constant C44 18.8% below the one measured by Claytor and Marshall 1960, and its harmonic Cv 28.6% above the Cv of Berg and Morrison 1957 at 10 K (NaI_sg225_SodiumIodide.ncmat: +0.6%). At 295 K its msd are 0.0363 Aa^2 (Na) and 0.0279 Aa^2 (I), against 0.0333(25) and 0.0229(19) Aa^2 measured by Geeta Krishna et al. 1998 (NaI_sg225_SodiumIodide.ncmat: 0.0336 and 0.0241 Aa^2). Its msd of I is on average +6.9% from the 129I Moessbauer values of Kemerink et al. 1986 from 30 to 225 K (NaI_sg225_SodiumIodide.ncmat: -6.7%), and the entropy of NIST-JANAF implies phonon energies -0.7% from its own at 298.15 K (NaI_sg225_SodiumIodide.ncmat: -4.0%)."
+reason = "The VDOS of phonondb mp-23268 (PBEsol, with the LO-TO splitting from its Born charges, at its relaxed cell, a = 6.4014 Aa) without the empirical scaling of NaI_sg225_SodiumIodide.ncmat. Its TA mode at X is 13.0% below the one measured by Woods et al. 1963, its elastic constant C44 18.8% below the one measured by Claytor and Marshall 1960, and its harmonic Cv 28.6% above the Cv of Berg and Morrison 1957 at 10 K (NaI_sg225_SodiumIodide.ncmat: +0.6%). At 295 K its msd are 0.0363 Aa^2 (Na) and 0.0279 Aa^2 (I), against 0.0333(32) and 0.0229(19) Aa^2 measured by Geeta Krishna et al. 1998 (NaI_sg225_SodiumIodide.ncmat: 0.0336 and 0.0241 Aa^2). Its msd of I is on average +6.9% from the 129I Moessbauer values of Kemerink et al. 1986 from 30 to 225 K (NaI_sg225_SodiumIodide.ncmat: -6.7%), and the entropy of NIST-JANAF implies phonon energies -0.7% from its own at 298.15 K (NaI_sg225_SodiumIodide.ncmat: -4.0%)."
+extra = true
+
+[[datafile]]
+file = "NaI_sg225_SodiumIodide_cowley.ncmat"
+label = "shell model VI, Cowley et al. 1963"
+reason = "The VDOS of the shell model VI of Cowley et al. 1963 (Table III of the publication), fitted by the authors to the phonon dispersion measured by Woods et al. 1963 at 100 K and to the elastic and dielectric constants, recalculated at their cell (a = 6.4151 Aa). It gives the frequencies of Woods et al. (TO at Gamma, LO at Gamma, TA at X, LA at X, TO at X, LO at X, TA at L, LA at L, TO at L, LO at L) within -1.1%, -1.1%, -0.7%, +3.9%, -3.3%, -0.5%, -2.4%, -0.2%, +0.5% and -0.6%, elastic constants C11, C12, C44 = 35.2, 7.9 and 7.64 GPa (Claytor and Marshall 1960 at 4.2 K: 37.6, 8.0 and 7.81 GPa), and a harmonic Cv +8.0% from that of Berg and Morrison 1957 at 10 K (NaI_sg225_SodiumIodide.ncmat: +0.6%). At 295 K its msd are 0.0312 Aa^2 (Na) and 0.0255 Aa^2 (I) (NaI_sg225_SodiumIodide.ncmat: 0.0336 and 0.0241 Aa^2), its msd of I is on average -1.7% from the values of Kemerink et al. 1986 from 30 to 225 K, and the entropy of NIST-JANAF implies phonon energies -3.3% from its own at 298.15 K."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Berg and Morrison 1957 (adiabatic calorimetry, limits of error 2% at 3 K, 0.5% from 10 to 20 K, 0.2% above), smoothed Cp, with NIST-JANAF table I-015 (melting point 933 K) on request. Cp exceeds the harmonic Cv by 1.9% at 100 K and 5.9% at 270 K (thermal expansion, Cp - Cv of the publication). The VDOS curves of NaI_sg225_SodiumIodide.ncmat are those of phonondb mp-23268 (PBEsol, with the LO-TO splitting) with the energies below 7 meV scaled up by 8.4%, tapering to no change at 10 meV: an empirical correction fitted to the heat capacity of Berg and Morrison 1957 from 3 to 30 K (within 0.9%). Against their Cv (Cp minus Cp - Cv) at 3, 10, 20, 100 and 270 K, the harmonic Cv of NaI_sg225_SodiumIodide.ncmat is +0.9%, +0.6%, -0.9%, +0.5% and +0.1%, that of the unscaled phonondb curves +27.5%, +28.6%, +10.9%, +0.9% and +0.2%. Claytor and Marshall 1960 give a Debye temperature for T -> 0 of 163(1) K from Cp from 2.4 to 8 K, the Cv of NaI_sg225_SodiumIodide.ncmat gives 161 K at 2 K, phonondb 149 K."
+comment = "Berg and Morrison 1957 (adiabatic calorimetry, limits of error 2% at 3 K, 0.5% from 10 to 20 K, 0.2% above), smoothed Cp, with NIST-JANAF table I-015 (melting point 933 K) on request. Cp exceeds the harmonic Cv by 1.9% at 100 K and 5.9% at 270 K (thermal expansion, Cp - Cv of the publication). The VDOS curves of NaI_sg225_SodiumIodide.ncmat are those of phonondb mp-23268 (PBEsol, with the LO-TO splitting) with the energies below 7 meV scaled up by 8.4%, tapering to no change at 10 meV: an empirical correction fitted to the heat capacity of Berg and Morrison 1957 from 3 to 30 K (within 0.9%). Against their Cv (Cp minus Cp - Cv) at 3, 10, 20, 100 and 270 K, the harmonic Cv of NaI_sg225_SodiumIodide.ncmat is +0.9%, +0.6%, -0.9%, +0.5% and +0.1%, that of the unscaled phonondb curves +27.5%, +28.6%, +10.9%, +0.9% and +0.2%, that of the shell model VI of Cowley et al. 1963 (fitted to the dispersion, not to the heat capacity) +2.6%, +8.0%, +3.8%, +0.3% and +0.1%. Claytor and Marshall 1960 give a Debye temperature for T -> 0 of 163(1) K from Cp from 2.4 to 8 K, the Cv of NaI_sg225_SodiumIodide.ncmat gives 161 K at 2 K, phonondb 149 K, the shell model 162 K."
 xmin = 2
 xmax = 300
 
@@ -50,7 +56,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Na"
 cfg = [""]
-comment = "Geeta Krishna et al. 1998: Debye-Waller factors from integrated X-ray powder intensities at 295 K, corrected for thermal diffuse scattering, B = 2.63(20) Aa^2, a mean squared displacement of 0.0333(25) Aa^2. At 295 K: NaI_sg225_SodiumIodide.ncmat 0.0336 Aa^2 (+0.1 esd), phonondb 0.0363 Aa^2 (+1.2 esd)."
+comment = "Geeta Krishna et al. 1998: Debye-Waller factors from integrated X-ray powder intensities at 295 K, corrected for thermal diffuse scattering, B = 2.63(25) Aa^2, a mean squared displacement of 0.0333(32) Aa^2. At 295 K: NaI_sg225_SodiumIodide.ncmat 0.0336 Aa^2 (+0.1 esd), phonondb 0.0363 Aa^2 (+0.9 esd), the shell model 0.0312 Aa^2 (-0.7 esd)."
 xmin = 2
 xmax = 900
 
@@ -62,7 +68,7 @@ element = "Na"
 kind = "msd"
 title = "displacements of I"
 cfg = [""]
-comment = "Geeta Krishna et al. 1998: Debye-Waller factors from integrated X-ray powder intensities at 295 K, corrected for thermal diffuse scattering, B = 1.81(15) Aa^2, a mean squared displacement of 0.0229(19) Aa^2. At 295 K: NaI_sg225_SodiumIodide.ncmat 0.0241 Aa^2 (+0.6 esd), phonondb 0.0279 Aa^2 (+2.6 esd). Kemerink et al. 1986: 129I Moessbauer recoilless fractions f from 4.2 to 225 K as -ln(f)/k^2 (27.77 keV), with the uncertainty at 4.2 K added to those relative to 4.2 K (in full up to 114 K, half above). The value at 12 K is printed below the one at 30 K, and the points scatter by more than their uncertainties. From 30 to 225 K the msd of I of NaI_sg225_SodiumIodide.ncmat is on average -6.7% from the measured one, that of phonondb +6.9%. The curves are harmonic and lack the softening by thermal expansion. At 4.2 K (f = 0.60(4), msd uncertainty 13%) the msd of I of NaI_sg225_SodiumIodide.ncmat 2.4% below it, that of phonondb 4.5% above it."
+comment = "Geeta Krishna et al. 1998: Debye-Waller factors from integrated X-ray powder intensities at 295 K, corrected for thermal diffuse scattering, B = 1.81(15) Aa^2, a mean squared displacement of 0.0229(19) Aa^2. At 295 K: NaI_sg225_SodiumIodide.ncmat 0.0241 Aa^2 (+0.6 esd), phonondb 0.0279 Aa^2 (+2.6 esd), the shell model 0.0255 Aa^2 (+1.4 esd). Kemerink et al. 1986: 129I Moessbauer recoilless fractions f from 4.2 to 225 K as -ln(f)/k^2 (27.77 keV), with the uncertainty at 4.2 K added to those relative to 4.2 K (in full up to 114 K, half above). The value at 12 K is printed below the one at 30 K, and the points scatter by more than their uncertainties. From 30 to 225 K the msd of I of NaI_sg225_SodiumIodide.ncmat is on average -6.7% from the measured one, that of phonondb +6.9%, that of the shell model -1.7%. The curves are harmonic and lack the softening by thermal expansion. At 4.2 K (f = 0.60(4), msd uncertainty 13%) the msd of I of NaI_sg225_SodiumIodide.ncmat 2.4% below it, that of phonondb 4.5% above it, that of the shell model 1.2% above it."
 xmin = 2
 xmax = 900
 
@@ -79,7 +85,7 @@ kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-L"]
 direction_vectors = { "Gamma-X" = [1, 0, 0], "Gamma-L" = [1, 1, 1] }
-comment = "Phonon frequencies of NaI measured by Woods et al. 1963 (inelastic neutron scattering on a single crystal at about 100 K, Table I of the publication, from smoothed curves), the LA mode at L measured by Manley et al. 2009 at 300 K (higher temperatures on request), and lines from Gamma for the sound velocities of the elastic constants measured by Claytor and Marshall 1960 at 4.2 K, against the branches of phonondb mp-23268, from which the VDOS curves of NaI_sg225_SodiumIodide.ncmat are made, at its relaxed cell (a = 6.4014 Aa). The phonondb branches differ from Woods et al. (TO at Gamma, LO at Gamma, TA at X, LA at X, TO at X, LO at X, TA at L, LA at L, TO at L, LO at L) by -0.6%, +0.0%, -13.0%, -9.9%, -2.8%, -1.2%, -1.7%, -1.3%, -1.4% and +0.1%. Its elastic constants are C11 36.6, C12 9.0 and C44 6.34 GPa, against 37.6, 8.0 and 7.81 GPa measured. The acoustic modes along [100] are too soft, so the VDOS curves of NaI_sg225_SodiumIodide.ncmat raise the energies below 10 meV (no dispersion is calculated for them)."
+comment = "Phonon frequencies of NaI measured by Woods et al. 1963 (inelastic neutron scattering on a single crystal at about 100 K, Table I of the publication, from smoothed curves), the LA mode at L measured by Manley et al. 2009 at 300 K (higher temperatures on request), and lines from Gamma for the sound velocities of the elastic constants measured by Claytor and Marshall 1960 at 4.2 K, against the branches of phonondb mp-23268, from which the VDOS curves of NaI_sg225_SodiumIodide.ncmat are made, at its relaxed cell (a = 6.4014 Aa). The phonondb branches differ from Woods et al. (TO at Gamma, LO at Gamma, TA at X, LA at X, TO at X, LO at X, TA at L, LA at L, TO at L, LO at L) by -0.6%, +0.0%, -13.0%, -9.9%, -2.8%, -1.2%, -1.7%, -1.3%, -1.4% and +0.1%. Its elastic constants are C11 36.6, C12 9.0 and C44 6.34 GPa, against 37.6, 8.0 and 7.81 GPa measured. The acoustic modes along [100] are too soft, so the VDOS curves of NaI_sg225_SodiumIodide.ncmat raise the energies below 10 meV (no dispersion is calculated for them). On request: the branches of the shell model VI of Cowley et al. 1963, fitted to the frequencies of Woods et al. and to the elastic constants, which differ from them by -1.1%, -1.1%, -0.7%, +3.9%, -3.3%, -0.5%, -2.4%, -0.2%, +0.5% and -0.6%."
 
 [[plot.data]]
 literature = "woods1963_nai"
@@ -96,6 +102,13 @@ literature = "togo_phonondb_mp23268_nai"
 line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.002 THz, and the curves were checked by eye."
 vdos_of_datafile = "NaI_sg225_SodiumIodide_phonondb.ncmat"
+
+[[plot.data]]
+literature = "cowley1963_nai_model6"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap: the largest second difference along a branch is 0.002 THz, and the curves were checked by eye."
+vdos_of_datafile = "NaI_sg225_SodiumIodide_cowley.ncmat"
+extra = true
 
 [[plot]]
 kind = "vdos"

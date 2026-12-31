@@ -27,12 +27,15 @@
 # Mo-002, and msd against measured and modelled Debye-Waller factors.
 # Printed: the numbers of the README (also the total cross sections against
 # EXFOR). Also the files for ncrystal-datalib: validation plots and data
-# from publications.
+# from publications (with the dispersion and the model of Powell et al.
+# 1977 recalculated by scripts/powell.py, and its VDOS for the comparison
+# of curves).
 
 import csv
 
 import NCrystal as NC
 import numpy as np
+import powell
 
 from ncdataprep import compare, matutils, plots
 
@@ -520,6 +523,44 @@ literature = "sears1991_mo"
 element = "Mo"
 
 [[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-H", "Gamma-N", "Gamma-P-H"]
+direction_vectors = {{ "Gamma-H" = [1, 0, 0], "Gamma-N" = [1, 1, 0], \
+"Gamma-P-H" = [1, 1, 1] }}
+comment = "Powell et al. 1977 measured 139 phonon frequencies of molybdenum \
+at 296 K (Table 8). The seventh-neighbour Born-von Karman model they fitted \
+to them (Table 9), whose phonon spectrum is the VDOS curve of Mo_sg229.ncmat \
+(read off a figure of Landolt-Boernstein), recalculated from the printed \
+constants, reproduces them with a root mean square deviation of {rms:.1f}% \
+(chi^2 per mode {chi2:.2f}, Kohn anomalies missed). Its elastic constants, \
+c11 {c11:.0f}, c12 {c12:.0f} and c44 {c44:.0f} GPa, differ from those of \
+Featherston and Neighbours 1963 at 300 K ({f11:.0f}, {f12:.0f} and {f44:.0f} \
+GPa): its transverse sound velocity of c44 is 5% low, that of (c11 - c12)/2 \
+7% high. xi is along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units \
+of the cubic cell (H at xi=1, N at 0.5, P at 0.5)."
+max_shown = 21
+max_shown_reason = "The seven measured branches, the seven sound velocities \
+and the seven branches of the model."
+
+[[plot.data]]
+literature = "powell1977_mo"
+
+[[plot.data]]
+literature = "featherston1963_mo"
+
+[[plot.data]]
+literature = "powell1977_mo_model"
+line = true
+line_reason = "Each branch is computed from the printed force constants at \
+steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation, fixed by \
+symmetry along each direction (checked as eigenvectors of the dynamical \
+matrix): L along the wave vector, T (two equal branches) across it, and \
+along [xi,xi,0] T1 along [1,-1,0] (Sigma4) and T2 along [0,0,1] (Sigma3)."
+vdos_of_cfg = ""
+
+[[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
@@ -611,12 +652,83 @@ def export_dw():
         'debye_waller_b', [ { 'temperatures_K' : ts, 'b_AA2' : r4(
             8 * np.pi**2 * sears_msd( ts ) ) } ], calculated = True )
 
+def export_dispersion():
+    # Dispersion: the frequencies of Table 8 of Powell et al., the branches
+    # of their model (Table 9) and the sound velocities of Featherston and
+    # Neighbours at 300 K. Also the VDOS of the model for the comparison of
+    # curves.
+    pr = ref( [ 'B.M.Powell', 'P.Martel', 'A.D.B.Woods' ], 'Phonon'
+              ' properties of niobium, molybdenum, and their alloys',
+              'Canadian Journal of Physics 55 (1977) 1601-1612', 1977,
+              '10.1139/p77-204' )
+    pts = powell.measured_points()
+    ser = []
+    for d, b in dict.fromkeys( ( d, b ) for d, b, *_ in pts ):
+        sel = [ p for p in pts if p[:2] == ( d, b ) ]
+        ser.append( { 'temperature_K' : 296.0, 'direction' : d,
+                      'branch' : b, 'xi' : [ p[2] for p in sel ],
+                      'frequency_THz' : [ p[3] for p in sel ],
+                      'frequency_err_THz' : [ p[4] for p in sel ] } )
+    compare.export_literature(
+        'powell1977_mo', pr, 'Phonon frequencies of molybdenum measured by'
+        ' coherent inelastic neutron scattering at 296 K, with their errors,'
+        ' Table 8 of the publication, along [xi,0,0], [xi,xi,0] (T1 is the'
+        ' branch printed as Sigma4, polarised along [1,-1,0], T2 that'
+        ' printed as Sigma3, along [0,0,1], by their frequencies at N) and'
+        ' [xi,xi,xi] (beyond P at xi = 0.5 the branches printed as F1 and'
+        ' F3), xi in reciprocal units of the cubic cell.', 'dispersion',
+        ser )
+    c = powell.featherston( 300 )
+    compare.export_literature(
+        'featherston1963_mo', ref( [ 'F.H.Featherston', 'J.R.Neighbours' ],
+                                   'Elastic constants of tantalum, tungsten,'
+                                   ' and molybdenum', 'Physical Review 130'
+                                   ' (1963) 1324-1333', 1963,
+                                   '10.1103/PhysRev.130.1324' ),
+        'Sound velocities of molybdenum at 300 K along [xi,0,0], [xi,xi,0]'
+        ' (T1 polarised along [1,-1,0], T2 along [0,0,1]) and [xi,xi,xi],'
+        ' calculated from the elastic constants c11, c12, c44 ='
+        f' {c[0]:.2f}, {c[1]:.2f}, {c[2]:.2f} GPa of Table IV of the'
+        ' publication (ultrasound) and the density of the cell of'
+        f' {fn} (a = {a} Aa).', 'sound_velocity',
+        [ { 'direction' : d, 'branch' : b, 'velocity_m_per_s' : round( v ),
+            'method' : 'elastic constants' }
+          for ( d, b ), v in powell.sound_velocities( c ).items() ] )
+    series = []
+    for name, ( _, xmax, _ ) in powell.directions.items():
+        xi = np.round( np.arange( round( 100 * xmax ) + 1 ) / 100, 2 )
+        for lbl, y in powell.branches( name, xi ).items():
+            series.append( { 'temperature_K' : 296.0, 'direction' : name,
+                             'branch' : lbl, 'xi' : [ float( v ) for v in xi ],
+                             'energy_meV' : r4( y ) } )
+    compare.export_literature(
+        'powell1977_mo_model', pr, 'Phonon branches of molybdenum calculated'
+        ' from the force constants of the seventh-neighbour tensor'
+        ' Born-von Karman model of Table 9 of the publication (fitted there'
+        ' to the frequencies measured at 296 K), as printed, along [xi,0,0],'
+        ' [xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell, at'
+        ' steps of 0.01 in xi.', 'dispersion', series, calculated = True )
+    d = np.loadtxt( matutils.subdir( 'output' ) / 'vdos_powell.txt' )
+    compare.export_vdos( fn, [ {
+        'label' : 'Born-von Karman model of Powell et al. 1977, recalculated',
+        'element' : el, 'origin' : 'VDOS of the seventh-neighbour tensor'
+        ' Born-von Karman model of B. M. Powell, P. Martel and A. D. B.'
+        ' Woods, Can. J. Phys. 55 (1977) 1601, doi 10.1139/p77-204, Table 9'
+        ' (296 K), on a 128^3 mesh (scripts/powell.py), the model behind the'
+        f' curve of {fn}', 'energy_eV' : d[:, 0], 'density' : d[:, 1] } ] )
+
 def datalib():
     # Files for ncrystal-datalib: validation plots and data from
     # publications.
-    compare.export_validation( fn, validation )
+    res = powell.numbers()
+    f0 = powell.featherston( 300 )
+    c11, c12, c44 = res['elastic_GPa']
+    compare.export_validation( fn, validation.format(
+        rms = 100 * res['rms'], chi2 = res['chi2'], c11 = c11, c12 = c12,
+        c44 = c44, f11 = f0[0], f12 = f0[1], f44 = f0[2] ) )
     export_thermo()
     export_dw()
+    export_dispersion()
 
 def main():
     plt = plots.plt()

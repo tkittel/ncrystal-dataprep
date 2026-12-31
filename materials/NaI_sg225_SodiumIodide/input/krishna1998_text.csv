@@ -2,9 +2,10 @@
 # in the abstract: Debye-Waller factors B (Aa^2) of NaI from integrated X-ray
 # powder intensities (Cu Ka, all-even and all-odd reflections), measured at
 # room temperature, 295(3)K (text), corrected for thermal diffuse scattering
-# (raising B by about 2%, text). Esd in the last digits in brackets. Table 1
-# of the publication prints the esd of B(Na) as 0.25 Aa^2.
+# (raising B by about 2%, text). Esd in the last digits in brackets, as in
+# Table 1 of the publication (the abstract prints the esd of B(Na) as 0.20
+# Aa^2).
 # Columns: element, B.
 element,B
-Na,2.63(20)
+Na,2.63(25)
 I,1.81(15)

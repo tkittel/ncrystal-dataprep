@@ -115,7 +115,20 @@ Triage (`triage.json`) and this review:
   part I. B comes from fits without relaxation of the O atoms. Only the
   delta column (relaxation along <111> at high temperature) comes from
   the fit with relaxation. The bracketed errors are taken as standard
-  deviations, as the paper states for its Tables 2 and 4.
+  deviations, as the paper states for its Tables 2 and 4. He derives a
+  Debye temperature of 393(10) K from these B above 400 C (p. 143), not
+  used here (B of O carries the static relaxation there). Table 2 and 4
+  of the paper are UO2 only.
+- Elastic constants: P. M. Macedo, W. Capps and J. B. Wachtman, J. Am.
+  Ceram. Soc. 47 (1964) 651, doi 10.1111/j.1151-2916.1964.tb13130.x
+  (text, no table): sound velocities at 25 C along [110] of a single
+  crystal (L 5624, T polarised [001] 2824, T polarised [1-10] 3612 m/s,
+  uncertainty about 0.5%) and c11, c12, c44 = 3.67(4), 1.06(2),
+  0.797(8) x 1e11 N/m^2, in `input/macedo1964_text.csv`. Their Reuss
+  bound of the shear modulus of the aggregate, printed 0.956 x 1e11
+  N/m^2, is 0.944 from their constants (5/(4/(c11 - c12) + 3/c44)). No
+  density is given: the velocities give the constants with 10.00 g/cm^3,
+  that of the cell of the file.
 - The tables of Osborne and Westrum (I, II), Willis (5) and Clausen et
   al. (1) were transcribed independently from the page images and are in
   `input/` as written by `scripts/fetch.py` (provenance in
@@ -136,8 +149,7 @@ Triage (`triage.json`) and this review:
   at 750 C, ceramic discs 8.71 g/cm^3, digitised from a figure, AE-222),
   Waschkowski et al. 1989 (22138002, Th from ThO2 and metal at 1.26 eV and
   above, Z. Naturforsch. A 44 (1989) 173, doi 10.1515/zna-1989-0302).
-- Not obtained: the elastic constants of ThO2 single crystals (Macedo et
-  al. 1964, requested in `open.json`), the melting point of Ronchi and
+- Not obtained: the melting point of Ronchi and
   Hiernaut 1996, the dispersion of Bryan et al. as numbers.
 
 ## Structure
@@ -190,12 +202,29 @@ Cv/Cp - 1 against Table I of Osborne and Westrum:
 Cp - Cv (T V beta^2 K, beta from Hoch and Momin, K = 202 GPa from the
 phonondb sound velocities) is 0.24% at 100K, 0.55% at 150K and 1.65% at
 298K. At 10 and 15K the measured Cp is above every candidate: it implies a
-Debye temperature of 351K at 10K, while the elastic constants of phonondb
-(c11 370, c12 117, c44 80 GPa) give 417K, those of the Materials Project
-405K and the shell model 440K. The report gives a probable error of 3% at
-10K and 1% at 14K, so this is not resolved here. The low-temperature
-agreement of NCrystal 4.4.6 at 10K is an accident of its E^2 extension
-below 9.5 meV (it is +16% at 21K).
+Debye temperature of 351K at 10K. The elastic constants measured by Macedo
+et al. 1964 at 25 C give 421.1K (Christoffel equation, mean 1/v^3 over
+directions, at the cell of the file), against 417.4K for phonondb, 405.4K
+for the Materials Project and 440.0K for the shell model. The sound
+velocities along [110] against those measured:
+
+| | L | T [001] | T [1-10] | c11, c12, c44 [GPa] | Debye limit [K] |
+| --- | --- | --- | --- | --- | --- |
+| Macedo et al. 1964 [m/s] | 5624 | 2824 | 3612 | 367, 106, 79.7 | 421.1 |
+| phonondb (proposed) | +0.1% | -1.0% | -2.7% | 370, 117, 80 | 417.4 |
+| Materials Project | +1.8% | -4.5% | -5.4% | 380, 141, 74 | 405.4 |
+| shell model | +8.3% | +10.1% | -4.9% | 392, 156, 97 | 440.0 |
+
+(phonondb and the Materials Project at their relaxed cells, 0.7% below
+the measured one). The acoustic branches of phonondb thus agree with the
+measured elastic constants, the shell model is too stiff in c12 and c44.
+The elastic constants rise on cooling, so the Debye temperature at 0K is,
+if anything, above 421K. The Cp measured at 10 and 15K (probable error 3%
+and 1%) is therefore the doubtful side: a Debye temperature of 351K would
+need sound velocities 17% lower. An excess of the sample (fused powder,
+impurities or surface modes) is a possible cause, not settled here. The
+low-temperature agreement of NCrystal 4.4.6 at 10K is an accident of its
+E^2 extension below 9.5 meV (it is +16% at 21K).
 
 ![Entropy](results/plots/entropy.svg)
 
@@ -287,7 +316,8 @@ file as the data file of the material, final:
 - If the curves of NCrystal 4.4.6 are kept, adopt the header alone
   (`output/ThO2_sg225_ThoriumDioxide_oclimax.ncmat`, needs a patchid and
   changelog)? Question in `open.json`.
-- Measured Cp at 10 and 15K above all candidates. Elastic constants of
-  Macedo et al. 1964 requested (`open.json`) to check the acoustic
-  branches.
+- Measured Cp at 10 and 15K above all candidates, while the elastic
+  constants of Macedo et al. 1964 agree with those of phonondb (Debye
+  limit 421K against 417K, 351K from Cp at 10K): the low temperature Cp
+  is the doubtful side.
 - Epithermal cross section of Th (element data, with Th_sg225).

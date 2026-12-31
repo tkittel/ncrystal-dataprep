@@ -1,0 +1,14 @@
+# Cowley, Cochran, Brockhouse and Woods, Phys. Rev. 131 (1963) 1030, Table
+# III (p. 1032): least-squares results for NaI at 100K, fitted to the
+# dispersion of Woods et al. 1963, the elastic constants and eps_inf (no
+# model V). A, B'', A', B' in e^2/2v (v = 2 r0^3), Z, d1, d2 in units of e,
+# alpha1, alpha2 in 1e-24 cm^3, with their errors. Empty: not varied (see
+# Table I). error_ratio: error of the model over the estimated
+# experimental error.
+# Columns: model, then per parameter value and error, error_ratio.
+model,A,A_err,Bpp,Bpp_err,Ap,Ap_err,Bp,Bp_err,Z,Z_err,alpha1,alpha1_err,alpha2,alpha2_err,d1,d1_err,d2,d2_err,error_ratio
+I,11.43,0.12,,,,,,,,,,,6.59,0.39,,,0.322,0.037,15.4
+II,11.12,0.18,-0.171,0.213,0.440,0.287,0.037,0.150,,,,,6.30,0.36,,,0.315,0.033,11.0
+III,8.93,0.25,-0.102,0.110,1.058,0.157,-0.164,0.077,0.806,0.023,,,5.87,0.20,,,0.201,0.024,2.92
+IV,7.77,0.19,-0.051,0.076,1.33,0.112,-0.371,0.061,0.662,0.02,2.74,0.33,3.30,0.28,,,0.116,0.027,1.40
+VI,9.94,1.03,-0.026,0.068,0.618,0.379,-0.041,0.064,0.890,0.077,1.98,0.32,4.34,0.14,-0.112,0.076,0.136,0.021,0.97
