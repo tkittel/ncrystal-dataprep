@@ -24,16 +24,19 @@
 
 # Plots for the README: Bragg cross sections of the structures compared, the
 # VDOS curve, heat capacity and entropy against Arblaster 2017, and msd
-# against measured and modelled Debye-Waller factors. Printed: the numbers
-# of the README (also the total cross sections against EXFOR). Also the
-# files for ncrystal-datalib: validation plots and data from publications.
+# against measured and modelled Debye-Waller factors, and the phonon
+# dispersion measured by Powell et al. 1977 against their force constant
+# model. Printed: the numbers of the README (also the total cross sections
+# against EXFOR). Also the files for ncrystal-datalib: validation plots and
+# data from publications.
 
 import csv
 
 import NCrystal as NC
 import numpy as np
+import produce
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import bvk, compare, matutils, plots
 
 fn = 'Nb_sg229.ncmat'
 el = 'Nb'
@@ -50,6 +53,8 @@ janaf_table = 'Nb-002'
 thermo_table = 'arblaster2017_table15.csv'
 thermo_src = 'Arblaster 2017'
 gamma = 0.00781
+cv_ranges = ( ( 10, 20 ), ( 20, 30 ), ( 30, 50 ), ( 50, 100 ), ( 100, 200 ),
+              ( 200, 300 ) )
 print_temps = ( 10, 20, 30, 40, 50, 60, 70, 80, 100, 120, 150, 200, 250,
                 298.15 )
 exfor = [
@@ -103,6 +108,116 @@ def thermo_ref():
 
 def files():
     return ( ( compare.old( vdos_label ), matutils.subdir( 'input' ) / fn ), )
+
+def candidate():
+    return ( compare.candidate( 'force constants of Powell et al. 1977' ),
+             matutils.subdir( 'output' ) / produce.fn_bvk )
+
+# Directions of Table 1 of Powell et al. 1977 (named as in ncrystal-datalib):
+# start and vector of q (units 2pi/a), end of zeta, and the blocks of
+# polarisations the dynamical matrix splits into along them (by symmetry).
+# Each measured branch is matched to the model branch (block, index in
+# energy within the block) nearest to it.
+directions = {
+    '[z00]' : ( 'Gamma-H', ( 0, 0, 0 ), ( 1, 0, 0 ), 1.0,
+                ( ( ( 1, 0, 0 ), ), ( ( 0, 1, 0 ), ) ) ),
+    '[zzz]' : ( 'Gamma-P-H', ( 0, 0, 0 ), ( 1, 1, 1 ), 1.0,
+                ( ( ( 1, 1, 1 ), ), ( ( 1, -1, 0 ), ) ) ),
+    '[zz0]' : ( 'Gamma-N', ( 0, 0, 0 ), ( 1, 1, 0 ), 0.5,
+                ( ( ( 1, 1, 0 ), ), ( ( 0, 0, 1 ), ), ( ( 1, -1, 0 ), ) ) ),
+    '[1/2 1/2 z]' : ( 'N-P-N', ( 0.5, 0.5, 0 ), ( 0, 0, 1 ), 1.0,
+                      ( ( ( 1, -1, 0 ), ), ( ( 1, 1, 0 ), ( 0, 0, 1 ) ) ) ),
+    '[zz1]' : ( 'H-N', ( 0, 0, 1 ), ( 1, 1, 0 ), 0.5,
+                ( ( ( 1, -1, 0 ), ), ( ( 1, 1, 0 ), ( 0, 0, 1 ) ) ) ) }
+THZ = 4.135667696 # meV
+
+def powell_table1():
+    # {(direction, branch): (zeta, nu, error)} of Table 1 of Powell et al.
+    # (THz), the error of nu or, where zeta has the error, none (0).
+    out = {}
+    for r in table( 'powell1977_table1.csv' ):
+        out.setdefault( ( r['direction'], r['branch'] ), [] ).append(
+            ( float( r['zeta'] ), float( r['nu (THz)'] ),
+              float( r['nu_error (THz)'] or 0 ) ) )
+    return { k : tuple( np.array( x ) for x in zip( *v, strict = True ) )
+             for k, v in out.items() }
+
+def model_branches( d, zeta ):
+    # Frequencies (THz) of the branches of the model of Powell et al. along
+    # direction d at zeta: {(block, index): array}.
+    _, q0, v, _, blocks = directions[d]
+    q = np.asarray( q0, dtype = float ) + np.outer( zeta, v )
+    rs, phis = bvk.neighbours( produce.powell_shells() )
+    w = 1.0 - np.cos( np.pi * q @ rs.T )
+    D = np.einsum( 'qn,nij->qij', w, phis ) / ( produce.mass * bvk.AMU )
+    out = {}
+    for i, b in enumerate( blocks ):
+        B = np.array( b, dtype = float )
+        B /= np.linalg.norm( B, axis = 1 )[:, None]
+        ev = np.linalg.eigvalsh( np.einsum( 'ai,qij,bj->qab', B, D, B ) )
+        for k in range( ev.shape[1] ):
+            out[i, k] = np.sqrt( np.clip( ev[:, k], 0, None ) ) / (
+                2 * np.pi * 1e12 )
+    if d == '[1/2 1/2 z]':
+        # The two branches polarised in the (1,-1,0) plane are degenerate at
+        # P (zeta 0.5) and pass through each other there: beyond P the upper
+        # one continues as the lower.
+        hi = np.asarray( zeta ) > 0.5
+        out[1, 0], out[1, 1] = ( np.where( hi, out[1, 1], out[1, 0] ),
+                                 np.where( hi, out[1, 0], out[1, 1] ) )
+    return out
+
+def matched( d, zeta, nu ):
+    # The model branch matched to a measured branch (zeta, nu) along d.
+    br = model_branches( d, zeta )
+    return min( br, key = lambda k: np.mean( ( nu / br[k] - 1 )**2 ) )
+
+def plot_dispersion( plt ):
+    # Table 1 of Powell et al. against their model. Printed: mean and rms of
+    # measured/model-1 per branch. Returns the rms per branch and of all.
+    meas = powell_table1()
+    fig, axs = plt.subplots( 1, 5, figsize = ( 7.6, 3.8 ), sharey = True,
+                             layout = 'constrained', width_ratios = [
+                                 v[3] + 0.2 for v in directions.values() ] )
+    ax_of = dict( zip( directions, axs, strict = True ) )
+    lbl = compare.proposed( '' )
+    st = { **compare.style( lbl ), 'color' : 'C0', 'lw' : 1.0 }
+    allr, rms, first = [], {}, True
+    for d, ( name, _, _, zmax, _ ) in directions.items():
+        x = np.linspace( 0, zmax, 101 )
+        for i, y in enumerate( model_branches( d, x ).values() ):
+            ax_of[d].plot( x, THZ * y, **st, label = (
+                candidate()[0].replace( 'force constants', 'model' )
+                if first and i == 0 else None ) )
+        for ( dd, b ), ( z, nu, _ ) in meas.items():
+            if dd != d:
+                continue
+            k = matched( d, z, nu )
+            r = nu / model_branches( d, z )[k] - 1
+            allr += list( r )
+            rms[d, b] = np.sqrt( ( r**2 ).mean() )
+            print( f'{d} {b}: {len( z )} points, model branch {k},'
+                   f' measured/model-1 mean {100 * r.mean():+.2f}%, rms'
+                   f' {100 * rms[d, b]:.2f}%' )
+            ax_of[d].plot( z, THZ * nu, 'o', ms = 2.5, mfc = 'none',
+                           color = 'k', mew = 0.6, label = (
+                               compare.measured( 'Powell et al. 1977,'
+                                                 ' 296K' )
+                               if first else None ) )
+            first = False
+        ax_of[d].set_title( name, loc = 'left', fontsize = 9 )
+        ax_of[d].set_xlim( 0, zmax )
+        ax_of[d].set_xlabel( 'zeta' )
+    allr = np.array( allr )
+    rms['all'] = np.sqrt( ( allr**2 ).mean() )
+    print( f'all {len( allr )} points: mean {100 * allr.mean():+.2f}%, rms'
+           f' {100 * rms["all"]:.2f}%' )
+    axs[0].set_ylabel( 'Phonon energy [meV]' )
+    axs[0].set_ylim( 0, 30 )
+    fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower '
+                'center', ncols = 2, frameon = False, fontsize = 7 )
+    plots.save( fig, 'dispersion.svg' )
+    return rms
 
 def plot_structures( plt ):
     inp = matutils.subdir( 'input' )
@@ -182,11 +297,35 @@ def plot_thermo( plt ):
     axs[2].set_ylabel( 'Phonon energies\nfrom entropy [%]' )
     axs[2].set_xlabel( 'Temperature [K]' )
     axs[2].set_xlim( 0, 300 )
+    cl, cf = candidate()
+    Ec, gc = compare.full_vdos( cf )
+    cvc = np.array( [ compare.cv( Ec, gc, t ) for t in T ] )
+    dc = compare.softening( Ec, gc, T, S, gamma )
+    stc = compare.style( cl )
+    axs[0].plot( Tc, [ compare.cv( Ec, gc, t ) for t in Tc ], label = cl,
+                 **stc )
+    axs[1].plot( T, cvc / ( cp - gamma * T ) - 1, marker = 'o', ms = 3,
+                 label = f'{cl}, against Cp - gamma T', **stc )
+    axs[2].plot( T, 100 * dc, marker = 'o', ms = 3,
+                 label = f'{cl}, from S - gamma T', **stc )
     for ax in axs:
         ax.legend( frameon = False, fontsize = 7 )
     for ax in axs[1:]:
         ax.axhline( 0, color = 'k', lw = 0.5 )
     plots.save( fig, 'thermo.svg' )
+    for ( l_, c_, d_, e_, g_ ) in ( ( files()[0][0], cv, dg, E, g ),
+                                    ( cl, cvc, dc, Ec, gc ) ):
+        r = c_ / ( cp - gamma * T ) - 1
+        print( f'{l_}: theta0 {compare.theta0( e_, g_ ):.1f}K, mean energy'
+               f' {1e3 * np.trapezoid( e_ * g_, e_ ):.2f} meV, mean'
+               ' Cv/(Cp-gamma T)-1 ' + ', '.join(
+                   f'{lo}-{hi}K {100 * r[k].mean():+.1f}%'
+                   for ( lo, hi ), k in zip( cv_ranges, compare.in_ranges(
+                       T, cv_ranges ), strict = True ) )
+               + '; energies from S-gamma T ' + ', '.join(
+                   f'{t:g}K {100 * x:+.1f}%' for t, x in
+                   zip( T, d_, strict = True ) if t in ( 50, 100, 200,
+                                                        298.15 ) ) )
     for t, c, p, x, y in zip( T, cv, cp, d0, dg, strict = True ):
         if t in print_temps:
             print( f'T={t:g}K: Cv {c:.3f}, Cp {p:.3f}, Cp-gamma T '
@@ -208,6 +347,9 @@ def plot_msd( plt ):
     lbl = files()[0][0]
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
     ax.plot( T, m, label = lbl, **compare.style( lbl ) )
+    cl, cf = candidate()
+    ax.plot( T, [ NC.createInfo( f'{cf};temp={t}K' ).atominfos[0].msd
+                  for t in T ], label = cl, **compare.style( cl ) )
     ts = np.array( [ 20, 50, 100, 150, 200, 293, 400, 500, 600 ] )
     ax.plot( ts, sears_msd( ts ), 's', ms = 4, color = 'C0', mfc = 'none',
              label = 'model of Sears and Shelley 1991 (calculated)' )
@@ -232,6 +374,18 @@ def plot_msd( plt ):
            f' against Sears and Shelley ({sears_msd( 293 ):.5f}); at 20K '
            f'{m20:.5f}, Sears and Shelley {sears_msd( 20 ):.5f} '
            f'({m20 / sears_msd( 20 ) - 1:+.1%})' )
+    c293 = NC.createInfo( f'{cf};temp=293K' ).atominfos[0].msd
+    print( f'{cl}: msd at 293K {c293:.5f} Aa^2 (B {k * c293:.3f} Aa^2),'
+           f' {c293 / m293 - 1:+.1%} against the file,'
+           f' {c293 / ( b / k ) - 1:+.1%} against Butt et al.; mesh sum of'
+           ' the model'
+           f' {bvk.msd( produce.powell_model(), produce.mass, 293 ):.5f}' )
+    wl = np.array( [ 0.6, 1.0, 1.8 ] )
+    xb = [ NC.load( f'{f_};temp=293.15K;comp=bragg' ).scatter.xsect( wl = wl )
+           for f_ in ( f, cf ) ]
+    print( 'candidate: Bragg cross sections at 0.6, 1, 1.8Aa, 293.15K '
+           + ' '.join( f'{100 * ( x / y - 1 ):+.1f}%' for x, y in zip(
+               xb[1], xb[0], strict = True ) ) )
     for wl in ( 1.0, 2.0 ):
         x = [ NC.load( f'{f};temp=293K;comp=bragg;vdoslux=3' )
               .scatter.xsect( wl = wl ) ]
@@ -275,8 +429,20 @@ def summary():
                f'{ai.debyeTemperature:.1f}K' )
 
 validation = """\
-# Validation of Nb_sg229.ncmat against measured total cross sections and
-# Debye-Waller factor, and evaluated heat capacities and entropies.
+# Validation of Nb_sg229.ncmat against measured total cross sections,
+# Debye-Waller factor and phonon dispersion, and evaluated heat capacities
+# and entropies.
+
+[[datafile]]
+file = "Nb_sg229_bvk_powell1977.ncmat"
+label = "force constants of Powell et al. 1977"
+reason = "VDOS calculated from the seventh neighbour force constants that \
+Powell et al. 1977 fitted to the phonons of niobium measured at 296 K (220 \
+frequencies within RMS_ALL% rms). It is nearly the curve of Nb_sg229.ncmat: \
+same mean energy (18.0 meV), mean squared displacement at 293 K 1.6% lower \
+(B 0.516 against 0.524 Aa^2), heat capacity 1.3% lower at 20 K and within \
+0.5% from 30 to 298 K, Bragg cross sections at 293 K 0.7% higher at 1 Aa."
+extra = true
 
 [[plot]]
 kind = "total_xs"
@@ -338,7 +504,10 @@ listed there). Niobium is superconducting below 9.29 K. Nb_sg229.ncmat \
 equals the total Cp within 0.3% from 50 to 120 K, so it is 4.6 to 7.8% \
 higher than Cp - gamma T from 40 to 298 K: the curve is a few % too soft, or \
 the electronic part is smaller than gamma T over 40 K, as the electron-phonon \
-enhancement of gamma fades on heating. The table ends at 298.15 K."
+enhancement of gamma fades on heating. The force constants fitted by Powell \
+et al. 1977 to the phonons measured at 296 K (on request) give the same heat \
+capacity within 0.5% from 30 to 298 K, so the measured phonons do not support \
+a stiffer curve at room temperature. The table ends at 298.15 K."
 xmin = 10
 xmax = 300
 
@@ -372,7 +541,9 @@ comment = "B = 0.49(2) Aa^2 of Butt et al. 1988 at 293 K is 6.5% below that \
 of Nb_sg229.ncmat (0.524 Aa^2), 1.7 times its error. The model of Sears and \
 Shelley 1991, fitted to the phonon spectrum of Sharp 1969, is 14% lower at \
 293 K (0.451 Aa^2). Phonons 3.6% stiffer, which match Butt et al., would \
-raise the Bragg cross section by 3.0% at 1 Aa wavelength (5.9% at 0.6 Aa)."
+raise the Bragg cross section by 3.0% at 1 Aa wavelength (5.9% at 0.6 Aa). \
+The force constants fitted by Powell et al. 1977 to the phonons measured at \
+296 K (on request) give B = 0.516 Aa^2, 5% above Butt et al."
 xmin = 2
 xmax = 1000
 
@@ -383,6 +554,37 @@ element = "Nb"
 [[plot.data]]
 literature = "sears1991_nb"
 element = "Nb"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-H", "Gamma-P-H", "Gamma-N", "N-P-N", "H-N"]
+comment = "Phonon frequencies of niobium measured at 296 K by inelastic \
+neutron scattering (Table 1 of Powell et al. 1977), against the branches of \
+the seventh neighbour force constant model they fitted to them. The 220 \
+frequencies are within RMS_ALL% (rms) of the model, at most 4.5% (rms) in a \
+branch (G4 and G1 from H to N, where the model misses the anomalies). The \
+phonon spectrum of the model is that of the extra data file of these force \
+constants, nearly that of Nb_sg229.ncmat (from an eighth neighbour fit to the \
+same measurements). xi is the reduced wave vector in units of 2pi/a along \
+[xi,0,0], [xi,xi,xi] and [xi,xi,0] from Gamma, from N (1/2,1/2,0) along \
+[0,0,xi] and from H (0,0,1) along [xi,xi,0]."
+
+[[plot.data]]
+literature = "powell1977_nb"
+
+[[plot.data]]
+literature = "powell1977_nb_model"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of \
+0.01 in xi, smooth by construction."
+branch_reason = "Each measured branch is matched to the calculated branch of \
+the same symmetry (polarisation block of the dynamical matrix) that is \
+nearest to it in rms. Calculated branches with no measured one are \
+unlabelled. On N-P-N the two branches polarised in the (1,-1,0) plane pass \
+through each other at P, so D3 is the upper one before P and the lower one \
+after it."
+vdos_of_datafile = "Nb_sg229_bvk_powell1977.ncmat"
 
 [[plot]]
 kind = "vdos"
@@ -464,12 +666,56 @@ def export_dw():
         'debye_waller_b', [ { 'temperatures_K' : ts, 'b_AA2' : r4(
             8 * np.pi**2 * sears_msd( ts ) ) } ], calculated = True )
 
-def datalib():
+def export_dispersion():
+    # The phonon frequencies of Table 1 of Powell et al. 1977 and the
+    # branches of their model, labelled by the matched branches of the table.
+    reference = ref( [ 'B.M.Powell', 'P.Martel', 'A.D.B.Woods' ],
+                     'Phonon properties of niobium, molybdenum, and their'
+                     ' alloys', 'Canadian Journal of Physics 55 (1977)'
+                     ' 1601-1612', 1977, '10.1139/p77-204' )
+    meas = powell_table1()
+    compare.export_literature(
+        'powell1977_nb', reference, 'Phonon frequencies of niobium at 296 K,'
+        ' measured by coherent inelastic neutron scattering on single'
+        ' crystals (from Nakagawa and Woods 1963 and Powell et al. 1968),'
+        ' Table 1 of the publication, with the errors of the frequencies'
+        ' where printed (else the wave vector carries the error, not shown).'
+        ' xi is the reduced wave vector in units of 2pi/a along [xi,0,0]'
+        ' (Gamma-H), [xi,xi,xi] (Gamma-P-H), [xi,xi,0] (Gamma-N), from'
+        ' (1/2,1/2,0) along [0,0,xi] (N-P-N) and from (0,0,1) along'
+        ' [xi,xi,0] (H-N).', 'dispersion',
+        [ { 'temperature_K' : 296.0, 'direction' : directions[d][0],
+            'branch' : b, 'xi' : z.tolist(), 'frequency_THz' : nu.tolist(),
+            'frequency_err_THz' : err.tolist() }
+          for ( d, b ), ( z, nu, err ) in meas.items() ] )
+    series = []
+    for d, ( name, _, _, zmax, _ ) in directions.items():
+        xi = np.round( np.arange( round( 100 * zmax ) + 1 ) / 100, 2 )
+        lbl = { matched( d, z, nu ) : b
+                for ( dd, b ), ( z, nu, _ ) in meas.items() if dd == d }
+        for k, y in model_branches( d, xi ).items():
+            series.append( { 'temperature_K' : 296.0, 'direction' : name,
+                             **( { 'branch' : lbl[k] } if k in lbl else {} ),
+                             'xi' : xi.tolist(),
+                             'energy_meV' : r4( THZ * y ) } )
+    compare.export_literature(
+        'powell1977_nb_model', reference, 'Phonon branches of niobium'
+        ' calculated from the seventh neighbour Born-von Karman model fitted'
+        ' by Powell et al. to the dispersion measured at 296 K (force'
+        ' constants of their Table 9), at steps of 0.01 in xi.',
+        'dispersion', series, calculated = True )
+
+def datalib( numbers ):
     # Files for ncrystal-datalib: validation plots and data from
     # publications.
-    compare.export_validation( fn, validation )
+    text = validation
+    for k, v in sorted( numbers.items(), key = lambda x: -len( x[0] ) ):
+        text = text.replace( k, v )
+    compare.export_validation( fn, text )
+    compare.export_datafile( produce.fn_bvk )
     export_thermo()
     export_dw()
+    export_dispersion()
 
 def main():
     plt = plots.plt()
@@ -477,9 +723,10 @@ def main():
     plot_vdos( plt )
     plot_thermo( plt )
     plot_msd( plt )
+    rms = plot_dispersion( plt )
     exfor_ratios()
     summary()
-    datalib()
+    datalib( { 'RMS_ALL' : f'{100 * rms["all"]:.1f}' } )
 
 if __name__ == '__main__':
     main()

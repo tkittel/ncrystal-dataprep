@@ -26,7 +26,8 @@
 # displacements), the force constants of the Materials Project for mp-4429
 # (VDOS and uij used), and the phonons of phonondb for wollastonite-2M
 # (mp-5733, second opinion), and values from tables of publications: heat
-# capacities and the isotropic displacements of wollastonite-1A.
+# capacities, the isotropic displacements of wollastonite-1A (Ohashi and
+# Finger 1978) and its principal rms displacements (Ohashi 1984).
 # NIST-JANAF has no table of CaSiO3, and EXFOR no measurements of it (see
 # README.md).
 
@@ -227,12 +228,70 @@ OC2,O8,0.1820,0.0886,0.3704,0.70,0.1811,0.0887,0.3703,0.85,0
 OC3,O7,0.1827,0.0907,0.0121,0.73,0.1823,0.0912,0.0119,0.84,0
 """
 
+ohashi6 = ( """\
+# Y. Ohashi, 'Polysynthetically-twinned structures of enstatite and
+# wollastonite', Phys. Chem. Minerals 10, 217-229 (1984)
+# Table 6: Equivalent isotropic temperature factors (A^2) and principal root
+# mean square amplitudes (A) of thermal ellipsoids in enstatite and
+# wollastonite polytypes. Printed p. 221, PDF p. 5.
+# Sample: wollastonite-1T (WO1T) from Willsboro, New York; wollastonite-2M
+# (WO2M) from Esashi mine, Japan (CaSiO3); clinoenstatite (CLEN) and
+# orthoenstatite (OREN) MgSiO3 synthetic flux-grown (J. Ito). Single
+# crystals, MoKalpha four-circle X-ray diffraction, room temperature.
+# Reordered by polytype: WO1T first, then WO2M, CLEN, OREN (print has the Beq
+# block then the rms block, three sites across). _esd in units of last digit.
+# 'a' = footnote a: non-positive definite quadratic surface, smallest
+# eigenvalue slightly negative close to zero.
+# Flag: WO1T OA3 and OB3 Beq appear swapped in print: from the printed rms
+# amplitudes Beq = (8 pi^2/3) sum u^2 gives OA3 0.70 and OB3 0.59, printed
+# OA3 0.59(3), OB3 0.70(4). Values kept as printed.
+# Only the rows of wollastonite (WO1T, WO2M) are kept here (those of
+# enstatite left out). unsure = 1 marks the OA3 and OB3 rows of WO1T (flag
+# above).
+"""
+         'polytype,site,Beq (A^2),Beq_esd,rms1 (A),rms1_esd,rms2 (A),'
+         'rms2_esd,rms3 (A),rms3_esd,unsure\n'
+         """WO1T,M1,0.63,1,0.067,2,0.094,2,0.103,1,0
+WO1T,M2,0.66,1,0.065,2,0.094,2,0.108,1,0
+WO1T,M3,0.58,1,0.064,2,0.091,2,0.097,1,0
+WO1T,Si1,0.49,1,0.057,3,0.087,2,0.089,2,0
+WO1T,Si2,0.49,1,0.055,3,0.088,2,0.089,2,0
+WO1T,Si3,0.49,1,0.059,3,0.082,2,0.092,2,0
+WO1T,OA1,0.74,4,0.085,6,0.100,5,0.106,5,0
+WO1T,OA2,0.77,4,0.091,6,0.099,6,0.105,5,0
+WO1T,OA3,0.59,3,0.083,6,0.094,6,0.104,5,1
+WO1T,OB1,0.91,4,0.082,6,0.099,6,0.135,5,0
+WO1T,OB2,0.96,4,0.085,6,0.097,6,0.140,5,0
+WO1T,OB3,0.70,4,0.076,6,0.087,6,0.095,6,1
+WO1T,OC1,0.98,4,0.064,7,0.117,5,0.139,5,0
+WO1T,OC2,0.76,4,0.060,8,0.093,6,0.129,4,0
+WO1T,OC3,0.75,4,0.064,8,0.098,6,0.121,5,0
+WO2M,M1,0.61,1,0.063,4,0.085,3,0.109,2,0
+WO2M,M2,0.56,2,0.053,4,0.091,2,0.102,2,0
+WO2M,M3,0.60,1,0.053,4,0.085,2,0.114,2,0
+WO2M,Si1,0.47,3,0.064,7,0.074,4,0.091,3,0
+WO2M,Si2,0.54,3,0.068,6,0.083,4,0.095,3,0
+WO2M,Si3,0.49,2,0.053,5,0.084,3,0.093,3,0
+WO2M,OA1,0.63,6,a,,0.102,11,0.117,7,0
+WO2M,OA2,0.75,6,0.068,2,0.087,8,0.127,10,0
+WO2M,OA3,0.55,5,a,,0.087,9,0.122,9,0
+WO2M,OB1,0.70,6,a,,0.097,9,0.138,9,0
+WO2M,OB2,0.89,5,0.041,2,0.099,9,0.149,8,0
+WO2M,OB3,0.70,5,0.047,2,0.089,8,0.128,8,0
+WO2M,OC1,0.95,5,0.076,10,0.107,8,0.137,6,0
+WO2M,OC2,0.86,6,0.070,12,0.113,9,0.122,8,0
+WO2M,OC3,0.72,6,0.053,16,0.100,9,0.121,8,0
+""" )
+
 TABLES = {
     'krupka1985_table7.csv' : ( krupka7, *KRUPKA ),
     'krupka1985_table13.csv' : ( krupka13, *KRUPKA ),
     'ohashi1978_table5.csv' : (
         ohashi5, 'Y. Ohashi and L. W. Finger, Am. Mineral. 63 (1978) 274',
-        None, 'https://www.minsocam.org/ammin/AM63/AM63_274.pdf' ) }
+        None, 'https://www.minsocam.org/ammin/AM63/AM63_274.pdf' ),
+    'ohashi1984_table6.csv' : (
+        ohashi6, 'Y. Ohashi, Phys. Chem. Minerals 10 (1984) 217',
+        '10.1007/BF00309314', None ) }
 
 def tables( p ):
     for fn, ( text, origin, doi, url ) in TABLES.items():

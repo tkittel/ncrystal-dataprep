@@ -23,6 +23,15 @@ UO2_sg225_UraniumDioxide.ncmat of NCrystal 4.4.6:
 - **Data lines unchanged**: cell a=5.4682 Aa, density 10.9694 g/cm3, VDOS
   curves of U and O at 600K. No cross section or Bragg edge changes. Hence
   no `nctest_reason`.
+- **Tested against the tables of Noguere et al. 2020, Pang et al. 2014
+  and Willis 1963** (see Dynamics): the curves of the file are Tables I and
+  II of Noguere et al. at 600K (identical above 4 and 7.2 meV), which can
+  therefore replace the ncrystal-extra file as the source. Their peaks lie
+  within 1 to 3 meV of those Pang et al. measured, but their lowest
+  energies follow a Debye temperature of 432K against 386K from the
+  measured sound velocities, and the characteristic temperature of Willis
+  1963 (377(10)K above 400C) is 6% below that of the file (399K). Kept,
+  question in `open.json`.
 
 ## Review of the existing file
 
@@ -58,15 +67,36 @@ checked:
   4.0, Materials Project, no phonon DOS for UO2).
 - G. Noguere et al., Phys. Rev. B 102 (2020) 134312,
   https://doi.org/10.1103/PhysRevB.102.134312 (VDOS curves), and the
-  ncrystal-extra data file at 300K.
+  ncrystal-extra data file at 300K. Tables I and II (pp. 8 to 11), the
+  partial DOS of U and O (1/eV) at 300, 350, 420, 600, 900, 1200 and 1675K
+  in steps of 0.4 meV up to 80 meV, fitted to inelastic
+  neutron scattering of depleted UO2 pellets (IN6 and IN4, ILL) with an ab
+  initio prior, are in `input/` (`scripts/fetch.py`, two independent
+  transcriptions checked against the page). In Table I the 1675K column
+  rises from 8.8 to 10.4 meV in equal steps, which looks interpolated (as
+  printed).
+- J. W. L. Pang, A. Chernatynskiy, B. C. Larson, W. J. L. Buyers, D. L.
+  Abernathy, K. J. McClellan and S. R. Phillpot, "Phonon density of states
+  and anharmonicity of UO2", Phys. Rev. B 89 (2014) 115132,
+  https://doi.org/10.1103/PhysRevB.89.115132: phonon energies and
+  linewidths of a single crystal along [001], [110] and [111] at 295 and
+  1200K (Tables A1 to A3, 115 rows), in `input/` (`scripts/fetch.py`, two
+  independent transcriptions checked against the page), and the peaks of
+  their neutron weighted PDOS of a sintered sample (text of p. 3: 12, 21,
+  33, 56 and 72 meV and a cut-off at 81 meV at 295K, 11, 19, 30, 55 and 70
+  meV at 1200K). In Table A1 the TA point at (0.8,0.8,0) is 19.8(1) meV at
+  1200K, above its 18.26(7) meV at 295K, while all neighbours soften by
+  0.6 to 1.1 meV: probably a misprint, left out here.
 - B. T. M. Willis, "Neutron diffraction studies of the actinide oxides II.
   Thermal motions of the atoms in uranium dioxide and thorium dioxide
   between room temperature and 1100 C", Proc. R. Soc. A 274 (1963) 134,
   https://doi.org/10.1098/rspa.1963.0118: Table 2 (page 138), B of U and
   O with standard deviations at nine temperatures from 20 to 1087C (0.31(4)
-  and 0.49(6) Aa^2 at 20C), transcribed and checked against the page. From
-  325C the refinement also displaces O along <111> (relaxation parameter
-  0.007 to 0.016).
+  and 0.49(6) Aa^2 at 20C), and the characteristic temperature 377(10)K
+  of UO2 above 400C (p. 143), in `input/` (`scripts/fetch.py`, two
+  independent transcriptions checked against the page). From 325C the
+  refinement also displaces O along <111> (relaxation parameter 0.007 to
+  0.016).
 - N. M. Butt, J. Bashir and M. Nasir Khan, "Compilation of temperature
   factors of cubic compounds", Acta Cryst. A49 (1993) 171,
   https://doi.org/10.1107/S0108767392006974: Table 1 (page 172), row UO2,
@@ -171,6 +201,76 @@ differs by more than 1%. The header now gives both measurements. The
 higher temperatures (213 to 1087C) are only in Willis 1963, where the
 file is 7 to 20% below for U.
 
+Willis 1963 also gives one characteristic temperature from the mean of m
+B over the atoms (his eq. (3), with T replaced by the reduced temperature
+T (V/V0)^(2 gamma), gamma 1.7, for the thermal expansion): 377(10)K above
+400C. Recomputed from his Table 2, eq. (3) gives 364 to 377K with T and
+377 to 393K with the reduced temperature (expansion 3.24e-5/K, p. 136)
+from 455 to 1087C. The same equation gives 399K for the 600K curves at
+every temperature (415K for the 300K curves), 6% above his value (about 2
+standard deviations), and at 293K 400K, the 400(8)K Butt et al. 1993
+derive from their recommended B (their mean B is the same mass weighted
+mean).
+
+### Partial DOS of Noguere et al. 2020
+
+The curves of the file are those of Tables I and II of Noguere et al. at
+600K, and the ncrystal-extra file those at 300K: above the first point of
+the data file (4 meV for U, 7.2 meV for O) they agree to 5e-7 of the
+maximum. Below, the data file has the E^2 law of NCrystal from that
+point, the tables have their own points from 0.4 meV. The full tables
+give a slightly larger msd at 293K (600K: U 0.00277, O 0.00610 Aa^2, file
+0.00272 and 0.00604, +1.8% and +1.0%). Mean energies and msd at 293K of
+the full tables:
+
+| T [K] | 300 | 350 | 420 | 600 | 900 | 1200 | 1675 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| U mean energy [meV] | 18.56 | 18.35 | 18.05 | 17.39 | 16.52 | 15.70 | 14.54 |
+| O mean energy [meV] | 46.48 | 46.40 | 46.35 | 46.22 | 45.66 | 45.04 | 44.49 |
+| U msd at 293K [Aa^2] | 0.00252 | 0.00257 | 0.00264 | 0.00277 | 0.00295 | 0.00314 | 0.00356 |
+| O msd at 293K [Aa^2] | 0.00604 | 0.00609 | 0.00629 | 0.00610 | 0.00629 | 0.00649 | 0.00684 |
+
+So the tables, published with the paper, can replace the ncrystal-extra
+file as the source of the curves (`open.json`).
+
+### Phonon dispersion of Pang et al. 2014
+
+The file has VDOS curves only, so no branch can be compared. Its curves
+are tested against the measured dispersion in three ways.
+
+Peaks. The neutron weighted PDOS Pang et al. measured has peaks at 12,
+21, 33, 56 and 72 meV at 295K (11, 19, 30, 55 and 70 meV at 1200K), which
+they relate to the TA, LA, TO1, TO2 and LO2 zone boundaries. The curves
+(meV):
+
+| | U peaks | O peaks | O upper edge (1% of max) |
+| --- | --- | --- | --- |
+| file (600K curves) | 12.0, 19.2, 30.0 | 32.0, 41.6, 47.6, 55.2, 69.2 | 79.6 |
+| 300K curves | 12.4, 16.8, 20.0, 30.8 | 32.0, 42.4, 47.2, 55.6, 69.6 | 79.6 |
+
+The peaks of the 600K curves are those of Pang et al. at 1200K rather than
+295K, 1 to 3 meV (5 to 9%) below the 295K values from 20 to 72 meV.
+
+Softening. E(1200K)/E(295K) - 1, mean over the points of each branch
+(without the flagged TA point): TA -6.6% (11 points), LA -5.7% (14), TO1
+-3.8% (13), LO1 -4.5% (17), TO2 -3.3% (9), LO2 -0.1% (16). The mean energy
+of the U curves of Noguere et al. falls by 15.4% from 300 to 1200K (6.3%
+from 300 to 600K), that of O by 3.1%. The acoustic branches, which hold
+most of the U weight, soften by 6 to 7%, so the U curves soften about
+twice as much with temperature as the measured phonons.
+
+Sound velocities. Fits E = c1 q + c3 q^3 to the points up to 0.4 r.l.u.
+at 295K give C11 = 385, C12 = 176 and C44 = 72 GPa (LA [001], TA [001],
+LA [110], with the density of the file. TA [110] gives 77 GPa, so it is
+polarised along [001]), a mean sound velocity of 3095 m/s and a Debye
+temperature at 0K of 386K. The curves of the file follow 432K below 6 meV
+(the 300K curves 448K), so they have about 30% too little weight at the
+lowest energies. With that weight restored below 6 meV, the msd of U at
+293K would rise by about 5% and that of O by 3%. The Debye temperature of
+the heat capacity at 0K of the file (432K, set by the E^2 law below its
+first point) is not testable by calorimetry: below 30K the measured Cp
+is magnetic.
+
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
 Heat capacity and entropy against Table 2 of Huntzicker and Westrum 1971
@@ -238,3 +338,12 @@ apply), and a measured phonon spectrum in numbers.
   293K from three later studies, while O is 11% above that. The
   measurements disagree among themselves. A new VDOS is outside a
   header-only pass.
+- The curves have too little weight below 6 meV against the sound
+  velocities of Pang et al. 2014 (Debye temperature 432K against 386K),
+  and their peaks are 1 to 3 meV below those measured at 295K. Correcting
+  the low energies would raise the msd of U by about 5% (towards Willis
+  1963) and of O by 3% (away from Butt et al. 1993). Kept, question in
+  `open.json`.
+- The source of the curves: Tables I and II of Noguere et al. 2020 hold
+  them (and those of five more temperatures), so the ncrystal-extra file
+  is not needed as a source (`open.json`).

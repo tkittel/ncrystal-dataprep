@@ -1,7 +1,7 @@
 summary = """
 Yttrium aluminium garnet (Y3Al5O12, YAG, cubic), stable up to its melting point at 2213K. The structure is the X-ray refinement of Nakatsuka et al. (1999), a=12.0062Aa at 296K. No site is cubic: the anisotropic displacements have the shapes of the PBEsol phonons of phonondb (mp-3050), whose VDOS curves are used as calculated.
 
-Against the heat capacity of a single crystal below 70K (Nikitov et al. 2024, read off their figures) and the calorimetry of Konings et al. (1998) above 30K, the harmonic heat capacity is 9% too high at 11K, 15% at 20K, 7 to 11% from 30 to 100K and 4% from 100 to 200K, and the entropy at 298.15K 3.3% (modes below about 20meV too soft). Curves made with OCLIMAX from the 2018 version of phonondb are softer (65%, 52%, 13 to 28% and 7% too high, entropy 6.2%). The two X-ray refinements of pure YAG of Dobrzycki et al. (2004) differ by 33 to 41% in Ueq. No measured total cross sections were found.
+Against the heat capacity of a single crystal below 70K (Nikitov et al. 2024, read off their figures) and the calorimetry of Konings et al. (1998) above 30K, the harmonic heat capacity is 9% too high at 11K, 15% at 20K, 7 to 11% from 30 to 100K and 4% from 100 to 200K, and the entropy at 298.15K 3.3% (modes below about 20meV too soft). Curves made with OCLIMAX from the 2018 version of phonondb are softer (65%, 52%, 13 to 28% and 7% too high, entropy 6.2%). The X-ray refinements of pure YAG (Nakatsuka et al. 1999, Dobrzycki et al. 2004) differ by 33 to 41% in Ueq of Y and O, and more for Al. No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -56,7 +56,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Y"
 cfg = [""]
-comment = "Ueq from the anisotropic displacements of two X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004), whose Ueq differ by 33 to 41% (Y, Al on 16a and O): COD 4312142 0.00365(12) and COD 4312143 0.00514(11) Aa^2 for Y. The data file gives 0.00363 Aa^2 at 293 K (0% and -29%). Curves made with OCLIMAX from the 2018 version of phonondb, which are too soft at low energies (see the heat capacity), give 0.00416 (+14% and -19%)."
+comment = "Ueq from the anisotropic displacements of two X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004), whose Ueq differ by 33 to 41% (Y, Al on 16a and O): COD 4312142 0.00365(12) and COD 4312143 0.00514(11) Aa^2 for Y. Nakatsuka et al. 1999 (X-ray, single crystal, 296 K, Beq without uncertainties) give U = Beq/(8 pi^2) = 0.00405 Aa^2 (data file at 296 K -9%), with Al above O, unlike the phonon spectra and the other refinements. The data file gives 0.00363 Aa^2 at 293 K (0% and -29%). Curves made with OCLIMAX from the 2018 version of phonondb, which are too soft at low energies (see the heat capacity), give 0.00416 (+14% and -19%)."
 xmin = 5
 xmax = 1000
 
@@ -68,11 +68,15 @@ element = "Y"
 literature = "dobrzycki2004_yag_cod4312143_y"
 element = "Y"
 
+[[plot.data]]
+literature = "nakatsuka1999_yag_y"
+element = "Y"
+
 [[plot]]
 kind = "msd"
 title = "displacements of Al"
 cfg = [""]
-comment = "Ueq from the anisotropic displacements of two X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004), whose Ueq differ by 33 to 41% (Y, Al on 16a and O). The Ueq of Al are averaged over its sites by multiplicity (16a 2, 24d 3): COD 4312143 0.00306(20) Aa^2. COD 4312142 is left out, as its Ueq of Al on 24d, 0.0011(3) Aa^2, is below the zero-point motion of Al in the phonon spectra (0.0018 Aa^2). The data file gives 0.00343 Aa^2 at 293 K (+12%). Curves made with OCLIMAX from the 2018 version of phonondb, which are too soft at low energies (see the heat capacity), give 0.00367 (+20%)."
+comment = "Ueq from the anisotropic displacements of two X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004), whose Ueq differ by 33 to 41% (Y, Al on 16a and O). The Ueq of Al are averaged over its sites by multiplicity (16a 2, 24d 3): COD 4312143 0.00306(20) Aa^2. COD 4312142 is left out, as its Ueq of Al on 24d, 0.0011(3) Aa^2, is below the zero-point motion of Al in the phonon spectra (0.0018 Aa^2). Nakatsuka et al. 1999 (X-ray, single crystal, 296 K, Beq without uncertainties) give U = Beq/(8 pi^2) = 0.00484 Aa^2 (data file at 296 K -29%), with Al above O, unlike the phonon spectra and the other refinements. The data file gives 0.00343 Aa^2 at 293 K (+12%). Curves made with OCLIMAX from the 2018 version of phonondb, which are too soft at low energies (see the heat capacity), give 0.00367 (+20%)."
 xmin = 5
 xmax = 1000
 
@@ -80,11 +84,15 @@ xmax = 1000
 literature = "dobrzycki2004_yag_cod4312143_al"
 element = "Al"
 
+[[plot.data]]
+literature = "nakatsuka1999_yag_al"
+element = "Al"
+
 [[plot]]
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Ueq from the anisotropic displacements of two X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004), whose Ueq differ by 33 to 41% (Y, Al on 16a and O): COD 4312142 0.0036(4) and COD 4312143 0.0048(3) Aa^2 for O. The data file gives 0.00455 Aa^2 at 293 K (+26% and -5%). Curves made with OCLIMAX from the 2018 version of phonondb, which are too soft at low energies (see the heat capacity), give 0.00482 (+34% and +1%)."
+comment = "Ueq from the anisotropic displacements of two X-ray refinements of single crystals of pure YAG at 293 K (Dobrzycki et al. 2004), whose Ueq differ by 33 to 41% (Y, Al on 16a and O): COD 4312142 0.0036(4) and COD 4312143 0.0048(3) Aa^2 for O. Nakatsuka et al. 1999 (X-ray, single crystal, 296 K, Beq without uncertainties) give U = Beq/(8 pi^2) = 0.00393 Aa^2 (data file at 296 K +17%), with Al above O, unlike the phonon spectra and the other refinements. The data file gives 0.00455 Aa^2 at 293 K (+26% and -5%). Curves made with OCLIMAX from the 2018 version of phonondb, which are too soft at low energies (see the heat capacity), give 0.00482 (+34% and +1%)."
 xmin = 5
 xmax = 1000
 
@@ -94,6 +102,10 @@ element = "O"
 
 [[plot.data]]
 literature = "dobrzycki2004_yag_cod4312143_o"
+element = "O"
+
+[[plot.data]]
+literature = "nakatsuka1999_yag_o"
 element = "O"
 
 [[plot]]

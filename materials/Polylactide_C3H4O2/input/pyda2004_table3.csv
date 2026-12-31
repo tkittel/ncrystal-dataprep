@@ -1,0 +1,40 @@
+# M. Pyda, R. C. Bopp, B. Wunderlich, 'Heat capacity of poly(lactic acid)',
+# J. Chem. Thermodynamics 36, 731-742 (2004), doi 10.1016/j.jct.2004.05.003
+# Table 3: Group vibrations of COO- and CHCH3-. Printed p. 738, PDF p. 8.
+# Frequencies in K (as printed). COO from polyester PPL, CHCH3 from PP. Blank
+# mode names in print are filled from the row above. 'C-CH, rocking' is
+# printed with a comma (presumably CH3).
+# Related: skeletal modes Nsk=9, Theta1=574 K, Theta2=Theta3=52 K; Ngr=18;
+# Tm=480 K; A0=3.9e-3 K mol J^-1 (Table 4).
+group,vibration mode,Frequency/K,Number of group vibrations,unsure
+COO,C=O stretching,2530,1,0
+COO,C=O in plane bending,980,1,0
+COO,C=O out of plane bending,840,1,0
+COO,C-O stretching,1800,1,0
+COO,O-C stretching,1632,0.11,0
+COO,O-C stretching,1385,0.22,0
+COO,O-C stretching,1385 to 1632,0.67,0
+COO,C-COO stretching,1215,1,0
+COO,Total,,6.00,0
+CHCH3,C-H asym. stretching,4662,1,0
+CHCH3,C-H asym. stretching,4259,1,0
+CHCH3,C-H sym. stretching,4147,1,0
+CHCH3,C-H asym. bending,2107,1,0
+CHCH3,C-H asym. bending,2101,1,0
+CHCH3,C-H sym. bending,1987,0.25,0
+CHCH3,C-H sym. bending,1973 to 1987,0.38,0
+CHCH3,C-H sym. bending,1973,0.37,0
+CHCH3,C-CH3 stretching,1568 to 1614,0.44,0
+CHCH3,C-CH3 stretching,1534 to 1614,0.56,0
+CHCH3,"C-CH, rocking (bending)",1453 to 1521,0.55,0
+CHCH3,"C-CH, rocking (bending)",1453,0.45,0
+CHCH3,C-CH3 rocking (bending),1361 to 1393,0.65,0
+CHCH3,C-CH3 rocking (bending),1333 to 1361,0.21,0
+CHCH3,C-CH3 rocking (bending),1336,0.14,0
+CHCH3,C-H stretching,4181,1,0
+CHCH3,C-H bending,1963 to 1973,0.42,0
+CHCH3,C-H bending,1966,0.58,0
+CHCH3,C-H bending,1944,0.64,0
+CHCH3,C-H bending,1916 to 1944,0.28,0
+CHCH3,C-H bending,1916,0.08,0
+CHCH3,Total,,12,0

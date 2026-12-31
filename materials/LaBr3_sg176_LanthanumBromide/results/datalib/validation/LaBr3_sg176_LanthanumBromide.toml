@@ -104,10 +104,14 @@ no_data_reason = "No measured phonon density of states of LaBr3 (inelastic neutr
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-M", "Gamma-K", "Gamma-A"]
-comment = "No measured phonon dispersion and no sound velocities of LaBr3 were found. At the zone centre: the six Raman active modes of Asawa 1968 (2 Ag, 1 E1g and 3 E2g, measured at 77 K, Table I of the publication). The branches of LaBr3_sg176_LanthanumBromide.ncmat, phonondb mp-23263 (PBEsol, with Born charges), are -7.0% on average (-10.8% to -5.0%) from them: E2g 74.1 against 83 cm-1, E2g 129.2 against 139.2 cm-1, E2g 138.8 against 146 cm-1, Ag 107.5 against 116 cm-1, Ag 128.8 against 137.6 cm-1, E1g 115.5 against 122 cm-1. The longitudinal optical modes reach 187 cm-1 along c and 178 cm-1 along a. The force constants and Born charges of the Materials Project (mp-23263, pheasy) give -6.9% on average (-12.9% to -3.0%): E2g 72.3, E2g 128.3, E2g 138.3, Ag 107.5, Ag 133.5, E1g 115.6 cm-1, and longitudinal optical modes up to 186 cm-1 along c and 178 cm-1 along a."
+comment = "No measured phonon dispersion and no sound velocities of LaBr3 were found. At the zone centre: the six Raman active modes of Asawa 1968 (2 Ag, 1 E1g and 3 E2g, measured at 77 K, Table I of the publication). The branches of LaBr3_sg176_LanthanumBromide.ncmat, phonondb mp-23263 (PBEsol, with Born charges), are -7.0% on average (-10.8% to -5.0%) from them: E2g 74.1 against 83 cm-1, E2g 129.2 against 139.2 cm-1, E2g 138.8 against 146 cm-1, Ag 107.5 against 116 cm-1, Ag 128.8 against 137.6 cm-1, E1g 115.5 against 122 cm-1. The longitudinal optical modes reach 187 cm-1 along c and 178 cm-1 along a. The force constants and Born charges of the Materials Project (mp-23263, pheasy) give -6.9% on average (-12.9% to -3.0%): E2g 72.3, E2g 128.3, E2g 138.3, Ag 107.5, Ag 133.5, E1g 115.6 cm-1, and longitudinal optical modes up to 186 cm-1 along c and 178 cm-1 along a. On request: the levels of LaBr3 that Richman et al. 1963 found in vibronic spectra of Pr3+ at 4.2 K (Table VIII) and assigned, tentatively, to zone centre modes. Against the nearest mode of LaBr3_sg176_LanthanumBromide.ncmat of the assigned representation: Bg 39 cm-1 -42.1%, E2g 68.2 cm-1 -7.9%, E2g 92.1 cm-1 +24.4%, Bg 97.1 cm-1 -22.1%, E1u 115.1 cm-1 +1.1%, E2u 110.5 cm-1 +6.6%, E1u 126.1 cm-1 -5.4%, E1g 126.9 cm-1 +9.9%, Ag or E2g 131.1 cm-1 +1.4%, Bu 139.5 cm-1 -10.8%, Bu 166.9 cm-1 +6.7%. The u levels, E1g and the level at 131.1 cm-1 are within 11%, in both directions, the Bg levels 22 and 42% below and the E2g levels 8% below and 24% above. The E2g level at 68.2 cm-1 is also 18% below the Raman line of Asawa 1968 at 83 cm-1, so the assignments do not test the curves."
 
 [[plot.data]]
 literature = "asawa1968_labr3_raman"
+
+[[plot.data]]
+literature = "richman1963_labr3_vibronic"
+extra = true
 
 [[plot.data]]
 literature = "togo_phonondb_mp23263_labr3"

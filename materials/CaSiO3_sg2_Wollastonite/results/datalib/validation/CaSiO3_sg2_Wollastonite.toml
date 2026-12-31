@@ -1,7 +1,7 @@
 summary = """
-Wollastonite-1A (CaSiO3, triclinic), stable up to 1398K, where it turns into pseudowollastonite. The structure is the X-ray refinement of Ohashi (1984). The VDOS curves and the shapes of the anisotropic displacements of all 15 sites come from the force constants and Born effective charges of the Materials Project (mp-4429).
+Wollastonite-1A (CaSiO3, triclinic), stable up to 1398K, where it turns into pseudowollastonite. The structure is the X-ray refinement of Ohashi (1984). The VDOS curves and the shapes of the anisotropic displacements of all 15 sites come from the Materials Project force constants (mp-4429).
 
-The measured entropy (Krupka et al. 1985, Robie and Hemingway 1995) implies phonon energies within 1.9% of those of the curves from 50 to 1300K, and the harmonic heat capacity is within 1% of the measured Cp from 250 to 380K (8% above it at 50K). The mean squared displacements at 293K are within 2% (Ca, O) and 11% below (Si) the Ueq of wollastonite-2M (Hesse 1984), a polytype with the same layers stacked differently. A Debye model of 539K, fitted to the heat capacity below 15K, gives an entropy 25% above the measured one at room temperature. No measured total cross sections of wollastonite were found.
+The measured entropy (Krupka et al. 1985, Robie and Hemingway 1995) implies phonon energies within 1.9% of the curves from 50 to 1300K, and the harmonic heat capacity is within 1% of Cp from 250 to 380K, but 10% above it from 30 to 60K. The msd at 293K are 1 to 4% below the isotropic B of a wollastonite-1A crystal (Ohashi and Finger 1978), 7 to 16% below the Ueq of another (Ohashi 1984), and within 2% (Ca, O) and 11% below (Si) those of wollastonite-2M (Hesse 1984). A Debye model of 539K gives an entropy 25% above the measured one at room temperature. No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -52,7 +52,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Ca"
 cfg = [""]
-comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of Ca averaged over its sites (3, all of the same multiplicity): 0.0072 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0071 Aa^2 at 293 K (-1%). Ohashi and Finger 1978 refined isotropic B of two natural crystals of wollastonite-1A (X-ray, temperature not stated, taken as room temperature): mean U of the sites of Ca 0.0072 Aa^2 (Mn-WO, CaSiO3_sg2_Wollastonite.ncmat -1%) and 0.0089 Aa^2 (Fe-WO, -20%). The two crystals differ by 20 to 25% for all elements, more than their composition explains."
+comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of Ca averaged over its sites (3, all of the same multiplicity): 0.0072 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0071 Aa^2 at 293 K (-1%). Ohashi and Finger 1978 refined isotropic B of two natural crystals of wollastonite-1A (X-ray, temperature not stated, taken as room temperature): mean U of the sites of Ca 0.0072 Aa^2 (Mn-WO, CaSiO3_sg2_Wollastonite.ncmat -1%) and 0.0089 Aa^2 (Fe-WO, -20%). The two crystals differ by 20 to 25% for all elements, more than their composition explains. Ohashi 1984 refined anisotropic displacements of wollastonite-1A from Willsboro, New York (the locality of the sample of Krupka et al. 1985, X-ray, room temperature): mean Ueq of Ca 0.0078 Aa^2 (CaSiO3_sg2_Wollastonite.ncmat -9%)."
 xmin = 5
 xmax = 1400
 
@@ -71,11 +71,16 @@ element = "Ca"
 note = "wollastonite-1A, Fe-WO"
 extra = true
 
+[[plot.data]]
+literature = "ohashi1984_casio3_ca"
+element = "Ca"
+note = "wollastonite-1A, Willsboro"
+
 [[plot]]
 kind = "msd"
 title = "displacements of Si"
 cfg = [""]
-comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of Si averaged over its sites (3, all of the same multiplicity): 0.0058 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0052 Aa^2 at 293 K (-11%). Ohashi and Finger 1978 refined isotropic B of two natural crystals of wollastonite-1A (X-ray, temperature not stated, taken as room temperature): mean U of the sites of Si 0.0054 Aa^2 (Mn-WO, CaSiO3_sg2_Wollastonite.ncmat -3%) and 0.0067 Aa^2 (Fe-WO, -22%). The two crystals differ by 20 to 25% for all elements, more than their composition explains."
+comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of Si averaged over its sites (3, all of the same multiplicity): 0.0058 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0052 Aa^2 at 293 K (-11%). Ohashi and Finger 1978 refined isotropic B of two natural crystals of wollastonite-1A (X-ray, temperature not stated, taken as room temperature): mean U of the sites of Si 0.0054 Aa^2 (Mn-WO, CaSiO3_sg2_Wollastonite.ncmat -3%) and 0.0067 Aa^2 (Fe-WO, -22%). The two crystals differ by 20 to 25% for all elements, more than their composition explains. Ohashi 1984 refined anisotropic displacements of wollastonite-1A from Willsboro, New York (the locality of the sample of Krupka et al. 1985, X-ray, room temperature): mean Ueq of Si 0.0062 Aa^2 (CaSiO3_sg2_Wollastonite.ncmat -16%)."
 xmin = 5
 xmax = 1400
 
@@ -94,11 +99,16 @@ element = "Si"
 note = "wollastonite-1A, Fe-WO"
 extra = true
 
+[[plot.data]]
+literature = "ohashi1984_casio3_si"
+element = "Si"
+note = "wollastonite-1A, Willsboro"
+
 [[plot]]
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of O averaged over its sites (9, all of the same multiplicity): 0.0095 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0093 Aa^2 at 293 K (-2%). Ohashi and Finger 1978 refined isotropic B of two natural crystals of wollastonite-1A (X-ray, temperature not stated, taken as room temperature): mean U of the sites of O 0.0097 Aa^2 (Mn-WO, CaSiO3_sg2_Wollastonite.ncmat -4%) and 0.0121 Aa^2 (Fe-WO, -23%). The two crystals differ by 20 to 25% for all elements, more than their composition explains."
+comment = "Hesse 1984 (COD 9011452, X-ray refinement at room temperature, taken as 293 K, uncertainties not in the CIF file) measured wollastonite-2M, a polytype with the same layers as wollastonite-1A, stacked differently. Ueq of O averaged over its sites (9, all of the same multiplicity): 0.0095 Aa^2. CaSiO3_sg2_Wollastonite.ncmat gives 0.0093 Aa^2 at 293 K (-2%). Ohashi and Finger 1978 refined isotropic B of two natural crystals of wollastonite-1A (X-ray, temperature not stated, taken as room temperature): mean U of the sites of O 0.0097 Aa^2 (Mn-WO, CaSiO3_sg2_Wollastonite.ncmat -4%) and 0.0121 Aa^2 (Fe-WO, -23%). The two crystals differ by 20 to 25% for all elements, more than their composition explains. Ohashi 1984 refined anisotropic displacements of wollastonite-1A from Willsboro, New York (the locality of the sample of Krupka et al. 1985, X-ray, room temperature): mean Ueq of O 0.0101 Aa^2 (CaSiO3_sg2_Wollastonite.ncmat -7%)."
 xmin = 5
 xmax = 1400
 
@@ -116,6 +126,11 @@ literature = "ohashi1978_casio3_fewo_o"
 element = "O"
 note = "wollastonite-1A, Fe-WO"
 extra = true
+
+[[plot.data]]
+literature = "ohashi1984_casio3_o"
+element = "O"
+note = "wollastonite-1A, Willsboro"
 
 [[plot]]
 kind = "vdos"

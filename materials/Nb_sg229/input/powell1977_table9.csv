@@ -1,0 +1,27 @@
+# B. M. Powell, P. Martel, A. D. B. Woods, 'Phonon properties of niobium,
+# molybdenum, and their alloys', Can. J. Phys. 55, 1601 (1977)
+# Table 9: interatomic force constants (in N m^-1) of the seventh-neighbour
+# tensor Born-von Karman models at 296 K; notation of Woods et al. (1962).
+# Printed p. 1609, PDF p. 9 (landscape). All compositions.
+# Column pairs: value and its error per composition, in printed column order.
+# Only the columns of Nb are kept here (the others are of the alloys and Mo).
+neighbour,force constant,Nb (N/m),Nb_error,unsure
+(111)a/2,alpha1(xx),13.79,0.20,0
+(111)a/2,beta1(xy),9.06,0.21,0
+(200)a/2,alpha2(xx),12.22,0.56,0
+(200)a/2,beta2(yy),-1.68,0.31,0
+(220)a/2,alpha3(xx),2.23,0.16,0
+(220)a/2,beta3(zz),-6.89,0.27,0
+(220)a/2,gamma3(xy),0.52,0.20,0
+(311)a/2,alpha4(xx),3.98,0.21,0
+(311)a/2,beta4(yy),-1.08,0.13,0
+(311)a/2,gamma4(yz),-1.48,0.11,0
+(311)a/2,delta4(xy),1.57,0.11,0
+(222)a/2,alpha5(xx),-0.96,0.13,0
+(222)a/2,beta5(xy),-0.77,0.15,0
+(400)a/2,alpha6(xx),-5.53,0.31,0
+(400)a/2,beta6(yy),1.80,0.15,0
+(133)a/2,alpha7(xx),0.75,0.13,0
+(133)a/2,beta7(yy),-0.15,0.08,0
+(133)a/2,gamma7(yz),-0.05,0.10,0
+(133)a/2,delta7(xy),-0.20,0.09,0

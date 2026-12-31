@@ -160,9 +160,21 @@ them.
   1952), 21922008 (Knopf and Waschkowski 1982, La-139), Br 21376002
   (Egelstaff and Taylor 1950, liquid bromine), 21842019 (Koester et al.
   1981).
-- Read and not used: Richman, Satten and Wong 1963 and 1964 (J. Chem.
-  Phys. 39, 1833 and 40, 1484, vibronic spectra of Pr3+ in LaBr3 at 4.2 K,
-  with tentative phonon assignments), Khodyuk et al. 2013 (scintillation).
+- I. Richman, R. A. Satten and E. Y. Wong, "Lattice vibrations of LaCl3
+  and LaBr3 from vibronic spectra", J. Chem. Phys. 39 (1963) 1833,
+  https://doi.org/10.1063/1.1734539, erratum J. Chem. Phys. 40 (1964)
+  1451, https://doi.org/10.1063/1.1725336: vibrational levels of LaBr3
+  from the vibronic spectra of Pr3+ (10%) in LaBr3 at 4.2 K (Table VI, the
+  levels of five electronic states, which agree within a few cm-1) and
+  their tentative assignments to zone centre modes (Table VIII), both in
+  `input/` (`scripts/fetch.py`, two independent transcriptions). Used as a
+  check of the zone centre modes. In Table VIII the ratio of row 1 is
+  printed 1.21, while 49.6/39.0 = 1.27. The text gives the assignments of
+  nu5alpha and nu6alpha reversed, which the erratum corrects (the table is
+  right). The second representation of nu9alpha (LaCl3 only) is hard to
+  read.
+- Read and not used: Richman, Satten and Wong 1964 (J. Chem. Phys. 40,
+  1484), Khodyuk et al. 2013 (scintillation).
 - Not found: heat capacity of LaBr3 below 298 K, inelastic neutron or
   X-ray spectra, elastic constants or sound velocities measured on
   LaBr3, neutron diffraction of LaBr3.
@@ -277,6 +289,36 @@ frequencies measured at 77 K (Table I of Asawa 1968), far more than the
 volume 2.6% below the measured one. The Born charges do not change the g
 modes.
 
+Richman et al. 1963 (Table VIII) assign 11 of the levels of LaBr3 they
+found at 4.2 K to zone centre modes, tentatively (the others are an
+overtone, a combination and one level without assignment). Against the
+nearest mode of the assigned representation (cm-1):
+
+| Level | Richman 1963 | Assignment | phonondb | Materials Project |
+| --- | --- | --- | --- | --- |
+| nu1 | 39.0 | Bg | 67.3 (-42.1%) | 73.2 (-46.7%) |
+| nu2 | 68.2 | E2g | 74.1 (-7.9%) | 72.3 (-5.7%) |
+| nu3alpha | 92.1 | E2g | 74.1 (+24.4%) | 72.3 (+27.3%) |
+| nu4 | 97.1 | Bg | 124.6 (-22.1%) | 73.2 (+32.7%) |
+| nu5 | 115.1 | E1u | 113.8 (+1.1%) | 112.9 (+1.9%) |
+| nu5alpha | 110.5 | E2u | 103.6 (+6.6%) | 102.0 (+8.3%) |
+| nu6 | 126.1 | E1u | 133.3 (-5.4%) | 132.2 (-4.6%) |
+| nu6alpha | 126.9 | E1g | 115.5 (+9.9%) | 115.6 (+9.8%) |
+| nu7 | 131.1 | Ag or E2g | 129.2 E2g (+1.4%) | 133.5 Ag (-1.8%) |
+| nu8 | 139.5 | Bu | 156.5 (-10.8%) | 155.4 (-10.2%) |
+| nu11 | 166.9 | Bu | 156.5 (+6.7%) | 155.4 (+7.4%) |
+
+(percentages measured/calculated - 1, E1u against the transverse modes,
+NCrystal 4.4.6 is the phonondb column lowered by 0.81 cm-1). The u levels,
+E1g and nu7 are within 11%, in both directions, but the two Bg levels lie
+22 to 47% below any Bg mode of either calculation, and the E2g level at
+68.2 cm-1 is 18% below the E2g line at 83 cm-1 that Asawa measured
+directly by Raman scattering (at 77 K, where the modes are softer, not
+harder, than at 4.2 K). Vibronic sidebands also weigh the whole Brillouin
+zone, not only its centre. So the assignments do not test the curves, and
+the Raman lines remain the test. Neither calculation is favoured: both
+miss the same levels.
+
 ![Dispersion](results/plots/dispersion.svg)
 
 ### Heat capacity
@@ -342,7 +384,8 @@ with the Materials Project curves as an extra data file:
 - phonon spectra: no measurement (`no_data_reason`).
 - phonon dispersion: the six Raman modes of Asawa 1968 at Gamma, with the
   branches of phonondb (tied to the data file) and of the Materials
-  Project (tied to the extra data file).
+  Project (tied to the extra data file), and the vibronic levels with
+  assignments of Richman et al. 1963 (on request).
 - displacements of La and of Br (msd): Ueq of Krämer et al. 1989,
   crystal 1 shown, crystal 2 on request, 293 K assumed.
 - anisotropic displacements of La and of Br (uij): the components of
@@ -359,5 +402,7 @@ with the Materials Project curves as an extra data file:
   absorption, would settle both. None was found.
 - Heat capacity below room temperature, a phonon spectrum or elastic
   constants of LaBr3 would test the low-energy part of the curves, where
-  the candidates differ by up to 8% at 10 K. None was found.
+  the candidates differ by up to 8% at 10 K. None was found. The
+  vibronic levels of Richman et al. 1963 do not (tentative assignments,
+  the lowest Bg 42 to 47% below both calculations).
 - Element data of La (about 10% low at thermal energies, see above).

@@ -1,0 +1,12 @@
+# M. Pyda, R. C. Bopp, B. Wunderlich, J. Chem. Thermodynamics 36, 731-742
+# (2004), doi 10.1016/j.jct.2004.05.003.
+# Table 4. Results of the Theta1, Theta2, Theta3 parameter determination for
+# PLA. Printed p. 739, PDF p. 9.
+# Footnotes: a calculations according to ref. [17]; b using adiabatic
+# calorimetry data from 5 to 200 K.
+# Sample: poly(lactic acid) from Cargill Dow (PLA-L 1.5% D, PLA-M 8.1% D,
+# PLA-H 16.4% D; Mn about 180000-220000), semi-crystalline and amorphous;
+# d.s.c. sample 10 to 30 mg. Molar quantities per repeating unit C3H4O2,
+# 72.06 Da. d.s.c. accuracy +-3% or better.
+Sample,Ngr,Nsk,Tm/K,Theta1/K,Theta2/K,Theta3/K,A0/(K mol J^-1),unsure
+PLA,18,9,480,574,52,52,3.9e-3,0

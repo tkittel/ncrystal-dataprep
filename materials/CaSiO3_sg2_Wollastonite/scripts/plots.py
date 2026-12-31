@@ -36,6 +36,7 @@ import NCrystal as NC
 import numpy as np
 from produce import (
     cell,
+    element,
     elements,
     fn,
     ohashi,
@@ -118,6 +119,68 @@ def ohashi_u():
             out.setdefault( smp, {} ).setdefault( el, [] ).append(
                 float( r[k] ) / ( 8 * np.pi**2 ) )
     return out
+
+def ohashi1984():
+    # Principal msd (rms^2, Aa^2, ascending) of the sites of wollastonite-1A
+    # (WO1T) of Ohashi 1984, Table 6, by the site labels of the data file.
+    # The printed Beq are not used: those of OA3 and OB3 are swapped in
+    # print (their rms amplitudes give them back, in the order of the
+    # phonopy Ueq and of the B of Ohashi and Finger 1978).
+    out = {}
+    for r in read_table( 'ohashi1984_table6.csv' ):
+        if r['polytype'] == 'WO1T':
+            s = 'Ca' + r['site'] if r['site'].startswith( 'M' ) else r['site']
+            out[s] = np.sort( [ float( r[f'rms{i} (A)'] )**2
+                                for i in ( 1, 2, 3 ) ] )
+    return out
+
+def file_axes( f ):
+    # Principal msd (Aa^2, ascending) at 293.15K of the sites of a data file
+    # with the uij of scripts/phonons.py: their shapes scaled to the msd of
+    # the element, as NCrystal does.
+    m = msd_at( f, 293.15 )
+    A = lattice( *( cell[k] for k in ( 'a', 'b', 'c', 'alpha', 'beta',
+                                        'gamma' ) ) )
+    N = np.diag( np.linalg.norm( np.linalg.inv( A ), axis = 0 ) )
+    out = {}
+    for s, d in phonopy_results()['sites'].items():
+        u = d['uij']
+        U = np.array( [ [ u[0], u[3], u[4] ], [ u[3], u[1], u[5] ],
+                        [ u[4], u[5], u[2] ] ] )
+        ev = np.sort( np.linalg.eigvalsh( A.T @ N @ U @ N @ A ) )
+        out[s] = ev * m[element( s )] / ev.mean()
+    return out
+
+def print_ohashi1984():
+    # The file against Ohashi 1984: Ueq per element, and per site the
+    # principal msd and anisotropy.
+    meas, calc = ohashi1984(), file_axes( files()[1][1] )
+    for s, mv in meas.items():
+        print( f'{s}: Ohashi 1984 ' + ' '.join( f'{x:.5f}' for x in mv )
+               + f' (anisotropy {matutils.anisotropy( mv ):.2f}), file '
+               + ' '.join( f'{x:.5f}' for x in calc[s] )
+               + f' ({matutils.anisotropy( calc[s] ):.2f}), file/measured '
+               + ' '.join( f'{x:.2f}' for x in calc[s] / mv ) )
+    for e in elements():
+        ss = [ s for s in meas if element( s ) == e ]
+        u = np.mean( [ meas[s].mean() for s in ss ] )
+        r = np.concatenate( [ calc[s] / meas[s] - 1 for s in ss ] )
+        print( f'{e}: mean Ueq of Ohashi 1984 {u:.5f} Aa^2, file at 293.15K'
+               f' {calc[ss[0]].mean() / u - 1:+.1%}, anisotropy measured'
+               f' {min( matutils.anisotropy( meas[s] ) for s in ss ):.2f} to'
+               f' {max( matutils.anisotropy( meas[s] ) for s in ss ):.2f},'
+               f' file {min( matutils.anisotropy( calc[s] ) for s in ss ):.2f}'
+               f' to {max( matutils.anisotropy( calc[s] ) for s in ss ):.2f},'
+               ' rms of file/measured-1 per axis'
+               f' {np.sqrt( ( r**2 ).mean() ):.1%}' )
+
+def ohashi1984_ueq():
+    # Mean Ueq (Aa^2) per element of the sites of Ohashi 1984 (from the
+    # principal rms displacements).
+    meas = ohashi1984()
+    return { e : float( np.mean( [ v.mean() for s, v in meas.items()
+                                   if element( s ) == e ] ) )
+             for e in elements() }
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
@@ -304,6 +367,8 @@ def plot_msd( plt ):
             ax.plot( [ 297 ], [ np.mean( us[e] ) ], mk, ms = 4, mfc = 'none',
                      label = f'mean U of the sites, {smp}\n(Ohashi and'
                      ' Finger 1978)' )
+        ax.plot( [ 301 ], [ ohashi1984_ueq()[e] ], 'mD', ms = 3,
+                 mfc = 'none', label = 'mean Ueq of the sites (Ohashi 1984)' )
         ax.plot( [ 293 ], [ ph['elements'][e]['msd'] ], 'ks', ms = 4,
                  label = 'mp-4429 (phonopy)' )
         ax.set_title( e, loc = 'left' )
@@ -327,6 +392,7 @@ def plot_msd( plt ):
             print( f'  {lbl}: ' + ', '.join(
                 f'{e} {m[e] / np.mean( us[e] ) - 1:+.1%}'
                 for e in elements() ) )
+    print_ohashi1984()
     print( 'Hesse 1984, mean Ueq: ' + ', '.join(
         f'{e} {np.mean( hu[e] ):.4f} ({min( hu[e] ):.4f}-'
         f'{max( hu[e] ):.4f})' for e in elements() ) )
@@ -393,6 +459,7 @@ def validation():
     th0 = theta0_measured()
     ou = { smp : { e : np.mean( v ) for e, v in us.items() }
            for smp, us in ohashi_u().items() }
+    o4 = ohashi1984_ueq()
     cp_comment = (
         'Krupka et al. 1985 (adiabatic calorimetry on wollastonite from'
         ' Willsboro, New York, smoothed values). The harmonic Cv of'
@@ -435,7 +502,10 @@ def validation():
         f' {rel( m[e], ou["Mn-WO"][e] )}) and {ou["Fe-WO"][e]:.4f} Aa^2'
         f' (Fe-WO, {rel( m[e], ou["Fe-WO"][e] )}). The two crystals differ'
         ' by 20 to 25% for all elements, more than their composition'
-        ' explains.' )
+        ' explains. Ohashi 1984 refined anisotropic displacements of'
+        ' wollastonite-1A from Willsboro, New York (the locality of the'
+        ' sample of Krupka et al. 1985, X-ray, room temperature): mean Ueq'
+        f' of {e} {o4[e]:.4f} Aa^2 ({fn} {rel( m[e], o4[e] )}).' )
         for e in elements() }
     plots_msd = ''.join( f'''\
 [[plot]]
@@ -460,6 +530,11 @@ literature = "ohashi1978_casio3_fewo_{e.lower()}"
 element = "{e}"
 note = "wollastonite-1A, Fe-WO"
 extra = true
+
+[[plot.data]]
+literature = "ohashi1984_casio3_{e.lower()}"
+element = "{e}"
+note = "wollastonite-1A, Willsboro"
 
 ''' for e in elements() )
     return f'''\
@@ -574,6 +649,24 @@ def datalib():
                 ' O.', 'msd',
                 [ { 'temperatures_K' : [ 293.0 ],
                     'msd_AA2' : [ round( float( np.mean( u ) ), 5 ) ] } ] )
+    o4ref = { 'authors' : [ 'Y.Ohashi' ], 'title' : 'Polysynthetically-'
+              'twinned structures of enstatite and wollastonite',
+              'publication' : 'Physics and Chemistry of Minerals 10 (1984)'
+              ' 217-229', 'year' : 1984, 'doi' : '10.1007/BF00309314' }
+    for e, u in ohashi1984_ueq().items():
+        n = sum( element( s ) == e for s in ohashi1984() )
+        compare.export_literature(
+            f'ohashi1984_casio3_{e.lower()}', o4ref, 'Mean squared'
+            f' displacement (Ueq) of {e} in natural wollastonite-1A from'
+            f' Willsboro, New York, averaged over its {n} sites (all of the'
+            ' same multiplicity), from the three principal rms displacements'
+            ' of each site in Table 6 of the publication (X-ray refinement on'
+            ' a single crystal, Mo Kalpha, room temperature, taken as 293 K).'
+            ' The Beq printed there are not used: those of OA3 and OB3 are'
+            ' swapped in print (their rms displacements give 0.70 and 0.59'
+            ' Aa^2, printed 0.59 and 0.70).', 'msd',
+            [ { 'temperatures_K' : [ 293.0 ],
+                'msd_AA2' : [ round( u, 5 ) ] } ] )
     rref = { 'authors' : [ 'R.A.Robie', 'B.S.Hemingway' ], 'title' :
              'Thermodynamic properties of minerals and related substances at'
              ' 298.15 K and 1 bar (10^5 pascals) pressure and at higher'

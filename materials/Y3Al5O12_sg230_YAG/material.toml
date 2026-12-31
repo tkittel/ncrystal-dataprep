@@ -6,5 +6,5 @@ changelog = """Y3Al5O12_sg230_YAG.ncmat: uij added from phonondb, upper limit \
 of the phase 2213K (melting point, was 2963K), header updated (two more \
 compatible structures, and a note that the VDOS curves are too soft at low \
 energies, against the heat capacities of Nikitov et al. 2024 and Konings et \
-al. 1998)."""
+al. 1998). Displacements also checked against Nakatsuka et al. 1999."""
 nctest_reason = "uij added for release 5.0.0"

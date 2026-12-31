@@ -38,7 +38,11 @@ NCMAT v8
 # lower than gamma T as the electron-phonon enhancement of gamma fades on
 # heating. Phonons 3.6% stiffer, which match the measured B, would raise the
 # Bragg cross section by 3.0% at 1Aa wavelength (5.9% at 0.6Aa), but change the
-# total cross section by less than 0.3%.
+# total cross section by less than 0.3%. The seventh neighbour force constants
+# fitted to the phonons measured at 296K [4] (220 frequencies within 2.9% rms)
+# give nearly the same curve: same mean energy (18.0meV), msd at 293K 1.6%
+# lower, heat capacity 1.3% lower at 20K and within 0.5% from 30 to 298K. So
+# the measured phonons do not support a stiffer curve at room temperature.
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #
@@ -51,6 +55,9 @@ NCMAT v8
 #  [3]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
 #       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
 #       396, https://doi.org/10.1107/S0108767387011929
+#  [4]: B. M. Powell, P. Martel and A. D. B. Woods, "Phonon properties of
+#       niobium, molybdenum, and their alloys", Can. J. Phys. 55 (1977) 1601,
+#       https://doi.org/10.1139/p77-204
 #
 @CELL
   cubic 3.3004

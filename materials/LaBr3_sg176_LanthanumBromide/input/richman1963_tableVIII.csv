@@ -1,0 +1,37 @@
+# I. Richman, R. A. Satten and E. Y. Wong, J. Chem. Phys. 39 (1963) 1833,
+# "Lattice vibrations of LaCl3 and LaBr3 from vibronic spectra".
+# Table VIII: Correlation between vibrational levels of LaCl3 and LaBr3 and
+# tentative identifications (energies from the 3P0 vibronic group). Printed
+# p. 1844, PDF p. 13.
+# Sample: single crystals; vibronic spectra of Pr3+ (1% and 10%) in LaCl3,
+# Pr3+ (10%) in LaBr3, and pure PrCl3 and PrBr3; electronic levels (Tables V,
+# VII) stated at 4.2 K.
+# unsure=1 in table VIII marks printed inconsistencies (see comments), not
+# doubtful digits.
+# The first column (nu_i label) has no printed heading. Greek letters and
+# subscripts written in ASCII.
+# Row 1: printed ratio 1.21 but 49.6/39.0 = 1.27 (printed values re-read;
+# inconsistency is in the paper). Row 3alpha: printed 1.15, 105.3/92.1 =
+# 1.14.
+# Row 9alpha: second irrep subscript is damaged; read as g (descender
+# visible), i.e. E2g or Ag; Au not fully excluded.
+# Erratum: J. Chem. Phys. 40 (1964) 1451, doi 10.1063/1.1725336: it exchanges
+# the E2u and E1g of nu5alpha and nu6alpha in the text, so the table is
+# right.
+nu_i,LaCl3 (cm^-1),LaBr3 (cm^-1),Freq. ratio,Assignment,unsure
+1,49.6,39.0,1.21,Bg,1
+1alpha,55.0,49.8,1.10,,0
+2,78.3,68.2,1.15,E2g,0
+3,98.1,80.8,1.21,2nu1,0
+3alpha,105.3,92.1,1.15,E2g,0
+4,117.6,97.1,1.21,Bg,0
+5,135.4,115.1,1.18,E1u,0
+5alpha,158.0,110.5,1.43,E2u,1
+6,164.4,126.1,1.30,E1u,0
+6alpha,177.4,126.9,1.40,E1g,1
+7,184.9,131.1,1.41,Ag or E2g,0
+8,196.8,139.5,1.41,Bu,0
+9,210.9,,,E2g or Ag and 2nu3alpha,0
+9alpha,219.1,,,E2g or Ag,1
+10,224.6,148.8,1.51,nu1+nu6alpha,0
+11,248.2,166.9,1.49,Bu,0

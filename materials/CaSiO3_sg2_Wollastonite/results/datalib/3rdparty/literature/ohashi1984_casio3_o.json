@@ -1,0 +1,19 @@
+{
+ "id": "ohashi1984_casio3_o",
+ "reference": {
+  "authors": ["Y.Ohashi"],
+  "title": "Polysynthetically-twinned structures of enstatite and wollastonite",
+  "publication": "Physics and Chemistry of Minerals 10 (1984) 217-229",
+  "year": 1984,
+  "doi": "10.1007/BF00309314"
+ },
+ "origin": "Mean squared displacement (Ueq) of O in natural wollastonite-1A from Willsboro, New York, averaged over its 9 sites (all of the same multiplicity), from the three principal rms displacements of each site in Table 6 of the publication (X-ray refinement on a single crystal, Mo Kalpha, room temperature, taken as 293 K). The Beq printed there are not used: those of OA3 and OB3 are swapped in print (their rms displacements give 0.70 and 0.59 Aa^2, printed 0.59 and 0.70).",
+ "terms": "publication-values",
+ "quantity": "msd",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "msd_AA2": [0.01007]
+  }
+ ]
+}

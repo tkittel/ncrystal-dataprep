@@ -288,6 +288,39 @@ def asawa_meV():
     return [ ( r['representation'], float( r['energy(cm^-1)'] ) / CM_PER_THZ
                * MEV_PER_THZ ) for r in rows( 'asawa1968_table1.csv' ) ]
 
+REPS = ( 'Ag', 'Bg', 'E1g', 'E2g', 'Au', 'Bu', 'E1u', 'E2u' )
+
+def richman():
+    # (level, energy in cm-1, representations) of the vibrational levels of
+    # LaBr3 at 4.2 K of Richman et al. 1963 (Table VIII, from the 3P0 group)
+    # with a tentative assignment to zone centre modes (not the overtones
+    # and combinations, nor the level without assignment).
+    out = []
+    for r in rows( 'richman1963_tableVIII.csv' ):
+        reps = [ x for x in r['Assignment'].split() if x in REPS ]
+        if r['LaBr3 (cm^-1)'] and reps:
+            out.append( ( r['nu_i'], float( r['LaBr3 (cm^-1)'] ), reps ) )
+    return out
+
+def richman_vs( key ):
+    # (level, measured, representations, nearest calculated mode of the
+    # assigned representations, its representation) for a candidate.
+    modes = [ ( lbl, f * CM_PER_THZ )
+              for lbl, f in ph( key )['gamma']['modes'] ]
+    out = []
+    for lvl, e, reps in richman():
+        lbl, c = min( ( m for m in modes if m[0] in reps ),
+                      key = lambda m, e = e: abs( m[1] - e ) )
+        out.append( ( lvl, e, reps, c, lbl ) )
+    return out
+
+def print_richman():
+    for key in ( 'phonondb', 'mp' ):
+        print( f'Richman et al. 1963 against {key}: ' + ', '.join(
+            f'{lvl} {e:g} ({" or ".join( reps )}) {lbl} {c:.1f}'
+            f' {pct( e / c - 1 )}' for lvl, e, reps, c, lbl in
+            richman_vs( key ) ) )
+
 def plot_dispersion( plt ):
     # Branches of phonondb (with Born charges) and of the Materials Project,
     # with the Raman frequencies of Asawa 1968 at Gamma.
@@ -310,6 +343,10 @@ def plot_dispersion( plt ):
         ax.plot( [ 0 ] * len( ram ), [ e for _, e in ram ], 'ks',
                  mfc = 'none', ms = 5, label = compare.measured(
                      'Raman, Asawa 1968' ) )
+        ric = [ e / CM_PER_THZ * MEV_PER_THZ for _, e, _ in richman() ]
+        ax.plot( [ 0.004 ] * len( ric ), ric, 'C3x', ms = 4,
+                 label = compare.measured( 'vibronic, Richman et al. 1963'
+                                           ' (tentative)' ) )
         ax.set_title( dn, fontsize = 9 )
         ax.set_xlim( 0, b['xi'][-1] )
         ax.set_xlabel( 'xi [r.l.u.]' )
@@ -317,6 +354,7 @@ def plot_dispersion( plt ):
     axs[0].set_ylabel( 'Energy [meV]' )
     axs[0].set_ylim( 0, 25 )
     plots.save( fig, 'dispersion.svg' )
+    print_richman()
 
 def plot_xs( plt ):
     # Total cross sections of the data file and the proposed one, at 293.15
@@ -523,6 +561,10 @@ KRAEMER_REF = ref( [ 'K.Kraemer', 'T.Schleid', 'M.Schulze', 'W.Urland',
 ASAWA_REF = ref( [ 'C.K.Asawa' ], 'Raman Spectrum of LaBr3', 'Physical'
                  ' Review 173 (1968) 869-872', 1968,
                  '10.1103/PhysRev.173.869' )
+RICHMAN_REF = ref( [ 'I.Richman', 'R.A.Satten', 'E.Y.Wong' ], 'Lattice'
+                   ' Vibrations of LaCl3 and LaBr3 from Vibronic Spectra',
+                   'Journal of Chemical Physics 39 (1963) 1833-1846', 1963,
+                   '10.1063/1.1734539' )
 PHONONDB_REF = ref( [ 'A.Togo' ], 'First-principles phonon calculations with'
                     ' phonopy and phono3py', 'Journal of the Physical Society'
                     ' of Japan 92 (2023) 012001', 2023,
@@ -608,7 +650,18 @@ def validation():
         + ', '.join( f'{lbl} {c:.1f}' for lbl, c, _ in rm )
         + ' cm-1, and longitudinal optical modes up to'
         f' {CM_PER_THZ * max( vm["c"] ):.0f} cm-1 along c and'
-        f' {CM_PER_THZ * max( vm["a"] ):.0f} cm-1 along a.' )
+        f' {CM_PER_THZ * max( vm["a"] ):.0f} cm-1 along a. On request: the'
+        ' levels of LaBr3 that Richman et al. 1963 found in vibronic spectra'
+        ' of Pr3+ at 4.2 K (Table VIII) and assigned, tentatively, to zone'
+        f' centre modes. Against the nearest mode of {fn} of the assigned'
+        ' representation: ' + ', '.join(
+            f'{" or ".join( reps )} {e:g} cm-1 {pct( e / c - 1 )}'
+            for _, e, reps, c, _ in richman_vs( 'phonondb' ) )
+        + '. The u levels, E1g and the level at 131.1 cm-1 are within 11%,'
+        ' in both directions, the Bg levels 22 and 42% below and the E2g'
+        ' levels 8% below and 24% above. The E2g level at 68.2 cm-1 is also'
+        ' 18% below the Raman line of Asawa 1968 at 83 cm-1, so the'
+        ' assignments do not test the curves.' )
     sec = lambda k: max( ph( k )['bands'][d]['max_second_difference'] # noqa: E731
                          for d in ( 'Gamma-M', 'Gamma-K', 'Gamma-A' ) )
     def line_reason( k ):
@@ -788,6 +841,10 @@ comment = {q( disp_comment )}
 literature = "asawa1968_labr3_raman"
 
 [[plot.data]]
+literature = "richman1963_labr3_vibronic"
+extra = true
+
+[[plot.data]]
 literature = "togo_phonondb_mp23263_labr3"
 line = true
 line_reason = {q( line_reason( 'phonondb' ) )}
@@ -883,6 +940,22 @@ def datalib():
         [ { 'temperature_K' : 77.0, 'direction' : 'Gamma', 'branch' : m,
             'method' : 'Raman', 'xi' : [ 0.0 ],
             'energy_meV' : [ round( e, 3 ) ] } for m, e in asawa_meV() ] )
+    compare.export_literature(
+        'richman1963_labr3_vibronic', RICHMAN_REF, 'Vibrational levels of'
+        ' LaBr3 from the vibronic spectra of Pr3+ (10%) in LaBr3 at 4.2 K'
+        ' (3P0 group, Table VIII of the publication), with the tentative'
+        ' assignments to zone centre modes of the authors, one series per'
+        ' level. Left out: the overtone, the combination and the level'
+        ' without assignment. The publication says that part of the levels'
+        ' may be combinations, and the assignments are not confirmed by the'
+        ' Raman spectrum of Asawa 1968 (E2g at 68.2 here, 83 cm-1 there).'
+        ' Erratum J. Chem. Phys. 40 (1964) 1451 (on the text).', 'dispersion',
+        [ { 'temperature_K' : 4.2, 'direction' : 'Gamma',
+            'branch' : f'{" or ".join( reps )} (nu{lvl})',
+            'method' : 'vibronic',
+            'xi' : [ 0.0 ],
+            'energy_meV' : [ round( e / CM_PER_THZ * MEV_PER_THZ, 3 ) ] }
+          for lvl, e, reps in richman() ] )
     export_bands(
         'phonondb', 'togo_phonondb_mp23263_labr3', PHONONDB_REF,
         'Phonon branches of LaBr3 calculated with phonopy from the force'

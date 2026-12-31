@@ -12,7 +12,15 @@
   VDOS reference with chapter, table and DOI and the force constants it
   comes from, note that the VDOS is probably a few % too soft against the
   measured B and heat capacity, and what that does to Bragg scattering,
-  with numbers.
+  with numbers, and that the force constants of Powell et al. 1977 give
+  nearly the same curve.
+- Tested against the phonon dispersion and force constants of Powell,
+  Martel and Woods 1977 (see Dynamics): their model reproduces the 220
+  measured frequencies within 2.9% (rms) and gives nearly the curve of the
+  file, so the stiffer VDOS the open issue asked for is not supported by
+  the measured phonons. The curve is kept, the model is a candidate in
+  `output/Nb_sg229_bvk_powell1977.ncmat` (on the validation page on
+  request), and the choice is a question in `open.json`.
 
 ## Review of the existing file
 
@@ -58,6 +66,17 @@ note on the softness of the VDOS.
   (1988) 396, https://doi.org/10.1107/S0108767387011929, and V. F. Sears
   and S. A. Shelley, Acta Cryst. A47 (1991) 441,
   https://doi.org/10.1107/S0108767391002970 (tables in `input/*.csv`).
+- B. M. Powell, P. Martel and A. D. B. Woods, "Phonon properties of
+  niobium, molybdenum, and their alloys", Can. J. Phys. 55 (1977) 1601,
+  https://doi.org/10.1139/p77-204: phonon frequencies of Nb at 296K
+  (Table 1, all 220, from Nakagawa and Woods 1963 and Powell et al. 1968,
+  coherent inelastic neutron scattering) and the force constants of
+  their seventh neighbour tensor Born-von Karman model (Table 9, column
+  Nb, fitted with the elastic constants of Hubbell and Brotzen 1972). In
+  `input/` (`scripts/fetch.py`, two independent transcriptions checked
+  against the page, Table 9 also against the page image here). Its
+  phonon spectrum, Debye temperatures and msd are in figures only (not
+  used).
 - NIST-JANAF Nb-002 (fetched, superseded by Arblaster 2017 below 298K).
 - EXFOR search (`ncdataprep exfor '41-NB-93' --emax 10`, EXFOR of
   2026-09-08): 32 subentries. Used: 31668002 (Wang et al. 2011), 11751005
@@ -107,15 +126,18 @@ temperature dependence.
 
 Delivered to ncrystal-datalib (`results/datalib/`): total cross sections
 (5 sets shown, 4 on request), heat capacity and entropy (Arblaster 2017,
-with gamma), msd (Butt et al., Sears and Shelley). The second total cross
+with gamma), msd (Butt et al., Sears and Shelley), the phonon dispersion
+of Powell et al. 1977 (Table 1) with the branches of their model, and the
+data file of that model (on request). The second total cross
 section plot of ncrystal-datalib (Adib et al. at 78, 293 and 425K) is
 merged into the first. Missing: heat capacity over 298K (not
-transcribed), the measured dispersion (Nakagawa and Woods 1963, not held).
+transcribed).
 
 ## Open issues
 
-- The VDOS is probably a few % too soft (msd +7%, Cv - Cp + gamma T). A
-  stiffer curve (e.g. the full table of Landolt-Boernstein without the
-  trimming, or a fit to the measured dispersion) would need the dynamics re-evaluated, which was not part of the review.
-  Decided with the maintainer: kept, and on the shortlist for a further
-  round of materials (after Ni).
+- The VDOS seemed a few % too soft (msd +7%, Cv - Cp + gamma T). The
+  fit of Powell et al. 1977 to the measured dispersion gives nearly the
+  same curve (msd -1.6%), so a stiffer curve has no support in the
+  measured phonons at room temperature. Earlier decided with the
+  maintainer: kept, on the shortlist for a further round (after Ni). Keep
+  the curve or take the model: question in `open.json`.

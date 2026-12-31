@@ -41,24 +41,204 @@ from ncdataprep import compare, matutils, plots, review
 
 R = 8.314462618
 
-# B. T. M. Willis, Proc. R. Soc. A 274 (1963) 134, Table 2 (crystal G,
-# neutron diffraction, checked against the page): temperature (C), B of U
-# and O (Aa^2), each with its standard deviation. From 325C the refinement
-# also displaces O along <111> (relaxation parameter of the table).
-willis_C = [ 20, 213, 325, 455, 608, 763, 908, 995, 1087 ]
-willis_B = { 'U' : ( [ 0.31, 0.38, 0.51, 0.61, 0.79, 0.85, 1.02, 1.13, 1.21 ],
-                     [ 0.04, 0.02, 0.02, 0.02, 0.02, 0.03, 0.03, 0.05,
-                       0.05 ] ),
-             'O' : ( [ 0.49, 0.75, 0.88, 1.05, 1.26, 1.55, 1.78, 1.86, 2.09 ],
-                     [ 0.06, 0.03, 0.03, 0.03, 0.03, 0.07, 0.06, 0.10,
-                       0.10 ] ) }
-willis = { e : ( v[0][0], v[1][0] ) for e, v in willis_B.items() }
-
 def table( f ):
     import csv
     with ( matutils.subdir( 'input' ) / f ).open() as fh:
         return list( csv.DictReader( x for x in fh
                                      if not x.startswith( '#' ) ) )
+
+# B. T. M. Willis, Proc. R. Soc. A 274 (1963) 134, Table 2 (crystal G,
+# neutron diffraction): temperature (C), B of U and O (Aa^2), each with its
+# standard deviation. From 325C the refinement also displaces O along
+# <111> (relaxation parameter delta of the table).
+willis_rows = table( 'willis1963_table2.csv' )
+willis_C = [ float( r['temperature (C)'] ) for r in willis_rows ]
+willis_B = { e : ( [ float( r[f'B_{e} (A^2)'] ) for r in willis_rows ],
+                   [ float( r[f'B_{e} sd'] ) for r in willis_rows ] )
+             for e in ( 'U', 'O' ) }
+willis = { e : ( v[0][0], v[1][0] ) for e, v in willis_B.items() }
+MASS = { 'U' : 238.0289, 'O' : 15.999 }
+H, KBJ, AMU = 6.62607015e-34, 1.380649e-23, 1.66053906660e-27
+
+def debye_theta( mB, T ):
+    # Characteristic temperature (K) of eq. (3) of Willis 1963, from the
+    # mean of m B over the atoms of UO2 (amu Aa^2), at temperature T (K).
+    from scipy.integrate import quad
+    from scipy.optimize import brentq
+    def rhs( th ):
+        x = th / T
+        phi = quad( lambda t: t / np.expm1( t ), 0, x )[0] / x
+        return 6 * H**2 * T / ( KBJ * th**2 ) * ( phi + x / 4 ) * 1e20 / AMU
+    return brentq( lambda th: rhs( th ) - mB, 30, 3000 )
+
+def mean_mB( bu, bo ):
+    return ( MASS['U'] * bu + 2 * MASS['O'] * bo ) / 3
+
+def willis_theta():
+    # eq. (3) of Willis 1963 from his Table 2, with T and with the reduced
+    # temperature T' = T (V/V0)^(2 gamma) of p. 136 (gamma 1.7, volume
+    # expansion 3.24e-5/K, from 20C), and from the files (no expansion).
+    stated = table( 'willis1963_text.csv' )[0]
+    print( f'Willis 1963, p. 143: Theta {stated["Theta (K)"]}'
+           f'({stated["uncertainty (+-K)"]}) K above 400C' )
+    b = 8 * np.pi**2
+    for tc, bu, bo in zip( willis_C, *( willis_B[e][0] for e in ( 'U', 'O' ) ),
+                           strict = True ):
+        T = tc + 273.15
+        Tr = T * ( 1 + 3.24e-5 * ( tc - 20 ) )**( 2 * 1.7 )
+        th = [ debye_theta( mean_mB( bu, bo ), t ) for t in ( T, Tr ) ]
+        fl = []
+        for _, f in files():
+            m = review.msd_at( f, T )
+            fl.append( debye_theta( mean_mB( b * m['U'], b * m['O'] ), T ) )
+        print( f'  {tc:g}C: eq. (3) {th[0]:.0f} K, with T\' {th[1]:.0f} K;'
+               ' files ' + ', '.join( f'{x:.0f}' for x in fl ) + ' K' )
+
+def noguere( name ):
+    # {temperature (K): (E (meV), partial DOS (1/eV))} of Table I (U) or II
+    # (O) of Noguere et al. 2020.
+    rows = table( name )
+    E = np.array( [ float( r['energy transfer (meV)'] ) for r in rows ] )
+    return { int( k.split()[0] ) : ( E, np.array( [ float( r[k] )
+                                                    for r in rows ] ) )
+             for k in rows[0] if k.endswith( 'K (1/eV)' ) }
+
+def noguere_curves():
+    return { 'U' : noguere( 'noguere2020_tableI.csv' ),
+             'O' : noguere( 'noguere2020_tableII.csv' ) }
+
+def msd_curve( E, g, T, m ):
+    # msd (Aa^2) of a normalised VDOS (E in eV) of an atom of mass m (amu).
+    hb2 = ( H / ( 2 * np.pi ) )**2 / ( 2 * AMU ) / 1.602176634e-19 * 1e20
+    x, y = E[1:], g[1:]
+    return hb2 / m * np.trapezoid( y / x / np.tanh( x / ( 2 * 8.617333262e-5
+                                                         * T ) ), x )
+
+def compare_noguere():
+    # The curves of the data files against Tables I and II of Noguere et al.
+    # 2020 at the same temperature, and the msd of the full tables.
+    nc = noguere_curves()
+    for ( lbl, f ), t in zip( files(), ( 600, 300 ), strict = True ):
+        for e in ( 'U', 'O' ):
+            Ef, gf = compare.full_vdos( f, e )
+            en, g = nc[e][t]
+            sel = en >= 1e3 * Ef[50]
+            gi = np.interp( en[sel], 1e3 * Ef, gf )
+            gt = g[sel] / np.trapezoid( g[sel], en[sel] )
+            gi = gi / np.trapezoid( gi, en[sel] )
+            print( f'{lbl}, {e}: against Noguere et al. {t}K from'
+                   f' {en[sel][0]:g} meV, largest difference'
+                   f' {abs( gi - gt ).max() / gt.max():.1e} of the maximum' )
+    for t in sorted( nc['U'] ):
+        out = []
+        for e in ( 'U', 'O' ):
+            E, g = nc[e][t]
+            i = int( np.argmax( g > 0 ) )
+            Eg, gg = compare.full_curve( ( 1e-3 * E[i], 1e-3 * E[-1] ), g[i:] )
+            mean = np.trapezoid( Eg * gg, Eg )
+            out.append( f'{e} mean energy {1e3 * mean:.2f} meV, msd at 293K'
+                        f' {msd_curve( Eg, gg, 293.0, MASS[e] ):.5f}' )
+        print( f'Noguere et al. {t}K (full table): ' + ', '.join( out ) )
+    for lbl, f in files():
+        print( f'{lbl}: msd at 293K by the same sum ' + ', '.join(
+            f'{e} {msd_curve( *compare.full_vdos( f, e ), 293.0, MASS[e] ):.5f}'
+            for e in ( 'U', 'O' ) ) )
+
+def pang():
+    # Rows of Tables A1 to A3 of Pang et al. 2014 (meV), without the TA
+    # point at (0.8,0.8,0) at 1200K flagged as a probable misprint.
+    rows = []
+    for t in ( 'A1', 'A2', 'A3' ):
+        rows += table( f'pang2014_table{t}.csv' )
+    return rows
+
+def pang_softening():
+    # Mean E(1200K)/E(295K) - 1 per branch.
+    out = {}
+    for r in pang():
+        if r['E295 (meV)'] and r['E1200 (meV)'] and r['unsure'] == '0':
+            out.setdefault( r['branch'], [] ).append(
+                float( r['E1200 (meV)'] ) / float( r['E295 (meV)'] ) - 1 )
+    return out
+
+def pang_elastic():
+    # C11, C12, C44 (GPa) at 295K from the initial slopes of LA [001], TA
+    # [001] and LA [110] (fits E = c1 q + c3 q^3 to the points up to 0.4
+    # r.l.u.), the density of the file, and the Debye temperature at 0 K of
+    # these elastic constants.
+    a = 5.4682
+    rho = 4 * ( MASS['U'] + 2 * MASS['O'] ) * AMU / ( a * 1e-10 )**3
+    hbar_meV = 6.582119569e-13
+    def slope( branch, d ):
+        pts = []
+        for r in pang():
+            q = np.array( [ float( r[k] ) for k in ( 'qx', 'qy', 'qz' ) ] )
+            if ( r['branch'] == branch and r['direction'] == d
+                 and r['E295 (meV)'] and 0 < q.max() <= 0.41 ):
+                pts.append( ( np.linalg.norm( q ), float( r['E295 (meV)'] ) ) )
+        q, E = ( np.array( v ) for v in zip( *pts, strict = True ) )
+        c = np.linalg.lstsq( np.vstack( [ q, q**3 ] ).T, E, rcond = None )[0]
+        v = c[0] * a / ( 2 * np.pi ) * 1e-10 / hbar_meV
+        return rho * v**2
+    c11, c44 = slope( 'LA', '001' ), slope( 'TA', '001' )
+    c12 = 2 * slope( 'LA', '110' ) - c11 - 2 * c44
+    ta110 = slope( 'TA', '110' )
+    n = np.random.default_rng( 1 ).normal( size = ( 4000, 3 ) )
+    n /= np.linalg.norm( n, axis = 1 )[:, None]
+    s = 0.0
+    for d in n:
+        G = ( c12 + c44 ) * np.outer( d, d )
+        G[np.diag_indices( 3 )] = c11 * d**2 + c44 * ( 1 - d**2 )
+        s += np.sum( ( np.linalg.eigvalsh( G ) / rho )**-1.5 )
+    vm = ( s / len( n ) / 3 )**( -1 / 3 )
+    th = ( H / ( 2 * np.pi ) * vm * ( 6 * np.pi**2 * 12 / ( a * 1e-10 )**3 )
+           **( 1 / 3 ) / KBJ )
+    return c11 / 1e9, c12 / 1e9, c44 / 1e9, ta110 / 1e9, vm, th
+
+def theta_low( f, energies = ( 2, 4, 6 ) ):
+    # Debye temperatures (3 E^2/g)^(1/3)/k of the VDOS per atom of a data
+    # file at a few energies (meV).
+    EU, gU = compare.full_vdos( f, 'U' )
+    EO, gO = compare.full_vdos( f, 'O' )
+    out = []
+    for e in energies:
+        x = 1e-3 * e
+        g = ( np.interp( x, EU, gU ) + 2 * np.interp( x, EO, gO ) ) / 3
+        out.append( ( 3 * x**2 / g )**( 1 / 3 ) / 8.617333262e-5 )
+    return out
+
+def print_pang():
+    for b, v in pang_softening().items():
+        print( f'Pang et al. 2014, {b}: E(1200K)/E(295K) - 1 mean'
+               f' {np.mean( v ):+.1%} ({len( v )} points, {min( v ):+.1%} to'
+               f' {max( v ):+.1%})' )
+    c11, c12, c44, ta110, vm, th = pang_elastic()
+    print( f'Pang et al. 2014 at 295K: C11 {c11:.0f}, C12 {c12:.0f}, C44'
+           f' {c44:.0f} GPa (TA [110] {ta110:.0f}), mean sound velocity'
+           f' {vm:.0f} m/s, Debye temperature at 0 K {th:.0f} K' )
+    for lbl, f in files():
+        print( f'{lbl}: Debye temperature of the VDOS per atom at 2, 4, 6'
+               ' meV ' + ', '.join( f'{x:.0f}' for x in theta_low( f ) )
+               + ' K, at 0 K (Cv) '
+               f'{compare.debye_from_t3( compare.cv_file( f, [ 1 ] )[0] ):.0f}'
+               ' K' )
+    from scipy.signal import find_peaks
+    for lbl, f in files():
+        for e in ( 'U', 'O' ):
+            E, g = compare.full_vdos( f, e )
+            p, _ = find_peaks( g, prominence = 0.02 * g.max() )
+            top = 1e3 * E[np.nonzero( g > 0.01 * g.max() )[0][-1]]
+            print( f'{lbl}, {e}: peaks at ' + ', '.join(
+                f'{1e3 * E[i]:.1f}' for i in p ) + f' meV, upper edge (1% of'
+                f' the maximum) {top:.1f} meV' )
+    nc = noguere_curves()
+    for e in ( 'U', 'O' ):
+        m = { t : np.trapezoid( E * g, E ) / np.trapezoid( g, E )
+              for t, ( E, g ) in nc[e].items() }
+        print( f'Noguere et al. 2020, {e}: mean energy ' + ', '.join(
+            f'{t}K {v:.2f}' for t, v in m.items() ) + f' meV, 1200K/300K - 1'
+            f' {m[1200] / m[300] - 1:+.1%}, 600K/300K - 1'
+            f' {m[600] / m[300] - 1:+.1%}' )
 
 def butt():
     # B (Aa^2) and esd of U and O recommended at 293K by Butt et al. 1993
@@ -391,8 +571,13 @@ title = "phonon spectrum"
 cfg = [""]
 no_data_reason = "The phonon spectra of UO2_sg225_UraniumDioxide.ncmat are \
 those Noguere et al. 2020 fitted to their inelastic neutron scattering \
-spectra at 600 K. The measured spectra of Pang et al. 2014 and of Noguere et \
-al. are only in figures."
+spectra at 600 K (Tables I and II of the publication, identical above 4 meV \
+for U and 7.2 meV for O), so they can not test it. The measured spectra of \
+Pang et al. 2014 and of Noguere et al. are only in figures. The phonon \
+energies Pang et al. 2014 measured at 295 K (Tables A1 to A3) give a Debye \
+temperature of 386 K at 0 K from the initial slopes of the acoustic \
+branches, while the curves of the file follow 432 K below 6 meV (too little \
+weight at the lowest energies)."
 """
 
 comments = {
@@ -417,7 +602,13 @@ comments = {
     temperature at all temperatures, so it can not follow the further
     softening and thermal expansion far above 600 K. From 325 C the
     refinement also displaces O along the body diagonals (anharmonic
-    motion), so B of O is not a plain isotropic displacement there.""",
+    motion), so B of O is not a plain isotropic displacement there.
+    Willis 1963 sums both into one characteristic temperature, from the
+    mean of m B over the atoms (his eq. (3), with a reduced temperature
+    for the thermal expansion): 377(10) K above 400 C. The same equation
+    gives 399 K for the file at all temperatures (6% above, about 2
+    standard deviations) and 400 K at 293 K, the 400(8) K of Butt et al.
+    1993.""",
     'COMMENT_CP' : """Huntzicker and Westrum 1971 (smoothed, per mol of
     UO2, divided by 3). The measured heat capacity of UO2 is not all from
     phonons. Below the antiferromagnetic transition at 30.44 K (its row at
@@ -520,6 +711,9 @@ def main():
     plot_structures()
     plot_vdos()
     plot_msd( plt )
+    willis_theta()
+    compare_noguere()
+    print_pang()
     thermo()
     plot_xs_exfor( plt )
     adib_metal()

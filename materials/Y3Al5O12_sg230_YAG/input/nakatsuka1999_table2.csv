@@ -1,0 +1,20 @@
+# A. Nakatsuka, A. Yoshiasa, T. Yamanaka, 'Cation distribution and crystal
+# chemistry of Y3Al5-xGaxO12 (0<=x<=5) garnet solid solutions', Acta Cryst.
+# B55, 266-272 (1999)
+# Table 2: Fractional atomic coordinates and equivalent isotropic
+# displacement parameters (A^2). Beq=(4/3) sum_i sum_j beta^ij a_i.a_j.
+# Printed p. 268, PDF p. 3. No Uij/anisotropic values printed. No e.s.d.
+# printed for Beq.
+# Sample: single crystals grown from PbF2 flux, ground to spheres (radii in
+# table 1); Mo Kalpha (0.71069 A) four-circle diffraction at 296 K. Cubic
+# Ia-3d, Z=8.
+# (1/8,0,1/4) dodecahedral; (0,0,0) octahedral; (3/8,0,1/4) tetrahedral. Site
+# occupancies Al:Ga from the table footnotes (esd in units of last digit,
+# printed for the octahedral site only).
+# Only the rows of x = 0 (Y3Al5O12) are kept here (the others are of the Ga
+# substituted garnets).
+composition x,site,occupancy Al:Ga,occupancy_esd,x,x_esd,y,y_esd,z,z_esd,Beq (A^2),unsure
+0.0,Y,,,1/8,,0,,1/4,,0.32,0
+0.0,Al1,,,0,,0,,0,,0.37,0
+0.0,Al2,,,3/8,,0,,1/4,,0.39,0
+0.0,O,,,-0.0318,3,0.0511,3,0.1498,3,0.31,0

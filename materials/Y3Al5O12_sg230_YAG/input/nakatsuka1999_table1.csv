@@ -1,0 +1,27 @@
+# A. Nakatsuka, A. Yoshiasa, T. Yamanaka, 'Cation distribution and crystal
+# chemistry of Y3Al5-xGaxO12 (0<=x<=5) garnet solid solutions', Acta Cryst.
+# B55, 266-272 (1999)
+# Table 1: Experimental details. Printed p. 267, PDF p. 2.
+# Sample: single crystals grown from PbF2 flux, ground to spheres (radii in
+# table 1); Mo Kalpha (0.71069 A) four-circle diffraction at 296 K. Cubic
+# Ia-3d, Z=8.
+# _esd: parenthesised value as printed, units of the last digit.
+# Only the column of x = 0 (Y3Al5O12) is kept here (the others are of the Ga
+# substituted garnets).
+parameter,x=0.0,x=0.0_esd,unsure
+Chemical formula,Y3Al5O12,,0
+Chemical formula weight,593.613,,0
+space group,Ia-3d,,0
+a0 (A),12.0062,5,0
+V (A^3),1730.7,2,0
+Z,8,,0
+Dx (Mg m^-3),4.56,,0
+mu (mm^-1),21.21,,0
+Temperature (K),296,,0
+Crystal radius (mm),0.095,,0
+No. of measured reflections,3294,,0
+No. of observed independent reflections,294,,0
+Rint,0.019,,0
+R,0.029,,0
+wR,0.026,,0
+No. of reflections used in refinement,294,,0

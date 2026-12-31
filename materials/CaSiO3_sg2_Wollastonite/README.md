@@ -53,7 +53,17 @@ heavy Ca the smallest msd. It matches the entropy only from 50 to 100K.
 - COD 9005777: Y. Ohashi, "Polysynthetically-twinned structures of
   enstatite and wollastonite", Phys. Chem. Minerals 10 (1984) 217,
   https://doi.org/10.1007/BF00309314 (sample WO1T, no displacements in
-  the entry). Used.
+  the entry). Used. Its Table 6 (p. 221), Beq and the three principal rms
+  displacements of every site of WO1T (Willsboro, New York, the locality
+  of the sample of Krupka et al. 1985) and of wollastonite-2M (Esashi
+  mine), X-ray, room temperature, no orientations of the ellipsoids, is
+  in `input/` (`scripts/fetch.py`, two independent transcriptions checked
+  against the page). Used as a check of the uij. The printed Beq of OA3
+  (0.59 Aa^2) and OB3 (0.70) of WO1T are swapped: their rms displacements
+  give 0.70 and 0.59, all other sites agree within 0.02 Aa^2. That the
+  Beq and not the rms are swapped follows from Ohashi and Finger 1978
+  (OA3 0.68, OB3 0.56 Aa^2 in Mn-WO) and from the phonopy Ueq (OA3 above
+  OB3). Kept as printed in `input/`, the Ueq here come from the rms.
 - COD 9012890 (Ito et al. 1969, old file), mp-4429 CIF: compared.
 - Materials Project force constants of mp-4429 (VASP, pheasy, CC BY 4.0),
   at its relaxed cell (396.8 Aa^3, Ohashi 397.0 Aa^3), retrieved on
@@ -213,13 +223,53 @@ B/(8 pi^2) of the sites (Aa^2):
 
 The two crystals differ by 20 to 25% for all elements, more than their
 few % of Mn or Fe explain, so the spread is a measure of the accuracy of
-such B. Mn-WO, the closer to CaSiO3, agrees with the new file within 4%,
-also for Si, which is 10.5% below the mean Ueq of wollastonite-2M. The msd of Ca and O agree with the displacements
+such B. Ohashi 1984 (Table 6) refined anisotropic displacements of a third
+crystal, from Willsboro: mean Ueq of the sites Ca 0.00783, Si 0.00623, O
+0.01007 Aa^2, the new file 9.4%, 16.0% and 7.2% below, the old file 49%
+below, 9% below and 0.5% below. Mn-WO, the closer to CaSiO3, agrees with
+the new file within 4%, also for Si, which is 10.5% below the mean Ueq of
+wollastonite-2M. The msd of Ca and O agree with the displacements
 measured by Hesse 1984 in wollastonite-2M (mean Ueq of the sites, Ca
 -1.4%, O -1.6%), that of Si is 10.5% below (the three Si sites of Hesse
 spread only from 0.0057 to 0.0060 Aa^2):
 
 ![msd](results/plots/msd.svg)
+
+Shapes. Principal msd (Aa^2) of the sites of WO1T of Ohashi 1984
+(rms^2) against those of the new file at 293.15K (the phonopy uij scaled
+to the msd of the element, as NCrystal does), anisotropy (largest less
+smallest over mean):
+
+| Site | Ohashi 1984 | anisotropy | new file | anisotropy | file/measured |
+| --- | --- | --- | --- | --- | --- |
+| CaM1 | 0.00449 0.00884 0.01061 | 0.77 | 0.00549 0.00688 0.00890 | 0.48 | 1.22 0.78 0.84 |
+| CaM2 | 0.00423 0.00884 0.01166 | 0.90 | 0.00558 0.00681 0.00889 | 0.47 | 1.32 0.77 0.76 |
+| CaM3 | 0.00410 0.00828 0.00941 | 0.73 | 0.00648 0.00730 0.00749 | 0.14 | 1.58 0.88 0.80 |
+| Si1 | 0.00325 0.00757 0.00792 | 0.75 | 0.00442 0.00523 0.00604 | 0.31 | 1.36 0.69 0.76 |
+| Si2 | 0.00302 0.00774 0.00792 | 0.79 | 0.00421 0.00516 0.00633 | 0.41 | 1.39 0.67 0.80 |
+| Si3 | 0.00348 0.00672 0.00846 | 0.80 | 0.00443 0.00525 0.00602 | 0.30 | 1.27 0.78 0.71 |
+| OA1 | 0.00723 0.01000 0.01124 | 0.42 | 0.00644 0.00980 0.01179 | 0.57 | 0.89 0.98 1.05 |
+| OA2 | 0.00828 0.00980 0.01102 | 0.28 | 0.00638 0.00977 0.01187 | 0.59 | 0.77 1.00 1.08 |
+| OA3 | 0.00689 0.00884 0.01082 | 0.44 | 0.00601 0.01020 0.01180 | 0.62 | 0.87 1.15 1.09 |
+| OB1 | 0.00672 0.00980 0.01823 | 0.99 | 0.00481 0.00861 0.01459 | 1.05 | 0.72 0.88 0.80 |
+| OB2 | 0.00723 0.00941 0.01960 | 1.02 | 0.00439 0.00702 0.01661 | 1.31 | 0.61 0.75 0.85 |
+| OB3 | 0.00578 0.00757 0.00903 | 0.44 | 0.00606 0.01057 0.01138 | 0.57 | 1.05 1.40 1.26 |
+| OC1 | 0.00410 0.01369 0.01932 | 1.23 | 0.00364 0.01004 0.01433 | 1.14 | 0.89 0.73 0.74 |
+| OC2 | 0.00360 0.00865 0.01664 | 1.35 | 0.00467 0.00814 0.01521 | 1.13 | 1.30 0.94 0.91 |
+| OC3 | 0.00410 0.00960 0.01464 | 1.12 | 0.00473 0.00810 0.01519 | 1.12 | 1.16 0.84 1.04 |
+
+Per axis the file is within 28.5% (rms) of Ohashi for Ca, 29.7% for Si
+and 19.5% for O. The oxygens agree in shape (OC most anisotropic, OB1 and
+OB2 next, OA least), but Ohashi has Ca and Si twice as anisotropic
+(0.73 to 0.90, file 0.14 to 0.48). This is not borne out by Hesse 1984
+for wollastonite-2M (Ca 0.13 to 0.56, Si 0.25 to 0.38 from the uij of the
+CIF), while the 2M crystal of Ohashi 1984 (same Table 6) has Ca 1.03 to
+1.33 and Si 0.64 to 0.95, and non-positive definite ellipsoids for three
+oxygens. So the large cation anisotropy is that of the refinements of
+Ohashi (crystals with polysynthetic twinning), not of wollastonite. The
+mean Ueq of his 2M crystal are 3.9% (Ca), 8.3% (Si) and 0.1% (O) above
+those of Hesse. Without the orientations the measured shapes can not be
+put in the file. Kept: the phonopy uij (question in `open.json`).
 
 The force constants retrieved on 2026-12-30 and the Born charges both
 stiffen the acoustic branches near Gamma, and leave the rest of the
@@ -254,17 +304,20 @@ wollastonite-2M of Hesse 1984 (room temperature), and of the phonon
 spectra, and the summary of `results/summary.md`. The heat capacity plot
 also has the measured points of Table 7 (extra), the msd plots the mean U
 of the two wollastonite-1A crystals of Ohashi and Finger 1978 (Fe-WO
-extra). The phonondb curves of
+extra) and the mean Ueq of Ohashi 1984. The phonondb curves of
 wollastonite-2M are not delivered (another polytype, many imaginary
 modes).
 
 ## Open issues
 
 - New VDOS curves or the old Debye model (`output/`): for the maintainer.
-- Displacements of wollastonite-1A itself: only isotropic X-ray B of two
-  natural crystals (Ohashi and Finger 1978), which differ by 20 to 25%.
-  The msd of Si is 10.5% below the mean Ueq of wollastonite-2M (Hesse
-  1984) but 3.2% below that of the Mn-WO crystal of Ohashi and Finger.
+- Displacements of wollastonite-1A itself: isotropic X-ray B of two
+  natural crystals (Ohashi and Finger 1978), which differ by 20 to 25%,
+  and principal rms displacements of a third (Ohashi 1984, Table 6). The
+  msd of the file are 7 to 16% below those of Ohashi 1984 (Si most), and
+  its Ca and Si are about half as anisotropic, which the 2M refinements of
+  Hesse 1984 do not support (see Dynamics). Keep the phonopy shapes:
+  question in `open.json`.
 - The curves are about 10% too soft in the lowest acoustic modes (Debye
   temperature 486K at 0K against 508 to 548K of Cp/T^3), so Cv is 28%
   above Cp from 15 to 30K. Elastic constants of wollastonite would test

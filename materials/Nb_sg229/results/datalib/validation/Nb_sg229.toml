@@ -1,12 +1,19 @@
 summary = """
 Niobium in its bcc structure (Wyckoff 1963, COD 9008546, a=3.3004Aa), stable from 0 to 2745K. The VDOS is the spectrum at 296K that Schober and Dederichs (Landolt-Boernstein III/13a) calculated from force constants fitted to the phonons measured by Nakagawa and Woods 1963.
 
-The spectrum is probably a few % too soft: its msd at 293K exceeds the measured B=0.49(2)Aa^2 by 7%, and its heat capacity exceeds the evaluated Cp less the electronic part (Arblaster 2017) by 5 to 8% from 40 to 298K. Phonons 3.6% stiffer, which match the measured B, would raise the Bragg cross section by 3.0% at 1Aa wavelength (5.9% at 0.6Aa), but change the total cross section by less than 0.3%.
+Its msd at 293K exceeds the measured B=0.49(2)Aa^2 by 7%, and its heat capacity exceeds the evaluated Cp less the electronic part (Arblaster 2017) by 5 to 8% from 40 to 298K. The force constants Powell et al. (1977) fitted to the phonons measured at 296K (within 2.9% rms) give nearly the same spectrum (msd 1.6% lower), so the gaps point to the electronic part above 40K and to the measured B rather than to the phonons at room temperature. Phonons 3.6% stiffer would match B and raise the Bragg cross section by 3.0% at 1Aa wavelength, the total by less than 0.3%.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of Nb_sg229.ncmat against measured total cross sections and
-# Debye-Waller factor, and evaluated heat capacities and entropies.
+# Validation of Nb_sg229.ncmat against measured total cross sections,
+# Debye-Waller factor and phonon dispersion, and evaluated heat capacities
+# and entropies.
+
+[[datafile]]
+file = "Nb_sg229_bvk_powell1977.ncmat"
+label = "force constants of Powell et al. 1977"
+reason = "VDOS calculated from the seventh neighbour force constants that Powell et al. 1977 fitted to the phonons of niobium measured at 296 K (220 frequencies within 2.9% rms). It is nearly the curve of Nb_sg229.ncmat: same mean energy (18.0 meV), mean squared displacement at 293 K 1.6% lower (B 0.516 against 0.524 Aa^2), heat capacity 1.3% lower at 20 K and within 0.5% from 30 to 298 K, Bragg cross sections at 293 K 0.7% higher at 1 Aa."
+extra = true
 
 [[plot]]
 kind = "total_xs"
@@ -50,7 +57,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "The selected values of Arblaster 2017 are an evaluation of calorimetry, with the electronic part (gamma = 7.81 mJ/(K^2 mol) of the normal state, subtracted in the plot, 7.79 to 7.85 in the measurements listed there). Niobium is superconducting below 9.29 K. Nb_sg229.ncmat equals the total Cp within 0.3% from 50 to 120 K, so it is 4.6 to 7.8% higher than Cp - gamma T from 40 to 298 K: the curve is a few % too soft, or the electronic part is smaller than gamma T over 40 K, as the electron-phonon enhancement of gamma fades on heating. The table ends at 298.15 K."
+comment = "The selected values of Arblaster 2017 are an evaluation of calorimetry, with the electronic part (gamma = 7.81 mJ/(K^2 mol) of the normal state, subtracted in the plot, 7.79 to 7.85 in the measurements listed there). Niobium is superconducting below 9.29 K. Nb_sg229.ncmat equals the total Cp within 0.3% from 50 to 120 K, so it is 4.6 to 7.8% higher than Cp - gamma T from 40 to 298 K: the curve is a few % too soft, or the electronic part is smaller than gamma T over 40 K, as the electron-phonon enhancement of gamma fades on heating. The force constants fitted by Powell et al. 1977 to the phonons measured at 296 K (on request) give the same heat capacity within 0.5% from 30 to 298 K, so the measured phonons do not support a stiffer curve at room temperature. The table ends at 298.15 K."
 xmin = 10
 xmax = 300
 
@@ -76,7 +83,7 @@ gamma_reference = "10.1007/s11669-017-0557-4"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "B = 0.49(2) Aa^2 of Butt et al. 1988 at 293 K is 6.5% below that of Nb_sg229.ncmat (0.524 Aa^2), 1.7 times its error. The model of Sears and Shelley 1991, fitted to the phonon spectrum of Sharp 1969, is 14% lower at 293 K (0.451 Aa^2). Phonons 3.6% stiffer, which match Butt et al., would raise the Bragg cross section by 3.0% at 1 Aa wavelength (5.9% at 0.6 Aa)."
+comment = "B = 0.49(2) Aa^2 of Butt et al. 1988 at 293 K is 6.5% below that of Nb_sg229.ncmat (0.524 Aa^2), 1.7 times its error. The model of Sears and Shelley 1991, fitted to the phonon spectrum of Sharp 1969, is 14% lower at 293 K (0.451 Aa^2). Phonons 3.6% stiffer, which match Butt et al., would raise the Bragg cross section by 3.0% at 1 Aa wavelength (5.9% at 0.6 Aa). The force constants fitted by Powell et al. 1977 to the phonons measured at 296 K (on request) give B = 0.516 Aa^2, 5% above Butt et al."
 xmin = 2
 xmax = 1000
 
@@ -87,6 +94,22 @@ element = "Nb"
 [[plot.data]]
 literature = "sears1991_nb"
 element = "Nb"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-H", "Gamma-P-H", "Gamma-N", "N-P-N", "H-N"]
+comment = "Phonon frequencies of niobium measured at 296 K by inelastic neutron scattering (Table 1 of Powell et al. 1977), against the branches of the seventh neighbour force constant model they fitted to them. The 220 frequencies are within 2.9% (rms) of the model, at most 4.5% (rms) in a branch (G4 and G1 from H to N, where the model misses the anomalies). The phonon spectrum of the model is that of the extra data file of these force constants, nearly that of Nb_sg229.ncmat (from an eighth neighbour fit to the same measurements). xi is the reduced wave vector in units of 2pi/a along [xi,0,0], [xi,xi,xi] and [xi,xi,0] from Gamma, from N (1/2,1/2,0) along [0,0,xi] and from H (0,0,1) along [xi,xi,0]."
+
+[[plot.data]]
+literature = "powell1977_nb"
+
+[[plot.data]]
+literature = "powell1977_nb_model"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Each measured branch is matched to the calculated branch of the same symmetry (polarisation block of the dynamical matrix) that is nearest to it in rms. Calculated branches with no measured one are unlabelled. On N-P-N the two branches polarised in the (1,-1,0) plane pass through each other at P, so D3 is the upper one before P and the lower one after it."
+vdos_of_datafile = "Nb_sg229_bvk_powell1977.ncmat"
 
 [[plot]]
 kind = "vdos"

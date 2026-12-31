@@ -74,6 +74,13 @@ g/cm3.
   (`input/sagi2016_thermoml.json`). At 298 K the two samples give 348.9(7.9)
   and 348.9(6.5) J/(K mol).
 - No NIST-JANAF table for Y3Al5O12.
+- A. Nakatsuka, A. Yoshiasa, T. Yamanaka, Acta Cryst. B 55 (1999) 266,
+  https://doi.org/10.1107/S0108768198012567 (COD 2003066, the structure
+  used): Table 1 (p. 267, cell, sphere radius 0.095 mm, mu 21.21/mm, R
+  0.029, 296 K) and Table 2 (p. 268, positions and Beq, no uncertainties,
+  the anisotropic parameters were deposited, not printed), column and rows
+  of x = 0 transcribed into `input/` (`scripts/fetch.py`, two independent
+  transcriptions). Used as a third check of the msd.
 - R. J. M. Konings, R. R. van der Laan, A. C. G. van Genderen, J. C. van
   Miltenburg, Thermochim. Acta 313 (1998) 201,
   https://doi.org/10.1016/S0040-6031(98)00261-5: adiabatic calorimetry
@@ -169,16 +176,26 @@ The phonopy column uses a 9^3 mesh and is 1.6 to 2.4% low: converged it is
 
 ![VDOS](results/plots/vdos.svg)
 
-Measured Ueq at 293K (Al averaged over the sites, 2:3):
+Measured Ueq at 293K (Al averaged over the sites, 2:3), and U =
+Beq/(8 pi^2) of Nakatsuka et al. 1999 at 296K (Table 2, x = 0):
 
-| | COD 4312142 | COD 4312143 | NCrystal 4.4.6 | phonondb (proposed) |
-| --- | --- | --- | --- | --- |
-| Y | 0.00365 | 0.00514 | 0.00416 | 0.00363 Aa^2 |
-| Al | 0.00186 | 0.00306 | 0.00367 | 0.00343 Aa^2 |
-| O | 0.0036 | 0.0048 | 0.00482 | 0.00455 Aa^2 |
+| | COD 4312142 | COD 4312143 | Nakatsuka 1999 | NCrystal 4.4.6 | phonondb (proposed) |
+| --- | --- | --- | --- | --- | --- |
+| Y | 0.00365 | 0.00514 | 0.00405 | 0.00416 | 0.00363 Aa^2 |
+| Al | 0.00186 | 0.00306 | 0.00484 | 0.00367 | 0.00343 Aa^2 |
+| O | 0.0036 | 0.0048 | 0.00393 | 0.00482 | 0.00455 Aa^2 |
+| Al/O | 0.52 | 0.64 | 1.23 | 0.76 | 0.75 |
 
-The two refinements differ more than the two calculations. Al 24d of COD
+The refinements differ more than the two calculations. Al 24d of COD
 4312142 (Ueq 0.0011) is below the zero point motion of the calculations.
+At 296K the proposed file is 9.5% below Nakatsuka et al. for Y, 28.6%
+below for Al (16a 0.00469, 24d 0.00494 Aa^2) and 16.7% above for O
+(NCrystal 4.4.6 +3.5%, -23.5%, +23.8%). Their Al is above their O, unlike
+both calculations and both refinements of Dobrzycki et al.: no phonon
+spectrum can give that for the lighter, more tightly bound O. Their Beq
+have no uncertainties and vary irregularly along the series (Y 0.32 at x
+= 0, 0.16 at x = 1), and the sphere absorbs strongly (mu r = 2.0), which
+correlates with B. So the Beq do not test the curves.
 
 ![msd](results/plots/msd.svg)
 
@@ -321,7 +338,8 @@ of the msd (Ueq per element, Al averaged over its sites by multiplicity)
 and of the uij of Y, Al (16a and 24d) and O (diagonal and off-diagonal
 components apart, to keep each plot readable) against the two refinements
 of Dobrzycki et al. 2004 (COD 4312142 and 4312143, 293K), and of the
-phonon spectra, and the summary of `results/summary.md`. Al on 24d of COD
+phonon spectra, and the summary of `results/summary.md`. The msd plots
+also show U = Beq/(8 pi^2) of Nakatsuka et al. 1999 (296K). Al on 24d of COD
 4312142 (Ueq 0.0011(3)) is below the zero-point motion of Al in both
 phonon spectra (0.0018 Aa^2), so it is left out, and with it the Ueq of Al
 of that refinement. The heat capacity plot also shows all points of

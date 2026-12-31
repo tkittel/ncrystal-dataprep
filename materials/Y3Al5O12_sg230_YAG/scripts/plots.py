@@ -35,6 +35,7 @@
 # plots, the displacements of Dobrzycki et al. 2004 and the heat
 # capacities and entropy.
 
+import csv
 import json
 
 import NCrystal as NC
@@ -53,6 +54,18 @@ measured = { 'COD 4312142' : { 'Y' : 0.00365, 'Al' : ( 2 * 0.0030 + 3 * 0.0011 )
                                / 5, 'O' : 0.0036 },
              'COD 4312143' : { 'Y' : 0.00514, 'Al' : ( 2 * 0.0042 + 3 * 0.0023 )
                                / 5, 'O' : 0.0048 } }
+
+def nakatsuka():
+    # U = Beq/(8 pi^2) (Aa^2) at 296K per element of Nakatsuka et al. 1999
+    # (Table 2, x = 0, no uncertainties printed), Al averaged over its sites
+    # by multiplicity (Al1 on 16a 2, Al2 on 24d 3), and per site.
+    f = matutils.subdir( 'input' ) / 'nakatsuka1999_table2.csv'
+    rows = csv.DictReader( line for line in f.read_text().splitlines()
+                           if not line.startswith( '#' ) )
+    u = { r['site'] : float( r['Beq (A^2)'] ) / ( 8 * np.pi**2 )
+          for r in rows }
+    return { 'Y' : u['Y'], 'Al' : ( 2 * u['Al1'] + 3 * u['Al2'] ) / 5,
+             'O' : u['O'] }, u
 
 # Labels of the VDOS curves (see compare.old).
 OLD = compare.old( 'phonondb 2018 + OCLIMAX (Ramic)' )
@@ -204,6 +217,8 @@ def plot_msd( plt ):
         for ( lbl, d ), mk in zip( measured.items(), ( 'C2o', 'C3^' ),
                                    strict = True ):
             ax.plot( [ 293 ], [ d[e] ], mk, ms = 4, label = f'{lbl} (Ueq)' )
+        ax.plot( [ 296 ], [ nakatsuka()[0][e] ], 'C4D', ms = 3,
+                 label = 'Nakatsuka et al. 1999 (Beq/8pi^2)' )
         ax.set_title( e, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, 1500 )
@@ -211,6 +226,18 @@ def plot_msd( plt ):
     axs[0].set_ylim( 0, None )
     axs[0].legend( frameon = False, fontsize = 6 )
     plots.save( fig, 'msd.svg' )
+    nk, ns = nakatsuka()
+    print( 'Nakatsuka et al. 1999, U = Beq/(8 pi^2) at 296K: ' + ', '.join(
+        f'{k} {v:.5f}' for k, v in ns.items() ) )
+    for lbl, f in files()[::2] :
+        m = msd_at( f, 296 )
+        print( f'  {lbl} at 296K: ' + ', '.join(
+            f'{e} {m[e]:.5f} ({m[e] / nk[e] - 1:+.1%})' for e in elements ) )
+    for lbl, d in measured.items():
+        print( f'  {lbl}: Al/O {d["Al"] / d["O"]:.2f}, Y/O'
+               f' {d["Y"] / d["O"]:.2f}' )
+    print( f'  Nakatsuka: Al/O {nk["Al"] / nk["O"]:.2f}, Y/O'
+           f' {nk["Y"] / nk["O"]:.2f}' )
 
 def plot_xs( plt ):
     # Total cross sections of the file of NCrystal 4.4.6, that of results/
@@ -680,7 +707,14 @@ def validation():
                  ' Aa^2, is below the zero-point motion of Al in the phonon'
                  f' spectra ({zero_point():.4f} Aa^2).' ),
         'O' : f'{intro}: {meas( "O" )} Aa^2 for O.' }
+    nk = nakatsuka()[0]
+    m296 = msd_at( f, 296 )
     for el in elements:
+        msd_comment[el] += (
+            ' Nakatsuka et al. 1999 (X-ray, single crystal, 296 K, Beq'
+            f' without uncertainties) give U = Beq/(8 pi^2) = {nk[el]:.5f}'
+            f' Aa^2 (data file at 296 K {rel( m296[el], nk[el] )}), with Al'
+            ' above O, unlike the phonon spectra and the other refinements.' )
         msd_comment[el] += (
             f' The data file gives {m[el]:.5f} Aa^2 at 293 K'
             f' ({vs( m, el )}). Curves made with OCLIMAX from the 2018'
@@ -866,7 +900,10 @@ comment = {q( msd_comment[el] )}
 xmin = 5
 xmax = 1000
 
-{data( el.lower(), element )}'''
+{data( el.lower(), element )}[[plot.data]]
+literature = "nakatsuka1999_yag_{el.lower()}"
+{element}
+'''
     max_reason = 'A curve for each component and a series for each refinement.'
     for title, suffix, comment, n in uij_plots:
         out += f'''\
@@ -901,6 +938,24 @@ def datalib():
             ' of YAG crystals doped/substituted with erbium and ytterbium',
             'publication' : 'Inorganic Chemistry 43 (2004) 7656-7664',
             'year' : 2004, 'doi' : '10.1021/ic049920z' }
+    nref = { 'authors' : [ 'A.Nakatsuka', 'A.Yoshiasa', 'T.Yamanaka' ],
+             'title' : 'Cation distribution and crystal chemistry of'
+             ' Y3Al5-xGaxO12 (0<=x<=5) garnet solid solutions',
+             'publication' : 'Acta Crystallographica B 55 (1999) 266-272',
+             'year' : 1999, 'doi' : '10.1107/S0108768198012567' }
+    for el, u in nakatsuka()[0].items():
+        what = { 'Y' : 'Y', 'O' : 'O',
+                 'Al' : 'Al, averaged over its sites 16a and 24d by'
+                 ' multiplicity (2 and 3)' }[el]
+        compare.export_literature(
+            f'nakatsuka1999_yag_{el.lower()}', nref, 'Mean squared'
+            f' displacement U = Beq/(8 pi^2) of {what} in pure Y3Al5O12 at'
+            ' 296 K, from the equivalent isotropic B of Table 2 of the'
+            ' publication (X-ray diffraction, Mo Ka, on a flux grown single'
+            ' crystal ground to a sphere, the x = 0 member of their'
+            ' Y3Al5-xGaxO12 series). No uncertainties of B are printed.',
+            'msd', [ { 'temperatures_K' : [ 296.0 ],
+                       'msd_AA2' : [ round( u, 6 ) ] } ] )
     ue = ueqs()
     sites = data_sites()
     for name, ident in refinements.items():

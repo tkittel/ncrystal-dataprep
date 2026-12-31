@@ -1,0 +1,82 @@
+NCMAT v8
+#
+# Niobium (Nb, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 2745K [1].
+#
+# Structure converted from:
+#
+#    "Second edition. Interscience Publishers, New York, New York
+#     Body centered cubic, bcc, structure"
+#    Wyckoff R W G (1963)
+#    Crystallography Open Database entry 9008546
+#    https://www.crystallography.net/cod/9008546.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.materialsproject.org/materials/mp-75
+#
+# The VDOS curve was calculated for NCrystal from the force constants of the
+# seventh neighbour Born-von Karman model fitted to the phonons measured by
+# inelastic neutron scattering at 296K, Table 9 (column Nb) of:
+#
+#    "Phonon properties of niobium, molybdenum, and their alloys"
+#    B. M. Powell, P. Martel and A. D. B. Woods
+#    Can. J. Phys. 55 (1977) 1601
+#    https://doi.org/10.1139/p77-204
+#
+# The 220 phonon frequencies of their Table 1 are within 2.9% (rms) of the
+# model. Its mean squared displacement at 293K is 0.00654Aa^2 (B=0.516Aa^2),
+# against the measured B=0.49(2)Aa^2 [3].
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# References:
+#  [1]: J. W. Arblaster, "The Thermodynamic Properties of Niobium", J. Phase
+#       Equilib. Diffus. 38 (2017) 707,
+#       https://doi.org/10.1007/s11669-017-0557-4
+#  [2]: Y. Nakagawa and A. D. B. Woods, "Lattice Dynamics of Niobium", Phys.
+#       Rev. Lett. 11 (1963) 271, https://doi.org/10.1103/PhysRevLett.11.271
+#  [3]: N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, "Compilation
+#       of temperature factors of cubic elements", Acta Cryst. A44 (1988)
+#       396, https://doi.org/10.1107/S0108767387011929
+#  [4]: B. M. Powell, P. Martel and A. D. B. Woods, "Phonon properties of
+#       niobium, molybdenum, and their alloys", Can. J. Phys. 55 (1977) 1601,
+#       https://doi.org/10.1139/p77-204
+#
+@CELL
+  cubic 3.3004
+@SPACEGROUP
+  229
+@ATOMSITES
+  Nb 0 0 0
+@DYNINFO
+  element Nb
+  fraction 1
+  type vdos
+  vdos_egrid 0.00020147055706153 0.026929897793891
+  vdos_density .01074914 .02927799 .05630972 .09229359 .138161 .1945584 .2591956
+     .3362695 .4184276 .5146001 .6171716 .7385569 .8588465 .9950899 1.147035
+     1.307505 1.482713 1.664627 1.857465 2.068032 2.284045 2.517852 2.758026
+     3.034534 3.28618 3.58652 3.853814 4.173472 4.465759 4.811309 5.132841
+     5.496438 5.828555 6.189533 6.489621 6.922666 7.234336 7.615399 8.039327
+     8.32401 8.719044 9.059915 9.44775 9.825876 10.1401 10.48652 10.84691 11.24691
+     11.55773 11.84756 12.28351 12.63911 12.86383 13.31392 13.59442 13.96762
+     14.34819 14.68467 14.97135 15.40102 15.72252 16.03494 16.46115 16.80991
+     17.21208 17.52118 17.96925 18.36177 18.71475 19.10059 19.65542 19.99123
+     20.36868 20.92234 21.28493 21.8609 22.21675 22.82597 23.19058 23.71894
+     24.31241 24.95015 25.45124 26.01067 26.62953 27.33057 28.07546 28.55224
+     29.36752 30.02246 30.99917 31.63831 32.72665 33.44125 34.42379 35.44279
+     36.56538 37.73939 39.12937 40.31495 41.80039 43.62627 45.41784 47.38147
+     49.96672 52.81972 56.39485 68.63717 89.52868 107.6707 106.5177 106.7346
+     105.8927 92.23258 86.01073 82.12402 79.51918 77.37011 76.09302 74.65578
+     72.74544 64.40737 59.54957 56.16594 53.62426 51.17257 49.39609 47.85398
+     46.90242 45.59791 45.13367 44.56291 44.24976 44.19915 43.87232 44.2893
+     44.75926 45.35281 46.26957 48.22224 50.34239 50.52342 50.72068 50.81444
+     51.16786 51.35475 51.48329 51.6954 51.98144 52.06019 52.13413 52.10232
+     50.31342 48.22034 47.2282 46.60321 46.67948 46.89153 47.5272 48.76485 50.6571
+     54.73826 71.9169 82.06707 85.59551 89.56224 95.22253 102.5312 113.7504
+     136.9379 149.471 150.4124 160.6955 181.3033 198.1215 184.9397 152.8896
+     127.5198 84.72523 40.50636 29.72154 26.54549 24.12822 22.11172 20.31121
+     18.71722 17.21931 15.87954 14.63759 13.4549 12.36583 11.27395 10.20522
+     9.137888 8.081776 6.959395 5.774601 4.360842 2.33172 0

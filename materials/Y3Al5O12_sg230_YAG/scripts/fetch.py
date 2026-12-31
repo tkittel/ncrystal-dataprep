@@ -29,8 +29,9 @@
 # capacity of Sagi and Hayun 2016 (298 to 1600 K, ThermoML). Also the
 # provenance of the heat capacities digitised once from the figures of
 # Nikitov et al. 2024 (see the headers of the files), and the tables of
-# Konings et al. 1998 (heat capacity), Sato and Taira 2021 (heat capacity)
-# and Sato et al. 2025 (thermal expansion), transcribed. NIST-JANAF has no
+# Konings et al. 1998 (heat capacity), Sato and Taira 2021 (heat capacity),
+# Sato et al. 2025 (thermal expansion) and Nakatsuka et al. 1999 (cell and
+# Beq at 296 K), transcribed. NIST-JANAF has no
 # table of Y3Al5O12, and EXFOR no measurements of it (see README.md).
 
 from ncdataprep import fetch
@@ -61,8 +62,67 @@ KONINGS = ( '10.1016/S0040-6031(98)00261-5', (
     ' van Miltenburg, Thermochim. Acta 313 (1998) 201' ) )
 SATO = ( '10.1364/OME.416480', (
     'Y. Sato and T. Taira, Opt. Mater. Express 11 (2021) 551' ) )
+NAKATSUKA = ( '10.1107/S0108768198012567', (
+    'A. Nakatsuka, A. Yoshiasa and T. Yamanaka, Acta Cryst. B 55 (1999)'
+    ' 266' ) )
 SATO2025 = ( '10.1364/OE.540655', (
     'Y. Sato, T. Taira and T. Takemasa, Opt. Express 33 (2025) 9479' ) )
+nakatsuka1 = ( """\
+# A. Nakatsuka, A. Yoshiasa, T. Yamanaka, 'Cation distribution and crystal
+# chemistry of Y3Al5-xGaxO12 (0<=x<=5) garnet solid solutions', Acta Cryst.
+# B55, 266-272 (1999)
+# Table 1: Experimental details. Printed p. 267, PDF p. 2.
+# Sample: single crystals grown from PbF2 flux, ground to spheres (radii in
+# table 1); Mo Kalpha (0.71069 A) four-circle diffraction at 296 K. Cubic
+# Ia-3d, Z=8.
+# _esd: parenthesised value as printed, units of the last digit.
+# Only the column of x = 0 (Y3Al5O12) is kept here (the others are of the Ga
+# substituted garnets).
+"""
+         'parameter,x=0.0,x=0.0_esd,unsure\n'
+         """Chemical formula,Y3Al5O12,,0
+Chemical formula weight,593.613,,0
+space group,Ia-3d,,0
+a0 (A),12.0062,5,0
+V (A^3),1730.7,2,0
+Z,8,,0
+Dx (Mg m^-3),4.56,,0
+mu (mm^-1),21.21,,0
+Temperature (K),296,,0
+Crystal radius (mm),0.095,,0
+No. of measured reflections,3294,,0
+No. of observed independent reflections,294,,0
+Rint,0.019,,0
+R,0.029,,0
+wR,0.026,,0
+No. of reflections used in refinement,294,,0
+""" )
+
+nakatsuka2 = ( """\
+# A. Nakatsuka, A. Yoshiasa, T. Yamanaka, 'Cation distribution and crystal
+# chemistry of Y3Al5-xGaxO12 (0<=x<=5) garnet solid solutions', Acta Cryst.
+# B55, 266-272 (1999)
+# Table 2: Fractional atomic coordinates and equivalent isotropic
+# displacement parameters (A^2). Beq=(4/3) sum_i sum_j beta^ij a_i.a_j.
+# Printed p. 268, PDF p. 3. No Uij/anisotropic values printed. No e.s.d.
+# printed for Beq.
+# Sample: single crystals grown from PbF2 flux, ground to spheres (radii in
+# table 1); Mo Kalpha (0.71069 A) four-circle diffraction at 296 K. Cubic
+# Ia-3d, Z=8.
+# (1/8,0,1/4) dodecahedral; (0,0,0) octahedral; (3/8,0,1/4) tetrahedral. Site
+# occupancies Al:Ga from the table footnotes (esd in units of last digit,
+# printed for the octahedral site only).
+# Only the rows of x = 0 (Y3Al5O12) are kept here (the others are of the Ga
+# substituted garnets).
+"""
+         'composition x,site,occupancy Al:Ga,occupancy_esd,x,x_esd,y,'
+         'y_esd,z,z_esd,Beq (A^2),unsure\n'
+         """0.0,Y,,,1/8,,0,,1/4,,0.32,0
+0.0,Al1,,,0,,0,,0,,0.37,0
+0.0,Al2,,,3/8,,0,,1/4,,0.39,0
+0.0,O,,,-0.0318,3,0.0511,3,0.1498,3,0.31,0
+""" )
+
 TABLES = {
     'konings1998_table1.csv' : ( *KONINGS, '''\
 # Konings, van der Laan, van Genderen and van Miltenburg, Thermochim. Acta
@@ -452,6 +512,8 @@ T_K,Cp_exp_J_per_g_K,Cp_calc_J_per_g_K,Cv_calc_J_per_g_K,ThetaD_calc_K
 a0,a1,a2,a3,Tmin_K,Tmax_K
 -1.43,4.25,-6.82,4.04,50,700
 ''' ),
+    'nakatsuka1999_table1.csv' : ( *NAKATSUKA, nakatsuka1 ),
+    'nakatsuka1999_table2.csv' : ( *NAKATSUKA, nakatsuka2 ),
 }
 
 def tables( p ):

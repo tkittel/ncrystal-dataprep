@@ -1,0 +1,103 @@
+{
+ "id": "richman1963_labr3_vibronic",
+ "reference": {
+  "authors": ["I.Richman", "R.A.Satten", "E.Y.Wong"],
+  "title": "Lattice Vibrations of LaCl3 and LaBr3 from Vibronic Spectra",
+  "publication": "Journal of Chemical Physics 39 (1963) 1833-1846",
+  "year": 1963,
+  "doi": "10.1063/1.1734539"
+ },
+ "origin": "Vibrational levels of LaBr3 from the vibronic spectra of Pr3+ (10%) in LaBr3 at 4.2 K (3P0 group, Table VIII of the publication), with the tentative assignments to zone centre modes of the authors, one series per level. Left out: the overtone, the combination and the level without assignment. The publication says that part of the levels may be combinations, and the assignments are not confirmed by the Raman spectrum of Asawa 1968 (E2g at 68.2 here, 83 cm-1 there). Erratum J. Chem. Phys. 40 (1964) 1451 (on the text).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma",
+   "branch": "Bg (nu1)",
+   "method": "vibronic",
+   "xi": [0.0],
+   "energy_meV": [4.835]
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma",
+   "branch": "E2g (nu2)",
+   "method": "vibronic",
+   "xi": [0.0],
+   "energy_meV": [8.456]
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma",
+   "branch": "E2g (nu3alpha)",
+   "method": "vibronic",
+   "xi": [0.0],
+   "energy_meV": [11.419]
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma",
+   "branch": "Bg (nu4)",
+   "method": "vibronic",
+   "xi": [0.0],
+   "energy_meV": [12.039]
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma",
+   "branch": "E1u (nu5)",
+   "method": "vibronic",
+   "xi": [0.0],
+   "energy_meV": [14.271]
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma",
+   "branch": "E2u (nu5alpha)",
+   "method": "vibronic",
+   "xi": [0.0],
+   "energy_meV": [13.7]
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma",
+   "branch": "E1u (nu6)",
+   "method": "vibronic",
+   "xi": [0.0],
+   "energy_meV": [15.634]
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma",
+   "branch": "E1g (nu6alpha)",
+   "method": "vibronic",
+   "xi": [0.0],
+   "energy_meV": [15.734]
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma",
+   "branch": "Ag or E2g (nu7)",
+   "method": "vibronic",
+   "xi": [0.0],
+   "energy_meV": [16.254]
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma",
+   "branch": "Bu (nu8)",
+   "method": "vibronic",
+   "xi": [0.0],
+   "energy_meV": [17.296]
+  },
+  {
+   "temperature_K": 4.2,
+   "direction": "Gamma",
+   "branch": "Bu (nu11)",
+   "method": "vibronic",
+   "xi": [0.0],
+   "energy_meV": [20.693]
+  }
+ ]
+}

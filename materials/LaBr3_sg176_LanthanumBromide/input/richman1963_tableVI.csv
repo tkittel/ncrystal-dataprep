@@ -1,0 +1,38 @@
+# I. Richman, R. A. Satten and E. Y. Wong, J. Chem. Phys. 39 (1963) 1833,
+# "Lattice vibrations of LaCl3 and LaBr3 from vibronic spectra".
+# Table VI: Vibrational levels of LaBr3 (cm^-1). Printed p. 1844, PDF p. 13.
+# Sample: single crystals; vibronic spectra of Pr3+ (1% and 10%) in LaCl3,
+# Pr3+ (10%) in LaBr3, and pure PrCl3 and PrBr3; electronic levels (Tables V,
+# VII) stated at 4.2 K.
+# Footnotes: (a) all levels, unless otherwise noted, from transitions with
+# the same polarization as the pure electronic transition; (b) from
+# transitions which appeared in pi polarization only; (c) appeared in both
+# polarizations. Footnote letters are in the flag columns.
+# The 3P2 +-2 values 123.8 and 127.5 are printed between rows (20/21 and
+# 21/22); they are given on separate rows. Empty = blank in print.
+# Erratum: J. Chem. Phys. 40 (1964) 1451, doi 10.1063/1.1725336 (it corrects
+# the text, not this table).
+f_i,3P0 mu=0 (cm^-1),3P0 mu=0 footnote,3P1 mu=0 (cm^-1),3P1 mu=0 footnote,3P1 mu=+-1 (cm^-1),3P1 mu=+-1 footnote,3P2 mu=+-1 (cm^-1),3P2 mu=+-1 footnote,3P2 mu=+-2 (cm^-1),3P2 mu=+-2 footnote,unsure
+4,24.9,,26.1,,,,23.5,,25.0,,0
+6,39.0,,39.3,,33.1,,,,40.8,,0
+8,49.8,,51.3,,50.3,,49.1,,50.1,,0
+10,57.4,,59.7,,60.0,,57.4,,58.5,,0
+11,68.2,,,,69.7,,66.3,,67.4,,0
+13,80.8,,77.5,,82.6,,79.6,,81.7,,0
+15,92.1,,93.9,,94.6,,91.0,,,,0
+16,97.1,,98.4,,,,,,96.6,,0
+17,104.7,c,,,,,,,104.5,,0
+18,109.3,,,,111.9,,108.3,,109.0,,0
+19,110.5,b,,,,,,,,,0
+20,115.1,c,,,119.9,,113.0,,,,0
+20/21 (offset),,,,,,,,,123.8,,0
+21,126.1,,121.1,,125.7,,128.1,,,,0
+21/22 (offset),,,,,,,,,127.5,,0
+22,126.9,b,,,,,,,,,0
+23,131.1,c,,,133.2,,131.5,,,,0
+24,135.7,c,135.8,,137.2,c,137.0,,,,0
+25,139.5,,,,,,140.3,,,,0
+26,,,,,,,143.8,,,,0
+27,148.8,,149.6,,150.2,,148.4,,146.2,,0
+28,166.9,,,,,,166.8,,169.1,,0
+29,181.7,,,,185.4,,,,,,0
