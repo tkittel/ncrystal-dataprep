@@ -13,23 +13,29 @@
   the NIMS Materials Data Repository, tool name dropped, note that the
   sites are isotropic (no uij). F listed at (1/2,1/2,1/2) as in the CIF.
 - VDOS curves unchanged (checked against phonondb, JANAF heat capacities
-  and entropies, the X-ray displacements of Howard and Jones 1977, the
-  Uiso of a CIF file, the measured phonon frequencies and the shell model
-  of Buyers 1967).
+  and entropies, the heat capacity below 20K of Birch et al. 1979, the
+  X-ray displacements of Howard and Jones 1977, the values recommended by
+  Butt et al. 1993, the Uiso of a CIF file, the measured phonon
+  frequencies and the shell model of Buyers 1967).
 - **Proposed, not applied**: the VDOS of phonondb mp-682 in the NIMS
   repository (`output/NaF_sg225_SodiumFlouride.ncmat`, also as
   `output/NaF_sg225_SodiumFlouride_phonondb.ncmat`), the only candidate
   whose msd at 293K agrees with the X-ray value of Howard and Jones 1977
-  (within 0.4%, the file is 6-10% above it, the shell model 5% below),
-  with the LO branch up to 50 meV (the file ends at 43.2 meV), and an
-  entropy within 1.8% of NIST-JANAF in phonon energy (file 2.2-3.0%).
-  The validation page is written for this proposed file as the data file
-  (`results/` keeps the VDOS of NCrystal 4.4.6 until the maintainer
-  decides).
+  (within 0.4%, the file is 6-10% above it, the shell model 5% below) and
+  with that recommended by Butt et al. 1993 (within 0.8%, the file 5-9%
+  above, the shell model 5% below), with the LO branch up to 50 meV (the
+  file ends at 43.2 meV), and an entropy within 1.8% of NIST-JANAF in
+  phonon energy (file 2.2-3.0%). Its weak point: its acoustic modes are
+  too soft, so Cv is 14% above the Cp measured from 2 to 20K by Birch et
+  al. 1979 (Debye temperature at 0K 468K against 488(2)K). The validation
+  page is written for this proposed file as the data file (`results/`
+  keeps the VDOS of NCrystal 4.4.6 until the maintainer decides).
 - Alternative: the VDOS of the shell model of Buyers 1967, which
-  reproduces the measured frequencies best (LO top 52.3 meV) and fits the
-  JANAF entropy best, but has msd 5% below the X-ray value
-  (`output/NaF_sg225_SodiumFlouride_buyers.ncmat`).
+  reproduces the measured frequencies best (LO top 52.3 meV), fits the
+  JANAF entropy best and the heat capacity below 20K within 1.2% on
+  average (Debye temperature 489K), but has msd 5% below both measured
+  values (`output/NaF_sg225_SodiumFlouride_buyers.ncmat`). The file is
+  45 to 48% above the heat capacity below 20K.
 - The file name misspells Fluoride (listed in FILE_NAMES.md).
 
 ## Review of the existing file
@@ -58,7 +64,10 @@ checked. It is listed in UPSTREAM_ERRORS.md. COD 1011282 (Bragg 1920,
 Deshpande 1961 (COD 9007457, one of a series of entries from 29.6 to
 254C) is used: a database entry with a DOI and the temperature stated,
 in agreement with NBS and Straumanis et al. (within 0.02% once their
-values at 25C are expanded to 29.6C). The paper itself (behind Cloudflare) was not read.
+values at 25C are expanded to 29.6C). The paper (Table 1) gives
+4.6340 Aa at 29.6C (accuracy 0.0001 Aa, X-ray powder, sample dried over
+P2O5), as the COD entry and the data file, and cells up to 4.6726 Aa at
+254C. Its linear expansion coefficient at 30C is 34.00e-6/K (Table 2).
 Shirako et al. 2012 (from a study of NaNiF3) is 0.1% larger than all
 others and is listed as compatible. NBS gives a density of 2.799 g/cm3
 from its cell (new file 2.8026 from a=4.634, the CIF 2.803, old file
@@ -86,6 +95,17 @@ longer exists.
 - C. J. Howard and R. D. G. Jones, Acta Cryst. A33 (1977) 776: B of Na and
   F from X-ray diffraction (Table 3 and text), in
   `input/howard1977_table3.csv`.
+- N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49 (1993) 171:
+  recommended B of Na and F at 293K and their sources (Table 1, row NaF),
+  in `input/butt1993_table1_naf.csv`.
+- J. A. Birch, J. G. Collins and G. K. White, Aust. J. Phys. 32 (1979)
+  463: Cp of a single crystal from 2.3 to 20 K (Table 1(a), 57 points),
+  in `input/birch1979_table1a.csv`, the limiting Debye temperature
+  488(2) K, that of the elastic constants at 4 K 491.5(24) K, molar
+  volume and adiabatic bulk modulus at 4 K (Table 2), and the expansion
+  coefficient alpha = 1.34e-11 T^3 /K of White and Collins (p. 465).
+- V. T. Deshpande, Acta Cryst. 14 (1961) 794: cells from 29.6 to 254C
+  (Table 1) and expansion coefficients (Table 2), read in the original.
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08):
   `'NAF\b|NA-F\b|SODIUM.?FLUOR' --process ''` (26 subentries, all sample
   lines read), `'11-NA-CMP' --process ''` (4, all NaCl, Na2SO4 or NaNO3),
@@ -176,7 +196,16 @@ a msd, B/(8 pi^2) = 0.01146 +- 0.00032 Aa^2, against the curves at 293K:
 
 Only phonondb is within the 95% limits (2.8%). The difference between
 the elements does not change this: phonondb is within 1% of the AM2 values
-of both. The lattice parameter of their crystal, 4.630 Aa at 20C (p.
+of both.
+
+Butt, Bashir and Khan 1993 (Table 1, p. 172) recommend B = 0.91(1) Aa^2
+for both elements at 293K, combined from four X-ray studies: Meisalo and
+Merisalo 1966, Pathak and Trivedi 1974, Sharma 1974 and Howard and Jones
+1977 (the first three not read), with and without the correction for
+thermal diffuse scattering. It is not independent of Howard and Jones,
+and agrees with their value (0.905). As msd, 0.01153(13) Aa^2: file
++8.9% (Na) and +5.3% (F), phonondb -0.1% and -0.8%, shell model -5.4%
+and -5.6%. phonondb remains the only candidate within the uncertainties. The lattice parameter of their crystal, 4.630 Aa at 20C (p.
 778, not used), is 0.09% below that of the file (4.634 Aa at 29.6C). The
 only other measured displacements found with numbers are
 the Uiso at 300K of COD 1562978 (Shirako et al. 2012, synchrotron powder,
@@ -185,14 +214,49 @@ Aa^2 is 2.0-2.6 sigma below them, too uncertain to choose (open circles):
 
 ![msd](results/plots/msd.svg)
 
+Heat capacity below 20K: Birch, Collins and White 1979 measured Cp of
+a single crystal (Harshaw, 40.78 g) from 2.3 to 20 K (57 points, scatter
+below 1.5%), with a limiting Debye temperature of 488(2) K, in agreement
+with 491.5(24) K from the elastic constants at 4 K (Lewis et al. 1967, as
+given there). Cp - Cv = T V (3 alpha)^2 Bs, with alpha = 1.34e-11 T^3 /K
+(White and Collins 1973, as given there), is 5e-6 of Cp at 20 K, so the
+measured Cp is compared with Cv directly:
+
+![Heat capacity below 25 K](results/plots/lowtemp.svg)
+
+| Cv/Cp - 1 | 2-5 K | 5-10 K | 10-20 K | Debye temperature at 0 K |
+| --- | --- | --- | --- | --- |
+| NCrystal 4.4.6 (OCLIMAX, grid from 13.5 meV) | +46.9% | +48.3% | +44.7% | 429 K |
+| phonondb (proposed) | +13.8% | +13.9% | +14.1% | 468 K |
+| shell model VI | -0.4% | -1.2% | -1.0% | 489 K |
+| measured | | | | 488(2) K |
+
+(Means over the measured points in each range, 12, 16 and 29 points.
+Single points: phonondb +11.7 to +16.3%, shell model -2.7 to +0.7%.)
+Only the shell model is within the scatter. phonondb has acoustic modes
+about 4.5% too slow (Cv scales as the inverse cube of the sound
+velocities), as its TA frequency at X (4.19 THz against 4.39(4)
+measured, -4.6%) shows. The curves of the file start at 13.5 meV and
+NCrystal extends them as E^2 below: 45 to 48% too high. Harrison et al.
+1968 found 466(5) K below 15 K, which Birch et al. set out to recheck.
+
 The curves of the file are kept. Proposed, not applied: the phonondb
 curves (`output/NaF_sg225_SodiumFlouride.ncmat`), as their msd
-at 293K, which matter most for Bragg intensities, agree with the
-measured one, and they have the LO branch. They fit the JANAF entropy less
-well than the shell model (see below), but better than the file. The shell
-model curves (`output/NaF_sg225_SodiumFlouride_buyers.ncmat`) reproduce
-the measured frequencies best, the LO top included, and fit the entropy
-best, but their msd are 5% below the measured one: the main alternative.
+at 293K, which matter most for Bragg intensities, agree with both
+measured values, and they have the LO branch. They fit the JANAF entropy
+less well than the shell model (see below), but better than the file.
+They are 14% above the heat capacity below 20K, a lower bound of the
+error of their acoustic part. The shell model curves
+(`output/NaF_sg225_SodiumFlouride_buyers.ncmat`) reproduce the measured
+frequencies best, the LO top included, fit the entropy best and the heat
+capacity below 20K within its scatter, but their msd are 5% below both
+measured values (outside the 95% limits of Howard and Jones): the main
+alternative. No candidate agrees with all the measurements. In cross
+sections the two differ little: without Bragg scattering the shell model
+is 2.1% (1 Aa) and 1.0% (12 Aa) below phonondb at 293.15K, 1.6% and 0.3%
+at 77K, and 1.0% at 1 Aa and 20K. The 5% in msd changes the Bragg
+intensities at d = 1 Aa by about 2% at 293K. (Printed once, not by the
+scripts.)
 
 ## Validation
 
@@ -219,13 +283,15 @@ The total of the polycrystal changes by less than 0.6%:
 Delivered to ncrystal-datalib (`results/datalib/`, written by
 `scripts/plots.py`), written for the proposed file
 (`output/NaF_sg225_SodiumFlouride.ncmat`, VDOS of phonondb) as the data
-file: plots of the heat capacity against NIST-JANAF F-033 up to 300K, of
+file: plots of the heat capacity against Birch et al. 1979 below 25K,
+and with NIST-JANAF F-033 up to 300K, of
 the entropy up to 1200K, of the phonon dispersion (the frequencies of
 Buyers on the symmetry directions, against the branches of phonondb, tied
 to the data file, and of the shell model, with the modes named by their
 polarisation, the LA mode at (0.988,0.988,0) taken as the higher of the
 two polarised along the wave vector), of the msd of Na and of F against
-Bbar of Howard and Jones 1977, and of the phonon spectra, with the shell
+Bbar of Howard and Jones 1977 and the B recommended by Butt et al. 1993,
+and of the phonon spectra, with the shell
 model as an extra data file, and the summary of `results/summary.md`. The
 file of NCrystal 4.4.6 is not shipped: the comments and the summary give
 the numbers of its curves (OCLIMAX, phonondb input files of 2018) by their
@@ -235,13 +301,16 @@ refinement of NaNiF3 samples, and the uncertainties are 40 to 60%.
 
 ## Open issues
 
-- Only one measurement of the displacements with a useful uncertainty
-  (Howard and Jones 1977, X-ray, room temperature). The values they cite
-  (Meisalo and Merisalo 1966, powder, Bbar 1.08 +- 0.07 Aa^2, and Sharma
-  1975, 0.903 Aa^2) were not read.
+- Displacements only at room temperature: Howard and Jones 1977 (X-ray)
+  and the value Butt et al. 1993 recommend from four studies (Howard and
+  Jones among them), which agree. The other studies (Meisalo and Merisalo
+  1966, powder, Bbar 1.08 +- 0.07 Aa^2 as cited by Howard and Jones,
+  Pathak and Trivedi 1974, Sharma 1974 and 1975) were not read.
 - Keep the curves of the file or take those of phonondb (proposed) or of
   the shell model of Buyers 1967: a choice for the maintainer (see
-  `open.json`). Until then `results/` keeps the curves of NCrystal 4.4.6,
+  `open.json`). No candidate agrees with all measurements: phonondb is
+  14% above the heat capacity below 20K, the shell model 5% below the
+  measured msd. Until then `results/` keeps the curves of NCrystal 4.4.6,
   and the validation page is written for the proposed file.
 - Renaming the file to NaF_sg225_SodiumFluoride.ncmat (FILE_NAMES.md).
 
@@ -253,6 +322,10 @@ refinement of NaNiF3 samples, and the uncertainties are 40 to 60%.
   NBS Circular 539, vol. I (1953), https://doi.org/10.6028/NBS.CIRC.539v1
 - W. J. L. Buyers, Phys. Rev. 153, 923 (1967),
   https://doi.org/10.1103/PhysRev.153.923
+- J. A. Birch, J. G. Collins and G. K. White, Aust. J. Phys. 32, 463
+  (1979), https://doi.org/10.1071/PH790463
+- N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49, 171 (1993),
+  https://doi.org/10.1107/S0108767392006974
 - C. J. Howard and R. D. G. Jones, Acta Cryst. A33, 776 (1977),
   https://doi.org/10.1107/S0567739477001922
 - Y. Shirako et al., J. Solid State Chem. 191, 167 (2012),

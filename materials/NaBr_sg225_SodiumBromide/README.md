@@ -20,7 +20,7 @@
   inelastic neutron scattering at 295 K
   (`output/NaBr_sg225_SodiumBromide.ncmat`, also as
   `output/NaBr_sg225_SodiumBromide_reid.ncmat`). Against the heat
-  capacity measured below 20 K (Birch et al. 1979) it is +2 to +10%, the
+  capacity measured below 20 K (Birch et al. 1979) it is +2 to +7%, the
   file +24 to +101% (its curves start at 4.25 meV, Debye temperature at
   0 K 179 K instead of the measured 224.6 K). At 297 K its msd is +11%
   (Na) and -5% (Br) from the single crystal X-ray values of COD 3500146
@@ -93,7 +93,17 @@ the same entry is in the NIMS Materials Data Repository. The melting point
   measured lattice parameter, elastic constants and density (Table V).
 - J. A. Birch, J. G. Collins and G. K. White, Aust. J. Phys. 32 (1979)
   463, doi:10.1071/PH790463: Cp of a single crystal from 2.7 to 19.4 K
-  (Table 1(b)), limiting Debye temperature 224.6(10) K.
+  (Table 1(b)), limiting Debye temperature 224.6(10) K. Two points are
+  left out of the comparisons and of the validation data: 16.138 K
+  (2360.6 mJ/(K mol), below 2413.1 at 16.129 K) and 19.390 K (3856.5,
+  below 3946.2 at 19.260 K), 2.6% and 3.1% below a smooth fit of their
+  neighbours, beyond the stated scatter of 1.5%. With them the shell
+  model would be +10% at 19.4 K.
+- V. T. Deshpande, Acta Cryst. 14 (1961) 794: cells of NaBr from 31.5 to
+  252C (Table 1, 5.9738 Aa at 31.5C, accuracy 0.0001 Aa, sample dried
+  over P2O5 against its hygroscopy) and expansion coefficients (Table 2,
+  44.84e-6/K at 30C), read in the original. The COD entry 9007464 has
+  the cell of Table 1 at 31.5C.
 - P. Geeta Krishna, K. G. Subhadra and D. B. Sirdeshmukh, Acta Cryst. A54
   (1998) 253, doi:10.1107/S0108767397017388: B of Na and Br from X-ray
   powder intensities at 295 K (abstract and Table 1), in
@@ -167,6 +177,8 @@ Heat capacity below 25 K (Birch et al. 1979), as apparent Debye
 temperatures and as Cv/Cp - 1:
 
 ![Heat capacity below 25 K](results/plots/heatcapacity.svg)
+
+(Two points of Table 1(b) left out, see Sources.)
 
 | Cv/Cp - 1 | 2.7 K | 4.0 K | 10.1 K | 18.1 K | Debye temperature at 1 K |
 | --- | --- | --- | --- | --- | --- |
@@ -272,7 +284,8 @@ header update, and the paper of Gardner and Taylor 1964.
 ## References
 
 - R. W. G. Wyckoff, Crystal Structures vol. 1 (1963), COD 9008677.
-- V. T. Deshpande, Acta Cryst. 14 (1961) 794, COD 9007464.
+- V. T. Deshpande, Acta Cryst. 14 (1961) 794,
+  https://doi.org/10.1107/S0365110X61002357, COD 9007464.
 - J. S. Reid, T. Smith and W. J. L. Buyers, Phys. Rev. B 1 (1970) 1833,
   https://doi.org/10.1103/PhysRevB.1.1833
 - J. A. Birch, J. G. Collins and G. K. White, Aust. J. Phys. 32 (1979)

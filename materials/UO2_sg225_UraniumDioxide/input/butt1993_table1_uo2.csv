@@ -1,0 +1,14 @@
+# Butt, Bashir and Khan, Acta Cryst. A49 (1993) 171, Table 1 (p. 172), row
+# UO2: recommended temperature factors B (Aa^2) at room temperature (293 K)
+# of the cation (U), the anion (O), their mass weighted mean, and the Debye
+# temperature (K) from it, with esd in the last digits. Combined from all
+# diffraction data of the sources (with and without correction for thermal
+# diffuse scattering, p. 171), as means weighted by 1/sigma^2 (p. 174): [3]
+# Ahmed, Beg, Butt, Khan and Aslam 1977 (J. Nucl. Mater. 68, 365), [45]
+# Faber and Lander 1976 (Phys. Rev. B 14, 1151), [103] Rouse, Willis and
+# Pryor 1968 (Acta Cryst. B24, 117).
+quantity,value,esd
+B+ (U),0.22,0.01
+B- (O),0.43,0.01
+B mean,0.25,0.01
+Theta_K,400,8

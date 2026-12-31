@@ -79,8 +79,9 @@ files with each of them are at:
 With the curves at 300K, the mean squared displacement (msd) of U at 293K
 is 8% lower (0.00249 against 0.00272Aa^2), and cross sections at 293K
 change by less than 2%. The msd measured at 293K are 0.0039(5)Aa^2 for U
-and 0.0062(8)Aa^2 for O [2] (0.00272 and 0.00605Aa^2 with the curves at
-600K).
+and 0.0062(8)Aa^2 for O [2], and those recommended from three later
+diffraction studies 0.00279(13) and 0.00545(13)Aa^2 [3] (0.00272 and
+0.00605Aa^2 with the curves at 600K).
 
 NCrystal leaves out the magnetic scattering of neutrons by the U ions
 (paramagnetic, and magnetic Bragg peaks below 30.4K). The total cross
@@ -97,6 +98,8 @@ References:
       https://doi.org/10.1016/S0021-9614(71)80067-8
  [2]: B. T. M. Willis, Proc. R. Soc. A 274 (1963) 134,
       https://doi.org/10.1098/rspa.1963.0118
+ [3]: N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49 (1993) 171,
+      https://doi.org/10.1107/S0108767392006974
 """
 
 def composer_300K():

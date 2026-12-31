@@ -152,6 +152,11 @@ decided in `elements/Ca`), which lowers the scattering of CaO by about
   temperature factors B+ = 0.35(1) Aa^2 (Ca) and B- = 0.44(1) Aa^2 (O)
   (Table 2, from an independent transcription,
   `input/vidalvalat1978.csv`).
+- N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49 (1993) 171:
+  recommended B at 293K, Ca 0.35(1) and O 0.44(1) Aa^2 (Table 1, row CaO,
+  `input/butt1993_table1_cao.csv`), combined from Baldwin and Tompson
+  1964 (J. Chem. Phys. 41, 1420, not read) and Vidal-Valat et al. 1978,
+  with and without correction for thermal diffuse scattering.
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''
   --emax 0`): `'\bCAO\b'`, `'\bCA-O\b'`, `'CALCIUM.?OXIDE'`, `'\bLIME\b'`,
   `'QUICKLIME'`, `'20-CA-CMP'`, `'20-CA-OXI'`, `'8-O-CMP'` with `'\bCA'`,
@@ -164,8 +169,9 @@ decided in `elements/Ca`), which lowers the scattering of CaO by about
   metal (Abdel-Kawi et al. 1972). No total cross sections of CaO in the
   thermal or epithermal range.
 - Searched without result for: measured phonon spectra of CaO (inelastic
-  neutron scattering on powder), other measured displacements of CaO
-  (only calculated ones, by shell models, were found).
+  neutron scattering on powder), other measured displacements of CaO with
+  numbers (only calculated ones, by shell models, were found, and the
+  study of Baldwin and Tompson 1964 only through Butt et al. 1993).
 
 ## Structure
 
@@ -312,6 +318,12 @@ U(Ca) = 0.00443(13), U(O) = 0.00557(13) Aa^2. At 293K:
 | Materials Project | 0.00491 (+10.8%) | 0.00590 (+5.9%) |
 
 ![msd](results/plots/msd.svg)
+
+Butt et al. 1993 recommend B = 0.35(1) (Ca) and 0.44(1) Aa^2 (O) at
+293K from Vidal-Valat et al. and Baldwin and Tompson 1964 (X-ray, not
+read): the values of Vidal-Valat et al., so the comparison above holds
+for them as it stands, and Baldwin and Tompson did not move the
+recommendation. Not shown separately in the plots.
 
 The Uiso of COD 7200686 (0.003(3) and 0.005(3) Aa^2, CaO as a secondary
 phase) are not used. Only calculated displacements of CaO (shell models

@@ -1,7 +1,7 @@
 summary = """
 Sodium fluoride (villiaumite, rock salt structure), stable up to the melting point at 1269K. The lattice parameter is a=4.634Aa at 29.6C (Deshpande 1961). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated with phonopy from phonondb mp-682 (PBEsol, with the LO-TO splitting).
 
-At 293K their mean squared displacements are within 0.4% of the X-ray value of Howard and Jones (1977), known within 2.8%, and the entropy of NIST-JANAF implies phonon energies 0.9 to 1.8% above theirs from 100 to 298.15K. The shell model of Buyers (1967), fitted to the phonon frequencies he measured, fits the entropy within 0.7%, but its displacements are 5% below the X-ray value. Curves calculated with OCLIMAX from phonondb input files of 2018 end at 43meV, without the LO branch (measured up to 52meV), and their displacements are 6 to 10% above it. No measured total cross sections of NaF were found.
+At 293K their mean squared displacements are within 1% of the X-ray values of Howard and Jones (1977) and Butt et al. (1993), and the entropy of NIST-JANAF implies phonon energies 0.9 to 1.8% above theirs. Their acoustic modes are too soft: from 2 to 20K Cv is 14% above the Cp of Birch et al. (1979). The shell model of Buyers (1967), fitted to the phonons he measured, fits that Cp within 1.2% and the entropy within 0.7%, but its displacements are 5% below. Curves calculated with OCLIMAX from phonondb input files of 2018 lack the LO branch, are 45% above that Cp and their displacements 5 to 10% above. No measured total cross sections of NaF were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -11,16 +11,34 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "NaF_sg225_SodiumFlouride_buyers.ncmat"
 label = "shell model VI, Buyers 1967"
-reason = "VDOS of the shell model VI of Buyers 1967 (Table III of the publication), fitted to his phonon dispersion of NaF measured by inelastic neutron scattering at room temperature. It gives the frequencies measured along the symmetry directions within 2.4% (NaF_sg225_SodiumFlouride.ncmat: 4.5%, for TA at X), with the top of the LO branch at 12.44 THz (NaF_sg225_SodiumFlouride.ncmat: 12.10 THz, measured 12.65 THz), and the entropy of NIST-JANAF implies phonon energies which differ from its own by +0.5% and -0.7% at 100 and 298.15 K (NaF_sg225_SodiumFlouride.ncmat: +1.4% and +0.9%). But its mean squared displacements at 293 K are -4.8% (Na) and -5.1% (F) from the X-ray value of Howard and Jones 1977, outside its 95% limits (NaF_sg225_SodiumFlouride.ncmat: +0.4% and -0.2%)."
+reason = "VDOS of the shell model VI of Buyers 1967 (Table III of the publication), fitted to his phonon dispersion of NaF measured by inelastic neutron scattering at room temperature. It gives the frequencies measured along the symmetry directions within 2.4% (NaF_sg225_SodiumFlouride.ncmat: 4.5%, for TA at X), with the top of the LO branch at 12.44 THz (NaF_sg225_SodiumFlouride.ncmat: 12.10 THz, measured 12.65 THz), and the entropy of NIST-JANAF implies phonon energies which differ from its own by +0.5% and -0.7% at 100 and 298.15 K (NaF_sg225_SodiumFlouride.ncmat: +1.4% and +0.9%). Against the heat capacity measured by Birch et al. 1979 its Cv is on average -0.4%, -1.2% and -1.0% off from 2 to 5, 5 to 10 and 10 to 20 K (NaF_sg225_SodiumFlouride.ncmat: +13.8%, +13.9% and +14.1%), and its Debye temperature at 0 K is 489 K (NaF_sg225_SodiumFlouride.ncmat: 468 K, measured 488(2) K). But its mean squared displacements at 293 K are -4.8% (Na) and -5.1% (F) from the X-ray value of Howard and Jones 1977, outside its 95% limits (NaF_sg225_SodiumFlouride.ncmat: +0.4% and -0.2%)."
 extra = true
+
+[[plot]]
+kind = "heat_capacity"
+title = "heat capacity below 25 K"
+cfg = [""]
+comment = "Heat capacity of a single crystal of NaF from 2.3 to 20 K measured by Birch et al. 1979 (scatter below 1.5%, limiting Debye temperature 488(2) K, and 491.5(2.4) K from the elastic constants at 4 K). Cp - Cv is below 1e-5 of Cp there. On average from 2 to 5, 5 to 10 and 10 to 20 K the harmonic Cv of NaF_sg225_SodiumFlouride.ncmat is +13.8%, +13.9% and +14.1% from Cp, with a Debye temperature at 0 K of 468 K: its acoustic modes are too soft. The shell model of Buyers 1967 gives -0.4%, -1.2% and -1.0% (489 K) and the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic), whose grid starts at 13.5 meV (NCrystal extends it as E^2 below), +46.9%, +48.3% and +44.7% (429 K)."
+xmin = 1
+xmax = 25
+
+[[plot.data]]
+literature = "birch1979_naf"
+divide_by = 2
+gamma = [0, 0]
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table F-033 (an evaluation of calorimetry). The harmonic Cv of NaF_sg225_SodiumFlouride.ncmat is +3.5%, -1.4% and -3.6% from Cp at 100, 200 and 298.15 K, that of the shell model of Buyers 1967 +1.5%, -2.0% and -3.9% and that of the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic) +4.7%, -1.0% and -3.4%. At 298.15 K the three differ by at most 0.5%, less than Cp exceeds the harmonic Cv of any (by thermal expansion and anharmonicity), so the plot ends at 300 K."
-xmin = 5
+comment = "Birch et al. 1979 below 20 K (see the plot below 25 K), and NIST-JANAF table F-033 (an evaluation of calorimetry). The harmonic Cv of NaF_sg225_SodiumFlouride.ncmat is +3.5%, -1.4% and -3.6% from Cp at 100, 200 and 298.15 K, that of the shell model of Buyers 1967 +1.5%, -2.0% and -3.9% and that of the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic) +4.7%, -1.0% and -3.4%. At 298.15 K the three differ by at most 0.5%, less than Cp exceeds the harmonic Cv of any (by thermal expansion and anharmonicity), so the plot ends at 300 K."
+xmin = 1
 xmax = 300
+
+[[plot.data]]
+literature = "birch1979_naf"
+divide_by = 2
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "janaf_f033_naf"
@@ -65,7 +83,7 @@ vdos_of_datafile = "NaF_sg225_SodiumFlouride_buyers.ncmat"
 kind = "msd"
 title = "displacements of Na"
 cfg = [""]
-comment = "Howard and Jones 1977 (X-ray diffraction on a single crystal with Ag Ka and Mo Ka, at about 20 C, taken as 293 K, corrected for thermal diffuse scattering and extinction): the mean B = (B_Na + B_F)/2 = 0.905 +- 0.025 Aa^2 (95% confidence limits, which allow for the choice of scattering factors), their result, shown for both elements, as the difference between B_Na and B_F is not determined (their best fit, with AM2 scattering factors, gives B_Na = 0.901(5) Aa^2, Table 3). As a mean squared displacement B/(8 pi^2): 0.01146 +- 0.00032 Aa^2. At 293 K NaF_sg225_SodiumFlouride.ncmat gives 0.01151 Aa^2 (+0.4%) and the shell model of Buyers 1967 0.01091 Aa^2 (-4.8%). The VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic), which ends at 43.2 meV without the LO branch, gives 0.01255 Aa^2 (+9.5%): NaF_sg225_SodiumFlouride.ncmat is within the limits."
+comment = "Howard and Jones 1977 (X-ray diffraction on a single crystal with Ag Ka and Mo Ka, at about 20 C, taken as 293 K, corrected for thermal diffuse scattering and extinction): the mean B = (B_Na + B_F)/2 = 0.905 +- 0.025 Aa^2 (95% confidence limits, which allow for the choice of scattering factors), their result, shown for both elements, as the difference between B_Na and B_F is not determined (their best fit, with AM2 scattering factors, gives B_Na = 0.901(5) Aa^2, Table 3). As a mean squared displacement B/(8 pi^2): 0.01146 +- 0.00032 Aa^2. At 293 K NaF_sg225_SodiumFlouride.ncmat gives 0.01151 Aa^2 (+0.4%) and the shell model of Buyers 1967 0.01091 Aa^2 (-4.8%). The VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic), which ends at 43.2 meV without the LO branch, gives 0.01255 Aa^2 (+9.5%): NaF_sg225_SodiumFlouride.ncmat is within the limits. Butt et al. 1993 recommend B = 0.91(1) Aa^2 at 293 K for both elements, combined from four diffraction studies (this one among them, with and without correction for thermal diffuse scattering), or 0.01153 Aa^2: NaF_sg225_SodiumFlouride.ncmat -0.1%, the shell model -5.4%, the OCLIMAX curves +8.9%."
 xmin = 5
 xmax = 1200
 
@@ -73,16 +91,24 @@ xmax = 1200
 literature = "howard1977_naf"
 element = "Na"
 
+[[plot.data]]
+literature = "butt1993_naf_na"
+element = "Na"
+
 [[plot]]
 kind = "msd"
 title = "displacements of F"
 cfg = [""]
-comment = "Howard and Jones 1977 (X-ray diffraction on a single crystal with Ag Ka and Mo Ka, at about 20 C, taken as 293 K, corrected for thermal diffuse scattering and extinction): the mean B = (B_Na + B_F)/2 = 0.905 +- 0.025 Aa^2 (95% confidence limits, which allow for the choice of scattering factors), their result, shown for both elements, as the difference between B_Na and B_F is not determined (their best fit, with AM2 scattering factors, gives B_F = 0.908(4) Aa^2, Table 3). As a mean squared displacement B/(8 pi^2): 0.01146 +- 0.00032 Aa^2. At 293 K NaF_sg225_SodiumFlouride.ncmat gives 0.01144 Aa^2 (-0.2%) and the shell model of Buyers 1967 0.01088 Aa^2 (-5.1%). The VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic), which ends at 43.2 meV without the LO branch, gives 0.01213 Aa^2 (+5.8%): NaF_sg225_SodiumFlouride.ncmat is within the limits."
+comment = "Howard and Jones 1977 (X-ray diffraction on a single crystal with Ag Ka and Mo Ka, at about 20 C, taken as 293 K, corrected for thermal diffuse scattering and extinction): the mean B = (B_Na + B_F)/2 = 0.905 +- 0.025 Aa^2 (95% confidence limits, which allow for the choice of scattering factors), their result, shown for both elements, as the difference between B_Na and B_F is not determined (their best fit, with AM2 scattering factors, gives B_F = 0.908(4) Aa^2, Table 3). As a mean squared displacement B/(8 pi^2): 0.01146 +- 0.00032 Aa^2. At 293 K NaF_sg225_SodiumFlouride.ncmat gives 0.01144 Aa^2 (-0.2%) and the shell model of Buyers 1967 0.01088 Aa^2 (-5.1%). The VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic), which ends at 43.2 meV without the LO branch, gives 0.01213 Aa^2 (+5.8%): NaF_sg225_SodiumFlouride.ncmat is within the limits. Butt et al. 1993 recommend B = 0.91(1) Aa^2 at 293 K for both elements, combined from four diffraction studies (this one among them, with and without correction for thermal diffuse scattering), or 0.01153 Aa^2: NaF_sg225_SodiumFlouride.ncmat -0.8%, the shell model -5.6%, the OCLIMAX curves +5.3%."
 xmin = 5
 xmax = 1200
 
 [[plot.data]]
 literature = "howard1977_naf"
+element = "F"
+
+[[plot.data]]
+literature = "butt1993_naf_f"
 element = "F"
 
 [[plot]]

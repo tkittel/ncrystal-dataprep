@@ -219,6 +219,22 @@ SrO,5.176,0.003,0.43,0.02,1.93,0.06
 BaO,5.539,0.003,0.79,0.02,1.19,0.03
 """
 
+butt = """\
+# N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49 (1993) 171, Table
+# 1 (p. 172), row CaO: recommended temperature factors B (Aa^2) at room
+# temperature (293 K) of the cation (Ca), the anion (O), their mass weighted
+# mean, and the Debye temperature (K) from it, with esd in the last digits.
+# Combined from all diffraction data of the sources (with and without
+# correction for thermal diffuse scattering, p. 171), as means weighted by
+# 1/sigma^2 (p. 174): [9] Baldwin and Tompson 1964, [129] Vidal-Valat, Vidal
+# and Kurki-Suonio 1978.
+quantity,value,esd
+B+ (Ca),0.35,0.01
+B- (O),0.44,0.01
+B mean,0.38,0.01
+Theta_K,596,8
+"""
+
 def tables( p ):
     gmelin = ( 'E. Gmelin, Z. Naturforsch. A 24 (1969) 1794',
                '10.1515/zna-1969-1120' )
@@ -232,7 +248,10 @@ def tables( p ):
             ( 'saunderson1971_table3.csv', saunderson3, saunderson ),
             ( 'vidalvalat1978.csv', vidalvalat,
               ( 'C. Vidal-Valat, J.-P. Vidal and K. Kurki-Suonio, Acta '
-                'Cryst. A34 (1978) 594', '10.1107/S0567739478001254' ) ) ):
+                'Cryst. A34 (1978) 594', '10.1107/S0567739478001254' ) ),
+            ( 'butt1993_table1_cao.csv', butt,
+              ( 'N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49'
+                ' (1993) 171', '10.1107/S0108767392006974' ) ) ):
         p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
                terms = 'publication-values',
                note = 'values transcribed from the tables and text'

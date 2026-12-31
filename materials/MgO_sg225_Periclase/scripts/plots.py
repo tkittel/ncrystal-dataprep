@@ -260,9 +260,20 @@ def plot_thermo():
     review.plot_thermo( dyn(), janaf_table, 2, 1500,
                         ( 100, 200, 298.15, 500, 1000, 1500 ) )
 
+def butt():
+    # msd (Aa^2) and error of Mg and O from the B recommended at 293K by
+    # Butt et al. 1993 (Table 1, combined from ten studies, not in the mean
+    # of measured_msd).
+    r = { x['quantity'] : ( float( x['value'] ), float( x['esd'] ) )
+          for x in rows( 'butt1993_table1_mgo.csv' ) }
+    return { 'Mg' : tuple( B2U * x for x in r['B+ (Mg)'] ),
+             'O' : tuple( B2U * x for x in r['B- (O)'] ) }
+
 def plot_msd():
     meas = [ ( compare.measured( lbl ), t, { e : u[0] for e, u in v.items() } )
              for lbl, t, v in measured_msd() ]
+    meas.append( ( compare.measured( 'Butt et al. 1993, recommended' ), 293.0,
+                   { e : u[0] for e, u in butt().items() } ) )
     review.plot_msd( dyn(), elements, meas, tmax = 1000 )
     for lbl, t, u in meas:
         print( f'{lbl}: ' + ', '.join(
@@ -555,6 +566,25 @@ def export_msd():
             [ { 'temperatures_K' : [ 296.65 ], 'b_AA2' : [ b ],
                 'b_err_AA2' : [ db ] } ] )
 
+BUTT = ref( [ 'N.M.Butt', 'J.Bashir', 'M.Nasir Khan' ], 'Compilation of'
+           ' temperature factors of cubic compounds', 'Acta'
+           ' Crystallographica A49 (1993) 171-174', 1993,
+           '10.1107/S0108767392006974' )
+
+def export_butt():
+    for el, sign in ( ( 'Mg', 'B+' ), ( 'O', 'B-' ) ):
+        u, du = butt()[el]
+        compare.export_literature(
+            f'butt1993_mgo_{el.lower()}', BUTT,
+            f'Recommended temperature factor B of {el} in MgO at room'
+            f' temperature (293 K), {sign} of Table 1 of the publication,'
+            ' weighted mean of the diffraction values of ten studies from'
+            ' 1964 to 1988 (with and without correction for thermal diffuse'
+            ' scattering), with its esd.', 'debye_waller_b',
+            [ { 'temperatures_K' : [ 293.0 ],
+                'b_AA2' : [ round( u / B2U, 4 ) ],
+                'b_err_AA2' : [ round( du / B2U, 4 ) ] } ] )
+
 BOIOCCHI = ref( [ 'M.Boiocchi', 'F.Caucia', 'M.Merli', 'D.Prella',
                   'L.Ungaretti' ], 'Crystal-chemical reasons for the'
                 ' immiscibility of periclase and wustite under lithospheric'
@@ -716,6 +746,7 @@ def datalib():
     export_janaf()
     export_barron()
     export_msd()
+    export_butt()
     export_cod_msd()
     export_dispersion()
 
@@ -767,6 +798,7 @@ def validation():
     n = numbers()
     msd = n['msd']
     cod = { k : cod_uiso( c ) for k, _, c in cod_uiso_sources }
+    bt = butt()
     b = n['cvb']
     d2 = { k : max( b['max_second_difference'] for b in v.values() )
            for k, v in calc_bands().items() }
@@ -909,7 +941,12 @@ Aa^2) are given as extra data. {fn} gives {m( 'new', 'Mg' )} Aa^2 at 293K \
 ({dm( 'mp', 'Mg' )}) and phonondb {m( 'pdb', 'Mg' )} ({dm( 'pdb', 'Mg' )}). \
 Hazen (1976) also gives values at 77K, but that of Mg (0.0013 Aa^2) is below \
 the zero-point motion of all calculations ({n['zp']:.4f} Aa^2 or more), so \
-the values of Hazen are not shown."
+the values of Hazen are not shown. Butt et al. (1993) recommend \
+{bt['Mg'][0]:.5f}({1e5 * bt['Mg'][1]:.0f}) Aa^2, combined from ten studies of \
+1964 to 1988 (extra data), \
+{( bt['Mg'][0] / n['meas']['Mg'] - 1 ) * 100:+.0f}% from the mean above, \
+and with Mg above O, unlike the studies above. {fn} is \
+{100 * ( n['msd']['new']['Mg'] / bt['Mg'][0] - 1 ):+.0f}% from it."
 xmin = 5
 xmax = 1000
 
@@ -941,6 +978,12 @@ element = "Mg"
 extra = true
 note = "temperature not given"
 
+[[plot.data]]
+literature = "butt1993_mgo_mg"
+element = "Mg"
+extra = true
+note = "recommended, ten studies"
+
 [[plot]]
 kind = "msd"
 title = "displacements of O"
@@ -950,7 +993,10 @@ Their mean is {n['meas']['O']:.4f} Aa^2 (Boiocchi et al. \
 {cod['boiocchi2001']['O']:.4f}, Merli et al. {cod['merli2002']['O']:.4f} \
 Aa^2, extra data). {fn} gives {m( 'new', 'O' )} Aa^2 at 293K \
 ({dm( 'new', 'O' )}), the Materials Project {m( 'mp', 'O' )} \
-({dm( 'mp', 'O' )}) and phonondb {m( 'pdb', 'O' )} ({dm( 'pdb', 'O' )})."
+({dm( 'mp', 'O' )}) and phonondb {m( 'pdb', 'O' )} ({dm( 'pdb', 'O' )}). \
+Butt et al. (1993) recommend {bt['O'][0]:.5f}({1e5 * bt['O'][1]:.0f}) Aa^2 \
+(extra data), {( bt['O'][0] / n['meas']['O'] - 1 ) * 100:+.0f}% from the \
+mean, {fn} {100 * ( n['msd']['new']['O'] / bt['O'][0] - 1 ):+.0f}% from it."
 xmin = 5
 xmax = 1000
 
@@ -981,6 +1027,12 @@ literature = "merli2002_mgo_o"
 element = "O"
 extra = true
 note = "temperature not given"
+
+[[plot.data]]
+literature = "butt1993_mgo_o"
+element = "O"
+extra = true
+note = "recommended, ten studies"
 
 [[plot]]
 kind = "vdos"

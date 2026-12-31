@@ -15,12 +15,14 @@
   isotropic (no uij).
 - VDOS curves unchanged (checked against phonondb, JANAF heat
   capacities and entropies, the measured phonon frequencies, the shell
-  model of Dolling et al. 1968 and the X-ray displacements of Howard and
-  Khadake 1974), and proposed to stay.
+  model of Dolling et al. 1968, the X-ray displacements of Howard and
+  Khadake 1974 and the values recommended by Butt et al. 1993), and
+  proposed to stay.
 - Alternative: the VDOS of that shell model, which reproduces the
   measured frequencies and the LO top at 81.5 meV, and fits the thermal
-  data as well, but whose msd of F at 293K is 6% below the X-ray value,
-  where the file is 2% above it
+  data as well. Its msd of F at 293K is 6% below the X-ray value of
+  Howard and Khadake, where the file is 2% above it, but within 1% of the
+  value recommended by Butt et al. 1993, where the file is 7% above it
   (`output/LiF_sg225_LithiumFlouride_dolling.ncmat`).
 - The file name misspells Fluoride (listed in FILE_NAMES.md).
 
@@ -82,6 +84,12 @@ longer exists.
 - C. J. Howard and R. G. Khadake, Acta Cryst. A30 (1974) 296: B of Li and
   F from X-ray diffraction (values in the text), in
   `input/howard1974_text.csv`.
+- N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49 (1993) 171:
+  recommended B of Li and F at 293K and their sources (Table 1, row LiF),
+  in `input/butt1993_table1_lif.csv`.
+- F. Gehlhaar et al., J. Phys.: Condens. Matter 37 (2025) 235703:
+  coherent scattering lengths of 6Li, 7Li and natural Li (abstract and
+  Table 2).
 - EXFOR 11139013 and 11139015 (with 11139003, 11139014): W. W. Havens and
   J. Rainwater, Phys. Rev. 70, 154 (1946), transmission of LiF powder in
   an Al container.
@@ -103,6 +111,20 @@ by -0.24%, mp-1138 by +1.4%):
 ![Structures compared](results/plots/structures.svg)
 
 Both sites are cubic (m-3m): displacements are isotropic, no uij.
+
+Scattering length of Li: Gehlhaar et al. 2025 (neutron powder
+diffraction on 6LiF, 7LiF and natural LiF, and neutron interferometry)
+recommend b(natLi) = -1.93(2) fm (abstract, and p. 13), against the
+-1.90(3) fm of the usual tables, which NCrystal 4.4.7 uses (from its own
+element data, so the data file does not change). With b(F) = 5.654 fm
+the structure factors of LiF, 4(b(Li) + b(F)) for even and 4(b(Li) -
+b(F)) for odd hkl, change by -0.8% and +0.4%, so the Bragg intensities by
+-1.6% (even) and +0.8% (odd). The coherent cross section of Li rises by
+3.2% (0.454 to 0.468 b), small against its absorption (70.5 b at 25 meV).
+The two values differ by 0.8 standard deviations. They also find b(7Li)
+= -2.28(2) fm (NCrystal -2.22) and b(6Li) = 2.27(2) fm (NCrystal 2.0),
+which matter for enriched lithium, not for this file. Recorded only: a
+change of the element data is for NCrystal, not for this file.
 
 ## Dynamics
 
@@ -152,23 +174,39 @@ International Tables (R 0.003), which they prefer. Those of Cromer and
 Waber give a poorer fit (R 0.012) with Li 0.90(1) and F 0.67(1) Aa^2, so
 the Li value depends on the scattering factors by 11%, that of F by 2%.
 The temperature is not stated (taken as room temperature, 293K), and no
-correction for thermal diffuse scattering was made (it would raise B). As
-msd B/(8 pi^2), against the curves at 293K:
+correction for thermal diffuse scattering was made (it would raise B).
 
-| | measured | file | phonondb | shell model |
-| --- | --- | --- | --- | --- |
-| Li | 0.01280(8) | 0.01202 (-6.1%) | 0.01141 (-10.9%) | 0.01190 (-7.1%) |
-| F | 0.00865(4) | 0.00882 (+2.0%) | 0.00778 (-10.0%) | 0.00816 (-5.7%) |
+Butt, Bashir and Khan 1993 (Table 1, p. 172) recommend B of Li 1.05(1)
+and of F 0.65(1) Aa^2 at 293K, combined from five diffraction studies:
+Witte and Woelfel 1958, Merisalo and Inkinen 1966, Zachariasen 1968,
+Howard and Khadake 1974 and Martin and O'Connor 1978. Of these only
+Howard and Khadake was read. Butt et al. combine
+data with and without the correction for thermal diffuse scattering (p.
+171), and say that the TDS corrected data alone give much the same. So
+the recommended values are not independent of Howard and Khadake, and
+probably a little low. As msd B/(8 pi^2), against the curves at 293K:
 
-The value of F, the more robust of the two, favours the file: the shell
-model and phonondb are 6% and 10% below it. For Li all three are below,
-the file closest, but with the 11% dependence on the scattering factors
-the Li value does not decide.
+| | Howard and Khadake 1974 | Butt et al. 1993 | file | phonondb | shell model |
+| --- | --- | --- | --- | --- | --- |
+| Li | 0.01280(8) | 0.01330(13) | 0.01202 (-6.1%, -9.6%) | 0.01141 (-10.9%, -14.2%) | 0.01190 (-7.1%, -10.5%) |
+| F | 0.00865(4) | 0.00823(13) | 0.00882 (+2.0%, +7.2%) | 0.00778 (-10.0%, -5.5%) | 0.00816 (-5.7%, -0.9%) |
+
+(Differences against Howard and Khadake, then against Butt et al.) The
+two measured values of F differ by 5%, more than their uncertainties,
+and bracket the file (+2.0% and +7.2%) and the shell model (-5.7% and
+-0.9%). F no longer decides between the two, phonondb is below both
+values (-10.0% and -5.5%). For Li all three are below both values, the
+file closest, but with the 11% dependence on the scattering factors the
+Li value does not decide either. Neither value is fully corrected for
+thermal diffuse scattering, which would raise both: that would favour the
+file, the softest of the three curves for both elements.
 
 ![msd](results/plots/msd.svg)
 
 The curves of the file are kept, and proposed to stay: they fit the
-thermal data as well as the shell model and the measured msd of F best.
+thermal data as well as the shell model, and are the closest to both
+measured msd of Li and to the value of F of Howard and Khadake (the shell
+model is the closest to the value of F of Butt et al.).
 The shell model curves (`output/LiF_sg225_LithiumFlouride_dolling.ncmat`)
 reproduce the measured frequencies, the LO top included, and are the main
 alternative. `output/LiF_sg225_LithiumFlouride_phonondb.ncmat` has the
@@ -214,7 +252,8 @@ up to 300K, of the entropy up to 1100K, of the total cross section
 derived from the transmissions of the thin sample of Havens and Rainwater
 (EXFOR 11139015) up to 0.5 eV, where the two samples agree (the cross
 sections per Li in EXFOR, with F taken out, are not used), of the msd of
-Li and of F against the B of Howard and Khadake 1974, of the phonon
+Li and of F against the B of Howard and Khadake 1974 and those
+recommended by Butt et al. 1993, of the phonon
 dispersion (Table I of Dolling et al. against the branches of the shell
 model and of phonondb, both with the mass of 7Li), and of the phonon
 spectra, with the two variants as extra data files, and the summary of
@@ -222,10 +261,14 @@ spectra, with the two variants as extra data files, and the summary of
 
 ## Open issues
 
-- Only one measurement of the displacements (Howard and Khadake 1974,
-  X-ray, one temperature, not stated). The earlier ones they cite (Witte
-  and Woelfel 1958, Zachariasen 1968, Linkoaho and Merisalo 1970,
-  Killean et al. 1972) were not read.
+- Displacements only at room temperature: Howard and Khadake 1974 (X-ray,
+  temperature not stated) and the values Butt et al. 1993 recommend from
+  five studies (Howard and Khadake among them), which differ by 5% for F.
+  The other studies (Witte and Woelfel 1958, Merisalo and Inkinen 1966,
+  Zachariasen 1968, Martin and O'Connor 1978, and Linkoaho and Merisalo
+  1970 and Killean et al. 1972 cited by Howard and Khadake) were not
+  read. None is corrected for thermal diffuse scattering throughout, and
+  none is at other temperatures.
 - Keep the curves of the file or take those of the shell model of
   Dolling et al. 1968: a choice for the maintainer, the default (keep)
   was taken and is proposed (see `open.json`).
@@ -246,6 +289,11 @@ spectra, with the two variants as extra data files, and the summary of
   https://doi.org/10.1103/PhysRev.168.970
 - C. J. Howard and R. G. Khadake, Acta Cryst. A30, 296 (1974),
   https://doi.org/10.1107/S0567739474000623
+- N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49, 171 (1993),
+  https://doi.org/10.1107/S0108767392006974
+- F. Gehlhaar, H. E. Fischer, H. Lemmel, K. Brix, R. Kautenburger, T. C.
+  Hansen, V. Peterson and H. Kohlmann, J. Phys.: Condens. Matter 37,
+  235703 (2025), https://doi.org/10.1088/1361-648X/add3a6
 - W. W. Havens and J. Rainwater, Phys. Rev. 70, 154 (1946),
   https://doi.org/10.1103/PhysRev.70.154
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,

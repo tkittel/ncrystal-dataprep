@@ -1,0 +1,20 @@
+{
+ "id": "butt1993_lif_f",
+ "reference": {
+  "authors": ["N.M.Butt", "J.Bashir", "M.Nasir Khan"],
+  "title": "Compilation of temperature factors of cubic compounds",
+  "publication": "Acta Crystallographica A49 (1993) 171-174",
+  "year": 1993,
+  "doi": "10.1107/S0108767392006974"
+ },
+ "origin": "Recommended temperature factor B of F in LiF at room temperature (293 K), Table 1 of the publication, combined from the X-ray and neutron diffraction studies of Witte and Woelfel 1958, Merisalo and Inkinen 1966, Zachariasen 1968, Howard and Khadake 1974 and Martin and O'Connor 1978, with and without correction for thermal diffuse scattering.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [0.65],
+   "b_err_AA2": [0.01]
+  }
+ ]
+}

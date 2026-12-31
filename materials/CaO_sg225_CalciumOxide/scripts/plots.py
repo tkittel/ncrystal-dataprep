@@ -244,8 +244,18 @@ def plot_thermo():
     review.plot_thermo( dyn(), janaf_table, 2, 1500,
                         ( 100, 200, 298.15, 500, 1000, 1500 ) )
 
+def butt():
+    # B (Aa^2) of Ca and O recommended at 293 K by Butt et al. 1993.
+    r = { x['quantity'] : float( x['value'] )
+          for x in rows( 'butt1993_table1_cao.csv' ) }
+    return { 'Ca' : r['B+ (Ca)'], 'O' : r['B- (O)'] }
+
 def plot_msd():
     v = vidalvalat()
+    b = butt()
+    print( 'Butt et al. 1993 against Vidal-Valat et al. 1978: ' + ', '.join(
+        f'{e} B {b[e]:.2f} against {8 * np.pi**2 * v[e][0]:.2f} Aa^2'
+        for e in elements ) )
     meas = [ ( compare.measured( 'Vidal-Valat et al. 1978, X-ray, single'
                                  ' crystal' ), 293.0,
                { e : x[0] for e, x in v.items() } ) ]
@@ -682,6 +692,8 @@ def validation():
             f' {m( "pdb", el )} ({dm( "pdb", el )}), the Materials Project'
             f' {m( "mp", el )} ({dm( "mp", el )}) and the shell model I'
             f' {m( "shell1", el )} ({dm( "shell1", el )}).'
+            + ' Butt et al. 1993 recommend the same B at 293 K, combined from'
+            ' this study and that of Baldwin and Tompson 1964 (not shown).'
             + ( ' The Uiso of COD 7200686 (CaO as a secondary phase of a'
                 ' CaD2 sample) are not shown.' if el == 'Ca' else '' ) )
     disp_comment = (

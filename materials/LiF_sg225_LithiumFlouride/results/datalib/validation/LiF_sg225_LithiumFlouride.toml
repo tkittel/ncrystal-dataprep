@@ -1,7 +1,7 @@
 summary = """
 Lithium fluoride (rock salt structure), stable up to the melting point at 1121K. The lattice parameter is the room temperature value a=4.0269Aa of NBS Circular 539 (1953). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files (PBEsol).
 
-Against NIST-JANAF the harmonic heat capacity is within 4% of Cp from 100 to 298.15K, and the entropy implies phonon energies within 0.7% of theirs. At 293K their mean squared displacement is 2% above the X-ray value of Howard and Khadake (1974) for F, 6% below it for Li. The shell model of Dolling et al. (1968), fitted to the phonon frequencies they measured, fits as well and has the top of the LO branch near 81meV, where the curves end at 76.5meV. The later phonondb calculation is up to 5% off at the measured symmetry points and 10% below both X-ray values. The only measured total cross section (1946, natural LiF) is dominated by 6Li absorption and agrees within 9%.
+Against NIST-JANAF the harmonic heat capacity is within 4% of Cp from 100 to 298.15K, and the entropy implies phonon energies within 0.7% of theirs. At 293K their mean squared displacements are 6 to 10% below the measured ones for Li, 2% and 7% above those of Howard and Khadake (1974) and Butt et al. (1993) for F. The shell model of Dolling et al. (1968), fitted to measured phonons, fits as well, has the LO top near 81meV (the curves end at 76.5meV), and is 6% and 1% below for F. phonondb mp-1138 is up to 5% off the measured phonons and 6 to 14% below the measured displacements. The only measured total cross section (natural LiF) agrees within 9%.
 """
 summary_ncrystal = "4.4.7"
 
@@ -84,7 +84,7 @@ vdos_of_datafile = "LiF_sg225_LithiumFlouride_phonondb.ncmat"
 kind = "msd"
 title = "displacements of Li"
 cfg = [""]
-comment = "Howard and Khadake 1974 (X-ray diffraction on a sphere cut from a single crystal, nearly free of extinction, temperature not stated, taken as room temperature, 293 K): B of Li 1.011(6) Aa^2, with the scattering factors of Li+ and F- of International Tables (1968), which fit best (those of Cromer and Waber give 0.90 Aa^2, -11.0%, with a poorer fit), or a mean squared displacement B/(8 pi^2) of 0.01280(8) Aa^2. At 293 K LiF_sg225_LithiumFlouride.ncmat gives 0.01202 Aa^2 (-6.1%), phonondb 0.01141 Aa^2 (-10.9%) and the shell model of Dolling et al. 0.01190 Aa^2 (-7.1%). No correction for thermal diffuse scattering was made, which would raise the B refined."
+comment = "Howard and Khadake 1974 (X-ray diffraction on a sphere cut from a single crystal, nearly free of extinction, temperature not stated, taken as room temperature, 293 K): B of Li 1.011(6) Aa^2, with the scattering factors of Li+ and F- of International Tables (1968), which fit best (those of Cromer and Waber give 0.90 Aa^2, -11.0%, with a poorer fit), or a mean squared displacement B/(8 pi^2) of 0.01280(8) Aa^2. At 293 K LiF_sg225_LithiumFlouride.ncmat gives 0.01202 Aa^2 (-6.1%), phonondb 0.01141 Aa^2 (-10.9%) and the shell model of Dolling et al. 0.01190 Aa^2 (-7.1%). No correction for thermal diffuse scattering was made, which would raise the B refined. Butt et al. 1993 recommend B of Li 1.05(1) Aa^2 at 293 K, from five studies (this one among them), mixing data with and without that correction, or 0.01330 Aa^2: LiF_sg225_LithiumFlouride.ncmat -9.6%, phonondb -14.2%, the shell model -10.5%."
 xmin = 5
 xmax = 1100
 
@@ -92,16 +92,24 @@ xmax = 1100
 literature = "howard1974_lif_li"
 element = "Li"
 
+[[plot.data]]
+literature = "butt1993_lif_li"
+element = "Li"
+
 [[plot]]
 kind = "msd"
 title = "displacements of F"
 cfg = [""]
-comment = "Howard and Khadake 1974 (X-ray diffraction on a sphere cut from a single crystal, nearly free of extinction, temperature not stated, taken as room temperature, 293 K): B of F 0.683(3) Aa^2, with the scattering factors of Li+ and F- of International Tables (1968), which fit best (those of Cromer and Waber give 0.67 Aa^2, -1.9%, with a poorer fit), or a mean squared displacement B/(8 pi^2) of 0.00865(4) Aa^2. At 293 K LiF_sg225_LithiumFlouride.ncmat gives 0.00882 Aa^2 (+2.0%), phonondb 0.00778 Aa^2 (-10.0%) and the shell model of Dolling et al. 0.00816 Aa^2 (-5.7%). No correction for thermal diffuse scattering was made, which would raise the B refined."
+comment = "Howard and Khadake 1974 (X-ray diffraction on a sphere cut from a single crystal, nearly free of extinction, temperature not stated, taken as room temperature, 293 K): B of F 0.683(3) Aa^2, with the scattering factors of Li+ and F- of International Tables (1968), which fit best (those of Cromer and Waber give 0.67 Aa^2, -1.9%, with a poorer fit), or a mean squared displacement B/(8 pi^2) of 0.00865(4) Aa^2. At 293 K LiF_sg225_LithiumFlouride.ncmat gives 0.00882 Aa^2 (+2.0%), phonondb 0.00778 Aa^2 (-10.0%) and the shell model of Dolling et al. 0.00816 Aa^2 (-5.7%). No correction for thermal diffuse scattering was made, which would raise the B refined. Butt et al. 1993 recommend B of F 0.65(1) Aa^2 at 293 K, from five studies (this one among them), mixing data with and without that correction, or 0.00823 Aa^2: LiF_sg225_LithiumFlouride.ncmat +7.2%, phonondb -5.5%, the shell model -0.9%."
 xmin = 5
 xmax = 1100
 
 [[plot.data]]
 literature = "howard1974_lif_f"
+element = "F"
+
+[[plot.data]]
+literature = "butt1993_lif_f"
 element = "F"
 
 [[plot]]

@@ -16,7 +16,8 @@ UO2_sg225_UraniumDioxide.ncmat of NCrystal 4.4.6:
   of AMCSD 0011728, so not an additional reference), the cell against that
   of stoichiometric UO2, mp-1597 as compatible, the VDOS curves at 600K
   against those at 300K of the same paper and against the measured
-  displacements of Willis 1963, and what NCrystal leaves out: the magnetic
+  displacements of Willis 1963 and those recommended by Butt et al. 1993,
+  and what NCrystal leaves out: the magnetic
   scattering of the U ions and the anharmonic displacements of O along
   <111> above about 600K. Lines of at most 80 characters.
 - **Data lines unchanged**: cell a=5.4682 Aa, density 10.9694 g/cm3, VDOS
@@ -66,6 +67,21 @@ checked:
   and 0.49(6) Aa^2 at 20C), transcribed and checked against the page. From
   325C the refinement also displaces O along <111> (relaxation parameter
   0.007 to 0.016).
+- N. M. Butt, J. Bashir and M. Nasir Khan, "Compilation of temperature
+  factors of cubic compounds", Acta Cryst. A49 (1993) 171,
+  https://doi.org/10.1107/S0108767392006974: Table 1 (page 172), row UO2,
+  recommended B at 293K of U 0.22(1) and O 0.43(1) Aa^2 (mean 0.25(1),
+  Debye temperature 400(8)K), combined from Ahmed et al. 1977 (J. Nucl.
+  Mater. 68, 365), Faber and Lander 1976 (Phys. Rev. B 14, 1151) and Rouse,
+  Willis and Pryor 1968 (Acta Cryst. B24, 117), with and without
+  correction for thermal diffuse scattering. The three studies were not
+  read. In `input/butt1993_table1_uo2.csv`.
+- J. K. Fink, "Tables of thermodynamic and transport properties of UO2",
+  report ANL-CEN-RSD-82-3 (1982), https://doi.org/10.2172/7086620: tables
+  from the recommended equations of Fink et al. (no new measurements),
+  first row (298K, page 1 of the tables): Cp 63.597, Cv 62.899 J/(K mol),
+  volume expansion coefficient 2.1711e-5/K, isothermal compressibility
+  4.9532e-12/Pa, density 10970 kg/m3. In `input/fink1982_298K.csv`.
 - J. K. Fink, M. G. Chasanov and L. Leibowitz, "Thermophysical properties
   of thorium and uranium systems for use in reactor safety analysis",
   report ANL-CEN-RSD-77-1 (1977), https://doi.org/10.2172/5291605: melting
@@ -110,8 +126,11 @@ paper and the measurements:
 | mean energy U, O | 17.4, 46.2 meV | 18.6, 46.5 meV | |
 | msd U at 293.15K | 0.00272 Aa^2 (-31%) | 0.00249 Aa^2 (-37%) | 0.0039(5) Aa^2 (Willis 1963) |
 | msd O at 293.15K | 0.00605 Aa^2 (-3%) | 0.00600 Aa^2 (-3%) | 0.0062(8) Aa^2 (Willis 1963) |
+| msd U at 293K | 0.00272 Aa^2 (-2.3%, -0.5 sigma) | 0.00249 Aa^2 (-10.6%, -2.3 sigma) | 0.00279(13) Aa^2 (Butt et al. 1993) |
+| msd O at 293K | 0.00605 Aa^2 (+11.1%, +4.8 sigma) | 0.00600 Aa^2 (+10.1%, +4.4 sigma) | 0.00545(13) Aa^2 (Butt et al. 1993) |
 | S + R ln3 at 298.15K | 77.25 J/(K mol) (+0.3%) | 75.72 J/(K mol) (-1.7%) | 77.03 J/(K mol) (Huntzicker and Westrum, as CODATA 77.03(20)) |
 | Cv at 298.15K | 61.77 J/(K mol) | 61.50 J/(K mol) | Cp 63.60 J/(K mol) (Huntzicker and Westrum, Fink et al. 63.6) |
+| Cv at 298K | 61.76 J/(K mol) (-1.8%) | 61.49 J/(K mol) (-2.2%) | Cv 62.90 J/(K mol) (Fink 1982, Cp 63.60) |
 | scattering at 293.15K, 1 meV | | -1.7% | |
 
 ![msd](results/plots/msd.svg)
@@ -137,6 +156,21 @@ refinement with O displaced along <111>, so it is not a plain isotropic
 msd. The U deficit is not changed in a header-only pass: the header gives
 the 20C values, and the deficit is stated here and on the validation page.
 
+Butt et al. 1993 recommend for 293K B = 0.22(1) Aa^2 for U and 0.43(1)
+Aa^2 for O (msd 0.00279(13) and 0.00545(13) Aa^2), from three later
+diffraction studies, one of them a reanalysis by Willis and coworkers
+(Rouse, Willis and Pryor 1968). Both are well below Willis 1963 at 20C
+(0.31(4) and 0.49(6) Aa^2): U by 2.2 and O by 1 standard deviation of
+the 1963 values. Against the recommended values the 600K curves are 2%
+below for U (0.5 standard deviations) and 11% above for O (4.8), the 300K
+curves 11% below for U and 10% above for O. So at room temperature the U
+deficit rests on Willis 1963 alone, and the measurements disagree with
+each other by more than their stated errors. The recommendation again
+favours the 600K curves over those at 300K for U, and for O neither set
+differs by more than 1%. The header now gives both measurements. The
+higher temperatures (213 to 1087C) are only in Willis 1963, where the
+file is 7 to 20% below for U.
+
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
 Heat capacity and entropy against Table 2 of Huntzicker and Westrum 1971
@@ -155,8 +189,12 @@ Below 120K the measured Cp is mostly magnetic (magnons, the transition at
 says nothing about the phonons. Above 120K Huntzicker and Westrum account
 for Cp within 1% by lattice, crystal-field (2.5% of Cp at 300K) and Cp -
 Cv (about 1.6% at 300K from their Grueneisen parameter and expansivity)
-parts, so a harmonic Cv about 4% below Cp is expected at 300K. Both sets
-of curves are within 1 to 2% of that, which this split can not resolve.
+parts, so a harmonic Cv about 4% below Cp is expected at 300K. The tables
+of Fink 1982 give Cp - Cv = 1.1% of Cp at 298K (Cv 62.90 J/(K mol), from
+the recommended expansion and compressibility), which with the
+crystal-field part puts the harmonic Cv 3.6% below Cp. Both sets of curves
+are within 1 to 2% of that (600K curves 2.9% below Cp, 300K curves
+3.3%), which this split can not resolve.
 The entropy adds R ln3 (9.13 J/(K mol)) for the triplet ground state of
 U4+, released by the magnetic order and the excess heat capacity, and
 leaves out the small entropy of the excited crystal-field levels. With it
@@ -179,7 +217,8 @@ On the validation page (`results/datalib/`):
 - the powder of Adib et al. 1982 on request: 23% below above 0.1 eV and
   erratic below, while their U metal (30636002) is 1.5% below free U atoms
   above 0.1 eV. The powder normalisation is in doubt.
-- msd: Willis 1963 from 20 to 1087C, for U and O.
+- msd: Willis 1963 from 20 to 1087C and Butt et al. 1993 at 293K, for U
+  and O.
 - heat capacity and entropy: Huntzicker and Westrum 1971 from 5 to 350K
   (per mol UO2, divided by 3), with comments on the magnetic and
   crystal-field parts and R ln3.
@@ -195,4 +234,7 @@ apply), and a measured phonon spectrum in numbers.
 ## Open issues
 
 - The msd of U is 7 to 31% below Willis 1963 at all his temperatures,
-  15% at 598K. A new VDOS is outside a header-only pass.
+  15% at 598K, but only 2% below the value Butt et al. 1993 recommend at
+  293K from three later studies, while O is 11% above that. The
+  measurements disagree among themselves. A new VDOS is outside a
+  header-only pass.

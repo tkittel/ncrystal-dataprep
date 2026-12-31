@@ -197,11 +197,20 @@ def rows( f ):
         line for line in ( matutils.subdir( 'input' ) / f ).read_text()
         .splitlines() if not line.startswith( '#' ) ) )
 
-def birch():
-    # T (K) and Cp (J/(K mol NaBr)) of Table 1(b) of Birch et al. 1979.
+# Rows of Table 1(b) of Birch et al. 1979 left out (T in K): 2.6% and 3.1%
+# below a smooth fit of their neighbours (their stated scatter is below
+# 1.5%), with Cp falling from 16.129 to 16.138 K and from 19.260 to
+# 19.390 K.
+birch_left_out = ( 16.138, 19.390 )
+
+def birch( left_out = False ):
+    # T (K) and Cp (J/(K mol NaBr)) of Table 1(b) of Birch et al. 1979,
+    # without the rows of birch_left_out (or only those).
     r = rows( 'birch1979_table1b.csv' )
-    return ( np.array( [ float( x['T_K'] ) for x in r ] ),
-             1e-3 * np.array( [ float( x['Cp_mJ_per_K_mol'] ) for x in r ] ) )
+    T = np.array( [ float( x['T_K'] ) for x in r ] )
+    cp = 1e-3 * np.array( [ float( x['Cp_mJ_per_K_mol'] ) for x in r ] )
+    k = np.isin( T, birch_left_out ) == left_out
+    return T[k], cp[k]
 
 def cv_curves( c, T ):
     # Harmonic Cv per mol of NaBr of curves c at temperatures T.

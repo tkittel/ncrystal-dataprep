@@ -6,11 +6,10 @@ phonondb input files (PBEsol).
 
 Against NIST-JANAF the harmonic heat capacity is within 4% of Cp from 100
 to 298.15K, and the entropy implies phonon energies within 0.7% of theirs.
-At 293K their mean squared displacement is 2% above the X-ray value of
-Howard and Khadake (1974) for F, 6% below it for Li. The shell model of
-Dolling et al. (1968), fitted to the phonon frequencies they measured, fits
-as well and has the top of the LO branch near 81meV, where the curves end
-at 76.5meV. The later phonondb calculation is up to 5% off at the measured
-symmetry points and 10% below both X-ray values. The only measured total
-cross section (1946, natural LiF) is dominated by 6Li absorption and agrees
-within 9%.
+At 293K their mean squared displacements are 6 to 10% below the measured
+ones for Li, 2% and 7% above those of Howard and Khadake (1974) and Butt
+et al. (1993) for F. The shell model of Dolling et al. (1968), fitted to
+measured phonons, fits as well, has the LO top near 81meV (the curves end
+at 76.5meV), and is 6% and 1% below for F. phonondb mp-1138 is up to 5%
+off the measured phonons and 6 to 14% below the measured displacements.
+The only measured total cross section (natural LiF) agrees within 9%.

@@ -117,6 +117,21 @@ def cif_uiso( f ):
 def artini():
     return cif_uiso( 'cod_4343161.cif' )
 
+def butt():
+    # Mass weighted mean B (Aa^2) at 293 K recommended by Butt et al. 1993,
+    # with its esd.
+    r = { x['quantity'] : ( float( x['value'] ), float( x['esd'] ) )
+          for x in rows( 'butt1993_table1_ceo2.csv' ) }
+    return r['B mean']
+
+def bbar( f, t = 293 ):
+    # Mass weighted mean B (Aa^2) of a data file at t over the atoms of the
+    # formula unit CeO2, as Butt et al. compute it for the fluorites.
+    m = review.msd_at( f, t )
+    mc = NC.atomDB( 'Ce' ).averageMassAMU()
+    mo = NC.atomDB( 'O' ).averageMassAMU()
+    return 8 * np.pi**2 * ( mc * m['Ce'] + 2 * mo * m['O'] ) / ( mc + 2 * mo )
+
 def raman():
     # The T2g energy (meV) at room temperature of Khanolkar et al. (2026).
     return cm_meV * values( 'khanolkar2026_text.csv' )[
@@ -333,7 +348,11 @@ def plot_msd():
     fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
                 fontsize = 6 )
     plots.save( fig, 'msd.svg' )
+    bt = butt()
     for lbl, f in dyn():
+        print( f'{lbl}: mass weighted mean B at 293K {bbar( f ):.3f} Aa^2,'
+               f' Butt et al. {bt[0]}({100 * bt[1]:.0f}) Aa^2 is'
+               f' {bt[0] / bbar( f ):.2f} times that' )
         m = review.msd_at( f, 295 )
         print( f'{lbl}: msd at 295K ' + ', '.join(
             f'{e} {m[e]:.5f} ({m[e] / a[e][0] - 1:+.1%} from Artini '
@@ -993,10 +1012,21 @@ def comments():
         ' from thermal expansion and anharmonicity, which the harmonic'
         ' curves lack.' )
     g2 = float( rows( 'yashima2006_table1.csv' )[0]['g_O2'].split( '(' )[0] )
+    bt = butt()
+    bb = { k : bbar( f ) for k, f in zip( ( 'old', 'new', 'mp' ),
+                                          ( lf for _, lf in dyn() ),
+                                          strict = True ) }
+    c_butt = (
+        ' Butt et al. 1993 recommend a mass weighted mean B of'
+        f' {bt[0]:.2f}({100 * bt[1]:.0f}) Aa^2 at 293 K for CeO2 (from one'
+        ' study, Suryanarayana and Sadanandam 1976, with no values per'
+        f' element), {bt[0] / bb["new"]:.2f} times that of'
+        f' CeO2_sg225_CeriumOxide.ncmat ({bb["new"]:.3f} Aa^2).' )
+    c_ce += c_butt
     c_o = c_msd( 'O' ) + (
         ' Yashima et al. refined O on two sites, with'
         f' {32 * g2 / 8:.0%} of the O atoms displaced along <111> from the'
-        ' fluorite site at 40 C.' )
+        ' fluorite site at 40 C.' ) + c_butt
     no_vdos = ( 'No measured phonon spectrum of CeO2 was found.' )
     c_disp = (
         'Raman energy of the T2g mode of a single crystal at room temperature'

@@ -62,7 +62,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Ca"
 cfg = [""]
-comment = "X-ray diffraction on a single crystal at 293 K, corrected for thermal diffuse scattering (Vidal-Valat et al.): 0.0044(1) Aa^2. CaO_sg225_CalciumOxide.ncmat gives 0.0045 Aa^2 at 293 K (+2%), phonondb 0.0050 (+13%), the Materials Project 0.0049 (+11%) and the shell model I 0.0051 (+15%). The Uiso of COD 7200686 (CaO as a secondary phase of a CaD2 sample) are not shown."
+comment = "X-ray diffraction on a single crystal at 293 K, corrected for thermal diffuse scattering (Vidal-Valat et al.): 0.0044(1) Aa^2. CaO_sg225_CalciumOxide.ncmat gives 0.0045 Aa^2 at 293 K (+2%), phonondb 0.0050 (+13%), the Materials Project 0.0049 (+11%) and the shell model I 0.0051 (+15%). Butt et al. 1993 recommend the same B at 293 K, combined from this study and that of Baldwin and Tompson 1964 (not shown). The Uiso of COD 7200686 (CaO as a secondary phase of a CaD2 sample) are not shown."
 xmin = 5
 xmax = 1000
 
@@ -75,7 +75,7 @@ note = "single crystal"
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "X-ray diffraction on a single crystal at 293 K, corrected for thermal diffuse scattering (Vidal-Valat et al.): 0.0056(1) Aa^2. CaO_sg225_CalciumOxide.ncmat gives 0.0054 Aa^2 at 293 K (-2%), phonondb 0.0060 (+9%), the Materials Project 0.0059 (+6%) and the shell model I 0.0062 (+10%)."
+comment = "X-ray diffraction on a single crystal at 293 K, corrected for thermal diffuse scattering (Vidal-Valat et al.): 0.0056(1) Aa^2. CaO_sg225_CalciumOxide.ncmat gives 0.0054 Aa^2 at 293 K (-2%), phonondb 0.0060 (+9%), the Materials Project 0.0059 (+6%) and the shell model I 0.0062 (+10%). Butt et al. 1993 recommend the same B at 293 K, combined from this study and that of Baldwin and Tompson 1964 (not shown)."
 xmin = 5
 xmax = 1000
 

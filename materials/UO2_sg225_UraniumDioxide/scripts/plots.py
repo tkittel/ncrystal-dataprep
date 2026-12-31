@@ -27,8 +27,9 @@
 
 # Plots for the README: Bragg cross sections of the structures compared, the
 # VDOS curves at 600K (the file) and 300K of Noguere et al. 2020, msd
-# against Willis 1963 (20 to 1087C), heat capacity and entropy against
-# Huntzicker and Westrum 1971, and total cross sections against EXFOR. Also
+# against Willis 1963 (20 to 1087C) and Butt et al. 1993 (293K), heat
+# capacity and entropy against Huntzicker and Westrum 1971 (and Fink 1982
+# at 298K), and total cross sections against EXFOR. Also
 # the files for ncrystal-datalib: validation plots, data from publications
 # and the data file with the curves at 300K.
 
@@ -52,6 +53,24 @@ willis_B = { 'U' : ( [ 0.31, 0.38, 0.51, 0.61, 0.79, 0.85, 1.02, 1.13, 1.21 ],
                      [ 0.06, 0.03, 0.03, 0.03, 0.03, 0.07, 0.06, 0.10,
                        0.10 ] ) }
 willis = { e : ( v[0][0], v[1][0] ) for e, v in willis_B.items() }
+
+def table( f ):
+    import csv
+    with ( matutils.subdir( 'input' ) / f ).open() as fh:
+        return list( csv.DictReader( x for x in fh
+                                     if not x.startswith( '#' ) ) )
+
+def butt():
+    # B (Aa^2) and esd of U and O recommended at 293K by Butt et al. 1993
+    # (Table 1, from three diffraction studies).
+    r = { x['quantity'] : ( float( x['value'] ), float( x['esd'] ) )
+          for x in table( 'butt1993_table1_uo2.csv' ) }
+    return { 'U' : r['B+ (U)'], 'O' : r['B- (O)'] }
+
+def fink():
+    # Cp and Cv (J/(K mol UO2)) at 298K of Fink 1982.
+    r = table( 'fink1982_298K.csv' )[0]
+    return float( r['Cp_J_per_K_mol'] ), float( r['Cv_J_per_K_mol'] )
 
 # J. J. Huntzicker and E. F. Westrum, J. Chem. Thermodyn. 3 (1971) 61,
 # Table 2 (smoothed, checked against the page): Cp and S of UO2 (cal/(K
@@ -131,6 +150,11 @@ def plot_msd( plt ):
                      color = 'k', capsize = 2, label = compare.measured(
                          'Willis 1963 (neutron, single crystal)' ) if e == 'O'
                      else None )
+        bt = butt()[e]
+        ax.errorbar( [ 293.0 ], [ bt[0] / b ], [ bt[1] / b ], fmt = 's',
+                     ms = 4, color = 'k', capsize = 2, label =
+                     compare.measured( 'Butt et al. 1993 (recommended,'
+                                       ' 3 studies)' ) if e == 'O' else None )
         ax.set_title( e, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, T[-1] )
@@ -143,6 +167,11 @@ def plot_msd( plt ):
         for t in ( 20, 293.15, 600 ):
             m = review.msd_at( f, t )
             print( f'{lbl}: msd at {t}K: U {m["U"]:.5f}, O {m["O"]:.5f} Aa^2' )
+        m = review.msd_at( f, 293.0 )
+        print( '  against Butt et al. 1993 at 293K: ' + ', '.join(
+            f'{e} {m[e]:.5f} / {x / b:.5f} - 1 = {m[e] * b / x - 1:+.1%}'
+            f' ({( m[e] * b - x ) / d:+.1f} sigma)'
+            for e, ( x, d ) in butt().items() ) )
         for e in ( 'U', 'O' ):
             B, dB = willis_B[e]
             r = [ ( review.msd_at( f, t )[e] * b / x, d / x ) for t, x, d
@@ -173,6 +202,13 @@ def thermo():
             f'{t:g}K {( x + R * np.log( 3 ) ) / y - 1:+.4f}' for t, x, y in
             zip( T, s, S, strict = True ) if t in ( 120, 200, 298.15,
                                                    350 ) ) )
+    cpf, cvf = fink()
+    for lbl, f in files():
+        cv = 3 * compare.cv_file( f, [ 298.0 ] )[0]
+        print( f'{lbl}: Cv at 298K {cv:.2f} J/(K mol UO2), Fink 1982 Cp'
+               f' {cpf:.2f} ({cv / cpf - 1:+.2%}), Cv {cvf:.2f}'
+               f' ({cv / cvf - 1:+.2%}), (Cp - Cv)/Cp of Fink'
+               f' {1 - cvf / cpf:.2%}' )
     for lbl, f in files():
         s = 3 * compare.entropy_file( f, [ 298.15 ] )[0]
         cv = 3 * compare.cv_file( f, [ 298.15 ] )[0]
@@ -256,8 +292,9 @@ file = "UO2_sg225_UraniumDioxide_300K.ncmat"
 label = "Noguere et al. 2020, 300 K"
 reason = "The phonon spectra Noguere et al. 2020 derived at 300 K, instead of \
 those at 600 K: the mean squared displacement of U at 293 K is 8% smaller \
-(0.00249 against 0.00272 Aa^2), further below the measured 0.0039(5) Aa^2 \
-(0.73 to 0.85 of the values of Willis 1963 from 213 to 1087 C), that of O 1% \
+(0.00249 against 0.00272 Aa^2), 11% below the 0.00279(13) Aa^2 recommended \
+by Butt et al. 1993 (the curves at 600 K: 2% below) and further below the \
+values of Willis 1963 (0.73 to 0.85 of them from 213 to 1087 C), that of O 1% \
 smaller, the entropy at 298 K (with R ln3 for the magnetic ground state) \
 1.7% below the measured one, and the scattering cross section at 293 K \
 changes by less than 2%."
@@ -314,6 +351,14 @@ element = "U"
 literature = "willis1963_uo2_o"
 element = "O"
 
+[[plot.data]]
+literature = "butt1993_uo2_u"
+element = "U"
+
+[[plot.data]]
+literature = "butt1993_uo2_o"
+element = "O"
+
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
@@ -359,6 +404,15 @@ comments = {
     at 20 C, 0.85(4) at 325 C (598 K, about the temperature of its phonon
     spectra), and 0.80 to 0.93 elsewhere (1.4 to 8 standard deviations).
     The phonon spectra at 300 K of Noguere et al. 2020 give 8% less for U.
+    Butt et al. 1993 recommend B = 0.22(1) Aa^2 for U and 0.43(1) Aa^2
+    for O at 293 K, combined from three later diffraction studies (Rouse,
+    Willis and Pryor 1968, Faber and Lander 1976, Ahmed et al. 1977), well
+    below the 0.31(4) and 0.49(6) Aa^2 of Willis 1963 at 20 C. Against
+    these the file is 2% below for U (0.5 standard deviations) and 11%
+    above for O (5 standard deviations), the spectra at 300 K 11% below
+    for U and 10% above for O. The measurements disagree among themselves
+    by more than their errors, so the U deficit against Willis 1963 alone
+    is not established.
     The file uses the phonon spectra of 600 K and the cell of room
     temperature at all temperatures, so it can not follow the further
     softening and thermal expansion far above 600 K. From 325 C the
@@ -376,10 +430,11 @@ comments = {
     at 10 to 25 K, 19% at 50 K), which says nothing about its phonons.
     Above 120 K the publication accounts for the measured Cp within 1% by
     phonons from the measured dispersion, the crystal-field part and Cp -
-    Cv (about 1.6% at 300 K): a harmonic heat capacity about 4% below Cp at
-    300 K. UO2_sg225_UraniumDioxide.ncmat is 0.2 to 0.5% below at 120 to
-    200 K and 2.9% below at 298 K, consistent within the 1 to 2% such a
-    split allows. At these temperatures the heat capacity is close to its
+    Cv (about 1.6% at 300 K, 1.1% in the tables of Fink 1982): a harmonic
+    heat capacity about 3.5 to 4% below Cp at 300 K.
+    UO2_sg225_UraniumDioxide.ncmat is 0.2 to 0.5% below at 120 to 200 K
+    and 2.9% below at 298 K, consistent within the 1 to 2% such a split
+    allows. At these temperatures the heat capacity is close to its
     classical limit: the phonon spectra at 300 K of Noguere et al. 2020,
     rather than those at 600 K, give 0.4% less at 298 K.""",
     'COMMENT_S' : """Huntzicker and Westrum 1971 (per mol of UO2, divided
@@ -422,6 +477,23 @@ def datalib():
             'refinement.', 'debye_waller_b', [ {
                 'temperatures_K' : T, 'b_AA2' : willis_B[e][0],
                 'b_err_AA2' : willis_B[e][1] } ] )
+    bref = { 'authors' : [ 'N.M.Butt', 'J.Bashir', 'M.Nasir Khan' ],
+             'title' : 'Compilation of temperature factors of cubic'
+             ' compounds',
+             'publication' : 'Acta Crystallographica A49 (1993) 171-174',
+             'year' : 1993, 'doi' : '10.1107/S0108767392006974' }
+    for e, name, sign in ( ( 'U', 'uranium', 'B+' ),
+                           ( 'O', 'oxygen', 'B-' ) ):
+        x, d = butt()[e]
+        compare.export_literature(
+            f'butt1993_uo2_{e.lower()}', bref, f'Debye-Waller factor B of'
+            f' the {name} atoms of UO2 recommended at room temperature (293'
+            f' K), {sign} of Table 1 of the publication, combined from the'
+            ' diffraction data of Ahmed et al. 1977, Faber and Lander 1976'
+            ' and Rouse, Willis and Pryor 1968 (with and without correction'
+            ' for thermal diffuse scattering), with its esd.',
+            'debye_waller_b', [ { 'temperatures_K' : [ 293.0 ],
+                                  'b_AA2' : [ x ], 'b_err_AA2' : [ d ] } ] )
     href = { 'authors' : [ 'J.J.Huntzicker', 'E.F.Westrum' ], 'title' :
              'The magnetic transition, heat capacity, and thermodynamic '
              'properties of uranium dioxide from 5 to 350 K', 'publication' :

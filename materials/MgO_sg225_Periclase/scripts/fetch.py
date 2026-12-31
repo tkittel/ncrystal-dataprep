@@ -316,6 +316,25 @@ material,T_K,A,Sigma_fa,B,D,N,A_abs
 MgO,77,2.62(24),38.4(2),1.3(1),0,5.357(2),1.88(9)
 """
 
+butt = """\
+# N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49 (1993) 171, Table
+# 1 (p. 172), row MgO: recommended temperature factors B (Aa^2) at room
+# temperature (293 K) of the cation (Mg), the anion (O), their mass weighted
+# mean, and the Debye temperature (K) from it, with esd in the last digits.
+# Combined from all diffraction data of the sources (with and without
+# correction for thermal diffuse scattering, p. 171), as means weighted by
+# 1/sigma^2 (p. 174): [9] Baldwin and Tompson 1964, [13] Beg 1976, [25]
+# Burley 1965, [32] Chopelas and Nicol 1982, [70] Lawrence 1973, [100]
+# Raccah and Arnott 1967, [104] Sabine, Von Dreele and Jorgensen 1988, [106]
+# Sanger 1969, [107] Sangster, Peckham and Saunderson 1970, [129]
+# Vidal-Valat, Vidal and Kurki-Suonio 1978.
+quantity,value,esd
+B+ (Mg),0.37,0.01
+B- (O),0.33,0.01
+B mean,0.35,0.01
+Theta_K,697,10
+"""
+
 def tables( p ):
     sangster = ( 'M. J. L. Sangster, G. Peckham and D. H. Saunderson, J. '
                  'Phys. C 3 (1970) 1026', '10.1088/0022-3719/3/5/017' )
@@ -341,7 +360,10 @@ def tables( p ):
             ( 'barker2008_table3.csv', barker,
               ( 'J. G. Barker, D. F. R. Mildner, J. A. Rodriguez and P. '
                 'Thiyagarajan, J. Appl. Cryst. 41 (2008) 1003',
-                '10.1107/S0021889808032858' ) )
+                '10.1107/S0021889808032858' ) ),
+            ( 'butt1993_table1_mgo.csv', butt,
+              ( 'N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49'
+                ' (1993) 171', '10.1107/S0108767392006974' ) )
             ):
         p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
                terms = 'publication-values',

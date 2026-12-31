@@ -1,0 +1,20 @@
+{
+ "id": "butt1993_mgo_mg",
+ "reference": {
+  "authors": ["N.M.Butt", "J.Bashir", "M.Nasir Khan"],
+  "title": "Compilation of temperature factors of cubic compounds",
+  "publication": "Acta Crystallographica A49 (1993) 171-174",
+  "year": 1993,
+  "doi": "10.1107/S0108767392006974"
+ },
+ "origin": "Recommended temperature factor B of Mg in MgO at room temperature (293 K), B+ of Table 1 of the publication, weighted mean of the diffraction values of ten studies from 1964 to 1988 (with and without correction for thermal diffuse scattering), with its esd.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [0.37],
+   "b_err_AA2": [0.01]
+  }
+ ]
+}

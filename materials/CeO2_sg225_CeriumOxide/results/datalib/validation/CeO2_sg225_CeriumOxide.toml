@@ -58,7 +58,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Ce"
 cfg = [""]
-comment = "Synchrotron X-ray powder diffraction at 295 K (Artini et al. 2015, 0.00619(15) Aa^2) and neutron powder diffraction from 313 to 1770 K (Yashima et al. 2006). CeO2_sg225_CeriumOxide.ncmat is -46% from the first, the curves of the Materials Project -45%. At 313 K the neutron value is 2.58 times that of CeO2_sg225_CeriumOxide.ncmat, and a straight line through the neutron values against those of the file has a slope of 1.55(9) and an offset of 0.0029(12) Aa^2. The heat capacity of the file is within 2% of the measured one from 21 to 52 K, where the low energy phonons that dominate the displacements count most, which leaves no room for phonons soft enough to double them. A slope above 1 is expected from thermal expansion and anharmonicity, which the harmonic curves lack."
+comment = "Synchrotron X-ray powder diffraction at 295 K (Artini et al. 2015, 0.00619(15) Aa^2) and neutron powder diffraction from 313 to 1770 K (Yashima et al. 2006). CeO2_sg225_CeriumOxide.ncmat is -46% from the first, the curves of the Materials Project -45%. At 313 K the neutron value is 2.58 times that of CeO2_sg225_CeriumOxide.ncmat, and a straight line through the neutron values against those of the file has a slope of 1.55(9) and an offset of 0.0029(12) Aa^2. The heat capacity of the file is within 2% of the measured one from 21 to 52 K, where the low energy phonons that dominate the displacements count most, which leaves no room for phonons soft enough to double them. A slope above 1 is expected from thermal expansion and anharmonicity, which the harmonic curves lack. Butt et al. 1993 recommend a mass weighted mean B of 0.49(4) Aa^2 at 293 K for CeO2 (from one study, Suryanarayana and Sadanandam 1976, with no values per element), 1.62 times that of CeO2_sg225_CeriumOxide.ncmat (0.302 Aa^2)."
 xmin = 5
 xmax = 1800
 
@@ -74,7 +74,7 @@ element = "Ce"
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Synchrotron X-ray powder diffraction at 295 K (Artini et al. 2015, 0.0110(8) Aa^2) and neutron powder diffraction from 313 to 1770 K (Yashima et al. 2006). CeO2_sg225_CeriumOxide.ncmat is -45% from the first, the curves of the Materials Project -45%. At 313 K the neutron value is 1.36 times that of CeO2_sg225_CeriumOxide.ncmat, and a straight line through the neutron values against those of the file has a slope of 1.26(5) and an offset of -0.0008(9) Aa^2. Yashima et al. refined O on two sites, with 5% of the O atoms displaced along <111> from the fluorite site at 40 C."
+comment = "Synchrotron X-ray powder diffraction at 295 K (Artini et al. 2015, 0.0110(8) Aa^2) and neutron powder diffraction from 313 to 1770 K (Yashima et al. 2006). CeO2_sg225_CeriumOxide.ncmat is -45% from the first, the curves of the Materials Project -45%. At 313 K the neutron value is 1.36 times that of CeO2_sg225_CeriumOxide.ncmat, and a straight line through the neutron values against those of the file has a slope of 1.26(5) and an offset of -0.0008(9) Aa^2. Yashima et al. refined O on two sites, with 5% of the O atoms displaced along <111> from the fluorite site at 40 C. Butt et al. 1993 recommend a mass weighted mean B of 0.49(4) Aa^2 at 293 K for CeO2 (from one study, Suryanarayana and Sadanandam 1976, with no values per element), 1.62 times that of CeO2_sg225_CeriumOxide.ncmat (0.302 Aa^2)."
 xmin = 5
 xmax = 1800
 

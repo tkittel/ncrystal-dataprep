@@ -137,6 +137,14 @@
   - Used only as quoted by Tsirelson et al. (p. 13): Lawrence (1973) X-ray
     0.0038(1)/0.0043(1), and the lattice dynamics of Gupta and Haridasan
     0.0038/0.0042. No entries in `open.json`.
+  - N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49 (1993) 171,
+    doi:10.1107/S0108767392006974: recommended B at 293K, Mg 0.37(1) and
+    O 0.33(1) Aa^2 (Table 1, row MgO, `input/butt1993_table1_mgo.csv`),
+    means weighted by 1/sigma^2 of ten studies from 1964 to 1988 (Baldwin
+    and Tompson, Beg, Burley, Chopelas and Nicol, Lawrence, Raccah and
+    Arnott, Sabine et al., Sanger, Sangster et al., Vidal-Valat et al.),
+    with and without correction for thermal diffuse scattering. Extra data
+    in the validation, not in the mean.
   - Hazen (1976), COD 9000490 to 9000501, 77 to 1315K: not used. At 77K
     (COD 9000500) Uiso of Mg is 0.00127 Aa^2, below the zero-point msd of
     every calculation (0.00214 or more), and another mount at 23C (COD
@@ -257,7 +265,18 @@ msd of the shell models are at 300K (293K for the rest, through
 NCrystal). Measured msd at room temperature: Mg 0.00386
 (Zuo), 0.00400 and 0.00420 (Tsirelson, X-ray and electron), 0.00395
 (Sasaki), mean 0.0040, O 0.00431, 0.00420, 0.00440, 0.00458, mean 0.0044
-Aa^2. Measured elastic constants (Table 4): C11 289.17, C12 87.96, C44
+Aa^2.
+
+Butt et al. 1993 recommend msd 0.00469(13) (Mg) and 0.00418(13) Aa^2 (O)
+at 293K from ten studies of 1964 to 1988, with Mg above O, the opposite of the four
+measurements above. Against it NCrystal 4.4.6 is +4.1% (Mg) and +16.4%
+(O), shell model D -18.8% and -1.5%, the Materials Project -15.9% and
+-4.9%, phonondb -12.8% and -2.4%. Their Mg value is 17% above the mean of
+the newer measurements. Its sources include studies without correction
+for thermal diffuse scattering and one lattice dynamics model (Sangster
+et al. 1970), and the newer studies agree with each other within 9%, so
+the recommendation does not change the choice. It is extra data in the
+validation. Measured elastic constants (Table 4): C11 289.17, C12 87.96, C44
 154.61 GPa. Sound velocities with 3.585 g/cm3: [100] L 8.981, T 6.567,
 [110] L 9.784, T[1-10] 5.297, [111] L 10.037, T 5.752 km/s.
 
@@ -337,7 +356,8 @@ file), with the Materials Project and phonondb files as extra data files:
 - entropy: NIST-JANAF Mg-008, 100 to 1500K.
 - msd of Mg and of O: Zuo et al. 1997 (B), Tsirelson et al. 1998 (X-ray
   and electron), Sasaki et al. 1979 (B), Boiocchi et al. 2001 and Merli
-  et al. 2002 extra (from COD). Missing: reliable values at other
+  et al. 2002 extra (from COD), and Butt et al. 1993 extra (recommended
+  value). Missing: reliable values at other
   temperatures (Hazen left out, reason in the comment).
 - vdos: no measured phonon spectrum of MgO was found.
 - dispersion: LO frequencies of Sangster et al. (Table 1) and the sound
@@ -392,6 +412,8 @@ is adopted, `produce.py` writes it to `results/`, and `changelog` and
   https://doi.org/10.1127/0935-1221/2001/0013/0871
 - M. Merli, A. Pavese, M. Ranzini, Phys. Chem. Miner. 29 (2002) 455,
   https://doi.org/10.1007/s00269-002-0253-7
+- N. M. Butt, J. Bashir, M. Nasir Khan, Acta Cryst. A49 (1993) 171,
+  https://doi.org/10.1107/S0108767392006974
 - T. H. K. Barron, W. T. Berg, J. A. Morrison, Proc. R. Soc. A 250 (1959)
   70, https://doi.org/10.1098/rspa.1959.0051
 - W. F. Giauque, R. C. Archibald, J. Am. Chem. Soc. 59 (1937) 561,

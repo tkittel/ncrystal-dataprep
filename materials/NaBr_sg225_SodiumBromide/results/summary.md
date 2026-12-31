@@ -5,7 +5,7 @@ isotropic. The VDOS curves were calculated from the rigid-shell model II of
 Reid et al. (1970), fitted to the phonon frequencies they measured at 295K
 (rms deviation 2.5%).
 
-Below 20K their heat capacity is 2 to 10% above that measured by Birch et
+Below 20K their heat capacity is 2 to 7% above that measured by Birch et
 al. (1979), at 100K their entropy +2.3% from NIST-JANAF, and at 297K their
 mean squared displacements are +11% (Na) and -5% (Br) from those of X-ray
 diffraction on a single crystal. phonondb mp-22916 (PBEsol) gives 11 to

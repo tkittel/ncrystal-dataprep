@@ -75,7 +75,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Mg"
 cfg = [""]
-comment = "Diffraction on single crystals at room temperature: electron diffraction with X-ray structure factors (Zuo et al.), X-ray and electron diffraction refined over high-order reflections (Tsirelson et al.), and X-ray diffraction without correction for thermal diffuse scattering (Sasaki et al.). Their mean is 0.0040 Aa^2. Two X-ray refinements in COD without temperature and uncertainties (Boiocchi et al. 0.0044, Merli et al. 0.0041 Aa^2) are given as extra data. MgO_sg225_Periclase.ncmat gives 0.0038 Aa^2 at 293K (-5%), the Materials Project 0.0039 (-2%) and phonondb 0.0041 (+2%). Hazen (1976) also gives values at 77K, but that of Mg (0.0013 Aa^2) is below the zero-point motion of all calculations (0.0021 Aa^2 or more), so the values of Hazen are not shown."
+comment = "Diffraction on single crystals at room temperature: electron diffraction with X-ray structure factors (Zuo et al.), X-ray and electron diffraction refined over high-order reflections (Tsirelson et al.), and X-ray diffraction without correction for thermal diffuse scattering (Sasaki et al.). Their mean is 0.0040 Aa^2. Two X-ray refinements in COD without temperature and uncertainties (Boiocchi et al. 0.0044, Merli et al. 0.0041 Aa^2) are given as extra data. MgO_sg225_Periclase.ncmat gives 0.0038 Aa^2 at 293K (-5%), the Materials Project 0.0039 (-2%) and phonondb 0.0041 (+2%). Hazen (1976) also gives values at 77K, but that of Mg (0.0013 Aa^2) is below the zero-point motion of all calculations (0.0021 Aa^2 or more), so the values of Hazen are not shown. Butt et al. (1993) recommend 0.00469(13) Aa^2, combined from ten studies of 1964 to 1988 (extra data), +17% from the mean above, and with Mg above O, unlike the studies above. MgO_sg225_Periclase.ncmat is -19% from it."
 xmin = 5
 xmax = 1000
 
@@ -107,11 +107,17 @@ element = "Mg"
 extra = true
 note = "temperature not given"
 
+[[plot.data]]
+literature = "butt1993_mgo_mg"
+element = "Mg"
+extra = true
+note = "recommended, ten studies"
+
 [[plot]]
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Diffraction on single crystals at room temperature, as for Mg. Their mean is 0.0044 Aa^2 (Boiocchi et al. 0.0046, Merli et al. 0.0037 Aa^2, extra data). MgO_sg225_Periclase.ncmat gives 0.0041 Aa^2 at 293K (-6%), the Materials Project 0.0040 (-9%) and phonondb 0.0041 (-7%)."
+comment = "Diffraction on single crystals at room temperature, as for Mg. Their mean is 0.0044 Aa^2 (Boiocchi et al. 0.0046, Merli et al. 0.0037 Aa^2, extra data). MgO_sg225_Periclase.ncmat gives 0.0041 Aa^2 at 293K (-6%), the Materials Project 0.0040 (-9%) and phonondb 0.0041 (-7%). Butt et al. (1993) recommend 0.00418(13) Aa^2 (extra data), -4% from the mean, MgO_sg225_Periclase.ncmat -2% from it."
 xmin = 5
 xmax = 1000
 
@@ -142,6 +148,12 @@ literature = "merli2002_mgo_o"
 element = "O"
 extra = true
 note = "temperature not given"
+
+[[plot.data]]
+literature = "butt1993_mgo_o"
+element = "O"
+extra = true
+note = "recommended, ten studies"
 
 [[plot]]
 kind = "vdos"

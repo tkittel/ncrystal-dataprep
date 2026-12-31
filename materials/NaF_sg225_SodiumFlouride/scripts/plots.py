@@ -24,14 +24,16 @@
 
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
 # curves (of the file of NCrystal 4.4.6, of phonondb, proposed, and of the
-# shell model of Buyers 1967), msd against the B of Howard and Jones 1977
-# and the Uiso of a CIF file, heat capacity and entropy against NIST-JANAF,
-# and total cross sections of the file of NCrystal 4.4.6, the file of
-# results/ and the proposed file. Also phonon frequencies against the
-# measured ones, and the files for ncrystal-datalib, for the proposed file
-# (VDOS of phonondb) as the data file: validation plots, the data of
-# NIST-JANAF, Buyers 1967 and Howard and Jones 1977, the branches of the
-# shell model and of phonondb, and the shell model data file.
+# shell model of Buyers 1967), msd against the B of Howard and Jones 1977,
+# those recommended by Butt et al. 1993 and the Uiso of a CIF file, heat
+# capacity below 25 K against Birch et al. 1979, heat capacity and entropy
+# against NIST-JANAF, and total cross sections of the file of NCrystal
+# 4.4.6, the file of results/ and the proposed file. Also phonon
+# frequencies against the measured ones, and the files for ncrystal-datalib,
+# for the proposed file (VDOS of phonondb) as the data file: validation
+# plots, the data of NIST-JANAF, Birch et al. 1979, Buyers 1967, Howard and
+# Jones 1977 and Butt et al. 1993, the branches of the shell model and of
+# phonondb, and the shell model data file.
 
 import csv
 import functools
@@ -98,6 +100,107 @@ def howard():
             r['scattering_factors'] == 'Bbar' else 1 ) ) for e, ( v, u )
                                          in bb.items() }
     return out
+
+def table( name ):
+    # Rows (dicts) of a CSV file of input/ (comments left out).
+    f = matutils.subdir( 'input' ) / name
+    with f.open() as fh:
+        return list( csv.DictReader( line for line in fh
+                                     if not line.startswith( '#' ) ) )
+
+def butt():
+    # {element: (B, esd)} in Aa^2 recommended at 293K by Butt et al. 1993
+    # (Table 1, row NaF, from four sources, Howard and Jones 1977 one of
+    # them).
+    r = { x['quantity'] : ( float( x['value'] ), float( x['esd'] ) )
+          for x in table( 'butt1993_table1_naf.csv' ) }
+    return { 'Na' : r['B+ (Na)'], 'F' : r['B- (F)'] }
+
+# Birch et al. 1979: limiting Debye temperatures at 0 K (K) from Cp and
+# from the elastic constants at 4 K of Lewis et al. (1967), Table 2, and the
+# coefficient b of the linear thermal expansion alpha = b T^3 of White and
+# Collins (1973, K^-4), with the molar volume (cm3/mol NaF) and adiabatic
+# bulk modulus (GPa) at 4 K of Table 2 (p. 465).
+BIRCH_THETA = ( 488.0, 2.0 )
+BIRCH_THETA_EL = ( 491.5, 2.4 )
+BIRCH_B, BIRCH_V, BIRCH_BS = 1.34e-11, 14.7, 51.43
+# Ranges (K) of the mean Cv/Cp - 1 against Birch et al. (lo <= T < hi, the
+# last row of the table, 20.05 K, included).
+lowtemp_ranges = ( ( 2, 5 ), ( 5, 10 ), ( 10, 20.05 ) )
+
+def birch():
+    # T (K) and Cp (J/(K mol atoms)) of Table 1(a) of Birch et al. 1979.
+    r = table( 'birch1979_table1a.csv' )
+    return ( np.array( [ float( x['T_K'] ) for x in r ] ),
+             np.array( [ 1e-3 * float( x['Cp_mJ_per_K_mol'] ) / 2
+                         for x in r ] ) )
+
+def birch_cp_minus_cv( T ):
+    # Cp - Cv = T V (3 alpha)^2 Bs (J/(K mol atoms)) with alpha = b T^3.
+    return ( T * 1e-6 * BIRCH_V * ( 3 * BIRCH_B * T**3 )**2 * 1e9 * BIRCH_BS
+             / 2 )
+
+def lowtemp_numbers():
+    # Against Birch et al., per data file of vdos_files(): Cv/Cp-1 at the
+    # rows, its mean over each of lowtemp_ranges, and the Debye temperature
+    # at 0 K (as NCrystal extends the curves, E^2 below their grid, from
+    # Cv/T^3 at 1 K).
+    T, cp = birch()
+    masks = compare.in_ranges( T, lowtemp_ranges )
+    out = {}
+    for lbl, f in vdos_files():
+        d = compare.cv_file( f, T ) / cp - 1
+        out[lbl] = { 'rows' : d,
+                     'ranges' : [ float( d[k].mean() ) for k in masks ],
+                     'theta0' : float( compare.debye_from_t3(
+                         compare.cv_file( f, [ 1.0 ] )[0] ) ) }
+    return out
+
+def plot_lowtemp( plt ):
+    # Apparent Debye temperatures of the candidates and Cv/Cp-1 against the
+    # Cp of Birch et al. from 1 to 25 K (band: their scatter of 1.5%).
+    T, cp = birch()
+    Tc = np.linspace( 1, 25, 97 )
+    vf = vdos_files()
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ), sharex = True,
+                             layout = 'constrained' )
+    for ( lbl, f ), st in zip( vf, compare.styles( [ lb for lb, _ in vf ] ),
+                               strict = True ):
+        axs[0].plot( Tc, compare.debye_from_cv( Tc, compare.cv_file( f, Tc ) ),
+                     label = lbl, **st )
+        axs[1].plot( T, 100 * ( compare.cv_file( f, T ) / cp - 1 ),
+                     **{ **st, 'marker' : 'o', 'ms' : 2 } )
+    axs[0].plot( T, compare.debye_from_cv( T, cp ), 'ko', ms = 3, mfc = 'none',
+                 label = compare.measured( 'Birch et al. 1979 (Cp, single'
+                                           ' crystal)' ) )
+    axs[0].errorbar( [ 0.3 ], [ BIRCH_THETA[0] ], [ BIRCH_THETA[1] ],
+                     fmt = 'k*', ms = 7, label = compare.measured(
+                         'Birch et al. 1979, limit at 0K' ) )
+    axs[0].errorbar( [ 0.6 ], [ BIRCH_THETA_EL[0] ], [ BIRCH_THETA_EL[1] ],
+                     fmt = 'kD', ms = 4, mfc = 'none', label =
+                     compare.measured( 'elastic constants at 4K (Lewis et al.'
+                                       ' 1967, in Birch et al.)' ) )
+    axs[0].set_ylabel( 'Apparent Debye temperature [K]' )
+    axs[0].legend( frameon = False, fontsize = 7 )
+    axs[1].fill_between( [ 0, 25 ], [ -1.5, -1.5 ], [ 1.5, 1.5 ],
+                         color = '0.85', label = 'scatter of Birch et al.'
+                         ' (1.5%)' )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[1].set_ylabel( 'Cv / Cp(Birch et al.) - 1 [%]' )
+    axs[1].set_xlabel( 'Temperature [K]' )
+    axs[1].set_xlim( 0, 25 )
+    axs[1].legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'lowtemp.svg' )
+    print( 'Birch et al.: Debye temperatures of the rows from '
+           f'{compare.debye_from_cv( T, cp ).min():.0f} to '
+           f'{compare.debye_from_cv( T, cp ).max():.0f} K, (Cp-Cv)/Cp at'
+           f' 20.05 K {birch_cp_minus_cv( T[-1] ) / cp[-1]:.1e}' )
+    for lbl, d in lowtemp_numbers().items():
+        print( f'{lbl}: theta0 {d["theta0"]:.1f} K, mean Cv/Cp-1 ' + ', '.join(
+            f'{lo:g}-{hi:g}K {100 * x:+.1f}%' for ( lo, hi ), x in zip(
+                lowtemp_ranges, d['ranges'], strict = True ) )
+               + f', rows {100 * d["rows"].min():+.1f} to'
+               f' {100 * d["rows"].max():+.1f}%' )
 
 # Phonon frequencies (THz) of NaF at room temperature measured by W. J. L.
 # Buyers, Phys. Rev. 153 (1967) 923: text (p. 925, keys of shellmodel.py,
@@ -192,6 +295,12 @@ def plot_msd( plt ):
                      ms = 3, color = 'k', label = compare.measured(
                          'Howard and Jones 1977 (X-ray, mean B/(8 pi^2),'
                          ' 95% limits)' ) if last else None )
+        bt, et = butt()[el]
+        ax.errorbar( [ 293 ], [ bt * B2MSD ], et * B2MSD, fmt = 'd',
+                     ms = 4, color = 'k', mfc = 'none', label =
+                     compare.measured( 'Butt et al. 1993, recommended at'
+                                       ' 293K (4 sources)' )
+                     if last else None )
         ax.set_title( el, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, 600 )
@@ -200,6 +309,12 @@ def plot_msd( plt ):
     fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
                 fontsize = 6 )
     plots.save( fig, 'msd.svg' )
+    for lbl, f in vf:
+        m = msd_at( f, 293 )
+        dev = { e : 100 * ( m[e] / ( butt()[e][0] * B2MSD ) - 1 )
+                for e in elements }
+        print( f'{lbl}: msd at 293K against Butt et al. ' + ', '.join(
+            f'{e} {m[e]:.5f} ({dev[e]:+.1f}%)' for e in elements ) )
 
 def plot_thermo():
     T, cp, S = compare.janaf( janaf_table, tmin = 50 )
@@ -435,7 +550,13 @@ def validation( b ):
            for k in b }
     e_old = compare.full_vdos( files()[1][1], 'Na' )[0]
     smaller = pct( cell_phonondb() / a - 1 )
-    hj = howard()
+    hj, bt = howard(), butt()
+    lt = dict( zip( ( 'o', 'p', 's' ), lowtemp_numbers().values(),
+                    strict = True ) )
+    def ltr( k ):
+        return signed( lt[k]['ranges'] )
+    rng = ', '.join( f'{lo:g} to {hi:g}' for lo, hi in lowtemp_ranges[:-1] )
+    rng += f' and {lowtemp_ranges[-1][0]:g} to 20 K'
     rel1 = lambda x, y: f'{100 * ( x / y - 1 ):+.1f}%' # noqa: E731
     def hdev( k, el ):
         bb, _ = hj['Bbar'][el]
@@ -469,7 +590,14 @@ def validation( b ):
             f' {OCLIMAX[0].upper()}{OCLIMAX[1:]}, which ends at'
             f' {1e3 * e_old[-1]:.1f} meV without'
             f' the LO branch, gives {msd["o"][el]:.5f} Aa^2'
-            f' ({hdev( "o", el )}): {ins}.' )
+            f' ({hdev( "o", el )}): {ins}. Butt et al. 1993 recommend'
+            f' B = {bt[el][0]:.2f}({100 * bt[el][1]:.0f}) Aa^2 at 293 K for'
+            ' both elements, combined from four diffraction studies (this one'
+            ' among them, with and without correction for thermal diffuse'
+            f' scattering), or {bt[el][0] * B2MSD:.5f} Aa^2: {fn}'
+            f' {rel1( msd["p"][el], bt[el][0] * B2MSD )}, the shell model'
+            f' {rel1( msd["s"][el], bt[el][0] * B2MSD )}, the OCLIMAX curves'
+            f' {rel1( msd["o"][el], bt[el][0] * B2MSD )}.' )
     reason_sm = (
         'VDOS of the shell model VI of Buyers 1967 (Table III of the'
         ' publication), fitted to his phonon dispersion of NaF measured by'
@@ -482,14 +610,20 @@ def validation( b ):
         ' NIST-JANAF implies'
         ' phonon energies which differ from its own by'
         f' {signed( ssm[k] for k in ks[:2] )} at 100 and 298.15 K ({fn}:'
-        f' {signed( spd[k] for k in ks[:2] )}). But its mean squared'
+        f' {signed( spd[k] for k in ks[:2] )}). Against the heat capacity'
+        ' measured by Birch et al. 1979 its Cv is on average'
+        f' {ltr( "s" )} off from {rng} ({fn}: {ltr( "p" )}), and its Debye'
+        f' temperature at 0 K is {lt["s"]["theta0"]:.0f} K ({fn}:'
+        f' {lt["p"]["theta0"]:.0f} K, measured {BIRCH_THETA[0]:.0f}'
+        f'({BIRCH_THETA[1]:.0f}) K). But its mean squared'
         f' displacements at 293 K are {hdev( "s", "Na" )} (Na) and'
         f' {hdev( "s", "F" )} (F) from the X-ray value of Howard and Jones'
         f' 1977, outside its 95% limits ({fn}: {hdev( "p", "Na" )} and'
         f' {hdev( "p", "F" )}).' )
     temps = ( 100, 200, 298.15 )
     cp_comment = (
-        'NIST-JANAF table F-033 (an evaluation of calorimetry). The harmonic'
+        'Birch et al. 1979 below 20 K (see the plot below 25 K), and'
+        ' NIST-JANAF table F-033 (an evaluation of calorimetry). The harmonic'
         f' Cv of {fn} is {signed( cpd[at[t]] for t in temps )} from Cp at'
         ' 100, 200 and 298.15 K, that of the shell model of Buyers 1967'
         f' {signed( csm[at[t]] for t in temps )} and that of {OCLIMAX}'
@@ -536,6 +670,18 @@ def validation( b ):
         'Branches at steps of 0.01 in xi, followed through crossings by'
         ' eigenvector overlap: the largest second difference along a branch'
         f' is {msd2:.2f} THz, and the curves were checked by eye.' )
+    lt_comment = (
+        'Heat capacity of a single crystal of NaF from 2.3 to 20 K measured'
+        ' by Birch et al. 1979 (scatter below 1.5%, limiting Debye'
+        f' temperature {BIRCH_THETA[0]:.0f}({BIRCH_THETA[1]:.0f}) K, and'
+        f' {BIRCH_THETA_EL[0]}({BIRCH_THETA_EL[1]}) K from the elastic'
+        ' constants at 4 K). Cp - Cv is below 1e-5 of Cp there. On average'
+        f' from {rng} the harmonic Cv of {fn} is {ltr( "p" )} from Cp, with'
+        f' a Debye temperature at 0 K of {lt["p"]["theta0"]:.0f} K: its'
+        ' acoustic modes are too soft. The shell model of Buyers 1967 gives'
+        f' {ltr( "s" )} ({lt["s"]["theta0"]:.0f} K) and {OCLIMAX}, whose grid'
+        ' starts at 13.5 meV (NCrystal extends it as E^2 below),'
+        f' {ltr( "o" )} ({lt["o"]["theta0"]:.0f} K).' )
     plots_msd = ''.join( f'''\
 [[plot]]
 kind = "msd"
@@ -547,6 +693,10 @@ xmax = 1200
 
 [[plot.data]]
 literature = "howard1977_naf"
+element = "{el}"
+
+[[plot.data]]
+literature = "butt1993_naf_{el.lower()}"
 element = "{el}"
 
 ''' for el in elements )
@@ -562,11 +712,29 @@ extra = true
 
 [[plot]]
 kind = "heat_capacity"
+title = "heat capacity below 25 K"
+cfg = [""]
+comment = {q( lt_comment )}
+xmin = 1
+xmax = 25
+
+[[plot.data]]
+literature = "birch1979_naf"
+divide_by = 2
+gamma = [0, 0]
+
+[[plot]]
+kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
 comment = {q( cp_comment )}
-xmin = 5
+xmin = 1
 xmax = 300
+
+[[plot.data]]
+literature = "birch1979_naf"
+divide_by = 2
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "janaf_f033_naf"
@@ -708,6 +876,36 @@ def datalib():
         ' is not determined, so the value stands for both elements.',
         'debye_waller_b', [ { 'temperatures_K' : [ 293.0 ], 'b_AA2' : [ bb ],
                               'b_err_AA2' : [ round( eb, 5 ) ] } ] )
+    bt = butt()
+    for el in elements:
+        compare.export_literature(
+            f'butt1993_naf_{el.lower()}', ref(
+                [ 'N.M.Butt', 'J.Bashir', 'M.Nasir Khan' ], 'Compilation of'
+                ' temperature factors of cubic compounds', 'Acta'
+                ' Crystallographica A49 (1993) 171-174', 1993,
+                '10.1107/S0108767392006974' ),
+            f'Recommended temperature factor B of {el} in NaF at room'
+            ' temperature (293 K), Table 1 of the publication, combined from'
+            ' the X-ray diffraction studies of Meisalo and Merisalo 1966,'
+            ' Pathak and Trivedi 1974, Sharma 1974 and Howard and Jones 1977,'
+            ' with and without correction for thermal diffuse scattering.',
+            'debye_waller_b',
+            [ { 'temperatures_K' : [ 293.0 ], 'b_AA2' : [ bt[el][0] ],
+                'b_err_AA2' : [ bt[el][1] ] } ] )
+    T, cp = birch()
+    compare.export_literature(
+        'birch1979_naf', ref(
+            [ 'J.A.Birch', 'J.G.Collins', 'G.K.White' ], 'Heat capacities and'
+            ' Grueneisen parameters for NaF and NaBr below 25 K', 'Australian'
+            ' Journal of Physics 32 (1979) 463-467', 1979,
+            '10.1071/PH790463' ),
+        'Heat capacity Cp of a single crystal of NaF (40.78 g, from Harshaw)'
+        ' from 2.3 to 20 K, per mol of NaF, Table 1(a) of the publication'
+        ' (all measured points, in printed order), converted from mJ/(K'
+        ' mol). The scatter of the points is less than 1.5% (text of the'
+        ' publication).', 'heat_capacity',
+        [ { 'temperatures_K' : T.tolist(),
+            'cp_J_per_K_mol' : [ float( f'{2 * x:.5g}' ) for x in cp ] } ] )
     uuid = phonondb_url.rsplit( '/', 1 )[1]
     compare.export_literature(
         'togo_phonondb_mp682_naf', ref(
@@ -728,6 +926,7 @@ def main():
     plot_structures( plt )
     plot_vdos( plt )
     plot_msd( plt )
+    plot_lowtemp( plt )
     plot_thermo()
     frequencies()
     plot_xs( plt )

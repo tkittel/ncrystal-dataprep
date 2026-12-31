@@ -1,0 +1,8 @@
+# J. K. Fink, ANL-CEN-RSD-82-3 (1982), "Thermodynamic properties of solid
+# uranium dioxide" in SI units, p. 1 of the tables, row 298 K:
+# Cp and Cv (J/(K mol UO2)), density (kg/m3), volume expansion coefficient
+# alphaP (1/K) and isothermal compressibility betaT (1/Pa), as printed (D
+# exponents written as e). Calculated from the recommended equations of
+# Fink et al. (an evaluation of measurements), no new measurements.
+T_K,Cp_J_per_K_mol,Cv_J_per_K_mol,density_kg_per_m3,alphaP_per_K,betaT_per_Pa
+298,6.3597e+01,6.2899e+01,1.0970e+04,2.1711e-05,4.9532e-12

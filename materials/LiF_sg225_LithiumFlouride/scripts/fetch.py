@@ -24,9 +24,58 @@
 
 # Fetches the input files: the data file as it was, CIF files of the
 # structures compared, the phonons of phonondb, the heat capacity from the
-# NIST-JANAF tables, and total cross sections from EXFOR.
+# NIST-JANAF tables, total cross sections from EXFOR, and the tables of
+# publications used (transcribed).
 
 from ncdataprep import fetch
+
+# Tables of publications, transcribed (all rows needed, digits as printed):
+# file name: (DOI, publication, text).
+TABLES = {
+    'howard1974_text.csv' : ( '10.1107/S0567739474000623', (
+        'C. J. Howard and R. G. Khadake, Acta Cryst. A30 (1974) 296' ), '''\
+# C. J. Howard and R. G. Khadake, Acta Cryst. A30 (1974) 296,
+# https://doi.org/10.1107/S0567739474000623, values in the text (p. 296, right
+# column, also in the abstract): isotropic thermal parameters B (Aa^2) of
+# LiF from X-ray diffraction (Mo Ka, 285 reflections up to theta = 40 deg)
+# on a sphere of radius 0.14 mm cut from a single crystal, very nearly free
+# of extinction. Temperature not stated: taken as room temperature (293 K).
+# No absorption or thermal diffuse scattering corrections (the latter
+# lowers B). The paper gives no formula for B: the usual B = 8 pi^2 <u^2>,
+# <u^2> the mean squared displacement along a direction. Fits with the
+# scattering factors of Li+ and F- of International Tables (1968), R 0.003,
+# preferred by the authors, and of Cromer and Waber (1965), R 0.012, "a
+# relatively poor fit". Esd in the last digits in brackets.
+# Columns: scattering factors, B_Li, B_F, R.
+scattering_factors,B_Li,B_F,R
+International Tables 1968,1.011(6),0.683(3),0.003
+Cromer and Waber 1965,0.90(1),0.67(1),0.012
+''' ),
+    'butt1993_table1_lif.csv' : ( '10.1107/S0108767392006974', (
+        'N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49 (1993)'
+        ' 171' ), '''\
+# Butt, Bashir and Khan, Acta Cryst. A49 (1993) 171, Table 1 (p. 172), row
+# LiF: recommended temperature factors B (Aa^2) at room temperature (293 K)
+# of the cation (Li), the anion (F), their mass weighted mean, and the Debye
+# temperature (K) from it, with esd in the last digits. Combined from all
+# diffraction data of the sources (with and without correction for thermal
+# diffuse scattering, p. 171), as means weighted by 1/sigma^2 (p. 174): [60]
+# Howard and Khadake 1974, [77] Martin and O'Connor 1978, [81] Merisalo and
+# Inkinen 1966, [135] Witte and Woelfel 1958, [137] Zachariasen 1968.
+quantity,value,esd
+B+ (Li),1.05,0.01
+B- (F),0.65,0.01
+B mean,0.76,0.01
+Theta_K,594,4
+''' ) }
+
+def tables( p ):
+    for fn, ( doi, origin, text ) in TABLES.items():
+        p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
+               terms = 'publication-values',
+               note = ( 'values transcribed from the text' if 'text' in fn
+                        else 'values transcribed from the table' )
+               ).write_text( text )
 
 def main():
     p = fetch.Provenance()
@@ -41,6 +90,7 @@ def main():
     fetch.exfor( p, [ '11139013', '11139015', '11139003', '11139014' ],
                  note = ( 'Havens and Rainwater 1946, LiF powder in Al, '
                           'from figures (by the EXFOR compiler)' ) )
+    tables( p )
     p.write()
 
 if __name__ == '__main__':

@@ -279,6 +279,21 @@ eps_inf,2.85,,
 eps_0,16.6,,
 """
 
+butt = """\
+# N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49 (1993) 171,
+# Table 1 (p. 172), row CeO2: recommended mass weighted mean temperature
+# factor Bbar (Aa^2) at room temperature (293 K), and the Debye temperature
+# (K) from it, with esd in the last digits. B+ and B- are not given
+# (dashes). Single source: [120] Suryanarayana and Sadanandam 1976 (Indian
+# J. Pure Appl. Phys.). Eq. 4 (p. 174) is printed for one atom of each
+# kind, (m+ B+ + m- B-)/(m+ + m-). The rows of CaF2, SrF2, BaF2 and UO2
+# follow (m+ B+ + 2 m- B-)/(m+ + 2 m-), the mean over the atoms of the
+# formula unit, taken here for CeO2.
+quantity,value,esd
+B mean,0.49,0.04
+Theta_K,354,15
+"""
+
 def tables( p ):
     for fn, text, origin, doi in (
             ( 'westrum1961_table1.csv', westrum1, 'E. F. Westrum Jr. and A. F.'
@@ -293,7 +308,10 @@ def tables( p ):
             ( 'clausen1987_table1.csv', clausen, 'K. Clausen, W. Hayes, J. E.'
               ' Macdonald, R. Osborn, P. G. Schnabel, M. T. Hutchings and A.'
               ' Magerl, J. Chem. Soc., Faraday Trans. 2 83 (1987) 1109',
-              '10.1039/f29878301109' ) ):
+              '10.1039/f29878301109' ),
+            ( 'butt1993_table1_ceo2.csv', butt, 'N. M. Butt, J. Bashir and'
+              ' M. Nasir Khan, Acta Cryst. A49 (1993) 171',
+              '10.1107/S0108767392006974' ) ):
         p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
                terms = 'publication-values',
                note = 'values transcribed from the table' ).write_text( text )

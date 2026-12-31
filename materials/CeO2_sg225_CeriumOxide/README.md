@@ -110,7 +110,12 @@ Triage (`triage.json`) and this review:
   Yashima, S. Kobayashi and T. Yasui, Solid State Ionics 177 (2006) 211,
   doi 10.1016/j.ssi.2005.10.033 (neutron powder, HERMES, 40 to 1497 C,
   Table 1: B(Ce) 0.72(6), B(O) 0.68(8) Aa^2 at 40 C, O split over 8c and
-  32f with one B).
+  32f with one B). N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst.
+  A49 (1993) 171, doi 10.1107/S0108767392006974 (Table 1, row CeO2:
+  recommended mass weighted mean B 0.49(4) Aa^2 at 293K, no values per
+  element, from the single study of Suryanarayana and Sadanandam 1976,
+  Indian J. Pure Appl. Phys., not read), in
+  `input/butt1993_table1_ceo2.csv`.
 - Phonons measured: K. Clausen et al., J. Chem. Soc., Faraday Trans. 2 83
   (1987) 1109, doi 10.1039/f29878301109 (inelastic neutron scattering on
   a single crystal at 293K, branches in a figure only, Table 1: shell
@@ -260,6 +265,18 @@ phonons: a VDOS that doubled the Ce msd would need acoustic phonons
 about 30% softer, while Cv from 20 to 50K, which these modes dominate,
 agrees within 2%. No diffraction study better suited (single crystal,
 with extinction and thermal diffuse scattering corrections) was found.
+
+Butt et al. 1993 recommend only a mass weighted mean, Bbar = 8 pi^2
+(m(Ce) msd(Ce) + 2 m(O) msd(O)) / (m(Ce) + 2 m(O)) = 0.49(4) Aa^2 at
+293K, from a single study (Suryanarayana and Sadanandam 1976). Their
+Eq. 4 is printed for one atom of each kind, but their rows of CaF2, SrF2,
+BaF2 and UO2 follow this form over the formula unit, used here. The
+candidates give 0.327 (NCrystal 4.4.6), 0.302 (proposed) and 0.305 Aa^2
+(Materials Project): the recommended value is 1.50, 1.62 and 1.61 times
+theirs, between the ratios of Artini et al. and Yashima et al. (the
+same mean of Artini et al. is 0.56 Aa^2). A third diffraction value far
+above all candidates, so it changes nothing of the above. It can not be
+shown in the plots per element.
 
 Total cross sections of the file of NCrystal 4.4.6 and the proposed file
 at 293.15 and 20K:

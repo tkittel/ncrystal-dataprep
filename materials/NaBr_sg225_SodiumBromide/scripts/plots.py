@@ -224,12 +224,15 @@ def plot_heatcapacity():
         axs[1].plot( T, 100 * r, **{ **st, 'marker' : 'o', 'ms' : 2 } )
         print( f'{lbl}: Cv/Cp(Birch et al.)-1 ' + ', '.join(
             f'{t:g}K {x:+.1%}' for t, x in zip( T, r, strict = True )
-            if t in ( 2.666, 3.997, 7.423, 10.121, 15.167, 18.06, 19.39 ) )
+            if t in ( 2.666, 3.997, 7.423, 10.121, 15.167, 18.06, 19.26 ) )
               + '; Debye temperature at 1K '
               f'{theta( 1.0, 2 * compare.cv_file( f, [ 1.0 ] )[0] ):.1f}K' )
     axs[0].plot( T, theta( T, cp ), 'ko', ms = 3, mfc = 'none',
                  label = compare.measured( 'Birch et al. 1979 (Cp, single '
                                            'crystal)' ) )
+    Tx, cpx = produce.birch( left_out = True )
+    axs[0].plot( Tx, theta( Tx, cpx ), 'kx', ms = 4,
+                 label = 'Birch et al. 1979, two points left out' )
     axs[0].plot( [ 0 ], [ 224.6 ], 'k*', ms = 7, label = compare.measured(
         'Birch et al. 1979, limit at 0K' ) )
     axs[0].set_ylabel( 'Apparent Debye temperature [K]' )
@@ -464,10 +467,13 @@ def export_birch():
     T, cp = produce.birch()
     compare.export_literature(
         'birch1979_nabr', BIRCH, 'Heat capacity Cp of a single crystal of'
-        ' NaBr (45.79 g, pulse calorimetry) from 2.7 to 19.4 K, per mol of'
-        ' NaBr, Table 1(b) of the publication (all measured points, in'
+        ' NaBr (45.79 g, pulse calorimetry) from 2.7 to 19.3 K, per mol of'
+        ' NaBr, Table 1(b) of the publication (the measured points in'
         ' printed order), converted from mJ/(K mol). The scatter of the'
-        ' points is less than 1.5% (text of the publication).',
+        ' points is less than 1.5% (text of the publication). Left out:'
+        ' the points at 16.138 and 19.390 K, 2.6% and 3.1% below a smooth'
+        ' fit of their neighbours (Cp printed 2360.6 and 3856.5 mJ/(K mol),'
+        ' below the values at 16.129 and 19.260 K).',
         'heat_capacity', [ { 'temperatures_K' : T.tolist(),
                              'cp_J_per_K_mol' : [ float( f'{x:.5g}' )
                                                   for x in cp ] } ] )
@@ -755,7 +761,7 @@ the measured one. It gives the measured phonon frequencies with an rms \
 deviation of {100 * rms['pdb']:.1f}% (transverse acoustic modes \
 {pct( n['branch']['pdb']['TA'], 1 )} on average; {fn}: \
 {100 * rms['reid']:.1f}%). Its heat capacity is {rng( 'pdb' )} from that \
-measured from 2.7 to 19.4 K ({fn}: {rng( 'reid' )}), its entropy \
+measured from 2.7 to 19.3 K ({fn}: {rng( 'reid' )}), its entropy \
 {pct( jn['pdb'][100][1], 1 )} and {pct( jn['pdb'][298.15][1], 1 )} from \
 NIST-JANAF at 100 and 298.15 K ({fn}: {pct( jn['reid'][100][1], 1 )} and \
 {pct( jn['reid'][298.15][1], 1 )}), and its mean squared displacements at \
@@ -773,7 +779,7 @@ waves set by C44 are {pct( min( sv['mp'][1], sv['mp'][4] ) )} from those \
 of the elastic constants measured by ultrasound, it gives the measured \
 phonon frequencies with an rms deviation of {100 * rms['mp']:.0f}% \
 (transverse acoustic modes {pct( n['branch']['mp']['TA'], 1 )} on average), \
-its heat capacity is {rng( 'mp' )} from that measured from 2.7 to 19.4 K, \
+its heat capacity is {rng( 'mp' )} from that measured from 2.7 to 19.3 K, \
 its entropy {pct( jn['mp'][100][1], 1 )} from NIST-JANAF at 100 K, and its \
 mean squared displacements at 297 K are {dm( 'mp', 'Na' )} (Na) and \
 {dm( 'mp', 'Br' )} (Br) from those of X-ray diffraction on a single \

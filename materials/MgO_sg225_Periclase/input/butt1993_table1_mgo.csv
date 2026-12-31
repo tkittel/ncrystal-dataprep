@@ -1,0 +1,16 @@
+# N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49 (1993) 171, Table
+# 1 (p. 172), row MgO: recommended temperature factors B (Aa^2) at room
+# temperature (293 K) of the cation (Mg), the anion (O), their mass weighted
+# mean, and the Debye temperature (K) from it, with esd in the last digits.
+# Combined from all diffraction data of the sources (with and without
+# correction for thermal diffuse scattering, p. 171), as means weighted by
+# 1/sigma^2 (p. 174): [9] Baldwin and Tompson 1964, [13] Beg 1976, [25]
+# Burley 1965, [32] Chopelas and Nicol 1982, [70] Lawrence 1973, [100]
+# Raccah and Arnott 1967, [104] Sabine, Von Dreele and Jorgensen 1988, [106]
+# Sanger 1969, [107] Sangster, Peckham and Saunderson 1970, [129]
+# Vidal-Valat, Vidal and Kurki-Suonio 1978.
+quantity,value,esd
+B+ (Mg),0.37,0.01
+B- (O),0.33,0.01
+B mean,0.35,0.01
+Theta_K,697,10
