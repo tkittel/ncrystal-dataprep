@@ -1,0 +1,35 @@
+# R. A. Reese, S. K. Sinha, D. T. Peterson, 'Phonon spectrum of thorium',
+# Phys. Rev. B 8, 1332 (1973)
+# Table III: Interatomic force constants for thorium at room temperature
+# (units in 10^4 dyn/cm). Footnote a: notation as in Ref. 6 (Squires).
+# Printed p. 1336, PDF p. 5.
+# Fit: 7th-neighbour model; 5th and 7th neighbour forces restricted to
+# axially symmetric.
+# Sample: Th single crystal c. 1 cm diam x 2.0 cm, strain-annealed; typical
+# impurities O 80, C 55, N 30 ppm. Room temperature (Fig. 1 says 296 K).
+# Triple-axis, constant Q.
+parameter,subscript,neighbour (lmn),value (10^4 dyn/cm),error (10^4 dyn/cm),unsure
+alpha,1,110,1.181,0.025,0
+alpha,3,110,-0.218,0.049,0
+beta,3,110,1.176,0.037,0
+alpha,1,200,-0.090,0.044,0
+alpha,3,200,-0.093,0.025,0
+alpha,1,211,-0.035,0.028,0
+alpha,2,211,0.015,0.015,0
+beta,1,211,0.060,0.017,0
+beta,2,211,-0.072,0.011,0
+alpha,1,220,-0.013,0.013,0
+alpha,3,220,0.096,0.022,0
+beta,3,220,0.054,0.039,0
+alpha,1,310,-0.041,0.025,0
+alpha,2,310,-0.008,0.010,0
+alpha,3,310,-0.003,0.014,0
+beta,3,310,-0.013,0.012,0
+alpha,1,222,-0.034,0.011,0
+beta,1,222,-0.061,0.018,0
+alpha,1,321,0.013,0.012,0
+alpha,2,321,0.043,0.012,0
+alpha,3,321,-0.021,0.006,0
+beta,1,321,0.009,0.002,0
+beta,2,321,0.013,0.002,0
+beta,3,321,0.026,0.005,0

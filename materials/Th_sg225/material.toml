@@ -4,5 +4,8 @@ quick = [ "produce.py", "plots.py" ]
 patchid = 64
 changelog = """Th_sg225.ncmat: header updated (title with Th and fcc, phase \
 range 0 to 1633K, Materials Project entry mp-37, dead tool name dropped, \
-note that the VDOS is too soft below room temperature, with numbers). Data \
-unchanged."""
+note that the VDOS is too soft below room temperature, with numbers \
+against the calorimetry less the electronic part, and the msd of the force \
+constants of Reese et al. 1973). Data unchanged. Proposed for the \
+maintainer: the VDOS of the force constants of Reese et al. 1973, fitted \
+to the phonons measured at room temperature."""

@@ -24,18 +24,22 @@
 
 # Plots for the README: Bragg cross sections of the structures compared,
 # heat capacity and entropy against the measurements of Skochdopole 1954
-# (with the phonon energies the entropy implies), msd against models of the
-# phonon density of states from the measured dispersion, and total cross
-# sections against EXFOR. Also the files for ncrystal-datalib: validation
-# plots and data from publications.
+# (with the phonon energies the entropy implies), the phonon dispersion
+# measured by Reese et al. 1973 against their force constant model, msd
+# against models of the phonon density of states from the measured
+# dispersion, and total cross sections against EXFOR. Also the files for
+# ncrystal-datalib (for the proposed file output/Th_sg225.ncmat as the data
+# file): validation plots and data from publications.
 
+import csv
 import itertools
 
 import NCrystal as NC
 import numpy as np
+import produce
 from produce import fn
 
-from ncdataprep import compare, matutils, plots, review
+from ncdataprep import bvk, compare, matutils, plots, review
 
 el = 'Th'
 mass = 232.04
@@ -62,12 +66,75 @@ skoch_S = [ 0.410, 2.770, 6.135, 8.460, 10.215, 11.623, 12.760 ]
 sears = ( 3.51, 168, 4.205, 0.439 )
 peng_b = 0.7298
 
+# Electronic heat capacity coefficient of Th, 11.2e-4 cal/(K^2 mol), from the
+# low temperature measurements of Gordon et al. and of Smith and Wolcott, as
+# quoted by Reese et al. 1973 (p. 1335).
+gamma = 11.2e-4 * cal
+gamma_doi = '10.1103/PhysRevB.8.1332'
+
+# Ranges of the mean Cv/Cv(measured)-1 (K).
+cv_ranges = ( ( 20, 30 ), ( 30, 50 ), ( 50, 100 ), ( 100, 200 ),
+              ( 200, 300 ) )
+
+# Branches of Table I of Reese et al. 1973: direction (as named in
+# ncrystal-datalib, q = zeta times its vector in units of 2pi/a) and
+# polarisation. T1 of (0,z,z) is along [0,1,-1] and T2 along [1,0,0] (their
+# slopes are those of (C11-C12)/2 and C44). Along (0,z,1) the dynamical
+# matrix factorises: Pi' is polarised along x, Lambda is the lower of the
+# two modes polarised in the y-z plane (None).
+branches = {
+    '(0,0,z)L' : ( 'Gamma-X', ( 0, 0, 1 ), ( 0, 0, 1 ) ),
+    '(0,0,z)T' : ( 'Gamma-X', ( 0, 0, 1 ), ( 1, 0, 0 ) ),
+    '(0,z,z)L' : ( 'Gamma-K-X', ( 0, 1, 1 ), ( 0, 1, 1 ) ),
+    '(0,z,z)T1' : ( 'Gamma-K-X', ( 0, 1, 1 ), ( 0, 1, -1 ) ),
+    '(0,z,z)T2' : ( 'Gamma-K-X', ( 0, 1, 1 ), ( 1, 0, 0 ) ),
+    '(z,z,z)L' : ( 'Gamma-L', ( 1, 1, 1 ), ( 1, 1, 1 ) ),
+    '(z,z,z)T' : ( 'Gamma-L', ( 1, 1, 1 ), ( 1, -1, 0 ) ),
+    "(0,z,1)Pi'" : ( 'X-W-X', ( 0, 1, 0 ), ( 1, 0, 0 ) ),
+    '(0,z,1)Lambda' : ( 'X-W-X', ( 0, 1, 0 ), None ) }
+directions = { 'Gamma-X' : 1.0, 'Gamma-K-X' : 1.0, 'Gamma-L' : 0.5,
+               'X-W-X' : 1.0 }
+THZ = 4.135667696 # meV
+
 exfor_sets = ( ( '10956002', 'Little 1981' ), ( '10973002', 'Olsen 1982' ),
                ( '21964002', 'Kobayashi 1984' ),
                ( '21759002', 'Kobayashi 1982' ), ( '12247002', 'Havens 1951' ) )
 
 def stdlib():
     return matutils.subdir( 'results' ) / fn
+
+def proposed():
+    return matutils.subdir( 'output' ) / fn
+
+def files():
+    return [ ( compare.old( 'Korshunov 1985' ), stdlib() ),
+             ( compare.proposed( 'force constants of Reese et al. 1973' ),
+               proposed() ) ]
+
+def reese_table1():
+    # Rows of Table I of Reese et al. 1973: (branch, zeta, nu, error), THz.
+    f = matutils.subdir( 'input' ) / 'reese1973_tableI.csv'
+    return [ ( r['branch'], float( r['zeta'] ), float( r['nu (THz)'] ),
+               float( r['error (THz)'] ) )
+             for r in csv.DictReader( x for x in f.read_text().splitlines()
+                                      if not x.startswith( '#' ) ) ]
+
+def model_branch( b, zeta ):
+    # Frequencies (THz) of branch b of the model of Reese et al. at zeta.
+    _, v, p = branches[b]
+    q = np.outer( zeta, v ) + ( ( 0, 0, 1 ) if b.startswith( '(0,z,1)' )
+                                else ( 0, 0, 0 ) )
+    rs, phis = bvk.neighbours( produce.reese_shells() )
+    w = 1.0 - np.cos( np.pi * q @ rs.T )
+    D = np.einsum( 'qn,nij->qij', w, phis ) / ( produce.mass * bvk.AMU )
+    if p is None:
+        lam = np.linalg.eigvalsh( D[:, 1:, 1:] )[:, 0]
+    else:
+        e = np.array( p, dtype = float ) / np.linalg.norm( p )
+        lam = D @ e @ e
+        assert np.allclose( D @ e, np.outer( lam, e ),
+                            atol = 1e-9 * np.abs( D ).max() )
+    return np.sqrt( np.clip( lam, 0, None ) ) / ( 2 * np.pi * 1e12 )
 
 def sears_msd( T ):
     # Eqs. 14 and 15 of Sears and Shelley (above T=0.2 T_m), msd in Aa^2.
@@ -86,59 +153,113 @@ def plot_structures():
           ( 'mp-37 (DFT, a=5.0473)', cif( 'mp-37.cif' ), '--' ) ], 0, 'Th' )
 
 def thermo():
-    # Cv of the file against the measured Cv, entropy against the measured
-    # entropy (no electronic part removed: no coefficient from that work).
-    lbl = compare.old( 'Korshunov 1985' )
-    E, g = compare.full_vdos( stdlib() )
-    for t, c in zip( skoch_T, skoch_cv, strict = True ):
-        print( f'T={t:g}K: Cv/Cv(measured)-1 '
-               f'{compare.cv( E, g, t ) / ( cal * c ) - 1:+.3f}' )
-    d = compare.softening( E, g, skoch_ST, cal * np.asarray( skoch_S ) )
-    for t, x in zip( skoch_ST, d, strict = True ):
-        print( f'T={t:g}K: phonon energies from entropy {100 * x:+.1f}%' )
+    # Cv of the curves against the measured Cv less gamma T (rows and means
+    # per range), entropy against the measured entropy less gamma T (as
+    # phonon energies), and the Debye temperatures at 0K.
+    T = np.asarray( skoch_T, dtype = float )
+    cm = cal * np.asarray( skoch_cv ) - gamma * T
+    sm = cal * np.asarray( skoch_S )
+    masks = compare.in_ranges( T, cv_ranges )
+    out = {}
+    for lbl, f in files():
+        E, g = compare.full_vdos( f )
+        r = compare.cv_file( f, T ) / cm - 1
+        d = compare.softening( E, g, skoch_ST, sm, gamma )
+        print( f'{lbl}: theta0 {compare.theta0( E, g ):.1f}K' )
+        print( '  Cv/(Cv-gamma T)(measured)-1 ' + ', '.join(
+            f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, r, strict = True )
+            if t in ( 20, 30, 50, 100, 200, 298.16 ) ) )
+        print( '  mean per range ' + ', '.join(
+            f'{lo}-{hi}K {100 * r[k].mean():+.1f}%' for ( lo, hi ), k in
+            zip( cv_ranges, masks, strict = True ) ) )
+        print( '  phonon energies from entropy ' + ', '.join(
+            f'{t:g}K {100 * x:+.1f}%'
+            for t, x in zip( skoch_ST, d, strict = True ) ) )
+        out[lbl] = ( compare.theta0( E, g ), [ r[k].mean() for k in masks ],
+                     dict( zip( skoch_ST, d, strict = True ) ) )
     S = np.interp( skoch_T, skoch_ST, skoch_S )
-    compare.plot_thermo( [ ( lbl, stdlib() ) ], skoch_T,
-                         cal * np.asarray( skoch_cv ), cal * S,
-                         'Skochdopole 1954 (Cv)', 300 )
-    return dict( zip( skoch_ST, d, strict = True ) )
+    compare.plot_thermo( files(), skoch_T, cm, cal * S - gamma * T,
+                         'Skochdopole 1954 (Cv), less gamma T', 300 )
+    return out
 
-def scaled( s, t, cfg = '' ):
-    f = stdlib()
-    info = NC.createInfo( str( f ) )
-    di = info.dyninfos[0]
-    e0, e1 = di.vdosOrigEgrid()
-    c = NC.NCMATComposer( str( f ) )
-    c.set_dyninfo_vdos( el, ( s * e0, s * e1 ), di.vdosOrigDensity() )
-    return NC.directMultiCreate( c.create_ncmat(), f'temp={t}K{cfg}' )
-
-def effect( d ):
+def effect():
+    # Bragg cross sections and total cross sections at 293.15K of the
+    # proposed file against Th_sg225.ncmat.
     wl = np.array( [ 0.5, 0.8, 1.0, 2.0 ] )
     ref = review.load( stdlib(), ';comp=bragg' ).scatter.xsect( wl = wl )
-    tot = review.load( stdlib() )
+    m = review.load( proposed(), ';comp=bragg' )
     wlt = np.geomspace( 0.3, 10, 50 )
-    for t in ( 50, 100 ):
-        s = float( np.exp( d[t] ) )
-        m = scaled( s, 293.15, ';comp=bragg' )
-        dt = np.abs( compare.total_xs( scaled( s, 293.15 ), wlt )
-                     / compare.total_xs( tot, wlt ) - 1 ).max()
-        print( f'energies x{s:.4f} (entropy at {t:g}K): msd at 293.15K '
-               f'{m.info.atominfos[0].msd:.5f} Aa^2, Bragg at 0.5, 0.8, 1, '
-               '2Aa ' + ' '.join( f'{100 * ( x / y - 1 ):+.1f}%' for x, y in
-                                 zip( m.scatter.xsect( wl = wl ), ref,
-                                      strict = True ) )
-               + f', total at most {100 * dt:.2f}% different' )
+    dt = compare.total_xs( review.load( proposed() ), wlt ) / compare.total_xs(
+        review.load( stdlib() ), wlt ) - 1
+    print( f'proposed: msd at 293.15K {m.info.atominfos[0].msd:.5f} Aa^2,'
+           ' Bragg at 0.5, 0.8, 1, 2Aa ' + ' '.join(
+               f'{100 * ( x / y - 1 ):+.1f}%' for x, y in
+               zip( m.scatter.xsect( wl = wl ), ref, strict = True ) )
+           + f', total {100 * dt.min():+.2f} to {100 * dt.max():+.2f}%' )
+
+def plot_dispersion( plt ):
+    # The frequencies of Table I of Reese et al. 1973 against the branches of
+    # their model. Printed: mean and rms of measured/model-1 per branch, and
+    # the rms of (measured-model)/error. Returns the rms per branch and of
+    # all (key 'all').
+    rows = reese_table1()
+    fig, axs = plt.subplots( 1, 4, figsize = ( 7.6, 3.8 ), sharey = True,
+                             layout = 'constrained', width_ratios = [
+                                 directions[n] + 0.2 for n in directions ] )
+    ax_of = dict( zip( directions, axs, strict = True ) )
+    st = compare.style( compare.proposed( '' ) )
+    allr, rms = [], {}
+    for b, ( name, _, _ ) in branches.items():
+        z, nu, err = ( np.array( x ) for x in zip(
+            *[ ( r[1], r[2], r[3] ) for r in rows if r[0] == b ],
+            strict = True ) )
+        calc = model_branch( b, z )
+        r = nu / calc - 1
+        allr += list( r )
+        rms[b] = np.sqrt( ( r**2 ).mean() )
+        print( f'{b}: {len( z )} points, measured/model-1 mean'
+               f' {100 * r.mean():+.2f}%, rms'
+               f' {100 * np.sqrt( ( r**2 ).mean() ):.2f}%, rms of'
+               ' deviation/error'
+               f' {np.sqrt( ( ( ( nu - calc ) / err )**2 ).mean() ):.2f}' )
+        ax = ax_of[name]
+        x = np.linspace( 0, directions[name], 101 )
+        ax.plot( x, THZ * model_branch( b, x ), **{ **st, 'lw' : 1.2 },
+                 label = ( compare.proposed( 'model of Reese et al. 1973' )
+                           if b == '(0,0,z)L' else None ) )
+        ax.errorbar( z, THZ * nu, THZ * err, fmt = 'o', ms = 3, mfc = 'none',
+                     color = 'k', mew = 0.7, lw = 0.7, label = (
+                         compare.measured( 'Reese et al. 1973, room'
+                                           ' temperature' )
+                         if b == '(0,0,z)L' else None ) )
+    allr = np.array( allr )
+    print( f'all {len( allr )} points: mean {100 * allr.mean():+.2f}%, rms'
+           f' {100 * np.sqrt( ( allr**2 ).mean() ):.2f}%' )
+    for name, ax in ax_of.items():
+        ax.set_title( name, loc = 'left', fontsize = 9 )
+        ax.set_xlim( 0, directions[name] )
+        ax.set_xlabel( 'zeta' )
+    axs[0].set_ylabel( 'Phonon energy [meV]' )
+    axs[0].set_ylim( 0, 16 )
+    fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower '
+                'center', ncols = 2, frameon = False, fontsize = 7 )
+    plots.save( fig, 'dispersion.svg' )
+    rms['all'] = np.sqrt( ( allr**2 ).mean() )
+    return rms
 
 def plot_msd():
     b = 8 * np.pi**2
-    review.plot_msd( [ ( compare.old( 'Korshunov 1985' ), stdlib() ) ],
-                     [ el ], [],
+    review.plot_msd( files(), [ el ], [],
                      [ ( 'model of Sears and Shelley 1991', 293,
                          { el : float( sears_msd( 293 ) ) } ),
                        ( 'Peng et al. 1996', 293, { el : peng_b / b } ) ],
                      tmax = 400 )
-    print( f'msd at 293K: file {review.msd_at( stdlib(), 293 )[el]:.5f}, '
-           f'Sears and Shelley {sears_msd( 293 ):.5f}, Peng et al. '
-           f'{peng_b / b:.5f} Aa^2' )
+    print( f'msd at 293K: file {review.msd_at( stdlib(), 293 )[el]:.5f},'
+           f' proposed {review.msd_at( proposed(), 293 )[el]:.5f}, mesh sum'
+           ' of the model'
+           f' {bvk.msd( produce.reese_model(), produce.mass, 293 ):.5f},'
+           f' Sears and Shelley {sears_msd( 293 ):.5f}, Peng et al.'
+           f' {peng_b / b:.5f} Aa^2' )
 
 def plot_exfor( plt ):
     m = review.load( stdlib() )
@@ -173,9 +294,11 @@ def plot_exfor( plt ):
     axs[1].set_xlim( Em[0], Em[-1] )
     plots.save( fig, 'xs_exfor.svg' )
 
+# Validation plots for ncrystal-datalib, written for the proposed file
+# (output/Th_sg225.ncmat) as the data file of the material.
 validation = """
 # Validation of Th_sg225.ncmat against measured total cross sections, heat
-# capacities and entropies.
+# capacities, entropies and phonon dispersion.
 
 [[plot]]
 kind = "total_xs"
@@ -208,11 +331,12 @@ title = "heat capacity"
 cfg = [""]
 comment = "COMMENT_CP"
 xmin = 2
-xmax = 300
+xmax = 100
 
 [[plot.data]]
 literature = "skochdopole1954_th"
-gamma_reason = "GAMMA_REASON"
+gamma = [GAMMA, GAMMA]
+gamma_reference = "GAMMA_DOI"
 
 [[plot]]
 kind = "entropy"
@@ -224,7 +348,24 @@ xmax = 300
 
 [[plot.data]]
 literature = "skochdopole1954_th_entropy"
-gamma_reason = "GAMMA_REASON"
+gamma = [GAMMA, GAMMA]
+gamma_reference = "GAMMA_DOI"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L", "X-W-X"]
+comment = "COMMENT_DISP"
+
+[[plot.data]]
+literature = "reese1973_th"
+
+[[plot.data]]
+literature = "reese1973_th_model"
+line = true
+line_reason = "LINE_REASON"
+branch_reason = "BRANCH_REASON"
+vdos_of_cfg = ""
 """
 
 comments = {
@@ -233,38 +374,62 @@ comments = {
     0.01 to 1 eV (medians of the ratio 0.93 to 0.97) and 8 to 9% below at
     1 to 3 eV, where absorption is small. On request, Kobayashi 1982 is 0
     to 6% below from 0.01 to 1 eV and 4% at 1 to 3 eV, Havens 1951 4 to 6%
-    and 8%. The phonon
-    spectrum changes the curve by less than 0.2% there, so the offset
-    points to the element data of NCrystal (bound scattering cross section
-    13.36 b), not to this data file. The Bragg edges (the last one at
-    5.87 Aa, 2.4 meV) are below the energies measured.""",
+    and 8%. The phonon spectrum changes the curve by less than 0.2% there,
+    so the offset points to the element data of NCrystal (bound scattering
+    cross section 13.36 b), not to this data file. The Bragg edges (the
+    last one at 5.87 Aa, 2.4 meV) are below the energies measured.""",
     'COMMENT_CP' : """Measured on thorium metal by Skochdopole 1954
-    (smoothed values). The phonon spectrum of Th_sg225.ncmat, digitised
-    from a figure of Korshunov 1985, is too soft at low temperatures: its
-    harmonic heat capacity exceeds the measured one by 17.5% at 20 K, 6.7%
-    at 30 K and 3.1% at 50 K, before the electronic part is removed. Above
-    100 K, Cp exceeds the harmonic Cv by thermal expansion, anharmonicity
-    and the electronic part, so the heat capacity can not test the
-    spectrum there.""",
+    (smoothed Cp), less the electronic part gamma T (gamma 4.69
+    mJ/(K^2 mol), measured by Gordon et al. and by Smith and Wolcott, as
+    quoted by Reese et al. 1973). The phonon spectrum of Th_sg225.ncmat
+    comes from force constants fitted to phonons measured at room
+    temperature, which are softer than at low temperatures: its harmonic
+    heat capacity is above the measured Cv of the same work by CVR1% on
+    average from 20 to 30 K, CVR2% from 30 to 50 K and CVR3% from 50 to
+    100 K (its Debye temperature at 0 K is THETA K, against 163.3 K from
+    calorimetry).
+    The spectrum digitised from a figure of Korshunov 1985, the other
+    choice, gives CVO1%, CVO2% and CVO3%. Above 100 K the two
+    differ by less than 0.5%, while Cp - Cv is 0.4% at 100 K and 1.4% at
+    298 K (from the same work), so the plot ends at 100 K.""",
     'COMMENT_S' : """The entropy at a temperature tests the phonon
-    energies there. The phonon energies of Th_sg225.ncmat are too low by
-    4.0% at 50 K and 4.3% at 100 K by the measured entropy (no electronic
-    part removed, which would make the gap larger). With its energies
-    scaled by 1.044 (the entropy at 100 K), the mean squared displacement
-    at 293 K would be 0.0094 Aa^2 instead of 0.0103 Aa^2 (models from the
-    measured dispersion: 0.0092 Aa^2), and Bragg cross sections at 293 K
-    9%, 7% and 5% higher at 0.5, 0.8 and 1 Aa wavelength.""",
-    'GAMMA_REASON' : """The measurements give no electronic heat capacity
-    coefficient (Skochdopole assumed it negligible from 18 to 28 K), and
-    none from another source was checked. Removing it would lower the
-    measured values and widen the gap to the harmonic curve at low
-    temperatures.""",
+    energies there. By the measured entropy less the electronic part, the
+    phonon energies of Th_sg225.ncmat are too low by S100% at 100 K and
+    S298% at 298 K, those of the spectrum digitised from a figure of
+    Korshunov 1985, the other choice, by SO100% and SO298%, with a mean
+    squared displacement at 293 K 12% larger (0.0103 against 0.0092
+    Aa^2).""",
+    'COMMENT_DISP' : """Phonon frequencies measured at room temperature
+    on a single crystal of thorium by Reese et al. 1973 (their Table I),
+    against the branches of the seventh neighbour force constant model
+    they fitted to them, from which the phonon spectrum of Th_sg225.ncmat
+    is calculated. The 89 frequencies are within RMS_ALL% (rms) of the
+    model. The largest deviations are in the transverse branch T1 along
+    [0,1,1] (RMS_T1% rms), mostly from its point at xi = 0.1, 24% above
+    the model (20% above the slope of the elastic constants, by Reese et
+    al.), and in the Lambda branch along (0,xi,1) (RMS_LAMBDA%), which
+    needs further neighbours. The model is 2.7% above the transverse
+    phonon measured at the zone boundary X. xi is the reduced wave vector
+    in units of 2pi/a along [0,0,1], [0,1,1], [1,1,1] (to 0.5) and from
+    (0,0,1)
+    along [0,1,0].""",
+    'LINE_REASON' : """Each branch is computed from the force constants at
+    steps of 0.01 in xi, smooth by construction.""",
+    'BRANCH_REASON' : """Branches are labelled by their polarisation as by
+    Reese et al.: L along the wave vector, T across it, along [0,1,1] T1
+    along [0,1,-1] and T2 along [1,0,0], along (0,xi,1) Pi' along [1,0,0]
+    and Lambda the lower of the two branches polarised in the (1,0,0)
+    plane, each checked as an eigenvector of the dynamical matrix.""",
 }
 
-def datalib():
+def datalib( numbers ):
     text = validation.lstrip( '\n' )
     for k, v in comments.items():
         text = text.replace( k, ' '.join( v.split() ) )
+    for k, v in sorted( numbers.items(), key = lambda x: -len( x[0] ) ):
+        text = text.replace( k, v )
+    text = text.replace( 'GAMMA_DOI', gamma_doi ).replace(
+        'GAMMA', f'{gamma:.4e}' )
     compare.export_validation( fn, text )
     r = { 'authors' : [ 'R.E.Skochdopole' ], 'title' : 'Low temperature'
           ' heat capacities of thorium, gadolinium and erbium',
@@ -283,16 +448,62 @@ def datalib():
         'skochdopole1954_th_entropy', r, 'Entropy' + origin.format( 4, '' ),
         'entropy', [ { 'temperatures_K' : skoch_ST, 's_J_per_K_mol' :
                        [ round( cal * x, 4 ) for x in skoch_S ] } ] )
+    reese = { 'authors' : [ 'R.A.Reese', 'S.K.Sinha', 'D.T.Peterson' ],
+              'title' : 'Phonon spectrum of thorium',
+              'publication' : 'Physical Review B 8 (1973) 1332-1337',
+              'year' : 1973, 'doi' : '10.1103/PhysRevB.8.1332' }
+    rows = reese_table1()
+    lbl = { b : b[b.index( ')' ) + 1:] for b in branches }
+    compare.export_literature(
+        'reese1973_th', reese, 'Phonon frequencies of a single crystal of'
+        ' thorium at room temperature (296 K), measured by inelastic neutron'
+        ' scattering (triple-axis spectrometer, constant Q), Table I of the'
+        ' publication, with its errors (0.015 THz, or the statistical error'
+        ' where larger). xi is the reduced wave vector in units of 2pi/a'
+        ' along [0,0,1], [0,1,1] and [1,1,1], and from (0,0,1) along'
+        ' [0,1,0] (the (0,xi,1) branches of the publication).',
+        'dispersion', [ { 'temperature_K' : 296.0, 'direction' : n,
+                          'branch' : lbl[b],
+                          'xi' : [ r[1] for r in rows if r[0] == b ],
+                          'frequency_THz' : [ r[2] for r in rows
+                                              if r[0] == b ],
+                          'frequency_err_THz' : [ r[3] for r in rows
+                                                  if r[0] == b ] }
+                        for b, ( n, _, _ ) in branches.items() ] )
+    series = []
+    for b, ( n, _, _ ) in branches.items():
+        xi = np.round( np.arange( round( 100 * directions[n] ) + 1 ) / 100,
+                       2 )
+        series.append( { 'temperature_K' : 296.0, 'direction' : n,
+                         'branch' : lbl[b], 'xi' : [ float( v ) for v in xi ],
+                         'energy_meV' : [ float( f'{v:.4g}' ) for v in
+                                          THZ * model_branch( b, xi ) ] } )
+    compare.export_literature(
+        'reese1973_th_model', reese, 'Phonon branches of thorium calculated'
+        ' from the seventh neighbour Born-von Karman model fitted by Reese et'
+        ' al. to the dispersion they measured at room temperature (force'
+        ' constants of their Table III), at steps of 0.01 in xi.',
+        'dispersion', series, calculated = True )
 
 def main():
     plt = plots.plt()
     plot_structures()
-    d = thermo()
-    effect( d )
+    th = thermo()
+    effect()
+    rms = plot_dispersion( plt )
     plot_msd()
     plot_exfor( plt )
-    datalib()
-    review.summary( [ ( 'Th_sg225.ncmat', stdlib() ) ], [ el ] )
+    ( _, co, so ), ( tp, cp, sp ) = ( th[lbl] for lbl, _ in files() )
+    pc = lambda x: f'{100 * x:.1f}' # noqa: E731
+    datalib( { 'THETA' : f'{tp:.0f}', 'S100' : pc( sp[100] ),
+               'S298' : pc( sp[298.16] ), 'SO100' : pc( so[100] ),
+               'SO298' : pc( so[298.16] ), 'RMS_ALL' : pc( rms['all'] ),
+               'RMS_T1' : pc( rms['(0,z,z)T1'] ),
+               'RMS_LAMBDA' : pc( rms['(0,z,1)Lambda'] ),
+               **{ f'CVR{i + 1}' : pc( x ) for i, x in enumerate( cp[:3] ) },
+               **{ f'CVO{i + 1}' : pc( x ) for i, x in enumerate( co[:3] ) } } )
+    review.summary( [ ( 'Th_sg225.ncmat', stdlib() ),
+                      ( 'proposed', proposed() ) ], [ el ] )
 
 if __name__ == '__main__':
     main()

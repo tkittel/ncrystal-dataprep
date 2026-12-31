@@ -1,12 +1,12 @@
 summary = """
 Thorium in its fcc structure, stable from 0 to 1633K, with a=5.0843Aa (Wyckoff 1963, COD 9008485). The site is cubic, so displacements are isotropic.
 
-The VDOS was digitised from a figure of Korshunov (1985), whose origin and temperature are not known. Against the calorimetry of Skochdopole (1954) it is too soft at low temperatures: its harmonic heat capacity is 17.5% too high at 20K and 3% at 50K, and the entropy implies phonon energies 4.0 to 4.3% too low at 50 to 100K. Its mean squared displacement at 293K, 0.0103Aa^2, is 12% above models from the measured dispersion (0.0092Aa^2). With energies scaled by 1.044 to fit the entropy at 100K, Bragg cross sections at 293K would be 9% higher at 0.5Aa and 5% at 1Aa wavelength, while total cross sections change by less than 0.2%. The measured total cross sections of Th metal are 3 to 7% below the file from 0.01 to 1eV, which points to the element data rather than to the phonons.
+The VDOS is calculated from the force constants Reese et al. (1973) fitted to the phonon dispersion they measured at room temperature (89 frequencies within 3.3% rms). Measured at room temperature, these phonons are softer than at low temperatures: against the calorimetry of Skochdopole (1954), less the electronic part, the harmonic heat capacity is 10% too high from 20 to 30K, and the entropy implies phonon energies 4.3% too low at 100K and 1.7% at 298K. A curve digitised from a figure of Korshunov (1985) does worse (15%, 6.2% and 3.8%) and gives a 12% larger mean squared displacement at 293K. The measured total cross sections of Th metal are 3 to 7% below the file from 0.01 to 1eV, which points to the element data rather than to the phonons.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of Th_sg225.ncmat against measured total cross sections, heat
-# capacities and entropies.
+# capacities, entropies and phonon dispersion.
 
 [[plot]]
 kind = "total_xs"
@@ -37,22 +37,40 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Measured on thorium metal by Skochdopole 1954 (smoothed values). The phonon spectrum of Th_sg225.ncmat, digitised from a figure of Korshunov 1985, is too soft at low temperatures: its harmonic heat capacity exceeds the measured one by 17.5% at 20 K, 6.7% at 30 K and 3.1% at 50 K, before the electronic part is removed. Above 100 K, Cp exceeds the harmonic Cv by thermal expansion, anharmonicity and the electronic part, so the heat capacity can not test the spectrum there."
+comment = "Measured on thorium metal by Skochdopole 1954 (smoothed Cp), less the electronic part gamma T (gamma 4.69 mJ/(K^2 mol), measured by Gordon et al. and by Smith and Wolcott, as quoted by Reese et al. 1973). The phonon spectrum of Th_sg225.ncmat comes from force constants fitted to phonons measured at room temperature, which are softer than at low temperatures: its harmonic heat capacity is above the measured Cv of the same work by 10.3% on average from 20 to 30 K, 5.1% from 30 to 50 K and 2.3% from 50 to 100 K (its Debye temperature at 0 K is 158 K, against 163.3 K from calorimetry). The spectrum digitised from a figure of Korshunov 1985, the other choice, gives 15.1%, 6.9% and 2.8%. Above 100 K the two differ by less than 0.5%, while Cp - Cv is 0.4% at 100 K and 1.4% at 298 K (from the same work), so the plot ends at 100 K."
 xmin = 2
-xmax = 300
+xmax = 100
 
 [[plot.data]]
 literature = "skochdopole1954_th"
-gamma_reason = "The measurements give no electronic heat capacity coefficient (Skochdopole assumed it negligible from 18 to 28 K), and none from another source was checked. Removing it would lower the measured values and widen the gap to the harmonic curve at low temperatures."
+gamma = [4.6861e-03, 4.6861e-03]
+gamma_reference = "10.1103/PhysRevB.8.1332"
 
 [[plot]]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy at a temperature tests the phonon energies there. The phonon energies of Th_sg225.ncmat are too low by 4.0% at 50 K and 4.3% at 100 K by the measured entropy (no electronic part removed, which would make the gap larger). With its energies scaled by 1.044 (the entropy at 100 K), the mean squared displacement at 293 K would be 0.0094 Aa^2 instead of 0.0103 Aa^2 (models from the measured dispersion: 0.0092 Aa^2), and Bragg cross sections at 293 K 9%, 7% and 5% higher at 0.5, 0.8 and 1 Aa wavelength."
+comment = "The entropy at a temperature tests the phonon energies there. By the measured entropy less the electronic part, the phonon energies of Th_sg225.ncmat are too low by 4.3% at 100 K and 1.7% at 298 K, those of the spectrum digitised from a figure of Korshunov 1985, the other choice, by 6.2% and 3.8%, with a mean squared displacement at 293 K 12% larger (0.0103 against 0.0092 Aa^2)."
 xmin = 5
 xmax = 300
 
 [[plot.data]]
 literature = "skochdopole1954_th_entropy"
-gamma_reason = "The measurements give no electronic heat capacity coefficient (Skochdopole assumed it negligible from 18 to 28 K), and none from another source was checked. Removing it would lower the measured values and widen the gap to the harmonic curve at low temperatures."
+gamma = [4.6861e-03, 4.6861e-03]
+gamma_reference = "10.1103/PhysRevB.8.1332"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L", "X-W-X"]
+comment = "Phonon frequencies measured at room temperature on a single crystal of thorium by Reese et al. 1973 (their Table I), against the branches of the seventh neighbour force constant model they fitted to them, from which the phonon spectrum of Th_sg225.ncmat is calculated. The 89 frequencies are within 3.3% (rms) of the model. The largest deviations are in the transverse branch T1 along [0,1,1] (6.3% rms), mostly from its point at xi = 0.1, 24% above the model (20% above the slope of the elastic constants, by Reese et al.), and in the Lambda branch along (0,xi,1) (4.7%), which needs further neighbours. The model is 2.7% above the transverse phonon measured at the zone boundary X. xi is the reduced wave vector in units of 2pi/a along [0,0,1], [0,1,1], [1,1,1] (to 0.5) and from (0,0,1) along [0,1,0]."
+
+[[plot.data]]
+literature = "reese1973_th"
+
+[[plot.data]]
+literature = "reese1973_th_model"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation as by Reese et al.: L along the wave vector, T across it, along [0,1,1] T1 along [0,1,-1] and T2 along [1,0,0], along (0,xi,1) Pi' along [1,0,0] and Lambda the lower of the two branches polarised in the (1,0,0) plane, each checked as an eigenvector of the dynamical matrix."
+vdos_of_cfg = ""

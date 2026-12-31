@@ -1,0 +1,87 @@
+{
+ "id": "reese1973_th",
+ "reference": {
+  "authors": ["R.A.Reese", "S.K.Sinha", "D.T.Peterson"],
+  "title": "Phonon spectrum of thorium",
+  "publication": "Physical Review B 8 (1973) 1332-1337",
+  "year": 1973,
+  "doi": "10.1103/PhysRevB.8.1332"
+ },
+ "origin": "Phonon frequencies of a single crystal of thorium at room temperature (296 K), measured by inelastic neutron scattering (triple-axis spectrometer, constant Q), Table I of the publication, with its errors (0.015 THz, or the statistical error where larger). xi is the reduced wave vector in units of 2pi/a along [0,0,1], [0,1,1] and [1,1,1], and from (0,0,1) along [0,1,0] (the (0,xi,1) branches of the publication).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 296.0,
+   "direction": "Gamma-X",
+   "branch": "L",
+   "xi": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [1.013, 1.48, 1.94, 2.417, 2.81, 3.08, 3.347, 3.45, 3.474],
+   "frequency_err_THz": [0.015, 0.01, 0.02, 0.015, 0.01, 0.02, 0.015, 0.03, 0.015]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "Gamma-X",
+   "branch": "T",
+   "xi": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [0.75, 1.071, 1.364, 1.585, 1.836, 1.977, 2.135, 2.243, 2.259],
+   "frequency_err_THz": [0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "Gamma-K-X",
+   "branch": "L",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [0.825, 1.549, 2.06, 2.63, 3.056, 3.116, 2.8, 2.666, 2.355, 2.259],
+   "frequency_err_THz": [0.01, 0.015, 0.02, 0.015, 0.015, 0.015, 0.04, 0.015, 0.015, 0.015]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "Gamma-K-X",
+   "branch": "T1",
+   "xi": [0.1, 0.2, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0],
+   "frequency_THz": [0.377, 0.657, 0.998, 1.168, 1.302, 1.407, 1.5, 1.558, 1.631, 1.72, 1.808, 1.883, 2.002, 2.113, 2.202, 2.246, 2.259],
+   "frequency_err_THz": [0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "Gamma-K-X",
+   "branch": "T2",
+   "xi": [0.1, 0.2, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [0.545, 1.071, 1.553, 1.744, 1.934, 2.08, 2.241, 2.463, 2.693, 3.083, 3.32, 3.45, 3.474],
+   "frequency_err_THz": [0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.03, 0.02, 0.015]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "Gamma-L",
+   "branch": "L",
+   "xi": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.425, 0.45, 0.475, 0.5],
+   "frequency_THz": [1.055, 1.502, 1.864, 2.25, 2.542, 2.841, 3.054, 3.163, 3.16, 3.3, 3.24],
+   "frequency_err_THz": [0.015, 0.015, 0.015, 0.04, 0.015, 0.015, 0.015, 0.015, 0.015, 0.1, 0.08]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "Gamma-L",
+   "branch": "T",
+   "xi": [0.1, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+   "frequency_THz": [0.465, 0.85, 0.98, 1.11, 1.215, 1.23, 1.25, 1.28],
+   "frequency_err_THz": [0.03, 0.015, 0.02, 0.015, 0.015, 0.03, 0.02, 0.02]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "X-W-X",
+   "branch": "Pi'",
+   "xi": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0],
+   "frequency_THz": [2.259, 2.358, 2.6, 3.15, 3.42, 3.476],
+   "frequency_err_THz": [0.015, 0.015, 0.015, 0.015, 0.015, 0.015]
+  },
+  {
+   "temperature_K": 296.0,
+   "direction": "X-W-X",
+   "branch": "Lambda",
+   "xi": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0],
+   "frequency_THz": [2.259, 2.2, 2.21, 2.22, 2.213, 2.259],
+   "frequency_err_THz": [0.015, 0.015, 0.05, 0.05, 0.015, 0.015]
+  }
+ ]
+}

@@ -2,6 +2,10 @@
 
 A quick fix (see `docs/process.md`): the header only. The data lines are
 those of Th_sg225.ncmat of NCrystal 4.4.6 (`matutils.with_header`).
+Proposed for the maintainer: `output/Th_sg225.ncmat`, the same structure
+with the VDOS of the force constants Reese, Sinha and Peterson 1973 fitted
+to the dispersion they measured (see Dynamics). The validation page is
+written for it.
 
 ## Summary
 
@@ -13,14 +17,20 @@ Changes of `results/Th_sg225.ncmat` against Th_sg225.ncmat of NCrystal
   et al. 1977), the Materials Project entry mp-37, the dead tool name
   ncrystal_onlinedb2ncmat dropped, the VDOS reference cleaned (line of 81
   characters), a note that its origin and temperature are not recorded
-  and that it is too soft below room temperature (numbers below), and
-  that the site is isotropic.
+  and that it is too soft below room temperature (numbers below, with the
+  electronic part removed), the msd and Bragg cross sections of the force
+  constants of Reese et al. 1973, and that the site is isotropic.
 - **Data**: unchanged (cell a=5.0843 Aa, density 11.7267 g/cm3, VDOS).
   Cross sections and Bragg edges are those of NCrystal 4.4.6, so no
   `nctest_reason`.
 
-Not changed: the VDOS curve, too soft by 4% in energy below 100K (see
-Dynamics). Re-evaluating it is outside a quick fix (see Open issues).
+Not changed in `results/`: the VDOS curve, too soft by 5 to 6% in energy
+at 50 to 100K (see Dynamics). Proposed in `output/Th_sg225.ncmat`: the
+VDOS of the seventh neighbour Born-von Karman model of Reese et al. 1973
+(Table III), which reproduces their 89 measured frequencies within 3.3%
+(rms), has a Debye temperature at 0K of 158K (file 139K, calorimetry
+163.3K), and gives an msd at 293K of 0.0092 Aa^2 (file 0.0103), Bragg
+cross sections at 293K 12%, 9% and 7% higher at 0.5, 0.8 and 1 Aa.
 
 ## Review of the existing file
 
@@ -46,17 +56,34 @@ Dynamics). Re-evaluating it is outside a quick fix (see Open issues).
   from 20 to 300K (Table 3, 17 rows) and entropy (Table 4, all 7 rows),
   typed into `scripts/plots.py` from the page images. No electronic
   coefficient (assumed negligible from 18 to 28K there).
+- R. A. Reese, S. K. Sinha and D. T. Peterson, "Phonon spectrum of
+  thorium", Phys. Rev. B 8 (1973) 1332,
+  https://doi.org/10.1103/PhysRevB.8.1332: phonon frequencies measured at
+  room temperature (296 K by their Fig. 1) by inelastic neutron
+  scattering on a single crystal (Table I, all 89, THz with errors) and
+  the force constants of their seventh neighbour Born-von Karman model
+  fitted to them and to the elastic constants of Armstrong et al. (Table
+  III, all 24 in Squires' notation, fifth and seventh neighbours axially
+  symmetric). Both in `input/` (`scripts/fetch.py`, two independent
+  transcriptions checked against the page). Also quoted there (p. 1335):
+  the electronic heat capacity coefficient 11.2e-4 cal/(K^2 mol) (4.69
+  mJ/(K^2 mol)) of Gordon et al. and of Smith and Wolcott, and the Debye
+  temperature at 0K of Gordon et al., 163.3K (both publications not
+  held, used as quoted). Table II (interplanar force constants) is not
+  used.
 - V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
   https://doi.org/10.1107/S0108767391002970, and L.-M. Peng et al., Acta
   Cryst. A52 (1996) 456, https://doi.org/10.1107/S010876739600089X:
-  msd from the phonon DOS of the dispersion measured by Reese, Sinha and
-  Peterson 1973 (not held). Models, not measurements.
+  msd from the phonon DOS of the dispersion measured by Reese et al.
+  1973. Models, not measurements: the model of Reese et al. gives the
+  same msd (below).
 - EXFOR 10956002 (Little 1981), 10973002 (Olsen 1982), 21964002 and
   21759002 (Kobayashi 1984, 1982), 12247002 (Havens 1951): total cross
   sections of Th metal (EXFOR search of the triage).
 - Phonons: phonondb has no elemental metals. Materials Project phonons of
   mp-37 (pheasy) are softer still (triage: Cv 27% above the measured one
-  at 20K), so not a candidate. No own calculation (quick fix).
+  at 20K), so not a candidate. No own calculation (quick fix, and the
+  measured dispersion is at hand).
 
 ## Structure
 
@@ -67,36 +94,88 @@ displacements are isotropic, no uij.
 
 ## Dynamics
 
-The VDOS curve (4.17 to 14.53 meV, mean energy 8.98 meV) against the
-measurements of Skochdopole (Cv and entropy, no electronic part removed):
+Candidates: the VDOS curve of the file (Korshunov 1985, 4.17 to 14.53 meV,
+mean energy 8.98 meV) and the VDOS of the force constants of Reese et al.
+1973 (Table III), computed with `ncdataprep.bvk` on a 192^3 mesh
+(`scripts/produce.py`, 0 to 14.39 meV, mean energy 9.11 meV), proposed in
+`output/Th_sg225.ncmat`.
+
+Dispersion. Table I of Reese et al. against their model (the file has no
+force constants, so it can not be tested branch by branch: its curve ends
+at 14.53 meV, the highest measured phonon is 3.476 THz, 14.38 meV):
+
+| branch | points | measured/model-1, mean | rms | rms of deviation/error |
+| --- | --- | --- | --- | --- |
+| (0,0,z) L | 9 | +0.10% | 1.00% | 1.41 |
+| (0,0,z) T | 9 | -1.47% | 1.71% | 2.26 |
+| (0,z,z) L | 10 | +0.34% | 2.27% | 3.15 |
+| (0,z,z) T1 | 17 | +0.12% | 6.34% | 3.09 |
+| (0,z,z) T2 | 13 | -0.18% | 1.21% | 1.27 |
+| (z,z,z) L | 11 | -0.38% | 1.15% | 1.54 |
+| (z,z,z) T | 8 | -1.45% | 2.05% | 1.02 |
+| (0,z,1) Pi' | 6 | -0.81% | 1.44% | 2.37 |
+| (0,z,1) Lambda | 6 | +1.38% | 4.67% | 3.07 |
+| all | 89 | -0.24% | 3.32% | |
+
+The T1 rms comes mostly from its point at zeta=0.1, 24% above the model
+(20% above the elastic constants, by Reese et al.), and Lambda needs
+further neighbours (as they say). The model is 2.7% above the transverse
+phonon at X (2.259 THz). The polarisations of the branches were checked
+as eigenvectors of the dynamical matrix (T1 of (0,z,z) along [0,1,-1],
+T2 along [1,0,0], from their slopes). This also checks the transcription
+of Table III and its notation (Squires: alpha_i xx, yy, zz and beta_i yz,
+xz, xy of the neighbour at a/2 (l,m,n)).
+
+![Dispersion](results/plots/dispersion.svg)
+
+Heat capacity and entropy against Skochdopole 1954 (Cv and entropy),
+less the electronic part gamma T with gamma = 4.69 mJ/(K^2 mol) (Gordon
+et al. and Smith and Wolcott, as quoted by Reese et al.). The earlier
+analysis left the electronic part in (no coefficient was held), which
+gave smaller gaps (Cv +17.5% at 20K, energies 4.0 to 4.3% too low at 50
+to 100K for the file).
+
+| mean Cv/(Cv-gamma T)(measured)-1 | 20-30K | 30-50K | 50-100K | 100-200K | 200-300K |
+| --- | --- | --- | --- | --- | --- |
+| NCrystal 4.4.6 (Korshunov 1985) | +15.1% | +6.9% | +2.8% | +0.3% | -2.8% |
+| proposed (Reese et al. 1973) | +10.3% | +5.1% | +2.3% | +0.2% | -2.8% |
+
+| phonon energies from entropy | 20K | 50K | 100K | 150K | 200K | 250K | 298.16K |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| NCrystal 4.4.6 | +1.9% | +4.9% | +6.2% | +6.1% | +5.4% | +4.6% | +3.8% |
+| proposed | +1.1% | +3.2% | +4.3% | +4.0% | +3.3% | +2.5% | +1.7% |
+
+Debye temperature at 0K: file 138.7K, proposed 157.7K, calorimetry
+163.3K (Gordon et al., as quoted). Cp - Cv of Skochdopole is 0.4% at
+100K and 1.4% at 298K, more than the difference of the two curves above
+100K, so the comparison rests on 20 to 100K (and the entropy). Both
+curves exceed the measured Cv below 100K, as phonons measured (or, for
+the file, of unknown origin) at room temperature are softer than at low
+temperatures: no candidate agrees within the measurements there, the
+proposed one is closer in every range and at every temperature.
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
-| T [K] | 20 | 30 | 50 | 100 | 200 | 298.16 |
-| --- | --- | --- | --- | --- | --- | --- |
-| Cv/Cv(measured)-1 | +17.5% | +6.7% | +3.1% | -0.9% | -5.6% | -8.5% |
-| phonon energies from entropy | +1.6% | | +4.0% | +4.3% | +1.6% | -1.8% |
-
-A harmonic Cv above the measured Cp (and Cv) is wrong, and it is so up to
-80K. The electronic part, not removed, would raise these gaps (the
-measured Cv at 298K exceeds 3R by 2.0 J/(K mol)). The sign change of the
-entropy at room temperature is within what the electronic entropy (not
-removed) and anharmonicity can give.
-
-msd at 293K: file 0.01027 Aa^2, Sears and Shelley 0.00916 Aa^2, Peng et
-al. 0.00924 Aa^2 (file 11 to 12% above). No measured Debye-Waller factor
-of Th was found (not in Butt et al. 1988).
+msd at 293K: file 0.01027 Aa^2, proposed 0.00920 (mesh sum of the model
+0.00918), Sears and Shelley 0.00916, Peng et al. 0.00924 Aa^2. No measured
+Debye-Waller factor of Th was found (not in Butt et al. 1988).
 
 ![msd](results/plots/msd.svg)
 
-With the energies scaled to the entropy at 50K (x1.041) or 100K (x1.044):
-msd at 293.15K 0.00950 or 0.00943 Aa^2, Bragg cross sections at 0.5, 0.8,
-1 and 2 Aa +8.3/+6.4/+4.8/+1.5% or +9.1/+6.9/+5.2/+1.7%, total cross
-sections at most 0.15% different.
+Effect of the proposed file at 293.15K: Bragg cross sections at 0.5, 0.8,
+1 and 2 Aa +11.7%, +8.9%, +6.7% and +2.1%, total cross sections -0.19 to
++0.15% (0.3 to 10 Aa).
+
+Decision: the force constants of Reese et al. are proposed. They are the
+phonons measured at room temperature, where the file is used, and do
+better than the file in every check (heat capacity in every range,
+entropy at every temperature, Debye temperature at 0K). The question is
+in `open.json`.
 
 ## Validation
 
-On the validation page (`results/datalib/`):
+On the validation page (`results/datalib/`, written for the proposed
+file):
 
 - total cross sections of Th metal, five EXFOR sets (two shown on
   request), 3 to 7% below the file from 0.01 to 1 eV (Kobayashi 1982 0 to
@@ -105,21 +184,25 @@ On the validation page (`results/datalib/`):
   0.966, 0.964, 0.945, 0.913, Kobayashi 1984 0.931, 0.963, 0.960, 0.949,
   0.918, Kobayashi 1982 0.941, 0.998, 0.983, 0.975, 0.959, Havens 1951
   0.957, 0.960, 0.953, 0.945, 0.916. Not from the VDOS (at most 0.15%).
-- Cp and entropy of Skochdopole 1954 (measured, smoothed), without an
-  electronic part.
+- Cp (to 100K, where Cp - Cv exceeds the difference of the candidates)
+  and entropy of Skochdopole 1954 (measured, smoothed), less the
+  electronic part (gamma as quoted by Reese et al. 1973).
+- the phonon dispersion of Reese et al. 1973 (Table I, room temperature)
+  against the branches of their model, whose VDOS the proposed file
+  carries.
 
-Missing: measured msd of Th, inelastic neutron spectra, and the measured
-dispersion (Reese et al. 1973, not held), which would also show the
-dynamics of the file. No msd plot: only models, no measurement.
+Missing: measured msd of Th and inelastic neutron spectra. No msd plot:
+only models, no measurement.
 
 ![EXFOR](results/plots/xs_exfor.svg)
 
 ## Open issues
 
-- The VDOS is too soft below room temperature. A full pass would
-  replace it with the phonons of the force constants Reese et al. 1973
-  fitted to their measured dispersion (as was done for Ca_sg225), which
-  needs that paper.
+- Replace the VDOS by that of the force constants of Reese et al. 1973
+  (proposed, `output/Th_sg225.ncmat`): question in `open.json`. Both
+  curves give too much heat capacity below 100K (phonons soften on
+  heating), so a low temperature fit could only come from a scaled curve
+  or from measurements at low temperature (none found).
 - The measured total cross sections are 3 to 7% below NCrystal from 0.01
   to 1 eV and 8 to 9% at 1 to 3 eV (Kobayashi 1982 0 to 6% and 4%),
   which points to the bound scattering cross section of Th in NCrystal's
