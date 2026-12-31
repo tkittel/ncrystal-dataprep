@@ -26,10 +26,12 @@ Changes of `results/Sr_sg225.ncmat` against Sr_sg225.ncmat of NCrystal
   (0,0,1/2), VDOS). Cross sections and Bragg edges are those of NCrystal
   4.4.6, so no `nctest_reason`.
 
-The heat capacity and entropy adopted by Alcock et al. 1993 below 298.15K
-(Table 5-8) test the VDOS from 5K (below). The measurements below 20K
-disagree by 18 to 26%, and the curve lies between them, so the file stays
-as it is.
+The heat capacities measured by Boerio and Westrum 1978 (6 to 346K) and
+those Alcock et al. 1993 adopt below 298.15K (from Roberts 1957 below
+20K) test the VDOS from 5K (below). The two studies disagree by 18 to 26%
+at 10 to 20K. The file is below Boerio and Westrum at all temperatures
+(too stiff, not too soft), and above the values based on Roberts only
+below 30K, so it stays as it is.
 
 ## Review of the existing file
 
@@ -63,9 +65,19 @@ as it is.
   below 20K, to Boerio and Westrum 1978 from 30K, a joining fit in
   between). Eq. 5-5 is printed with "- 8.795e-2 T" on p. 56 and with "+"
   in Sec. 5.7: only "+" gives the table. Quoted from the same publication
-  (originals not read): the smoothed Cp of Boerio and Westrum 1978 (Table
-  5-13) and of Khriplovich and Paukov 1976 (Table 5-11), and S(298.15K) =
-  55.702(33) J/(K mol) of Boerio and Westrum.
+  (original not read): the measured Cp of J. Boerio and E. F. Westrum
+  Jr., J. Chem. Thermodyn. 10 (1978) 1,
+  https://doi.org/10.1016/0021-9614(78)90142-8 (Table 5-12, 82 points
+  from 6.28 to 346.42K, `input/alcock1993_table5-12.csv`), their smoothed
+  Cp (Table 5-13, 5 to 350K, `input/alcock1993_table5-13.csv`), both
+  checked against the page, and their S(298.15K) = 55.702(33) J/(K mol).
+  Misprints in Table 5-12, kept as printed and left out of the
+  comparisons: Cp 18.836 at 58.55K (5.2% below the smoothed curve, 19.836
+  is 0.2% below it) and T 128.10K for Cp 24.761 (1.0% above the curve at
+  128.10K, 0.04% below at 138.10K, which fits the spacing of Series V).
+  The text gives 83 points, the table 82 (Series III jumps from 232.49 to
+  253.01K). Also quoted: the smoothed Cp of Khriplovich and Paukov 1976
+  (Table 5-11).
 - U. Buchenau, M. Heiroth, H. R. Schober, J. Evers and G. Oehlinger,
   Phys. Rev. B 30 (1984) 3502, https://doi.org/10.1103/PhysRevB.30.3502.
 - EXFOR: no total cross sections of Sr metal or compounds below 1 eV
@@ -87,66 +99,82 @@ E^2: 5.0% of the modes, but 35% of the msd at 293.15K.
 
 ### Heat capacity and entropy below 298.15K
 
-Against the values adopted by Alcock et al. 1993 (Table 5-8), less gamma
-T. The table joins fits to different studies: Cp jumps by 17% at 5K (T^3
-law of Roberts 1957 below), 0.6% at 20 and 30K, 0.3% at 100K. Cv of the
-file against Cp - gamma T (mean over the rows, range in brackets), and
-against the smoothed values of the other two studies (quoted by Alcock et
-al.):
+Two sets, less gamma T: the Cp measured by Boerio and Westrum 1978
+(adiabatic calorimetry of sublimed Sr with 10 to 24 ppm H, 423 ppm Ca and
+615 ppm Ba, accuracy stated as 5% at 10K, 0.1% at 25K, 0.06% from 25 to
+350K), without the 7 points they excluded from their fit and the two
+misprints, and the values adopted by Alcock et al. 1993 (Table 5-8): fits
+to Roberts 1957 (2 wt.% metallic impurities) below 20K, a joining fit
+from 20 to 30K and fits to Boerio and Westrum above. Where the fits of
+Alcock et al. meet, Cp jumps by 17% at 5K (T^3 law of Roberts below),
+0.6% at 20 and 30K and 0.3% at 100K.
+
+Cv of the file against Cp - gamma T (mean over the points, range in
+brackets):
 
 | Data | T [K] | Sr_sg225.ncmat (NCrystal 4.4.6) |
 | --- | --- | --- |
+| Boerio and Westrum 1978, measured | 6 to 10 | -11.5% (-19.0 to -3.5%) |
+| Boerio and Westrum 1978, measured | 10 to 20 | -2.7% (-7.0 to -1.1%) |
+| Boerio and Westrum 1978, measured | 20 to 30 | -1.4% (-1.8 to -1.1%) |
+| Boerio and Westrum 1978, measured | 30 to 100 | -1.2% (-1.6 to -0.9%) |
+| Boerio and Westrum 1978, measured | 100 to 200 | -2.0% (-2.5 to -1.3%) |
+| Boerio and Westrum 1978, measured | 200 to 350 | -3.4% (-4.1 to -2.3%) |
 | Alcock et al., fit to Roberts 1957 | 5 to 20 | +25% (+19 to +37%) |
 | Alcock et al., joining fit | 20 to 30 | +11% (+6 to +16%) |
-| Alcock et al., fit to Boerio and Westrum 1978 | 30 to 100 | -1.1% (-1.6 to -0.4%) |
-| Alcock et al., fit to Boerio and Westrum 1978 | 100 to 298.15 | -2.7% (-4.1 to -1.5%) |
-| Boerio and Westrum 1978, smoothed | 10, 15, 20, 50, 100 | -5.2, -2.1, -1.8, -1.2, -1.3% |
 | Khriplovich and Paukov 1976, smoothed | 10, 20, 50, 100 | +18.5, +8.4, +3.6, -0.7% |
 
 Entropy S/(S - gamma T) - 1, and the change of the phonon energies it
-implies (positive: the measured energies are higher):
+implies (positive: the measured energies are higher). The entropy of
+Boerio and Westrum is their smoothed Cp (Table 5-13) integrated from 5K
+(S(5K) from a T^3 law): 55.666 J/(K mol) at 298.15K, against the
+55.702(33) they give.
 
 | T [K] | 20 | 50 | 100 | 200 | 298.15 |
 | --- | --- | --- | --- | --- | --- |
+| S, Boerio and Westrum | -4.1% | -1.8% | -1.4% | -1.6% | -1.9% |
+| phonon energies | -0.4% | -0.9% | -1.6% | -2.9% | -4.2% |
 | S, Alcock et al. | +20.3% | +3.6% | +1.0% | -0.2% | -0.7% |
 | phonon energies | +1.4% | +1.8% | +1.1% | -0.3% | -1.6% |
 
-At 298.15K against Boerio and Westrum (55.702(33) J/(K mol), as
-NIST-JANAF): S -2.0%, phonon energies -4.4%. The uncertainty of 0.3
-J/(K mol) that Alcock et al. give for their S(298.15K) (1.2% in the
-phonon energies) reflects this dispute, which lies below 30K.
+Alcock et al. give 0.3 J/(K mol) for their S(298.15K) of 55.00 (1.2% in
+the phonon energies), which reflects the dispute below 30K.
 
 Debye temperature at 0K: 132.6K for the E^2 fill of the file, 147.0(12)K
 from Roberts 1957 (2.4 to 4.3K, impure sample, much scatter according to
-Alcock et al.). No other measurement below 5K.
+Alcock et al.). No other measurement below 5K. The lowest points of
+Boerio and Westrum give Debye temperatures of 123.2, 124.2 and 126.3K at
+6.28, 6.82 and 7.65K (the file 132.2, 132.0 and 131.6K): not the limit at
+0K, but softer than the file there.
 
-![Heat capacity and entropy against Alcock et al. 1993](results/plots/calorimetry.svg)
+![Heat capacity and entropy against Boerio and Westrum 1978 and Alcock et al. 1993](results/plots/calorimetry.svg)
 
 What it means:
 
 - Cp - Cv is not removed (no measured expansion and bulk modulus in the
-  folder). It is negligible below 30K, where the differences are largest,
-  and only lowers the measured Cv, so a Cv above it stays an error.
-- Below 20K the three studies disagree: at 10 to 20K Boerio and Westrum
-  (purer sample, 5% precision at 10K, 0.1% at 25K) are 18 to 26% above
-  Roberts, Khriplovich and Paukov close to Roberts at 10K and 7% above at
-  20K. Alcock et al. adopt Roberts: a purer sample should give lower
-  values, not higher, so they suspect the method of Boerio and Westrum at
-  the lowest temperatures (pp. 55-56). The file is 16 to 37% above
-  Roberts and 2 to 5% below Boerio and Westrum. So the low energy part
-  (E^2 fill and the curve up to about 5 meV) is too soft only if Roberts
-  is right, and the Debye temperature of 147K at 0K rests on one impure
-  sample.
-- From 30 to 100K, where all fits follow Boerio and Westrum, Cv is 0.4 to
-  1.6% below: phonons slightly too stiff there. The entropy at 50 and
-  100K (+3.6 and +1.0%) carries the values below 30K, so it follows the
-  choice of Roberts. Above 200K the entropy shows the file too stiff,
-  like Cv.
+  folder). It is negligible below 30K and only lowers the measured Cv, so
+  a Cv above it stays an error.
+- Below 20K the studies disagree: at 10 to 20K Boerio and Westrum (the
+  purer sample) are 18 to 26% above Roberts, Khriplovich and Paukov close
+  to Roberts at 10K and 7% above at 20K. Alcock et al. adopt Roberts: a
+  purer sample should give lower values, not higher, so they suspect the
+  method of Boerio and Westrum at the lowest temperatures (pp. 55-56).
+  Below 8K the points of Boerio and Westrum are themselves 7 to 13% above
+  their smoothed curve.
+- Against Boerio and Westrum the file is below the measured Cp at all
+  temperatures: 3.5 to 19% at 6 to 10K, 1.1 to 7% at 10 to 20K, 0.9 to
+  1.8% from 20 to 100K, and more towards room temperature, as thermal expansion and anharmonicity
+  allow. Their entropy implies phonon energies 0.9 to 4.2% lower than
+  those of the file from 50 to 298K. So by these measurements the curve is
+  slightly too stiff everywhere, the low energy part included.
+- Against Roberts the low energy part (E^2 fill and the curve up to about
+  5 meV) is too soft: Cv 16 to 37% high at 5 to 20K, Debye temperature at
+  0K 133K against 147K, which rests on one impure sample.
 - Room temperature, where the file is used: the entropy implies phonon
-  energies 1.6% (Alcock et al.) to 4.4% (Boerio and Westrum) lower than
+  energies 1.6% (Alcock et al.) to 4.2% (Boerio and Westrum) lower than
   those of the file, and Cv is below Cp, as it must be. A fill with the
   147K of Roberts would lower the msd at 293.15K by 9% (triage) and make
-  the file stiffer still, against both evaluations of the entropy.
+  the file stiffer still, against both.
 
 Against NIST-JANAF (100 to 800K, gamma T removed):
 
@@ -158,30 +186,28 @@ Against NIST-JANAF (100 to 800K, gamma T removed):
 | phonon energies from entropy | -1.7% | -3.0% | -4.3% | -7.4% | -13.1% |
 
 NIST-JANAF leaves out Roberts 1957 (Alcock et al., p. 57) and agrees with
-Boerio and Westrum (S(298.15K) 55.69 J/(K mol)), so its entropy implies
-the larger softening.
+Boerio and Westrum (S(298.15K) 55.69 J/(K mol)).
 
 ## Validation
 
-On the validation page (`results/datalib/`): Cp and entropy of Alcock et
-al. 1993 (Table 5-8, 5 to 298.15K) and of NIST-JANAF Sr-002 (100 to 820K),
-evaluations shown as calculated, with gamma, and the VDOS (no measured
-spectrum). The heat capacity plot ends at 300K (Cp - Cv and anharmonicity
-above), its comment gives the numbers of Boerio and Westrum 1978.
+On the validation page (`results/datalib/`): the heat capacity measured
+by Boerio and Westrum 1978 (73 points, 6.28 to 343.42K), the values of
+Alcock et al. 1993 from 5 to 30K (Table 5-8, Roberts 1957 below 20K) and
+NIST-JANAF Sr-002 on request, up to 300K (Cp - Cv and anharmonicity
+above). Entropy of Alcock et al. (5 to 298.15K) and NIST-JANAF (100 to
+820K). Evaluations shown as calculated, all with gamma. The VDOS (no
+measured spectrum).
 
-Missing: the measured heat capacities of Boerio and Westrum 1978 (Table
-5-12 of Alcock et al., 6 to 346K, the purer sample, not yet transcribed)
-and the smoothed values of Roberts 1957 from 1.5 to 5K (Table 5-10), the
-elastic constants of Buchenau et al. 1984 (would test the low energy
-part), measured displacements of fcc Sr (none found), total cross
-sections of Sr below 1 eV (none in EXFOR).
+Missing: the smoothed values of Roberts 1957 from 1.5 to 5K (Table 5-10
+of Alcock et al.), the elastic constants of Buchenau et al. 1984 (would
+test the low energy part), measured displacements of fcc Sr (none
+found), total cross sections of Sr below 1 eV (none in EXFOR).
 
 ## Open issues
 
-- The low energy part of the VDOS (E^2 fill below 4.2 meV) is too soft
-  against Roberts 1957 (Cv 16 to 37% high at 5 to 20K, Debye temperature
-  at 0K 133K against 147K), but not against Boerio and Westrum 1978 (2 to
-  5% low at 10 to 20K). The entropy at room temperature asks for softer,
-  not stiffer, phonons. No other VDOS candidate is in the folder (question
-  in `open.json`). The elastic constants of Buchenau et al. would settle
-  the long-wave part.
+- The measurements below 20K disagree by 18 to 26%: the low energy part
+  of the VDOS (E^2 fill below 4.2 meV) is too soft against Roberts 1957
+  and too stiff against Boerio and Westrum 1978, the purer sample. The
+  entropy at room temperature asks for softer, not stiffer, phonons. No
+  other VDOS candidate is in the folder (question in `open.json`). The
+  elastic constants of Buchenau et al. would settle the long-wave part.
