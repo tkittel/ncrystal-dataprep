@@ -26,7 +26,8 @@
 # structures compared (Meagher and Lager 1979 used), the phonons of phonondb
 # and the force constants of the Materials Project (VDOS curves and uij),
 # the NIST-JANAF table of rutile, and tables of publications (transcribed as
-# printed, in CSV files). EXFOR has no thermal cross sections of TiO2 (see
+# printed, in CSV files), among them the heat capacity and entropy measured
+# by Shomate 1947. EXFOR has no thermal cross sections of TiO2 (see
 # README.md).
 
 from ncdataprep import fetch
@@ -193,6 +194,68 @@ Ti,0.992,0.00622(4),0.00682(8),0.00500(7),-0.00012(4)
 O,1.0,0.00518(8),0.0054(1),0.0047(1),-0.00163(15)
 """
 
+# C. H. Shomate, J. Am. Chem. Soc. 69 (1947) 218, Tables I and II.
+shomate_sample = """\
+# Sample (p. 218): rutile precipitated from a solution of titanium metal,
+# heated to 1000C, -60 mesh powder, 99.7% TiO2, 258.75 g. No impurity
+# corrections, weights corrected to vacuum. Mol. wt. 79.90. Defined calorie:
+# 1 cal = 4.1833 international joules (p. 218, after Mueller and Rossini
+# 1944), the unit that King, J. Phys. Chem. 59 (1955) 218 gives as 4.1840
+# absolute joules. Maximum precision uncertainty 0.3% (p. 219).
+"""
+shomate_cp = """\
+# Shomate, J. Am. Chem. Soc. 69 (1947) 218, Table I (p. 218), rutile
+# columns: heat capacity Cp (cal per mol of TiO2 and K, "cal./deg.") at T
+# (K, scale not stated), adiabatic calorimetry, 52 to 298 K. The last row,
+# printed in parentheses, is read from a smooth curve through the points
+# (not measured), marked smooth=1.
+""" + shomate_sample + """\
+T_K,Cp_cal_per_K_mol,smooth
+52.5,1.572,0
+57.0,1.806,0
+61.9,2.073,0
+66.0,2.307,0
+70.8,2.594,0
+75.4,2.873,0
+79.5,3.127,0
+90.5,3.815,0
+100.1,4.438,0
+109.7,5.066,0
+120.2,5.740,0
+130.5,6.396,0
+140.4,7.004,0
+150.7,7.603,0
+160.7,8.165,0
+170.6,8.681,0
+180.7,9.190,0
+190.9,9.648,0
+201.1,10.09,0
+211.2,10.52,0
+221.2,10.91,0
+231.1,11.23,0
+240.9,11.56,0
+251.1,11.91,0
+261.3,12.22,0
+271.1,12.50,0
+281.0,12.76,0
+290.7,13.00,0
+297.7,13.14,0
+298.16,13.16,1
+"""
+shomate_s = """\
+# Shomate, J. Am. Chem. Soc. 69 (1947) 218, Table II (p. 219), rutile
+# column: entropy (cal per mol of TiO2 and K, "E.U./mole") from 0 to 52.00 K
+# (extrapolated with the function D(318/T) + 2E(685/T) of p. 219, D and E
+# Debye and Einstein functions, which fits all measured points within 2.0%),
+# from 52.00 to 298.16 K (from the measured points), and the sum S(298.16 K)
+# with its uncertainty.
+""" + shomate_sample + """\
+part,S_cal_per_K_mol,err_cal_per_K_mol
+0-52.00K extrapolated,0.60,
+52.00-298.16K measured,11.41,
+S298.16,12.01,0.05
+"""
+
 def tables( p ):
     # The tables above, with their provenance.
     for fn, text, doi, origin in (
@@ -216,7 +279,13 @@ def tables( p ):
               '(1991) 462' ),
             ( 'swope1995_table2.csv', swope, '10.2138/am-1995-5-604',
               'R. J. Swope, J. R. Smyth and A. C. Larson, Am. Mineral. 80 '
-              '(1995) 448' ) ):
+              '(1995) 448' ),
+            ( 'shomate1947_table1_rutile.csv', shomate_cp,
+              '10.1021/ja01194a008', 'C. H. Shomate, J. Am. Chem. Soc. 69 '
+              '(1947) 218' ),
+            ( 'shomate1947_table2_rutile.csv', shomate_s,
+              '10.1021/ja01194a008', 'C. H. Shomate, J. Am. Chem. Soc. 69 '
+              '(1947) 218' ) ):
         p.add( fn, origin = origin, url = f'https://doi.org/{doi}', doi = doi,
                terms = 'publication-values',
                note = 'values transcribed from the tables' ).write_text( text )

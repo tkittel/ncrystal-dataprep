@@ -1,0 +1,19 @@
+{
+ "id": "shomate1947_anatase",
+ "reference": {
+  "authors": ["C.H.Shomate"],
+  "title": "Heat capacities at low temperatures of titanium dioxide (rutile and anatase)",
+  "publication": "Journal of the American Chemical Society 69 (1947) 218-219",
+  "year": 1947,
+  "doi": "10.1021/ja01194a008"
+ },
+ "origin": "Heat capacity Cp of anatase (99.3% TiO2, a powder, corrected for 0.3% water) per mol of TiO2, by adiabatic calorimetry, converted from defined calories (4.1833 international joules, the unit of 4.1840 J) to J. All measured points of Table I, 52.5 to 295.8 K (the value at 298.16 K, read from a smooth curve, left out). Stated maximum precision uncertainty 0.3%.",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [52.5, 56.2, 60.1, 63.9, 68.7, 72.9, 77.2, 84.8, 95.2, 104.5, 115.2, 125.3, 134.9, 145.7, 155.5, 165.6, 175.6, 185.6, 195.9, 205.8, 216.3, 226.3, 235.8, 246.2, 256.1, 266.3, 276.5, 286.0, 295.8],
+   "cp_J_per_K_mol": [5.6275, 6.686, 7.8241, 8.8199, 10.1085, 11.3094, 12.5311, 14.7151, 17.8197, 20.4765, 23.376, 25.9826, 28.3466, 30.8528, 33.1122, 35.2962, 37.4133, 39.2376, 41.1162, 42.886, 44.6851, 46.024, 47.4884, 48.7436, 50.0825, 51.4632, 52.8021, 53.8899, 55.1033]
+  }
+ ]
+}

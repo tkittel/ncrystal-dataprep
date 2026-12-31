@@ -23,16 +23,16 @@
 
 # Writes TiO2_sg141_Anatase.ncmat: structure of Horn et al. (1972, COD
 # 9008213), VDOS curves of the earlier file, and shapes of the displacements
-# (uij) from phonondb (scripts/phonons.py). Also
-# output/TiO2_sg141_Anatase_phonondb.ncmat with the proposed dynamics: the
-# VDOS curves of phonondb, a candidate shown on the validation page.
+# (uij) from phonondb (scripts/phonons.py). Also output/TiO2_sg141_Anatase.ncmat
+# with the proposed dynamics: the VDOS curves of phonondb.
 
+import numpy as np
 from phonons import cell, sites, spacegroup
 
-from ncdataprep import matutils, review
+from ncdataprep import compare, matutils, review
 
 fn = 'TiO2_sg141_Anatase.ncmat'
-fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
+CAL = 4.184 # J per defined calorie
 fractions = { 'Ti' : 1 / 3, 'O' : 2 / 3 }
 hall = 426 # spglib's number of the setting (141:1)
 
@@ -97,10 +97,12 @@ as E^2, and are too soft: the measured entropy [4] implies phonon energies
 
 dyn_new = """\
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-calculation of mp-390 in phonondb [2]. The mean squared displacements at 293K
-are {mti}Aa^2 (Ti) and {mo}Aa^2 (O), while neutron diffraction [3] gives
-0.0058Aa^2 and 0.0072Aa^2. The measured entropy [4] implies phonon energies
-{sd} higher at 298K.
+calculation of mp-390 in phonondb [2]. They are too soft at low energies:
+their harmonic heat capacity is {c0} above the heat capacity measured by
+Shomate [4] at 52.5K and {c1} at 295.8K, and the measured entropy [4]
+implies phonon energies {sd} higher at 298K. The mean squared
+displacements at 293K are {mti}Aa^2 (Ti) and {mo}Aa^2 (O), while neutron
+diffraction [3] gives 0.0058Aa^2 and 0.0072Aa^2.
 
 """ + refs_common + """\
  [2]: Kyoto University database of phonon calculations (phonondb), TiO2
@@ -109,9 +111,9 @@ are {mti}Aa^2 (Ti) and {mo}Aa^2 (O), while neutron diffraction [3] gives
  [3]: Howard, C. J., Sabine, T. M. and Dickson, F., "Structural and
       thermal parameters for rutile and anatase", Acta Crystallographica B
       47 (1991) 462, https://doi.org/10.1107/S010876819100335X
- [4]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
-      J. Phys. Chem. Ref. Data, Monograph 9 (1998), table O-042,
-      https://doi.org/10.18434/T42S31
+ [4]: Shomate, C. H., "Heat capacities at low temperatures of titanium
+      dioxide (rutile and anatase)", Journal of the American Chemical
+      Society 69 (1947) 218, https://doi.org/10.1021/ja01194a008
 """
 
 compatible = ( 'https://www.crystallography.net/cod/7206075.html',
@@ -134,24 +136,50 @@ def curves():
 def old():
     return review.old_curves( matutils.subdir( 'input' ) / fn )
 
-def softening( c ):
-    # Phonon energies implied by the NIST-JANAF entropy at 298.15K, relative
-    # to those of the curves c.
-    return ( review.entropy( c, fractions, 298.15 )
-             - review.janaf_entropy( 'O-042', 3, 298.15 ) ) / 8.314462618 / 3
+def rows( name ):
+    # Rows (lists of strings) of a CSV table of input/, without the comment
+    # lines and the header.
+    return [ ln.split( ',' ) for ln in ( matutils.subdir( 'input' ) / name )
+             .read_text().splitlines()
+             if ln and not ln.startswith( '#' ) ][1:]
+
+def shomate():
+    # T (K) and Cp (J/(K mol TiO2)) measured by Shomate 1947 (Table I, the
+    # smooth value at 298.16 K left out), and S(298.16 K) with its
+    # uncertainty (Table II).
+    r = [ x for x in rows( 'shomate1947_table1_anatase.csv' ) if x[2] == '0' ]
+    s = rows( 'shomate1947_table2_anatase.csv' )[-1]
+    return ( np.array( [ float( x[0] ) for x in r ] ),
+             CAL * np.array( [ float( x[1] ) for x in r ] ),
+             CAL * float( s[1] ), CAL * float( s[2] ) )
+
+def softening( c, s298 = None ):
+    # Phonon energies implied by the measured entropy at 298.15K (Shomate
+    # 1947, or s298 per mol of atoms), relative to those of the curves c.
+    s298 = shomate()[2] / 3 if s298 is None else s298
+    return ( review.entropy( c, fractions, 298.15 ) - s298 ) / 8.314462618 / 3
+
+def cv_shomate( c ):
+    # Cv/Cp-1 of the curves c at the first and last points of Shomate 1947.
+    T, cp, _, _ = shomate()
+    return [ sum( fractions[el] * compare.cv( *compare.full_curve( *v ), t )
+                  for el, v in c.items() ) / ( x / 3 ) - 1
+             for t, x in ( ( T[0], cp[0] ), ( T[-1], cp[-1] ) ) ]
 
 def text( dyn ):
     return header.replace( 'COMPATIBLE', '\n'.join(
         f'   {u}' for u in compatible ) ).replace( 'DYNAMICS', dyn )
 
 def main():
-    for c, dyn, f, where in ( ( old(), dyn_old, fn, 'results' ),
-                              ( curves(), dyn_new, fn_phonondb, 'output' ) ):
+    jan = review.janaf_entropy( 'O-042', 3, 298.15 )
+    for c, dyn, where, s298 in ( ( old(), dyn_old, 'results', jan ),
+                                 ( curves(), dyn_new, 'output', None ) ):
         m = review.msd( review.with_curves( composer( '' ), c ) )
+        c0, c1 = cv_shomate( c )
         comp = review.with_curves( composer( text( dyn.format(
-            mti = m['Ti'], mo = m['O'], sd = f'{softening( c ):.0%}' ) ) ),
-                                   c )
-        matutils.write_ncmat( comp, f, where = where )
+            mti = m['Ti'], mo = m['O'], c0 = f'{c0:.0%}', c1 = f'{c1:.0%}',
+            sd = f'{softening( c, s298 ):.0%}' ) ) ), c )
+        matutils.write_ncmat( comp, fn, where = where )
 
 if __name__ == '__main__':
     main()

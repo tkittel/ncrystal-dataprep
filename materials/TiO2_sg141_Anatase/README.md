@@ -15,14 +15,16 @@
   ("Legenbach" -> Lengenbach) of the reference fixed, COD 7206075 added
   to the compatible entries, dead phonondb address replaced, OCLIMAX
   authors fixed, a note that the VDOS curves are too soft.
-- **VDOS curves unchanged** (policy of this batch). They are somewhat too
-  soft: msd Ti 0.0064 and O 0.0080 Aa^2 at 293K against Ueq 0.0058 and
-  0.0072 (Howard 1991), and the JANAF entropy implies phonon energies
-  3-7% higher from 100 to 1000K.
-- **Proposed** (`output/TiO2_sg141_Anatase_phonondb.ncmat`, a decision
-  for the maintainer): the curves of phonondb mp-390 (PBEsol, NIMS
-  repository) computed with phonopy, with the same structure and uij. msd Ti 0.0055, O 0.0075 Aa^2. Entropy within 0.9-3.4%
-  in phonon energy (100-1000K).
+- **VDOS curves unchanged** (policy of this batch). They are too soft:
+  their harmonic Cv is 27% above the Cp measured by Shomate 1947 from 52
+  to 70K and 4% from 250 to 300K, the entropy at 298.15K 10% above.
+  msd Ti 0.0064 and O 0.0080 Aa^2 at 293K against Ueq 0.0058 and 0.0072
+  (Howard 1991).
+- **Proposed** (`output/TiO2_sg141_Anatase.ncmat`, a decision for the
+  maintainer): the curves of phonondb mp-390 (PBEsol, NIMS repository)
+  computed with phonopy, with the same structure and uij. msd Ti 0.0055,
+  O 0.0075 Aa^2. Still too soft, by half as much: Cv 13% above Cp from 52
+  to 70K, 2% from 250 to 300K, entropy 5% above.
 
 ## Review of the existing file
 
@@ -77,6 +79,18 @@ temperatures. The transformation is slow and irreversible, above about
   47x47x61), and U33 of Ti grows with it: the Ti uij shape (U33 > U11)
   comes partly from the imaginary modes, while mp-390 gives U33 < U11.
 - NIST-JANAF table O-042 (anatase): Cp and S, and the notes on the phase.
+- C. H. Shomate, J. Am. Chem. Soc. 69, 218 (1947): Cp of anatase by
+  adiabatic calorimetry, 29 points from 52.5 to 295.8K (Table I, p. 218),
+  and S(298.16K) = 11.93(7) cal/(K mol) (Table II, p. 219, of which 0.50
+  extrapolated below 52K). Sample (p. 218): precipitated from dissolved
+  titanium metal, heated at 400C and 550C in vacuo, 99.3% TiO2, 82.29 g,
+  results corrected for 0.3% water. Defined
+  calorie of 4.1833 international joules (Mueller and Rossini 1944), the
+  4.1840 J of King, J. Phys. Chem. 59, 218 (1955), so 1 cal = 4.184 J
+  here. Precision 0.3% (p. 219). Transcribed into `scripts/fetch.py`
+  (`input/shomate1947_table1_anatase.csv`, `_table2_anatase.csv`). The
+  entropy, 49.92(29) J/(K mol), equals that of NIST-JANAF O-042 at
+  298.15K.
 
 ## Structure
 
@@ -100,22 +114,46 @@ U22 of O swapped the deviation is 8.3.
 | msd Ti at 293K [Aa^2] | 0.0064 | 0.0055 | 0.0055 | 0.0058 (Howard), 0.0049 (Horn, Uiso) |
 | msd O at 293K [Aa^2] | 0.0080 | 0.0075 | 0.0074 | 0.0072 (Howard), 0.0078 (Horn, Uiso) |
 | mean energy Ti, O [meV] | 33.9, 51.3 | 35.8, 52.6 | 35.9, 52.7 | |
-| S at 298.15K [J/(K mol atoms)] | 18.33 | 17.48 | | 16.64 (JANAF) |
+| S at 298.15K [J/(K mol atoms)] | 18.33 | 17.48 | 17.43 | 16.64(10) (Shomate), 16.64 (JANAF) |
 | phonon energies from S, 100-1000K | +3.0 to +6.8% | +0.9 to +3.4% | | |
+| Debye temperature at 0K [K] | 470 | 483 | | |
+| Debye temperature of Cv at 52.5K [K] | 474 | 497 | 498 | 527 (Cp, Shomate) |
+
+Harmonic Cv against the Cp of Shomate 1947 (mean of Cv/Cp-1 over the
+measured points, per range, precision of Cp 0.3%):
+
+| Range [K] | 52-70 | 70-100 | 100-150 | 150-200 | 200-250 | 250-300 |
+| --- | --- | --- | --- | --- | --- | --- |
+| old file | +26.9% | +18.1% | +10.6% | +7.6% | +5.6% | +3.6% |
+| proposed | +13.1% | +8.4% | +5.0% | +4.2% | +3.3% | +2.0% |
+| MP (mp-390) | +12.3% | +7.8% | +4.6% | +3.9% | +3.1% | +1.9% |
 
 ![VDOS](results/plots/vdos.svg)
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
+![Heat capacity against Shomate 1947](results/plots/shomate.svg)
+
 ![msd](results/plots/msd.svg)
 
 The old curves (phonondb of 2018 and OCLIMAX) start at 9.7 meV (Ti) and
-12.7 meV (O), below which NCrystal extrapolates them as E^2. The curves of the
-phonondb entry in the NIMS repository (and the MP curves, almost identical) are stiffer at low
-energies, and agree better with the Ueq of Howard and the JANAF entropy,
-but are still a little soft (3.4% at 298K). Unlike rutile there are no
-measured dispersion curves at hand to justify a scaling, so the proposal
-is the plain phonondb curves.
+12.7 meV (O), below which NCrystal extrapolates them as E^2. The curves of
+the phonondb entry in the NIMS repository (and the MP curves, almost
+identical) are stiffer at low energies, and agree better with the Ueq of
+Howard and the measured entropy, but are still too soft.
+
+The heat capacity of Shomate 1947 makes this firm. Cp - Cv (thermal
+expansion) is not known for anatase here, but it is positive, so Cv above
+Cp is an error of the curves whatever its size, and the excesses (2 to 13%
+for the proposal, 4 to 27% for the old curves, against a precision of
+0.3%) are lower bounds. Earlier the softness rested on the NIST-JANAF
+entropy alone, which equals that of Shomate at 298.15K, and on
+NIST-JANAF Cp from 100K. The measured Debye temperature at 52.5K (527K)
+is 6% above that of the proposal. No heat capacity below 52K is at hand,
+so the Debye temperature at 0K is not measured. Unlike rutile there are
+no measured dispersion curves at hand to justify a scaling, so the
+proposal is the plain phonondb curves, the better of the two by a factor
+of two in Cv/Cp-1 over the whole range.
 
 ## Validation
 
@@ -125,20 +163,24 @@ No measured total cross sections compared. Old, new and proposed file at
 ![Cross sections](results/plots/xs.svg)
 
 Delivered to ncrystal-datalib (`results/datalib/`, written by
-`scripts/plots.py`): plots of the heat capacity (100 to 500K, where Cp
-exceeds Cv of both candidates by more than they differ) and entropy (to
-1200K) against NIST-JANAF O-042, of the msd (Ueq) and uij of Ti and O
-against Howard et al. 1991 (COD 9015929 relabelled, room temperature
-taken as 295K, no uncertainties in the CIF, the X-ray Uiso of Horn et al.
-1972 on request), and of the phonon spectra, with the phonondb variant as
-an extra data file, and the summary of `results/summary.md`. No heat
-capacities below 100K and no measured phonon spectra are in `input/`, so
-they are not shown.
+`scripts/plots.py`), for the proposed file as final: plots of the heat
+capacity (to 500K, where Cp of NIST-JANAF exceeds Cv of both candidates
+by more than they differ) against Shomate 1947 and NIST-JANAF O-042, of
+the entropy (to 1200K) against Shomate 1947 at 298.16K and NIST-JANAF, of
+the msd (Ueq) and uij of Ti and O against Howard et al. 1991 (COD 9015929
+relabelled, room temperature taken as 295K, no uncertainties in the CIF,
+the X-ray Uiso of Horn et al. 1972 on request), and of the phonon spectra,
+and the summary of `results/summary.md`. The curves made with OCLIMAX are
+mentioned in the comments only. No heat capacities below 52K and no
+measured phonon spectra are in `input/`, so they are not shown.
 
 ## Open issues
 
 - Decision: replace the VDOS curves by the phonondb ones
-  (`output/TiO2_sg141_Anatase_phonondb.ncmat`).
+  (`output/TiO2_sg141_Anatase.ncmat`). Both are too soft against Shomate
+  1947, the proposal by half as much.
+- Heat capacity of anatase below 52K (for the Debye temperature at 0K)
+  is not at hand.
 - The paper of Horn et al. 1972 was not read: the
   header relies on COD for authors and sample.
 
@@ -152,6 +194,9 @@ they are not shown.
   https://doi.org/10.1039/c1ce05185g, COD 7206075.
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table
   O-042.
+- C. H. Shomate, Heat capacities at low temperatures of titanium dioxide
+  (rutile and anatase), J. Am. Chem. Soc. 69, 218 (1947),
+  https://doi.org/10.1021/ja01194a008
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-390,

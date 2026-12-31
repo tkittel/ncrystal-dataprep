@@ -301,7 +301,11 @@ def summary():
             print( f'  {e}: mean energy {1e3 * np.trapezoid( E * g, E ):.2f}'
                    ' meV' )
         s = compare.entropy_file( f, [ 298.15 ] )[0]
-        print( f'  S at 298.15K {s:.3f} J/(K mol atoms)' )
+        # Debye temperature at 0 K, against 768(15) K from the Cp measured
+        # from 6.3 to 13.8 K (Robie et al. 1982, p. 470).
+        th0 = compare.debye_from_t3( compare.cv_file( f, [ 1.0 ] )[0] )
+        print( f'  S at 298.15K {s:.3f} J/(K mol atoms), Debye temperature at'
+               f' 0 K {th0:.0f} K' )
     Em, gm, _ = compare.mp_phonon_dos( mpid )
     print( f'mp-{mpid} (total): mean energy '
            f'{1e3 * np.trapezoid( Em * gm, Em ):.2f} meV, S at 298.15K '

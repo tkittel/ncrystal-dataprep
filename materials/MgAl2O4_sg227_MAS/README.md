@@ -10,9 +10,17 @@
   (1/8,1/8,5/8) and (.1127,.1127,.3873). Cell and structure unchanged.
 - Header: COD 5000120 removed from the compatible structures (it is not),
   note on Mg-Al inversion, full reference with all authors, dead phonondb
-  address replaced, tool name dropped, OCLIMAX reference fixed.
-- VDOS curves unchanged (checked against phonondb, NIST-JANAF and measured
-  displacements).
+  address replaced, tool name dropped, OCLIMAX reference fixed, a note
+  that the VDOS curves are too soft (against the measured heat capacity
+  of Klemme and Ahrens 2007).
+- VDOS curves unchanged (policy of this batch). They are too soft: their
+  harmonic Cv is 31 to 38% above the measured Cp from 8 to 50K, 13% from 70
+  to 100K, the entropy at 298.15K 4.8% above.
+- **Proposed** (`output/MgAl2O4_sg227_MAS.ncmat`, a decision for the
+  maintainer): the curves of phonondb mp-3536 (PBEsol, NIMS repository)
+  computed with phonopy, same structure and uij. Off by half as much from
+  20 to 300K (Cv 16% above Cp from 30 to 70K, entropy 3.4% above), but
+  too stiff below 20K (16% below Cp from 8 to 20K).
 - The file name uses an acronym (listed in FILE_NAMES.md).
 
 ## Review of the existing file
@@ -37,6 +45,28 @@ of U12 of O flipped: listed in UPSTREAM_ERRORS.md, not used. The phase range 0 t
 - phonondb mp-3536 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/3ea18722-a4c2-4189-a560-cef0d58f4d0f
 - NIST-JANAF table Al-089 (MgAl2O4, crystal), Cp per mol of MgAl2O4.
+- S. Klemme and M. Ahrens, Phys. Chem. Miner. 34, 59 (2007): Cp of
+  synthetic polycrystalline MgAl2O4, 424 points from 4.33 to 305.2K
+  (Table 1, pp. 61-68, MgAl2O4 columns), quasi-adiabatic step-heating
+  calorimetry (not relaxation calorimetry), uncertainty 0.5% (p. 69), and
+  S298 = 80.9(6) J/(K mol) (Table 3, p. 70, T^3 law below the data, under
+  0.01% of S298). Sample (p. 60): fired at 1773K, slowly cooled, held at
+  973K for 24h and drop-quenched, a0 = 8.0848(90) Aa. Its inversion is not
+  measured. Klemme and Ahrens (p. 70) estimate 0.35 for the sample of
+  King 1955 and cite Chamberlin et al. 1995, who found Cp and S298 not
+  significantly changed by the disorder. Transcribed in `scripts/fetch.py`
+  (`input/klemme2007_table1_mgal2o4.csv`, `_s298_mgal2o4.csv`). Their
+  integrated entropy from the points is 80.98 J/(K mol).
+- E. G. King, J. Phys. Chem. 59, 218 (1955): Cp of synthetic MgO.Al2O3,
+  29 points from 53.55 to 296.31K (Table I, p. 219), adiabatic
+  calorimetry, and S(298.16K) = 19.26(10) cal/(K mol) (Table II, p. 219,
+  of which 0.32 extrapolated below 51K). Sample (p. 218): heated 15h at
+  1480-1500C, 28.33% MgO, 71.62% Al2O3, 147.77 g. 1 cal = 4.1840 J
+  (stated, p. 218): S = 80.58(42) J/(K mol), as quoted in Table 2 of
+  Klemme and Ahrens (80.6(4)). Transcribed in `scripts/fetch.py`
+  (`input/king1955_table1_mgal2o4.csv`, `_table2_mgal2o4.csv`). King is
+  within 2.1% of Klemme and Ahrens from 62 to 206K, 1.4 to 3.6% below
+  them from 216 to 296K and 9% and 5% above at 53.6 and 57.7K.
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''
   --emax 0`): `'MGAL2O4|MG-AL2-O4|SPINEL|MGAL|MGO.?AL2O3'`,
   `'MG-AL|AL2O4|AL2-O4|MGO.AL|ALUMINATE'`, `'12-MG-CMP'`, `'13-AL-CMP'`.
@@ -113,34 +143,86 @@ occupancy). They scatter around both curves:
 
 ![msd](results/plots/msd.svg)
 
-The curves are kept. `output/MgAl2O4_sg227_MAS_phonondb.ncmat` has the
-phonondb curves instead, for comparison.
+### Heat capacity
+
+Harmonic Cv per mol of atoms against the measured Cp (mean of Cv/Cp-1 over
+the points of Klemme and Ahrens 2007 in each range, uncertainty 0.5%).
+Cp - Cv is not known here (no thermal expansion data in `input/`), but it
+is positive, so Cv above Cp is an error of the curves whatever its size:
+
+| Range [K] | 4.3-8 | 8-20 | 20-30 | 30-50 | 50-70 | 70-100 | 100-150 | 150-200 | 200-250 | 250-306 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| old file | -12.6% | +30.7% | +37.5% | +34.0% | +23.4% | +13.3% | +8.8% | +4.7% | +1.7% | -0.7% |
+| proposed (phonondb) | -48.3% | -16.3% | +3.4% | +16.3% | +15.5% | +9.7% | +7.0% | +3.7% | +1.0% | -1.1% |
+| MP total DOS | -45.6% | -0.6% | +9.5% | +10.2% | +5.7% | +2.6% | +3.0% | +1.3% | -0.6% | -2.3% |
+
+| | old file | proposed | MP total DOS | measured |
+| --- | --- | --- | --- | --- |
+| S at 298.15K [J/(K mol atoms)] | 12.11 (+4.8%) | 11.95 (+3.4%) | 11.64 (+0.7%) | 11.56(9) (Klemme), 11.51(6) (King) |
+| Debye temperature at 0K [K] | 744 | 902 | (histogram) | 802 to 820 (Cp/T^3, 8 to 30K) |
+| Debye temperature of Cv at 10, 20, 50K [K] | 743, 740, 733 | 874, 832, 755 | 821, 801, 778 | |
+
+![Heat capacity against Klemme and Ahrens 2007 and King 1955](results/plots/klemme.svg)
+
+The measured Cp/T^3 gives Debye temperatures of 802 to 806K from 8 to
+12K and 817 to 820K from 12 to 30K. Below 8K the points lie above a T^3
+law (646K from 4.3 to 6K) and scatter by 7% (rms about a smooth curve),
+so that range decides nothing. From 8 to 16K they scatter by 2%, above
+90K by up to 1.5%. Against King 1955 (from 54K) the ranking is the same.
+
+The old curves are far too soft from 8 to 100K (Cv 31 to 38% above Cp
+from 8 to 50K). The phonondb curves halve that from 30 to 300K, but are
+too stiff below 20K (Debye temperature 902K against about 810K). The MP total
+DOS (pheasy, the same structure) is closest from 8 to 300K, but has no
+partial DOS per element, so it gives no data file. The force constants
+of mp-3536, which would, need a Materials Project API key (not in this
+environment, `open.json`).
+
+Earlier the curves were checked against NIST-JANAF only, from 100K, where
+both looked a little soft (Cv 8 to 11% above Cp at 100K), and the
+entropy could not be checked (NIST-JANAF includes 8.075 J/(K mol) of
+cation disorder). The measured Cp from 4K shows the old curves 31 to 38%
+too high from 8 to 50K, and the calorimetric entropy allows an entropy
+plot. The phonondb curves are clearly better than the old ones over 20 to
+300K (beyond the 0.5% uncertainty), so they are the proposal
+(`output/MgAl2O4_sg227_MAS.ncmat`). `results/` keeps the curves of
+NCrystal 4.4.6, with a header note on their softness.
 
 ## Validation
 
 Heat capacity: Cv per mol of atoms against Cp of NIST-JANAF (divided by
-7). At 100, 200 and 298K the file is +10.8%, +3.8% and +1.1% off, the
-phonondb curves +8.3%, +3.1% and +0.8%: both a little soft at low
-temperatures, the file slightly more:
+7). At 100, 200 and 298K the old curves are +10.8%, +3.8% and +1.1% off,
+the phonondb curves +8.3%, +3.1% and +0.8% (see Dynamics for the measured
+Cp below 100K):
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
-No measured cross sections (EXFOR). Old and new file at 293.15 and 77K:
+No measured cross sections (EXFOR). Old, delivered and proposed file at
+293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
 Delivered to ncrystal-datalib (`results/datalib/`, written by
-`scripts/plots.py`): plots of the heat capacity against NIST-JANAF (to
-500K: above about 480K Cv is below Cp, and the two sets of curves differ
-by at most 0.1% up to 1000K), of the msd of each element against the Uiso
-of Carbonin et al. 2002 (X-ray, 298K) and Peterson et al. 1991 (neutron,
-293K), both of inverted spinels (the cation sites have mixed occupancy, so
-their Uiso are only roughly those of Mg and Al), and of the phonon spectra,
-with the phonondb variant (`output/MgAl2O4_sg227_MAS_phonondb.ncmat`) as an
-extra data file, and the summary of `results/summary.md`. No entropy plot:
-the NIST-JANAF entropy includes 8.075 J/(K mol) at 0K (cation disorder).
+`scripts/plots.py`), for the proposed file as final: plots of the heat
+capacity against Klemme and Ahrens 2007 (4.33 to 305.2K), King 1955 and
+NIST-JANAF (4 to 500K: above about 400K Cv is below Cp, and the two sets
+of curves differ by at most 0.2% up to 1000K), of the entropy against the
+S298 of Klemme and Ahrens and of King (the NIST-JANAF entropy includes
+8.075 J/(K mol) at 0K, cation disorder, so it is not shown), of the msd of
+each element against the Uiso of Carbonin et al. 2002 (X-ray, 298K) and
+Peterson et al. 1991 (neutron, 293K), both of inverted spinels (the
+cation sites have mixed occupancy, so their Uiso are only roughly those
+of Mg and Al), and of the phonon spectra, and the summary of
+`results/summary.md`. The old curves are mentioned in the comments only.
 
 ## Open issues
+
+- Decision: replace the VDOS curves by those of phonondb mp-3536
+  (`output/MgAl2O4_sg227_MAS.ncmat`). Neither agrees with the measured
+  heat capacity within its uncertainty.
+- The MP total DOS is closer to the measured heat capacity, but a data
+  file needs the force constants of mp-3536 (Materials Project API key).
+  An own DFT calculation is another route.
 
 - The file is a normal spinel, but real crystals have some inversion, which
   changes Bragg cross sections by about 2%. A decision for the
@@ -158,6 +240,14 @@ the NIST-JANAF entropy includes 8.075 J/(K mol) at 0K (cation disorder).
   COD 9007115.
 - R. C. Peterson, G. A. Lager, R. L. Hitterman, Am. Mineral. 76, 1455
   (1991), COD 9001364.
+- S. Klemme, M. Ahrens, Low-temperature heat capacities of MgAl2O4 and
+  spinels of the MgCr2O4-MgAl2O4 solid solution, Phys. Chem. Miner. 34,
+  59 (2007), https://doi.org/10.1007/s00269-006-0128-4
+- E. G. King, Heat capacities at low temperatures and entropies at
+  298.16 K of crystalline calcium and magnesium aluminates, J. Phys. Chem.
+  59, 218 (1955), https://doi.org/10.1021/j150525a005
+- M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table
+  Al-089.
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-3536,

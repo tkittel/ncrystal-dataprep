@@ -1,0 +1,19 @@
+{
+ "id": "king1955_mgal2o4",
+ "reference": {
+  "authors": ["E.G.King"],
+  "title": "Heat capacities at low temperatures and entropies at 298.16 K of crystalline calcium and magnesium aluminates",
+  "publication": "The Journal of Physical Chemistry 59 (1955) 218-219",
+  "year": 1955,
+  "doi": "10.1021/j150525a005"
+ },
+ "origin": "Heat capacity Cp of synthetic MgAl2O4 (heated at 1480-1500 C, degree of Mg-Al inversion not measured) per mol of MgAl2O4, by adiabatic calorimetry, converted from defined calories (4.1840 J) to J, all measured points of Table I, 53.55 to 296.31 K (the value at 298.16 K in parentheses left out).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [53.55, 57.72, 62.19, 66.84, 71.51, 76.17, 80.8, 85.02, 94.43, 105.62, 114.95, 124.87, 135.89, 146.36, 156.37, 165.9, 175.91, 185.86, 196.21, 206.36, 216.32, 228.03, 237.36, 245.85, 256.37, 266.66, 276.12, 286.54, 296.31],
+   "cp_J_per_K_mol": [4.435, 5.368, 6.657, 8.171, 9.795, 11.544, 13.435, 15.313, 19.815, 25.861, 30.895, 36.556, 43.053, 48.911, 54.852, 60.375, 65.856, 71.044, 76.232, 81.086, 85.814, 91.002, 94.935, 98.198, 102.131, 105.73, 108.91, 112.508, 115.144]
+  }
+ ]
+}

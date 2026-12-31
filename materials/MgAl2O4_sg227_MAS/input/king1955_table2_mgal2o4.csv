@@ -1,0 +1,17 @@
+# King, J. Phys. Chem. 59 (1955) 218, Table II (p. 219), row MgO.Al2O3:
+# entropy (cal per mol of MgAl2O4 and K) from 0 to 51 K (extrapolated with
+# the function D(397/T) + 2E(527/T) + 2E(667/T) + 2E(1040/T) of p. 218, D
+# and E Debye and Einstein functions, which fits the measured points from 51
+# to 298.16 K within 1.1%), from 51 to 298.16 K (from the measured points),
+# and the sum S(298.16 K) with its uncertainty.
+# Sample (p. 218): MgO.Al2O3 from pure hydrated alumina and reagent grade
+# magnesia, heated for several periods, including 15 hours at 1480-1500C,
+# 28.33% MgO and 71.62% Al2O3 (theory 28.34 and 71.66), X-ray pattern as in
+# the ASTM catalogue, 147.77 g, mol. wt. 142.28. Adiabatic calorimetry, 51 to
+# 298 K. Defined calorie: 1 cal = 4.1840 absolute joules (p. 218). The degree
+# of Mg-Al inversion is not stated (Klemme and Ahrens 2007, p. 70, estimate
+# 0.35 from the synthesis).
+part,S_cal_per_K_mol,err_cal_per_K_mol
+0-51K extrapolated,0.32,
+51-298.16K measured,18.94,
+S298.16,19.26,0.10

@@ -1,0 +1,20 @@
+{
+ "id": "shomate1947_anatase_entropy",
+ "reference": {
+  "authors": ["C.H.Shomate"],
+  "title": "Heat capacities at low temperatures of titanium dioxide (rutile and anatase)",
+  "publication": "Journal of the American Chemical Society 69 (1947) 218-219",
+  "year": 1947,
+  "doi": "10.1021/ja01194a008"
+ },
+ "origin": "Entropy S(298.16 K) of anatase (99.3% TiO2, a powder, corrected for 0.3% water) per mol of TiO2, by adiabatic calorimetry, converted from defined calories (4.1833 international joules, the unit of 4.1840 J) to J. Table II: from the measured points above 52 K, and extrapolated below with a sum of Debye and Einstein functions fitted to them (0.50 of 11.93 cal/(K mol)).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [298.16],
+   "s_J_per_K_mol": [49.92],
+   "s_err_J_per_K_mol": [0.29]
+  }
+ ]
+}

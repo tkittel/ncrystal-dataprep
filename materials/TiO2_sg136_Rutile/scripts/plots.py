@@ -22,18 +22,17 @@
 ################################################################################
 
 # Plots for the README: Bragg cross sections of the structures compared (also
-# without uij), Ti-O distances, VDOS curves (of the file, of the proposed
-# own DFPT, of phonondb with and without scaling, of the Materials
-# Project), heat
-# capacity against Mitsuhashi and Takahashi 1980 and NIST-JANAF, entropy
-# against NIST-JANAF, msd against the measured displacements (15 to
-# 1280K), phonon dispersion against inelastic neutron and X-ray scattering,
-# and total cross sections of the old, new and proposed file,
-# neutron-weighted DOS against the measured ones of Lan et al. 2015. Also a
-# check of the uij orientation with independent structure factors, and the
-# validation data for ncrystal-datalib. The curves of the molecular
-# dynamics (scripts/mlip.py) are compared too, and the harmonic phonons of
-# the potentials with phonondb.
+# without uij), Ti-O distances, VDOS curves (of the file, of the proposed own
+# DFPT, of phonondb with and without scaling, of the Materials Project), heat
+# capacity against Shomate 1947, Mitsuhashi and Takahashi 1980 and NIST-JANAF,
+# entropy against Shomate 1947 and NIST-JANAF, msd against the measured
+# displacements (15 to 1280K), phonon dispersion against inelastic neutron and
+# X-ray scattering, and total cross sections of the old, new and proposed
+# file, neutron-weighted DOS against the measured ones of Lan et al. 2015.
+# Also a check of the uij orientation with independent structure factors, and
+# the validation data for ncrystal-datalib. The curves of the molecular
+# dynamics (scripts/mlip.py) are compared too, and the harmonic phonons of the
+# potentials with phonondb.
 
 import json
 import math
@@ -467,6 +466,57 @@ def mitsuhashi():
     return ( np.array( [ float( x['T'] ) for x in r ] ),
              np.array( [ float( x['Cp'] ) for x in r ] ) )
 
+def shomate():
+    # T (K) and Cp (J/(K mol TiO2)) measured by Shomate 1947 (Table I, the
+    # smooth value at 298.16 K left out), and S(298.16 K) with its
+    # uncertainty (Table II), from defined calories (4.1840 J).
+    r = [ x for x in rows( 'shomate1947_table1_rutile.csv' )
+          if x['smooth'] == '0' ]
+    s = rows( 'shomate1947_table2_rutile.csv' )[-1]
+    return ( np.array( [ float( x['T_K'] ) for x in r ] ),
+             4.184 * np.array( [ float( x['Cp_cal_per_K_mol'] ) for x in r ] ),
+             4.184 * float( s['S_cal_per_K_mol'] ),
+             4.184 * float( s['err_cal_per_K_mol'] ) )
+
+# Ranges (K) of the measured points of Shomate 1947 averaged.
+shomate_ranges = ( ( 52, 70 ), ( 70, 100 ), ( 100, 150 ), ( 150, 200 ),
+                   ( 200, 250 ), ( 250, 300 ) )
+
+def print_shomate():
+    # Cv/Cp-1 of the candidates against Shomate 1947, mean over
+    # shomate_ranges, with the Cp - Cv expected from Kirby 1967 (rows from
+    # 110 K, interpolated, 0 at 0 K), S(298.15 K)/S-1, and the Debye
+    # temperatures at 0 K and at the first measured point.
+    T, cp, s298, u298 = shomate()
+    Tk, dk = cp_minus_cv()
+    e = np.interp( T, np.concatenate( ( [ 0 ], Tk ) ),
+                   np.concatenate( ( [ 0 ], dk ) ) )
+    print( f'Shomate 1947: S(298.16K) {s298:.2f}({u298:.2f}) J/(K mol), Debye'
+           f' temperature of Cp at {T[0]:g} K'
+           f' {compare.debye_from_cv( T[:1], cp[:1] / 3 )[0]:.0f} K,'
+           ' expected Cv/Cp-1 from Kirby 1967 per range ' + ', '.join(
+               f'{-e[m].mean():+.4f}' for m in compare.in_ranges(
+                   T, shomate_ranges, closed = True ) ) )
+    T0, cp0 = mitsuhashi()
+    sel = T >= 80
+    print( 'Mitsuhashi 1980 / Shomate 1947 - 1 from 80 K: ' + ', '.join(
+        f'{t:g}K {np.interp( t, T0, cp0 ) / c - 1:+.3f}'
+        for t, c in zip( T[sel], cp[sel], strict = True )
+        if round( t ) % 30 < 11 ) )
+    for lbl, f in dyn():
+        d = compare.cv_file( f, T ) / ( cp / 3 ) - 1
+        s = compare.entropy_file( f, [ 298.15 ] )[0]
+        th0 = compare.debye_from_t3( compare.cv_file( f, [ 1.0 ] )[0] )
+        th1 = compare.debye_from_cv( T[:1], compare.cv_file( f, T[:1] ) )[0]
+        print( f'{lbl}: mean Cv/Cp-1 against Shomate 1947 ' + ', '.join(
+            f'{lo}-{hi}K {d[m].mean():+.3f}' for ( lo, hi ), m in zip(
+                shomate_ranges, compare.in_ranges( T, shomate_ranges,
+                                                   closed = True ),
+                strict = True ) )
+               + f'. S(298.15K)/S-1 {s / ( s298 / 3 ) - 1:+.3f},'
+               f' Debye temperature at 0 K {th0:.0f} K, at {T[0]:g} K'
+               f' {th1:.0f} K' )
+
 def cp_minus_cv():
     # T (K) and (Cp - Cv)/Cp = T V beta^2 / (K_T Cp) from Table 4 of Kirby
     # 1967 (K_T = K_S + T V beta^2 / Cp).
@@ -483,6 +533,7 @@ def plot_cp( plt ):
     # Cv of the candidates against the Cp of Mitsuhashi and Takahashi 1980
     # and of NIST-JANAF, with the Cp - Cv of Kirby 1967.
     T, cp = mitsuhashi()
+    Ts, cps, _, _ = shomate()
     Tj, cpj, _ = compare.janaf( janaf_table, tmin = 100, tmax = 1100 )
     Tk, dk = cp_minus_cv()
     Tc = np.linspace( 20, 1100, 200 )
@@ -494,12 +545,17 @@ def plot_cp( plt ):
         axs[0].plot( Tc, compare.cv_file( f, Tc ), label = lbl, **st )
         d = compare.cv_file( f, T ) / ( cp / 3 ) - 1
         axs[1].plot( T, d, marker = 'o', ms = 2.5, **st )
+        axs[1].plot( Ts, compare.cv_file( f, Ts ) / ( cps / 3 ) - 1,
+                     marker = 'D', ms = 2.5, ls = 'none', mfc = 'none',
+                     color = st['color'] )
         print( f'{lbl}: Cv/Cp-1 (Mitsuhashi) ' + ', '.join(
             f'{t:g}K {x:+.3f}' for t, x in zip( T, d, strict = True )
             if t in ( 80, 100, 120, 160, 200, 298.15, 400, 500, 700,
                       1000 ) ) )
     axs[0].plot( T, cp / 3, 'ko', ms = 3, label = compare.measured(
         'Cp, Mitsuhashi 1980' ) )
+    axs[0].plot( Ts, cps / 3, 'kD', ms = 3, mfc = 'none',
+                 label = compare.measured( 'Cp, Shomate 1947' ) )
     axs[0].plot( Tj, cpj / 3, 's', ms = 3, mfc = 'none', color = 'k',
                  label = 'Cp, NIST-JANAF O-043 (evaluation)' )
     axs[1].plot( Tk, -dk, 'k-', lw = 1.2, label = 'Cv/Cp - 1 expected from'
@@ -507,6 +563,8 @@ def plot_cp( plt ):
     axs[1].plot( Tj, cpj / np.interp( Tj, T, cp ) - 1, 's', ms = 3,
                  mfc = 'none', color = 'k',
                  label = 'Cp of NIST-JANAF / Cp of Mitsuhashi - 1' )
+    axs[1].plot( [], [], 'D', ms = 2.5, mfc = 'none', color = 'k',
+                 label = 'Cv / Cp(Shomate) - 1, same colours' )
     for t, x in zip( Tk, dk, strict = True ):
         if t in ( 110, 300, 550 ):
             print( f'(Cp-Cv)/Cp at {t:g}K: {x:.4f} (Kirby 1967)' )
@@ -516,7 +574,7 @@ def plot_cp( plt ):
     axs[0].set_ylabel( 'Heat capacity [J/(K mol atoms)]' )
     axs[0].legend( frameon = False, fontsize = 6.5 )
     axs[1].axhline( 0, color = 'k', lw = 0.5 )
-    axs[1].set_ylabel( 'Cv / Cp(Mitsuhashi) - 1' )
+    axs[1].set_ylabel( 'Cv / Cp - 1' )
     axs[1].set_ylim( -0.15, 0.25 )
     axs[1].legend( frameon = False, fontsize = 6.5 )
     axs[1].set_xlabel( 'Temperature [K]' )
@@ -917,6 +975,11 @@ refs = {
                       ' oxides, TiO2 and SnO2', 'Journal of the Ceramic'
                       ' Association, Japan 92 (1984) 219-223', 1984,
                       '10.2109/jcersj1950.92.1064_219' ),
+    'shomate1947' : ref( [ 'C.H.Shomate' ], 'Heat capacities at low'
+                         ' temperatures of titanium dioxide (rutile and'
+                         ' anatase)', 'Journal of the American Chemical'
+                         ' Society 69 (1947) 218-219', 1947,
+                         '10.1021/ja01194a008' ),
     'mitsuhashi1980' : ref( [ 'T.Mitsuhashi', 'Y.Takahashi' ],
                             'Measurement and analysis of high-temperature'
                             ' heat capacity of rutile', 'Journal of the'
@@ -1040,6 +1103,25 @@ def export_zone_centre():
                             for d, b, v, e, _ in sound_velocities() ] )
 
 def export_thermo():
+    Ts, cps, s298, u298 = shomate()
+    how = ( ' of rutile (99.7% TiO2, a powder) per mol of TiO2, by adiabatic'
+            ' calorimetry, converted from defined calories (4.1833'
+            ' international joules, the unit of 4.1840 J) to J.' )
+    compare.export_literature(
+        'shomate1947_tio2', refs['shomate1947'], 'Heat capacity Cp' + how
+        + f' All measured points of Table I, {Ts[0]:g} to {Ts[-1]:g} K (the'
+        ' value at 298.16 K, read from a smooth curve, left out). Stated'
+        ' maximum precision uncertainty 0.3%.', 'heat_capacity',
+        [ { 'temperatures_K' : Ts.tolist(),
+            'cp_J_per_K_mol' : [ round( x, 4 ) for x in cps ] } ] )
+    compare.export_literature(
+        'shomate1947_tio2_entropy', refs['shomate1947'], 'Entropy S(298.16'
+        ' K)' + how + ' Table II: from the measured points above 52 K, and'
+        ' extrapolated below with a sum of Debye and Einstein functions'
+        ' fitted to them (0.60 of 12.01 cal/(K mol)).', 'entropy',
+        [ { 'temperatures_K' : [ 298.16 ],
+            's_J_per_K_mol' : [ round( s298, 2 ) ],
+            's_err_J_per_K_mol' : [ round( u298, 2 ) ] } ] )
     T, cp = mitsuhashi()
     compare.export_literature(
         'mitsuhashi1980_tio2', refs['mitsuhashi1980'],
@@ -1245,13 +1327,21 @@ title = "heat capacity"
 cfg = [""]
 comment = "Cv of the phonon spectra against the measured Cp. Cv should lie \
 below Cp by the thermal expansion term, 0.4% at 110K and 1.1% at 300K (Kirby \
-1967). {fn} is 3.7% above the measurement of Mitsuhashi and Takahashi at \
-80K, 3.1% at 100K and 1.4% at 300K, so 2.5 to 4% above the Cv this implies \
-from 80 to 300K, and 1.6% at 550K. They state a reproducibility of 0.5% \
-(below 130K their values are 1 to 2% above older calorimetry). NIST-JANAF \
-agrees with them within 0.7% from 200 to 1100K."
+1967). Against the adiabatic calorimetry of Shomate 1947 (52 to 298K, \
+precision 0.3%), {fn} is 5.6%, 5.4% and 4.0% above the measured Cp on \
+average from 52 to 70, 70 to 100 and 100 to 150K, and 1.5% from 250 to \
+300K: its transverse acoustic modes are too soft (Cv can not exceed Cp). \
+Against the laser-flash calorimetry of Mitsuhashi and Takahashi 1980 \
+(reproducibility 0.5%, 1 to 2% above Shomate below 130K) it is 3.7% above \
+at 80K, 3.1% at 100K, 1.4% at 300K and 1.6% at 550K. NIST-JANAF agrees with \
+Mitsuhashi and Takahashi within 0.7% from 200 to 1100K."
 xmin = 20
 xmax = 600
+
+[[plot.data]]
+literature = "shomate1947_tio2"
+divide_by = 3
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "mitsuhashi1980_tio2"
@@ -1267,11 +1357,19 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropy of NIST-JANAF (from calorimetry). {fn} is 7.7% above it \
-at 100K, 3.5% at 298.15K and within 2.2% from 500 to 1500K: the entropy \
-implies phonon energies 1 to 2.5% above those of {fn}."
+comment = "Entropy of Shomate 1947 at 298.16K (50.25 J/(K mol), \
+uncertainty 0.21, of which 5% extrapolated below 52K) and of NIST-JANAF \
+(from calorimetry). {fn} is 3.6% above Shomate 1947 at 298.15K. Against \
+NIST-JANAF it is 7.7% above at 100K, 3.5% at 298.15K and within 2.2% from \
+500 to 1500K: the entropy implies phonon energies 1 to 2.5% above those of \
+{fn}."
 xmin = 50
 xmax = 1500
+
+[[plot.data]]
+literature = "shomate1947_tio2_entropy"
+divide_by = 3
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "janaf_o043_tio2_entropy"
@@ -1542,6 +1640,7 @@ def main():
     plot_vdos( plt )
     plot_thermo()
     plot_cp( plt )
+    print_shomate()
     plot_msd( plt )
     plot_dispersion( plt )
     plot_ins( plt )

@@ -8,7 +8,8 @@ Polycrystal Bragg cross sections at 293K (0.5 to 1.8 Aa) are within 2%
 of those with the mean displacements measured by diffraction at room
 temperature, the displacements of O are within the spread of these, the
 sound velocities within 8% (two transverse modes 15 and 29% faster), and
-the heat capacity is 2.5 to 4% high from 80 to 300K. The transverse
+the heat capacity is 5.6% high from 52 to 100K and 1.5% from 250 to 300K
+(calorimetry of Shomate 1947). The transverse
 acoustic modes are strongly anharmonic, and 10 to 23% too soft in the
 calculation at 300K (measured TA energies read off figures): the
 displacements of Ti are 20% too large at room temperature, and up to 31%

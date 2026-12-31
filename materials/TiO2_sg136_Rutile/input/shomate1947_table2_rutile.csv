@@ -1,0 +1,16 @@
+# Shomate, J. Am. Chem. Soc. 69 (1947) 218, Table II (p. 219), rutile
+# column: entropy (cal per mol of TiO2 and K, "E.U./mole") from 0 to 52.00 K
+# (extrapolated with the function D(318/T) + 2E(685/T) of p. 219, D and E
+# Debye and Einstein functions, which fits all measured points within 2.0%),
+# from 52.00 to 298.16 K (from the measured points), and the sum S(298.16 K)
+# with its uncertainty.
+# Sample (p. 218): rutile precipitated from a solution of titanium metal,
+# heated to 1000C, -60 mesh powder, 99.7% TiO2, 258.75 g. No impurity
+# corrections, weights corrected to vacuum. Mol. wt. 79.90. Defined calorie:
+# 1 cal = 4.1833 international joules (p. 218, after Mueller and Rossini
+# 1944), the unit that King, J. Phys. Chem. 59 (1955) 218 gives as 4.1840
+# absolute joules. Maximum precision uncertainty 0.3% (p. 219).
+part,S_cal_per_K_mol,err_cal_per_K_mol
+0-52.00K extrapolated,0.60,
+52.00-298.16K measured,11.41,
+S298.16,12.01,0.05

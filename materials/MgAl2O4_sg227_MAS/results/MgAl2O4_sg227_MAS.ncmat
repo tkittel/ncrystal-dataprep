@@ -24,7 +24,10 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-3536
 #
 # The VDOS curves were calculated using Phonopy[1] input files from[2] and
-# OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
+# OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. They
+# are too soft at low energies: their harmonic heat capacity is +34% from the
+# heat capacity measured by Klemme and Ahrens [4] on average from 10 to 50K,
+# and +18% from 50 to 100K.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
@@ -37,6 +40,10 @@ NCMAT v8
 #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 #       Chemical Theory and Computation 16 (2020) 5212,
 #       https://doi.org/10.1021/acs.jctc.0c00569
+#  [4]: Klemme, S. and Ahrens, M., "Low-temperature heat capacities of MgAl2O4
+#       and spinels of the MgCr2O4-MgAl2O4 solid solution", Physics and
+#       Chemistry of Minerals 34 (2007) 59,
+#       https://doi.org/10.1007/s00269-006-0128-4
 #
 # The shapes of the anisotropic displacements (uij) of Al and O were
 # calculated with Phonopy for 293K, from the PBEsol phonon calculation of

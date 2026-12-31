@@ -22,21 +22,22 @@
 ################################################################################
 
 # Plots for the README: Bragg cross sections of the structures compared,
-# Ti-O distances, VDOS curves, heat capacity and entropy against NIST-JANAF,
+# Ti-O distances, VDOS curves, heat capacity against the measurements of
+# Shomate 1947 (52 to 296 K), heat capacity and entropy against NIST-JANAF,
 # msd against the measured displacements, and total cross sections of the
 # old, delivered and proposed file. Also a check of the uij orientation with
-# independent structure factors, and the files for ncrystal-datalib:
-# validation plots, the data of NIST-JANAF, Howard et al. 1991 and Horn et
-# al. 1972, and the phonondb variant.
+# independent structure factors, and the files for ncrystal-datalib, for the
+# proposed data file as final: validation plots, the data of Shomate 1947,
+# NIST-JANAF, Howard et al. 1991 and Horn et al. 1972.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 import produce
-from produce import fn, fn_phonondb
+from produce import fn
 
-from ncdataprep import compare, matutils, review
+from ncdataprep import compare, matutils, plots, review
 
 name = 'Anatase'
 janaf_table = 'O-042'
@@ -44,6 +45,12 @@ elements = ( 'Ti', 'O' )
 OLD = compare.old( 'phonondb 2018 + OCLIMAX (Ramic)' )
 NEW = compare.proposed( 'phonondb mp-390 (PBEsol)' )
 ALT1 = compare.candidate( 'Materials Project (mp-390)' )
+SHOMATE = 'Shomate 1947'
+# Stated maximum precision uncertainty of Shomate 1947 (p. 219).
+shomate_unc = 0.003
+# Ranges (K) of the measured points of Shomate 1947 averaged.
+shomate_ranges = ( ( 52, 70 ), ( 70, 100 ), ( 100, 150 ), ( 150, 200 ),
+                   ( 200, 250 ), ( 250, 300 ) )
 # Ueq (Aa^2) of the CIF files (Howard 1991 with its uij columns in the right
 # order, see UPSTREAM_ERRORS.md):
 measured = ( ( compare.measured( 'Howard 1991, neutron (Ueq)' ), 295,
@@ -57,13 +64,13 @@ def files():
                '--' ),
              ( 'delivered file (old VDOS)', matutils.subdir( 'results' ) / fn,
                '-' ),
-             ( 'proposed (phonondb)', matutils.subdir( 'output' )
-               / fn_phonondb, ':' ) )
+             ( 'proposed (phonondb)', matutils.subdir( 'output' ) / fn,
+               ':' ) )
 
 def dyn():
     # (label, file) of the VDOS curves compared in the msd and thermo plots.
     return ( ( OLD, matutils.subdir( 'input' ) / fn ),
-             ( NEW, matutils.subdir( 'output' ) / fn_phonondb ) )
+             ( NEW, matutils.subdir( 'output' ) / fn ) )
 
 def structures():
     inp = matutils.subdir( 'input' )
@@ -89,6 +96,88 @@ def vdos():
         ( NEW, { e : ( E, ph[e] ) for e in elements } ),
         ( ALT1, { e : ( Em, mp[e] ) for e in elements } ) ],
                       produce.fractions, 0.11 )
+
+def mp_total():
+    # Total VDOS of the Materials Project (mp-390), normalised.
+    E, mp = review.read_curves( matutils.subdir( 'output' ) / 'vdos_mp.txt' )
+    g = sum( produce.fractions[e] * mp[e] for e in elements )
+    return E, g / np.trapezoid( g, E )
+
+def cv_only( T ):
+    # {label: Cv} per mol of atoms at temperatures T of the curves of dyn()
+    # and of the Materials Project.
+    out = { lbl : compare.cv_file( f, T ) for lbl, f in dyn() }
+    E, g = mp_total()
+    out[ALT1] = np.array( [ compare.cv( E, g, t ) for t in T ] )
+    return out
+
+def cv_s( T ):
+    # {label: (Cv, S)} per mol of atoms at temperatures T of the curves of
+    # dyn() and of the Materials Project.
+    E, g = mp_total()
+    s = { lbl : compare.entropy_file( f, T ) for lbl, f in dyn() }
+    s[ALT1] = np.array( [ compare.entropy( E, g, t ) for t in T ] )
+    return { lbl : ( c, s[lbl] ) for lbl, c in cv_only( T ).items() }
+
+def shomate_numbers():
+    # Per curve: Cv/Cp-1 at the measured points of Shomate 1947, their mean
+    # over shomate_ranges, S(298.15K)/S-1 against Shomate's S(298.16K), and
+    # the Debye temperatures at 0K and at the first measured point.
+    T, cp, s298, _ = produce.shomate()
+    d = cv_s( np.concatenate( ( T, [ 298.15 ] ) ) )
+    c1 = cv_only( [ 1.0 ] )
+    th = compare.debye_from_cv( T[:1], cp[:1] / 3 )[0]
+    out = {}
+    for lbl, ( c, sv ) in d.items():
+        dev = c[:-1] / ( cp / 3 ) - 1
+        out[lbl] = { 'dev' : dev, 'raw' : [ dev[m].mean() for m in
+                                             compare.in_ranges(
+                                                 T, shomate_ranges,
+                                                 closed = True ) ],
+                     's298' : sv[-1] / ( s298 / 3 ) - 1,
+                     'dlne' : ( sv[-1] - s298 / 3 ) / ( 3 * compare.R ),
+                     'theta0' : compare.debye_from_t3( c1[lbl][0] ),
+                     'theta1' : compare.debye_from_cv( T[:1], c[:1] )[0] }
+    return T, cp, out, th
+
+def plot_shomate():
+    # Cv of the curves against the Cp measured by Shomate 1947, and Cv/Cp-1
+    # at the measured points with the stated precision (band), per mol of
+    # atoms.
+    plt = plots.plt()
+    T, cp, n, th = shomate_numbers()
+    Tc = np.linspace( 5, 310, 200 )
+    curves = cv_only( Tc )
+    fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.6 ), sharex = True,
+                             layout = 'constrained' )
+    labels = list( n )
+    for lbl, st in zip( labels, compare.styles( labels ), strict = True ):
+        axs[0].plot( Tc, curves[lbl], label = f'Cv, {lbl}', **st )
+        axs[1].plot( T, 100 * n[lbl]['dev'], marker = 'o', ms = 2.5,
+                     label = lbl, **st )
+    meas = compare.measured( f'{SHOMATE} (adiabatic calorimetry)' )
+    axs[0].plot( T, cp / 3, 'o', ms = 3, label = f'Cp, {meas}',
+                 **compare.style( meas ) )
+    axs[1].axhspan( -100 * shomate_unc, 100 * shomate_unc, color = '0.85',
+                    label = f'precision of {SHOMATE} (0.3%)' )
+    axs[1].axhline( 0, color = 'k', lw = 0.5 )
+    axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
+    axs[1].set_xlabel( 'Temperature [K]' )
+    axs[1].set_xlim( 0, 310 )
+    axs[0].set_ylim( 0, None )
+    for ax in axs:
+        ax.legend( frameon = False, fontsize = 7 )
+    plots.save( fig, 'shomate.svg' )
+    print( f'{SHOMATE}: Debye temperature of the measured Cp at {T[0]:g} K'
+           f' {th:.0f} K' )
+    for lbl, d in n.items():
+        print( f'{lbl}: mean Cv/Cp-1 against {SHOMATE} ' + ', '.join(
+            f'{lo}-{hi} K {spct( x )}' for ( lo, hi ), x in zip(
+                shomate_ranges, d['raw'], strict = True ) )
+               + f'. S(298.15K)/S-1 {spct( d["s298"] )}, Debye temperature'
+               f' at 0 K {d["theta0"]:.0f} K, at {T[0]:g} K'
+               f' {d["theta1"]:.0f} K' )
 
 def pct( x ):
     # A relative difference as a percentage, without sign.
@@ -151,8 +240,8 @@ def thermo_numbers():
 def validation():
     T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()
     at = { t : T.index( t ) for t in ( 100, 200, 298.15, 500, 1000, 1200 ) }
-    # The heat capacity plot ends where Cp exceeds the harmonic Cv of both
-    # data files by more than they differ.
+    # The heat capacity plot ends where Cp of NIST-JANAF exceeds the
+    # harmonic Cv of both curves by more than they differ.
     xmax = next( t for t, x, y in zip( T, c, cpd, strict = True )
                  if min( -x, -y ) > abs( x - y ) )
     f, fpd = ( f for _, f, _ in files()[1:] )
@@ -160,47 +249,52 @@ def validation():
     tm = measured[0][1]
     m, mpd = msd_at( f, tm ), msd_at( fpd, tm )
     rel = lambda x, y: f'{100 * ( x / y - 1 ):+.0f}%' # noqa: E731
-    reason = (
-        'VDOS from the later version of the PBEsol phonon calculation of'
-        ' phonondb (mp-390) from which the curves of'
-        f' {fn} were made, stiffer at low energies. Its mean squared'
-        f' displacements at {tm} K, {mpd["Ti"]:.4f} (Ti) and'
-        f' {mpd["O"]:.4f} Aa^2 (O), are {rel( mpd["Ti"], h["Ti"][1] )} and'
-        f' {rel( mpd["O"], h["O"][1] )} from the Ueq measured by Howard et'
-        f' al. 1991 ({fn}: {rel( m["Ti"], h["Ti"][1] )} and'
-        f' {rel( m["O"], h["O"][1] )}). The entropy of NIST-JANAF implies'
-        f' phonon energies {pct( spd[at[298.15]] )} above its own at 298.15'
-        f' K ({fn}: {pct( s[at[298.15]] )}).' )
+    Ts, _, n, th = shomate_numbers()
+    _, _, s298, u298 = produce.shomate()
+    new, old = n[NEW], n[OLD]
+    rng = lambda d: ', '.join( spct( x ) for x in d['raw'][:3] ) # noqa: E731
+    oclimax = 'the curves made with OCLIMAX from the 2018 version of' \
+        ' phonondb mp-390'
     cp_comment = (
-        'NIST-JANAF table O-042 (anatase, an evaluation of calorimetry). The'
-        f' harmonic Cv of {fn} is {spct( c[at[100]] )},'
-        f' {spct( c[at[200]] )} and {spct( c[at[298.15]] )} from Cp at 100,'
-        ' 200 and 298.15 K, that of phonondb'
-        f' {spct( cpd[at[100]] )}, {spct( cpd[at[200]] )} and'
-        f' {spct( cpd[at[298.15]] )}. From {xmax:g} K Cp exceeds the'
-        ' harmonic Cv of both by more than they differ (by thermal'
-        f' expansion and anharmonicity), so the plot ends at {xmax:g} K.'
-        ' No heat capacities of anatase below 100 K are among the data'
-        ' used.' )
+        f'{SHOMATE} (adiabatic calorimetry of a 99.3% powder, {Ts[0]:g} to'
+        f' {Ts[-1]:g} K, precision 0.3%) and NIST-JANAF table O-042 (an'
+        f' evaluation, from 100 K). The harmonic Cv of {fn} (phonondb'
+        f' mp-390) is {rng( new )} from the measured Cp on average from 52'
+        f' to 70, 70 to 100 and 100 to 150 K, and {spct( new["raw"][-1] )}'
+        ' from 250 to 300 K: its low energy phonons are too soft (Cv can not'
+        ' exceed Cp, so the excess is a lower bound of the error).'
+        f' {oclimax[0].upper()}{oclimax[1:]} are softer still:'
+        f' {rng( old )} and {spct( old["raw"][-1] )}. Debye temperature of'
+        f' the measured Cp at {Ts[0]:g} K: {th:.0f} K, of {fn}'
+        f' {new["theta1"]:.0f} K. From {xmax:g} K Cp of NIST-JANAF exceeds'
+        ' the harmonic Cv of both curves by more than they differ (by'
+        f' thermal expansion and anharmonicity), so the plot ends at'
+        f' {xmax:g} K. No heat capacities of anatase below {Ts[0]:g} K are'
+        ' among the data used.' )
     s_comment = (
-        'NIST-JANAF table O-042 (anatase, metastable with respect to rutile'
-        ' at all temperatures). The entropy implies phonon energies'
-        f' {pct( s[at[100]] )} above those of {fn} at 100 K,'
-        f' {pct( s[at[298.15]] )} at 298.15 K and {pct( s[at[1000]] )} at'
-        f' 1000 K, and {pct( spd[at[100]] )}, {pct( spd[at[298.15]] )} and'
-        f' {pct( spd[at[1000]] )} above those of phonondb.' )
+        f'{SHOMATE} (S(298.16 K) = {s298:.2f} J/(K mol), uncertainty'
+        f' {u298:.2f}, of which 4% extrapolated below 52 K) and NIST-JANAF'
+        ' table O-042 (anatase, metastable with respect to rutile at all'
+        f' temperatures). The harmonic entropy of {fn} is'
+        f' {spct( new["s298"] )} from that of {SHOMATE} at 298.15 K, which'
+        f' implies phonon energies {pct( new["dlne"] )} above those of'
+        f' {fn} ({oclimax}: {spct( old["s298"] )}, implied phonon energies'
+        f' {pct( old["dlne"] )} higher). Against NIST-JANAF the'
+        f' implied phonon energies are {pct( spd[at[100]] )} and'
+        f' {pct( spd[at[1000]] )} above those of {fn} at 100 and 1000 K'
+        f' ({oclimax}: {pct( s[at[100]] )} and {pct( s[at[1000]] )}).' )
     horn = measured[1][2]
     msd_comment = { el : (
         f'Ueq of {el} from the anisotropic displacements of Howard et al.'
         ' 1991 (Rietveld refinement of neutron powder diffraction at room'
         f' temperature, taken as {tm} K, uncertainties not in the CIF):'
-        f' {h[el][1]:.4f} Aa^2. {fn} gives {m[el]:.4f} Aa^2 at {tm} K'
-        f' ({rel( m[el], h[el][1] )}), phonondb {mpd[el]:.4f} Aa^2'
-        f' ({rel( mpd[el], h[el][1] )}). Shown on request: Uiso of Horn et'
+        f' {h[el][1]:.4f} Aa^2. {fn} gives {mpd[el]:.4f} Aa^2 at {tm} K'
+        f' ({rel( mpd[el], h[el][1] )}), {oclimax} {m[el]:.4f} Aa^2'
+        f' ({rel( m[el], h[el][1] )}). Shown on request: Uiso of Horn et'
         ' al. 1972 (X-ray diffraction on a single crystal at 25 C),'
         f' {horn[el]:.4f} Aa^2.' ) for el in elements }
     def uij_comment( el ):
-        u, uf = h[el][0], file_uij( f, el, tm )
+        u, uf = h[el][0], file_uij( fpd, el, tm )
         an = lambda x: matutils.anisotropy( # noqa: E731
             np.linalg.eigvalsh( tensor( x ) ) )
         comps = ( 'U11 and U33', ( 0, 2 ) ) if el == 'Ti' else \
@@ -251,14 +345,8 @@ literature = "howard1991_anatase_uij_{el.lower()}"
 ''' for el in elements )
     return f'''\
 # Validation of {fn} against the heat capacity and entropy
-# of NIST-JANAF and the displacements of Ti and O from neutron diffraction
-# on a powder.
-
-[[datafile]]
-file = "{fn_phonondb}"
-label = "phonondb (PBEsol)"
-reason = {q( reason )}
-extra = true
+# measured by Shomate 1947, those of NIST-JANAF and the displacements of Ti
+# and O from neutron diffraction on a powder.
 
 [[plot]]
 kind = "heat_capacity"
@@ -267,6 +355,11 @@ cfg = [""]
 comment = {q( cp_comment )}
 xmin = 5
 xmax = {xmax:g}
+
+[[plot.data]]
+literature = "shomate1947_anatase"
+divide_by = 3
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "janaf_o042_anatase"
@@ -280,6 +373,11 @@ cfg = [""]
 comment = {q( s_comment )}
 xmin = 5
 xmax = 1200
+
+[[plot.data]]
+literature = "shomate1947_anatase_entropy"
+divide_by = 3
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "janaf_o042_anatase_entropy"
@@ -299,11 +397,34 @@ def ref( authors, title, publication, year, doi ):
              'publication' : publication, 'year' : year, 'doi' : doi }
 
 def datalib():
-    # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF,
-    # Howard et al. 1991 and Horn et al. 1972, and the data file with the
-    # phonon spectra of phonondb.
+    # Files for ncrystal-datalib, for the proposed data file as final:
+    # validation plots, the data of Shomate 1947, NIST-JANAF, Howard et al.
+    # 1991 and Horn et al. 1972.
     compare.export_validation( fn, validation() )
-    compare.export_datafile( fn_phonondb )
+    sref = ref( [ 'C.H.Shomate' ], 'Heat capacities at low temperatures of'
+                ' titanium dioxide (rutile and anatase)', 'Journal of the'
+                ' American Chemical Society 69 (1947) 218-219', 1947,
+                '10.1021/ja01194a008' )
+    Ts, cps, s298, u298 = produce.shomate()
+    how = ( ' of anatase (99.3% TiO2, a powder, corrected for 0.3% water)'
+            ' per mol of TiO2, by adiabatic calorimetry, converted from'
+            ' defined calories (4.1833 international joules, the unit of'
+            ' 4.1840 J) to J.' )
+    compare.export_literature(
+        'shomate1947_anatase', sref, 'Heat capacity Cp' + how + ' All'
+        f' measured points of Table I, {Ts[0]:g} to {Ts[-1]:g} K (the value'
+        ' at 298.16 K, read from a smooth curve, left out). Stated maximum'
+        ' precision uncertainty 0.3%.', 'heat_capacity',
+        [ { 'temperatures_K' : Ts.tolist(),
+            'cp_J_per_K_mol' : [ round( x, 4 ) for x in cps ] } ] )
+    compare.export_literature(
+        'shomate1947_anatase_entropy', sref, 'Entropy S(298.16 K)' + how
+        + ' Table II: from the measured points above 52 K, and extrapolated'
+        ' below with a sum of Debye and Einstein functions fitted to them'
+        ' (0.50 of 11.93 cal/(K mol)).', 'entropy',
+        [ { 'temperatures_K' : [ 298.16 ],
+            's_J_per_K_mol' : [ round( s298, 2 ) ],
+            's_err_J_per_K_mol' : [ round( u298, 2 ) ] } ] )
     jref = ref( [ 'M.W.Chase' ], 'NIST-JANAF Thermochemical Tables, Fourth'
                 ' Edition, table O-042 (titanium oxide, anatase)', 'Journal'
                 ' of Physical and Chemical Reference Data, Monograph 9 (1998)',
@@ -375,6 +496,7 @@ def main():
                       produce.hall, lambda el, u: [ u[1], u[0], *u[2:] ]
                       if el == 'O' else u, 'U11, U22 of O swapped' )
     vdos()
+    plot_shomate()
     review.plot_thermo( dyn(), 'O-042', 3, 1200,
                         ( 100, 200, 298.15, 500, 1000 ) )
     ph = review.phonopy_results()['elements']

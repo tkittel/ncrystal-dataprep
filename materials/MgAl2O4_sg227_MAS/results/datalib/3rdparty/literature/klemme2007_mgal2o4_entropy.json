@@ -1,0 +1,20 @@
+{
+ "id": "klemme2007_mgal2o4_entropy",
+ "reference": {
+  "authors": ["S.Klemme", "M.Ahrens"],
+  "title": "Low-temperature heat capacities of MgAl2O4 and spinels of the MgCr2O4-MgAl2O4 solid solution",
+  "publication": "Physics and Chemistry of Minerals 34 (2007) 59-72",
+  "year": 2007,
+  "doi": "10.1007/s00269-006-0128-4"
+ },
+ "origin": "Entropy S298 of synthetic polycrystalline MgAl2O4 (annealed at 973 K and quenched, degree of Mg-Al inversion not measured) per mol of MgAl2O4, by quasi-adiabatic step-heating calorimetry, from the integrated Cp/T with a T^3 law below the data (Table 3).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [298.15],
+   "s_J_per_K_mol": [80.9],
+   "s_err_J_per_K_mol": [0.6]
+  }
+ ]
+}

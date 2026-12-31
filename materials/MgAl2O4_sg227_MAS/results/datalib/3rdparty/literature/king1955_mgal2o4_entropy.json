@@ -1,0 +1,20 @@
+{
+ "id": "king1955_mgal2o4_entropy",
+ "reference": {
+  "authors": ["E.G.King"],
+  "title": "Heat capacities at low temperatures and entropies at 298.16 K of crystalline calcium and magnesium aluminates",
+  "publication": "The Journal of Physical Chemistry 59 (1955) 218-219",
+  "year": 1955,
+  "doi": "10.1021/j150525a005"
+ },
+ "origin": "Entropy S(298.16 K) of synthetic MgAl2O4 (heated at 1480-1500 C, degree of Mg-Al inversion not measured) per mol of MgAl2O4, by adiabatic calorimetry, converted from defined calories (4.1840 J) to J, from the measured points above 51 K and extrapolated below with a sum of Debye and Einstein functions fitted to them (0.32 of 19.26 cal/(K mol), Table II).",
+ "terms": "publication-values",
+ "quantity": "entropy",
+ "series": [
+  {
+   "temperatures_K": [298.16],
+   "s_J_per_K_mol": [80.58],
+   "s_err_J_per_K_mol": [0.42]
+  }
+ ]
+}

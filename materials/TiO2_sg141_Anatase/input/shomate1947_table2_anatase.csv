@@ -1,0 +1,17 @@
+# Shomate, J. Am. Chem. Soc. 69 (1947) 218, Table II (p. 219), anatase
+# column: entropy (cal per mol of TiO2 and K, "E.U./mole") from 0 to 52.00 K
+# (extrapolated with the function D(343/T) + E(497/T) + E(950/T) of p. 219,
+# D and E Debye and Einstein functions, which fits all measured points
+# within 0.8%), from 52.00 to 298.16 K (from the measured points), and the
+# sum S(298.16 K) with its uncertainty.
+# Sample (p. 218): anatase precipitated from a solution of titanium metal,
+# heated for a day at 400C and at 550C in vacuo, 99.3% TiO2 (water under
+# 0.3%), -60 mesh powder, 82.29 g, very hygroscopic. Results corrected for
+# 0.3% water, weights to vacuum. Mol. wt. 79.90. Defined calorie: 1 cal =
+# 4.1833 international joules (p. 218, after Mueller and Rossini 1944), the
+# unit that King, J. Phys. Chem. 59 (1955) 218 gives as 4.1840 absolute
+# joules. Maximum precision uncertainty 0.3% (p. 219).
+part,S_cal_per_K_mol,err_cal_per_K_mol
+0-52.00K extrapolated,0.50,
+52.00-298.16K measured,11.43,
+S298.16,11.93,0.07

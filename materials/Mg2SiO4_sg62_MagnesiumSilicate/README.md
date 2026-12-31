@@ -68,6 +68,17 @@ NIST-JANAF has 2171K.
   Mesh 9x13x17, no imaginary modes. Its setting differs from ours by z ->
   -z (with a shift), found by `phonons.match_setting`.
 - NIST-JANAF table Mg-028: Cp and S.
+- R. A. Robie, B. S. Hemingway, H. Takei, Am. Mineral. 67, 470 (1982), no
+  DOI: Cp of synthetic single crystals of forsterite by adiabatic
+  calorimetry, 5 to 380K. Abstract (p. 470): S(298.15K) = 94.11(10) J/(K
+  mol), Debye temperature at 0K 768(15) K from the Cp from 6.3 to 13.8K
+  (758K from the elastic constants). Its tables of measured points
+  (Table 2, p. 472) and smoothed values (Table 5, p. 475) are not yet
+  transcribed. Robie and Hemingway 1995 list the same entropy.
+- M. Akaogi et al., Phys. Chem. Miner. 34, 169 (2007): no measurement of
+  forsterite. Their S298 of forsterite (Table 6) is that of Robie et al.
+  1982 and their Cp above 298K (Table 7) is taken from Jacobs and Oonk
+  2001, so they add nothing here.
 - EXFOR: no data. Searched (all processes, all energies) for
   `MG2SIO4|MG2-SI-O4|FORSTERITE|OLIVINE|MAGNESIUM.?SILICATE` (none), and
   for Mg and Si compound targets (`12-MG-CMP`, `14-SI-CMP`: only MgO-type
@@ -112,7 +123,8 @@ off-diagonal uij of O gives deviations of up to 0.62.
 | msd Si at 293K [Aa^2] | 0.00398 | 0.00367 | 0.00356 | | 0.00385, 0.00472 |
 | msd O at 293K [Aa^2] | 0.00563 | 0.00530 | 0.00519 | | 0.00530, 0.00659 |
 | mean energy Mg, Si, O [meV] | 38.8, 70.4, 60.1 | 39.6, 71.7, 61.0 | | | |
-| S at 298.15K [J/(K mol atoms)] | 14.26 | 13.86 | | 13.75 | 13.59 (JANAF), 13.44 (R&H) |
+| S at 298.15K [J/(K mol atoms)] | 14.26 | 13.86 | | 13.75 | 13.59 (JANAF), 13.44 (Robie 1982, R&H) |
+| Debye temperature at 0K [K] | 680 | 745 | | | 768(15) (Robie 1982, Cp 6.3-13.8K) |
 
 The measured values are the means of Ueq over all atoms of an element
 (Takeuchi: from the anisotropic displacements).
@@ -131,8 +143,14 @@ The curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic) start
 at 15 meV and are extrapolated as E^2 below. They are 2-3% too soft
 against the JANAF entropy from 200 to 800K and give 11% too much heat
 capacity at 100K. The phonondb curves on NIMS MDR are closer (1% and 6%).
-The difference is small, and the msd of the file agrees best with Fujino
-et al., so the curves are kept.
+Against the calorimetric Debye temperature of Robie et al. 1982 the file
+is 11% low (too soft at the lowest energies), the phonondb curves 3%
+low, within twice its uncertainty. Their entropy at 298.15K, which Robie
+and Hemingway 1995 list, is the one already compared (file +6.1%,
+phonondb +3.1%). The difference is small, and the msd of the file agrees
+best with Fujino et al., so the curves are kept for now. The measured
+points of Robie et al. from 5K (not yet transcribed) would test both
+curves below 100K, where NIST-JANAF gives no values.
 `output/Mg2SiO4_sg62_MagnesiumSilicate_phonondb.ncmat` has the phonondb
 curves instead, for comparison.
 
@@ -157,7 +175,11 @@ COD entry at 298K is in `input/`.
 ## Open issues
 
 - VDOS curves of the file or of the phonondb entry on NIMS MDR (about 2%
-  apart in phonon energy): for the maintainer, low priority.
+  apart in phonon energy): for the maintainer, low priority. The
+  phonondb curves are closer to the Debye temperature at 0K of Robie et
+  al. 1982 (745 against 768(15) K, file 680K).
+- The heat capacity of Robie et al. 1982 (Tables 2 and 5) is to be
+  transcribed and compared from 5 to 380K.
 - Kirfel et al. 2005 (UPSTREAM_ERRORS.md): paper not checked.
 - Melting point: 2163K (header) against 2171K (NIST-JANAF).
 
@@ -172,6 +194,11 @@ COD entry at 298K is in `input/`.
 - A. Kirfel, T. Lippmann, P. Blaha, K. Schwarz, D. F. Cox, K. M. Rosso
   and G. V. Gibbs, Phys. Chem. Miner. 32, 301 (2005),
   https://doi.org/10.1007/s00269-005-0468-5, COD 9007377.
+- R. A. Robie, B. S. Hemingway, H. Takei, Heat capacities and entropies
+  of Mg2SiO4, Mn2SiO4, and Co2SiO4 between 5 and 380 K, Am. Mineral. 67,
+  470 (1982).
+- M. Akaogi, H. Takayama, H. Kojitani, H. Kawaji, T. Atake, Phys. Chem.
+  Miner. 34, 169 (2007), https://doi.org/10.1007/s00269-006-0137-3
 - R. A. Robie, B. S. Hemingway, U.S. Geol. Surv. Bull. 2131 (1995),
   https://doi.org/10.3133/b2131.
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table

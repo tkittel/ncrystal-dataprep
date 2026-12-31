@@ -1,6 +1,6 @@
 {
  "papers_wanted": [],
  "questions": [
-  "Mg2SiO4_sg62_MagnesiumSilicate: the VDOS curves of the file (phonondb of 2018 with OCLIMAX, Ramic) are kept, although those of the phonondb entry on NIMS MDR (mp-2895, PBEsol, output/Mg2SiO4_sg62_MagnesiumSilicate_phonondb.ncmat) fit NIST-JANAF better: the entropy at 298.15K implies phonon energies 2.7% above those of the file and 1.1% above those of phonondb, and the harmonic Cv is 10.6% (file) and 5.6% (phonondb) above Cp at 100K. The msd at 293K of the file are +2% (Mg), +3% (Si) and +6% (O) from the Ueq of Fujino et al. 1981, those of phonondb -5%, -5% and 0%. Keep the curves of the file, or adopt those of phonondb?"
+  "Mg2SiO4_sg62_MagnesiumSilicate: the VDOS curves of the file (phonondb of 2018 with OCLIMAX, Ramic) are kept, although those of the phonondb entry on NIMS MDR (mp-2895, PBEsol, output/Mg2SiO4_sg62_MagnesiumSilicate_phonondb.ncmat) fit NIST-JANAF better: the entropy at 298.15K implies phonon energies 2.7% above those of the file and 1.1% above those of phonondb, and the harmonic Cv is 10.6% (file) and 5.6% (phonondb) above Cp at 100K. The Debye temperature at 0K is 680K for the file and 745K for phonondb, against 768(15) K from the Cp measured from 6.3 to 13.8K by Robie, Hemingway and Takei 1982 (Am. Mineral. 67, 470). The msd at 293K of the file are +2% (Mg), +3% (Si) and +6% (O) from the Ueq of Fujino et al. 1981, those of phonondb -5%, -5% and 0%. Keep the curves of the file, or adopt those of phonondb?"
  ]
 }

@@ -24,8 +24,8 @@
   those with the mean measured msd (0.5 to 1.8 Aa), msd of O 0.0051 Aa^2
   (measured 0.0046 to 0.0054), sound velocities 1 to 8% above those from
   the measured elastic constants (two transverse modes 15 and 29%), Cv
-  2.5 to 4% above the value expected from the measured Cp from 80 to
-  300K, energies at the zone centre of the Raman-active modes within 6%.
+  5.6% above the Cp of Shomate 1947 from 52 to 70K, 4% from 100 to 150K
+  and 1.5% from 250 to 300K (Cv can not exceed Cp), energies at the zone centre of the Raman-active modes within 6%.
   Its weak point: msd of Ti 0.0073 Aa^2, 20% above Howard et al. and
   Swope et al. at room temperature and up to 31% above Seki et al. from
   520 to 1280K, as its transverse acoustic (TA) energies are 10 to 23% below
@@ -39,7 +39,8 @@
   (`TiO2_sg136_Rutile_md300K.ncmat`: TA band and Ti msd as measured, but
   optical modes 4% too soft, O msd 10 to 26% high).
 - **Measurements added**: msd from 15 to 1280K (Howard, Burdett, Swope,
-  Seki), Cp 80 to 1100K (Mitsuhashi and Takahashi), the thermal expansion
+  Seki), Cp 52 to 298K and S(298.16K) (Shomate), Cp 80 to 1100K
+  (Mitsuhashi and Takahashi), the thermal expansion
   term Cp-Cv (Kirby), the dispersion at 300K (Traylor) and of the TA
   modes at 20 to 295K (Wehinger), uij of both sites (Howard, Burdett,
   Swope, Seki), energies at Gamma (Traylor, Raman of Porto) and sound
@@ -134,6 +135,18 @@ Review findings, checked:
   80 to 1100K, laser-flash, reproducibility 0.5% below 800K. Below 130K 1
   to 2% above the older adiabatic data (stated). It agrees with NIST-JANAF
   within 0.7% from 200 to 1100K (JANAF 1.9% lower at 100K).
+- C. H. Shomate, J. Am. Chem. Soc. 69, 218 (1947), Tables I and II
+  (`input/shomate1947_table1_rutile.csv`, `_table2_rutile.csv`,
+  transcribed in `scripts/fetch.py`): Cp of rutile by adiabatic
+  calorimetry, 29 points from 52.5 to 297.7K, precision 0.3% (p. 219),
+  and S(298.16K) = 12.01(5) cal/(K mol), of which 0.60 extrapolated below
+  52K with D(318/T) + 2E(685/T) (p. 219). Sample (p. 218): precipitated
+  from dissolved titanium metal, heated to 1000C, 99.7% TiO2, 258.75 g,
+  no impurity corrections. Defined calorie of 4.1833 international joules
+  (Mueller and Rossini 1944), the 4.1840 J of King, J. Phys. Chem. 59, 218
+  (1955), so 1 cal = 4.184 J here: S(298.16K) = 50.25(21) J/(K mol),
+  NIST-JANAF O-043 50.29. Mitsuhashi and Takahashi are 2.0% above at 90K,
+  1.4% at 120K and within 0.8% from 150 to 271K.
 - R. K. Kirby, J. Res. NBS 71A, 363 (1967), Table 4
   (`input/kirby1967_table4.csv`): expansion, volume and adiabatic
   compressibility, 110 to 550K, from which (Cp-Cv)/Cp = 0.37% (110K),
@@ -165,8 +178,8 @@ Review findings, checked:
 - Not used: E. P. Meagher and G. A. Lager 1979 at high temperature (COD
   9004142-4): O at 25C is 50% above the other studies. de Ligny et al.
   2002 (Cp 10 to 380K), Dugdale et al. 1954 (Cp 12 to 290K) and Restori et
-  al. 1987 (U at 100K) are not held, and not asked for: NIST-JANAF covers
-  the heat capacity, and no decision depends on them.
+  al. 1987 (U at 100K) are not held. Shomate 1947 covers the heat capacity
+  from 52K, and no decision depends on the lower temperatures.
 - EXFOR: no total cross sections of TiO2. Searched (all processes) for
   `TIO2|TI-O2|RUTILE|TITAN.*OXID` and `22-TI-CMP`: Dunning 1935
   (12634020, one thermal point of an unspecified TiO2 sample) and Guber
@@ -219,15 +232,19 @@ measurements, in the order of their weight in simulations:
 | msd Ti 295K, Howard / Swope | +175% / +172% | +21% / +20% | -0% / -1% | +97% / +96% | +4% / +3% | 0.00607(14), 0.00622(4) |
 | msd Ti, O 15K (Burdett) | +146%, +5% | +74%, -0% | +58%, -3% | +111%, +2% | +68%, +7% | 0.0012(1), 0.0029(1) |
 | msd Ti, O 520-1280K (Seki) | +186 to +205%, +0 to +11% | +24 to +31%, -3 to -12% | +2 to +8%, -16 to -25% | +105 to +118%, -10 to 0% | +6 to +12%, +1 to +11% | X-ray |
+| Cv/Cp-1 52-70, 70-100K (Shomate, mean) | +36%, +25% | +5.6%, +5.4% | -13.4%, -5.1% | +21%, +15% | +7.8%, +11.5% | -0.2%, -0.3% expected |
+| Cv/Cp-1 100-150, 250-300K (Shomate, mean) | +15%, +5.0% | +4.0%, +1.5% | +1.5%, +2.4% | +9.8%, +3.5% | +11.4%, +5.4% | -0.4%, -1.0% expected |
 | Cv/Cp-1 80, 100K (Mitsuhashi) | +23%, +17% | +3.7%, +3.1% | -6.1%, -1.8% | +13%, +10% | +10%, +10% | about -0.3% expected |
 | Cv/Cp-1 200, 298K | +7.2%, +4.4% | +1.6%, +1.4% | +2.4%, +2.2% | +4.7%, +3.1% | +7.2%, +4.9% | -0.7%, -1.1% expected |
 | S/S(JANAF)-1 100, 298K | +47%, +17% | +7.7%, +3.5% | -10%, 0% (fitted) | +28%, +10% | +8%, +8% | |
+| S/S(Shomate)-1 298.15K | +16.8% | +3.6% | +0.1% | +10.5% | +8.3% | 50.25(21) J/(K mol) |
+| Debye temperature at 0K, of Cv at 52.5K [K] | 322, 438 | 825, 489 | 667, 534 | 445, 461 | 724, 489 | not measured, 498 (Cp) |
 | TA at 20K: Z, P, D [meV] | | 12.1, 8.6, 8.7 | 15.7, 0.8, 8.9 | 10.5, 0.6, 5.9 | not analysed | 12.99, 9.14, 8.46 |
 | TA at 300K: X, Z [meV] | | 11.5, 12.1 | 12.4, 15.7 | 8.3, 10.5 | 13.0, 13.7 | 12.75, 15.29 |
 | rho v^2 [100], [110], [001] [GPa] | | 125/250/297, 78/125/469, 130/130/546 | 263/528/627, 261/280/874, 262/262/1161 | 117/235/278, 116/124/389, 116/116/516 | not analysed | 124/189/266, 46/124/408, 124/124/470 |
 
 (P = (1/2,1/2,1/4), D = (0,1/4,0). Expected Cv/Cp-1 from the thermal
-expansion of Kirby 1967. Bragg: polycrystal against a file with the mean
+expansion of Kirby 1967, interpolated from 110K to zero at 0K below. Bragg: polycrystal against a file with the mean
 measured msd, see Validation. rho v^2: the three acoustic modes at xi
 0.01, against the elastic constants of Wachtman et al. 1962. TA of the
 harmonic calculations: the same at 20 and 300K.)
@@ -253,10 +270,20 @@ No candidate agrees with all measurements within their uncertainties:
   Ti msd of phonondb (0.0119 to 0.0060 Aa^2) but lowers that of O by
   only 14%. Burdett's 15K value is below the zero-point msd of all of
   them, and Ti scatters neutrons weakly.
-- Heat capacity: the proposed file is 2.5 to 4% above the expected Cv
-  from 80 to 300K (from Mitsuhashi's Cp and Kirby's expansion term), the
-  x1.5 file 6% too low at 80K and 3% too high from 160 to 300K, the
-  others 3 to 23% too high.
+- Heat capacity: against the adiabatic calorimetry of Shomate 1947 (52
+  to 298K, precision 0.3%) the proposed file is 5.6% above Cp from 52 to
+  100K, 4.0% from 100 to 150K and 1.5% from 250 to 300K, so 2.5 to 6% above
+  the expected Cv. The x1.5 file is 13% below Cp from 52 to 70K and 5%
+  from 70 to 100K (too stiff, as its scaling also stiffens the lowest TA
+  modes) and 1.5 to 3% above from 100 to 300K, the others 3.5 to 36% above.
+  The laser-flash data of Mitsuhashi and Takahashi (from 80K) are 1.4 to
+  2% above Shomate below 130K, so against them the proposed file looked
+  better (2.5 to 4% above the expected Cv from 80 to 300K, x1.5 6% low at
+  80K). Shomate extends the check down to 52K, where the excess of the
+  proposed file is largest, and confirms the ranking. The measured
+  entropy (Shomate, equal to NIST-JANAF within 0.1%) changes nothing.
+  Shomate gives no data below 52K, so the Debye temperature at 0K
+  (proposed 825K) is not checked.
 - Dispersion: the soft TA branch along Gamma-Z and M-A (minimum at
   (1/2,1/2,1/4)) is anharmonic: 9.1 meV at 20K, 11.3 at 295K. The DFPT
   (LDA) has 8.6 meV there (7.8 by direct DFPT, see Own calculation),
@@ -271,8 +298,8 @@ No candidate agrees with all measurements within their uncertainties:
 
 Proposed: the own DFPT. It has no fit to any measurement, is the closest
 candidate for the Bragg intensities and the sound velocities, within the
-measurements for the msd of O, and within 4% of the expected Cv from 80
-to 300K (the x1.5 file within 6%). Its cost: the msd of Ti 20% high at
+measurements for the msd of O, and within 6% of the expected Cv from 52
+to 300K (the x1.5 file 13% low from 52 to 70K). Its cost: the msd of Ti 20% high at
 room temperature (and up to 31% from 520 to 1280K), the TA energies 10 to 23% low
 at 300K, and the first peak of the neutron-weighted DOS 2 meV below the
 measured one (Validation). The x1.5 file fits the Ti msd and the
@@ -291,6 +318,8 @@ depends on freq_min (0.0115 Aa^2 at 0.3 THz, converged in the mesh up to
 ![VDOS](results/plots/vdos.svg)
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
+
+![Heat capacity against Shomate 1947 and Mitsuhashi and Takahashi 1980](results/plots/heatcapacity.svg)
 
 ![msd](results/plots/msd.svg)
 
@@ -558,11 +587,13 @@ or against a VDOS, even if they were measured.
 
 `results/datalib/` (written for the proposed file as final):
 
-- heat_capacity: Mitsuhashi and Takahashi 1980 (80 to 1100K, measured,
-  divide_by 3, gamma [0, 0]) and NIST-JANAF O-043 (an evaluation, so
-  calculated), 20 to 600K. Above 600K the candidates differ by under 1%,
+- heat_capacity: Shomate 1947 (52 to 298K, measured, divide_by 3, gamma
+  [0, 0]), Mitsuhashi and Takahashi 1980 (80 to 1100K, measured, divide_by
+  3, gamma [0, 0]) and NIST-JANAF O-043 (an evaluation, so calculated), 20
+  to 600K. Above 600K the candidates differ by under 1%,
   and Cp exceeds them by the expansion term (2.1% at 550K).
-- entropy: NIST-JANAF O-043 (calculated), 50 to 1500K.
+- entropy: Shomate 1947 at 298.16K (measured, with its uncertainty) and
+  NIST-JANAF O-043 (calculated), 50 to 1500K.
 - msd, one plot per element (4 data sets each): Howard 1991 (295K),
   Burdett 1987 (15 and 295K), Swope 1995 (300K), Seki 1984 (300 to
   1280K), all Ueq = (2 U11 + U33)/3 with errors from the published esd,
@@ -613,7 +644,7 @@ or against a VDOS, even if they were measured.
   MD are only in the dispersion plot of this README.
 - No total_xs plot (no data).
 
-What the plots miss: low temperature heat capacity below 80K (de Ligny et
+What the plots miss: low temperature heat capacity below 52K (de Ligny et
 al. 2002 and Dugdale et al. 1954 not held), msd and uij between 15 and
 295K (Restori et al. 1987, 100K, not held), the dispersion of optical
 branches at low temperature, infrared energies at Gamma (only quoted by
@@ -663,6 +694,9 @@ ncrystal-datalib.
   https://doi.org/10.1103/PhysRevB.92.054304, arXiv:1502.04667
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table
   O-043.
+- C. H. Shomate, Heat capacities at low temperatures of titanium dioxide
+  (rutile and anatase), J. Am. Chem. Soc. 69, 218 (1947),
+  https://doi.org/10.1021/ja01194a008
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-2657,

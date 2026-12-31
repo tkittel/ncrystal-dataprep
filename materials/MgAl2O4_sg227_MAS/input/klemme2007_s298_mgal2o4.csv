@@ -1,0 +1,19 @@
+# Klemme and Ahrens, Phys. Chem. Miner. 34 (2007) 59, Table 3 (p. 70), row
+# MgAl2O4, and Table 2 (p. 70), row King (1955): entropy S298 (J per mol of
+# MgAl2O4 and K) at 298.15 K, from the integrated Cp/T with a T^3 law below
+# the data (less than 0.01% of S298, p. 69), with the uncertainty. The
+# value of King 1955 as Table 2 quotes it (his 19.26(10) cal/(K mol)).
+# Sample (p. 60): synthetic polycrystalline MgAl2O4 from MgO (99.999%) and
+# Al2O3 (99.99%), fired in CO2 at 1773 K for 24 h, cooled slowly to 1373 K
+# (24 h) and to 973 K (held 24 h, "to avoid uncontrolled degree of
+# structural disorder"), drop-quenched in water, a0 = 8.0848(90) Aa, no
+# impurities by X-ray diffraction. The degree of Mg-Al inversion is not
+# stated (p. 70: samples quenched from above 1000C freeze the disorder
+# of about 900 to 1000C, and Chamberlin et al. 1995 found Cp and S298 not
+# significantly affected by it). Quasi-adiabatic (isoperibol) step-heating
+# calorimetry of small thin disks (pp. 60, 69), corrected for the empty
+# calorimeter and the grease, uncertainty 0.5% (p. 69). Mass and molar mass
+# not stated.
+source,S298_J_per_K_mol,err_J_per_K_mol
+Klemme and Ahrens 2007,80.9,0.6
+King 1955 as quoted,80.6,0.4

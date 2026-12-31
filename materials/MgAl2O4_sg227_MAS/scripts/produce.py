@@ -26,19 +26,19 @@
 # Writes MgAl2O4_sg227_MAS.ncmat: structure of Ishii et al. (1982, COD
 # 9005767) with its representative positions, VDOS curves of the earlier
 # file, and shapes of the displacements (uij) of Al and O from phonondb
-# (scripts/phonons.py). Also output/MgAl2O4_sg227_MAS_phonondb.ncmat with
-# the VDOS curves of the later phonondb entry instead, a candidate shown on
-# the validation page.
+# (scripts/phonons.py). Also output/MgAl2O4_sg227_MAS.ncmat with the
+# proposed dynamics: the VDOS curves of the later phonondb entry.
 
 import json
 
 import NCrystal as NC
+import numpy as np
 from phonons import a, sites
 
-from ncdataprep import matutils, phonons
+from ncdataprep import compare, matutils, phonons
 
 fn = 'MgAl2O4_sg227_MAS.ncmat'
-fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
+fractions = { 'Mg' : 1 / 7, 'Al' : 2 / 7, 'O' : 4 / 7 }
 
 header = """
 Magnesium aluminate spinel (MgAl2O4, MAS, cubic, SG-227 / Fd-3m)
@@ -64,20 +64,7 @@ This crystal structure is also compatible with structure obtained from:
 
    https://www.materialsproject.org/materials/mp-3536
 
-The VDOS curves were calculated using Phonopy[1] input files from[2] and
-OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
-
-References:
- [1]: "First principles phonon calculations in materials science",
-       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
- [2]: Kyoto University database of phonon calculations (phonondb), files
-      for MgAl2O4 (mp-3536) of its version of 2018-04-17. A later version
-      is at:
-    https://mdr.nims.go.jp/datasets/3ea18722-a4c2-4189-a560-cef0d58f4d0f
- [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
-      Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
-      Chemical Theory and Computation 16 (2020) 5212,
-      https://doi.org/10.1021/acs.jctc.0c00569
+VDOS
 
 The shapes of the anisotropic displacements (uij) of Al and O were
 calculated with Phonopy for 293K, from the PBEsol phonon calculation of
@@ -86,21 +73,75 @@ the magnitudes of the displacements follow from the VDOS curves. The Mg
 site is cubic (-43m), so its displacements are isotropic (no uij).
 """
 
-# The VDOS paragraph of the variant with the curves of phonondb (replacing
-# that of the header and the reference to OCLIMAX):
-vdos_phonondb = """
-The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-calculation of mp-3536 (without Born charges) in the later version of
-phonondb [2], made at its relaxed cell.
+ref1 = """\
+ [1]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
 """
 
-def phonondb_header():
-    start = header.index( 'The VDOS curves were calculated' )
-    refs = header.index( 'References:' )
-    oclimax = header.index( ' [3]:' )
-    end = header.index( '\n\n', oclimax )
-    return ( header[:start] + vdos_phonondb.lstrip( '\n' ) + '\n'
-             + header[refs:oclimax].rstrip( '\n' ) + header[end:] )
+ref_klemme = """\
+      Klemme, S. and Ahrens, M., "Low-temperature heat capacities of MgAl2O4
+      and spinels of the MgCr2O4-MgAl2O4 solid solution", Physics and
+      Chemistry of Minerals 34 (2007) 59,
+      https://doi.org/10.1007/s00269-006-0128-4
+"""
+
+vdos_old = """\
+The VDOS curves were calculated using Phonopy[1] input files from[2] and
+OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. They
+are too soft at low energies: their harmonic heat capacity is {lo} from the
+heat capacity measured by Klemme and Ahrens [4] on average from 10 to 50K,
+and {mid} from 50 to 100K.
+
+References:
+""" + ref1 + """\
+ [2]: Kyoto University database of phonon calculations (phonondb), files
+      for MgAl2O4 (mp-3536) of its version of 2018-04-17. A later version
+      is at:
+    https://mdr.nims.go.jp/datasets/3ea18722-a4c2-4189-a560-cef0d58f4d0f
+ [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+      Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
+      Chemical Theory and Computation 16 (2020) 5212,
+      https://doi.org/10.1021/acs.jctc.0c00569
+ [4]: """ + ref_klemme.lstrip()
+
+vdos_new = """\
+The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+calculation of mp-3536 (without Born charges) in the later version of
+phonondb [2], made at its relaxed cell. Against the heat capacity measured
+by Klemme and Ahrens [3] their harmonic heat capacity is {lo} on average
+from 10 to 20K (too stiff), {lo2} from 30 to 70K (too soft), and {mid} from
+70 to 100K.
+
+References:
+""" + ref1 + """\
+ [2]: Kyoto University database of phonon calculations (phonondb), MgAl2O4
+      (mp-3536):
+    https://mdr.nims.go.jp/datasets/3ea18722-a4c2-4189-a560-cef0d58f4d0f
+ [3]: """ + ref_klemme.lstrip()
+
+def klemme():
+    # T (K) and Cp (J/(K mol MgAl2O4)) measured by Klemme and Ahrens 2007.
+    rows = [ ln.split( ',' ) for ln in ( matutils.subdir( 'input' )
+             / 'klemme2007_table1_mgal2o4.csv' ).read_text().splitlines()
+             if ln and not ln.startswith( '#' ) ][1:]
+    return ( np.array( [ float( r[0] ) for r in rows ] ),
+             np.array( [ float( r[1] ) for r in rows ] ) )
+
+def klemme_dev( curves, lo, hi ):
+    # Mean Cv/Cp-1 of VDOS curves (element -> (egrid, density)) over the
+    # points of Klemme and Ahrens 2007 from lo to hi (K).
+    T, cp = klemme()
+    m = abs( T - ( lo + hi ) / 2 ) <= ( hi - lo ) / 2
+    cv = np.array( [ sum( fractions[el] * compare.cv(
+        *compare.full_curve( *c ), t ) for el, c in curves.items() )
+                     for t in T[m] ] )
+    return ( cv / ( cp[m] / 7 ) - 1 ).mean()
+
+def text( vdos, curves, ranges ):
+    # The header with the VDOS paragraph, its numbers (key: range of
+    # temperatures) filled in.
+    return header.replace( 'VDOS\n', vdos.format( **{
+        k : f'{klemme_dev( curves, *r ):+.0%}' for k, r in ranges.items() } ) )
 
 def uij( site ):
     return [ float( f'{u:.4g}' ) if abs( u ) > 1e-8 else 0.0
@@ -123,19 +164,23 @@ def composer( text ):
     return comp
 
 def main():
-    comp = composer( header )
     old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
-    for di in old.dyninfos:
-        comp.set_dyninfo_vdos( di.atomData.displayLabel(),
-                               di.vdosOrigEgrid(), di.vdosOrigDensity() )
-    matutils.write_ncmat( comp, fn )
-    comp = composer( phonondb_header() )
-    curves = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
-    keys = curves.read_text().splitlines()[2].split()[3:]
-    for el in ( 'Mg', 'Al', 'O' ):
-        comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos(
-            curves, keys.index( el ) + 1 ) )
-    matutils.write_ncmat( comp, fn_phonondb, where = 'output' )
+    c_old = { di.atomData.displayLabel() : ( di.vdosOrigEgrid(),
+                                             di.vdosOrigDensity() )
+              for di in old.dyninfos }
+    f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
+    keys = f.read_text().splitlines()[2].split()[3:]
+    c_new = { el : phonons.ncmat_vdos( f, keys.index( el ) + 1 )
+              for el in ( 'Mg', 'Al', 'O' ) }
+    for c, vdos, ranges, where in (
+            ( c_old, vdos_old, { 'lo' : ( 10, 50 ), 'mid' : ( 50, 100 ) },
+              'results' ),
+            ( c_new, vdos_new, { 'lo' : ( 10, 20 ), 'lo2' : ( 30, 70 ),
+                                 'mid' : ( 70, 100 ) }, 'output' ) ):
+        comp = composer( text( vdos, c, ranges ) )
+        for el, v in c.items():
+            comp.set_dyninfo_vdos( el, *v )
+        matutils.write_ncmat( comp, fn, where = where )
 
 if __name__ == '__main__':
     main()

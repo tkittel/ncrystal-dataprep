@@ -1,27 +1,26 @@
 summary = """
-Anatase (TiO2, tetragonal), metastable with respect to rutile, into which it turns slowly above about 1200K when pure. The structure is the single crystal X-ray refinement of Horn et al. (1972) at 25C. The anisotropic displacements have the shapes of the PBEsol phonons of phonondb (mp-390). For O they match the shape refined by Howard et al. (1991) from neutron powder diffraction (anisotropy 1.13 against 1.25), for Ti the refined one is more elongated along c (0.31 against 0.11). The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files.
+Anatase (TiO2, tetragonal), metastable with respect to rutile, into which it turns slowly above about 1200K when pure. The structure is the single crystal X-ray refinement of Horn et al. (1972) at 25C. The VDOS curves and the shapes of the anisotropic displacements are those of phonondb entry mp-390 (DFT, PBEsol). For O the shape matches that refined by Howard et al. (1991) from neutron powder diffraction, for Ti the refined one is more elongated along c.
 
-The curves start at 9.7meV (Ti) and 12.7meV (O) and are too soft: the NIST-JANAF entropy implies phonon energies 7% higher at 298.15K, and the mean squared displacements at room temperature are 12% above those of Howard et al. for both elements. The later phonondb calculation is stiffer at low energies: 3% by the entropy, displacements 4% below (Ti) and 5% above (O). No measured total cross sections are among the data used.
+The curves are too soft at low energies: against the calorimetry of Shomate (1947, 52 to 296K) the harmonic heat capacity is 13% high from 52 to 70K, 5% from 100 to 150K and 2% from 250 to 300K, and the entropy at 298.15K is 5% high. Curves made with OCLIMAX from the 2018 version of phonondb are twice as far off. The mean squared displacements at room temperature are 4% below (Ti) and 5% above (O) those of Howard et al. No measured total cross sections are among the data used.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of TiO2_sg141_Anatase.ncmat against the heat capacity and entropy
-# of NIST-JANAF and the displacements of Ti and O from neutron diffraction
-# on a powder.
-
-[[datafile]]
-file = "TiO2_sg141_Anatase_phonondb.ncmat"
-label = "phonondb (PBEsol)"
-reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-390) from which the curves of TiO2_sg141_Anatase.ncmat were made, stiffer at low energies. Its mean squared displacements at 295 K, 0.0055 (Ti) and 0.0076 Aa^2 (O), are -4% and +5% from the Ueq measured by Howard et al. 1991 (TiO2_sg141_Anatase.ncmat: +12% and +12%). The entropy of NIST-JANAF implies phonon energies 3.4% above its own at 298.15 K (TiO2_sg141_Anatase.ncmat: 6.8%)."
-extra = true
+# measured by Shomate 1947, those of NIST-JANAF and the displacements of Ti
+# and O from neutron diffraction on a powder.
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table O-042 (anatase, an evaluation of calorimetry). The harmonic Cv of TiO2_sg141_Anatase.ncmat is +13.5%, +6.5% and +2.6% from Cp at 100, 200 and 298.15 K, that of phonondb +6.0%, +3.8% and +1.2%. From 500 K Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends at 500 K. No heat capacities of anatase below 100 K are among the data used."
+comment = "Shomate 1947 (adiabatic calorimetry of a 99.3% powder, 52.5 to 295.8 K, precision 0.3%) and NIST-JANAF table O-042 (an evaluation, from 100 K). The harmonic Cv of TiO2_sg141_Anatase.ncmat (phonondb mp-390) is +13.1%, +8.4%, +5.0% from the measured Cp on average from 52 to 70, 70 to 100 and 100 to 150 K, and +2.0% from 250 to 300 K: its low energy phonons are too soft (Cv can not exceed Cp, so the excess is a lower bound of the error). The curves made with OCLIMAX from the 2018 version of phonondb mp-390 are softer still: +26.9%, +18.1%, +10.6% and +3.6%. Debye temperature of the measured Cp at 52.5 K: 527 K, of TiO2_sg141_Anatase.ncmat 497 K. From 500 K Cp of NIST-JANAF exceeds the harmonic Cv of both curves by more than they differ (by thermal expansion and anharmonicity), so the plot ends at 500 K. No heat capacities of anatase below 52.5 K are among the data used."
 xmin = 5
 xmax = 500
+
+[[plot.data]]
+literature = "shomate1947_anatase"
+divide_by = 3
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "janaf_o042_anatase"
@@ -32,9 +31,14 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table O-042 (anatase, metastable with respect to rutile at all temperatures). The entropy implies phonon energies 3.0% above those of TiO2_sg141_Anatase.ncmat at 100 K, 6.8% at 298.15 K and 4.9% at 1000 K, and 1.4%, 3.4% and 0.9% above those of phonondb."
+comment = "Shomate 1947 (S(298.16 K) = 49.92 J/(K mol), uncertainty 0.29, of which 4% extrapolated below 52 K) and NIST-JANAF table O-042 (anatase, metastable with respect to rutile at all temperatures). The harmonic entropy of TiO2_sg141_Anatase.ncmat is +5.1% from that of Shomate 1947 at 298.15 K, which implies phonon energies 3.4% above those of TiO2_sg141_Anatase.ncmat (the curves made with OCLIMAX from the 2018 version of phonondb mp-390: +10.1%, implied phonon energies 6.8% higher). Against NIST-JANAF the implied phonon energies are 1.4% and 0.9% above those of TiO2_sg141_Anatase.ncmat at 100 and 1000 K (the curves made with OCLIMAX from the 2018 version of phonondb mp-390: 3.0% and 4.9%)."
 xmin = 5
 xmax = 1200
+
+[[plot.data]]
+literature = "shomate1947_anatase_entropy"
+divide_by = 3
+gamma = [0, 0]
 
 [[plot.data]]
 literature = "janaf_o042_anatase_entropy"
@@ -45,7 +49,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Ti"
 cfg = [""]
-comment = "Ueq of Ti from the anisotropic displacements of Howard et al. 1991 (Rietveld refinement of neutron powder diffraction at room temperature, taken as 295 K, uncertainties not in the CIF): 0.0058 Aa^2. TiO2_sg141_Anatase.ncmat gives 0.0065 Aa^2 at 295 K (+12%), phonondb 0.0055 Aa^2 (-4%). Shown on request: Uiso of Horn et al. 1972 (X-ray diffraction on a single crystal at 25 C), 0.0049 Aa^2."
+comment = "Ueq of Ti from the anisotropic displacements of Howard et al. 1991 (Rietveld refinement of neutron powder diffraction at room temperature, taken as 295 K, uncertainties not in the CIF): 0.0058 Aa^2. TiO2_sg141_Anatase.ncmat gives 0.0055 Aa^2 at 295 K (-4%), the curves made with OCLIMAX from the 2018 version of phonondb mp-390 0.0065 Aa^2 (+12%). Shown on request: Uiso of Horn et al. 1972 (X-ray diffraction on a single crystal at 25 C), 0.0049 Aa^2."
 xmin = 5
 xmax = 1200
 
@@ -62,7 +66,7 @@ extra = true
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Ueq of O from the anisotropic displacements of Howard et al. 1991 (Rietveld refinement of neutron powder diffraction at room temperature, taken as 295 K, uncertainties not in the CIF): 0.0072 Aa^2. TiO2_sg141_Anatase.ncmat gives 0.0080 Aa^2 at 295 K (+12%), phonondb 0.0076 Aa^2 (+5%). Shown on request: Uiso of Horn et al. 1972 (X-ray diffraction on a single crystal at 25 C), 0.0078 Aa^2."
+comment = "Ueq of O from the anisotropic displacements of Howard et al. 1991 (Rietveld refinement of neutron powder diffraction at room temperature, taken as 295 K, uncertainties not in the CIF): 0.0072 Aa^2. TiO2_sg141_Anatase.ncmat gives 0.0076 Aa^2 at 295 K (+5%), the curves made with OCLIMAX from the 2018 version of phonondb mp-390 0.0080 Aa^2 (+12%). Shown on request: Uiso of Horn et al. 1972 (X-ray diffraction on a single crystal at 25 C), 0.0078 Aa^2."
 xmin = 5
 xmax = 1200
 
@@ -79,7 +83,7 @@ extra = true
 kind = "uij"
 title = "anisotropic displacements of Ti"
 cfg = [""]
-comment = "Howard et al. 1991 (neutron powder, room temperature, taken as 295 K, uncertainties not in the CIF). The curves have the shape of the uij of Ti in TiO2_sg141_Anatase.ncmat, scaled to the mean squared displacement of its phonon spectrum. At 295 K they give U11 and U33 of 0.0062, 0.0070 Aa^2, measured 0.0052, 0.0070 Aa^2 (U22 = U11, the others 0 by symmetry). The anisotropy (largest minus smallest principal value, over their mean) is 0.11 in the curves and 0.31 measured."
+comment = "Howard et al. 1991 (neutron powder, room temperature, taken as 295 K, uncertainties not in the CIF). The curves have the shape of the uij of Ti in TiO2_sg141_Anatase.ncmat, scaled to the mean squared displacement of its phonon spectrum. At 295 K they give U11 and U33 of 0.0053, 0.0060 Aa^2, measured 0.0052, 0.0070 Aa^2 (U22 = U11, the others 0 by symmetry). The anisotropy (largest minus smallest principal value, over their mean) is 0.11 in the curves and 0.31 measured."
 xmin = 5
 xmax = 1200
 
@@ -90,7 +94,7 @@ literature = "howard1991_anatase_uij_ti"
 kind = "uij"
 title = "anisotropic displacements of O"
 cfg = [""]
-comment = "Howard et al. 1991 (neutron powder, room temperature, taken as 295 K, uncertainties not in the CIF). The curves have the shape of the uij of O in TiO2_sg141_Anatase.ncmat, scaled to the mean squared displacement of its phonon spectrum. At 295 K they give U11, U22 and U33 of 0.0134, 0.0042, 0.0065 Aa^2, measured 0.0117, 0.0027, 0.0072 Aa^2 (the others 0 by symmetry). The anisotropy (largest minus smallest principal value, over their mean) is 1.13 in the curves and 1.25 measured."
+comment = "Howard et al. 1991 (neutron powder, room temperature, taken as 295 K, uncertainties not in the CIF). The curves have the shape of the uij of O in TiO2_sg141_Anatase.ncmat, scaled to the mean squared displacement of its phonon spectrum. At 295 K they give U11, U22 and U33 of 0.0126, 0.0040, 0.0062 Aa^2, measured 0.0117, 0.0027, 0.0072 Aa^2 (the others 0 by symmetry). The anisotropy (largest minus smallest principal value, over their mean) is 1.13 in the curves and 1.25 measured."
 xmin = 5
 xmax = 1200
 

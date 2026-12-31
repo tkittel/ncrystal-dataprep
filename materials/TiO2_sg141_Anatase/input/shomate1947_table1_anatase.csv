@@ -1,0 +1,43 @@
+# Shomate, J. Am. Chem. Soc. 69 (1947) 218, Table I (p. 218), anatase
+# columns: heat capacity Cp (cal per mol of TiO2 and K, "cal./deg.") at T
+# (K, scale not stated), adiabatic calorimetry, 52 to 298 K. The last row,
+# printed in parentheses, is read from a smooth curve through the points
+# (not measured), marked smooth=1.
+# Sample (p. 218): anatase precipitated from a solution of titanium metal,
+# heated for a day at 400C and at 550C in vacuo, 99.3% TiO2 (water under
+# 0.3%), -60 mesh powder, 82.29 g, very hygroscopic. Results corrected for
+# 0.3% water, weights to vacuum. Mol. wt. 79.90. Defined calorie: 1 cal =
+# 4.1833 international joules (p. 218, after Mueller and Rossini 1944), the
+# unit that King, J. Phys. Chem. 59 (1955) 218 gives as 4.1840 absolute
+# joules. Maximum precision uncertainty 0.3% (p. 219).
+T_K,Cp_cal_per_K_mol,smooth
+52.5,1.345,0
+56.2,1.598,0
+60.1,1.870,0
+63.9,2.108,0
+68.7,2.416,0
+72.9,2.703,0
+77.2,2.995,0
+84.8,3.517,0
+95.2,4.259,0
+104.5,4.894,0
+115.2,5.587,0
+125.3,6.210,0
+134.9,6.775,0
+145.7,7.374,0
+155.5,7.914,0
+165.6,8.436,0
+175.6,8.942,0
+185.6,9.378,0
+195.9,9.827,0
+205.8,10.25,0
+216.3,10.68,0
+226.3,11.00,0
+235.8,11.35,0
+246.2,11.65,0
+256.1,11.97,0
+266.3,12.30,0
+276.5,12.62,0
+286.0,12.88,0
+295.8,13.17,0
+298.16,13.22,1

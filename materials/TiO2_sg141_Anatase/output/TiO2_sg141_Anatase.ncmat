@@ -22,10 +22,12 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-390
 #
 # The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-# calculation of mp-390 in phonondb [2]. The mean squared displacements at 293K
-# are 0.0055Aa^2 (Ti) and 0.0075Aa^2 (O), while neutron diffraction [3] gives
-# 0.0058Aa^2 and 0.0072Aa^2. The measured entropy [4] implies phonon energies
-# 3% higher at 298K.
+# calculation of mp-390 in phonondb [2]. They are too soft at low energies:
+# their harmonic heat capacity is 18% above the heat capacity measured by
+# Shomate [4] at 52.5K and 1% at 295.8K, and the measured entropy [4]
+# implies phonon energies 3% higher at 298K. The mean squared
+# displacements at 293K are 0.0055Aa^2 (Ti) and 0.0075Aa^2 (O), while neutron
+# diffraction [3] gives 0.0058Aa^2 and 0.0072Aa^2.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
@@ -36,9 +38,9 @@ NCMAT v8
 #  [3]: Howard, C. J., Sabine, T. M. and Dickson, F., "Structural and
 #       thermal parameters for rutile and anatase", Acta Crystallographica B
 #       47 (1991) 462, https://doi.org/10.1107/S010876819100335X
-#  [4]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
-#       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table O-042,
-#       https://doi.org/10.18434/T42S31
+#  [4]: Shomate, C. H., "Heat capacities at low temperatures of titanium
+#       dioxide (rutile and anatase)", Journal of the American Chemical
+#       Society 69 (1947) 218, https://doi.org/10.1021/ja01194a008
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
 # Phonopy for 293K, from the PBEsol phonon calculation of mp-390 in the

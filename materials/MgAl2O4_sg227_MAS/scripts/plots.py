@@ -26,17 +26,19 @@
 # Plots for the README: Bragg cross sections of the structures compared and
 # with and without uij, VDOS curves (of the file, of phonondb and of the
 # Materials Project), msd against the measured displacements, heat capacity
-# against NIST-JANAF, and total cross sections of the old and new file.
-# Also a check of the uij orientation with independent structure factors,
-# and the files for ncrystal-datalib: validation plots, the data of
-# NIST-JANAF and of two refinements, and the phonondb variant.
+# against Klemme and Ahrens 2007 (4 to 305 K), King 1955 (54 to 296 K) and
+# NIST-JANAF, and total cross sections of the old, delivered and proposed
+# file. Also a check of the uij orientation with independent structure
+# factors, and the files for ncrystal-datalib, for the proposed data file as
+# final: validation plots, the data of Klemme and Ahrens, King, NIST-JANAF
+# and of two refinements.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 from phonons import a
-from produce import fn, fn_phonondb, site_list
+from produce import fn, klemme, site_list
 
 from ncdataprep import compare, matutils, plots
 
@@ -75,12 +77,183 @@ def cif_uiso( name ):
 
 measured = { 'COD ' + n.removeprefix( 'cod_' ).removesuffix( '.cif' ) :
              cif_uiso( n ) for n in refinements }
+OLD = compare.old( 'phonondb 2018 + OCLIMAX (Ramic)' )
+NEW = compare.proposed( 'phonondb mp-3536 (PBEsol)' )
+MP = compare.candidate( f'Materials Project mp-{mpid} (total DOS)' )
+KLEMME = 'Klemme and Ahrens 2007'
+KING = 'King 1955'
+# Stated uncertainty of the Cp of Klemme and Ahrens 2007 (p. 69).
+klemme_unc = 0.005
+# Ranges (K) of the measured points of Klemme and Ahrens 2007 averaged
+# (below 8 K the points lie above a T^3 law, see README.md).
+klemme_ranges = ( ( 4.3, 8 ), ( 8, 20 ), ( 20, 30 ), ( 30, 50 ),
+                  ( 50, 70 ), ( 70, 100 ), ( 100, 150 ), ( 150, 200 ),
+                  ( 200, 250 ), ( 250, 306 ) )
+# Ranges (K) of the means of Cp/T^3 of Klemme and Ahrens 2007 for the
+# measured Debye temperatures at low temperature.
+t3_ranges = ( ( 4.3, 6 ), ( 6, 8 ), ( 8, 10 ), ( 10, 12 ), ( 12, 16 ),
+              ( 16, 20 ), ( 20, 25 ), ( 25, 30 ) )
 
 def files():
     return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'new file', matutils.subdir( 'results' ) / fn ),
-             ( 'new file, VDOS of phonondb', matutils.subdir( 'output' )
-               / fn_phonondb ) )
+             ( 'delivered file (VDOS of NCrystal 4.4.6)',
+               matutils.subdir( 'results' ) / fn ),
+             ( 'proposed (VDOS of phonondb mp-3536)',
+               matutils.subdir( 'output' ) / fn ) )
+
+def dyn():
+    # (label, file) of the VDOS curves compared (the delivered file keeps
+    # those of NCrystal 4.4.6).
+    return ( ( OLD, matutils.subdir( 'results' ) / fn ),
+             ( NEW, matutils.subdir( 'output' ) / fn ) )
+
+def rows( name ):
+    # Rows (lists of strings) of a CSV table of input/, without the comment
+    # lines and the header.
+    return [ ln.split( ',' ) for ln in ( matutils.subdir( 'input' ) / name )
+             .read_text().splitlines()
+             if ln and not ln.startswith( '#' ) ][1:]
+
+def king():
+    # T (K) and Cp (J/(K mol MgAl2O4)) measured by King 1955 (Table I, the
+    # value at 298.16 K in parentheses left out), from defined calories
+    # (4.1840 J), and S(298.16 K) with its uncertainty (Table II).
+    r = [ x for x in rows( 'king1955_table1_mgal2o4.csv' ) if x[2] == '0' ]
+    s = rows( 'king1955_table2_mgal2o4.csv' )[-1]
+    return ( np.array( [ float( x[0] ) for x in r ] ),
+             4.184 * np.array( [ float( x[1] ) for x in r ] ),
+             4.184 * float( s[1] ), 4.184 * float( s[2] ) )
+
+def klemme_s298():
+    # S298 and its uncertainty (J/(K mol MgAl2O4)) of Klemme and Ahrens 2007.
+    r = rows( 'klemme2007_s298_mgal2o4.csv' )[0]
+    return float( r[1] ), float( r[2] )
+
+def mp_curve():
+    E, g, _ = compare.mp_phonon_dos( mpid )
+    return E, g / np.trapezoid( g, E )
+
+def cv_only( T ):
+    # {label: Cv} per mol of atoms at temperatures T of the curves of dyn()
+    # and of the total DOS of the Materials Project.
+    out = { lbl : compare.cv_file( f, T ) for lbl, f in dyn() }
+    E, g = mp_curve()
+    out[MP] = np.array( [ compare.cv( E, g, t ) for t in T ] )
+    return out
+
+def s298_all():
+    # {label: S(298.15 K)} per mol of atoms of the curves of cv_only().
+    out = { lbl : compare.entropy_file( f, [ 298.15 ] )[0]
+            for lbl, f in dyn() }
+    out[MP] = compare.entropy( *mp_curve(), 298.15 )
+    return out
+
+def debye_measured():
+    # Debye temperatures of the means of Cp/T^3 of Klemme and Ahrens 2007
+    # over t3_ranges.
+    T, cp = klemme()
+    return [ compare.debye_from_t3( ( cp[m] / 7 / T[m]**3 ).mean() )
+             for m in compare.in_ranges( T, t3_ranges ) ]
+
+def klemme_numbers():
+    # Per curve: Cv/Cp-1 at the points of Klemme and Ahrens 2007 and of King
+    # 1955, the means over klemme_ranges, S(298.15 K)/S-1 against Klemme and
+    # Ahrens, and Debye temperatures (at 0 K, and of the harmonic Cv at 10,
+    # 20 and 50 K).
+    T, cp = klemme()
+    Tk, cpk, _, _ = king()
+    s0, _ = klemme_s298()
+    c, ck, c1 = cv_only( T ), cv_only( Tk ), cv_only( [ 1.0 ] )
+    tt = np.array( [ 10.0, 20.0, 50.0 ] )
+    ct = cv_only( tt )
+    s = s298_all()
+    out = {}
+    for lbl in c:
+        dev = c[lbl] / ( cp / 7 ) - 1
+        out[lbl] = { 'dev' : dev, 'king' : ck[lbl] / ( cpk / 7 ) - 1,
+                     'raw' : [ dev[m].mean() for m in compare.in_ranges(
+                         T, klemme_ranges, closed = True ) ],
+                     's298' : s[lbl] / ( s0 / 7 ) - 1,
+                     'theta0' : compare.debye_from_t3( c1[lbl][0] ),
+                     'theta' : compare.debye_from_cv( tt, ct[lbl] ) }
+    return T, cp, Tk, cpk, out
+
+def plot_klemme( plt ):
+    # Cv of the curves against the Cp measured by Klemme and Ahrens 2007 and
+    # King 1955, and Cv/Cp-1 at the measured points with the stated
+    # uncertainty of Klemme and Ahrens (band), per mol of atoms.
+    T, cp, Tk, cpk, n = klemme_numbers()
+    Tc = np.linspace( 2, 310, 400 )
+    curves = cv_only( Tc )
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 8.4 ),
+                             layout = 'constrained' )
+    labels = list( n )
+    for lbl, st in zip( labels, compare.styles( labels ), strict = True ):
+        for ax in axs[:2]:
+            ax.plot( Tc, curves[lbl], label = f'Cv, {lbl}', **st )
+        axs[2].plot( T, 100 * n[lbl]['dev'], marker = 'o', ms = 1.5,
+                     label = lbl, **st )
+        axs[2].plot( Tk, 100 * n[lbl]['king'], 'D', ms = 2.5, mfc = 'none',
+                     color = st['color'] )
+    mk = compare.measured( f'{KLEMME} (adiabatic calorimetry)' )
+    mg = compare.measured( f'{KING} (adiabatic calorimetry)' )
+    for ax in axs[:2]:
+        ax.plot( T, cp / 7, 'o', ms = 1.5, label = f'Cp, {mk}',
+                 **compare.style( mk ) )
+        ax.plot( Tk, cpk / 7, 'D', ms = 3, mfc = 'none', color = 'k',
+                 label = f'Cp, {mg}' )
+    axs[2].plot( [], [], 'D', ms = 2.5, mfc = 'none', color = 'k',
+                 label = f'against {KING}, same colours' )
+    axs[2].axhspan( -100 * klemme_unc, 100 * klemme_unc, color = '0.85',
+                    label = f'uncertainty of {KLEMME} (0.5%)' )
+    axs[0].set_xlim( 0, 60 )
+    axs[0].set_ylim( 0, 0.6 )
+    axs[1].set_xlim( 0, 310 )
+    axs[1].set_ylim( 0, None )
+    axs[2].set_xscale( 'log' )
+    axs[2].set_xlim( 4, 320 )
+    axs[2].set_ylim( -60, 50 )
+    axs[2].axhline( 0, color = 'k', lw = 0.5 )
+    for ax in axs[:2]:
+        ax.set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
+    axs[2].set_ylabel( 'Cv / Cp - 1 [%]' )
+    for ax in axs:
+        ax.set_xlabel( 'Temperature [K]' )
+    axs[0].legend( frameon = False, fontsize = 6.5 )
+    axs[2].legend( frameon = False, fontsize = 6.5 )
+    plots.save( fig, 'klemme.svg' )
+
+def spct( x ):
+    # A relative difference as a percentage, with sign.
+    return f'{100 * x + 0:+.1f}%'
+
+def print_klemme():
+    T, cp, Tk, cpk, n = klemme_numbers()
+    s0, u0 = klemme_s298()
+    _, _, sk, uk = king()
+    print( f'{KLEMME}: S298 {s0}({u0}), integrated from its points'
+           f' {7 * compare.entropy_of_cp( T, cp / 7 )( 298.15 ):.2f} J/(K mol);'
+           f' {KING}: S298.16 {sk:.2f}({uk:.2f}) J/(K mol)' )
+    print( f'{KLEMME}: Debye temperatures of the mean Cp/T^3 ' + ', '.join(
+        f'{lo:g}-{hi:g} K {th:.0f} K' for ( lo, hi ), th in zip(
+            t3_ranges, debye_measured(), strict = True ) ) )
+    for t, c in zip( Tk, cpk, strict = True ):
+        m = abs( T - t ) < 2.5
+        if t < 100 or round( t ) % 50 < 11:
+            d = c / cp[m].mean() - 1
+            print( f'{KING}/{KLEMME} - 1 at {t:g} K: {d:+.3f}'
+                   f' (mean of {m.sum()} points within 2.5 K)' )
+    for lbl, d in n.items():
+        print( f'{lbl}: mean Cv/Cp-1 against {KLEMME} ' + ', '.join(
+            f'{lo:g}-{hi:g} K {spct( x )}' for ( lo, hi ), x in zip(
+                klemme_ranges, d['raw'], strict = True ) ) )
+        print( f'  against {KING}: ' + ', '.join(
+            f'{t:g} K {spct( x )}' for t, x in zip( Tk, d['king'],
+                                                    strict = True )
+            if t < 70 or round( t ) % 50 < 11 ) )
+        print( f'  S(298.15K)/S-1 {spct( d["s298"] )} ({KLEMME}), Debye'
+               f' temperature at 0 K {d["theta0"]:.0f} K, of Cv at 10, 20, 50'
+               ' K ' + ', '.join( f'{x:.0f}' for x in d['theta'] ) + ' K' )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -184,19 +357,18 @@ def plot_vdos( plt ):
     tot_file, tot_ph = 0.0, 0.0
     for ax, e in zip( axs, elements, strict = False ):
         Ef, gf = compare.full_vdos( f, e )
-        ax.plot( 1e3 * Ef, gf / 1e3, lw = 1,
-                 label = 'file (phonondb 2018 and OCLIMAX, Ramic)' )
-        ax.plot( 1e3 * E, ph[e] / 1e3, lw = 1, label = 'phonondb (PBEsol, '
-                 'NIMS MDR)' )
+        ax.plot( 1e3 * Ef, gf / 1e3, label = OLD, **compare.style( OLD ) )
+        ax.plot( 1e3 * E, ph[e] / 1e3, label = NEW, **compare.style( NEW ) )
         tot_file = tot_file + fractions[e] * np.interp( E, Ef, gf,
                                                         right = 0.0 )
         tot_ph = tot_ph + fractions[e] * ph[e]
         ax.set_title( e, loc = 'left' )
     Em, gm, am = compare.mp_phonon_dos( mpid )
-    axs[-1].plot( 1e3 * E, tot_file / 1e3, lw = 1, label = 'file' )
-    axs[-1].plot( 1e3 * E, tot_ph / 1e3, lw = 1, label = 'phonondb' )
-    axs[-1].plot( 1e3 * Em, gm / 1e3, lw = 1, label = (
-        f'Materials Project (mp-{mpid}, pheasy, a={am:.4f}Aa)' ) )
+    axs[-1].plot( 1e3 * E, tot_file / 1e3, label = OLD,
+                  **compare.style( OLD ) )
+    axs[-1].plot( 1e3 * E, tot_ph / 1e3, label = NEW, **compare.style( NEW ) )
+    axs[-1].plot( 1e3 * Em, gm / 1e3, label = f'{MP}, pheasy, a={am:.4f}Aa',
+                  **compare.style( MP ) )
     axs[-1].set_title( 'Total', loc = 'left' )
     for ax in axs:
         ax.set_ylabel( 'VDOS [1/meV]' )
@@ -212,13 +384,14 @@ def msd_at( f, t ):
 
 def plot_msd( plt ):
     T = np.linspace( 10, 1500, 60 )
-    msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in files()[1:] }
+    msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in dyn() }
     ph = phonondb()['elements']
     fig, axs = plt.subplots( 1, 3, figsize = ( 6.4, 3.0 ),
                              layout = 'constrained', sharey = True )
     for ax, e in zip( axs, elements, strict = True ):
-        for ( lbl, m ), ls in zip( msd.items(), ( '-', ':' ), strict = True ):
-            ax.plot( T, [ v[e] for v in m ], ls, lw = 1, label = lbl )
+        for ( lbl, m ), st in zip( msd.items(), compare.styles( msd ),
+                                   strict = True ):
+            ax.plot( T, [ v[e] for v in m ], label = lbl, **st )
         ax.plot( [ 293 ], [ ph[e]['msd'] ], 'ks', ms = 4,
                  label = 'phonondb (phonopy)' )
         for ( lbl, d ), mk in zip( measured.items(), ( 'C2o', 'C3^' ),
@@ -233,7 +406,7 @@ def plot_msd( plt ):
     plots.save( fig, 'msd.svg' )
 
 def plot_cv():
-    _, dev = compare.plot_cv( files()[1:], janaf_table, 2408, natoms = 7 )
+    _, dev = compare.plot_cv( dyn(), janaf_table, 2408, natoms = 7 )
     for lbl, d in dev.items():
         print( f'{lbl}: Cv/Cp(JANAF)-1 at 100, 200, 298.15K:',
                ' '.join( f'{x:+.3f}' for x in d[:3] ) )
@@ -244,7 +417,8 @@ def plot_xs( plt ):
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
                              layout = 'constrained' )
     for i, t in enumerate( ( '293.15K', '77K' ) ):
-        for ( lbl, f ), ls in zip( files()[:2], ( '--', '-' ), strict = True ):
+        for ( lbl, f ), ls in zip( files(), ( '--', ':', '-' ),
+                                   strict = True ):
             for ax, cfg in zip( axs, ( '', ';bragg=0' ), strict = True ):
                 m = NC.load( f'{f};temp={t}{cfg}' )
                 ax.plot( wl, compare.total_xs( m, wl ), ls, color = f'C{i}',
@@ -288,35 +462,55 @@ def crossing( T, d ):
 
 def validation():
     T, ( c, cpd ) = cv_numbers()
-    at = { t : int( np.argmin( abs( T - t ) ) ) for t in ( 100, 200, 298.15,
-                                                          500 ) }
     f, fpd = ( f for _, f in files()[1:] )
     m, mpd = msd_at( f, 293 ), msd_at( fpd, 293 )
-    t0 = crossing( T, c )
+    t0 = crossing( T, cpd )
     sel = ( t0 < T ) & ( T <= 1000 )
-    reason = (
-        'VDOS from the later version of the PBEsol phonon calculation of'
-        ' phonondb (mp-3536, without Born charges) from which the curves of'
-        f' {fn} were made. Its harmonic heat capacity is'
-        f' {pct( cpd[at[100]] )} above the Cp of NIST-JANAF at 100 K and'
-        f' {pct( cpd[at[298.15]] )} at 298.15 K ({fn}: {pct( c[at[100]] )}'
-        f' and {pct( c[at[298.15]] )}). Its mean squared displacements at'
-        ' 293 K are ' + ', '.join( f'{mpd[e]:.5f} ({e})' for e in elements )
-        + ' Aa^2, ' + ', '.join( rel( mpd[e], m[e] ) for e in elements )
-        + f' from those of {fn}.' )
+    Tm, _, Tk, _, n = klemme_numbers()
+    new, old, mp = n[NEW], n[OLD], n[MP]
+    th = debye_measured()
+    s0, u0 = klemme_s298()
+    _, _, sk, uk = king()
+    oclimax = ( 'the curves made with OCLIMAX from the 2018 version of'
+                ' phonondb mp-3536' )
+    r = lambda d, i: spct( d['raw'][i] ) # noqa: E731
     cp_comment = (
-        'NIST-JANAF table Al-089 (an evaluation of calorimetry). The harmonic'
-        f' Cv of {fn} is {pct( c[at[100]] )}, {pct( c[at[200]] )} and'
-        f' {pct( c[at[298.15]] )} above Cp at 100, 200 and 298.15 K, that of'
-        f' phonondb {pct( cpd[at[100]] )}, {pct( cpd[at[200]] )} and'
-        f' {pct( cpd[at[298.15]] )}: both are a little too soft there, as'
-        f' the harmonic Cv should stay below Cp. Above {t0:.0f} K Cv falls'
-        ' below Cp, which exceeds the harmonic Cv by thermal expansion and'
-        ' anharmonicity, and the two differ by at most'
-        f' {pct( abs( c[sel] - cpd[sel] ).max() )} up to 1000 K, so the plot'
-        ' ends at 500 K. No entropy is shown: that of NIST-JANAF includes'
-        ' 8.075 J/(K mol) at 0 K (cation disorder), which phonon spectra do'
-        ' not have.' )
+        f'{KLEMME} (adiabatic calorimetry of a synthetic powder, all'
+        f' {len( Tm )} points from {Tm[0]:g} to {Tm[-1]:g} K, uncertainty'
+        f' 0.5%), {KING} (adiabatic calorimetry, {Tk[0]:g} to {Tk[-1]:g} K)'
+        ' and NIST-JANAF table Al-089 (an evaluation, from 100 K). Both'
+        ' samples have some Mg and Al exchanged (not measured), which'
+        ' according to Klemme and'
+        ' Ahrens (after Chamberlin et al. 1995) does not change Cp and S298'
+        f' significantly. The harmonic Cv of {fn} (phonondb mp-3536) is'
+        f' {r( new, 1 )} from the Cp of {KLEMME} on average from 8 to 20 K'
+        f' (too stiff: Debye temperature at 0 K {new["theta0"]:.0f} K, measured'
+        f' {min( th[2:5] ):.0f} to {max( th[2:5] ):.0f} K from 8 to 16 K), and'
+        f' {r( new, 3 )}, {r( new, 4 )} and {r( new, 5 )} from 30 to 50, 50 to'
+        ' 70 and 70 to 100 K (too soft, Cv can not exceed Cp). Below 8 K the'
+        ' measured points lie above a T^3 law. {oc} are softer: {a}, {b}, {c2}'
+        ' and {d} over the same ranges (Debye temperature at 0 K {t} K). The'
+        ' total phonon DOS of the Materials Project (no data file) is closer:'
+        ' {e}, {f2}, {g} and {h}. King agrees with Klemme and Ahrens within'
+        ' 2.1% from 62 to 206 K, is 1.4 to 3.6% below them from 216 to 296 K'
+        ' and 5 to 9% above at 54 and 58 K.'
+        f' Above {t0:.0f} K Cv falls below Cp, which exceeds the harmonic Cv by'
+        ' thermal expansion and anharmonicity, and the two curves differ by at'
+        f' most {pct( abs( c[sel] - cpd[sel] ).max() )} up to 1000 K, so the'
+        ' plot ends at 500 K.' ).format(
+            oc = oclimax[0].upper() + oclimax[1:], a = r( old, 1 ),
+            b = r( old, 3 ), c2 = r( old, 4 ), d = r( old, 5 ),
+            t = f'{old["theta0"]:.0f}', e = r( mp, 1 ), f2 = r( mp, 3 ),
+            g = r( mp, 4 ), h = r( mp, 5 ) )
+    s_comment = (
+        f'Entropy at 298.15 K from the calorimetry of {KLEMME}'
+        f' ({s0:g} J/(K mol), uncertainty {u0:g}) and {KING} ({sk:.2f},'
+        f' uncertainty {uk:.2f}, of which 1.7% extrapolated below 51 K). The'
+        f' harmonic entropy of {fn} is {spct( new["s298"] )} from that of'
+        f' {KLEMME}, {oclimax} {spct( old["s298"] )}, the total phonon DOS of'
+        f' the Materials Project {spct( mp["s298"] )}. The entropy of'
+        ' NIST-JANAF is not shown: it includes 8.075 J/(K mol) at 0 K'
+        ' (cation disorder), which phonon spectra do not have.' )
     def meas( e ):
         return ' and '.join( f'{n} {d[e]:.4f}' for n, d in measured.items() )
     site = { 'Mg' : 'tetrahedral site (8a)', 'Al' : 'octahedral site (16d)',
@@ -327,11 +521,11 @@ def validation():
         ' occupancy of the cation sites: Carbonin et al. 2002 (COD 9007115,'
         ' X-ray, single crystal, 298 K) and Peterson et al. 1991 (COD'
         ' 9001364, neutron time-of-flight, powder, 293 K), uncertainties not'
-        f' in the CIF files: {meas( e )} Aa^2. {fn} gives {m[e]:.4f} Aa^2 at'
-        f' 293 K (' + ' and '.join( rel( m[e], d[e] )
-                                    for d in measured.values() )
-        + f'), phonondb {mpd[e]:.4f} Aa^2 (' + ' and '.join(
-            rel( mpd[e], d[e] ) for d in measured.values() ) + ').' )
+        f' in the CIF files: {meas( e )} Aa^2. {fn} gives {mpd[e]:.4f} Aa^2'
+        ' at 293 K (' + ' and '.join( rel( mpd[e], d[e] )
+                                      for d in measured.values() )
+        + f'), {oclimax} {m[e]:.4f} Aa^2 (' + ' and '.join(
+            rel( m[e], d[e] ) for d in measured.values() ) + ').' )
         for e in elements }
     plots_msd = ''.join( f'''\
 [[plot]]
@@ -352,25 +546,48 @@ element = "{e}"
 
 ''' for e in elements )
     return f'''\
-# Validation of {fn} against the heat capacity of
-# NIST-JANAF and the displacements of two refinements of inverted spinels.
-
-[[datafile]]
-file = "{fn_phonondb}"
-label = "phonondb (PBEsol)"
-reason = {q( reason )}
-extra = true
+# Validation of {fn} against the heat capacity measured
+# by Klemme and Ahrens 2007 and King 1955, that of NIST-JANAF, the measured
+# entropy, and the displacements of two refinements of inverted spinels.
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
 comment = {q( cp_comment )}
-xmin = 5
+xmin = 4
 xmax = 500
 
 [[plot.data]]
+literature = "klemme2007_mgal2o4"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "king1955_mgal2o4"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot.data]]
 literature = "janaf_al089_mgal2o4"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot]]
+kind = "entropy"
+title = "entropy"
+cfg = [""]
+comment = {q( s_comment )}
+xmin = 5
+xmax = 310
+
+[[plot.data]]
+literature = "klemme2007_mgal2o4_entropy"
+divide_by = 7
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "king1955_mgal2o4_entropy"
 divide_by = 7
 gamma = [0, 0]
 
@@ -382,11 +599,58 @@ no_data_reason = "No measured phonon spectrum of MgAl2O4 was found."
 '''
 
 def datalib():
-    # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF
-    # and of two refinements, and the data file with the phonon spectra of
-    # phonondb.
+    # Files for ncrystal-datalib, for the proposed data file as final:
+    # validation plots, the data of Klemme and Ahrens 2007, King 1955,
+    # NIST-JANAF and of two refinements.
     compare.export_validation( fn, validation() )
-    compare.export_datafile( fn_phonondb )
+    kref = { 'authors' : [ 'S.Klemme', 'M.Ahrens' ], 'title' :
+             'Low-temperature heat capacities of MgAl2O4 and spinels of the'
+             ' MgCr2O4-MgAl2O4 solid solution', 'publication' : 'Physics and'
+             ' Chemistry of Minerals 34 (2007) 59-72', 'year' : 2007,
+             'doi' : '10.1007/s00269-006-0128-4' }
+    gref = { 'authors' : [ 'E.G.King' ], 'title' : 'Heat capacities at low'
+             ' temperatures and entropies at 298.16 K of crystalline calcium'
+             ' and magnesium aluminates', 'publication' : 'The Journal of'
+             ' Physical Chemistry 59 (1955) 218-219', 'year' : 1955,
+             'doi' : '10.1021/j150525a005' }
+    T, cp = klemme()
+    s0, u0 = klemme_s298()
+    ksample = ( ' of synthetic polycrystalline MgAl2O4 (annealed at 973 K and'
+                ' quenched, degree of Mg-Al inversion not measured) per mol of'
+                ' MgAl2O4, by quasi-adiabatic step-heating calorimetry' )
+    compare.export_literature(
+        'klemme2007_mgal2o4', kref, 'Heat capacity Cp' + ksample + ', all'
+        f' points of the MgAl2O4 columns of Table 1, {T[0]:g} to {T[-1]:g} K,'
+        ' in the order printed. Stated uncertainty 0.5%. About a smooth curve'
+        ' the points scatter by 7% (rms) below 8 K, where they lie above a'
+        ' T^3 law, 2% from 8 to 16 K and up to 1.5% above 90 K.',
+        'heat_capacity',
+        [ { 'temperatures_K' : T.tolist(), 'cp_J_per_K_mol' : cp.tolist() } ] )
+    compare.export_literature(
+        'klemme2007_mgal2o4_entropy', kref, 'Entropy S298' + ksample + ','
+        ' from the integrated Cp/T with a T^3 law below the data (Table 3).',
+        'entropy', [ { 'temperatures_K' : [ 298.15 ],
+                       's_J_per_K_mol' : [ s0 ],
+                       's_err_J_per_K_mol' : [ u0 ] } ] )
+    Tk, cpk, sk, uk = king()
+    gsample = ( ' of synthetic MgAl2O4 (heated at 1480-1500 C, degree of Mg-Al'
+                ' inversion not measured) per mol of MgAl2O4, by adiabatic'
+                ' calorimetry, converted from defined calories (4.1840 J) to'
+                ' J' )
+    compare.export_literature(
+        'king1955_mgal2o4', gref, 'Heat capacity Cp' + gsample + ', all'
+        f' measured points of Table I, {Tk[0]:g} to {Tk[-1]:g} K (the value'
+        ' at 298.16 K in parentheses left out).', 'heat_capacity',
+        [ { 'temperatures_K' : Tk.tolist(),
+            'cp_J_per_K_mol' : [ round( x, 3 ) for x in cpk ] } ] )
+    compare.export_literature(
+        'king1955_mgal2o4_entropy', gref, 'Entropy S(298.16 K)' + gsample
+        + ', from the measured points above 51 K and extrapolated below with'
+        ' a sum of Debye and Einstein functions fitted to them (0.32 of 19.26'
+        ' cal/(K mol), Table II).', 'entropy',
+        [ { 'temperatures_K' : [ 298.16 ],
+            's_J_per_K_mol' : [ round( sk, 2 ) ],
+            's_err_J_per_K_mol' : [ round( uk, 2 ) ] } ] )
     jref = { 'authors' : [ 'M.W.Chase' ], 'title' : 'NIST-JANAF'
              ' Thermochemical Tables, Fourth Edition, table Al-089 (magnesium'
              ' aluminum oxide)', 'publication' : 'Journal of Physical and'
@@ -464,6 +728,8 @@ def main():
     plot_vdos( plt )
     plot_msd( plt )
     plot_cv()
+    plot_klemme( plt )
+    print_klemme()
     plot_xs( plt )
     datalib()
     summary()
