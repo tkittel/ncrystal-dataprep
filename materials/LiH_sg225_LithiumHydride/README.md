@@ -53,8 +53,10 @@ was done (D replaced by H). LiH has a slightly larger cell than LiD
 
 The NASA compilation (read in the original, OCR of the scan: the
 "4.0834+-0.0005" is garbled there but its table gives 4.083 at 25C) is
-used. It agrees with Zintl and Harder within their uncertainty (they may
-give kX units: 4.085 kX would be 4.093 Aa, less likely). The value of COD
+used. It agrees with the 4.085(1) of COD 1010895 read as Aa, but
+Staritzky and Walker 1956 (Anal. Chem. 28, 1055) quote Zintl and Harder
+as 4.093 Aa, so the COD value is probably in kX units (listed in
+UPSTREAM_ERRORS.md, the 1935 paper not checked). The value of COD
 9008668 is 1.4% below all measurements of LiH and even below LiD (listed
 in UPSTREAM_ERRORS.md, book not checked).
 
