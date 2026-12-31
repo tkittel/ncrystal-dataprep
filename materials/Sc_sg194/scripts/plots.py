@@ -31,13 +31,16 @@
 # the Materials Project no phonons of Sc. Printed: the Born-von Karman model
 # of Wakabayashi et al. 1982 against the same data (no data file made, see
 # README.md), and the check of the hcp model of ncdataprep.bvk with their Ti
-# model.
+# model. The VDOS calculated from the force constants of Wakabayashi et al.
+# 1971 (output/, not adopted) is compared throughout, with its dispersion
+# against the measured phonons.
 
 import csv
 
+import bvkmodel
 import NCrystal as NC
 import numpy as np
-from produce import fn
+from produce import fn, fn_bvk
 
 from ncdataprep import bvk, compare, matutils, plots
 
@@ -99,6 +102,12 @@ wak_ti_fourier = { 'T' : ( 8.86, 0.0 ), 'L' : ( 17.89, 6.99 ) }
 
 def data_file():
     return matutils.subdir( 'results' ) / fn
+
+def bvk_file():
+    return matutils.subdir( 'output' ) / fn_bvk
+
+def bvk_label():
+    return compare.candidate( 'Wakabayashi et al. 1971, Table III, calculated' )
 
 def table( name ):
     # Rows (dicts) of a CSV file in input/, comment lines left out.
@@ -269,6 +278,8 @@ def plot_msd( plt ):
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
     ax.plot( T, [ msd_at( data_file(), t ) for t in T ], label = kept(),
              **compare.style( kept() ) )
+    ax.plot( T, [ msd_at( bvk_file(), t ) for t in T ], label = bvk_label(),
+             **compare.style( bvk_label() ) )
     ts = np.linspace( 100, tmax, 30 )
     ax.plot( ts, sears_b( ts ) / b, ':', color = 'C0', lw = 1,
              label = 'model of Sears and Shelley 1991 (Wakabayashi et al. '
@@ -288,11 +299,13 @@ def plot_msd( plt ):
     plots.save( fig, 'msd.svg' )
     for d, src in ( ( saw, 'Saw et al.' ),
                     ( krishna, 'Gopi Krishna and Sirdeshmukh' ) ):
-        bf = b * msd_at( data_file(), d['T'] )
-        print( f'B at {d["T"]}K: file {bf:.4f}, {src} {d["B"]}({d["dB"]}),'
-               f' file/measured-1 {bf / d["B"] - 1:+.1%} ('
-               f'{( bf - d["B"] ) / d["dB"]:+.1f} sd), Sears and Shelley '
-               f'{sears_b( d["T"] ):.4f} Aa^2' )
+        for f, name in ( ( data_file(), 'file' ),
+                         ( bvk_file(), 'Wakabayashi et al. 1971' ) ):
+            bf = b * msd_at( f, d['T'] )
+            print( f'B at {d["T"]}K: {name} {bf:.4f}, {src} {d["B"]}('
+                   f'{d["dB"]}), {name}/measured-1 {bf / d["B"] - 1:+.1%} ('
+                   f'{( bf - d["B"] ) / d["dB"]:+.1f} sd), Sears and Shelley '
+                   f'{sears_b( d["T"] ):.4f} Aa^2' )
     print( f'Saw et al.: Ueq {( 2 * saw["U11"] + saw["U33"] ) / 3:.5f} Aa^2,'
            f' U33/U11 {saw["U33"] / saw["U11"]:.3f}, anisotropy '
            f'{matutils.anisotropy( [ saw["U11"] ] * 2 + [ saw["U33"] ] ):.3f}'
@@ -300,14 +313,21 @@ def plot_msd( plt ):
            f'{krishna["Bc"] / krishna["Ba"]:.3f}' )
 
 def plot_vdos( plt ):
-    E, g = compare.full_vdos( data_file() )
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
-    ax.plot( 1e3 * E, g / 1e3, label = kept(), **compare.style( kept() ) )
-    print( f'{kept()}: mean phonon energy {1e3 * np.trapezoid( E * g, E ):.2f}'
-           ' meV, Cv at 100, 200, 298.15K [J/(K mol)]: ' + ', '.join(
-               f'{compare.cv( E, g, t ):.2f}' for t in ( 100, 200, 298.15 ) )
-           + f', S at 298.15K {compare.entropy( E, g, 298.15 ):.2f} '
-           'J/(K mol)' )
+    for f, lbl in ( ( data_file(), kept() ), ( bvk_file(), bvk_label() ) ):
+        E, g = compare.full_vdos( f )
+        ax.plot( 1e3 * E, g / 1e3, label = lbl, **compare.style( lbl ) )
+        nu = E / 1e-3 / 4.135667696
+        k = nu > 0
+        print( f'{lbl}: mean phonon energy '
+               f'{1e3 * np.trapezoid( E * g, E ):.2f} meV, Cv at 100, 200, '
+               '298.15K [J/(K mol)]: ' + ', '.join(
+                   f"{compare.cv( E, g, t ):.2f}"
+                   for t in ( 100, 200, 298.15 ) )
+               + f', S at 298.15K {compare.entropy( E, g, 298.15 ):.2f} '
+               'J/(K mol), moments <nu^-2> '
+               f'{np.trapezoid( g[k] / nu[k]**2, E[k] ):.4f} THz^-2, <nu^2> '
+               f'{np.trapezoid( g * nu**2, E ):.2f} THz^2' )
     ax.set_xlabel( 'Energy [meV]' )
     ax.set_ylabel( 'VDOS [1/meV]' )
     ax.set_xlim( 0, None )
@@ -315,21 +335,22 @@ def plot_vdos( plt ):
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'vdos.svg' )
 
-def plot_heat( plt ):
-    # Cv of the curve against Cp - gamma T and Cp - gamma0 T of the points of
+def heat_numbers( name, E, g ):
+    # Cv of a curve against Cp - gamma T and Cp - gamma0 T of the points of
     # Gerstein et al. (mean per range), entropy against S - gamma T and S -
-    # gamma0 T of their Table I, Debye temperatures at 0 K and from Cv.
-    # Printed as rows of tables in markdown, and plotted.
+    # gamma0 T of their Table I, Debye temperatures at 0 K and from Cv, and
+    # the same against Arblaster 2013. Printed as rows of tables in
+    # markdown. Returns Cv/(Cp - electronic) - 1 at the points of Gerstein
+    # et al. and at the rows of Arblaster, by electronic part.
     gamma, th0, dth0 = tsang()
     gamma0 = gamma / ( 1 + lambda_total )
     T, cp = gerstein_points()
     Ts, _, S = gerstein_smoothed()
-    E, g = compare.full_vdos( data_file() )
     cv = np.array( [ compare.cv( E, g, t ) for t in T ] )
-    print( f'Debye temperature at 0K: curve {compare.theta0( E, g ):.1f}K, '
+    print( f'Debye temperature at 0K: {name} {compare.theta0( E, g ):.1f}K, '
            f'Tsang et al. {th0}+-{dth0}K, gamma {1e3 * gamma:.3f}, gamma0 '
            f'{1e3 * gamma0:.3f} mJ/(K^2 mol)' )
-    print( '| electronic part | ' + ' | '.join(
+    print( f'| {name}: electronic part | ' + ' | '.join(
         f'Cv {lo}-{hi}K' for lo, hi in hc_ranges ) + ' | ' + ' | '.join(
             f'S {t:g}K' for t in hc_s_at ) + ' |' )
     res = {}
@@ -345,11 +366,11 @@ def plot_heat( plt ):
         k = np.argmin( abs( T - t ) )
         th = [ compare.debye_from_cv( [ T[k] ], [ c ] )[0] for c in (
             cv[k], cp[k] - gamma * T[k], cp[k] - gamma0 * T[k] ) ]
-        print( f'Debye temperature from Cv at {T[k]:.1f}K: curve '
+        print( f'Debye temperature from Cv at {T[k]:.1f}K: {name} '
                f'{th[0]:.0f}K, Cp - gamma T {th[1]:.0f}K, Cp - gamma0 T '
                f'{th[2]:.0f}K' )
     # The same against Arblaster 2013 (rows from 5 K, ranges with their
-    # lower limit), and Gerstein et al. (smoothed, Table I) against it.
+    # lower limit).
     Ta, cpa, Sa = arblaster()
     cva = np.array( [ compare.cv( E, g, t ) for t in Ta ] )
     resa = {}
@@ -366,17 +387,34 @@ def plot_heat( plt ):
             f'{t:g}K {100 * x:+.1f}%' for t, x in zip( Ta[k], r,
                                                       strict = True ) ) )
         resa[lbl] = ( Ta[k], r )
-    _, cps, _ = gerstein_smoothed()
-    print( 'Gerstein (Table I)/Arblaster-1 in Cp at', ' '.join(
-        f'{t:g}K {100 * ( c / cpa[Ta == t][0] - 1 ):+.1f}%'
-        for t, c in zip( Ts, cps, strict = True ) if t in Ta ) )
     for t in ( 5, 10, 15, 20, 30, 40, 60, 100 ):
         k = Ta == t
         th = compare.debye_from_cv( [ t ] * 3, [
             cva[k][0], cpa[k][0] - gamma * t, cpa[k][0] - gamma0 * t ] )
-        print( f'Arblaster, Debye temperature from Cv at {t}K: curve '
+        print( f'Arblaster, Debye temperature from Cv at {t}K: {name} '
                f'{th[0]:.0f}K, Cp - gamma T {th[1]:.0f}K, Cp - gamma0 T '
                f'{th[2]:.0f}K' )
+    return res, resa
+
+def plot_heat( plt ):
+    # heat_numbers for the file and the curve of Wakabayashi et al. 1971,
+    # Gerstein et al. (smoothed, Table I) against Arblaster, and the plot:
+    # Debye temperatures from Cv of both curves, the deviations of the
+    # file (points) and of the curve of Wakabayashi et al. 1971 (line,
+    # against Arblaster less gamma T).
+    gamma, th0, dth0 = tsang()
+    gamma0 = gamma / ( 1 + lambda_total )
+    T, cp = gerstein_points()
+    Ts, _, S = gerstein_smoothed()
+    Ta, cpa, Sa = arblaster()
+    E, g = compare.full_vdos( data_file() )
+    res, resa = heat_numbers( 'file', E, g )
+    Eb, gb = compare.full_vdos( bvk_file() )
+    _, resb = heat_numbers( 'Wakabayashi et al. 1971', Eb, gb )
+    _, cps, _ = gerstein_smoothed()
+    print( 'Gerstein (Table I)/Arblaster-1 in Cp at', ' '.join(
+        f'{t:g}K {100 * ( c / cpa[Ta == t][0] - 1 ):+.1f}%'
+        for t, c in zip( Ts, cps, strict = True ) if t in Ta ) )
     # gamma0 T only from 20 K, above the range of the fit of gamma.
     kk = { 'gamma T' : T >= 0, 'gamma0 T' : T >= 20 }
     Tc = np.geomspace( 1, 350, 80 )
@@ -385,6 +423,12 @@ def plot_heat( plt ):
     axs[0].plot( Tc, compare.debye_from_cv(
         Tc, [ compare.cv( E, g, t ) for t in Tc ] ), label = kept(),
                  **compare.style( kept() ) )
+    axs[0].plot( Tc, compare.debye_from_cv(
+        Tc, [ compare.cv( Eb, gb, t ) for t in Tc ] ), label = bvk_label(),
+                 **compare.style( bvk_label() ) )
+    axs[1].plot( *resb['gamma T'][:1], 100 * resb['gamma T'][1],
+                 label = f'{bvk_label()}, against Arblaster 2013, gamma T',
+                 **compare.style( bvk_label() ) )
     for gm, mk, lbl, lo in ( ( gamma, 'o', 'gamma T', 15 ),
                              ( gamma0, 's', 'gamma T/(1 + lambda)', 20 ) ):
         k = ( lo <= T ) & ( T <= 120 )
@@ -403,7 +447,8 @@ def plot_heat( plt ):
                      ms = 3, mfc = 'none', label = compare.measured(
                          f'Arblaster 2013 (evaluation), Cp - {txt}' ) )
         axs[1].plot( Tr, 100 * r, mk, color = 'k', ms = 3, mfc = 'none',
-                     label = f'Arblaster 2013, electronic part {lbl}' )
+                     label = 'file against Arblaster 2013, electronic part '
+                     f'{lbl}' )
         axs[2].plot( Tr[Tr >= 10], 100 * ( np.array(
             [ compare.entropy( E, g, x ) for x in Tr[Tr >= 10] ] )
             / ( Sa[np.isin( Ta, Tr[Tr >= 10] )] - gm * Tr[Tr >= 10] ) - 1 ),
@@ -417,7 +462,8 @@ def plot_heat( plt ):
     for ( lbl, r ), mk in zip( res.items(), ( 'o', 's' ), strict = True ):
         axs[1].plot( T[kk[lbl]], 100 * r[kk[lbl]], mk, color = 'k', ms = 2.5,
                      mfc = 'none',
-                     label = f'electronic part {lbl}' )
+                     label = 'file against Gerstein et al., electronic part '
+                     f'{lbl}' )
     axs[1].set_ylabel( 'Cv against\nCp less electronic [%]' )
     axs[1].set_ylim( -30, 30 )
     axs[1].legend( frameon = False, fontsize = 6.5 )
@@ -435,6 +481,91 @@ def plot_heat( plt ):
     for ax in axs[1:]:
         ax.axhline( 0, color = 'k', lw = 0.5 )
     plots.save( fig, 'heatcapacity.svg' )
+
+wak_directions = { '(0,0,z) x 2pi/c' : '[00xi]',
+                   '(z,0,0) x 4pi/(sqrt3 a)' : '[xi00]',
+                   '(z,z,0) x 4pi/a' : '[xixi0]' }
+datalib_directions = { '[00xi]' : 'Gamma-A', '[xi00]' : 'Gamma-M',
+                       '[xixi0]' : 'Gamma-K-M' }
+THZ_MEV = 4.135667696
+
+def wak_points():
+    # Table II of Wakabayashi et al. 1971: (direction, branch as printed,
+    # branch as in bvk.hcp_match, xi, energy, error), energies in meV.
+    out = []
+    for r in table( 'wakabayashi1971_table2.csv' ):
+        b = r['branch']
+        pol = b[b.index( '(' ) + 1:-1].replace( 'perp', '(perp)' ).replace(
+            'par', '(par)' )
+        out.append( ( wak_directions[r['q_vector']], b, pol,
+                      float( r['zeta'] ), THZ_MEV * float( r['nu_THz'] ),
+                      THZ_MEV * float( r['err_nu_THz'] ) ) )
+    return out
+
+def sound_velocities( model ):
+    # Sound velocities (m/s) of the model from the slope of the acoustic
+    # branches at xi = 0.002 against those of the elastic constants at 298
+    # K of Table I of Wakabayashi et al. 1971 (density of the cell): along
+    # [001] LA sqrt(c33/rho), TA sqrt(c44/rho), along [100] LA sqrt(c11/rho),
+    # TA(par) sqrt(c66/rho), TA(perp) sqrt(c44/rho). Printed.
+    a, c = bvkmodel.cell
+    m = bvkmodel.mass()
+    rho = 2 * m * bvk.AMU / ( np.sqrt( 3 ) / 2 * a * a * c * 1e-30 )
+    e = { r['property'].split()[0] : 1e11 * float( r['value'] )
+          for r in table( 'wakabayashi1971_table1.csv' )
+          if r['property'].startswith( 'c' ) and r['property'] != 'c' }
+    meas = { ( '[00xi]', 'LA' ) : e['c33'], ( '[00xi]', 'TA' ) : e['c44'],
+             ( '[xi00]', 'LA' ) : e['c11'], ( '[xi00]', 'TA(par)' ) : e['c66'],
+             ( '[xi00]', 'TA(perp)' ) : e['c44'] }
+    for d in ( '[00xi]', '[xi00]' ):
+        xi = np.array( [ 0.001, 0.002 ] )
+        q = np.linalg.norm( bvk.hcp_q( model, d, xi[1:] ) ) * 1e10
+        for b, E in bvk.hcp_bands( model, m, d, xi ).items():
+            if b[1] != 'A':
+                continue
+            v = E[1] * bvk.MEV / bvk.HBAR / q
+            w = np.sqrt( meas[( d, b )] / rho )
+            print( f'Sound velocity {b} {d}: model {v:.0f}, elastic constants '
+                   f'at 298K {w:.0f} m/s, {v / w - 1:+.1%}' )
+
+def plot_dispersion( plt ):
+    # The model of Wakabayashi et al. 1971 against their Table II: rms per
+    # branch (printed), branches and points (plotted), sound velocities.
+    model, m = bvkmodel.wak_model(), bvkmodel.mass()
+    pts = wak_points()
+    E = np.array( [ p[4] for p in pts ] )
+    x = bvk.hcp_match( model, m, [ ( p[0], p[2], p[3], p[4] )
+                                   for p in pts ] ) / E - 1
+    print( f'Wakabayashi et al. 1971 at 295K: model/measured-1 rms '
+           f'{np.sqrt( ( x**2 ).mean() ):.2%}, mean {x.mean():+.2%} '
+           f'({len( pts )} points)' )
+    for b in dict.fromkeys( ( p[0], p[1] ) for p in pts ):
+        k = np.array( [ ( p[0], p[1] ) == b for p in pts ] )
+        print( f'  {b[1]} {b[0]}: rms {np.sqrt( ( x[k]**2 ).mean() ):.1%}, '
+               f'mean {x[k].mean():+.1%} ({k.sum()} points), largest '
+               f'{x[k][np.argmax( np.abs( x[k] ) )]:+.1%}' )
+    sound_velocities( model )
+    fig, axs = plt.subplots( 1, 3, figsize = ( 9.6, 3.8 ), sharey = True,
+                             layout = 'constrained' )
+    for ax, d in zip( axs, datalib_directions, strict = True ):
+        xi = np.linspace( 0.005, 0.5, 100 )
+        for i, ( b, Eb ) in enumerate( bvk.hcp_bands( model, m, d, xi
+                                                      ).items() ):
+            ax.plot( xi, Eb, color = f'C{i}', lw = 1, label = b )
+        p = [ q for q in pts if q[0] == d ]
+        ax.errorbar( [ q[3] for q in p ], [ q[4] for q in p ],
+                     [ q[5] for q in p ], fmt = 'o', ms = 3, color = 'k',
+                     lw = 0.5, label = compare.measured(
+                         'Wakabayashi et al. 1971, 295 K' ) )
+        ax.set_title( f'{datalib_directions[d]} {d.replace( "xi", "ξ" )}' )
+        ax.set_xlabel( 'ξ [r.l.u.]' )
+        ax.set_xlim( 0, 0.5 )
+        ax.legend( frameon = False, fontsize = 5.5 )
+    axs[0].set_ylabel( 'Phonon energy [meV]' )
+    axs[0].set_ylim( 0, None )
+    fig.suptitle( 'Lines: model of Wakabayashi et al. 1971, Table III '
+                  '(fitted at 295 K, not adopted)', fontsize = 8 )
+    plots.save( fig, 'dispersion.svg' )
 
 def uij_effect():
     # Bragg and total cross sections at 293.15K with the uij shapes
@@ -503,8 +634,22 @@ def ref( authors, title, publication, year, doi ):
 
 validation = """
 # Validation of Sc_sg194.ncmat against measured total cross sections, heat
-# capacities and Debye-Waller factors, and evaluated heat capacities and
-# entropies.
+# capacities, Debye-Waller factors and phonon dispersion, and evaluated heat
+# capacities and entropies.
+
+[[datafile]]
+file = "Sc_sg194_bvk_wakabayashi1971.ncmat"
+label = "Wakabayashi et al. 1971, Table III, calculated"
+reason = "The VDOS calculated from the force constants that Wakabayashi et \
+al. 1971 fitted to the dispersion at 295 K (Table III), the model from \
+which the curve of Sc_sg194.ncmat (Landolt-Boernstein) comes. It is within \
+3.6% (rms) of the 132 frequencies measured, and its Debye temperature at 0 \
+K is 350 K against 345.3(1.0) K measured (Sc_sg194.ncmat 386 K), but its \
+heat capacity is 5 to 14% above that of Arblaster 2013 less gamma T from \
+10 to 30 K (Sc_sg194.ncmat 15% below to 9% above), and its B at 300 K is \
+0.778 Aa^2, 14% above the neutron value of Saw et al. 1983 (Sc_sg194.ncmat \
+10%)."
+extra = true
 
 [[plot]]
 kind = "total_xs"
@@ -556,7 +701,10 @@ below 15 K its Cv is too low, by 26% at 5 K and 15% at 10 K against the \
 selected heat capacity of Arblaster 2013 (an evaluation, from the \
 measurements of Swenson 1996 below 110 K and Gerstein et al.), which \
 agrees with the smoothed values of Gerstein et al. within 0.6% from 15 to \
-298 K."
+298 K. The VDOS calculated from the force constants of Wakabayashi et al. \
+1971 (extra data file) has a Debye temperature at 0 K of 350 K and is \
+within 1.5% of Arblaster 2013 less gamma T at 5 K, but 5 to 14% above it \
+from 10 to 30 K."
 xmin = 5
 xmax = 350
 
@@ -602,8 +750,9 @@ comment = "Room temperature Debye-Waller factors: Saw et al. 1983 measured \
 B = 0.68(2) Aa^2 by neutron diffraction on a single crystal (in the basal \
 plane 0.0083(2) Aa^2, along c 0.0094(3) Aa^2), Gopi Krishna and Sirdeshmukh \
 1998 recommend B = 0.72(1) Aa^2 from X-ray diffraction. Sc_sg194.ncmat is \
-10% above the first and 2% above the second. Phonon energies about 5% \
-higher would match the neutron value."
+10% above the first and 2% above the second, the VDOS calculated from the \
+force constants of Wakabayashi et al. 1971 (extra data file) 14% and 6%. \
+Phonon energies about 5% higher would match the neutron value."
 xmin = 5
 xmax = 1610
 
@@ -614,6 +763,38 @@ element = "Sc"
 [[plot.data]]
 literature = "gopikrishna1998_sc"
 element = "Sc"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-A", "Gamma-M", "Gamma-K-M"]
+direction_vectors = {{ "Gamma-A" = [0, 0, 1], "Gamma-M" = [1, 0, 0], \
+"Gamma-K-M" = [1, 1, 0] }}
+comment = "Phonon frequencies measured by inelastic neutron scattering at \
+295 K by Wakabayashi et al. 1971, along (0,0,xi), (xi,0,0) and (xi,xi,0) \
+(K at xi=1/3), and the branches of their Born-von Karman model fitted to \
+them, the source of the curve of Sc_sg194.ncmat. The model is within 3.6% \
+(rms) of the 132 frequencies, 0.8 to 3.5% per branch except the TA branch \
+polarised in the basal plane along (xi,0,0), 8.5% low on average (16% at \
+most). Its sound velocities are within 1.3% of those of the elastic \
+constants at 298 K except LA along c, 8% low (the measured LA branch is \
+also below the slope of c33)."
+
+[[plot.data]]
+literature = "wakabayashi1971_sc"
+
+[[plot.data]]
+literature = "wakabayashi1971_sc_model"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of \
+0.005 in xi, smooth by construction."
+branch_reason = "Branches are followed through crossings by the overlap of \
+the eigenvectors at successive xi and named by their polarisation near \
+Gamma, checked as eigenvectors of the dynamical matrix: L along the wave \
+vector, T across it (two equal branches along Gamma-A), T(par) across it \
+in the basal plane and T(perp) along c, A the lower and O the upper of \
+each pair, as in the publication."
+vdos_of_datafile = "Sc_sg194_bvk_wakabayashi1971.ncmat"
 """
 
 GERSTEIN = ref( [ 'B.C.Gerstein', 'W.A.Taylor', 'W.D.Schickell',
@@ -687,6 +868,49 @@ def datalib():
         'debye_waller_b',
         [ { 'temperatures_K' : [ krishna['T'] ], 'b_AA2' : [ krishna['B'] ],
             'b_err_AA2' : [ krishna['dB'] ] } ] )
+    compare.export_datafile( fn_bvk )
+    datalib_dispersion()
+
+WAK1971 = ref( [ 'N.Wakabayashi', 'S.K.Sinha', 'F.H.Spedding' ],
+               'Phonon spectrum of scandium metal by inelastic scattering of '
+               'neutrons', 'Physical Review B 4 (1971) 2398-2405', 1971,
+               '10.1103/PhysRevB.4.2398' )
+
+def datalib_dispersion():
+    pts = wak_points()
+    series = []
+    for d, b in dict.fromkeys( ( p[0], p[1] ) for p in pts ):
+        p = [ q for q in pts if ( q[0], q[1] ) == ( d, b ) ]
+        series.append( { 'temperature_K' : 295.0,
+                         'direction' : datalib_directions[d], 'branch' : b,
+                         'xi' : [ q[3] for q in p ], 'frequency_THz' : [
+                             round( q[4] / THZ_MEV, 3 ) for q in p ],
+                         'frequency_err_THz' : [
+                             round( q[5] / THZ_MEV, 3 ) for q in p ] } )
+    compare.export_literature(
+        'wakabayashi1971_sc', WAK1971, 'Phonon frequencies of hcp scandium at '
+        '295 K measured by inelastic neutron scattering (triple axis) on a '
+        'single crystal of about 3.5 cm3, with the errors printed, Table II '
+        'of the publication, along (0,0,xi) (Gamma-A), (xi,0,0) (Gamma-M) and '
+        '(xi,xi,0) (Gamma-K-M), xi in reciprocal lattice units, branch labels '
+        'as published (perp: polarised along c, par: in the basal plane).',
+        'dispersion', series )
+    model, m = bvkmodel.wak_model(), bvkmodel.mass()
+    xi = np.round( np.arange( 0, 0.5 + 1e-9, 0.005 ), 3 )
+    series = []
+    for d, name in datalib_directions.items():
+        B = bvk.hcp_bands( model, m, d, np.r_[1e-4, xi[1:]] )
+        series += [ { 'temperature_K' : 295.0, 'direction' : name,
+                      'branch' : b, 'xi' : xi, 'frequency_THz' : np.round(
+                          np.r_[0 if b[1] == 'A' else E[0], E[1:]] / THZ_MEV,
+                          4 ) } for b, E in B.items() ]
+    compare.export_literature(
+        'wakabayashi1971_sc_model', WAK1971, 'Phonon branches of hcp scandium '
+        'calculated from the sixth neighbour modified axially symmetric force '
+        'constants (Table III of the publication) fitted to the phonons '
+        'measured at 295 K, for a=3.309 and c=5.2733 Aa and the natural mass, '
+        'along Gamma-A, Gamma-M and Gamma-K-M, at steps of 0.005 in xi.',
+        'dispersion', series, calculated = True )
 
 def summary():
     f = data_file()
@@ -700,6 +924,7 @@ def main():
     plot_vdos( plt )
     plot_msd( plt )
     plot_heat( plt )
+    plot_dispersion( plt )
     uij_effect()
     plot_xs_exfor( plt )
     wak_ti_check()

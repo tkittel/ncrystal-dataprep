@@ -1,5 +1,5 @@
 stdlib = [ "Sc_sg194.ncmat" ]
-slow = [ "fetch.py" ]
+slow = [ "fetch.py", "bvkmodel.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 58
 changelog = """Sc_sg194.ncmat: header updated (phase range, structure \
@@ -8,4 +8,6 @@ structures with addresses incl. Materials Project mp-67, section of \
 Landolt-Boernstein of the VDOS, msd against measured values, heat \
 capacity against Gerstein et al. 1971 and the evaluation of Arblaster \
 2013 and Debye temperature at 0K against \
-Tsang et al. 1985, note on isotropic displacements). Data unchanged."""
+Tsang et al. 1985, note on isotropic displacements). Data unchanged. \
+For comparison, the VDOS calculated from the force constants of \
+Wakabayashi et al. 1971 in output/ (not adopted)."""

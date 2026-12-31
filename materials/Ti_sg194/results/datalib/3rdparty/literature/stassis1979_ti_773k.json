@@ -1,0 +1,143 @@
+{
+ "id": "stassis1979_ti_773k",
+ "reference": {
+  "authors": ["C.Stassis", "D.Arch", "B.N.Harmon", "N.Wakabayashi"],
+  "title": "Lattice dynamics of hcp Ti",
+  "publication": "Physical Review B 19 (1979) 181-188",
+  "year": 1979,
+  "doi": "10.1103/PhysRevB.19.181"
+ },
+ "origin": "Phonon frequencies of hcp titanium at 773 K measured by inelastic neutron scattering (triple axis) on single crystals of 3 to 4 cm3, with the errors printed, Table I of the publication, along (0,0,xi) (Gamma-A), (xi,0,0) (Gamma-M) and (xi,xi,0) (Gamma-K-M), xi in reciprocal lattice units, branch labels as published (perp: polarised along c, par: in the basal plane).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 773.0,
+   "direction": "Gamma-A",
+   "branch": "TA",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [0.66, 1.26, 1.83, 2.36, 2.81],
+   "frequency_err_THz": [0.02, 0.03, 0.03, 0.02, 0.08]
+  },
+  {
+   "temperature_K": 773.0,
+   "direction": "Gamma-A",
+   "branch": "TO",
+   "xi": [0.0, 0.1, 0.2, 0.3, 0.4],
+   "frequency_THz": [3.77, 3.6, 3.54, 3.4, 3.13],
+   "frequency_err_THz": [0.12, 0.05, 0.05, 0.05, 0.06]
+  },
+  {
+   "temperature_K": 773.0,
+   "direction": "Gamma-A",
+   "branch": "LA",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [1.34, 2.61, 3.77, 4.79, 5.59],
+   "frequency_err_THz": [0.03, 0.03, 0.08, 0.04, 0.04]
+  },
+  {
+   "temperature_K": 773.0,
+   "direction": "Gamma-A",
+   "branch": "LO",
+   "xi": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [6.14, 6.13, 6.24, 6.31, 6.11, 5.59],
+   "frequency_err_THz": [0.15, 0.12, 0.1, 0.1, 0.1, 0.04]
+  },
+  {
+   "temperature_K": 773.0,
+   "direction": "Gamma-M",
+   "branch": "TA(perp)",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [1.14, 2.17, 3.03, 3.64, 3.73],
+   "frequency_err_THz": [0.03, 0.03, 0.02, 0.06, 0.08]
+  },
+  {
+   "temperature_K": 773.0,
+   "direction": "Gamma-M",
+   "branch": "LA",
+   "xi": [0.05, 0.1, 0.2, 0.3, 0.5],
+   "frequency_THz": [1.05, 2.25, 4.19, 5.5, 6.72],
+   "frequency_err_THz": [0.03, 0.06, 0.04, 0.08, 0.12]
+  },
+  {
+   "temperature_K": 773.0,
+   "direction": "Gamma-M",
+   "branch": "TA(par)",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [0.9, 1.78, 2.55, 3.07, 3.2],
+   "frequency_err_THz": [0.04, 0.04, 0.03, 0.06, 0.08]
+  },
+  {
+   "temperature_K": 773.0,
+   "direction": "Gamma-M",
+   "branch": "TO(perp)",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [6.17, 6.1, 6.05, 6.07, 5.96],
+   "frequency_err_THz": [0.15, 0.1, 0.15, 0.12, 0.15]
+  },
+  {
+   "temperature_K": 773.0,
+   "direction": "Gamma-M",
+   "branch": "TO(par)",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [4.21, 5.03, 6.04, 6.4, 6.82],
+   "frequency_err_THz": [0.06, 0.06, 0.12, 0.2, 0.12]
+  },
+  {
+   "temperature_K": 773.0,
+   "direction": "Gamma-M",
+   "branch": "LO",
+   "xi": [0.15, 0.2, 0.25, 0.4],
+   "frequency_THz": [5.07, 5.7, 6.2, 7.1],
+   "frequency_err_THz": [0.06, 0.06, 0.06, 0.03]
+  },
+  {
+   "temperature_K": 773.0,
+   "direction": "Gamma-K-M",
+   "branch": "TA(perp)",
+   "xi": [0.05, 0.1, 0.2, 0.3],
+   "frequency_THz": [0.95, 1.88, 3.45, 4.8],
+   "frequency_err_THz": [0.04, 0.02, 0.03, 0.15]
+  },
+  {
+   "temperature_K": 773.0,
+   "direction": "Gamma-K-M",
+   "branch": "LA",
+   "xi": [0.1, 0.2, 0.4],
+   "frequency_THz": [3.32, 4.69, 6.18],
+   "frequency_err_THz": [0.09, 0.04, 0.2]
+  },
+  {
+   "temperature_K": 773.0,
+   "direction": "Gamma-K-M",
+   "branch": "TA(par)",
+   "xi": [0.05, 0.1, 0.2, 0.33, 0.4],
+   "frequency_THz": [0.86, 2.05, 4.65, 5.58, 4.7],
+   "frequency_err_THz": [0.03, 0.1, 0.03, 0.04, 0.02]
+  },
+  {
+   "temperature_K": 773.0,
+   "direction": "Gamma-K-M",
+   "branch": "TO(perp)",
+   "xi": [0.1, 0.2, 0.3, 0.4],
+   "frequency_THz": [5.5, 5.35, 5.02, 4.34],
+   "frequency_err_THz": [0.02, 0.02, 0.02, 0.1]
+  },
+  {
+   "temperature_K": 773.0,
+   "direction": "Gamma-K-M",
+   "branch": "TO(par)",
+   "xi": [0.1, 0.15, 0.2, 0.33],
+   "frequency_THz": [4.95, 5.87, 6.2, 6.87],
+   "frequency_err_THz": [0.06, 0.25, 0.08, 0.06]
+  },
+  {
+   "temperature_K": 773.0,
+   "direction": "Gamma-K-M",
+   "branch": "LO",
+   "xi": [0.1, 0.3],
+   "frequency_THz": [5.3, 6.42],
+   "frequency_err_THz": [0.04, 0.1]
+  }
+ ]
+}

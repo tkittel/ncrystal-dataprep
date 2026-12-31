@@ -1,9 +1,11 @@
 stdlib = [ "Ti_sg194.ncmat" ]
-slow = [ "fetch.py", "phonons.py" ]
+slow = [ "fetch.py", "phonons.py", "bvkmodel.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 59
 changelog = """Ti_sg194.ncmat: header updated (phase range, compatible \
 structures with addresses incl. Materials Project mp-46, full reference of \
 the VDOS source, temperature of its phonons, its heat capacity against \
 the measured one of Corruccini and Gniewek 1960 (too high from 25 to 90K, \
-too low below 20K), note on isotropic displacements). Data unchanged."""
+too low below 20K), note on isotropic displacements). Data unchanged. \
+For comparison, the VDOS calculated from the force constants of Stassis et \
+al. 1979 in output/ (not adopted)."""

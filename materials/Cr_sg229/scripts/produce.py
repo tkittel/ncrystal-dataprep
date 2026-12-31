@@ -24,11 +24,19 @@
 
 # Writes results/Cr_sg229.ncmat: the data file of NCrystal 4.4.6 with its
 # header rewritten (structure of Wyckoff 1963, COD 9008531, and the VDOS
-# tabulated by Schober and Dederichs in Landolt-Boernstein III/13a).
+# tabulated by Schober and Dederichs in Landolt-Boernstein III/13a). Also,
+# as a check of that curve, output/Cr_sg229_bvk_shaw1971.ncmat: the same
+# structure with the VDOS recomputed from the force constants of Shaw and
+# Muhlestein 1971 (scripts/bvkmodel.py), not adopted (see README.md).
 
-from ncdataprep import matutils
+import NCrystal as NC
+import numpy as np
+
+from ncdataprep import compare, matutils
 
 fn = 'Cr_sg229.ncmat'
+fn_bvk = 'Cr_sg229_bvk_shaw1971.ncmat'
+a = 2.8839
 
 header = """
 Chromium (Cr, bcc, cubic, SG-229 / Im-3m)
@@ -84,10 +92,52 @@ References:
       396, https://doi.org/10.1107/S0108767387011929
 """
 
+header_bvk = """
+Chromium (Cr, bcc, cubic, SG-229 / Im-3m), for comparison only: the
+structure of Cr_sg229.ncmat with the VDOS curve recomputed for NCrystal
+from the force constants of the fourth neighbour Born-von Karman model
+fitted to the phonons measured by inelastic neutron scattering at room
+temperature, Table I of:
+
+   "Investigation of the Phonon Dispersion Relations of Chromium by
+    Inelastic Neutron Scattering"
+   W. M. Shaw and L. D. Muhlestein
+   Phys. Rev. B 4 (1971) 969
+   https://doi.org/10.1103/PhysRevB.4.969
+
+the model whose spectrum, tabulated in Landolt-Boernstein III/13A,
+Cr_sg229.ncmat holds from 2.5THz. Its Debye temperature at 0K is
+{theta0:.0f}K and its mean squared displacement at 293K {msd:.5f}Aa^2
+(B={b:.3f}Aa^2), against B=0.26(1)Aa^2 measured (N. M. Butt et al., Acta
+Cryst. A44 (1988) 396).
+"""
+
+def bvk_curve():
+    # The VDOS curve of output/vdos_shaw1971.txt (scripts/bvkmodel.py).
+    return np.loadtxt( matutils.subdir( 'output' ) / 'vdos_shaw1971.txt',
+                       unpack = True )
+
+def bvk_file( E, g ):
+    # Composer of the comparison file with the VDOS curve (E, g).
+    def comp( text ):
+        c = NC.NCMATComposer()
+        c.add_comments( [ '<<disableautotitle>>', '',
+                          *text.strip( '\n' ).split( '\n' ) ] )
+        c.set_cellsg_cubic( a, spacegroup = 229 )
+        c.set_atomsites( [ ( 'Cr', 0, 0, 0 ) ] )
+        c.set_dyninfo_vdos( 'Cr', ( E[0], E[-1] ), g )
+        return c
+    msd = NC.directMultiCreate( comp( 'x' ).create_ncmat(), 'temp=293K'
+                                ).info.atominfos[0].msd
+    th = compare.theta0( *compare.full_curve( ( E[0], E[-1] ), g ) )
+    return comp( header_bvk.format( msd = msd, b = 8 * np.pi**2 * msd,
+                                    theta0 = th ) )
+
 def main():
     # Only the header changes: the data lines stay as in NCrystal 4.4.6.
     src = matutils.subdir( 'input' ) / fn
     matutils.write_ncmat_text( matutils.with_header( src, header ), fn )
+    matutils.write_ncmat( bvk_file( *bvk_curve() ), fn_bvk, where = 'output' )
 
 if __name__ == '__main__':
     main()

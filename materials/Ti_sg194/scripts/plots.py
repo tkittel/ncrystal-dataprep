@@ -26,16 +26,23 @@
 # the VDOS curve against the phonons of the Materials Project, msd, heat
 # capacity and entropy against NIST-JANAF and against Corruccini and
 # Gniewek 1960 (with the Debye temperatures of Cv down to 0K), and total
-# cross sections against EXFOR. Also the files for ncrystal-datalib.
+# cross sections against EXFOR, for the file, the phonons of the Materials
+# Project and the VDOS calculated from the force constants of Stassis et
+# al. 1979 (output/Ti_sg194_bvk_stassis1979.ncmat, not adopted), and that
+# model against the dispersion and the elastic constants measured. Also
+# the files for ncrystal-datalib.
 
 import functools
 import json
 
+import bvkmodel
 import NCrystal as NC
 import numpy as np
-from produce import fn
+from produce import fn, fn_bvk
 
-from ncdataprep import compare, matutils, phonons, plots
+from ncdataprep import bvk, compare, matutils, phonons, plots
+
+THZ_MEV = 4.135667696   # meV per THz
 
 el = 'Ti'
 mpid = 46
@@ -96,7 +103,13 @@ def data_file():
     return matutils.subdir( 'results' ) / fn
 
 def kept():
-    return compare.old( 'Stassis et al. 1979, kept' )
+    return compare.old( 'Stassis et al. 1979, Fig. 5 digitised' )
+
+def bvk_file():
+    return matutils.subdir( 'output' ) / fn_bvk
+
+def bvk_label():
+    return compare.candidate( 'Stassis et al. 1979, Table II, calculated' )
 
 def sears_b( T ):
     # Model B (Aa^2) of Sears and Shelley (eqs. 14 and 15), above 0.2 T_m.
@@ -122,6 +135,7 @@ def curves():
     # below the grid): (label, (E, g)).
     d, _, _ = mp()
     return ( ( kept(), compare.full_vdos( data_file() ) ),
+             ( bvk_label(), compare.full_vdos( bvk_file() ) ),
              ( mp_label( d ), compare.full_curve( *phonons.ncmat_vdos(
                  matutils.subdir( 'output' ) / 'vdos_mp.txt' ) ) ) )
 
@@ -262,6 +276,7 @@ def plot_structures( plt ):
 def plot_vdos( plt ):
     d, Em, gm = mp()
     curves = ( ( kept(), compare.full_vdos( data_file() ) ),
+               ( bvk_label(), compare.full_vdos( bvk_file() ) ),
                ( mp_label( d ), ( Em, gm ) ) )
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
     for ( lbl, ( E, g ) ), st in zip( curves, compare.styles(
@@ -286,6 +301,8 @@ def plot_msd( plt ):
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
     ax.plot( T, [ msd_at( data_file(), t ) for t in T ], label = kept(),
              **compare.style( kept() ) )
+    ax.plot( T, [ msd_at( bvk_file(), t ) for t in T ], label = bvk_label(),
+             **compare.style( bvk_label() ) )
     ts = np.linspace( 100, tmax, 30 )
     ax.plot( ts, sears_b( ts ) / b, ':', color = 'C0', lw = 1,
              label = 'model of Sears and Shelley 1991 (Stassis et al. 1979)' )
@@ -300,6 +317,8 @@ def plot_msd( plt ):
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'msd.svg' )
     bf = b * msd_at( data_file(), 293.15 )
+    print( f'B at 293.15K: Table II calculated '
+           f'{b * msd_at( bvk_file(), 293.15 ):.4f} Aa^2' )
     print( f'B at 293.15K: file {bf:.4f}, Sears and Shelley '
            f'{sears_b( 293.15 ):.4f} Aa^2; at {krishna[0]}K file '
            f'{b * msd_at( data_file(), krishna[0] ):.4f}, Gopi Krishna and '
@@ -366,6 +385,96 @@ def plot_xs_exfor( plt ):
     axs[1].set_xlim( Em[0], Em[-1] )
     plots.save( fig, 'xs_exfor.svg' )
 
+# Directions of Table I of Stassis et al. 1979, as in bvk.hcp_q, and their
+# names in ncrystal-datalib (xi in reciprocal lattice units along (0,0,xi),
+# (xi,0,0) and (xi,xi,0)).
+directions = { '[00xi]' : 'Gamma-A', '[xi00]' : 'Gamma-M',
+               '[xixi0]' : 'Gamma-K-M' }
+stassis_temps = ( '295', '773', '1054' )
+
+def stassis_points( T ):
+    # Measured points of Table I at T (one of stassis_temps): (direction,
+    # branch as in bvk.hcp_match, xi, energy, error), energies in meV.
+    out = []
+    for r in bvkmodel.table( 'stassis1979_table1.csv' ):
+        b, d = r['branch'].split()
+        if r[f'nu_{T}K_THz']:
+            out.append( ( d, b.replace( '_par', '(par)' ).replace(
+                '_perp', '(perp)' ), float( r['xi'] ),
+                          THZ_MEV * float( r[f'nu_{T}K_THz'] ),
+                          THZ_MEV * float( r[f'sd_{T}K'] ) ) )
+    return out
+
+def sound_velocities( model ):
+    # Sound velocities (m/s) of the model along [001] and [100], from the
+    # slope of the acoustic branches at xi = 0.002, against those of the
+    # measured elastic constants (elastic_gpa, density of the cell): LA
+    # along [001] sqrt(c33/rho), along [100] LA sqrt(c11/rho) and TA(par)
+    # sqrt((c11 - c12)/(2 rho)). Printed.
+    a, c = bvkmodel.cell
+    rho = 2 * mass * 1.66053906660e-27 / ( np.sqrt( 3 ) / 2 * a * a * c
+                                           * 1e-30 )
+    e = elastic_gpa
+    meas = { ( '[00xi]', 'LA' ) : e['c33'], ( '[xi00]', 'LA' ) : e['c11'],
+             ( '[xi00]', 'TA(par)' ) : ( e['c11'] - e['c12'] ) / 2 }
+    for d in ( '[00xi]', '[xi00]' ):
+        xi = np.array( [ 0.001, 0.002 ] )
+        q = np.linalg.norm( bvk.hcp_q( model, d, xi[1:] ) ) * 1e10
+        for b, E in bvk.hcp_bands( model, mass, d, xi ).items():
+            if b[1] != 'A':
+                continue
+            v = E[1] * bvk.MEV / bvk.HBAR / q
+            txt = ''
+            if ( d, b ) in meas:
+                vm = np.sqrt( 1e9 * meas[( d, b )] / rho )
+                txt = ( f', from the elastic constants {vm:.0f} m/s '
+                        f'({v / vm - 1:+.1%})' )
+            print( f'Sound velocity {b} {d}: model {v:.0f} m/s{txt}' )
+
+def plot_dispersion( plt ):
+    # The model of Table II against Table I: rms per branch at 295 K and
+    # overall at each temperature (printed), branches and points at 295 K
+    # (plotted), and the sound velocities.
+    model, m = bvkmodel.stassis_model(), bvkmodel.mass()
+    pts = {}
+    for T in stassis_temps:
+        p = stassis_points( T )
+        pts[T] = p
+        E = np.array( [ q[3] for q in p ] )
+        x = bvk.hcp_match( model, m, [ q[:4] for q in p ] ) / E - 1
+        print( f'Stassis et al. 1979 at {T}K: model/measured-1 rms '
+               f'{np.sqrt( ( x**2 ).mean() ):.2%}, mean {x.mean():+.2%} '
+               f'({len( p )} points)' )
+        if T != '295':
+            continue
+        for b in dict.fromkeys( ( q[0], q[1] ) for q in p ):
+            k = np.array( [ ( q[0], q[1] ) == b for q in p ] )
+            print( f'  {b[1]} {b[0]}: rms {np.sqrt( ( x[k]**2 ).mean() ):.1%},'
+                   f' mean {x[k].mean():+.1%} ({k.sum()} points), largest '
+                   f'{x[k][np.argmax( np.abs( x[k] ) )]:+.1%}' )
+    sound_velocities( model )
+    fig, axs = plt.subplots( 1, 3, figsize = ( 9.6, 3.8 ), sharey = True,
+                             layout = 'constrained' )
+    for ax, d in zip( axs, directions, strict = True ):
+        xi = np.linspace( 0.005, 0.5, 100 )
+        for i, ( b, E ) in enumerate( bvk.hcp_bands( model, m, d, xi
+                                                     ).items() ):
+            ax.plot( xi, E, color = f'C{i}', lw = 1, label = b )
+        p = [ q for q in pts['295'] if q[0] == d ]
+        ax.errorbar( [ q[2] for q in p ], [ q[3] for q in p ],
+                     [ q[4] for q in p ], fmt = 'o', ms = 3, color = 'k',
+                     lw = 0.5, label = compare.measured(
+                         'Stassis et al. 1979, 295 K' ) )
+        ax.set_title( f'{directions[d]} {d.replace( "xi", "ξ" )}' )
+        ax.set_xlabel( 'ξ [r.l.u.]' )
+        ax.set_xlim( 0, 0.5 )
+        ax.legend( frameon = False, fontsize = 5.5 )
+    axs[0].set_ylabel( 'Phonon energy [meV]' )
+    axs[0].set_ylim( 0, None )
+    fig.suptitle( 'Lines: model of Stassis et al. 1979, Table II (fitted at '
+                  '295 K, not adopted)', fontsize = 8 )
+    plots.save( fig, 'dispersion.svg' )
+
 def ref( authors, title, publication, year, doi ):
     return { 'authors' : authors, 'title' : title,
              'publication' : publication, 'year' : year, 'doi' : doi }
@@ -377,7 +486,22 @@ JANAF = ref( [ 'M.W.Chase' ], 'NIST-JANAF Thermochemical Tables, Fourth '
 
 validation = """
 # Validation of Ti_sg194.ncmat against measured total cross sections, heat
-# capacities and entropies.
+# capacities, entropies and phonon dispersion.
+
+[[datafile]]
+file = "Ti_sg194_bvk_stassis1979.ncmat"
+label = "Stassis et al. 1979, Table II, calculated"
+reason = "The VDOS calculated from the force constants that Stassis et al. \
+1979 fitted to the dispersion at 295 K (Table II), the model whose \
+frequency distribution (their Fig. 5) Ti_sg194.ncmat holds, digitised. It \
+is within 3.1% (rms) of the 79 frequencies measured at 295 K, but its \
+sound velocities are about 10% off those of the measured elastic \
+constants, and it is up to 15% above Cp - gamma T of Corruccini and Gniewek \
+1960 below 100 K, 10% on average from 30 to 60 K (Debye temperature at 0 \
+K 406 K against 420 K). The \
+digitised curve fits better from 25 to 100 K and worse below 20 K. msd at \
+293 K 0.00703 Aa^2, 5% above Ti_sg194.ncmat."
+extra = true
 
 [[plot]]
 kind = "total_xs"
@@ -459,11 +583,96 @@ gamma_reference = "{m21_doi}"
 literature = "janaf_ti002_ti_entropy"
 gamma = [{g0:.2e}, {g1:.2e}]
 gamma_reference = "{m21_doi}"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-A", "Gamma-M", "Gamma-K-M"]
+direction_vectors = {{ "Gamma-A" = [0, 0, 1], "Gamma-M" = [1, 0, 0], \
+"Gamma-K-M" = [1, 1, 0] }}
+comment = "Phonon frequencies measured by inelastic neutron scattering at \
+295 K (shown) and at 773 and 1054 K (on request) by Stassis et al. 1979, \
+along (0,0,xi), (xi,0,0) and (xi,xi,0) (K at xi=1/3), and the branches of \
+their Born-von Karman model fitted at 295 K (Table II), whose frequency \
+distribution Ti_sg194.ncmat holds, digitised from their Fig. 5. The model \
+is within 3.1% (rms) of the 79 frequencies at 295 K, but the LA branches \
+at small xi are 4 to 6% high along Gamma-A and up to 10% low in the basal \
+plane: its sound velocities are 9.8% above (LA along c), 9.3% below (LA in \
+the plane) and 11.7% below (TA polarised in the plane) those of the \
+elastic constants measured at 4 K."
+
+[[plot.data]]
+literature = "stassis1979_ti_295k"
+
+[[plot.data]]
+literature = "stassis1979_ti_773k"
+extra = true
+
+[[plot.data]]
+literature = "stassis1979_ti_1054k"
+extra = true
+
+[[plot.data]]
+literature = "stassis1979_ti_model"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of \
+0.005 in xi, smooth by construction."
+branch_reason = "Branches are followed through crossings by the overlap of \
+the eigenvectors at successive xi and named by their polarisation near \
+Gamma, checked as eigenvectors of the dynamical matrix: L along the wave \
+vector, T across it (two equal branches along Gamma-A), T(par) across it \
+in the basal plane and T(perp) along c, A the lower and O the upper of \
+each pair, as in the publication."
+vdos_of_datafile = "Ti_sg194_bvk_stassis1979.ncmat"
 """
+
+STASSIS = ref( [ 'C.Stassis', 'D.Arch', 'B.N.Harmon', 'N.Wakabayashi' ],
+               'Lattice dynamics of hcp Ti', 'Physical Review B 19 (1979) '
+               '181-188', 1979, '10.1103/PhysRevB.19.181' )
+
+def datalib_dispersion():
+    for T in stassis_temps:
+        pts = stassis_points( T )
+        series = []
+        for d, b in dict.fromkeys( ( p[0], p[1] ) for p in pts ):
+            p = [ q for q in pts if ( q[0], q[1] ) == ( d, b ) ]
+            series.append( { 'temperature_K' : float( T ),
+                             'direction' : directions[d], 'branch' : b,
+                             'xi' : [ q[2] for q in p ], 'frequency_THz' : [
+                                 round( q[3] / THZ_MEV, 3 ) for q in p ],
+                             'frequency_err_THz' : [
+                                 round( q[4] / THZ_MEV, 3 ) for q in p ] } )
+        compare.export_literature(
+            f'stassis1979_ti_{T}k', STASSIS, 'Phonon frequencies of hcp '
+            f'titanium at {T} K measured by inelastic neutron scattering '
+            '(triple axis) on single crystals of 3 to 4 cm3, with the errors '
+            'printed, Table I of the publication, along (0,0,xi) (Gamma-A), '
+            '(xi,0,0) (Gamma-M) and (xi,xi,0) (Gamma-K-M), xi in reciprocal '
+            'lattice units, branch labels as published (perp: polarised '
+            'along c, par: in the basal plane).', 'dispersion', series )
+    model, m = bvkmodel.stassis_model(), bvkmodel.mass()
+    xi = np.round( np.arange( 0, 0.5 + 1e-9, 0.005 ), 3 )
+    series = []
+    for d, name in directions.items():
+        B = bvk.hcp_bands( model, m, d, np.r_[1e-4, xi[1:]] )
+        series += [ { 'temperature_K' : 295.0, 'direction' : name,
+                      'branch' : b, 'xi' : xi, 'frequency_THz' : np.round(
+                          np.r_[0 if b[1] == 'A' else E[0], E[1:]] / THZ_MEV,
+                          4 ) } for b, E in B.items() ]
+    compare.export_literature(
+        'stassis1979_ti_model', STASSIS, 'Phonon branches of hcp titanium '
+        'calculated from the sixth neighbour modified axially symmetric '
+        'force constants (Table II of the publication, the row printed '
+        'C_BZ(6,1-2) taken as C_BZ(5,1-2)) fitted to the phonons measured at '
+        '295 K, for a=2.95 and c=4.686 Aa and the natural mass, along '
+        'Gamma-A, Gamma-M and Gamma-K-M, at steps of 0.005 in xi.',
+        'dispersion', series, calculated = True )
 
 def datalib():
     compare.export_validation( fn, validation.format(
         g0 = gamma_m21_range[0], g1 = gamma_m21_range[1], m21_doi = m21_doi ) )
+    compare.export_datafile( fn_bvk )
+    datalib_dispersion()
     m21_ref = ref( [ 'R.J.Corruccini', 'J.J.Gniewek' ], 'Specific heats and'
                    ' enthalpies of technical solids at low temperatures: a'
                    ' compilation from the literature', 'NBS Monograph 21'
@@ -522,6 +731,7 @@ def main():
     m21_numbers( cs )
     cp_minus_cv()
     plot_lowtemp( plt, cs )
+    plot_dispersion( plt )
     plot_xs_exfor( plt )
     datalib()
     summary()

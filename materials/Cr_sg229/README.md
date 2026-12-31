@@ -53,6 +53,11 @@ VDOS reference to the volume only.
   Equilib. Diffus. 46 (2025) 8-19, doi 10.1007/s11669-024-01144-5: melting
   point 2135(5)K, gamma 1.42 mJ/(K^2 mol), Table 2 (Cp, S from 5 to
   298.15K) in `input/arblaster2025_table2.csv`.
+- W. M. Shaw and L. D. Muhlestein, Phys. Rev. B 4 (1971) 969,
+  https://doi.org/10.1103/PhysRevB.4.969: force constants of Table I (p.
+  973) in `input/shaw1971_table1.csv`, checked against the page. The
+  dispersion (Fig. 1) and the frequency distribution (Fig. 5) are figures
+  only.
 - N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
   (1988) 396, https://doi.org/10.1107/S0108767387011929, Table 1 (B at
   293K), and V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
@@ -83,6 +88,41 @@ below the grid (NCrystal's E^2 extension) carry 14% of the msd at 293K.
 No phonondb entry (no elemental metals there) and no Materials Project
 phonons were used: the curve is checked against measurements.
 
+Check of the curve: Table I (p. 973) of Shaw and Muhlestein 1971 gives
+the fourth neighbour force constants of their fit (10^3 dyn/cm = N/m,
+shells at a/2 (1,1,1), (2,0,0), (2,2,0), (3,1,1), entries printed as
+symbols taken as equal to that component). `scripts/bvkmodel.py`
+rebuilds the model with `ncdataprep.bvk` (natural mass, 96^3 mesh), and
+`scripts/produce.py` writes `output/Cr_sg229_bvk_shaw1971.ncmat` with
+the same structure. Highest frequency 9.60 THz (the file ends at 9.65,
+the table of Landolt-Boernstein at 9.7 THz). H 7.85 THz (the paper
+extrapolates 7.83 THz from its data, p. 971), N 6.06, 7.71 and 9.60 THz,
+P 8.32 THz. Against the file:
+
+| quantity | file | recomputed |
+|---|---|---|
+| mean energy | 29.98 meV | 29.96 meV |
+| modes below 10.34 meV | 0.83% | 0.76% |
+| theta0 | 592K | 597K |
+| B at 293K | 0.266 Aa^2 | 0.264 Aa^2 |
+| Cv/(Cp - gamma T) - 1, 10K | -16.5% | -24.9% |
+| 20K | -4.1% | -9.4% |
+| 30K | +6.8% | +4.5% |
+| 50K | +5.4% | +5.2% |
+| 70K | +5.9% | +5.9% |
+| 100K | +3.5% | +3.6% |
+| 200K | -0.8% | -0.8% |
+| 298K | -4.1% | -4.1% |
+
+Above 10.34 meV the curves differ by 0.45% of the peak on average, at
+most 4.6% (at 39.4 meV, the cut-off). So the file holds the spectrum of
+the published force constants, resampled faithfully. Below 10.34 meV the
+model is a little stiffer than the E^2 extension of the file and further
+from the heat capacity at 10 to 30K, where the electronic part is a large
+part of Cp (gamma T is 57% of Cp at 10K). Decision: the file keeps its
+curve. The recomputed one is in `output/` and on the validation page as
+an extra data file, as a check.
+
 ![msd](results/plots/msd.svg)
 
 ## Validation
@@ -106,8 +146,10 @@ et al. 1978: 1.005 and 1.007 at 1.26 and 5.19 eV.
 
 Delivered to ncrystal-datalib (`results/datalib/`): total cross sections
 (4 EXFOR sets), heat capacity and entropy (Arblaster 2025, with gamma),
-msd (Butt et al. 1988, Sears and Shelley 1991), and a phonon spectrum plot
-with the reason why no measured spectrum is shown. Missing: heat capacity
+msd (Butt et al. 1988, Sears and Shelley 1991), a phonon spectrum plot
+with the reason why no measured spectrum is shown, and the spectrum
+recomputed from the force constants of Shaw and Muhlestein 1971 as an
+extra data file. Missing: heat capacity
 over 298K (not transcribed), the measured dispersion of Shaw and
 Muhlestein 1971 (not held).
 

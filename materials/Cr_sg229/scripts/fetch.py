@@ -38,6 +38,8 @@ ARBLASTER = ( '10.1007/s11669-024-01144-5', (
     'J. W. Arblaster, J. Phase Equilib. Diffus. 46 (2025) 8' ) )
 SEARS = ( '10.1107/S0108767391002970', (
     'V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441' ) )
+SHAW = ( '10.1103/PhysRevB.4.969', (
+    'W. M. Shaw and L. D. Muhlestein, Phys. Rev. B 4 (1971) 969' ) )
 
 TABLES = {
     'butt1988_table1.csv' : ( *BUTT, '''\
@@ -98,6 +100,21 @@ T_K,Cp,S
 280,23.079,22.114
 290,23.361,22.929
 298.15,23.587,23.58
+''' ),
+    'shaw1971_table1.csv' : ( *SHAW, '''\
+# Shaw and Muhlestein, Phys. Rev. B 4 (1971) 969, Table I (p. 973): force
+# constants Phi^s_ab (10^3 dyn/cm) of the fourth neighbour Born-von Karman
+# model of chromium fitted to the phonons measured at room temperature
+# (about 300 K), columns the neighbour shells 1 to 4 (atoms at a/2 (1,1,1),
+# (2,0,0), (2,2,0), (3,1,1)). An entry such as "Phi_xx" is printed as the
+# symbol: equal to that component of the same column.
+component,shell1,shell2,shell3,shell4
+Phi_xx,13.526,35.915,2.042,-1.257
+Phi_yy,Phi_xx,-1.564,Phi_xx,0.432
+Phi_zz,Phi_xx,Phi_yy,-0.050,Phi_yy
+Phi_xy,6.487,0.0,2.871,0.007
+Phi_xz,Phi_xy,0.0,0.0,Phi_xy
+Phi_yz,Phi_xy,0.0,0.0,0.516
 ''' ),
 }
 

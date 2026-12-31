@@ -1,5 +1,5 @@
 stdlib = [ "Cr_sg229.ncmat" ]
-slow = [ "fetch.py" ]
+slow = [ "fetch.py", "bvkmodel.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 52
 changelog = """Cr_sg229.ncmat: header updated (title, phase range 0 to \
@@ -7,4 +7,6 @@ changelog = """Cr_sg229.ncmat: header updated (title, phase range 0 to \
 the usual form, COD 5000220 and Materials Project mp-90 as compatible \
 entries, source of the lattice parameter, VDOS reference with its chapter, \
 table and DOI and the force constants it comes from, its agreement with the \
-measured Debye-Waller factor and entropy, with numbers). Data unchanged."""
+measured Debye-Waller factor and entropy, with numbers). Data unchanged. \
+The VDOS recomputed from the force constants of Shaw and Muhlestein 1971 \
+agrees (output/, as a check)."""

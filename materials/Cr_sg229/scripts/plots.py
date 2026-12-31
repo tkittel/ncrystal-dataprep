@@ -27,13 +27,17 @@
 # against measured and modelled Debye-Waller factors. Printed: the numbers
 # of the README (also the total cross sections against EXFOR). Also the
 # files for ncrystal-datalib: validation plots and data from publications.
+# The VDOS recomputed from the force constants of Shaw and Muhlestein 1971
+# (output/, scripts/bvkmodel.py) is compared throughout as a check.
 
 import csv
 
+import bvkmodel
 import NCrystal as NC
 import numpy as np
+from produce import fn_bvk
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import bvk, compare, matutils, plots
 
 fn = 'Cr_sg229.ncmat'
 el = 'Cr'
@@ -103,6 +107,12 @@ def thermo_ref():
 def files():
     return ( ( compare.old( vdos_label ), matutils.subdir( 'input' ) / fn ), )
 
+def bvk_label():
+    return compare.candidate( 'Shaw and Muhlestein 1971, Table I, recomputed' )
+
+def bvk_file():
+    return matutils.subdir( 'output' ) / fn_bvk
+
 def plot_structures( plt ):
     inp = matutils.subdir( 'input' )
     m = NC.load( f'{inp / fn};temp=293.15K;comp=bragg' )
@@ -133,6 +143,9 @@ def plot_vdos( plt ):
     fig, ax = plt.subplots( figsize = ( 6.4, 3.2 ), layout = 'constrained' )
     st = compare.style( files()[0][0] )
     ax.plot( 1e3 * E, g / 1e3, label = files()[0][0], **st )
+    Eb, gb = compare.full_vdos( bvk_file() )
+    ax.plot( 1e3 * Eb, gb / 1e3, label = bvk_label(),
+             **compare.style( bvk_label() ) )
     ax.axvline( 1e3 * e0, color = 'k', lw = 0.5, ls = ':' )
     ax.set_xlabel( 'Energy [meV]' )
     ax.set_ylabel( 'VDOS [1/meV]' )
@@ -149,6 +162,24 @@ def plot_vdos( plt ):
            f'the grid {np.trapezoid( g[lo], E[lo] ):.2%}, their part of the '
            'msd at 293.15K '
            f'{np.trapezoid( w[lo], E[lo] ) / np.trapezoid( w, E ):.2%}' )
+    # The recomputed curve against the file: shape on the grid of the file
+    # (relative to the peak), modes below the grid, and the energies of the
+    # model at H, N and P.
+    gi = np.interp( E, Eb, gb )
+    k = e0 <= E
+    d = np.abs( gi - g )[k] / g.max()
+    print( f'Recomputed: mean energy {1e3 * np.trapezoid( Eb * gb, Eb ):.2f}'
+           f' meV, highest {1e3 * Eb[-1]:.2f} meV, modes below '
+           f'{1e3 * e0:.2f} meV {np.trapezoid( gb[Eb < e0], Eb[Eb < e0] ):.2%}'
+           f'; against the file above it mean |difference| {d.mean():.2%},'
+           f' largest {d.max():.1%} of the peak at '
+           f'{1e3 * E[k][np.argmax( d )]:.1f} meV' )
+    sh, m = bvkmodel.shaw_shells(), bvkmodel.mass()
+    for lbl, q in ( ( 'H', ( 1, 0, 0 ) ), ( 'N', ( 0.5, 0.5, 0 ) ),
+                    ( 'P', ( 0.5, 0.5, 0.5 ) ) ):
+        nu = bvk.energies( sh, m, [ q ] )[0] / 4.135667696
+        print( f'Recomputed at {lbl}: ' + ', '.join(
+            f'{x:.2f}' for x in nu ) + ' THz' )
 
 def plot_thermo( plt ):
     # Cv against Cp and Cp - gamma T, and the mean shift of the phonon
@@ -164,6 +195,15 @@ def plot_thermo( plt ):
     Tc = np.linspace( 2, 300, 300 )
     axs[0].plot( Tc, [ compare.cv( E, g, t ) for t in Tc ], label = lbl,
                  **st )
+    Eb, gb = compare.full_vdos( bvk_file() )
+    cvb = np.array( [ compare.cv( Eb, gb, t ) for t in T ] )
+    stb = compare.style( bvk_label() )
+    axs[0].plot( Tc, [ compare.cv( Eb, gb, t ) for t in Tc ],
+                 label = bvk_label(), **stb )
+    axs[1].plot( T, cvb / ( cp - gamma * T ) - 1, label = 'recomputed, '
+                 'against Cp - gamma T', **stb )
+    axs[2].plot( T, 100 * compare.softening( Eb, gb, T, S, gamma ),
+                 label = 'recomputed, from S - gamma T', **stb )
     axs[0].plot( T, cp, 'ko', ms = 3, mfc = 'none',
                  label = compare.measured( f'Cp, {thermo_src}' ) )
     axs[0].plot( T, cp - gamma * T, 'ko', ms = 3, label = compare.measured(
@@ -195,6 +235,14 @@ def plot_thermo( plt ):
                    f'{S[t == T][0]:.3f}'
                    f'; energies from S {100 * x:+.1f}%, from S-gamma T '
                    f'{100 * y:+.1f}%' )
+    print( f'Debye temperature at 0K: file {compare.theta0( E, g ):.0f}K, '
+           f'recomputed {compare.theta0( Eb, gb ):.0f}K' )
+    for t, c, cb, p in zip( T, cv, cvb, cp, strict = True ):
+        if t in print_temps:
+            x = p - gamma * t
+            print( f'T={t:g}K: Cv/(Cp-gamma T)-1 file {c / x - 1:+.3f}, '
+                   f'recomputed {cb / x - 1:+.3f}; S '
+                   f'recomputed {compare.entropy( Eb, gb, t ):.3f}' )
     th = compare.debye_from_entropy( T[T >= 50], S[T >= 50], gamma )
     print( 'Debye temperatures from S - gamma T:', ' '.join(
         f'{t:g}K {x:.0f}' for t, x in zip( T[T >= 50], th, strict = True )
@@ -207,6 +255,9 @@ def plot_msd( plt ):
     lbl = files()[0][0]
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
     ax.plot( T, m, label = lbl, **compare.style( lbl ) )
+    ax.plot( T, [ NC.createInfo( f'{bvk_file()};temp={t}K' ).atominfos[0].msd
+                  for t in T ], label = bvk_label(),
+             **compare.style( bvk_label() ) )
     ts = np.array( [ 20, 50, 100, 150, 200, 293, 400, 500, 600 ] )
     ax.plot( ts, sears_msd( ts ), 's', ms = 4, color = 'C0', mfc = 'none',
              label = 'model of Sears and Shelley 1991 (calculated)' )
@@ -231,6 +282,9 @@ def plot_msd( plt ):
            f' against Sears and Shelley ({sears_msd( 293 ):.5f}); at 20K '
            f'{m20:.5f}, Sears and Shelley {sears_msd( 20 ):.5f} '
            f'({m20 / sears_msd( 20 ) - 1:+.1%})' )
+    mb = NC.createInfo( f'{bvk_file()};temp=293K' ).atominfos[0].msd
+    print( f'Recomputed: msd at 293K {mb:.5f} Aa^2 (B {k * mb:.3f} Aa^2), '
+           f'{mb / m293 - 1:+.1%} against the file' )
     for wl in ( 1.0, 2.0 ):
         x = [ NC.load( f'{f};temp=293K;comp=bragg;vdoslux=3' )
               .scatter.xsect( wl = wl ) ]
@@ -276,6 +330,20 @@ def summary():
 validation = """\
 # Validation of Cr_sg229.ncmat against measured total cross sections and
 # Debye-Waller factor, and evaluated heat capacities and entropies.
+
+[[datafile]]
+file = "Cr_sg229_bvk_shaw1971.ncmat"
+label = "Shaw and Muhlestein 1971, Table I, recomputed"
+reason = "A check of the curve of Cr_sg229.ncmat: the VDOS recomputed on a \
+fine mesh from the fourth neighbour force constants of Shaw and Muhlestein \
+1971 (Table I), the model whose spectrum, tabulated in Landolt-Boernstein, \
+Cr_sg229.ncmat holds from 2.5 THz. Above 2.5 THz the two differ by 0.45% \
+of the peak on average, their mean phonon energies by 0.1% and their msd \
+at 293 K by 0.9%, and they give the same heat capacity within 0.2% from 50 \
+to 298 K. Below 2.5 THz the recomputed curve is stiffer than the E^2 law \
+of the file (Debye temperature at 0 K 597 K against 592 K, Cv 25% and 17% \
+below Cp - gamma T of Arblaster 2025 at 10 K)."
+extra = true
 
 [[plot]]
 kind = "total_xs"
@@ -365,7 +433,8 @@ title = "phonon spectrum"
 cfg = [""]
 no_data_reason = "No measured phonon spectrum of chromium is shown: the \
 spectra in the sources of Cr_sg229.ncmat are calculated from force constants \
-fitted to the measured dispersion."
+fitted to the measured dispersion. The extra data file holds the spectrum \
+recomputed from those force constants (Shaw and Muhlestein 1971, Table I)."
 """
 def ref( authors, title, publication, year, doi ):
     return { 'authors' : authors, 'title' : title, 'publication' : publication,
@@ -445,6 +514,7 @@ def datalib():
     compare.export_validation( fn, validation )
     export_thermo()
     export_dw()
+    compare.export_datafile( fn_bvk )
 
 def main():
     plt = plots.plt()

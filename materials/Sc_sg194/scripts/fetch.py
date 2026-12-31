@@ -52,6 +52,10 @@ WAKABAYASHI = ( '10.1103/PhysRevB.25.5122', (
     'N. Wakabayashi, R. H. Scherm and H. G. Smith, Phys. Rev. B 25 (1982)'
     ' 5122' ) )
 
+WAKABAYASHI1971 = ( '10.1103/PhysRevB.4.2398', (
+    'N. Wakabayashi, S. K. Sinha and F. H. Spedding,'
+    ' Phys. Rev. B 4 (1971) 2398' ) )
+
 # Tables of publications, transcribed (all rows, digits as printed).
 
 TABLES = {
@@ -405,6 +409,194 @@ gamma2,1980.4
 alpha3,1302.0
 beta3,-3377.2
 gamma3,-1297.1
+''' ),
+    'wakabayashi1971_table1.csv' : ( *WAKABAYASHI1971, '''\
+# Wakabayashi, Sinha and Spedding, Phys. Rev. B 4 (1971) 2398, Table I (p.
+# 2398): properties of scandium used, all 12 rows: lattice constants (errors
+# printed +-2 and +-7 in the last digit, from Gschneidner 1966), cross
+# sections (Hughes and Schwartz 1958) and elastic constants at 298 and 4 K
+# (10^12 dyn/cm^2, Fisher and Dever 1968, unpublished; "..." not given).
+property,value,uncertainty,value_4K,units
+a,3.309,2,,angstrom
+c,5.268,7,,angstrom
+Z,21,,,
+mass,44.956,,,amu
+sigma_coherent,17.5,1.5,,barn
+sigma_incoherent,6.5,,,barn
+sigma_absorption,24.0,1.0,,barn
+c11 (value = 298 K),0.993,,1.032,10^12 dyn/cm^2
+c33 (value = 298 K),1.069,,1.061,10^12 dyn/cm^2
+c13 (value = 298 K),0.294,,...,10^12 dyn/cm^2
+c44 (value = 298 K),0.277,,0.272,10^12 dyn/cm^2
+c66 (value = 298 K),0.268,,0.294,10^12 dyn/cm^2
+''' ),
+    'wakabayashi1971_table2.csv' : ( *WAKABAYASHI1971, '''\
+# Wakabayashi, Sinha and Spedding, Phys. Rev. B 4 (1971) 2398, Table II
+# (pp. 2399-2400): phonon frequencies (THz) of scandium at 295 K with their
+# errors, measured by inelastic neutron scattering (triple axis) on a
+# strain anneal grown single crystal of about 3.5 cm3 (H 7, N 71, O 297 ppm
+# by weight), along (0,0,z) in units of 2pi/c, (z,0,0) in units of 4pi/(sqrt3
+# a) and (z,z,0) in units of 4pi/a, branches as printed (perp: polarised
+# along c, par: in the basal plane), all 132 rows, branch by branch.
+q_vector,branch,zeta,nu_THz,err_nu_THz
+"(0,0,z) x 2pi/c",Delta1(LA),0.105,1.05,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.128,1.31,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.155,1.59,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.175,1.66,0.03
+"(0,0,z) x 2pi/c",Delta1(LA),0.1875,1.94,0.03
+"(0,0,z) x 2pi/c",Delta1(LA),0.2,1.98,0.03
+"(0,0,z) x 2pi/c",Delta1(LA),0.2125,2.10,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.225,2.25,0.01
+"(0,0,z) x 2pi/c",Delta1(LA),0.2375,2.29,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.25,2.38,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.2625,2.65,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.275,2.72,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.282,2.80,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.2875,2.84,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.293,2.95,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.3,2.97,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.3125,3.15,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.325,3.24,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.3375,3.34,0.03
+"(0,0,z) x 2pi/c",Delta1(LA),0.35,3.43,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.375,3.69,0.03
+"(0,0,z) x 2pi/c",Delta1(LA),0.3875,3.76,0.04
+"(0,0,z) x 2pi/c",Delta1(LA),0.4,3.89,0.04
+"(0,0,z) x 2pi/c",Delta1(LA),0.425,4.16,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.45,4.23,0.02
+"(0,0,z) x 2pi/c",Delta1(LA),0.5,4.74,0.03
+"(0,0,z) x 2pi/c",Delta2(LO),0.0,6.91,0.03
+"(0,0,z) x 2pi/c",Delta2(LO),0.05,6.89,0.03
+"(0,0,z) x 2pi/c",Delta2(LO),0.1,6.83,0.04
+"(0,0,z) x 2pi/c",Delta2(LO),0.12,6.69,0.04
+"(0,0,z) x 2pi/c",Delta2(LO),0.15,6.66,0.04
+"(0,0,z) x 2pi/c",Delta2(LO),0.172,6.51,0.03
+"(0,0,z) x 2pi/c",Delta2(LO),0.2,6.58,0.03
+"(0,0,z) x 2pi/c",Delta2(LO),0.257,6.29,0.06
+"(0,0,z) x 2pi/c",Delta2(LO),0.272,6.08,0.03
+"(0,0,z) x 2pi/c",Delta2(LO),0.29,6.09,0.02
+"(0,0,z) x 2pi/c",Delta2(LO),0.3,6.01,0.02
+"(0,0,z) x 2pi/c",Delta2(LO),0.34,5.78,0.02
+"(0,0,z) x 2pi/c",Delta2(LO),0.39,5.50,0.02
+"(0,0,z) x 2pi/c",Delta2(LO),0.44,5.15,0.05
+"(0,0,z) x 2pi/c",Delta2(LO),0.491,4.75,0.02
+"(0,0,z) x 2pi/c",Delta5(TA),0.1,0.62,0.01
+"(0,0,z) x 2pi/c",Delta5(TA),0.15,0.89,0.01
+"(0,0,z) x 2pi/c",Delta5(TA),0.2,1.17,0.01
+"(0,0,z) x 2pi/c",Delta5(TA),0.25,1.47,0.01
+"(0,0,z) x 2pi/c",Delta5(TA),0.3,1.83,0.04
+"(0,0,z) x 2pi/c",Delta5(TA),0.35,2.05,0.01
+"(0,0,z) x 2pi/c",Delta5(TA),0.41,2.38,0.04
+"(0,0,z) x 2pi/c",Delta5(TA),0.5,2.87,0.02
+"(0,0,z) x 2pi/c",Delta6(TO),0.0,4.04,0.04
+"(0,0,z) x 2pi/c",Delta6(TO),0.05,4.04,0.07
+"(0,0,z) x 2pi/c",Delta6(TO),0.1,4.14,0.04
+"(0,0,z) x 2pi/c",Delta6(TO),0.15,4.09,0.04
+"(0,0,z) x 2pi/c",Delta6(TO),0.2,3.92,0.04
+"(0,0,z) x 2pi/c",Delta6(TO),0.25,3.83,0.05
+"(0,0,z) x 2pi/c",Delta6(TO),0.3,3.68,0.04
+"(0,0,z) x 2pi/c",Delta6(TO),0.35,3.51,0.03
+"(0,0,z) x 2pi/c",Delta6(TO),0.4,3.35,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LA),0.09,1.75,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LA),0.1,2.00,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LA),0.125,2.43,0.01
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LA),0.15,2.86,0.01
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LA),0.175,3.37,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LA),0.2,3.77,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LA),0.225,4.20,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LA),0.25,4.52,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LA),0.275,4.87,0.01
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LA),0.3,5.22,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LA),0.35,5.70,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LA),0.5,6.21,0.1
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LO),0.0,4.04,0.04
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LO),0.05,4.08,0.04
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LO),0.1,4.41,0.03
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LO),0.15,4.71,0.03
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LO),0.2,5.22,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LO),0.25,5.66,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LO),0.3,5.93,0.04
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LO),0.35,5.92,0.04
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LO),0.4,6.05,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma1(LO),0.5,6.23,0.05
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma3(TAperp),0.1,1.07,0.01
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma3(TAperp),0.15,1.59,0.01
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma3(TAperp),0.2,2.10,0.01
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma3(TAperp),0.3,3.06,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma3(TAperp),0.4,3.75,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma3(TAperp),0.45,4.08,0.03
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma3(TAperp),0.5,3.97,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma3(TOperp),0.0,6.91,0.03
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma3(TOperp),0.05,6.70,0.03
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma3(TOperp),0.1,6.58,0.06
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma3(TOperp),0.2,6.59,0.06
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma3(TOperp),0.25,6.51,0.03
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma3(TOperp),0.3,6.38,0.05
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma3(TOperp),0.4,6.39,0.04
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma3(TOperp),0.45,6.11,0.06
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma3(TOperp),0.5,6.23,0.04
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TApar),0.15,1.60,0.01
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TApar),0.2,2.12,0.01
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TApar),0.25,2.58,0.01
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TApar),0.3,2.96,0.01
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TApar),0.35,3.30,0.03
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TApar),0.4,3.49,0.03
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TApar),0.45,3.69,0.04
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TApar),0.5,3.57,0.04
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TOpar),0.0,4.04,0.04
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TOpar),0.05,4.11,0.03
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TOpar),0.1,4.30,0.03
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TOpar),0.15,4.55,0.03
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TOpar),0.2,4.88,0.03
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TOpar),0.25,5.15,0.04
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TOpar),0.3,5.49,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TOpar),0.35,5.66,0.03
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TOpar),0.4,5.90,0.02
+"(z,0,0) x 4pi/(sqrt3 a)",Sigma4(TOpar),0.5,6.11,0.04
+"(z,z,0) x 4pi/a",T3(TAperp),0.1,1.83,0.01
+"(z,z,0) x 4pi/a",T3(TAperp),0.15,2.79,0.01
+"(z,z,0) x 4pi/a",T3(TAperp),0.2,3.61,0.01
+"(z,z,0) x 4pi/a",T3(TAperp),0.25,4.32,0.02
+"(z,z,0) x 4pi/a",T3(TAperp),0.3,5.00,0.02
+"(z,z,0) x 4pi/a",T3(TAperp),0.4,5.86,0.02
+"(z,z,0) x 4pi/a",T3(TAperp),0.45,6.16,0.07
+"(z,z,0) x 4pi/a",T3(TAperp),0.5,6.23,0.04
+"(z,z,0) x 4pi/a",T2(TOperp),0.0,6.91,0.03
+"(z,z,0) x 4pi/a",T2(TOperp),0.05,6.87,0.05
+"(z,z,0) x 4pi/a",T2(TOperp),0.1,6.85,0.05
+"(z,z,0) x 4pi/a",T2(TOperp),0.2,6.41,0.04
+"(z,z,0) x 4pi/a",T2(TOperp),0.25,6.08,0.05
+"(z,z,0) x 4pi/a",T2(TOperp),0.3,5.67,0.03
+"(z,z,0) x 4pi/a",T2(TOperp),0.333,5.35,0.03
+"(z,z,0) x 4pi/a",T2(TOperp),0.4,4.68,0.06
+"(z,z,0) x 4pi/a",T2(TOperp),0.45,4.19,0.04
+"(z,z,0) x 4pi/a",T2(TOperp),0.5,3.97,0.02
+''' ),
+    'wakabayashi1971_table3.csv' : ( *WAKABAYASHI1971, '''\
+# Wakabayashi, Sinha and Spedding, Phys. Rev. B 4 (1971) 2398, Table III
+# (p. 2401): force constants (dyn/cm) of the sixth-neighbour modified
+# axially symmetric model fitted to the dispersion at 295 K, in the general
+# tensor (GTF) and modified axially symmetric (MAS) notation, one row per
+# neighbour shell and constant. The symbols are those of the Appendix of
+# Sinha et al., Phys. Rev. B 1 (1970) 2430 (not defined in the paper).
+neighbor,GTF_symbol,GTF_value_dyn_per_cm,MAS_symbol,MAS_value_dyn_per_cm
+1,A1,3421.2,delta1,1999.2
+1,B1,-577.2,epsilon1x,-2576.4
+1,G1,12641.0,epsilon1z,-2559.9
+2,a1,5322.5,alpha2,11793.0
+2,b1,11219.0,beta2x,2374.2
+2,g1,1525.1,beta2z,1525.1
+3,A2,2284.0,delta3,-421.3
+3,B2,-4457.5,epsilon3x,2284.0
+3,G2,-1222.3,epsilon3z,1981.1
+4,a2,-622.7,beta4x,-622.7
+4,g2,-609.7,alpha4+beta4z,-609.7
+5,A3,1738.6,delta5,99.9
+5,B3,2138.4,epsilon5x,539.2
+5,G3,111.5,epsilon5z,-648.1
+6,a3,-40.5,alpha6,1307.3
+6,b3,1266.8,beta6x,-40.5
+6,g3,-114.7,beta6z,-114.7
 ''' ) }
 
 def tables( p ):

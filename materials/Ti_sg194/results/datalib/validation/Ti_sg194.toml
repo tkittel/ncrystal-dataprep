@@ -1,13 +1,19 @@
 summary = """
 Titanium in its alpha (hcp) structure, stable from 0 to 1166K, with the cell of Wyckoff 1963 (COD 9008517, a=2.950Aa, c=4.686Aa), as in COD 9017383 (Fang et al. 2013) and within 0.13% of COD 9016190. Materials Project mp-46 gives the same structure.
 
-The VDOS is the frequency distribution of force constants fitted to the dispersion measured at 295K (Stassis et al. 1979). It is somewhat soft at low temperatures: its heat capacity is 2 to 6% above the measured one (Corruccini and Gniewek 1960, less the electronic part) from 25 to 90K. Below 20K it is 5 to 19% below, from the part below 5meV, extended as E^2. No measured anisotropic displacements were found, and the site is taken as isotropic. The phonons of Materials Project mp-46 have imaginary modes and are far too soft. Total cross sections of Joki et al. 1961 agree below 0.1eV and are 2 to 4% lower from 0.1 to 50eV.
+The VDOS is the frequency distribution of force constants fitted to the dispersion measured at 295K (Stassis et al. 1979). It is somewhat soft at low temperatures: its heat capacity is 2 to 6% above the measured one (Corruccini and Gniewek 1960, less the electronic part) from 25 to 90K. Below 20K it is 5 to 19% below, from the part below 5meV, extended as E^2. No measured anisotropic displacements were found, and the site is taken as isotropic. Calculated from the published force constants, the same distribution is up to 15% too soft below 100K. The phonons of Materials Project mp-46 have imaginary modes and are far too soft. Total cross sections of Joki et al. 1961 agree below 0.1eV and are 2 to 4% lower from 0.1 to 50eV.
 """
 summary_ncrystal = "4.4.7"
 
 
 # Validation of Ti_sg194.ncmat against measured total cross sections, heat
-# capacities and entropies.
+# capacities, entropies and phonon dispersion.
+
+[[datafile]]
+file = "Ti_sg194_bvk_stassis1979.ncmat"
+label = "Stassis et al. 1979, Table II, calculated"
+reason = "The VDOS calculated from the force constants that Stassis et al. 1979 fitted to the dispersion at 295 K (Table II), the model whose frequency distribution (their Fig. 5) Ti_sg194.ncmat holds, digitised. It is within 3.1% (rms) of the 79 frequencies measured at 295 K, but its sound velocities are about 10% off those of the measured elastic constants, and it is up to 15% above Cp - gamma T of Corruccini and Gniewek 1960 below 100 K, 10% on average from 30 to 60 K (Debye temperature at 0 K 406 K against 420 K). The digitised curve fits better from 25 to 100 K and worse below 20 K. msd at 293 K 0.00703 Aa^2, 5% above Ti_sg194.ncmat."
+extra = true
 
 [[plot]]
 kind = "total_xs"
@@ -69,3 +75,28 @@ gamma_reference = "10.6028/NBS.MONO.21"
 literature = "janaf_ti002_ti_entropy"
 gamma = [3.35e-03, 3.45e-03]
 gamma_reference = "10.6028/NBS.MONO.21"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-A", "Gamma-M", "Gamma-K-M"]
+direction_vectors = { "Gamma-A" = [0, 0, 1], "Gamma-M" = [1, 0, 0], "Gamma-K-M" = [1, 1, 0] }
+comment = "Phonon frequencies measured by inelastic neutron scattering at 295 K (shown) and at 773 and 1054 K (on request) by Stassis et al. 1979, along (0,0,xi), (xi,0,0) and (xi,xi,0) (K at xi=1/3), and the branches of their Born-von Karman model fitted at 295 K (Table II), whose frequency distribution Ti_sg194.ncmat holds, digitised from their Fig. 5. The model is within 3.1% (rms) of the 79 frequencies at 295 K, but the LA branches at small xi are 4 to 6% high along Gamma-A and up to 10% low in the basal plane: its sound velocities are 9.8% above (LA along c), 9.3% below (LA in the plane) and 11.7% below (TA polarised in the plane) those of the elastic constants measured at 4 K."
+
+[[plot.data]]
+literature = "stassis1979_ti_295k"
+
+[[plot.data]]
+literature = "stassis1979_ti_773k"
+extra = true
+
+[[plot.data]]
+literature = "stassis1979_ti_1054k"
+extra = true
+
+[[plot.data]]
+literature = "stassis1979_ti_model"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.005 in xi, smooth by construction."
+branch_reason = "Branches are followed through crossings by the overlap of the eigenvectors at successive xi and named by their polarisation near Gamma, checked as eigenvectors of the dynamical matrix: L along the wave vector, T across it (two equal branches along Gamma-A), T(par) across it in the basal plane and T(perp) along c, A the lower and O the upper of each pair, as in the publication."
+vdos_of_datafile = "Ti_sg194_bvk_stassis1979.ncmat"

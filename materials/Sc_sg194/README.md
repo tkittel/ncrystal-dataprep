@@ -1,6 +1,8 @@
 # Sc_sg194
 
-Header only: the data lines of NCrystal 4.4.6 are kept.
+Header only: the data lines of NCrystal 4.4.6 are kept. The VDOS
+recomputed from the force constants of Wakabayashi et al. 1971 is in
+`output/` for comparison (not adopted, question in `open.json`).
 
 ## Summary
 
@@ -41,8 +43,9 @@ Triage found no physics problem, checked here:
 
 ## Dynamics: heat capacity
 
-The only curve set is the VDOS of the file (Landolt-Boernstein): no
-candidate is held. Measured and evaluated heat capacity:
+The curve of the file is the VDOS of Landolt-Boernstein. The candidate
+recomputed from the force constants of Wakabayashi et al. 1971 is
+compared in the next section. Measured and evaluated heat capacity:
 
 - Gerstein, Taylor, Schickell and Spedding 1971: 172 points from 4.5 to
   349K (Table II, adiabatic calorimetry, 0.10 at.% impurities with 300 at.
@@ -129,12 +132,97 @@ Against Arblaster 2013 (Cp - gamma T), with 5 to 15K:
   can not test the curve there, nor tell between the msd of Saw et al.
   (curve 10% above) and of Gopi Krishna and Sirdeshmukh (2% above).
 
-Decision: no candidate to compare with. The curve is kept, and the header
-states the Debye temperature at 0K and the agreement above 30K. The
-earlier review had no heat capacity check (no tables held): these data
-show no fault above 15K beyond the uncertainty of the electronic part.
-The evaluation of Arblaster 2013 changes none of the numbers stated in the
-header (it rests on the same measurements above 15K).
+Decision (before the candidate of the next section): the curve is kept,
+and the header states the Debye temperature at 0K and the agreement
+above 30K. The earlier review had no heat capacity check (no tables
+held): these data show no fault above 15K beyond the uncertainty of the
+electronic part. The evaluation of Arblaster 2013 changes none of the
+numbers stated in the header (it rests on the same measurements above
+15K).
+
+## Dynamics: Born-von Karman model of Wakabayashi et al. 1971
+
+N. Wakabayashi, S. K. Sinha and F. H. Spedding, Phys. Rev. B 4 (1971)
+2398, measured the phonons of Sc at 295K (Table II, pp. 2399-2400, 132
+frequencies along Gamma-A, Gamma-M and Gamma-K-M) and fitted a
+sixth-neighbour modified axially symmetric model (Table III, p. 2401, all
+constants in general tensor and MAS notation). The curve of the file
+(Landolt-Boernstein) is the frequency distribution of this model, given
+on a grid starting at 4.18 meV.
+`scripts/bvkmodel.py` builds the model with `bvk.hcp_mas` (MAS notation
+of the Appendix of Sinha et al., Phys. Rev. B 1 (1970) 2430, c/a of the
+paper, 5.268/3.309, for the relations of delta to K) and gives back all
+17 GTF constants of Table III within 0.8 dyn/cm (B2, A3 and B3 depend
+on the rounded delta, the others agree within 0.2). The VDOS is
+taken on a 96^3 mesh for the cell of the file (c 5.2733 Aa against
+5.268 in the paper, 0.1%) and the natural mass, and
+`scripts/produce.py` writes `output/Sc_sg194_bvk_wakabayashi1971.ncmat`.
+
+Against Table II (`plots/dispersion.svg`): rms 3.6%, mean +0.1%. Per
+branch (rms): Delta1 LA 3.4 (up to +8.9%, the anomaly near 0.27 that the
+paper discusses), Delta2 LO 1.2, Delta5 TA 3.5, Delta6 TO 2.1, Sigma1 LA
+1.9, Sigma1 LO 2.6, Sigma3 TA(perp) 1.3, Sigma3 TO(perp) 2.3, Sigma4
+TA(par) 11.0 (mean -8.5%, -16.4% at most, "the biggest discrepancy of
+the order of 10%" of p. 2399), Sigma4 TO(par) 3.3, T3 TA(perp) 1.3, T2
+TO(perp) 0.8%. Sound velocities against the elastic constants at 298K of
+Table I (Fisher and Dever): TA along c 3071 against 3046 m/s (+0.8%), LA
+along c 5503 against 5984 m/s (-8.0%, the measured Delta1 also lies below
+the slope of c33, p. 2399), LA along a +0.3%, TA(par) -1.3%, TA(perp)
++0.8%.
+
+![Dispersion](results/plots/dispersion.svg)
+
+Above 5 meV the calculated curve lies on that of the file within 0.8%
+of the peak on average (`plots/vdos.svg`), except at the sharp peak near
+27.4 meV (17% of the peak, the mesh resolves it differently). Mean energy
+20.35 against 20.43 meV, <nu^-2> 0.0679 against 0.0649 THz^-2, <nu^2>
+26.21 against 26.37 THz^2. Below 4.18 meV it holds 0.25% of the modes,
+the file (E^2 law of its first point) 0.20%. Against
+Arblaster 2013 and Gerstein et al. less gamma T, as above:
+
+| VDOS | theta0 | Cv 5-10K | 10-20K | 20-30K | 30-60K | 60-100K | 100-200K | 200-298K | S 20K | S 50K | S 100K | S 298K |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| measured | 345.3(1.0)K | | | | | | | | | | | |
+| file | 386K | -25.9% | -7.6% | +7.8% | +4.4% | +2.1% | +2.5% | +4.0% | -1.9% | +4.3% | +2.7% | +2.9% |
+| Table III, calculated | 350K | -1.5% | +8.7% | +13.2% | +6.1% | +2.6% | +2.6% | +4.1% | +10.4% | +6.9% | +3.7% | +3.3% |
+| file, gamma T/2.90 | | | | -13.7% | -3.6% | -2.3% | -2.5% | -3.4% | | -9.2% | -4.0% | -3.2% |
+| calculated, gamma T/2.90 | | | | -9.4% | -2.0% | -1.8% | -2.4% | -3.3% | | -6.9% | -3.0% | -2.9% |
+
+Single temperatures (Arblaster, gamma T), calculated: 5K -1.5%, 10K
++5.4%, 15K +11.9%, 20K +13.8%, 25K +12.6%, 30K +9.5%. Against the points
+of Gerstein et al. (gamma T): +0.6%, +11.5%, +11.7%, +4.5%, +2.3%, +2.5%,
++4.5% over the ranges of the first table. Debye temperatures from Cv,
+calculated (Arblaster): 350K at 5K, 346K at 10K, 331K at 15K, 317K at
+20K, 307K at 30 and 40K, 311K at 60K, 315K at 100K (measured 349, 352,
+344, 331, 317, 314, 316, 325K).
+
+B at 300K 0.778 Aa^2 (Saw et al. 0.68(2), +14.4%, 4.9 sd), at 295K 0.765
+(Gopi Krishna and Sirdeshmukh 0.72(1), +6.3%), file 0.745 and 0.734.
+Sears and Shelley 1991, fitted to the spectrum of the paper, 0.770 at
+300K.
+
+- The calculated curve has the measured Debye temperature at 0K (350K
+  against 345.3(1.0)K) and fits below 10K, where the file is 15 to 26%
+  low. This settles the origin of the fault of the file below 15K: its
+  grid starts at 4.18 meV, and the E^2 law from there is too stiff.
+- From 10 to 30K the calculated curve is 5 to 14% too high (too soft),
+  more than the file (-15 to +9%), and from 30 to 100K it is 1 to 2%
+  further from Cp - gamma T than the file. Its entropy is 10% high at 20K.
+- B moves further from both measured values (14% and 6% above).
+
+Decision: the calculated curve is not clearly better: it fixes the T^3
+limit, but is worse from 10 to 100K and in the msd. The file keeps its
+curve, and the calculated one stays in `output/` as an alternative, shown
+on the validation page as an extra data file. A splice (the calculated
+curve below 4.18 meV, the file above) would be our own construction.
+The choice is in `open.json`.
+
+Table IV (Debye-Waller functions G_par, G_perp of T/theta0) is not used:
+G tends to 0 at T = 0 and grows faster than linearly (G/(T/theta0) 34 at
+0.05, 84 at 1.0 for G_par), which no harmonic Debye-Waller function does
+(a zero point term at T = 0 and linear growth at high T). With the
+high temperature limit 6 T/theta0 the msd at 300K would be about 10 times
+smaller than tabulated. The msd here comes from the VDOS.
 
 ## Born-von Karman model of Wakabayashi et al. 1982 (no data file)
 
@@ -205,8 +293,9 @@ keeps its curve.
 COD 9010985, 9008514, 9011704 (CC0), mp-67 (CC BY 4.0), EXFOR (see
 `input/provenance.json`), publications cited in the header. Tables of
 Gerstein et al. 1971 (I and II), Tsang et al. 1985 (VI), Arblaster 2013
-(8) and Wakabayashi et al. 1982 (I, and the Sc column of V) transcribed in
-`scripts/fetch.py` (`input/*.csv`), rows checked against the pages. Table
+(8), Wakabayashi et al. 1971 (I, II, III) and Wakabayashi et al. 1982 (I,
+and the Sc column of V) transcribed in `scripts/fetch.py` (`input/*.csv`),
+rows checked against the pages. Table
 V prints the label gamma1(T) twice: the second is gamma2(T) (dipolar
 terms, not used for Sc).
 
@@ -219,6 +308,9 @@ terms, not used for Sc).
   1978 (10687003) only above 3 eV, not shown.
 - Debye-Waller factors: Saw et al. 1983, Gopi Krishna and Sirdeshmukh
   1998.
+- Dispersion: Table II of Wakabayashi et al. 1971 at 295K and the
+  branches of their model (Table III), with the calculated VDOS as an
+  extra data file.
 - Heat capacity: the selected values of Arblaster 2013 from 5K and the
   points of Gerstein et al. 1971 from 10K, entropy of Arblaster from 10K
   and of Gerstein et al. (Table I), all less gamma T with gamma from
@@ -230,7 +322,9 @@ terms, not used for Sc).
 
 - The curve is too stiff below 15K (Debye temperature at 0K 386K
   against 345.3(1.0)K, Cv 26% low at 5K against Arblaster 2013), stated
-  in the header. Question in `open.json`.
+  in the header. The VDOS calculated from the published force constants
+  fixes that but is 5 to 14% too soft from 10 to 30K and gives B 14%
+  above Saw et al. Question in `open.json`.
 - The Born-von Karman model of Wakabayashi et al. 1982 does not give a
   VDOS without the delta1 and delta3 the paper leaves out (theta0 321 to
   378K for plausible values): no candidate. Own DFT phonons remain the
@@ -254,6 +348,12 @@ terms, not used for Sc).
   https://doi.org/10.1103/PhysRevB.27.7013
 - N. Gopi Krishna and D. B. Sirdeshmukh, Acta Cryst. A54 (1998) 513,
   https://doi.org/10.1107/S0108767398004176
+- N. Wakabayashi, S. K. Sinha and F. H. Spedding, "Phonon spectrum of
+  scandium metal by inelastic scattering of neutrons", Phys. Rev. B 4
+  (1971) 2398, https://doi.org/10.1103/PhysRevB.4.2398
+- S. K. Sinha, T. O. Brun, L. D. Muhlestein and J. Sakurai, Phys. Rev. B 1
+  (1970) 2430, https://doi.org/10.1103/PhysRevB.1.2430 (Appendix: MAS
+  notation)
 - N. Wakabayashi, R. H. Scherm and H. G. Smith, "Lattice dynamics of Ti,
   Co, Tc, and other hcp transition metals", Phys. Rev. B 25 (1982) 5122,
   https://doi.org/10.1103/PhysRevB.25.5122

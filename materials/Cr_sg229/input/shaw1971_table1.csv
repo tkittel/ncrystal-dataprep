@@ -1,0 +1,13 @@
+# Shaw and Muhlestein, Phys. Rev. B 4 (1971) 969, Table I (p. 973): force
+# constants Phi^s_ab (10^3 dyn/cm) of the fourth neighbour Born-von Karman
+# model of chromium fitted to the phonons measured at room temperature
+# (about 300 K), columns the neighbour shells 1 to 4 (atoms at a/2 (1,1,1),
+# (2,0,0), (2,2,0), (3,1,1)). An entry such as "Phi_xx" is printed as the
+# symbol: equal to that component of the same column.
+component,shell1,shell2,shell3,shell4
+Phi_xx,13.526,35.915,2.042,-1.257
+Phi_yy,Phi_xx,-1.564,Phi_xx,0.432
+Phi_zz,Phi_xx,Phi_yy,-0.050,Phi_yy
+Phi_xy,6.487,0.0,2.871,0.007
+Phi_xz,Phi_xy,0.0,0.0,Phi_xy
+Phi_yz,Phi_xy,0.0,0.0,0.516

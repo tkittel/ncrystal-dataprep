@@ -1,6 +1,8 @@
 # Ti_sg194
 
-Header only: the data lines of NCrystal 4.4.6 are kept.
+Header only: the data lines of NCrystal 4.4.6 are kept. The VDOS
+recomputed from the force constants of Stassis et al. 1979 is in
+`output/` for comparison (not adopted, question in `open.json`).
 
 ## Summary
 
@@ -116,8 +118,89 @@ measured one (NIST-JANAF, 0.4% above the integrated entropy, gives
 -0.1%). mp-46 is far too soft at low temperatures (imaginary modes,
 theta0 291K).
 
-No candidate is better than the curve of NCrystal 4.4.6, so it is kept,
-and its header states the fault with these numbers.
+## Dynamics: Born-von Karman model of Stassis et al. 1979
+
+The curve of the file is Fig. 5 of C. Stassis, D. Arch, B. N. Harmon and
+N. Wakabayashi, Phys. Rev. B 19 (1979) 181, digitised: the frequency
+distribution of the sixth-neighbour modified axially symmetric (MAS)
+model of DeWames et al. that they fitted to the phonons measured at 295K
+(Table I, p. 183, 79 frequencies at 295K, also 773 and 1054K, in THz).
+Table II (p. 185) gives the force constants, in the notation of their
+Zr paper (Stassis et al. 1978, see `materials/Zr_sg194`, where the same
+form reproduces the dispersion within 2.5%). `scripts/bvkmodel.py`
+builds the model with `bvk.hcp_mas` for the cell of the file and the
+natural mass and writes its VDOS on a 96^3 mesh, and `scripts/produce.py`
+puts it in `output/Ti_sg194_bvk_stassis1979.ncmat` for comparison. The
+row printed C_BZ(6,1-2) stands where C_BZ(5,1-2) belongs, and Table 3 Ti
+of Landolt-Boernstein III/13a (p. 153) has it under the 5th neighbours:
+so read. Its value, 0.02 N/m, is too
+small to matter (0 or -0.02 N/m change the rms below by under 0.02%).
+
+Against Table I at 295K (`plots/dispersion.svg`): rms 3.1%, mean 0.0%.
+Per branch (rms): along [00xi] TA 2.0, TO 1.1, LA 4.0 (up to +6.1%), LO
+2.8%, along [xi00] TA(perp) 1.6, TA(par) 2.5, LA 5.5 (-9.7% at xi=0.1),
+TO(perp) 2.6, TO(par) 1.6, LO 2.3%, along [xixi0] TA(perp) 2.7, TA(par)
+3.6, LA 5.3 (-9.7% at xi=0.1), TO(perp) 0.9, TO(par) 3.2, LO 2.4%. At 773
+and 1054K the model is 5.6% and 9.6% above the measured frequencies on
+average. Sound velocities of the model against the elastic constants
+measured at 4K (Simmons and Wang, Table III of Hennig et al. 2008, density
+of the cell 4501 kg/m3): LA along c 7150 against 6514 m/s (+9.8%), LA in
+the plane 5670 against 6253 m/s (-9.3%), TA polarised in the plane 2776
+against 3144 m/s (-11.7%). The elastic limit of the model is off, more
+than stiffening from 295 to 4K would explain (the model is too soft in
+two directions and too stiff in one). Changing the sign of a single
+constant of Table II, or swapping C_Bx and C_Bz of a shell, improves the
+fit by 0.02% at most (3.05% against 3.07%): no misprint of that kind is
+indicated.
+
+![Dispersion](results/plots/dispersion.svg)
+
+Above 14 meV the calculated curve lies on the digitised one
+(`plots/vdos.svg`). Below 5 meV, where the digitised curve starts (and
+NCrystal extends it as E^2), it follows the model. Its moments are
+<nu^-2> 0.0524 THz^-2, <nu^2> 33.27 THz^2, those of the digitised curve
+0.0495 and 34.04, those of the model of Sears and Shelley 1991 (fitted
+to Fig. 5) 0.0494 and 34.60: Fig. 5 is 2 to 4% stiffer in <nu^2> than
+Table II implies. Against Corruccini and Gniewek 1960 less gamma T, as
+above:
+
+| VDOS | theta0 | Cv 6-15K | 15-30K | 30-60K | 60-100K | 100-200K | 200-300K | S 10K | S 20K | S 50K | S 100K | S 298K |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| measured | 420K | | | | | | | | | | | |
+| file (Fig. 5 digitised) | 445K | -13.1% | -6.2% | +4.8% | +2.8% | +0.6% | -2.1% | -12.3% | -14.7% | +3.6% | +2.9% | +0.3% |
+| Table II, calculated | 406K | +8.6% | +5.1% | +10.2% | +4.8% | +1.3% | -1.9% | +10.1% | -0.7% | +9.6% | +5.8% | +1.4% |
+
+Debye temperatures from Cv of the calculated curve: 411K at 6K, 402K at
+15K, 362K at 25K, 344K at 40 and 50K, 351K at 100K (measured 426, 394,
+379, 357, 356, 362K). B at 293.15K 0.555 Aa^2 (file 0.527, +5%). Mean
+phonon energy 22.86 meV (file 23.14).
+
+- The calculated curve fixes the excess stiffness below 20K of the
+  digitised one (which comes from its start at 5 meV), but it is too soft
+  below 100K: up to 15% above Cp - gamma T (at 25K), 10% on average from
+  30 to 60K against 5% for the file, though 6% below at 15K. Its low
+  energy phonons follow the elastic limit of the model, which is off by
+  10%.
+- Neither curve is right below 100K. The file fits better from 25 to
+  100K, where the heat capacity is largest and best measured, and the
+  calculated one below 20K.
+
+Decision: the calculated curve is not clearly better, so the file keeps
+its curve (header unchanged) and the calculated one stays in `output/`
+as an alternative, shown on the validation page as an extra data file.
+The choice is in `open.json`.
+
+## Sources of the dispersion
+
+Tables I and II of Stassis et al. 1979 are transcribed in
+`scripts/fetch.py` (`input/stassis1979_table*.csv`), rows of Table I
+checked against the page. Misprints: Table II gives the unit as "10^3
+dyn cm" (10^3 dyn/cm meant) and a row C_BZ(6,1-2) in place of
+C_BZ(5,1-2) (Table 3 Ti of Landolt-Boernstein III/13a, p. 153, has it
+under the 5th neighbours). That table gives the 5th neighbour at (5a/2
+sqrt3, 0, c/2), not a lattice site: (5a/2 sqrt3, a/2, c/2) is meant. In
+Table I the LA [xi00] frequency at xi=0.3 is higher at 1054K (5.58) than
+at 773K (5.50), kept as printed.
 
 ## Validation data (`results/datalib/`)
 
@@ -133,12 +216,32 @@ and its header states the fault with these numbers.
   Ti-002 (as calculated), both with gamma = 3.4 mJ/(K^2 mol) of
   Corruccini and Gniewek. Entropy: integrated from Corruccini and Gniewek
   (as calculated), and NIST-JANAF.
+- Dispersion: Table I of Stassis et al. 1979 at 295K (shown), 773 and
+  1054K (on request), and the branches of their model (Table II), with
+  the calculated VDOS as an extra data file.
 - Missing: a measured Debye-Waller factor of Ti with thermal diffuse
   correction.
 
 ## Open issues
 
 - The VDOS is too stiff below 20K and too soft from 25 to 90K (numbers
-  in Dynamics, question in `open.json`). A curve from phonons measured at low
-  temperature, or force constants fitted to them, would settle it.
+  in Dynamics, question in `open.json`). The VDOS calculated from Table
+  II of Stassis et al. 1979 is too soft below 100K, its elastic limit
+  10% off. A curve from phonons measured at low temperature, or force
+  constants fitted to them and to the elastic constants, would settle it.
 - Element data of Ti are assessed separately.
+
+## References
+
+- C. Stassis, D. Arch, B. N. Harmon and N. Wakabayashi, "Lattice
+  dynamics of hcp Ti", Phys. Rev. B 19 (1979) 181,
+  https://doi.org/10.1103/PhysRevB.19.181
+- R. E. DeWames, T. Wolfram and G. W. Lehman, Phys. Rev. 138 (1965)
+  A717, https://doi.org/10.1103/PhysRev.138.A717 (MAS model)
+- H. R. Schober and P. H. Dederichs, Landolt-Boernstein III/13a (1981),
+  https://doi.org/10.1007/b19988: Ti Table 3 (p. 153)
+- V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
+  https://doi.org/10.1107/S0108767391002970
+- R. G. Hennig, T. J. Lenosky, D. R. Trinkle, S. P. Rudin and J. W.
+  Wilkins, Phys. Rev. B 78 (2008) 054121,
+  https://doi.org/10.1103/PhysRevB.78.054121

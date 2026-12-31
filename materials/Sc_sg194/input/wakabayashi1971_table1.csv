@@ -1,0 +1,18 @@
+# Wakabayashi, Sinha and Spedding, Phys. Rev. B 4 (1971) 2398, Table I (p.
+# 2398): properties of scandium used, all 12 rows: lattice constants (errors
+# printed +-2 and +-7 in the last digit, from Gschneidner 1966), cross
+# sections (Hughes and Schwartz 1958) and elastic constants at 298 and 4 K
+# (10^12 dyn/cm^2, Fisher and Dever 1968, unpublished; "..." not given).
+property,value,uncertainty,value_4K,units
+a,3.309,2,,angstrom
+c,5.268,7,,angstrom
+Z,21,,,
+mass,44.956,,,amu
+sigma_coherent,17.5,1.5,,barn
+sigma_incoherent,6.5,,,barn
+sigma_absorption,24.0,1.0,,barn
+c11 (value = 298 K),0.993,,1.032,10^12 dyn/cm^2
+c33 (value = 298 K),1.069,,1.061,10^12 dyn/cm^2
+c13 (value = 298 K),0.294,,...,10^12 dyn/cm^2
+c44 (value = 298 K),0.277,,0.272,10^12 dyn/cm^2
+c66 (value = 298 K),0.268,,0.294,10^12 dyn/cm^2

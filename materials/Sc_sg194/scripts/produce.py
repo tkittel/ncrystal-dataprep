@@ -24,11 +24,19 @@
 
 # Writes Sc_sg194.ncmat: the header rewritten, the data lines as in the
 # file of NCrystal 4.4.6 (structure of Spedding et al. 1956, COD 9010985,
-# and the VDOS curve of Landolt-Boernstein).
+# and the VDOS curve of Landolt-Boernstein). Also, for comparison only,
+# output/Sc_sg194_bvk_wakabayashi1971.ncmat: the same structure with the
+# VDOS calculated from the force constants of Wakabayashi et al. 1971
+# (scripts/bvkmodel.py), not adopted (see README.md).
 
-from ncdataprep import matutils
+import NCrystal as NC
+import numpy as np
+from bvkmodel import cell
+
+from ncdataprep import compare, matutils
 
 fn = 'Sc_sg194.ncmat'
+fn_bvk = 'Sc_sg194_bvk_wakabayashi1971.ncmat'
 
 header = """
 Scandium (Sc, hcp, hexagonal, SG-194 / P6_3/mmc)
@@ -92,10 +100,55 @@ References:
       235, https://doi.org/10.1103/PhysRevB.31.235
 """
 
+header_bvk = """
+Scandium (Sc, hcp, hexagonal, SG-194 / P6_3/mmc), for comparison only:
+the structure of Sc_sg194.ncmat with the VDOS curve calculated for
+NCrystal from the force constants of the sixth-neighbour modified axially
+symmetric Born-von Karman model fitted to the phonon dispersion measured
+by neutron scattering at 295K, Table III of:
+
+   "Phonon spectrum of scandium metal by inelastic scattering of neutrons"
+   N. Wakabayashi, S. K. Sinha and F. H. Spedding
+   Phys. Rev. B 4 (1971) 2398
+   https://doi.org/10.1103/PhysRevB.4.2398
+
+The model reproduces the 132 frequencies measured (Table II there) with a
+root mean square deviation of 3.6%. Its Debye temperature at 0K is
+{theta0:.0f}K (345.3(1.0)K measured by T.-W. E. Tsang et al., Phys. Rev. B
+31 (1985) 235), but its heat capacity is 5 to 14% above the measured one
+less the electronic part from 10 to 30K, and its mean squared displacement
+at 300K is {msd:.5f}Aa^2 (B={b:.3f}Aa^2), {db:.0f}% above the neutron value
+of Saw et al. 1983 (B=0.68(2)Aa^2).
+"""
+
+def bvk_curve():
+    # The VDOS curve of output/vdos_wakabayashi1971.txt (scripts/bvkmodel.py).
+    return np.loadtxt( matutils.subdir( 'output' ) / 'vdos_wakabayashi1971.txt',
+                       unpack = True )
+
+def bvk_file( E, g ):
+    # Composer of the comparison file with the VDOS curve (E, g).
+    def comp( text ):
+        c = NC.NCMATComposer()
+        c.add_comments( [ '<<disableautotitle>>', '',
+                          *text.strip( '\n' ).split( '\n' ) ] )
+        c.set_cellsg( a = cell[0], b = cell[0], c = cell[1], alpha = 90,
+                      beta = 90, gamma = 120, spacegroup = 194 )
+        c.set_atomsites( [ ( 'Sc', 1 / 3, 2 / 3, 1 / 4 ) ] )
+        c.set_dyninfo_vdos( 'Sc', ( E[0], E[-1] ), g )
+        return c
+    msd = NC.directMultiCreate( comp( 'x' ).create_ncmat(), 'temp=300K'
+                                ).info.atominfos[0].msd
+    b = 8 * np.pi**2 * msd
+    th = compare.theta0( *compare.full_curve( ( E[0], E[-1] ), g ) )
+    return comp( header_bvk.format( msd = msd, b = b, theta0 = th,
+                                    db = 100 * ( b / 0.68 - 1 ) ) )
+
 def main():
     # Only the header changes: the data lines stay as in NCrystal 4.4.6.
     src = matutils.subdir( 'input' ) / fn
     matutils.write_ncmat_text( matutils.with_header( src, header ), fn )
+    matutils.write_ncmat( bvk_file( *bvk_curve() ), fn_bvk, where = 'output' )
 
 if __name__ == '__main__':
     main()
