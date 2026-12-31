@@ -40,6 +40,9 @@ def main():
                                         'displacements compared' ) )
     fetch.cod_cif( p, 5000085, note = ( 'de Villiers 1971, displacements '
                                         'compared' ) )
+    fetch.cod_cif( p, 2103119, note = ( 'Bevan et al. 2002, single crystal '
+                                        '(refined in P-1), displacements '
+                                        'compared' ) )
     fetch.cod_cif( p, 2100187, note = 'Caspi et al. 2005, compared' )
     fetch.cod_cif( p, 4001361, note = ( 'Pokroy et al. 2007, geological, '
                                         'displacements compared' ) )

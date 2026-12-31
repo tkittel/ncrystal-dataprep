@@ -1,6 +1,6 @@
 stdlib = [ "CaCO3_sg62_Aragonite.ncmat" ]
-slow = [ "fetch.py", "phonons.py" ]
-quick = [ "produce.py", "plots.py" ]
+slow = [ "fetch.py", "phonons.py", "uij_shapes.py" ]
+quick = [ "produce.py", "uij_compare.py", "plots.py" ]
 patchid = 30
 changelog = """CaCO3_sg62_Aragonite.ncmat: same structure in the setting of its \
 source (Pmcn), uij added from Materials Project phonons, phase statement \

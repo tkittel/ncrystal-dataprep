@@ -9,7 +9,10 @@
 - **uij added** for the four sites (anisotropy Ca 0.20, C 0.32, O1 0.70,
   O2 0.62), shapes at 293K from the force constants of the Materials
   Project (mp-4626) on a dense q-point mesh (43x49x31). Bragg cross
-  sections change by 0.49% on average.
+  sections change by 0.49% on average. These shapes are closer than those
+  of phonondb to all seven room temperature refinements with uij, and
+  within 0.06 of the best one (Bevan et al. 2002), less than any two
+  refinements differ (see Structure).
 - **Header**: title with crystal system and space group, phase statement
   corrected ("0 to 1100 K" -> metastable at ambient pressure, turns into
   calcite on heating), structure reference as COD entry with DOI, COD
@@ -69,6 +72,13 @@ Review findings, checked:
   Dreele et al., Chem. Mater. 19, 3244 (2007).
 - COD 2100187: E. N. Caspi, B. Pokroy, P. L. Lee et al., Acta Cryst. B
   61, 129 (2005). Not loadable.
+- COD 2103119: D. J. M. Bevan, E. Rossmanith, D. K. Mylrea et al., Acta
+  Cryst. B 58, 448 (2002). Single crystal, 293K, refined in P-1: uij
+  shapes compared.
+- The papers of de Villiers and of Dal Negro and Ungaretti (free at
+  minsocam.org) were read for their uij: Table 1 and 3 of de Villiers
+  (beta23 of O2 misprinted, see Structure), Table 3 of Dal Negro and
+  Ungaretti (r.m.s. displacements and axes only, temperature not stated).
 - mp-4626 (CC BY 4.0): CIF, force constants (pheasy, supercell 3x3x2 of
   the orthorhombic cell), and the Born effective charges and dielectric
   tensor of the same calculation: 200 imaginary modes on a 15x17x11 mesh
@@ -99,27 +109,88 @@ Review findings, checked:
 the VDOS), from phonopy at 293K (Materials Project force constants, mesh
 43x49x31):
 
-| Site | U11 U22 U33 U12 U13 U23 | Anisotropy | phonondb anisotropy |
+| Site | U11 U22 U33 U12 U13 U23 | Anisotropy | phonondb anisotropy (same mesh) |
 | --- | --- | --- | --- |
-| Ca (4c) | 0.01149 0.01 0.009632 0 0 0.0003775 | 0.20 | 0.39 |
-| C (4c) | 0.009593 0.01103 0.008009 0 0 -0.0001245 | 0.32 | 0.51 |
-| O1 (4c) | 0.02108 0.01067 0.01461 0 0 -0.00121 | 0.70 | 1.27 |
-| O2 (8d) | 0.01042 0.01639 0.01398 0.002554 -0.000157 0.001483 | 0.62 | 0.52 |
+| Ca (4c) | 0.01149 0.01 0.009632 0 0 0.0003775 | 0.20 | 0.55 |
+| C (4c) | 0.009593 0.01103 0.008009 0 0 -0.0001245 | 0.32 | 0.73 |
+| O1 (4c) | 0.02108 0.01067 0.01461 0 0 -0.00121 | 0.70 | 1.40 |
+| O2 (8d) | 0.01042 0.01639 0.01398 0.002554 -0.000157 0.001483 | 0.62 | 0.39 |
 
 Both calculations are unstable. The lowest branch of the Materials
 Project is imaginary at 7% of the wave vectors of the default mesh, along
 a* and b* (to -1.92 THz at 0.18 of the zone along b*), more than in
-phonondb (108 imaginary modes, to -0.98 THz at 0.36 along b*). The imaginary
-modes are left out, which makes the uij of phonopy depend on the mesh: on
-the default mesh (15x17x11) the principal values are up to 12% below
-those of 43x49x31, on 57x65x41 within 5% of them. The force constants
-were symmetrised by space group, as on the dense mesh the uij otherwise
-break the site symmetry by up to 1.5e-4 Aa^2. The msd of phonopy on the
-dense mesh (Ca 0.01038 Aa^2) are 8% above those of the VDOS curves
-(0.0096, default mesh). The shapes of phonondb are more anisotropic (O1
-1.27 against 0.70). The measured
-uij differ between refinements (e.g. C of Caspi et al. four times more
-displaced in the ab plane than along c), so they are not used.
+phonondb (108 imaginary modes, to -0.98 THz at 0.36 along b*). The
+imaginary modes are left out, which makes the uij of phonopy depend on the
+mesh and on the lower cut-off of the frequencies (0.05 THz unless said
+otherwise). The force constants of the Materials Project were symmetrised
+by space group, as on the dense mesh the uij otherwise break the site
+symmetry by up to 1.5e-4 Aa^2. The msd of phonopy on the dense mesh (Ca
+0.01038 Aa^2) are 8% above those of the VDOS curves (0.0096, default
+mesh).
+
+**Measured shapes.** Seven X-ray refinements at room temperature give
+anisotropic displacements: Bevan et al. 2002 (COD 2103119, single
+crystal, 293K, R 0.026, refined in P-1 with twinning about the twofold
+axes of Pnma: its pseudo-equivalent atoms are averaged and given the site
+symmetry),
+Antao and Hassan 2009, Dal Negro and Ungaretti 1971 (COD 9000229 holds
+tensors rebuilt from the r.m.s. displacements and axes of their Table 3,
+checked), de Villiers 1971, Caspi et al. 2005 (O2 left out, not positive
+definite) and Pokroy et al. 2007 (two entries). `scripts/uij_compare.py`
+transforms them to the setting and representative positions of the data
+file: Dal Negro and Ungaretti list the positions at -z, Bevan et al. use
+the axes c, a, b. The signs of U23 of the three 4c sites then agree
+between Dal Negro and Ungaretti and de Villiers. COD 5000085 (de Villiers
+1971) has U23 = -0.00695 Aa^2 for O2, from beta23 = -0.003(4) as printed
+in Table 1 of the paper, but the r.m.s. displacements of its Table 3
+(0.079, 0.106, 0.119 Aa) need beta23 = -0.0003 (-0.00695 gives 0.070,
+0.084, 0.140 Aa), so the script uses -0.000695. The uij of Bevan et al.
+give Ueq 0.0083 (Ca), 0.0078 (C) and 0.0118 Aa^2 (O), but the Ueq listed
+in its CIF differ (C1 0.0058, C2 0.0101), so it is not used for the msd.
+
+The shapes are compared as d = |U/Ueq - U'/Ueq'| / sqrt(3) (Frobenius
+norm, about the rms difference of the principal values relative to Ueq,
+including the orientation of the axes), per site and as rms over the
+sites by multiplicity ("all"), with the uij of phonopy at 293K on
+43x49x31:
+
+| Refinement | Materials Project: Ca C O1 O2, all | phonondb: Ca C O1 O2, all |
+| --- | --- | --- |
+| Bevan et al. 2002 | 0.03 0.09 0.05 0.06, **0.06** | 0.18 0.32 0.32 0.19, **0.25** |
+| Antao and Hassan 2009 | 0.12 0.15 0.15 0.15, **0.15** | 0.19 0.25 0.40 0.21, **0.26** |
+| Dal Negro and Ungaretti 1971 | 0.10 0.10 0.15 0.10, **0.11** | 0.24 0.32 0.48 0.17, **0.30** |
+| de Villiers 1971 | 0.24 0.23 0.17 0.18, **0.20** | 0.32 0.34 0.48 0.26, **0.34** |
+| Caspi et al. 2005 (no O2) | 0.52 0.37 0.58 -, **0.50** | 0.63 0.40 0.74 -, **0.60** |
+| Pokroy et al. 2007, COD 4001361 | 0.29 0.12 0.25 0.11, **0.19** | 0.31 0.34 0.16 0.19, **0.25** |
+| Pokroy et al. 2007, COD 4001363 | 0.25 0.07 0.24 0.10, **0.17** | 0.22 0.37 0.30 0.14, **0.25** |
+
+![Shapes of the uij compared](results/plots/uij_shapes.svg)
+
+The refinements differ among themselves by 0.11 to 0.65 (median 0.25):
+Bevan et al. from the others by 0.11 (Antao and Hassan) to 0.46 (Caspi
+et al.), and Bevan et al., Antao and Hassan, Dal Negro and Ungaretti and
+de Villiers from each other by 0.11 to 0.20. Anisotropy (Bevan et al.):
+Ca 0.15, C 0.52, O1 0.76, O2 0.72. The Materials Project is closer to
+every refinement, by 0.06 to 0.19 (0.11 to 0.19 for the four just
+named), and lies within the scatter of the refinements (0.06 to 0.20,
+Caspi et al. aside). phonondb (anisotropy Ca 0.55, C 0.73, O1 1.40, O2
+0.39: O1 much too elongated) is 0.25 to 0.34 from every refinement but
+Caspi et al., outside the scatter of the four. So the shapes of the
+Materials Project are kept.
+
+Mesh and cut-off (`scripts/uij_shapes.py`, sums over the irreducible
+wave vectors, checked against phonopy on 15x17x11 to 1e-8 Aa^2): the
+shapes of the Materials Project on 15x17x11, 21x25x15, 29x33x21 and
+57x65x41 differ from those on 43x49x31 by 0.08, 0.035, 0.031 and 0.027,
+with cut-offs of 0.2 and 0.5 THz (43x49x31) by 0.04 and 0.06. Over all
+these meshes and cut-offs they stay 0.20 to 0.22 from the refinements on
+average and 0.06 to 0.11 from Bevan et al. (anisotropy Ca 0.18 to 0.36,
+O1 0.70 to 0.88). The Ueq of phonopy (not used) are up to 8% lower on
+15x17x11 than on 43x49x31, and within 1% on 57x65x41. The shapes of
+phonondb depend more on the cut-off (O1 anisotropy 1.13 to 1.40), and
+stay 0.23 to 0.32 from the refinements on average and 0.13 to 0.25 from
+Bevan et al.
+
 `compare.check_uij` (d>0.5 Aa, 3186 hkl) agrees to 2e-13, with the
 off-diagonal uij of O negated the deviation is 9.1.
 
@@ -179,7 +250,9 @@ with the phonondb variant (`output/CaCO3_sg62_Aragonite_phonondb.ncmat`)
 as an extra data file, and the summary of `results/summary.md`. Pokroy et
 al. 2007 (COD 4001361 and 4001363) are left out of the msd plots: a study
 of biogenic aragonite, whose COD entries do not say which sample they
-are. The msd plot of this README still shows them.
+are. The msd plot of this README still shows them. The comments of the
+msd plots give the comparison of the uij shapes (Structure), which no
+plot kind of ncrystal-datalib can show.
 
 ## Open issues
 
@@ -189,6 +262,8 @@ are. The msd plot of this README still shows them.
   heat capacity of Staveley and Linford, would be a further proposal.
 - The temperature of the conversion to calcite (Antao and Hassan 2010)
   was not read.
+- A plot kind for uij shapes (principal values and axes per site against
+  measured ones) would let the website show the comparison of Structure.
 
 ## References
 
@@ -200,6 +275,8 @@ are. The msd plot of this README still shows them.
   https://doi.org/10.1021/cm070187u, COD 4001361 and 4001363.
 - E. N. Caspi, B. Pokroy, P. L. Lee et al., Acta Cryst. B 61, 129 (2005),
   https://doi.org/10.1107/S0108768105005240, COD 2100187.
+- D. J. M. Bevan, E. Rossmanith, D. K. Mylrea et al., Acta Cryst. B 58,
+  448 (2002), https://doi.org/10.1107/S0108768102003294, COD 2103119.
 - R. A. Robie, B. S. Hemingway, U.S. Geol. Surv. Bull. 2131 (1995),
   https://doi.org/10.3133/b2131
 - L. A. K. Staveley, R. G. Linford, J. Chem. Thermodyn. 1, 1 (1969),

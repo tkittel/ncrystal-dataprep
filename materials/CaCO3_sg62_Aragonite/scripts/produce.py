@@ -30,8 +30,10 @@
 # candidate shown on the validation page.
 
 import json
+import textwrap
 
 import NCrystal as NC
+import uij_compare
 from phonons import cell, element, sites, spacegroup
 
 from ncdataprep import compare, matutils, phonons
@@ -85,6 +87,8 @@ Phonopy for 293K, from the force constants of the Materials Project for
 mp-4626 [MP], on a dense mesh of q-points (43x49x31) as the lowest branch
 is unstable along a* and b*. Only the shapes are used, the magnitudes of
 the displacements follow from the VDOS curves.
+
+SHAPES
 """
 
 refs = """
@@ -224,8 +228,27 @@ def dynamics( comp ):
              for ai in info.atominfos } | { 'sd' : f'{d:.1%}', 'c30' :
              f'{c30 / ( sl_cp[0] * cal / 5 ) - 1:.0%}' }
 
+def shapes():
+    # How far the shapes of the uij are from those of Bevan et al. 2002, of
+    # the other refinements and of phonondb (scripts/uij_compare.py).
+    meas = uij_compare.measured()
+    calc = uij_compare.calculated()[0]
+    b = meas['Bevan 2002']
+    o = [ uij_compare.overall( m, b ) for k, m in meas.items() if m is not b ]
+    d = { k : f'{uij_compare.overall( c, b ):.2f}' for k, c in calc.items() }
+    return textwrap.fill(
+        'The shapes differ from those measured at 293K by Bevan, D. J. M. et'
+        ' al. [Acta Crystallographica B 58, 2002,'
+        ' https://doi.org/10.1107/S0108768102003294] by'
+        f' {d["Materials Project"]} (norm of the difference of uij/Ueq over'
+        ' sqrt(3), rms over the sites), those of the other refinements at'
+        f' room temperature by {min( o ):.2f} to {max( o ):.2f}, and those of'
+        f' phonondb for mp-4626 by {d["phonondb"]}.', 74,
+        break_on_hyphens = False, break_long_words = False )
+
 def text( dyn ):
-    return header.replace( 'COMPATIBLE', '\n'.join(
+    return header.replace( 'SHAPES', shapes() ).replace(
+        'COMPATIBLE', '\n'.join(
         f'   {u}' for u in compatible ) ).replace( 'DYNAMICS', dyn ).replace(
             '[MP]', '[5]' )
 

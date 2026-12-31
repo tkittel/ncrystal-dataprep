@@ -52,21 +52,22 @@ def info():
         c.set_dyninfo_debyetemp( el, 300 )
     return NC.directMultiCreate( c.create_ncmat() ).info
 
-def main():
+def candidates():
+    # (key, phonopy object, title) of the two calculations.
     inp = matutils.subdir( 'input' )
+    ph = phonons.load( inp / 'phonondb_mp-4626_phonopy_params.yaml.xz' )
+    yield 'phonondb', ph, 'CaCO3 from phonondb mp-4626 (PBEsol)'
+    ph = phonons.load_mp( inp / 'mp-4626_force_constants.json.xz' )
+    # Symmetrised, so that the uij obey the site symmetry exactly on the
+    # dense mesh of main() (they deviate by up to 1.5e-4 Aa^2).
+    ph.symmetrize_force_constants_by_space_group()
+    yield 'mp', ph, ( 'CaCO3 from the force constants of mp-4626 (Materials '
+                      'Project, pheasy)' )
+
+def main():
     out = matutils.subdir( 'output', create = True )
     res = {}
-    for key, ph, title in (
-            ( 'phonondb', phonons.load(
-                inp / 'phonondb_mp-4626_phonopy_params.yaml.xz' ),
-              'CaCO3 from phonondb mp-4626 (PBEsol)' ),
-            ( 'mp', phonons.load_mp( inp / 'mp-4626_force_constants.json.xz' ),
-              'CaCO3 from the force constants of mp-4626 (Materials Project, '
-              'pheasy)' ) ):
-        if key == 'mp':
-            # Symmetrised, so that the uij obey the site symmetry exactly on
-            # the dense mesh below (they deviate by up to 1.5e-4 Aa^2).
-            ph.symmetrize_force_constants_by_space_group()
+    for key, ph, title in candidates():
         rot, shift = phonons.match_setting( ph, info() )
         r = phonons.analyse( ph, temperature = 293.0, sites = sites,
                              rotation = rot, shift = shift )

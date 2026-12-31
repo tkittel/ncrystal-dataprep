@@ -37,6 +37,7 @@ import json
 import NCrystal as NC
 import numpy as np
 import produce
+import uij_compare
 from produce import fn, fn_phonondb
 
 from ncdataprep import compare, matutils, plots
@@ -370,6 +371,30 @@ def thermo_numbers():
                       ( s - S ) / ( 3 * compare.R ) ) )
     return list( T ), out
 
+def uij_comment():
+    # The shapes of the uij against the refinements (scripts/uij_compare.py),
+    # for the comments of the msd plots, which can not show them.
+    meas = uij_compare.measured()
+    d, pairs = uij_compare.numbers( meas, uij_compare.calculated()[0] )
+    mp, pd = d['Materials Project'], d['phonondb']
+    assert len( meas ) == 7
+    i = list( meas ).index( 'Caspi 2005' )
+    def rng( x ):
+        y = [ v for j, v in enumerate( x ) if j != i ]
+        return f'{min( y ):.2f} to {max( y ):.2f}'
+    return (
+        ' The shapes of the anisotropic displacements (uij divided by Ueq) of'
+        f' {fn}, from the force constants of the Materials Project, differ'
+        ' from those of seven X-ray refinements at room temperature by'
+        f' {rng( mp )} ({mp[i]:.2f} for Caspi et al. 2005, whose uij of O2 are'
+        f' not positive definite), those of phonondb by {rng( pd )}'
+        f' ({pd[i]:.2f}), and the refinements among themselves by'
+        f' {min( pairs ):.2f} to {max( pairs ):.2f} (Frobenius norm of the'
+        ' difference of uij/Ueq over the square root of 3, rms over the sites'
+        ' by multiplicity). They are'
+        ' compared in the README of the material, as no plot here shows'
+        ' them.' )
+
 def validation():
     T, ( ( c, sr, s ), ( cpd, srpd, spd ) ) = thermo_numbers()
     at = { t : T.index( t ) for t in ( 30, 50, 70, 100, 200, 290, 298.15,
@@ -428,7 +453,8 @@ def validation():
         f' {m[e]:.4f} Aa^2 at 293 K ({vs( m, e )}), phonondb {mpd[e]:.4f}'
         f' Aa^2 ({vs( mpd, e )}). Pokroy et al. 2007 (COD 4001361 and'
         ' 4001363) are left out: a study of biogenic aragonite, whose COD'
-        ' entries do not say which sample they are.' ) for e in elements }
+        ' entries do not say which sample they are.' + uij_comment() )
+        for e in elements }
     ids = { 'Antao 2009' : 'antao2009_aragonite',
             'Dal Negro 1971' : 'dalnegro1971_aragonite',
             'de Villiers 1971' : 'devilliers1971_aragonite' }
