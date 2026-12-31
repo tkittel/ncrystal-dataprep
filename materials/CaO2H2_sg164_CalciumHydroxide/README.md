@@ -25,6 +25,12 @@
   between the acoustic ones and 30.6 meV, where the curves have 8% of
   the H weight. The Ueq of Ca and O have no static part, so the
   curves give 2.1x the measured msd.
+- **Rise from 308 to 583K** (Xu et al. 2007, neutron powder diffraction
+  on Ca(OD)2): the Uiso grow by 4.0 (Ca), 5.0 (O) and 8.3-10.3 (D)
+  1e-5 Aa^2/K, the msd of the old curves by 5.0, 6.3 and 61 (H). The
+  classical rise does not depend on the mass, so D tests the H curves:
+  they rise 6-7x too fast. The P-3m1 calculations fit Ca and O but rise
+  3-4x too fast for H, the C2 curves 1.4-1.5x too slowly for all three.
 - **Nothing proposed**: all phonon calculations found are unstable. Of
   them, only the C2 calculation of phonondb is near the measured
   displacements (msd at 300K 0.74-1.24x the Ueq, rise from 80 to 300K
@@ -91,6 +97,15 @@ Review findings, checked:
   COD 1000045 (the -140C structure) has no measured cell. Ueq Ca 0.0112,
   O 0.0101, H 0.0414 Aa^2 at 293K, Ca 0.0052, O 0.0055, H 0.0314 Aa^2 at
   133K. COD 1008781 is the 293K structure.
+- H. Xu, Y. Zhao, S. C. Vogel, L. L. Daemen, D. D. Hickmott, J. Solid
+  State Chem. 180, 1519 (2007): time-of-flight neutron powder diffraction
+  (HIPPO, LANSCE) on Ca(OD)2 under vacuum at 308K and from 343 to 643K,
+  Rietveld refinement with D over three sites and isotropic displacements.
+  Cells (Table 2), positions and Uiso (Table 3, in 0.01 Aa^2) and distances
+  (Table 4), in `input/`. Used to 583K: CaO appears at 613K (1.2 mol%).
+  Misprint: z(D) at 493K is printed 0.4080(3), between 0.4192 (463K) and
+  0.4169 (523K), while the distances at 493K follow the trend: about
+  0.4180 is meant (not used here).
 - COD 1000045, 1529752, 9000113, 7020138: compared only.
 - mp-23879 (CC BY 4.0): CIF, and the force constants of its phonons
   (pheasy, with the Born charges and dielectric tensor of the same
@@ -261,6 +276,49 @@ give 2.1x that (energies to be scaled by 1.48). The dynamic msd of H at
 respect, but they are too stiff for the entropy (by 2 to 17%, 100-700K),
 and come from a cell 10% too small.
 
+### Rise of the displacements from 308 to 583K
+
+Xu et al. 2007 refined Uiso of Ca, O and D from neutron powder data of
+Ca(OD)2 (D over three sites). Their rise with temperature is free of
+temperature-independent parts, and at these temperatures it is nearly
+classical. Harmonic msd in the classical limit depend on the force
+constants only, not on the masses, so with the same force constants for
+OH and OD the rise of D tests the H curves. Quantum effects lower the
+slope of the H curves by 2% (old file) to 17% (C2) against the classical
+one, and less for the heavier D, so the slope of D should lie between the
+two. Scaling with 1/m, as for the zero-point motion, does not apply to the
+rise. D is taken as one of the three sites, and as one site (the Uiso plus
+(D-D)^2/9, the spread of the sites about the 3-fold axis, from Table 4).
+Slopes of straight lines through the 10 temperatures from 308 to 583K
+(1e-5 Aa^2/K, msd of the data files with the curves, from
+`scripts/plots.py`):
+
+| | Ca | O | H [classical] | measured/curves: Ca, O, D |
+| --- | --- | --- | --- | --- |
+| measured (Uiso, D) | 4.01 | 5.02 | 8.29 (one of three sites), 10.31 (as one site) | |
+| old file | 5.00 | 6.31 | 61.4 [62.3] | 0.80, 0.80, 0.14-0.17 |
+| phonondb P-3m1 | 3.80 | 4.21 | 32.5 [33.7] | 1.06, 1.19, 0.25-0.31 |
+| phonondb C2 | 2.80 | 3.35 | 5.62 [6.73] | 1.43, 1.50, 1.47-1.53 |
+| MP | 4.02 | 4.46 | 32.8 [33.9] | 1.00, 1.12, 0.25-0.30 |
+
+![Rise of the msd from 308K](results/plots/msd_rise.svg)
+
+From 308 to 583K the cell volume grows by 2.1% (Table 2). The measured
+rise includes the softening by expansion and other anharmonic terms,
+which harmonic curves leave out, so right harmonic curves give
+measured/curves at or above 1. For Ca and O these ratios are 1.8-1.9x
+those of the rise from 80 to 300K of Desgranges et al. 1993, for every set
+of curves: the anharmonic part is large, or the powder Uiso rise faster
+than the single crystal Ueq. The Uiso of Ca alone rises by 0.0032 Aa^2
+from 308 to 343K: fitted from 343K, its slope is 3.61e-5 Aa^2/K (0.72x the
+old curves). Even so, the old curves rise faster than measured for all
+three elements, and for H 6-7x as fast: they are too soft, as the single
+crystal data show. The P-3m1 calculations fit Ca and O within the
+anharmonic margin, but rise 3-4x too fast for H. The C2 curves rise
+1.4-1.5x too slowly for all three, as expected from a cell 10% too small.
+No set fits all three, so these data confirm the finding without settling
+a replacement.
+
 ## Validation
 
 No measured total cross sections compared. Old and new file at 293.15
@@ -273,7 +331,8 @@ Delivered to ncrystal-datalib (`results/datalib/`, written by
 700K) against NIST-JANAF Ca-020, of the msd of each element against the
 Ueq of Desgranges et al. 1993 at 80 and 300K (one H site, the model of the
 uij of the file, with the Ueq of one of the split H sites in the comment)
-and of Busing and Levy 1957 at 133 and 293K (on request), and of the
+and of Busing and Levy 1957 at 133 and 293K (on request), with the rise
+of the Uiso of Xu et al. 2007 from 308 to 583K in the comments, and of the
 phonon spectra, with
 the three sets of curves of `output/` (phonondb P-3m1 and C2, Materials
 Project) as extra data files, and the summary of `results/summary.md`.
@@ -294,6 +353,8 @@ Project) as extra data files, and the summary of `results/summary.md`.
   https://doi.org/10.1107/S0108768195008275
 - W. R. Busing, H. A. Levy, J. Chem. Phys. 26, 563 (1957),
   https://doi.org/10.1063/1.1743345, COD 1008781.
+- H. Xu, Y. Zhao, S. C. Vogel, L. L. Daemen, D. D. Hickmott, J. Solid
+  State Chem. 180 (2007) 1519, https://doi.org/10.1016/j.jssc.2007.03.004
 - R. Baddour-Hadjean et al., Chem. Phys. 197 (1995) 81,
   https://doi.org/10.1016/0301-0104(95)00155-H
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), tables

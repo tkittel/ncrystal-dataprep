@@ -7,10 +7,10 @@ spinel). Real crystals usually have some Mg and Al exchanged (inversion
 anisotropic displacements of Al and O are those of phonondb entry mp-3536
 (DFT, PBEsol).
 
-Against the calorimetry of Klemme and Ahrens (2007, 4 to 305K) the
-harmonic heat capacity is 16% low from 8 to 20K, 16% high from 30 to 70K,
-10% high from 70 to 100K and within 4% above 150K, and the entropy at
-298.15K is 3.4% high. Its zone centre optic modes are 1 to 4% below the
-measured infrared and Raman peaks. Curves made with OCLIMAX from the 2018
-version of phonondb are 31 to 38% high from 8 to 50K. No measured total
-cross sections were found.
+Against the calorimetry of Klemme and Ahrens (2007) the harmonic heat
+capacity is 16% high from 30 to 70K, 10% from 70 to 100K and within 4%
+above 150K, and the entropy at 298.15K 3.4% high. From 8 to 20K it is 16%
+low: the acoustic branches are too stiff against the measured elastic
+constants (Debye temperature 884K, measured 851K). Curves made with
+OCLIMAX from the 2018 version of phonondb are 31 to 38% high from 8 to
+50K. No measured total cross sections were found.

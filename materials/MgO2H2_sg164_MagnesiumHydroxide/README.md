@@ -25,6 +25,12 @@
   powder Uiso of Catti (0.0055, 0.0053). The curves give 1.7x that, and
   2.2-3.0x the dynamic part of H. The JANAF entropy implies phonon
   energies 2.4-4.8% higher (100-500K).
+- **Rise from 313 to 553K** (Xu et al. 2013, neutron powder diffraction
+  on Mg(OD)2): the Uiso grow by 2.6 (Mg), 2.9 (O) and 8.5-9.3 (D)
+  1e-5 Aa^2/K. The classical rise does not depend on the mass, so D tests
+  the H curves: all three sets rise twice as fast (17-18e-5). For Mg and O
+  the old curves rise 1.1x as fast as measured, the phonondb ones 0.8-0.9x,
+  with room for the anharmonic part of the measured rise.
 - **Nothing proposed**: the phonondb calculations (P-3m1 and C2) are
   unstable. With the imaginary modes left out they are better than the old
   curves for Mg and O (entropy within 1.8%, msd 1.35x the dynamic part
@@ -85,6 +91,19 @@ Review findings, checked:
   split-H model (Table 4) without displacements. The paper gives the uij
   of all sites with one H site (Table 2, used here) and with H split
   (Table 4), and the cells at both temperatures.
+- H. Xu, Y. Zhao, D. D. Hickmott, N. J. Lane, S. C. Vogel, J. Zhang, L. L.
+  Daemen, Phys. Chem. Minerals 40, 799 (2013): time-of-flight neutron
+  powder diffraction (HIPPO, LANSCE) on Mg(OD)2 under vacuum from 313 to
+  583K, Rietveld refinement with D on the 3-fold axis (anisotropic U) or
+  over three sites (Uiso). Cells (Table 1), positions and U (Table 2, in
+  0.01 Aa^2) and distances (Table 3) of both models, in `input/`. The
+  three-site Uiso are used: in the single-site model U11 of Mg is 0.0009
+  Aa^2 at 313K, implausibly small next to its U33 (0.0039) and the
+  three-site Uiso (0.0040), and U33 of O stays at 0.012-0.014 Aa^2 while
+  U11 triples. Used to 553K: MgO appears at 583K. The abstract says that
+  c grows about 7.7 times as fast as a, the text (p. 805) about 5 times:
+  the ratio of the slopes in Aa/K and of the relative coefficients, both
+  from their fits.
 - COD 1000054: F. Zigan, R. Rothbauer, Neues Jahrb. Mineral. Monatsh.
   1967, 137 (neutron diffraction).
 - mp-30247 (CC BY 4.0): CIF.
@@ -185,6 +204,47 @@ curves give 0.064-0.066 (2.2-3.0x), with nearly the same rise from 70 to
 298K (3.2x the measured with one H site). As H dominates the scattering,
 the phonondb curves gain little over the old ones.
 
+### Rise of the displacements from 313 to 553K
+
+Xu et al. 2013 refined Uiso of Mg, O and D from neutron powder data of
+Mg(OD)2 (D over three sites). Their rise with temperature is free of
+temperature-independent parts, such as that found above in the Ueq of
+Desgranges et al. 1996, and at these temperatures it is nearly classical.
+Harmonic msd in the classical limit depend on the force constants only,
+not on the masses, so with the same force constants for OH and OD the
+rise of D tests the H curves. Quantum effects lower the slope of the H
+curves by 6-7% against the classical one, and less for the heavier D, so
+the slope of D should lie between the two. Scaling with 1/m, as for the
+zero-point motion, does not apply to the rise. D is taken as one of the
+three sites, and as one site (the Uiso plus (D-D)^2/9, the spread of the
+sites about the 3-fold axis, from Table 3). Slopes of straight lines
+through the 9 temperatures from 313 to 553K (1e-5 Aa^2/K, msd of the data
+files with the curves, from `scripts/plots.py`):
+
+| | Mg | O | H [classical] | measured/curves: Mg, O, D |
+| --- | --- | --- | --- | --- |
+| measured (Uiso, D) | 2.63 | 2.85 | 8.53 (one of three sites), 9.31 (as one site) | |
+| old file | 2.94 | 3.06 | 17.3 [18.5] | 0.89, 0.93, 0.49-0.50 |
+| phonondb P-3m1 | 2.35 | 2.37 | 17.1 [18.3] | 1.12, 1.20, 0.50-0.51 |
+| phonondb C2 | 2.39 | 2.37 | 17.7 [18.9] | 1.10, 1.20, 0.48-0.49 |
+
+![Rise of the msd from 313K](results/plots/msd_rise.svg)
+
+From 313 to 553K the cell volume grows by 2.2% (Table 1). The measured
+rise includes the softening by expansion and other anharmonic terms,
+which harmonic curves leave out, so right harmonic curves give
+measured/curves at or above 1. For Mg and O these ratios are 1.6-1.9x
+those of the rise from 70 to 298K of Desgranges et al. 1996, for every set
+of curves, as found for Ca(OD)2 by the same group (see
+CaO2H2_sg164_CalciumHydroxide): the anharmonic part is large, or the
+powder Uiso rise faster than the single crystal Ueq. The Uiso of O rises
+by 0.0018 Aa^2 from 313 to 343K: fitted from 343K, its slope is 2.49e-5
+Aa^2/K (0.81x the old curves, 1.05x the phonondb ones). For Mg and O the
+old curves are near the measured rise and the phonondb ones below it, as
+from 70 to 298K. For H all three sets rise twice as fast as D: they are
+too soft for H at high temperature too, and the phonondb curves do not
+improve on the old ones there.
+
 ## Validation
 
 No measured total cross sections compared. Old and new file at 293.15
@@ -197,7 +257,8 @@ Delivered to ncrystal-datalib (`results/datalib/`, written by
 500K) against NIST-JANAF H-057, of the msd of each element against the Ueq
 of Desgranges et al. 1996 at 70 and 298K (one H site, the model of the uij
 of the file, with the Ueq of one of the split H sites in the comment) and
-the displacements of Catti et al. 1995, and of the phonon spectra, with
+the displacements of Catti et al. 1995 (with the rise of the Uiso of Xu
+et al. 2013 from 313 to 553K in the comments), and of the phonon spectra, with
 the two sets of phonondb curves of `output/` (P-3m1 and C2) as extra data
 files, and the summary of `results/summary.md`.
 
@@ -218,6 +279,9 @@ files, and the summary of `results/summary.md`.
   (1995), https://doi.org/10.1007/BF00202300, COD 9006330.
 - L. Desgranges, G. Calvarin, G. Chevrier, Acta Cryst. B 52, 82 (1996),
   https://doi.org/10.1107/S0108768195008275, COD 2101438, 2101439.
+- H. Xu, Y. Zhao, D. D. Hickmott, N. J. Lane, S. C. Vogel, J. Zhang, L. L.
+  Daemen, Phys. Chem. Minerals 40 (2013) 799,
+  https://doi.org/10.1007/s00269-013-0614-4
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), tables
   H-057, Mg-008, H-064.
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,

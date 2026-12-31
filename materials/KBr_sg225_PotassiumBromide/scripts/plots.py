@@ -451,6 +451,26 @@ def dispersion_numbers():
                f' ({100 * ( g["file top"] / lo - 1 ):+.1f}%)' )
     return dev, out
 
+def branch_numbers():
+    # Deviations from the frequencies of Woods et al. branch by branch (as
+    # labelled there, each mode once: the points at Gamma and X count on the
+    # first branch that lists them), mean and rms in per cent.
+    pts, dev = deviations()
+    keys = list( dict.fromkeys( ( p['direction'], p['branch'] )
+                                for p in pts ) )
+    out = {}
+    for dn, br in keys:
+        k = np.array( [ ( p['direction'], p['branch'] ) == ( dn, br )
+                        for p in pts ] )
+        out[( dn, br )] = ( int( k.sum() ), { c : (
+            100 * float( d[k].mean() ),
+            100 * float( np.sqrt( np.mean( d[k]**2 ) ) ) )
+            for c, d in dev.items() } )
+        print( f'[{dn}] {br} ({k.sum()} modes): ' + ', '.join(
+            f'{c} mean {m:+.1f}% rms {r:.1f}%'
+            for c, ( m, r ) in out[( dn, br )][1].items() ) )
+    return out
+
 def plot_xs():
     review.plot_xs( [ ( 'NCrystal 4.4.6', stdlib(), '-' ),
                       ( 'proposed (phonondb)', proposed(), '--' ),
@@ -1002,6 +1022,7 @@ def main():
     b = { k : bands( m ) for k, _, m in calcs() }
     plot_dispersion( b )
     dev, sel = dispersion_numbers()
+    branch_numbers()
     plot_xs()
     plot_elements()
     datalib( b, dev, sel )

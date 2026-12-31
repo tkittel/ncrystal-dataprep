@@ -27,17 +27,22 @@
 # total cross sections of the old and delivered file. Also a check of the
 # uij orientation with independent structure factors, the static and
 # dynamic parts of the measured displacements, the decomposition
-# temperature, and the files for ncrystal-datalib: validation plots, the
+# temperature, the rise of the displacements from 313 to 553K against Xu
+# et al. 2013, and the files for ncrystal-datalib: validation plots, the
 # data of NIST-JANAF, Desgranges et al. 1996 and Catti et al. 1995, and the
 # data files with the phonondb curves.
 
+import csv
 import json
 
+import NCrystal as NC
+import numpy as np
 import produce
 from produce import fn
+from scipy import constants
 from scipy.optimize import brentq
 
-from ncdataprep import compare, matutils, review
+from ncdataprep import compare, matutils, plots, review
 
 name = 'Mg(OH)2'
 elements = ( 'H', 'O', 'Mg' )
@@ -117,6 +122,103 @@ def separate():
                        f'difference {m2 - m1:.4f} (measured {du:.4f}): '
                        f'energies x{s:.2f}, static {u2[e] - m( s, 298 ):.4f},'
                        f' dynamic at 298K {m( s, 298 ):.4f} Aa^2' )
+
+# H. Xu et al., Phys. Chem. Minerals 40 (2013) 799, neutron powder
+# diffraction on Mg(OD)2 from 313 to 583 K: Uiso of Mg, O and D with D over
+# three sites (Table 2, three-site model, the safer set: the anisotropic U of
+# the single-site model look correlated with it) and the distance of the D
+# sites (Table 3). Used to 553 K (MgO appears at 583 K).
+XU_TMAX = 553
+def xu():
+    # Temperatures and {element: Uiso (Aa^2)}, with D the Uiso of one of the
+    # three sites and 'D one site' that plus (D-D)^2/9, the spread of the
+    # three sites about the 3-fold axis (the Ueq of D as one site).
+    def rows( n ):
+        f = matutils.subdir( 'input' ) / f'xu2013_table{n}.csv'
+        with f.open() as fh:
+            return [ r for r in csv.DictReader(
+                ln for ln in fh if not ln.startswith( '#' ) )
+                     if float( r['T_K'] ) <= XU_TMAX
+                     and r['model'] == 'three-site' ]
+    t3, t4 = rows( 2 ), rows( 3 )
+    T = np.array( [ float( r['T_K'] ) for r in t3 ] )
+    u = { e : np.array( [ float( r[f'Uiso({e})'] ) / 100
+                          for r in t3 ] ) for e in ( 'Mg', 'O', 'D' ) }
+    dd = np.array( [ float( r['D-D'] ) for r in t4 ] )
+    u['D one site'] = u['D'] + dd**2 / 9
+    return T, u
+
+def classical_slope( f, e ):
+    # d(msd)/dT (Aa^2/K) of element e of data file f in the classical limit,
+    # k hbar^2/m times the mean of 1/E^2 over the VDOS: it depends on the
+    # force constants only, not on the mass.
+    E, g = compare.full_vdos( f, e )
+    k = E > 0
+    m = NC.atomDB( e ).averageMassAMU() * constants.u
+    return ( constants.k * constants.hbar**2 / m / constants.e**2
+             * np.trapezoid( g[k] / E[k]**2, E[k] ) * 1e20 )
+
+def xu_slopes( tmin = 0 ):
+    # Slopes d(msd)/dT (Aa^2/K) of straight lines through the Uiso of Xu et
+    # al. 2013 and through the msd of the curves at the same temperatures
+    # (from tmin K), and for H the classical slope of the curves.
+    T, u = xu()
+    k = tmin <= T
+    def slope( y ):
+        return np.polyfit( T[k], np.asarray( y )[k], 1 )[0]
+    meas = { e : slope( v ) for e, v in u.items() }
+    calc = {}
+    for lbl, f in dyn():
+        m = [ review.msd_at( f, t ) for t in T ]
+        calc[lbl] = { e : slope( [ v[e] for v in m ] ) for e in elements }
+        calc[lbl]['H classical'] = classical_slope( f, 'H' )
+    return meas, calc
+
+def xu_check():
+    # The rise of the Uiso of Xu et al. 2013 with temperature against that
+    # of the msd of the curves. At these temperatures the rise is nearly
+    # classical, and the classical msd do not depend on the mass, so the rise
+    # of D tests the H curves: it lies between the slope of the curves for H
+    # and their classical slope (heavier D is nearer to the classical limit).
+    T, u = xu()
+    print( f'Xu et al. 2013, Uiso {T[0]:g} to {T[-1]:g}K (Aa^2):', ', '.join(
+        f'{e} {v[0]:.4f} to {v[-1]:.4f}' for e, v in u.items() ) )
+    for tmin in ( 0, 343 ):
+        meas, calc = xu_slopes( tmin )
+        print( f'Slopes from {max( tmin, T[0] ):g}K (1e-5 Aa^2/K), measured:',
+               ', '.join( f'{e} {1e5 * v:.2f}' for e, v in meas.items() ) )
+        for lbl, c in calc.items():
+            print( f'  {lbl}: Mg {1e5 * c["Mg"]:.2f}, O {1e5 * c["O"]:.2f}, H'
+                   f' {1e5 * c["H"]:.2f} (classical'
+                   f' {1e5 * c["H classical"]:.2f}),'
+                   f' measured/curves Mg {meas["Mg"] / c["Mg"]:.2f}, O'
+                   f' {meas["O"] / c["O"]:.2f}, D {meas["D"] / c["H"]:.2f} to'
+                   f' {meas["D one site"] / c["H classical"]:.2f}' )
+    plt = plots.plt()
+    fig, axs = plt.subplots( 1, 3, figsize = ( 6.4, 3.6 ),
+                             layout = 'constrained' )
+    Tc = np.linspace( T[0], T[-1], 12 )
+    lbls = [ lbl for lbl, _ in dyn() ]
+    for ( lbl, f ), st in zip( dyn(), compare.styles( lbls ), strict = True ):
+        m = [ review.msd_at( f, t ) for t in Tc ]
+        for ax, e in zip( axs, ( 'Mg', 'O', 'H' ), strict = True ):
+            ax.plot( Tc, [ v[e] - m[0][e] for v in m ],
+                     label = lbl if e == 'H' else None, **st )
+    for ax, e in zip( axs[:2], ( 'Mg', 'O' ), strict = True ):
+        ax.plot( T, u[e] - u[e][0], 'o', ms = 4, mfc = 'none', color = 'k',
+                 label = 'Xu 2013 (Mg(OD)2, Uiso)' if e == 'Mg' else None )
+        ax.set_title( e, loc = 'left' )
+    axs[2].plot( T, u['D'] - u['D'][0], 'd', ms = 4, mfc = 'none', color = 'k',
+                 label = 'Xu 2013, D (one of three sites)' )
+    axs[2].plot( T, u['D one site'] - u['D one site'][0], 's', ms = 4,
+                 mfc = 'none', color = 'k', label = 'Xu 2013, D (as one site)' )
+    axs[2].set_title( 'H (measured: D)', loc = 'left' )
+    for ax in axs:
+        ax.set_xlabel( 'Temperature [K]' )
+    axs[0].set_ylabel( f'msd - msd({T[0]:g}K) [Aa^2]' )
+    fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
+                fontsize = 6 )
+    plots.save( fig, 'msd_rise.svg' )
 
 def files():
     # (label, file, line style) of the data files.
@@ -273,6 +375,20 @@ def validation():
     split_text = ( ' With H split over three sites (their Table 4), the Ueq'
                    f' of one site is {s70:.4f} and {s298:.4f} Aa^2.' )
     catti = { 'H' : 'Ueq', 'O' : 'Uiso', 'Mg' : 'Uiso' }
+    xm, xc = xu_slopes()
+    xf = xc[OLD]
+    xu_text = {
+        e : ( f' Xu et al. 2013 (neutron powder diffraction on Mg(OD)2, Uiso,'
+              f' not shown): the Uiso of {e} rises by {1e5 * xm[e]:.2f}e-5'
+              f' Aa^2/K from 313 to {XU_TMAX} K, the msd of {fn} by'
+              f' {1e5 * xf[e]:.2f}e-5 Aa^2/K.' ) for e in ( 'Mg', 'O' ) }
+    xu_text['H'] = (
+        ' Xu et al. 2013 (neutron powder diffraction on Mg(OD)2, Uiso, not'
+        f' shown): the Uiso of D rises by {1e5 * xm["D"]:.2f}e-5 Aa^2/K (one'
+        f' of three sites) to {1e5 * xm["D one site"]:.2f}e-5 Aa^2/K (as one'
+        f' site) from 313 to {XU_TMAX} K, the msd of H of {fn} by'
+        f' {1e5 * xf["H"]:.1f}e-5 Aa^2/K ({1e5 * xf["H classical"]:.1f}e-5 in'
+        ' the classical limit, where the msd does not depend on the mass).' )
     msd_comment = { e : (
         f'Ueq of {e} from single crystal neutron diffraction at 70 and 298 K'
         ' (Desgranges et al. 1996, one H site, the model of the uij of the'
@@ -280,7 +396,7 @@ def validation():
         f' {u298[e] - u70[e]:.4f} Aa^2.' + ( split_text if e == 'H' else '' )
         + f' {msd_text( e )} at 70 and 298 K. Catti et al. 1995 (powder'
         ' neutron diffraction, temperature not stated, taken as 293 K):'
-        f' {catti[e]} {ct[e]:.4g} Aa^2.' ) for e in elements }
+        f' {catti[e]} {ct[e]:.4g} Aa^2.' + xu_text[e] ) for e in elements }
     datafiles = ''.join( f'''\
 [[datafile]]
 file = "{cand_file( k ).name}"
@@ -419,6 +535,7 @@ def main():
                         ( 100, 200, 298.15, 400, 500 ) )
     review.plot_msd( dyn(), elements, measured(), tmax = 600 )
     separate()
+    xu_check()
     review.plot_xs( [ ( lbl, f, ls ) for lbl, f, ls in files() ],
                     ( 293.15, 77 ) )
     datalib()

@@ -2,8 +2,9 @@ Magnesium oxide (periclase, rock salt structure), stable up to its melting
 point at 3105 K. Structure: X-ray refinement of Hazen (1976) at 24C. The
 VDOS curves come from the breathing shell model D of Sangster et al. (1970),
 set by the elastic and dielectric constants with two parameters fitted to
-phonons measured by neutrons. It gives the measured sound velocities within
-0.1% and the longitudinal optical frequencies within 0.9 THz, a heat capacity 4.0% above that of Barron et al. at 20 K, 2.7% at
+phonons measured by neutrons. It gives the sound velocities of ultrasonic
+elastic constants within 1.4% and the longitudinal optical frequencies
+within 0.9 THz, a heat capacity 4.0% above that of Barron et al. at 20 K, 2.7% at
 50 K and 2.2% at 100 K, and displacements at 293 K 5 to 6% below the mean
 of four diffraction studies.
 

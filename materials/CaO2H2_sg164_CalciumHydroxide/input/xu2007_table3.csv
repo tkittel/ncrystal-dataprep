@@ -1,0 +1,25 @@
+# Xu et al., J. Solid State Chem. 180 (2007) 1519, Table 3 (p. 1522): z of O,
+# x and z of D (y = 2x) and Uiso of Ca, O and D in units of 0.01 Aa^2 against
+# temperature T_K (K), Ca at the origin and O at (1/3, 2/3, z), P-3m1. z(D) at
+# 493 K is printed 0.4080(3), between 0.4192 (463 K) and 0.4169 (523 K), while
+# the distances of Table 4 at 493 K follow the trend: about 0.4180 is meant.
+# Uncertainties in the _sd columns. unsure: 1 for z(D) at 493 K.
+# Sample (p. 1520): Ca(OD)2 powder made from CaO (from CaCO3 heated at
+# 1233 K) and D2O, dried at about 373 K in vacuum. Time-of-flight neutron
+# powder diffraction (HIPPO, LANSCE) under vacuum at 308 K and from 343 to
+# 643 K in steps of 30 K, Rietveld refinement with D over three sites
+# (x, 2x, z) and isotropic displacements. CaO appears from 613 K (1.2 mol% at
+# 613 K, p. 1521).
+T_K,z(O),z(O)_sd,x(D),x(D)_sd,z(D),z(D)_sd,Uiso(Ca),Uiso(Ca)_sd,Uiso(O),Uiso(O)_sd,Uiso(D),Uiso(D)_sd,unsure
+308,0.2339,0.0002,0.3665,0.0004,0.4252,0.0002,0.55,0.04,1.16,0.03,2.40,0.05,0
+343,0.2334,0.0001,0.3677,0.0003,0.4232,0.0002,0.87,0.04,1.33,0.03,2.60,0.04,0
+373,0.2330,0.0002,0.3688,0.0003,0.4221,0.0002,1.03,0.04,1.46,0.03,2.91,0.05,0
+403,0.2327,0.0002,0.3694,0.0004,0.4208,0.0002,1.11,0.04,1.65,0.03,3.21,0.05,0
+433,0.2326,0.0002,0.3700,0.0004,0.4200,0.0002,1.22,0.04,1.80,0.03,3.43,0.06,0
+463,0.2322,0.0002,0.3703,0.0004,0.4192,0.0003,1.32,0.04,1.94,0.03,3.74,0.06,0
+493,0.2318,0.0002,0.3709,0.0004,0.4080,0.0003,1.44,0.05,2.06,0.03,3.96,0.06,1
+523,0.2314,0.0002,0.3715,0.0004,0.4169,0.0003,1.57,0.05,2.23,0.03,4.19,0.07,0
+553,0.2311,0.0002,0.3717,0.0005,0.4163,0.0003,1.59,0.05,2.43,0.04,4.42,0.07,0
+583,0.2305,0.0003,0.3729,0.0005,0.4148,0.0003,1.79,0.05,2.51,0.04,4.59,0.08,0
+613,0.2301,0.0003,0.3728,0.0005,0.4140,0.0004,1.84,0.05,2.71,0.04,4.91,0.08,0
+643,0.2298,0.0003,0.3736,0.0006,0.4131,0.0004,2.10,0.06,2.86,0.04,5.1,0.1,0

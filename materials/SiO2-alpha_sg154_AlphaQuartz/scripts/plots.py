@@ -270,6 +270,45 @@ def plot_msd():
             f'{e} {[ round( float( x ), 5 ) for x in d[e] ]} anisotropy '
             f'{produce.anisotropy( d[e] ):.3f}' for e in elements ) )
 
+def cartesian( u, a = 4.9137, c = 5.4047 ):
+    # Cartesian displacement tensor (Aa^2) of uij of the hexagonal cell.
+    A = produce.lattice( a, c )
+    N = np.diag( np.linalg.norm( np.linalg.inv( A ), axis = 1 ) )
+    U = np.array( [ [ u[0], u[3], u[4] ], [ u[3], u[1], u[5] ],
+                    [ u[4], u[5], u[2] ] ] )
+    return A @ N @ U @ N @ A.T
+
+def anisotropic_msd( t = 298 ):
+    # msd along the principal axes of the uij of the data files at t (K):
+    # the uij shape of phonondb scaled to the msd of the VDOS, as NCrystal
+    # uses it. Against the single crystal refinements at room temperature,
+    # projected on the same axes, and the angle between the axes of largest
+    # msd.
+    shape = { s[0] : cartesian( s[4] ) for s in produce.site_list() }
+    meas = ( ( 'Wright and Lehmann 1981', produce.wright( 'This work' ) ),
+             ( 'Kihara 1990, 298K', produce.kihara()[298] ),
+             ( 'Le Page and Donnay 1976',
+               produce.wright( 'Le Page and Donnay (1)' ) ),
+             ( 'Levien et al. 1980', produce.levien() ),
+             ( 'Lignie et al. 2012', produce.lignie ) )
+    for lbl, f in dyn():
+        m = review.msd_at( f, t )
+        for e in elements:
+            w, v = np.linalg.eigh( shape[e] * 3 * m[e]
+                                   / np.trace( shape[e] ) )
+            print( f'{lbl}, {e} at {t}K: principal msd ' + ' '.join(
+                f'{x:.4f}' for x in w ) + ' Aa^2' )
+            for ml, d in meas:
+                U = cartesian( d[e] )
+                p = [ v[:, i] @ U @ v[:, i] for i in range( 3 ) ]
+                ang = np.degrees( np.arccos( min( 1.0, abs(
+                    v[:, 2] @ np.linalg.eigh( U )[1][:, 2] ) ) ) )
+                print( f'  {ml}: ' + ' '.join( f'{x:.4f}' for x in p )
+                       + ', file/measured ' + ' '.join(
+                           f'{a / b:.2f}' for a, b in zip( w, p,
+                                                           strict = True ) )
+                       + f', axis of largest msd {ang:.0f} deg apart' )
+
 def single_crystal_ratio( f, s, cfg = ';bragg=0', T = 293.15 ):
     # Measured/calculated of an EXFOR subentry (per SiO2) for a data file.
     E, xs, _ = compare.exfor( s )
@@ -1092,6 +1131,7 @@ def main():
     plot_heatcapacity()
     plot_thermo()
     plot_msd()
+    anisotropic_msd()
     plot_exfor()
     plot_xs()
     plot_dispersion()

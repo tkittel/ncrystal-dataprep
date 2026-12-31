@@ -25,7 +25,9 @@
   dielectric constants and the infrared dispersion frequency, except two
   fitted to the phonons measured by neutrons (Peckham 1967 and the LO
   phonons of Sangster et al., their Table 2, N = 2). It gives the
-  sound velocities of the measured elastic constants within 0.1%, the LO
+  sound velocities of the elastic constants it was fitted to (Table 4 of
+  Sangster et al.) within 0.1%, those of the ultrasonic measurement of
+  Yoneda 1990 within 1.4%, the LO
   frequencies of Sangster et al. within 0.9 THz (rms 0.43), Cv/Cp-1
   against the measurements of Barron et al. (1959) of +4.1% at 10K, +4.0%
   at 20K, +2.7% at 50K, +2.2% at 100K and +0.2% at 270K (the excess of
@@ -218,9 +220,21 @@
   (curves only) can not read. So the dispersion plot shows the LO phonons
   of Table 1 and the sound velocities of the measured elastic constants
   only. Asking for Peckham (1967) is a decision for the maintainer: model
-  D reproduces the sound velocities within 0.1% and the LO phonons within
+  D reproduces the sound velocities within 0.1% (1.4% of those of Yoneda
+  1990) and the LO phonons within
   0.9 THz, so the transverse branches near the zone boundary are what it
   would add.
+- Elastic constants: A. Yoneda, J. Phys. Earth 38 (1990) 19,
+  doi:10.4294/jpe1952.38.19, ultrasonic pulse echo on a single crystal
+  (Tateho, density 3584 kg/m3, a = 421.17 pm, p. 22) at room temperature:
+  C11 297.8, C12 95.1, C44 155.8(2) GPa, Ks 162.7(2) GPa (Table 4, p. 31,
+  `input/yoneda1990_table4.csv`, checked against the page). The table
+  also lists four earlier ultrasonic studies (Jackson and Niesler 1982,
+  Spetzler 1970, Chang and Barsch 1969, Anderson and Andreatch 1966), all
+  within 1.2 GPa of these values. The measured constants of Table 4 of
+  Sangster et al. (no source given there), 289.17, 87.96 and 154.61 GPa,
+  are 2.9% (C11), 7.5% (C12) and 0.8% (C44) below Yoneda's, Ks 155.0 GPa
+  4.7% below.
 - Not checked: Giauque and Archibald, J. Am. Chem. Soc. 59 (1937) 561,
   doi:10.1021/ja01282a039, and Parks and Kelley (1926), Cp from 20 and 90K
   to room temperature (Barron et al., Fig. 2, find them within about 1%).
@@ -263,18 +277,18 @@ velocities against those of the measured elastic constants (largest
 deviation of 7 waves along [100], [110], [111]), LO against Table 1 of
 Sangster et al. (rms and largest deviation of 18 points):
 
-| VDOS | Cv 20K | Cv 50K | Cv 100K | Cv 200K | Cv 298K | S 100K | S 298K | msd Mg/O | sound | LO rms/max (THz) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| NCrystal 4.4.6 | +137% | +43% | +13.0% | +3.4% | +0.7% | +25% | +6.1% | 0.00488/0.00487 | | |
-| phonondb | +12.5% | +14.1% | +7.7% | +2.4% | +0.2% | +10.3% | +3.4% | 0.00409/0.00408 | -4.5% | 0.61/-1.36 |
-| Materials Project | +4.2% | +5.4% | +3.3% | +0.7% | -0.7% | +4.2% | +1.2% | 0.00394/0.00398 | +4.1% | 0.44/-1.16 |
-| shell A | +3.6% | -1.1% | +2.3% | +1.0% | -0.6% | +0.9% | +1.0% | 0.00363/0.00443 | +0.1% | 0.80/+2.13 |
-| shell B | +4.3% | +5.3% | +5.8% | +2.0% | -0.1% | +5.8% | +2.6% | 0.00388/0.00424 | +0.1% | 0.70/+1.44 |
-| shell C | +3.1% | -2.7% | -1.1% | -0.6% | -1.3% | -1.9% | -0.8% | 0.00363/0.00426 | +0.1% | 0.51/+1.21 |
-| **shell D** | +4.3% | +2.7% | +2.2% | +0.2% | -1.0% | +2.4% | +0.5% | 0.00385/0.00416 | -0.1% | 0.43/+0.93 |
-| shell E | +3.9% | +2.5% | +1.9% | +0.1% | -1.1% | +2.2% | +0.4% | 0.00383/0.00413 | -0.1% | 0.41/+0.90 |
-| shell F | -0.7% | +0.5% | +0.4% | -0.7% | -1.5% | +0.5% | -0.6% | 0.00387/0.00395 | +4.5% | 0.34/+0.82 |
-| shell G | +0.5% | +1.4% | +1.2% | -0.3% | -1.3% | +1.3% | -0.1% | 0.00389/0.00397 | +1.7% | 0.31/+0.66 |
+| VDOS | Cv 20K | Cv 50K | Cv 100K | Cv 200K | Cv 298K | S 100K | S 298K | msd Mg/O | sound (Sangster) | sound (Yoneda) | LO rms/max (THz) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| NCrystal 4.4.6 | +137% | +43% | +13.0% | +3.4% | +0.7% | +25% | +6.1% | 0.00488/0.00487 | | | |
+| phonondb | +12.5% | +14.1% | +7.7% | +2.4% | +0.2% | +10.3% | +3.4% | 0.00409/0.00408 | -4.5% | -4.9% | 0.61/-1.36 |
+| Materials Project | +4.2% | +5.4% | +3.3% | +0.7% | -0.7% | +4.2% | +1.2% | 0.00394/0.00398 | +4.1% | +3.8% | 0.44/-1.16 |
+| shell A | +3.6% | -1.1% | +2.3% | +1.0% | -0.6% | +0.9% | +1.0% | 0.00363/0.00443 | +0.1% | -1.5% | 0.80/+2.13 |
+| shell B | +4.3% | +5.3% | +5.8% | +2.0% | -0.1% | +5.8% | +2.6% | 0.00388/0.00424 | +0.1% | -1.5% | 0.70/+1.44 |
+| shell C | +3.1% | -2.7% | -1.1% | -0.6% | -1.3% | -1.9% | -0.8% | 0.00363/0.00426 | +0.1% | -1.4% | 0.51/+1.21 |
+| **shell D** | +4.3% | +2.7% | +2.2% | +0.2% | -1.0% | +2.4% | +0.5% | 0.00385/0.00416 | -0.1% | -1.4% | 0.43/+0.93 |
+| shell E | +3.9% | +2.5% | +1.9% | +0.1% | -1.1% | +2.2% | +0.4% | 0.00383/0.00413 | -0.1% | -1.4% | 0.41/+0.90 |
+| shell F | -0.7% | +0.5% | +0.4% | -0.7% | -1.5% | +0.5% | -0.6% | 0.00387/0.00395 | +4.5% | +3.0% | 0.34/+0.82 |
+| shell G | +0.5% | +1.4% | +1.2% | -0.3% | -1.3% | +1.3% | -0.1% | 0.00389/0.00397 | +1.7% | +1.3% | 0.31/+0.66 |
 
 Cv at 20 and 50K and the msd of the shell models are from the mesh sums
 (the proposed file, with E^2 below 3 meV, gives +4.0% at 20K for D, the
@@ -294,9 +308,16 @@ the newer measurements. Its sources include studies without correction
 for thermal diffuse scattering and one lattice dynamics model (Sangster
 et al. 1970), and the newer studies agree with each other within 9%, so
 the recommendation does not change the choice. It is extra data in the
-validation. Measured elastic constants (Table 4): C11 289.17, C12 87.96, C44
-154.61 GPa. Sound velocities with 3.585 g/cm3: [100] L 8.981, T 6.567,
-[110] L 9.784, T[1-10] 5.297, [111] L 10.037, T 5.752 km/s.
+validation. Measured elastic constants (Table 4 of Sangster et al.): C11
+289.17, C12 87.96, C44 154.61 GPa. Sound velocities with 3.585 g/cm3:
+[100] L 8.981, T 6.567, [110] L 9.784, T[1-10] 5.297, [111] L 10.037, T
+5.752 km/s. Those of Yoneda 1990 (297.8, 95.1, 155.8 GPa, ultrasonic,
+the same density): [100] L 9.114, T 6.592, [110] L 9.912, T[1-10] 5.317,
+[111] L 10.164, T 5.773 km/s, 1.3 to 1.5% faster for the longitudinal
+and 0.4% for the transverse waves. Shell model D, fitted to the first
+set, is within 1.4% of the second (longitudinal waves slow), model G
+within 1.3%. Debye temperatures of the T^3 law (mean of v^-3 over 4000
+directions): 933.8K (Sangster et al.) and 938.4K (Yoneda).
 
 Against the heat capacity of Gmelin 1969 (sintered powder, smoothed),
 Cv/Cp-1:
@@ -337,20 +358,26 @@ cut-off, the candidates differ from each other by 1.7% at most at 293K
   50K and +2.2% at 100K, the Materials Project +4.0%, +5.4% and +3.4%,
   phonondb +12.2%, +14.0% and +7.8%. E is nearly identical to D. F and G
   are closer to the measured Cp (within 1.5% from 20 to 100K), but they are
-  not fitted to the elastic constants (sound 4.5% and 1.7% too fast at room
-  temperature), so they describe phonons harder than those of room
-  temperature. A gives an O/Mg msd ratio of 1.22 (measured 1.09), B a too
+  not fitted to the elastic constants. Against those of Table 4 of
+  Sangster et al. their sound velocities are 4.5% and 1.7% too fast, but
+  against the ultrasonic constants of Yoneda 1990 (with four earlier
+  studies within 1.2 GPa) F is 3.0% too fast and G within 1.3%, as close
+  as D (1.4%, its longitudinal waves slow). So the elastic constants do
+  not decide between D and G. G gives an O/Mg msd ratio of 1.02
+  (measured 1.09, D 1.08) and Cv 0.5% above Cp at 20K, below the 2.6%
+  expected of room temperature phonons (next point), D 4.0%, above it. A gives an O/Mg msd ratio of 1.22 (measured 1.09), B a too
   soft VDOS (+5.3% at 50K), and C Cv below the measured Cp from 40 to 100K
   (-2.7% at 50K), which harmonic room temperature phonons can not give.
 - Anharmonicity: the measured phonons and elastic constants are at room
   temperature, so the curves describe the phonons at room temperature.
   Their Debye temperature at low temperatures is 934K (D reproduces the
-  elastic constants at room temperature), against 946(4)K from the Cp of
-  Barron et al. and 949K from the elastic constants at 0K. So a VDOS of
-  room temperature phonons must give Cv about 4% above the measured Cp
-  below 30K ((946/934)^3 = 1.039), as D does (+4.1% at 10K, +4.0% at 30K),
-  with the excess falling as the temperature rises (+2.2% at 100K, +0.2%
-  at 270K). Barron et al. give 0.5% for the change of the Debye temperature
+  elastic constants of Sangster et al., 933.8K), against 946(4)K from the
+  Cp of Barron et al. and 949K from the elastic constants at 0K. The
+  ultrasonic constants of Yoneda 1990 give 938.4K at room temperature. So
+  a VDOS of room temperature phonons must give Cv 2.6% ((946/938)^3) to
+  3.9% ((946/934)^3) above the measured Cp below 30K. D gives +4.1% at 10K
+  and +4.0% at 30K, at the upper end, with the excess falling as the
+  temperature rises (+2.2% at 100K, +0.2% at 270K). Barron et al. give 0.5% for the change of the Debye temperature
   by thermal expansion alone up to 270K, so most of the stiffening on
   cooling is explicit anharmonicity. Cp-Cv is 0.9% at 270K (Barron et al.,
   Table 2), about 1% at 298K, where D gives -1.0% against NIST-JANAF.
@@ -399,7 +426,8 @@ file), with the Materials Project and phonondb files as extra data files:
   temperatures (Hazen left out, reason in the comment).
 - vdos: no measured phonon spectrum of MgO was found.
 - dispersion: LO frequencies of Sangster et al. (Table 1) and the sound
-  velocities of the measured elastic constants (Table 4), against the
+  velocities of the measured elastic constants (Table 4 of Sangster et
+  al., and Yoneda 1990), against the
   branches of shell model D, the Materials Project and phonondb. Missing:
   the measured acoustic and transverse optical branches (Peckham 1967, not
   held, see Sources), said so in the comment.
@@ -465,5 +493,7 @@ is adopted, `produce.py` writes it to `results/`, and `changelog` and
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, J. Phys. Soc. Jpn. 92 (2023) 012001,
   https://doi.org/10.7566/JPSJ.92.012001
+- A. Yoneda, J. Phys. Earth 38 (1990) 19,
+  https://doi.org/10.4294/jpe1952.38.19
 - A. Jain et al., APL Materials 1 (2013) 011002,
   https://doi.org/10.1063/1.4812323

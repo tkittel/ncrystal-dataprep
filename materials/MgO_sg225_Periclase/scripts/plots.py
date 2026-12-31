@@ -111,11 +111,17 @@ def measured_msd():
                u( t['text p. 11'] ) ),
              ( 'Sasaki et al. 1979, X-ray', 296.65, b( s, 'B' ) ) )
 
-def elastic_velocities():
-    # Sound velocities (km/s) of the measured elastic constants, with the
-    # density of the data file: [(direction, polarisation, v)].
+def elastic_velocities( c = None ):
+    # Sound velocities (km/s) of measured elastic constants (by default those
+    # of Table 4 of Sangster et al.), with the density of the data file:
+    # [(direction, polarisation, v)].
     return produce.elastic_velocities(
-        1e3 * NC.createInfo( str( out( fn ) ) ).density )
+        1e3 * NC.createInfo( str( out( fn ) ) ).density, c )
+
+def produce_c():
+    # C11, C12, C44 (Pa) of Table 4 of Sangster et al.
+    r = rows( 'sangster1970_table4.csv' )[0]
+    return tuple( 100e9 * float( r[k] ) for k in ( 'C11', 'C12', 'C44' ) )
 
 def sound_all():
     # {key: [(direction, polarisation, v)]} of the calculations.
@@ -472,6 +478,7 @@ def plot_dispersion():
                              gridspec_kw = { 'width_ratios' : [ 2, 2, 1 ] } )
     lo = lo_points()
     ev = elastic_velocities()
+    ey = elastic_velocities( produce.yoneda_c() )
     a = produce.cell['a']
     for ax, ( dn, ( sd, h, sdir ) ) in zip( axs, directions.items(),
                                             strict = True ):
@@ -489,12 +496,18 @@ def plot_dispersion():
                          'LO, Sangster et al. 1970 (neutrons)' )
                      if dn == 'Gamma-X' else None )
         qn = 2 * np.pi / a * np.linalg.norm( h ) # 1/Aa at xi=1
-        for d, pol, v in ev:
+        for ( d, pol, v ), ( _, _, vy ) in zip( ev, ey, strict = True ):
             if d == sdir:
                 x = np.array( [ 0, 0.15 ] )
                 ax.plot( x, v * 10 * qn * x / ( 2 * np.pi ), 'k:', lw = 1.5,
                          zorder = 5, label = compare.measured(
-                             'sound velocities, measured elastic constants' )
+                             'sound velocities, elastic constants of'
+                             ' Sangster et al. 1970' )
+                         if dn == 'Gamma-X' and pol == '[100]' else None )
+                ax.plot( x, vy * 10 * qn * x / ( 2 * np.pi ), 'k--', lw = 1,
+                         zorder = 5, label = compare.measured(
+                             'sound velocities, elastic constants of'
+                             ' Yoneda 1990 (ultrasonic)' )
                          if dn == 'Gamma-X' and pol == '[100]' else None )
         ax.set_title( f'{dn} {sd}', fontsize = 9 )
         ax.set_xlim( 0, h and max( calc['shellD'][dn]['xi'] ) )
@@ -522,7 +535,19 @@ def plot_dispersion():
             if k in ( 'shellD', 'mp', 'phonondb' ) ) )
     for k, x in sv.items():
         dv = [ x[i][2] / v - 1 for i, ( _, _, v ) in enumerate( ev ) ]
-        print( f'sound {k}: max deviation {max( dv, key = abs ):+.1%}' )
+        dy = [ x[i][2] / v - 1 for i, ( _, _, v ) in enumerate( ey ) ]
+        print( f'sound {k}: max deviation {max( dv, key = abs ):+.1%},'
+               f' against Yoneda 1990 {max( dy, key = abs ):+.1%} (' +
+               ' '.join( f'{v:+.1%}' for v in dy ) + ')' )
+    for ( d, p, v ), ( _, _, vy ) in zip( ev, ey, strict = True ):
+        print( f'sound {d} {p}: Yoneda 1990 {vy:.3f} km/s, Sangster et al.'
+               f' {v / vy - 1:+.1%}' )
+    for lbl, c in ( ( 'Sangster et al. 1970',
+                      tuple( 1e-9 * x for x in produce_c() ) ),
+                    ( 'Yoneda 1990', produce.yoneda_c() ) ):
+        print( f'Debye temperature of the elastic constants of {lbl} ('
+               + ', '.join( f'{x:.2f}' for x in c ) + ' GPa):'
+               f' {produce.elastic_debye( c ):.1f} K' )
 
 def summary():
     review.summary( [ ( 'NCrystal 4.4.6 file', inp( fn ) ), *dyn() ],
@@ -544,6 +569,9 @@ def ref( authors, title, publication, year, doi ):
 SANGSTER = ref( [ 'M.J.L.Sangster', 'G.Peckham', 'D.H.Saunderson' ],
                 'Lattice dynamics of magnesium oxide', 'Journal of Physics C'
                 ' 3 (1970) 1026-1036', 1970, '10.1088/0022-3719/3/5/017' )
+YONEDA = ref( [ 'A.Yoneda' ], 'Pressure derivatives of elastic constants of'
+              ' single crystal MgO and MgAl2O4', 'Journal of Physics of the'
+              ' Earth 38 (1990) 19-55', 1990, '10.4294/jpe1952.38.19' )
 JANAF = ref( [ 'M.W.Chase' ], 'NIST-JANAF Thermochemical Tables, Fourth'
              ' Edition, table Mg-008 (magnesium oxide)', 'Journal of'
              ' Physical and Chemical Reference Data, Monograph 9 (1998)',
@@ -701,6 +729,23 @@ def export_dispersion():
             'velocity_m_per_s' : round( 1e3 * v ),
             'method' : 'elastic constants' } for d, p, v in
                             elastic_velocities() ] )
+    c = produce.yoneda_c()
+    compare.export_literature(
+        'yoneda1990_mgo_sound', YONEDA,
+        'Sound velocities of MgO at room temperature (taken as 293 K) from'
+        ' the adiabatic elastic constants measured by ultrasonic pulse echo'
+        ' on a single crystal (Table 4 of the publication, C11 = {}, C12 = {},'
+        ' C44 = {} GPa, within 1 GPa of four earlier ultrasonic studies listed'
+        ' there), as v = sqrt(C/rho) with the density 3.585 g/cm^3 of a ='
+        ' 4.211 Aa (the sample: 3.584), along [100], [110] and [111], one'
+        ' series per wave, with the polarisation of the transverse waves (TA)'
+        ' in its label.'.format( *c ),
+        'sound_velocity', [ {
+            'temperature_K' : 293.0, 'direction' : sdir[d],
+            'branch' : 'LA' if p == d else f'TA {p}',
+            'velocity_m_per_s' : round( 1e3 * v ),
+            'method' : 'elastic constants' } for d, p, v in
+                            elastic_velocities( c ) ] )
     along = ( ', along (xi,0,0) (Gamma-X), (xi,xi,0) (Gamma-K-X) and'
               ' (xi,xi,xi) (Gamma-L) in units of 2 pi/a of the cubic cell,'
               ' xi in steps of 0.01, one series per branch, followed through'
@@ -827,9 +872,10 @@ def numbers():
                   for el in elements }
     ev = elastic_velocities()
     sv = sound_all()
-    def svdev( k ):
+    ey = elastic_velocities( produce.yoneda_c() )
+    def svdev( k, e = ev ):
         return max( ( x[2] / v - 1 for x, ( _, _, v ) in zip(
-            sv[k], ev, strict = True ) ), key = abs )
+            sv[k], e, strict = True ) ), key = abs )
     lo = { k : lo_deviation( b ) for k, b in calc_bands().items() }
     e, xs, _ = compare.exfor( '13761005' )
     e, xs = np.asarray( e ), np.asarray( xs ) / 2
@@ -854,6 +900,8 @@ def numbers():
              's' : { k : ( sr( k, 100 ), sr( k, 298.15 ) ) for k in f },
              'msd' : msd, 'meas' : mean_meas, 'sound' : {
                  k : svdev( k ) for k in ( 'shellD', 'mp', 'phonondb' ) },
+             'sound_y' : { k : svdev( k, ey )
+                           for k in ( 'shellD', 'mp', 'phonondb' ) },
              'c44' : { k : sv[k][1][2] / ev[1][2] - 1
                        for k in ( 'mp', 'phonondb' ) },
              'lo' : { k : np.abs( v ).max() for k, v in lo.items() },
@@ -1130,10 +1178,16 @@ branches measured by Peckham (1967) are not shown: they are not tabulated by \
 Sangster et al., who plot only some of them, and the paper of Peckham was not \
 available. xi is along (xi,0,0), (xi,xi,0) and \
 (xi,xi,xi) in units of 2 pi/a. Lines from the zone centre: sound velocities \
-of the measured elastic constants. Shell model D gives them within \
-{100 * abs( n['sound']['shellD'] ):.1f}%, the Materials Project within \
+of the elastic constants of Table 4 of Sangster et al., to which shell model \
+D is fitted, and of the ultrasonic measurement of Yoneda (1990), whose C11 \
+and C12 are 3% and 8% higher (with four earlier ultrasonic studies within 1 \
+GPa). Against Sangster et al. shell model D gives the sound velocities \
+within {100 * abs( n['sound']['shellD'] ):.1f}%, the Materials Project within \
 {100 * abs( n['sound']['mp'] ):.1f}% and phonondb within \
-{100 * abs( n['sound']['phonondb'] ):.1f}%. Shell model D gives the measured \
+{100 * abs( n['sound']['phonondb'] ):.1f}%, against Yoneda within \
+{100 * abs( n['sound_y']['shellD'] ):.1f}%, \
+{100 * abs( n['sound_y']['mp'] ):.1f}% and \
+{100 * abs( n['sound_y']['phonondb'] ):.1f}%. Shell model D gives the measured \
 LO frequencies within {n['lo']['shellD']:.1f} THz, phonondb within \
 {n['lo']['phonondb']:.1f} THz and the Materials Project within \
 {n['lo']['mp']:.1f} THz."
@@ -1143,6 +1197,9 @@ literature = "sangster1970_mgo_lo"
 
 [[plot.data]]
 literature = "sangster1970_mgo_sound"
+
+[[plot.data]]
+literature = "yoneda1990_mgo_sound"
 
 [[plot.data]]
 literature = "sangster1970_mgo_model_d"

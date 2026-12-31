@@ -28,8 +28,9 @@
 # phonondb and of the Materials Project, the heat capacity from the
 # NIST-JANAF tables, and the values transcribed from tables of Klemme and
 # Ahrens 2007 and King 1955 (measured heat capacity and entropy) and of
-# Ishii et al. 1982 (zone centre phonon frequencies). EXFOR has no
-# measurements of MgAl2O4 (see README.md).
+# Ishii et al. 1982 (zone centre phonon frequencies), Yoneda 1990 (elastic
+# constants, expansion) and Yamanaka 1983 (displacements from 20 to 1660C).
+# EXFOR has no measurements of MgAl2O4 (see README.md).
 
 from ncdataprep import fetch
 
@@ -60,6 +61,10 @@ KING_SAMPLE = """\
 # of Mg-Al inversion is not stated (Klemme and Ahrens 2007, p. 70, estimate
 # 0.35 from the synthesis).
 """
+
+YONEDA = ( '10.4294/jpe1952.38.19', 'A. Yoneda, J. Phys. Earth 38 (1990) 19' )
+YAMANAKA = ( '10.2465/gkk1952.16.221', 'T. Yamanaka, J. Mineral. Soc. Japan'
+             ' 16 (1983) 221' )
 
 ISHII = ( '10.1007/BF00309015', 'M. Ishii, J. Hiraishi and T. Yamanaka,'
           ' Phys. Chem. Miner. 8 (1982) 64' )
@@ -628,7 +633,136 @@ part,S_cal_per_K_mol,err_cal_per_K_mol
 0-51K extrapolated,0.32,
 51-298.16K measured,18.94,
 S298.16,19.26,0.10
-""" ) }
+""" ),
+    'yoneda1990_table10.csv' : ( *YONEDA, """\
+# Yoneda, J. Phys. Earth 38 (1990) 19, Table 10 (p. 38): adiabatic elastic
+# constants of MgAl2O4 at 1 bar (C0, GPa), first (C') and second (C'', 1/GPa)
+# pressure derivatives and the parameters xi_c and eta_c, with those of Chang
+# and Barsch (1973) as quoted. Ks = (C11 + 2 C12)/3, Cs = (C11 - C12)/2.
+# Uncertainties printed with +- in the _sd columns. The Chang and Barsch C'
+# of Ks, printed 5.15, does not follow from their C' of C11 and C12 (4.89).
+# unsure: 0 read without doubt.
+# Sample (p. 22): single crystal of MgAl2O4 (Union Carbide), stoichiometric
+# by electron microprobe, a = 808.36 pm and density 3578 kg/m3 from powder
+# X-ray diffraction. Ultrasonic pulse echo travel times to 6.16 GPa at room
+# temperature (temperature not stated).
+source,fit_set,quantity,Ks,Ks_sd,Cs,Cs_sd,C44,C44_sd,C11,C11_sd,C12,C12_sd,KT,KT_sd,unsure
+Present work,,C0 (GPa),197.9,0.2,63.8,0.1,154.8,0.2,282.9,,155.4,,196.4,,0
+Present work,,C',5.66,0.21,-0.049,0.03,1.44,0.10,5.59,,5.69,,5.68,,0
+Present work,,C'',-0.65,0.10,-0.0071,0.01,-0.19,0.04,-0.65,,-0.64,,-0.64,,0
+Present work,,xi_c,1.62,0.21,-4.15,0.10,-2.17,0.13,-0.12,,3.19,,1.68,,0
+Present work,,eta_c,-117,19,11.8,6.1,-33.7,10.5,-78.6,,-152.8,,-117,,0
+Chang and Barsch,,C0,197.4,,63.8,,154.7,,282.5,,154.9,,195.7,,0
+Chang and Barsch,,C',5.15,,0.1952,,0.89,,5.15,,4.76,,,,0
+Chang and Barsch,,C'',-0.48,,-0.029,,-0.029,,-0.52,,-0.46,,,,0
+""" ),
+    'yoneda1990_table2.csv' : ( *YONEDA, """\
+# Yoneda, J. Phys. Earth 38 (1990) 19, Table 2 (p. 29): physical constants
+# of MgO and MgAl2O4 used in the analysis, with their sources (footnotes: a
+# this work, b Sumino et al. 1983, c Chang and Barsch 1973, d Suzuki 1975, e
+# Suzuki et al. 1979, f Watanabe 1982, g Bonnickson 1955). beta is the volume
+# expansion coefficient, KT the isothermal bulk modulus. Units as printed.
+# unsure: 0 read without doubt.
+# Sample (p. 22): single crystal of MgAl2O4 (Union Carbide), stoichiometric
+# by electron microprobe, a = 808.36 pm and density 3578 kg/m3 from powder
+# X-ray diffraction. Ultrasonic pulse echo travel times to 6.16 GPa at room
+# temperature (temperature not stated).
+quantity,MgO,MgO_footnote,MgAl2O4,MgAl2O4_footnote,unsure
+rho (kg/m^3),3584.0,a,3578.0,a,0
+Ks (GPa),162.7,a,197.9,a,0
+dKs/dP,4.13,a,5.66,a,0
+dKs/dT (GPa K^-1),-0.015,b,-0.015,c,0
+beta (K^-1),3.1e-5,d,1.9e-5,e,0
+dbeta/dT (K^-2),6.7e-8,d,3.8e-8,e,0
+Cp (J K^-1 kg^-1),923,f,815,g,0
+gamma,1.52,,1.29,,0
+kappa,0.986,,0.993,,0
+KT (GPa),160.4,,196.5,,0
+dkappa/dT (K^-1),-7.6e-5,,-3.9e-5,,0
+dKT/dT (GPa K^-1),-0.027,,-0.023,,0
+dbeta/dP (GPa K^-1),-1.1e-6,,-0.59e-6,,0
+dCp/dP (J K^-1 kg^-1 GPa^-1),5.7e-9,,3.2e-9,,0
+dkappa/dP (GPa^-1),7.9e-4,,3.1e-4,,0
+""" ),
+    'yoneda1990_density.csv' : ( *YONEDA, """\
+# Yoneda, J. Phys. Earth 38 (1990) 19, text of p. 22: cell constant and
+# density of the samples, from powder X-ray diffraction.
+# unsure: 0 read without doubt.
+substance,cell constant (pm),density (kg/m^3),method,unsure
+MgO,421.17,3584,powder X-ray diffraction,0
+MgAl2O4,808.36,3578,powder X-ray diffraction,0
+""" ),
+    'yamanaka1983_table1.csv' : ( *YAMANAKA, """\
+# Yamanaka, J. Mineral. Soc. Japan 16 (1983) 221, Table 1 (p. 228):
+# refinements of MgAl2O4 without (uncorr) and with (TDS) correction for
+# thermal diffuse scattering: cell (Aa), reflexions used, 2theta limit,
+# R factors, O x (row Oxygen(xxx)), extinction (x 1e6), harmonic beta (x 1e5,
+# so that U11 = beta11 a^2 / (2 pi^2)) and B (Aa^2). a, No. and 2theta are
+# printed once per temperature. Uncertainties in the _sd columns. B(B) at
+# 1660 C with TDS correction is printed 2.13, while 4 a^2 beta11 gives 2.24
+# and every other B of the table follows from its beta within 0.02. The
+# extinction at 1390 C is printed with a broken first digit, read 0.224.
+# unsure: 1 in those rows.
+# Sample (p. 227): single crystal of MgAl2O4 grown by the flame fusion
+# method (Yamanaka et al. 1981), single crystal X-ray diffraction at 20, 1230,
+# 1390 and 1660 C. A: tetrahedral site 8a (Mg), B: octahedral site 16d (Al),
+# Oxy: O on 32e (x,x,x), origin choice 1. The degree of Mg-Al inversion at
+# each temperature is not given.
+quantity,20C_uncorr,20C_uncorr_sd,20C_TDS,20C_TDS_sd,1230C_uncorr,1230C_uncorr_sd,1230C_TDS,1230C_TDS_sd,1390C_uncorr,1390C_uncorr_sd,1390C_TDS,1390C_TDS_sd,1660C_uncorr,1660C_uncorr_sd,1660C_TDS,1660C_TDS_sd,unsure
+a (A),8.0806,0.0005,,,8.1740,0.0013,,,8.1860,0.0010,,,8.2065,0.0012,,,0
+No. (used),145,,,,91,,,,130,,,,89,,,,0
+2theta (deg),100,,,,80,,,,100,,,,80,,,,0
+R (%),1.97,,1.85,,4.13,,2.70,,4.32,,3.57,,4.31,,3.16,,0
+Rwt (%),1.91,,1.46,,4.67,,2.67,,4.11,,2.89,,4.14,,2.66,,0
+Oxygen(xxx),0.3873,0.0001,0.3873,0.0001,0.3862,0.0002,0.3863,0.0002,0.3860,0.0001,0.3859,0.0001,0.3857,0.0002,0.3855,0.0001,0
+Extinction(x10^6),0.223,0.003,---,,0.311,0.028,---,,0.224,0.011,---,,0.448,0.031,---,,1
+beta11(A) x10^5,230,4,237,3,618,14,647,6,680,7,702,6,786,10,798,6,0
+beta11(B) x10^5,248,3,252,2,628,10,651,4,693,5,712,4,810,6,833,4,0
+beta12(B) x10^5,-7,7,-7,7,-51,18,-50,11,-61,14,-58,10,-72,18,-67,13,0
+beta11(Oxy) x10^5,333,4,338,3,779,14,798,7,863,9,879,7,974,12,995,7,0
+beta12(Oxy) x10^5,-5,4,-13,3,-32,12,-40,7,-25,9,-40,7,-27,12,-39,9,0
+B(A),0.56,,0.60,,1.65,,1.73,,1.82,,1.88,,2.11,,2.14,,0
+B(B),0.61,,0.66,,1.68,,1.74,,1.86,,1.91,,2.18,,2.13,,1
+B(Oxy),0.85,,0.88,,2.08,,2.14,,2.31,,2.34,,2.62,,2.67,,0
+""" ),
+    'yamanaka1983_table2.csv' : ( *YAMANAKA, """\
+# Yamanaka, J. Mineral. Soc. Japan 16 (1983) 221, Table 2 (p. 228):
+# refinements of MgAl2O4 with third (gamma, x 1e6) and fourth (delta, x 1e7)
+# order terms of the temperature factor, TDS corrected, with the harmonic
+# beta (x 1e5), and O x (row Oxygen(xxx)). Uncertainties in the _sd columns
+# (none printed for beta12(Oxy) at 20 C). gamma123(A) at 1230 C, printed
+# 222(9), is out of trend with -12, 31 and 49 at the other temperatures.
+# unsure: 1 in that row.
+# Sample (p. 227): single crystal of MgAl2O4 grown by the flame fusion
+# method (Yamanaka et al. 1981), single crystal X-ray diffraction at 20, 1230,
+# 1390 and 1660 C. A: tetrahedral site 8a (Mg), B: octahedral site 16d (Al),
+# Oxy: O on 32e (x,x,x), origin choice 1. The degree of Mg-Al inversion at
+# each temperature is not given.
+quantity,20C,20C_sd,1230C,1230C_sd,1390C,1390C_sd,1660C,1660C_sd,unsure
+R (%),1.41,,2.73,,3.17,,2.50,,0
+Rwt (%),1.32,,2.43,,2.88,,2.39,,0
+Oxygen(xxx),0.3871,0.0001,0.3860,0.0001,0.3857,0.0001,0.3850,0.0001,0
+beta11(A) x10^5,234,9,607,26,694,18,790,21,0
+gamma123(A) x10^6,-12,4,222,9,31,8,49,14,1
+delta1111(A) x10^7,0,5,-43,18,-20,15,-41,18,0
+delta1122(A) x10^7,-1,2,10,7,10,5,18,7,0
+beta11(B) x10^5,284,7,619,21,725,14,818,17,0
+beta12(B) x10^5,-10,5,-66,10,-66,8,-82,9,0
+delta1111(B) x10^7,-20,3,-30,13,-14,10,-14,11,0
+delta1112(B) x10^7,-2,2,-5,4,-3,3,-3,4,0
+delta1122(B) x10^7,7,2,13,5,14,3,13,4,0
+delta1123(B) x10^7,1,1,-5,3,1,2,-6,5,0
+beta11(Oxy) x10^5,390,5,767,30,926,20,990,21,0
+beta12(Oxy) x10^5,-7,,-43,18,-37,16,-41,17,0
+gamma111(Oxy) x10^6,12,6,48,13,48,8,125,17,0
+gamma112(Oxy) x10^6,3,3,-6,10,-22,16,-19,8,0
+gamma123(Oxy) x10^6,9,5,25,12,14,6,4,20,0
+delta1111(Oxy) x10^7,32,5,-33,22,-16,17,-5,19,0
+delta1112(Oxy) x10^7,1,2,-5,7,2,6,-5,7,0
+delta1122(Oxy) x10^7,9,2,14,8,15,6,10,9,0
+delta1123(Oxy) x10^7,-1,2,-4,5,-10,5,-7,9,0
+""" ),
+}
 
 def tables( p ):
     for fn, ( doi, origin, text ) in TABLES.items():

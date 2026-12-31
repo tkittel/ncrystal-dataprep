@@ -54,6 +54,32 @@ z,TA001_75K,TA001_300K,TO001_75K,TO001_300K,LA001_75K,LA001_300K,LO001_75K,LO001
 0.9,0.706,0.69,1.92,1.91,1.11,1.10,2.03,1.99,0.54,1.73
 1.0,0.730,0.70,1.91,1.89,1.13,1.13,2.04,2.02,0.50,1.68
 ''' ),
+    'yarnell1964_table2.csv' : ( '10.1147/rd.83.0234', (
+        'J. L. Yarnell, J. L. Warren, R. G. Wenzel and S. H. Koenig, IBM '
+        'J. Res. Dev. 8 (1964) 234' ), '''\
+# Yarnell, Warren, Wenzel and Koenig, IBM J. Res. Dev. 8 (1964) 234,
+# Table 2 (p. 239): interplanar force constants (1e3 dyn/cm, i.e. N/m) for
+# waves along the trigonal axis, transverse T(001) and longitudinal L(001),
+# fitted to Table 1 at 75 and 300 K. Each case has three acceptable sets
+# (set 1 to 3, in the printed order, each row used together). K_2, K_4 and
+# the standard deviation SD_K from the scatter of the points are printed
+# once per case (the authors put the real uncertainty two or three times
+# higher). Mass per atom used: 3.470e-22 g (p. 238). unsure: 0 read without
+# doubt.
+mode,T_K,set,K_L1,K_R1,K_2,K_L3,K_R3,K_4,SD_K,unsure
+T(001),75,1,41.28,-23.09,9.68,12.95,2.89,1.48,0.14,0
+T(001),75,2,46.84,3.87,,-14.01,-2.67,,,0
+T(001),75,3,47.97,-0.28,,-9.86,-3.80,,,0
+T(001),300,1,40.56,-22.60,9.35,12.60,2.52,1.72,0.22,0
+T(001),300,2,45.10,5.79,,-15.78,-2.01,,,0
+T(001),300,3,47.34,-2.51,,-7.49,-4.25,,,0
+L(001),75,1,55.51,17.11,7.99,-11.20,0.33,1.09,0.24,0
+L(001),75,2,56.08,-10.04,,15.95,-0.23,,,0
+L(001),75,3,58.88,4.69,,1.22,-3.04,,,0
+L(001),300,1,53.08,17.61,7.80,-11.65,1.10,0.97,0.40,0
+L(001),300,2,55.17,-7.07,,13.03,-0.99,,,0
+L(001),300,3,56.86,1.16,,4.81,-2.68,,,0
+''' ),
     'smith1967_table1.csv' : ( '10.2172/4497956', (
         'H. G. Smith, Los Alamos Scientific Laboratory report LA-3773 '
         '(1967)' ), '''\

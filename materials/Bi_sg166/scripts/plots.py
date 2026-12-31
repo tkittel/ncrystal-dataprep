@@ -403,6 +403,72 @@ DIR_TITLES = { 'Gamma-T' : 'Gamma-T (trigonal)',
                'Gamma-K-X' : 'Gamma-K-X (binary)',
                'Gamma-X' : 'Gamma-X (mirror plane)' }
 
+def yarnell_planes():
+    # The interplanar force constants of Yarnell et al. (Table 2, three sets
+    # per case) against their frequencies (Table 1), with the dispersion of
+    # their Fig. 4: M w^2 = 2 K_2 (1 - cos pi z) + 2 K_4 (1 - cos 2pi z) + P
+    # +- |K_L1 + K_R1 e^(-i pi z) + K_L3 e^(i pi z) + K_R3 e^(-2i pi z)|,
+    # P the sum of K_L1, K_R1, K_L3 and K_R3, M = 3.470e-22 g. Printed: the
+    # largest difference to the measured branches and the spread of the
+    # three sets.
+    t1, t2 = rows( 'yarnell1964_table1.csv' ), rows( 'yarnell1964_table2.csv' )
+    z = np.array( [ float( r['z'] ) for r in t1 ] )
+    M = 3.470e-25
+    for mode in ( 'T(001)', 'L(001)' ):
+        for t in ( '75', '300' ):
+            sets = [ r for r in t2 if r['mode'] == mode and r['T_K'] == t ]
+            k2, k4 = float( sets[0]['K_2'] ), float( sets[0]['K_4'] )
+            res = []
+            for r in sets:
+                kl1, kr1, kl3, kr3 = ( float( r[k] ) for k in (
+                    'K_L1', 'K_R1', 'K_L3', 'K_R3' ) )
+                th = np.pi * z
+                d = ( 2 * k2 * ( 1 - np.cos( th ) ) + 2 * k4 * ( 1 - np.cos(
+                    2 * th ) ) + kl1 + kr1 + kl3 + kr3 )
+                o = abs( kl1 + kr1 * np.exp( -1j * th ) + kl3 * np.exp(
+                    1j * th ) + kr3 * np.exp( -2j * th ) )
+                res.append( [ np.sqrt( ( d + sg * o ) / M ) / 1e13
+                              for sg in ( -1, 1 ) ] )
+            res = np.array( res )
+            for i, b in enumerate( ( 'A', 'O' ) ):
+                col = f'{mode[0]}{b}001_{t}K'
+                m = np.array( [ float( r[col] ) if r[col] else np.nan
+                                for r in t1 ] )
+                dev = np.nanmax( np.abs( res[:, i] / m - 1 ), axis = 1 )
+                r = res[:, i, 1:]   # z > 0 (the acoustic branch is 0 at z=0)
+                spread = np.max( r.max( 0 ) / r.min( 0 ) - 1 )
+                print( f'Yarnell et al., {mode[0]}{b}(001) at {t} K: the three'
+                       ' sets of Table 2 are within ' + ', '.join(
+                           f'{100 * x:.1f}%' for x in dev ) + ' of Table 1,'
+                       f' and within {100 * spread:.2f}% of each other' )
+
+def measured_top( cs ):
+    # Weight of each VDOS above the highest measured phonon frequency.
+    mb = measured_branches()
+    top = max( m[5] for m in mb ) * OMEGA
+    for d in ( 'Gamma-T', 'Gamma-K-X' ):
+        hi = max( m[5] for m in mb if m[0] == d ) * OMEGA
+        print( f'Highest measured phonon along {d}: {hi:.2f} meV' )
+    m = NC.atomDB( 'Bi' ).averageMassAMU()
+    def msd( E, g, t ):
+        k = E > 0
+        return HB2M / m * np.trapezoid( g[k] / E[k] / np.tanh(
+            E[k] / ( 2 * compare.KB * t ) ), E[k] )
+    for lbl, ( E, g ), *_ in cs:
+        k = 1e-3 * top < E
+        w = np.trapezoid( g[k], E[k] )
+        print( f'{lbl}: top {1e3 * E[g > 0].max():.2f} meV, weight above'
+               f' {top:.2f} meV {100 * w:.1f}%' )
+        if w > 0:
+            # Without that part, the rest scaled to unit area.
+            gt = np.where( k, 0, g ) / ( 1 - w )
+            dm = [ msd( E, gt, t ) / msd( E, g, t ) - 1 for t in ( 100, 298 ) ]
+            dc = [ compare.cv( E, gt, t ) / compare.cv( E, g, t ) - 1
+                   for t in ( 20, 60 ) ]
+            print( f'  without it: msd {100 * dm[0]:+.1f}% at 100 K,'
+                   f' {100 * dm[1]:+.1f}% at 298 K, Cv {100 * dc[0]:+.1f}% at'
+                   f' 20 K, {100 * dc[1]:+.1f}% at 60 K' )
+
 def plot_dispersion( plt ):
     z = np.linspace( 0, 1, 51 )
     fig, axs = plt.subplots( 1, 3, figsize = ( 8.0, 4.0 ), sharey = True,
@@ -931,6 +997,8 @@ def main():
     entropy( cs )
     plot_msd( plt, cs )
     plot_dispersion( plt )
+    yarnell_planes()
+    measured_top( cs )
     below_cutoff()
     single_crystals()
     epithermal()

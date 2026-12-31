@@ -77,7 +77,10 @@ Inputs are listed in `input/provenance.json` (fetched by `scripts/fetch.py`).
   (2019) 5717, https://doi.org/10.1039/C9CC02820J (uij in the CIF files).
 - Phonons: Yarnell, Warren, Wenzel and Koenig, IBM J. Res. Dev. 8 (1964)
   234, https://doi.org/10.1147/rd.83.0234, Table 1 (trigonal axis, 75 and
-  300 K). Smith, Lattice dynamics of bismuth, Los Alamos report LA-3773
+  300 K) and Table 2 (interplanar force constants fitted to it). Their
+  abstract gives 1.89, 1.12 and 2.03 (1e13 rad/s, at 75 K) for the zone
+  centre LO, zone boundary LA and LO modes, where Table 1 has 1.90, 1.13
+  and 2.04 (Table 1 used). Smith, Lattice dynamics of bismuth, Los Alamos report LA-3773
   (1967), https://doi.org/10.2172/4497956 (free at OSTI), Tables 1, 8, 9
   (binary axis and Gamma-X at 75 K), 12 and 13 (force constant models).
   Mao et al., Phys. Rev. Mater. 9 (2025) 125403, https://doi.org/10.1103/6487-2cfr
@@ -178,6 +181,21 @@ part below the Bragg cut-off against Hughes and Palevsky 1953 at 300 K):
   (msd 29 to 34% too large), so they are not candidates, only the most
   direct test of what a force constant model fitted to part of the
   measured phonons gives.
+- Interplanar force constants of Yarnell et al. (Table 2, three sets for
+  each branch pair and temperature): with the dispersion of their Fig. 4,
+  every set gives the frequencies of Table 1 within 0.7 to 1.7%, and the
+  three sets of a case agree within 0.03% (optic) and 0.74% (acoustic),
+  "identical fits" as stated. The table is consistent. These constants
+  describe the trigonal direction only, so they give no VDOS.
+- Top of the curves: the highest measured phonon is at 13.56 meV (LO
+  along Gamma-T at z=0.7, 75 K, and 12.51 meV along the binary axis
+  and Gamma-X). The curve of Keinert et al., and so the proposed one, runs to
+  17.4 meV with 4.0% of the modes above 13.56 meV. The measured directions
+  need not hold the highest modes, and the compiled curve is broadened.
+  Without that part (the rest scaled to unit area) the msd would rise by
+  3.5% (100 K) and 3.6% (298 K), to +4.3% and +1.9% against Wei et al.,
+  and Cv by 3.9% at 20 K and 1.0% at 60 K, within the margins of the
+  comparison: the proposal stands.
 - Heat capacity from 60 to 298 K: the proposed curve is within -4.0 to
   +1.8% of Anderson 1930 (his values scatter by about 2%). Cp - Cv is
   about 1% at 298 K (alpha_V about 40e-6/K, bulk modulus 31 GPa).

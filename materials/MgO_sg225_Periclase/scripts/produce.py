@@ -98,16 +98,20 @@ a shell that can also change its radius) at a=4.211Aa. Its parameters
 follow from the measured elastic and dielectric constants and infrared
 dispersion frequency, except two, fitted to the phonons measured by
 inelastic neutron scattering at room temperature. It gives the sound
-velocities of the measured elastic constants within {sound:.1%}, and the
-longitudinal optical frequencies measured by neutrons within {lo:.1f}THz.
+velocities of the elastic constants it was fitted to within {sound:.1%},
+those of the elastic constants measured by ultrasound [YON] within
+{sound_y:.1%},
+and the longitudinal optical frequencies measured by neutrons within
+{lo:.1f}THz.
 Below {emin:g}meV the curves follow the E^2 law of sound waves. Their
 harmonic heat capacity differs from the measured one [BBM] by {c20:+.1%} at
 20K, {c50:+.1%} at 50K and {c100:+.1%} at 100K, and from that of NIST-JANAF
 [JANAF] by {c298:+.1%} at 298.15K (where Cp exceeds Cv by about 1%), and
 their entropy at 298.15K by {s298:+.1%}. The curves describe the phonons at
 room temperature: below 30K their heat capacity is 4% high, as their Debye
-temperature ({theta:.0f}K, that of the elastic constants at room
-temperature) is below the 946K measured at 0K [BBM]. Their mean squared
+temperature ({theta:.0f}K) is below the 946K measured at 0K [BBM] (the
+ultrasonic elastic constants at room temperature [YON] give
+{theta_y:.0f}K). Their mean squared
 displacements at 293K are {mmg} (Mg) and {mo}Aa^2 (O).
 
 WRAP MEASURED
@@ -163,6 +167,10 @@ https://www.materialsproject.org/materials/mp-1265""",
 Sangster, M. J. L., Peckham, G. and Saunderson, D. H., "Lattice
 dynamics of magnesium oxide", J. Phys. C: Solid State Phys. 3 (1970)
 1026, https://doi.org/10.1088/0022-3719/3/5/017""",
+    'YON' : """\
+Yoneda, A., "Pressure derivatives of elastic constants of single crystal
+MgO and MgAl2O4", J. Phys. Earth 38 (1990) 19,
+https://doi.org/10.4294/jpe1952.38.19""",
     'BBM' : """\
 Barron, T. H. K., Berg, W. T. and Morrison, J. A., "On the heat capacity
 of crystalline magnesium oxide", Proc. R. Soc. A 250 (1959) 70,
@@ -259,16 +267,19 @@ def lo_deviations( model = 'D' ):
         out.append( fc - float( r['experiment_THz'] ) )
     return np.array( out )
 
-def elastic_velocities( rho = None ):
-    # Sound velocities (km/s) of the measured elastic constants of Table 4
-    # of Sangster et al. (1e12 dyn/cm2 = 100 GPa), with the density rho
-    # (kg/m3, by default from the cell and the standard atomic weights):
-    # [(direction, polarisation, v)] as in phonons.py.
-    r = next( csv.DictReader(
-        line for line in ( matutils.subdir( 'input' )
-                           / 'sangster1970_table4.csv' ).read_text()
-        .splitlines() if not line.startswith( '#' ) ) )
-    c11, c12, c44 = ( 100e9 * float( r[k] ) for k in ( 'C11', 'C12', 'C44' ) )
+def elastic_velocities( rho = None, c = None ):
+    # Sound velocities (km/s) of the elastic constants c = (C11, C12, C44) in
+    # GPa, by default those measured in Table 4 of Sangster et al. (1e12
+    # dyn/cm2 = 100 GPa), with the density rho (kg/m3, by default from the
+    # cell and the standard atomic weights): [(direction, polarisation, v)]
+    # as in phonons.py.
+    if c is None:
+        r = next( csv.DictReader(
+            line for line in ( matutils.subdir( 'input' )
+                               / 'sangster1970_table4.csv' ).read_text()
+            .splitlines() if not line.startswith( '#' ) ) )
+        c = tuple( 100 * float( r[k] ) for k in ( 'C11', 'C12', 'C44' ) )
+    c11, c12, c44 = ( 1e9 * x for x in c )
     if rho is None:
         rho = ( 4 * ( 24.305 + 15.999 ) * 1.66053906660e-27
                 / ( 1e-10 * cell['a'] )**3 )
@@ -278,13 +289,51 @@ def elastic_velocities( rho = None ):
           ( '[110]', '[001]' ) : c44,
           ( '[111]', '[111]' ) : ( c11 + 2 * c12 + 4 * c44 ) / 3,
           ( '[111]', '[1-10]' ) : ( c11 - c12 + c44 ) / 3 }
-    return [ ( d, p, np.sqrt( c / rho ) / 1e3 ) for ( d, p ), c in v.items() ]
+    return [ ( d, p, np.sqrt( x / rho ) / 1e3 ) for ( d, p ), x in v.items() ]
 
-def sound_deviation( calc, rho = None ):
+def yoneda_c():
+    # Adiabatic elastic constants C11, C12, C44 (GPa) of MgO at room
+    # temperature measured by Yoneda 1990 (Table 4).
+    r = next( x for x in csv.DictReader(
+        line for line in ( matutils.subdir( 'input' )
+                           / 'yoneda1990_table4.csv' ).read_text()
+        .splitlines() if not line.startswith( '#' ) )
+              if x['source'] == 'Present work'
+              and x['quantity'].startswith( 'C0' ) )
+    return tuple( float( r[k] ) for k in ( 'C11', 'C12', 'C44' ) )
+
+def christoffel( c, rho, d ):
+    # Sound velocities (km/s, ascending) along the unit vector d of a cubic
+    # crystal with elastic constants c = (C11, C12, C44) in GPa and density
+    # rho (kg/m3).
+    c11, c12, c44 = c
+    g = np.array( [ [ ( c11 - c44 ) * d[i]**2 + c44 if i == j
+                      else ( c12 + c44 ) * d[i] * d[j] for j in range( 3 ) ]
+                    for i in range( 3 ) ] )
+    return np.sqrt( 1e9 * np.linalg.eigvalsh( g ) / rho ) / 1e3
+
+def elastic_debye( c, n = 4000 ):
+    # Debye temperature (K) of the T^3 law of elastic constants c (GPa) at
+    # the cell (standard atomic weights): 3/v^3 is the mean over n
+    # directions (Fibonacci lattice) of the sum of v^-3 of the three waves.
+    rho = ( 4 * ( 24.305 + 15.999 ) * 1.66053906660e-27
+            / ( 1e-10 * cell['a'] )**3 )
+    i = np.arange( n ) + 0.5
+    phi, th = np.arccos( 1 - 2 * i / n ), np.pi * ( 1 + 5**0.5 ) * i
+    dirs = np.stack( [ np.cos( th ) * np.sin( phi ),
+                       np.sin( th ) * np.sin( phi ), np.cos( phi ) ], 1 )
+    s = np.mean( [ ( christoffel( c, rho, d )**-3.0 ).sum() for d in dirs ] )
+    v = 1e3 * ( s / 3 )**( -1 / 3 )
+    na = 1e30 * 8 / cell['a']**3
+    return ( 1.054571817e-34 / 1.380649e-23 * v
+             * ( 6 * np.pi**2 * na )**( 1 / 3 ) )
+
+def sound_deviation( calc, rho = None, c = None ):
     # Largest relative deviation of the sound velocities calc (as
-    # elastic_velocities) from those of the measured elastic constants.
+    # elastic_velocities) from those of measured elastic constants c (GPa,
+    # by default those of Sangster et al.).
     return max( ( x[2] / v - 1 for x, ( _, _, v ) in zip(
-        calc, elastic_velocities( rho ), strict = True ) ), key = abs )
+        calc, elastic_velocities( rho, c ), strict = True ) ), key = abs )
 
 def write( c, dyn, filename, where, **kw ):
     m = review.msd( review.with_curves( composer( '' ), c ), 293 )
@@ -300,12 +349,14 @@ def write( c, dyn, filename, where, **kw ):
 def main():
     old = review.old_curves( matutils.subdir( 'input' ) / fn )
     write( old, dyn_old, fn, 'results' )
+    sound_d = json.loads( ( matutils.subdir( 'output' ) / 'shellmodel.json' )
+                          .read_text() )['models']['D']['sound']
     write( curves( 'sangsterD', emin_shell ), dyn_shell, fn, 'output',
            emin = 1e3 * emin_shell,
            lo = np.abs( lo_deviations() ).max(),
-           sound = abs( sound_deviation( json.loads(
-               ( matutils.subdir( 'output' ) / 'shellmodel.json' )
-               .read_text() )['models']['D']['sound'] ) ) )
+           sound = abs( sound_deviation( sound_d ) ),
+           sound_y = abs( sound_deviation( sound_d, c = yoneda_c() ) ),
+           theta_y = elastic_debye( yoneda_c() ) )
     write( curves( 'mp' ), dyn_mp, fn.replace( '.ncmat', '_mp.ncmat' ),
            'output' )
     write( curves( 'phonondb' ), dyn_phonondb,

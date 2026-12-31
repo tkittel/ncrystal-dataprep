@@ -1,0 +1,35 @@
+# Yamanaka, J. Mineral. Soc. Japan 16 (1983) 221, Table 2 (p. 228):
+# refinements of MgAl2O4 with third (gamma, x 1e6) and fourth (delta, x 1e7)
+# order terms of the temperature factor, TDS corrected, with the harmonic
+# beta (x 1e5), and O x (row Oxygen(xxx)). Uncertainties in the _sd columns
+# (none printed for beta12(Oxy) at 20 C). gamma123(A) at 1230 C, printed
+# 222(9), is out of trend with -12, 31 and 49 at the other temperatures.
+# unsure: 1 in that row.
+# Sample (p. 227): single crystal of MgAl2O4 grown by the flame fusion
+# method (Yamanaka et al. 1981), single crystal X-ray diffraction at 20, 1230,
+# 1390 and 1660 C. A: tetrahedral site 8a (Mg), B: octahedral site 16d (Al),
+# Oxy: O on 32e (x,x,x), origin choice 1. The degree of Mg-Al inversion at
+# each temperature is not given.
+quantity,20C,20C_sd,1230C,1230C_sd,1390C,1390C_sd,1660C,1660C_sd,unsure
+R (%),1.41,,2.73,,3.17,,2.50,,0
+Rwt (%),1.32,,2.43,,2.88,,2.39,,0
+Oxygen(xxx),0.3871,0.0001,0.3860,0.0001,0.3857,0.0001,0.3850,0.0001,0
+beta11(A) x10^5,234,9,607,26,694,18,790,21,0
+gamma123(A) x10^6,-12,4,222,9,31,8,49,14,1
+delta1111(A) x10^7,0,5,-43,18,-20,15,-41,18,0
+delta1122(A) x10^7,-1,2,10,7,10,5,18,7,0
+beta11(B) x10^5,284,7,619,21,725,14,818,17,0
+beta12(B) x10^5,-10,5,-66,10,-66,8,-82,9,0
+delta1111(B) x10^7,-20,3,-30,13,-14,10,-14,11,0
+delta1112(B) x10^7,-2,2,-5,4,-3,3,-3,4,0
+delta1122(B) x10^7,7,2,13,5,14,3,13,4,0
+delta1123(B) x10^7,1,1,-5,3,1,2,-6,5,0
+beta11(Oxy) x10^5,390,5,767,30,926,20,990,21,0
+beta12(Oxy) x10^5,-7,,-43,18,-37,16,-41,17,0
+gamma111(Oxy) x10^6,12,6,48,13,48,8,125,17,0
+gamma112(Oxy) x10^6,3,3,-6,10,-22,16,-19,8,0
+gamma123(Oxy) x10^6,9,5,25,12,14,6,4,20,0
+delta1111(Oxy) x10^7,32,5,-33,22,-16,17,-5,19,0
+delta1112(Oxy) x10^7,1,2,-5,7,2,6,-5,7,0
+delta1122(Oxy) x10^7,9,2,14,8,15,6,10,9,0
+delta1123(Oxy) x10^7,-1,2,-4,5,-10,5,-7,9,0

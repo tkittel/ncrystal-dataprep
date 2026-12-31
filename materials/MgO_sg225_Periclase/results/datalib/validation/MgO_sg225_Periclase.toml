@@ -1,5 +1,5 @@
 summary = """
-Magnesium oxide (periclase, rock salt structure), stable up to its melting point at 3105 K. Structure: X-ray refinement of Hazen (1976) at 24C. The VDOS curves come from the breathing shell model D of Sangster et al. (1970), set by the elastic and dielectric constants with two parameters fitted to phonons measured by neutrons. It gives the measured sound velocities within 0.1% and the longitudinal optical frequencies within 0.9 THz, a heat capacity 4.0% above that of Barron et al. at 20 K, 2.7% at 50 K and 2.2% at 100 K, and displacements at 293 K 5 to 6% below the mean of four diffraction studies.
+Magnesium oxide (periclase, rock salt structure), stable up to its melting point at 3105 K. Structure: X-ray refinement of Hazen (1976) at 24C. The VDOS curves come from the breathing shell model D of Sangster et al. (1970), set by the elastic and dielectric constants with two parameters fitted to phonons measured by neutrons. It gives the sound velocities of ultrasonic elastic constants within 1.4% and the longitudinal optical frequencies within 0.9 THz, a heat capacity 4.0% above that of Barron et al. at 20 K, 2.7% at 50 K and 2.2% at 100 K, and displacements at 293 K 5 to 6% below the mean of four diffraction studies.
 
 The Materials Project gives +4.0%, +5.4% and +3.4%, phonondb (PBEsol) +12%, +14% and +7.8%, both with shear waves 3 to 5% slow. OCLIMAX curves from phonondb input files of 2018 give +137%, +43% and +13% and displacements 22% (Mg) and 11% (O) high. A fit to a cooled MgO filter (Thiyagarajan et al. 1998) is 5 to 17% above all these curves at 77 K.
 """
@@ -171,13 +171,16 @@ kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
 direction_vectors = { "Gamma-X" = [1, 0, 0], "Gamma-K-X" = [1, 1, 0], "Gamma-L" = [1, 1, 1] }
-comment = "Longitudinal optical phonons measured by neutrons at room temperature (Sangster et al.), against the branches of the calculations behind MgO_sg225_Periclase.ncmat (shell model D of Sangster et al., set by the measured elastic and dielectric constants, with two parameters fitted to the phonons measured by neutrons), MgO_sg225_Periclase_mp.ncmat (Materials Project) and MgO_sg225_Periclase_phonondb.ncmat (phonondb). The other branches measured by Peckham (1967) are not shown: they are not tabulated by Sangster et al., who plot only some of them, and the paper of Peckham was not available. xi is along (xi,0,0), (xi,xi,0) and (xi,xi,xi) in units of 2 pi/a. Lines from the zone centre: sound velocities of the measured elastic constants. Shell model D gives them within 0.1%, the Materials Project within 4.1% and phonondb within 4.5%. Shell model D gives the measured LO frequencies within 0.9 THz, phonondb within 1.4 THz and the Materials Project within 1.2 THz."
+comment = "Longitudinal optical phonons measured by neutrons at room temperature (Sangster et al.), against the branches of the calculations behind MgO_sg225_Periclase.ncmat (shell model D of Sangster et al., set by the measured elastic and dielectric constants, with two parameters fitted to the phonons measured by neutrons), MgO_sg225_Periclase_mp.ncmat (Materials Project) and MgO_sg225_Periclase_phonondb.ncmat (phonondb). The other branches measured by Peckham (1967) are not shown: they are not tabulated by Sangster et al., who plot only some of them, and the paper of Peckham was not available. xi is along (xi,0,0), (xi,xi,0) and (xi,xi,xi) in units of 2 pi/a. Lines from the zone centre: sound velocities of the elastic constants of Table 4 of Sangster et al., to which shell model D is fitted, and of the ultrasonic measurement of Yoneda (1990), whose C11 and C12 are 3% and 8% higher (with four earlier ultrasonic studies within 1 GPa). Against Sangster et al. shell model D gives the sound velocities within 0.1%, the Materials Project within 4.1% and phonondb within 4.5%, against Yoneda within 1.4%, 3.8% and 4.9%. Shell model D gives the measured LO frequencies within 0.9 THz, phonondb within 1.4 THz and the Materials Project within 1.2 THz."
 
 [[plot.data]]
 literature = "sangster1970_mgo_lo"
 
 [[plot.data]]
 literature = "sangster1970_mgo_sound"
+
+[[plot.data]]
+literature = "yoneda1990_mgo_sound"
 
 [[plot.data]]
 literature = "sangster1970_mgo_model_d"

@@ -21,7 +21,9 @@
   Materials Data Repository) with the LO-TO splitting (`output/KBr_sg225_PotassiumBromide.ncmat`, same
   force constants as the file). Their msd at 293K agree with all precise
   measurements within 2%. Their frequencies are 4.9% below those measured
-  at 90 K (Woods et al. 1963), as expected of a calculation near the room
+  at 90 K (Woods et al. 1963), 3.0-7.8% branch by branch and most on the
+  TO branches (the curves of the file: 13.6-17.9% on the LO branches), as
+  expected of a calculation near the room
   temperature volume (the TO frequency drops 7% from 2 to 290K, Lowndes
   and Martin 1969, and phonondb is 1.8% below the 290K value), and their
   Cv is 21% too high at 5 to 10K, 6% at 50K. Plus header fixes (title,
@@ -197,6 +199,35 @@ Against the 74 measured modes (each once):
 | phonondb | -4.9% | 5.3% | -10.5% | -4.5% | -2.5% | -6.8% | -4.5% | -9.1% | -6.5% |
 | phonondb without NAC (the file) | -7.2% | 10.4% | -32.9% | -4.5% | -2.5% | -6.8% | -32.9% | -9.1% | -6.5% |
 | shell model | +0.2% | 1.8% | +7.3% | -0.1% | +0.6% | -0.3% | -1.5% | -2.0% | -1.0% |
+
+Branch by branch (as labelled by Woods et al., each mode once, the
+points at Gamma and X on the first branch that lists them, with the mean
+and rms of the differences, from `scripts/plots.py`):
+
+| branch | modes | phonondb | phonondb without NAC (the file) | shell model |
+| --- | --- | --- | --- | --- |
+| [00z] LA | 9 | -5.0%, 5.3% | -3.8%, 4.8% | -0.7%, 1.8% |
+| [00z] TA | 8 | -4.9%, 5.0% | -4.9%, 5.0% | +0.5%, 1.8% |
+| [00z] LO | 6 | -5.1%, 5.4% | -13.6%, 17.9% | -0.2%, 1.4% |
+| [00z] TO | 6 | -6.6%, 6.6% | -6.6%, 6.6% | +0.1%, 0.5% |
+| [zz0] LA | 7 | -4.6%, 4.9% | -3.5%, 3.9% | -0.2%, 2.0% |
+| [zz0] TA | 6 | -3.1%, 3.4% | -3.0%, 3.3% | +2.1%, 3.3% |
+| [zz0] LO | 5 | -4.5%, 4.7% | -14.4%, 18.6% | +0.2%, 1.0% |
+| [zz0] TO | 3 | -7.8%, 7.8% | -7.8%, 7.8% | -0.8%, 1.2% |
+| [zzz] LA | 6 | -4.1%, 4.2% | -3.7%, 3.7% | -0.3%, 1.3% |
+| [zzz] TA | 8 | -5.5%, 5.9% | -6.5%, 6.8% | +0.8%, 2.6% |
+| [zzz] LO | 6 | -3.0%, 3.1% | -17.9%, 21.1% | +0.2%, 0.4% |
+| [zzz] TO | 4 | -7.1%, 7.1% | -4.8%, 5.0% | -0.1%, 0.5% |
+
+phonondb is low on every branch, most on the TO branches (-6.6 to
+-7.8%), whose zone centre mode softens most with temperature (-7.3% from 2
+to 290K in the infrared data), and least on the LO branches along [zzz]
+(-3.0%) and the TA branch along [zz0] (-3.1%). The curves of the file
+differ from phonondb mainly on the LO branches, 13.6 to 17.9% low on
+average (rms up to 21%), as they lack the LO-TO splitting: along [zzz]
+their TO branch is closer (-4.8%) and their TA branch further (-6.5%).
+The shell model is within 2.1% on average on every branch (rms at most
+3.3%, [zz0] TA).
 
 phonondb is about 5% softer than the crystal at 90K, in the acoustic
 (-4.6%) and the optic (-5.4%) modes alike. Its TO frequency (3.355 THz) is

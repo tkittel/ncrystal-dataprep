@@ -1,7 +1,7 @@
 summary = """
 Magnesium aluminate spinel (MgAl2O4, cubic), stable up to its melting point at 2408K. The structure is the X-ray refinement of Ishii et al. (1982), with Mg on the tetrahedral and Al on the octahedral sites (normal spinel). Real crystals usually have some Mg and Al exchanged (inversion 0.24 and 0.32 in two refinements), which changes Bragg cross sections by 2 to 3% and is not included. The VDOS curves and the shapes of the anisotropic displacements of Al and O are those of phonondb entry mp-3536 (DFT, PBEsol).
 
-Against the calorimetry of Klemme and Ahrens (2007, 4 to 305K) the harmonic heat capacity is 16% low from 8 to 20K, 16% high from 30 to 70K, 10% high from 70 to 100K and within 4% above 150K, and the entropy at 298.15K is 3.4% high. Its zone centre optic modes are 1 to 4% below the measured infrared and Raman peaks. Curves made with OCLIMAX from the 2018 version of phonondb are 31 to 38% high from 8 to 50K. No measured total cross sections were found.
+Against the calorimetry of Klemme and Ahrens (2007) the harmonic heat capacity is 16% high from 30 to 70K, 10% from 70 to 100K and within 4% above 150K, and the entropy at 298.15K 3.4% high. From 8 to 20K it is 16% low: the acoustic branches are too stiff against the measured elastic constants (Debye temperature 884K, measured 851K). Curves made with OCLIMAX from the 2018 version of phonondb are 31 to 38% high from 8 to 50K. No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -13,7 +13,7 @@ summary_ncrystal = "4.4.7"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Klemme and Ahrens 2007 (adiabatic calorimetry of a synthetic powder, all 424 points from 4.33 to 305.2 K, uncertainty 0.5%), King 1955 (adiabatic calorimetry, 53.55 to 296.31 K) and NIST-JANAF table Al-089 (an evaluation, from 100 K). Both samples have some Mg and Al exchanged (not measured), which according to Klemme and Ahrens (after Chamberlin et al. 1995) does not change Cp and S298 significantly. The harmonic Cv of MgAl2O4_sg227_MAS.ncmat (phonondb mp-3536) is -16.3% from the Cp of Klemme and Ahrens 2007 on average from 8 to 20 K (too stiff: Debye temperature at 0 K 902 K, measured 802 to 817 K from 8 to 16 K), and +16.3%, +15.5% and +9.7% from 30 to 50, 50 to 70 and 70 to 100 K (too soft, Cv can not exceed Cp). Below 8 K the measured points lie above a T^3 law. The curves made with OCLIMAX from the 2018 version of phonondb mp-3536 are softer: +30.7%, +34.0%, +23.4% and +13.3% over the same ranges (Debye temperature at 0 K 744 K). The total phonon DOS of the Materials Project (no data file) is closer: -0.6%, +10.2%, +5.7% and +2.6%. King agrees with Klemme and Ahrens within 2.1% from 62 to 206 K, is 1.4 to 3.6% below them from 216 to 296 K and 5 to 9% above at 54 and 58 K. Above 400 K Cv falls below Cp, which exceeds the harmonic Cv by thermal expansion and anharmonicity, and the two curves differ by at most 0.2% up to 1000 K, so the plot ends at 500 K."
+comment = "Klemme and Ahrens 2007 (adiabatic calorimetry of a synthetic powder, all 424 points from 4.33 to 305.2 K, uncertainty 0.5%), King 1955 (adiabatic calorimetry, 53.55 to 296.31 K) and NIST-JANAF table Al-089 (an evaluation, from 100 K). Both samples have some Mg and Al exchanged (not measured), which according to Klemme and Ahrens (after Chamberlin et al. 1995) does not change Cp and S298 significantly. The harmonic Cv of MgAl2O4_sg227_MAS.ncmat (phonondb mp-3536) is -16.3% from the Cp of Klemme and Ahrens 2007 on average from 8 to 20 K (too stiff: Debye temperature at 0 K 902 K, measured 802 to 817 K from 8 to 16 K), and +16.3%, +15.5% and +9.7% from 30 to 50, 50 to 70 and 70 to 100 K (too soft, Cv can not exceed Cp). Below 8 K the measured points lie above a T^3 law. The elastic constants measured by Yoneda 1990 (ultrasonic, room temperature) give a Debye temperature of 851 K at low temperatures, the acoustic branches of phonondb mp-3536 884 K (too stiff), so the measured Cp from 8 to 20 K is 12.1% to 19.4% above the T^3 law of the elastic constants and not all of it is the phonons of the VDOS. The curves made with OCLIMAX from the 2018 version of phonondb mp-3536 are softer: +30.7%, +34.0%, +23.4% and +13.3% over the same ranges (Debye temperature at 0 K 744 K). The total phonon DOS of the Materials Project (no data file) is closer: -0.6%, +10.2%, +5.7% and +2.6%. King agrees with Klemme and Ahrens within 2.1% from 62 to 206 K, is 1.4 to 3.6% below them from 216 to 296 K and 5 to 9% above at 54 and 58 K. Above 400 K Cv falls below Cp, which exceeds the harmonic Cv by thermal expansion and anharmonicity, and the two curves differ by at most 0.2% up to 1000 K, so the plot ends at 500 K."
 xmin = 4
 xmax = 500
 
@@ -54,7 +54,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Mg"
 cfg = [""]
-comment = "Uiso of the tetrahedral site (8a) in two refinements of spinels with some Mg and Al exchanged (inversion 0.24 and 0.32), so with mixed occupancy of the cation sites: Carbonin et al. 2002 (COD 9007115, X-ray, single crystal, 298 K) and Peterson et al. 1991 (COD 9001364, neutron time-of-flight, powder, 293 K), uncertainties not in the CIF files: COD 9007115 0.0049 and COD 9001364 0.0030 Aa^2. MgAl2O4_sg227_MAS.ncmat gives 0.0044 Aa^2 at 293 K (-11% and +43%), the curves made with OCLIMAX from the 2018 version of phonondb mp-3536 0.0047 Aa^2 (-4% and +55%)."
+comment = "Uiso of the tetrahedral site (8a) in two refinements of spinels with some Mg and Al exchanged (inversion 0.24 and 0.32), so with mixed occupancy of the cation sites: Carbonin et al. 2002 (COD 9007115, X-ray, single crystal, 298 K) and Peterson et al. 1991 (COD 9001364, neutron time-of-flight, powder, 293 K), uncertainties not in the CIF files: COD 9007115 0.0049 and COD 9001364 0.0030 Aa^2. MgAl2O4_sg227_MAS.ncmat gives 0.0044 Aa^2 at 293 K (-11% and +43%), the curves made with OCLIMAX from the 2018 version of phonondb mp-3536 0.0047 Aa^2 (-4% and +55%). Not shown: the X-ray Ueq of Yamanaka 1983 from 20 to 1660 C, which are 1.7 to 2.8 times the msd of the curves and about twice these Uiso at 20 C."
 xmin = 5
 xmax = 1500
 
@@ -70,7 +70,7 @@ element = "Mg"
 kind = "msd"
 title = "displacements of Al"
 cfg = [""]
-comment = "Uiso of the octahedral site (16d) in two refinements of spinels with some Mg and Al exchanged (inversion 0.24 and 0.32), so with mixed occupancy of the cation sites: Carbonin et al. 2002 (COD 9007115, X-ray, single crystal, 298 K) and Peterson et al. 1991 (COD 9001364, neutron time-of-flight, powder, 293 K), uncertainties not in the CIF files: COD 9007115 0.0050 and COD 9001364 0.0089 Aa^2. MgAl2O4_sg227_MAS.ncmat gives 0.0034 Aa^2 at 293 K (-32% and -61%), the curves made with OCLIMAX from the 2018 version of phonondb mp-3536 0.0037 Aa^2 (-27% and -59%)."
+comment = "Uiso of the octahedral site (16d) in two refinements of spinels with some Mg and Al exchanged (inversion 0.24 and 0.32), so with mixed occupancy of the cation sites: Carbonin et al. 2002 (COD 9007115, X-ray, single crystal, 298 K) and Peterson et al. 1991 (COD 9001364, neutron time-of-flight, powder, 293 K), uncertainties not in the CIF files: COD 9007115 0.0050 and COD 9001364 0.0089 Aa^2. MgAl2O4_sg227_MAS.ncmat gives 0.0034 Aa^2 at 293 K (-32% and -61%), the curves made with OCLIMAX from the 2018 version of phonondb mp-3536 0.0037 Aa^2 (-27% and -59%). Not shown: the X-ray Ueq of Yamanaka 1983 from 20 to 1660 C, which are 1.7 to 2.8 times the msd of the curves and about twice these Uiso at 20 C."
 xmin = 5
 xmax = 1500
 
@@ -86,7 +86,7 @@ element = "Al"
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Uiso of the O site in two refinements of spinels with some Mg and Al exchanged (inversion 0.24 and 0.32), so with mixed occupancy of the cation sites: Carbonin et al. 2002 (COD 9007115, X-ray, single crystal, 298 K) and Peterson et al. 1991 (COD 9001364, neutron time-of-flight, powder, 293 K), uncertainties not in the CIF files: COD 9007115 0.0079 and COD 9001364 0.0067 Aa^2. MgAl2O4_sg227_MAS.ncmat gives 0.0040 Aa^2 at 293 K (-49% and -40%), the curves made with OCLIMAX from the 2018 version of phonondb mp-3536 0.0043 Aa^2 (-45% and -35%)."
+comment = "Uiso of the O site in two refinements of spinels with some Mg and Al exchanged (inversion 0.24 and 0.32), so with mixed occupancy of the cation sites: Carbonin et al. 2002 (COD 9007115, X-ray, single crystal, 298 K) and Peterson et al. 1991 (COD 9001364, neutron time-of-flight, powder, 293 K), uncertainties not in the CIF files: COD 9007115 0.0079 and COD 9001364 0.0067 Aa^2. MgAl2O4_sg227_MAS.ncmat gives 0.0040 Aa^2 at 293 K (-49% and -40%), the curves made with OCLIMAX from the 2018 version of phonondb mp-3536 0.0043 Aa^2 (-45% and -35%). Not shown: the X-ray Ueq of Yamanaka 1983 from 20 to 1660 C, which are 1.7 to 2.8 times the msd of the curves and about twice these Uiso at 20 C."
 xmin = 5
 xmax = 1500
 

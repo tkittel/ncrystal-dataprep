@@ -1,0 +1,31 @@
+# Yamanaka, J. Mineral. Soc. Japan 16 (1983) 221, Table 1 (p. 228):
+# refinements of MgAl2O4 without (uncorr) and with (TDS) correction for
+# thermal diffuse scattering: cell (Aa), reflexions used, 2theta limit,
+# R factors, O x (row Oxygen(xxx)), extinction (x 1e6), harmonic beta (x 1e5,
+# so that U11 = beta11 a^2 / (2 pi^2)) and B (Aa^2). a, No. and 2theta are
+# printed once per temperature. Uncertainties in the _sd columns. B(B) at
+# 1660 C with TDS correction is printed 2.13, while 4 a^2 beta11 gives 2.24
+# and every other B of the table follows from its beta within 0.02. The
+# extinction at 1390 C is printed with a broken first digit, read 0.224.
+# unsure: 1 in those rows.
+# Sample (p. 227): single crystal of MgAl2O4 grown by the flame fusion
+# method (Yamanaka et al. 1981), single crystal X-ray diffraction at 20, 1230,
+# 1390 and 1660 C. A: tetrahedral site 8a (Mg), B: octahedral site 16d (Al),
+# Oxy: O on 32e (x,x,x), origin choice 1. The degree of Mg-Al inversion at
+# each temperature is not given.
+quantity,20C_uncorr,20C_uncorr_sd,20C_TDS,20C_TDS_sd,1230C_uncorr,1230C_uncorr_sd,1230C_TDS,1230C_TDS_sd,1390C_uncorr,1390C_uncorr_sd,1390C_TDS,1390C_TDS_sd,1660C_uncorr,1660C_uncorr_sd,1660C_TDS,1660C_TDS_sd,unsure
+a (A),8.0806,0.0005,,,8.1740,0.0013,,,8.1860,0.0010,,,8.2065,0.0012,,,0
+No. (used),145,,,,91,,,,130,,,,89,,,,0
+2theta (deg),100,,,,80,,,,100,,,,80,,,,0
+R (%),1.97,,1.85,,4.13,,2.70,,4.32,,3.57,,4.31,,3.16,,0
+Rwt (%),1.91,,1.46,,4.67,,2.67,,4.11,,2.89,,4.14,,2.66,,0
+Oxygen(xxx),0.3873,0.0001,0.3873,0.0001,0.3862,0.0002,0.3863,0.0002,0.3860,0.0001,0.3859,0.0001,0.3857,0.0002,0.3855,0.0001,0
+Extinction(x10^6),0.223,0.003,---,,0.311,0.028,---,,0.224,0.011,---,,0.448,0.031,---,,1
+beta11(A) x10^5,230,4,237,3,618,14,647,6,680,7,702,6,786,10,798,6,0
+beta11(B) x10^5,248,3,252,2,628,10,651,4,693,5,712,4,810,6,833,4,0
+beta12(B) x10^5,-7,7,-7,7,-51,18,-50,11,-61,14,-58,10,-72,18,-67,13,0
+beta11(Oxy) x10^5,333,4,338,3,779,14,798,7,863,9,879,7,974,12,995,7,0
+beta12(Oxy) x10^5,-5,4,-13,3,-32,12,-40,7,-25,9,-40,7,-27,12,-39,9,0
+B(A),0.56,,0.60,,1.65,,1.73,,1.82,,1.88,,2.11,,2.14,,0
+B(B),0.61,,0.66,,1.68,,1.74,,1.86,,1.91,,2.18,,2.13,,1
+B(Oxy),0.85,,0.88,,2.08,,2.14,,2.31,,2.34,,2.62,,2.67,,0

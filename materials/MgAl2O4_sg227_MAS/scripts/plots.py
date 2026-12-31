@@ -422,6 +422,180 @@ def gamma_numbers():
            'cm^-1, not computed (phonondb has no Born charges)' )
     return d
 
+YONEDA = 'Yoneda 1990'
+YAMANAKA = 'Yamanaka 1983'
+HBAR, KB = 1.054571817e-34, 1.380649e-23
+
+def yoneda():
+    # Adiabatic elastic constants C11, C12, C44 (GPa) of MgAl2O4 at room
+    # temperature (Table 10), density (kg/m3) and cell (Aa) of the sample
+    # (p. 22), and the volume expansion coefficient (1/K) and isothermal bulk
+    # modulus (GPa) used by Yoneda 1990 (Table 2).
+    r = next( x for x in rows( 'yoneda1990_table10.csv' )
+              if x[0] == 'Present work' and x[2].startswith( 'C0' ) )
+    c = tuple( float( r[i] ) for i in ( 9, 11, 7 ) )
+    d = next( x for x in rows( 'yoneda1990_density.csv' )
+              if x[0] == 'MgAl2O4' )
+    t2 = { x[0] : float( x[3] ) for x in rows( 'yoneda1990_table2.csv' ) }
+    return c, float( d[2] ), 0.01 * float( d[1] ), t2['beta (K^-1)'], \
+        t2['KT (GPa)']
+
+def christoffel( c, rho, d ):
+    # Sound velocities (km/s, ascending) along the unit vector d of a cubic
+    # crystal with elastic constants c = (C11, C12, C44) in GPa and density
+    # rho (kg/m3).
+    c11, c12, c44 = c
+    g = np.empty( ( 3, 3 ) )
+    for i in range( 3 ):
+        for j in range( 3 ):
+            g[i, j] = ( ( c11 - c44 ) * d[i]**2 + c44 if i == j
+                        else ( c12 + c44 ) * d[i] * d[j] )
+    return np.sqrt( 1e9 * np.linalg.eigvalsh( g ) / rho ) / 1e3
+
+def directions( n = 4000 ):
+    # n unit vectors spread evenly over the sphere (Fibonacci lattice).
+    i = np.arange( n ) + 0.5
+    phi, th = np.arccos( 1 - 2 * i / n ), np.pi * ( 1 + 5**0.5 ) * i
+    return np.stack( [ np.cos( th ) * np.sin( phi ),
+                       np.sin( th ) * np.sin( phi ), np.cos( phi ) ], 1 )
+
+def elastic():
+    # Sound velocities (km/s) along [100], [110], [111] of the elastic
+    # constants of Yoneda 1990, and the Debye temperature of the T^3 law
+    # they give (3/v^3 the mean over directions of the sum of v^-3).
+    c, rho, a_s, _, _ = yoneda()
+    v = { k : christoffel( c, rho, np.array( d ) / np.linalg.norm( d ) )
+          for k, d in ( ( '[100]', ( 1, 0, 0 ) ), ( '[110]', ( 1, 1, 0 ) ),
+                        ( '[111]', ( 1, 1, 1 ) ) ) }
+    s = np.mean( [ ( christoffel( c, rho, d )**-3.0 ).sum()
+                   for d in directions() ] )
+    vm = 1e3 * ( s / 3 )**( -1 / 3 )
+    th = HBAR / KB * vm * ( 6 * np.pi**2 * 56e30 / a_s**3 )**( 1 / 3 )
+    return v, float( th )
+
+def gamma_sound():
+    # Sound velocities and Debye temperature of the acoustic branches of
+    # phonondb (scripts/gamma.py).
+    g = json.loads( ( matutils.subdir( 'output' ) / 'gamma.json' )
+                    .read_text() )
+    return g['sound_km_per_s'], g['debye_temperature_acoustic_K']
+
+def low_energy_debye( E, g, Es ):
+    # Debye temperatures (K) of g/E^2 at the energies Es (eV): those of the
+    # Debye models with the same VDOS there.
+    return ( 3 * Es**2 / np.interp( Es, E, g ) )**( 1 / 3 ) / compare.KB
+
+def total_curve( f, E ):
+    # Total VDOS (per atom) of a data file on the grid E.
+    return sum( fractions[e] * np.interp( E, *compare.full_vdos( f, e ),
+                                          right = 0.0 ) for e in elements )
+
+def plot_lowenergy( plt ):
+    # Debye temperature of VDOS/E^2 of the curves at low energies, against
+    # the elastic constants of Yoneda 1990 and the acoustic branches of
+    # phonondb.
+    Es = np.linspace( 0.001, 0.025, 241 )
+    fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
+    for lbl, f in dyn():
+        ax.plot( 1e3 * Es, low_energy_debye( Es, total_curve( f, Es ), Es ),
+                 label = lbl, **compare.style( lbl ) )
+    Em, gm = mp_curve()
+    sel = Es >= Em[np.argmax( gm > 0 )]
+    ax.plot( 1e3 * Es[sel], low_energy_debye( Em, gm, Es[sel] ), label = MP,
+             **compare.style( MP ) )
+    _, th = elastic()
+    _, thp = gamma_sound()
+    ax.axhline( th, color = 'k', lw = 1.2, label = 'MEASURED: elastic'
+                f' constants at room temperature ({YONEDA}), {th:.0f} K' )
+    ax.axhline( thp, color = 'k', ls = ':', lw = 1, label = 'acoustic'
+                f' branches of phonondb mp-3536 (phonopy), {thp:.0f} K' )
+    ax.set_xlabel( 'Energy [meV]' )
+    ax.set_ylabel( 'Debye temperature of\nVDOS/E^2 [K]' )
+    ax.set_xlim( 0, 25 )
+    ax.set_ylim( 500, 1000 )
+    ax.legend( frameon = False, fontsize = 6.5 )
+    plots.save( fig, 'lowenergy.svg' )
+
+def elastic_numbers():
+    # Debye temperatures of the elastic constants, of the acoustic branches
+    # of phonondb and of VDOS/E^2 of the curves at 3 to 8 meV, and Cp - Cv
+    # at 298.15 K.
+    v, th = elastic()
+    vp, thp = gamma_sound()
+    c, rho, a_s, beta, kt = yoneda()
+    print( f'{YONEDA}: C11, C12, C44 {c} GPa, rho {rho:g} kg/m3, a {a_s} Aa:'
+           ' sound velocities (km/s) ' + ', '.join(
+               f'{k} ' + ' '.join( f'{x:.3f}' for x in x3 )
+               for k, x3 in v.items() ) + f'; Debye temperature {th:.1f} K' )
+    print( 'phonondb acoustic branches: ' + ', '.join(
+        f'{k} ' + ' '.join( f'{x:.3f} ({x / y - 1:+.1%})' for x, y in zip(
+            vp[k], v[k], strict = True ) ) for k in v )
+           + f'; Debye temperature {thp:.1f} K ({thp / th - 1:+.1%})' )
+    Es = np.array( [ 0.002, 0.003, 0.004, 0.006, 0.008, 0.012 ] )
+    for lbl, f in dyn():
+        d = low_energy_debye( Es, total_curve( f, Es ), Es )
+        print( f'{lbl}: Debye temperature of VDOS/E^2 at ' + ', '.join(
+            f'{1e3 * e:g} meV {x:.0f} K' for e, x in zip( Es, d,
+                                                          strict = True ) )
+               + f'; Cv at 1 K (T^3 law) x{( th / d[0] )**3:.2f} of that of'
+               ' the elastic constants' )
+    f = matutils.subdir( 'output' ) / fn
+    T, cp = klemme()
+    dc = compare.cp_minus_cv( f, [ 298.15 ], beta, 1e9 * kt )[0]
+    m = T >= 250
+    print( f'Cp - Cv at 298.15 K (beta {beta:g}/K, KT {kt:g} GPa, {YONEDA}'
+           f' Table 2): {dc:.3f} J/(K mol atoms),'
+           f' {dc / ( cp[m][-1] / 7 ):.2%} of Cp at {T[m][-1]:g} K' )
+    return th, thp, dc
+
+def yamanaka():
+    # Temperatures (K) of Yamanaka 1983 and {element: Ueq (Aa^2)} of the
+    # TDS corrected harmonic refinements (Table 1) and of the anharmonic
+    # ones (Table 2, their harmonic part), U11 = beta11 a^2 / (2 pi^2) (the
+    # off-diagonal beta of the 16d and 32e sites do not change the trace).
+    t1 = { x[0] : x for x in rows( 'yamanaka1983_table1.csv' ) }
+    t2 = { x[0] : x for x in rows( 'yamanaka1983_table2.csv' ) }
+    a_t = np.array( [ float( t1['a (A)'][i] ) for i in ( 1, 5, 9, 13 ) ] )
+    T = np.array( [ 20.0, 1230.0, 1390.0, 1660.0 ] ) + 273.15
+    key = { 'Mg' : 'A', 'Al' : 'B', 'O' : 'Oxy' }
+    def u( row, cols ):
+        return 1e-5 * np.array( [ float( row[i] ) for i in cols ] ) \
+            * a_t**2 / ( 2 * np.pi**2 )
+    return T, { e : u( t1[f'beta11({k}) x10^5'], ( 3, 7, 11, 15 ) )
+                for e, k in key.items() }, \
+        { e : u( t2[f'beta11({k}) x10^5'], ( 1, 3, 5, 7 ) )
+          for e, k in key.items() }
+
+def yamanaka_numbers():
+    # Ueq of Yamanaka 1983 against the msd of the curves at the same
+    # temperatures: ratios, and ratios of the rises from 20 C and from 1230
+    # to 1660 C, per element and for the mean of the cations (Mg + 2 Al)/3,
+    # which Mg-Al exchange between the sites does not change.
+    T, u, u2 = yamanaka()
+    out = {}
+    for lbl, f in dyn():
+        m = [ msd_at( f, t ) for t in T ]
+        c = { e : np.array( [ x[e] for x in m ] ) for e in elements }
+        c['cations'] = ( c['Mg'] + 2 * c['Al'] ) / 3
+        um = dict( u, cations = ( u['Mg'] + 2 * u['Al'] ) / 3 )
+        out[lbl] = { e : { 'ratio' : um[e] / c[e],
+                           'rise' : ( um[e][1:] - um[e][0] )
+                           / ( c[e][1:] - c[e][0] ),
+                           'slope' : ( um[e][3] - um[e][1] )
+                           / ( c[e][3] - c[e][1] ) } for e in c }
+    for e in elements:
+        print( f'{YAMANAKA} Ueq of {e} at 20, 1230, 1390, 1660 C (TDS'
+               ' corrected, Table 1): ' + ' '.join( f'{x:.5f}' for x in u[e] )
+               + '; Table 2: ' + ' '.join( f'{x:.5f}' for x in u2[e] ) )
+    for lbl, d in out.items():
+        for e, x in d.items():
+            print( f'  {lbl}, {e}: Ueq/msd ' + ' '.join(
+                f'{v:.2f}' for v in x['ratio'] ) + ', rise from 20 C'
+                ' measured/calculated ' + ' '.join(
+                    f'{v:.2f}' for v in x['rise'] )
+                   + f', 1230 to 1660 C {x["slope"]:.2f}' )
+    return out
+
 def plot_vdos( plt ):
     E, ph = read_curves()
     f = matutils.subdir( 'results' ) / fn
@@ -463,7 +637,8 @@ def msd_at( f, t ):
     return { ai.atomData.displayLabel() : ai.msd for ai in info.atominfos }
 
 def plot_msd( plt ):
-    T = np.linspace( 10, 1500, 60 )
+    T = np.linspace( 10, 2000, 80 )
+    Ty, uy, _ = yamanaka()
     msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in dyn() }
     ph = phonondb()['elements']
     fig, axs = plt.subplots( 1, 3, figsize = ( 6.4, 3.0 ),
@@ -477,9 +652,11 @@ def plot_msd( plt ):
         for ( lbl, d ), mk in zip( measured.items(), ( 'C2o', 'C3^' ),
                                    strict = True ):
             ax.plot( [ 293 ], [ d[e] ], mk, ms = 4, label = f'{lbl} (Uiso)' )
+        ax.plot( Ty, uy[e], 'kD', ms = 3, mfc = 'none', label = 'MEASURED:'
+                 f' {YAMANAKA}, X-ray, TDS corrected (Ueq)' )
         ax.set_title( e, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
-        ax.set_xlim( 0, 1500 )
+        ax.set_xlim( 0, 2000 )
     axs[0].set_ylabel( 'msd [Aa^2]' )
     axs[0].set_ylim( 0, None )
     axs[0].legend( frameon = False, fontsize = 6 )
@@ -554,6 +731,7 @@ def validation():
     oclimax = ( 'the curves made with OCLIMAX from the 2018 version of'
                 ' phonondb mp-3536' )
     dg = gamma_numbers()
+    th_el, th_pdb, _ = elastic_numbers()
     vdos_reason = (
         'No measured phonon spectrum of MgAl2O4 was found. The zone centre'
         ' modes of the force constants of phonondb mp-3536 are'
@@ -576,7 +754,15 @@ def validation():
         f' {min( th[2:5] ):.0f} to {max( th[2:5] ):.0f} K from 8 to 16 K), and'
         f' {r( new, 3 )}, {r( new, 4 )} and {r( new, 5 )} from 30 to 50, 50 to'
         ' 70 and 70 to 100 K (too soft, Cv can not exceed Cp). Below 8 K the'
-        ' measured points lie above a T^3 law. {oc} are softer: {a}, {b}, {c2}'
+        ' measured points lie above a T^3 law. The elastic constants measured'
+        f' by {YONEDA} (ultrasonic, room temperature) give a Debye temperature'
+        f' of {th_el:.0f} K at low temperatures, the acoustic branches of'
+        f' phonondb mp-3536 {th_pdb:.0f} K (too stiff), so the measured Cp from'
+        f' 8 to 20 K is {pct( ( th_el / max( th[2:6] ) )**3 - 1 )} to'
+        f' {pct( ( th_el / min( th[2:6] ) )**3 - 1 )} above the T^3 law of'
+        ' the elastic constants'
+        ' and not all of it is the phonons of the VDOS.'
+        ' {oc} are softer: {a}, {b}, {c2}'
         ' and {d} over the same ranges (Debye temperature at 0 K {t} K). The'
         ' total phonon DOS of the Materials Project (no data file) is closer:'
         ' {e}, {f2}, {g} and {h}. King agrees with Klemme and Ahrens within'
@@ -613,7 +799,10 @@ def validation():
         ' at 293 K (' + ' and '.join( rel( mpd[e], d[e] )
                                       for d in measured.values() )
         + f'), {oclimax} {m[e]:.4f} Aa^2 (' + ' and '.join(
-            rel( m[e], d[e] ) for d in measured.values() ) + ').' )
+            rel( m[e], d[e] ) for d in measured.values() ) + ').'
+        f' Not shown: the X-ray Ueq of {YAMANAKA} from 20 to 1660 C, which'
+        ' are 1.7 to 2.8 times the msd of the curves and about twice these'
+        ' Uiso at 20 C.' )
         for e in elements }
     plots_msd = ''.join( f'''\
 [[plot]]
@@ -815,6 +1004,9 @@ def main():
     check_uij()
     plot_vdos( plt )
     plot_msd( plt )
+    plot_lowenergy( plt )
+    elastic_numbers()
+    yamanaka_numbers()
     plot_cv()
     plot_klemme( plt )
     print_klemme()

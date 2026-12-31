@@ -1,0 +1,22 @@
+# Xu et al., J. Solid State Chem. 180 (2007) 1519, Table 2 (p. 1522): cell of
+# Ca(OD)2 (Aa, Aa^3) and agreement indices against temperature (K).
+# Uncertainties in the sd columns. unsure: 0 read without doubt.
+# Sample (p. 1520): Ca(OD)2 powder made from CaO (from CaCO3 heated at
+# 1233 K) and D2O, dried at about 373 K in vacuum. Time-of-flight neutron
+# powder diffraction (HIPPO, LANSCE) under vacuum at 308 K and from 343 to
+# 643 K in steps of 30 K, Rietveld refinement with D over three sites
+# (x, 2x, z) and isotropic displacements. CaO appears from 613 K (1.2 mol% at
+# 613 K, p. 1521).
+T (K),a (A),a (A) sd,c (A),c (A) sd,V (A^3),V (A^3) sd,Rwp (%),chi2,unsure
+308,3.60045,0.00009,4.9113,0.0002,55.136,0.004,1.13,3.18,0
+343,3.60214,0.00007,4.9189,0.0002,55.274,0.003,0.84,4.68,0
+373,3.60352,0.00007,4.9269,0.0002,55.406,0.003,0.83,4.54,0
+403,3.60483,0.00008,4.9345,0.0002,55.532,0.003,0.82,4.45,0
+433,3.60600,0.00008,4.9415,0.0002,55.647,0.003,0.80,4.23,0
+463,3.60725,0.00008,4.9491,0.0002,55.771,0.003,0.79,4.05,0
+493,3.60822,0.00008,4.9560,0.0002,55.878,0.003,0.79,3.99,0
+523,3.60966,0.00008,4.9642,0.0002,56.016,0.003,0.76,4.27,0
+553,3.61096,0.00009,4.9723,0.0002,56.148,0.003,0.77,3.86,0
+583,3.6122,0.0001,4.9809,0.0002,56.282,0.003,0.77,3.75,0
+613,3.6136,0.0001,4.9894,0.0002,56.423,0.003,0.73,3.38,0
+643,3.6150,0.0001,4.9978,0.0002,56.560,0.004,0.74,3.40,0

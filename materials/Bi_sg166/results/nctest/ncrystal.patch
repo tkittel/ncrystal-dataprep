@@ -121,10 +121,10 @@ index 9981a38..993b400 100644
 +     .0780789 .0679886 .0611239 .0547696 .0484229 .044127 .0396116 .0338677
 +     .0284933 .0242352 .0199826 .0158975 .0118772 .00833614 .00493855 .00186072 0
 diff --git a/tests/scripts/n2endf_cliex.log b/tests/scripts/n2endf_cliex.log
-index 8879cd7..8607032 100644
+index bf3935a..3150a77 100644
 --- a/tests/scripts/n2endf_cliex.log
 +++ b/tests/scripts/n2endf_cliex.log
-@@ -1117,36 +1117,76 @@ DUMPING endf dict begin
+@@ -1129,36 +1129,76 @@ DUMPING endf dict begin
                35 -> '                                                                  '
                36 -> 'Bismuth (Bi, trigonal, SG-166 / R-3m)                             '
                37 -> '                                                                  '

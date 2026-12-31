@@ -57,7 +57,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of H"
 cfg = [""]
-comment = "Ueq of H from single crystal neutron diffraction at 80 and 300 K (Desgranges et al. 1993, one H site, the model of the uij of the data file): 0.0266 and 0.0392 Aa^2, a rise of 0.0126 Aa^2. With H split over three sites (their Table 3), the Ueq of one site is 0.0189 and 0.0294 Aa^2. CaO2H2_sg164_CalciumHydroxide.ncmat gives 0.0709 and 0.1976 Aa^2, a rise of 0.1267 Aa^2, phonondb P-3m1 0.0468 and 0.1108, phonondb C2 0.0203 and 0.0291, Materials Project 0.0472 and 0.1116 Aa^2 at 80 and 300 K. Busing and Levy 1957 (single crystal neutron diffraction, on request): 0.0314 and 0.0414 Aa^2 at 133 and 293 K."
+comment = "Ueq of H from single crystal neutron diffraction at 80 and 300 K (Desgranges et al. 1993, one H site, the model of the uij of the data file): 0.0266 and 0.0392 Aa^2, a rise of 0.0126 Aa^2. With H split over three sites (their Table 3), the Ueq of one site is 0.0189 and 0.0294 Aa^2. CaO2H2_sg164_CalciumHydroxide.ncmat gives 0.0709 and 0.1976 Aa^2, a rise of 0.1267 Aa^2, phonondb P-3m1 0.0468 and 0.1108, phonondb C2 0.0203 and 0.0291, Materials Project 0.0472 and 0.1116 Aa^2 at 80 and 300 K. Busing and Levy 1957 (single crystal neutron diffraction, on request): 0.0314 and 0.0414 Aa^2 at 133 and 293 K. Xu et al. 2007 (neutron powder diffraction on Ca(OD)2, Uiso, not shown): the Uiso of D rises by 8.29e-5 Aa^2/K (one of three sites) to 10.31e-5 Aa^2/K (as one site) from 308 to 583 K, the msd of H of CaO2H2_sg164_CalciumHydroxide.ncmat by 61.4e-5 Aa^2/K (62.3e-5 in the classical limit, where the msd does not depend on the mass)."
 xmin = 5
 xmax = 700
 
@@ -74,7 +74,7 @@ extra = true
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Ueq of O from single crystal neutron diffraction at 80 and 300 K (Desgranges et al. 1993, one H site, the model of the uij of the data file): 0.0038 and 0.0090 Aa^2, a rise of 0.0052 Aa^2. CaO2H2_sg164_CalciumHydroxide.ncmat gives 0.0075 and 0.0201 Aa^2, a rise of 0.0126 Aa^2, phonondb P-3m1 0.0058 and 0.0138, phonondb C2 0.0050 and 0.0112, Materials Project 0.0060 and 0.0146 Aa^2 at 80 and 300 K. Busing and Levy 1957 (single crystal neutron diffraction, on request): 0.0055 and 0.0101 Aa^2 at 133 and 293 K."
+comment = "Ueq of O from single crystal neutron diffraction at 80 and 300 K (Desgranges et al. 1993, one H site, the model of the uij of the data file): 0.0038 and 0.0090 Aa^2, a rise of 0.0052 Aa^2. CaO2H2_sg164_CalciumHydroxide.ncmat gives 0.0075 and 0.0201 Aa^2, a rise of 0.0126 Aa^2, phonondb P-3m1 0.0058 and 0.0138, phonondb C2 0.0050 and 0.0112, Materials Project 0.0060 and 0.0146 Aa^2 at 80 and 300 K. Busing and Levy 1957 (single crystal neutron diffraction, on request): 0.0055 and 0.0101 Aa^2 at 133 and 293 K. Xu et al. 2007 (neutron powder diffraction on Ca(OD)2, Uiso, not shown): the Uiso of O rises by 5.02e-5 Aa^2/K from 308 to 583 K, the msd of CaO2H2_sg164_CalciumHydroxide.ncmat by 6.31e-5 Aa^2/K."
 xmin = 5
 xmax = 700
 
@@ -91,7 +91,7 @@ extra = true
 kind = "msd"
 title = "displacements of Ca"
 cfg = [""]
-comment = "Ueq of Ca from single crystal neutron diffraction at 80 and 300 K (Desgranges et al. 1993, one H site, the model of the uij of the data file): 0.0031 and 0.0076 Aa^2, a rise of 0.0045 Aa^2. CaO2H2_sg164_CalciumHydroxide.ncmat gives 0.0051 and 0.0155 Aa^2, a rise of 0.0104 Aa^2, phonondb P-3m1 0.0041 and 0.0119, phonondb C2 0.0033 and 0.0089, Materials Project 0.0043 and 0.0126 Aa^2 at 80 and 300 K. Busing and Levy 1957 (single crystal neutron diffraction, on request): 0.0052 and 0.0112 Aa^2 at 133 and 293 K."
+comment = "Ueq of Ca from single crystal neutron diffraction at 80 and 300 K (Desgranges et al. 1993, one H site, the model of the uij of the data file): 0.0031 and 0.0076 Aa^2, a rise of 0.0045 Aa^2. CaO2H2_sg164_CalciumHydroxide.ncmat gives 0.0051 and 0.0155 Aa^2, a rise of 0.0104 Aa^2, phonondb P-3m1 0.0041 and 0.0119, phonondb C2 0.0033 and 0.0089, Materials Project 0.0043 and 0.0126 Aa^2 at 80 and 300 K. Busing and Levy 1957 (single crystal neutron diffraction, on request): 0.0052 and 0.0112 Aa^2 at 133 and 293 K. Xu et al. 2007 (neutron powder diffraction on Ca(OD)2, Uiso, not shown): the Uiso of Ca rises by 4.01e-5 Aa^2/K from 308 to 583 K, the msd of CaO2H2_sg164_CalciumHydroxide.ncmat by 5.00e-5 Aa^2/K."
 xmin = 5
 xmax = 700
 

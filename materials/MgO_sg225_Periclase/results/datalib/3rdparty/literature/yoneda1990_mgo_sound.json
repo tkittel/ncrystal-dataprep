@@ -1,0 +1,64 @@
+{
+ "id": "yoneda1990_mgo_sound",
+ "reference": {
+  "authors": ["A.Yoneda"],
+  "title": "Pressure derivatives of elastic constants of single crystal MgO and MgAl2O4",
+  "publication": "Journal of Physics of the Earth 38 (1990) 19-55",
+  "year": 1990,
+  "doi": "10.4294/jpe1952.38.19"
+ },
+ "origin": "Sound velocities of MgO at room temperature (taken as 293 K) from the adiabatic elastic constants measured by ultrasonic pulse echo on a single crystal (Table 4 of the publication, C11 = 297.8, C12 = 95.1, C44 = 155.8 GPa, within 1 GPa of four earlier ultrasonic studies listed there), as v = sqrt(C/rho) with the density 3.585 g/cm^3 of a = 4.211 Aa (the sample: 3.584), along [100], [110] and [111], one series per wave, with the polarisation of the transverse waves (TA) in its label.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "LA",
+   "velocity_m_per_s": 9114,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-X",
+   "branch": "TA [010]",
+   "velocity_m_per_s": 6592,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "LA",
+   "velocity_m_per_s": 9912,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 5317,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K-X",
+   "branch": "TA [001]",
+   "velocity_m_per_s": 6592,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "LA",
+   "velocity_m_per_s": 10164,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-L",
+   "branch": "TA [1-10]",
+   "velocity_m_per_s": 5773,
+   "method": "elastic constants"
+  }
+ ]
+}

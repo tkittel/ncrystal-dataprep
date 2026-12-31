@@ -13,7 +13,10 @@ proposed `output/SiO2-alpha_sg154_AlphaQuartz.ncmat` are the same file):
   PBEsol, calculated for the mirror image P3_121 and mapped onto P3_221 by
   inversion), magnitudes from the VDOS.
   Anisotropy 0.39 (Si) and 1.10 (O), against 0.29 to 0.36 and 0.98 to 1.09
-  measured by Kihara (1990) from 298 to 838K. Without Bragg scattering the
+  measured by Kihara (1990) from 298 to 838K. Along the principal axes at
+  298K the msd of the file are 0.69 to 1.31 times those of the five room
+  temperature refinements, within their spread, and the axes of O agree
+  within 3 degrees (9 for Levien et al. 1980). Without Bragg scattering the
   cross section drops by 0.2 to 2% below 0.3 eV (orientation averaged
   Debye-Waller factor). Bragg cross sections change by up to 0.05
   barn/atom (rms 1.3%).
@@ -279,6 +282,30 @@ highest. Kihara corrected for thermal diffuse scattering. The rise of
 Kihara's values above 700K is anharmonic (the alpha-beta transition at
 847K), which no harmonic curve follows.
 
+The anisotropic msd at 298K, as NCrystal uses them (the uij shape of
+phonondb scaled to the msd of the kept VDOS), along their principal axes
+(smallest, middle, largest), against the refinements projected on the
+same axes (Aa^2, from `scripts/plots.py`):
+
+| | Si | file/measured | O | file/measured |
+| --- | --- | --- | --- | --- |
+| file (kept VDOS) | 0.0049 0.0063 0.0074 | | 0.0057 0.0116 0.0189 | |
+| Wright and Lehmann 1981, neutrons | 0.0038 0.0053 0.0062 | 1.31 1.18 1.19 | 0.0043 0.0103 0.0166 | 1.31 1.13 1.14 |
+| Kihara 1990, X-rays | 0.0055 0.0067 0.0079 | 0.89 0.94 0.93 | 0.0065 0.0123 0.0190 | 0.87 0.94 0.99 |
+| Le Page and Donnay 1976, X-rays | 0.0050 0.0061 0.0071 | 0.98 1.04 1.04 | 0.0060 0.0115 0.0183 | 0.94 1.01 1.03 |
+| Levien et al. 1980, X-rays | 0.0072 0.0073 0.0090 | 0.69 0.87 0.82 | 0.0082 0.0127 0.0192 | 0.69 0.91 0.98 |
+| Lignie et al. 2012, X-rays | 0.0058 0.0068 0.0081 | 0.85 0.93 0.91 | 0.0066 0.0120 0.0187 | 0.85 0.97 1.01 |
+
+The principal axes agree: those of Si are fixed by the site symmetry, and
+the axis of largest msd of O is within 2-3 degrees of the measured ones
+(9 degrees for Levien et al.). Along the axis of smallest msd the file is
+lower, against the other two axes, than every X-ray refinement (by 5-14%
+against Kihara, Le Page and Donnay and Lignie et al., 18-27% against
+Levien et al.), and higher than Wright and Lehmann (by 11-15%), whose
+shapes are the most anisotropic. The refinements differ by up to a factor
+of 1.9 on that axis, so the shape of the file is within their spread.
+The phonondb and MP curves scale all axes by 1.03-1.07.
+
 ![Dispersion](results/plots/dispersion.svg)
 
 Measured points are matched to the nearest calculated branch at the same
@@ -374,7 +401,12 @@ files:
 ## Upstream errors
 
 - Wright and Lehmann (1981), Table I: x of O ("This work") printed
-  "(0.4136(1)", a stray parenthesis, for 0.4136(1).
+  "(0.4136(1)", a stray parenthesis, for 0.4136(1). In the columns at
+  590C (beta quartz, not used here), U23 of O in 6j of the synthetic
+  crystal is printed -0.363(8), for -0.0363(8) (the natural crystal has
+  -0.0368(9)), and U13 of O in 6j of the natural crystal "1", for 0 (as in
+  the other 6j columns). The text (p. 374) places Si in 6j where the
+  table has Si in 6g.
 - EXFOR 14225002: the sample is given as "Si2O3 single crystal" (quartz,
   SiO2). Its cross section is 3.7% above NCrystal from 3 to 100 eV, where
   the precise value of Waschkowski and Koester (EXFOR 20603002) is 0.8%

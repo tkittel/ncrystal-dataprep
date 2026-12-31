@@ -21,6 +21,13 @@
   computed with phonopy, same structure and uij. Off by half as much from
   20 to 300K (Cv 16% above Cp from 30 to 70K, entropy 3.4% above), but
   too stiff below 20K (16% below Cp from 8 to 20K).
+- The elastic constants measured by Yoneda 1990 (Debye temperature 851K
+  at room temperature) confirm both errors at low energies: the old curves
+  give 743K (T^3 heat capacity 1.50 times too high), the proposal 870 to
+  900K at 2 to 5 meV (0.84 times), its force constants 884K. They also
+  show that the measured Cp from 8 to 20K is 12 to 19% above the T^3 law
+  of the elastic constants, so part of the 16% of the proposal there is
+  not the VDOS.
 - The file name uses an acronym (listed in FILE_NAMES.md).
 
 ## Review of the existing file
@@ -81,6 +88,27 @@ used either. The phase range 0 to
   Table 3 pairs the TO of the two compounds by rows (494 with 428, 569
   with 485), the text (p. 66) otherwise (494 with 485, the very weak 569
   with the very weak 428).
+- A. Yoneda, J. Phys. Earth 38 (1990) 19: adiabatic elastic constants of
+  a stoichiometric single crystal (Union Carbide) by ultrasonic pulse
+  echo at room temperature, C11 282.9, C12 155.4, C44 154.8(2) GPa (Table
+  10, p. 38, with Chang and Barsch 1973 within 0.4 GPa), density 3578
+  kg/m3, a = 808.36 pm (p. 22), and the volume expansion 1.9e-5 /K (Suzuki
+  et al. 1979) and KT 196.5 GPa it used (Table 2, p. 29, while Table 10
+  gives 196.4). In `input/yoneda1990_table10.csv`, `_table2.csv`,
+  `_density.csv`. Ks = (C11 + 2 C12)/3 and Cs = (C11 - C12)/2 of the table
+  hold. Misprint: the C' of Ks of Chang and Barsch is printed 5.15, their
+  C' of C11 and C12 give 4.89.
+- T. Yamanaka, J. Mineral. Soc. Japan 16 (1983) 221 (single author):
+  single crystal X-ray refinements of flame fusion MgAl2O4 at 20, 1230,
+  1390 and 1660C, harmonic beta with and without correction for thermal
+  diffuse scattering (Table 1, p. 228) and with third and fourth order
+  terms (Table 2), in `input/yamanaka1983_table{1,2}.csv`. Misprints: B of
+  the octahedral site at 1660C (TDS corrected) printed 2.13, its beta11
+  gives 2.24 Aa^2 (all other B follow from their beta within 0.02), and
+  gamma123 of the tetrahedral site at 1230C, 222(9) x 1e-6, out of trend
+  with -12, 31 and 49. Table 3 (distances, where three differences at
+  1230C do not equal anh - h) is not used. The inversion at each
+  temperature is not given.
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''
   --emax 0`): `'MGAL2O4|MG-AL2-O4|SPINEL|MGAL|MGO.?AL2O3'`,
   `'MG-AL|AL2O4|AL2-O4|MGO.AL|ALUMINATE'`, `'12-MG-CMP'`, `'13-AL-CMP'`.
@@ -161,8 +189,10 @@ occupancy). They scatter around both curves:
 
 Harmonic Cv per mol of atoms against the measured Cp (mean of Cv/Cp-1 over
 the points of Klemme and Ahrens 2007 in each range, uncertainty 0.5%).
-Cp - Cv is not known here (no thermal expansion data in `input/`), but it
-is positive, so Cv above Cp is an error of the curves whatever its size:
+Cp - Cv is positive, so Cv above Cp is an error of the curves whatever its
+size. At 298.15K it is 0.120 J/(K mol atoms), 0.68% of Cp (T V beta^2 KT
+with beta 1.9e-5 /K and KT 196.5 GPa of Yoneda 1990, Table 2), so from 250
+to 306K a harmonic Cv should be about 0.7% below Cp:
 
 | Range [K] | 4.3-8 | 8-20 | 20-30 | 30-50 | 50-70 | 70-100 | 100-150 | 150-200 | 200-250 | 250-306 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -232,6 +262,90 @@ mean energies are 0.5 to 0.7% below those of phonondb, so their optic
 modes are softer still, on average. Neither the proposal nor the
 decision changes.
 
+### Elastic constants
+
+The elastic constants of Yoneda 1990 (room temperature) fix the acoustic
+branches near Gamma, and with them the VDOS at the lowest energies and the
+T^3 law of Cv. Sound velocities (km/s) and the Debye temperature of the T^3
+law (mean of v^-3 over 4000 directions, `elastic` in `scripts/plots.py`),
+against the acoustic branches of the force constants of phonondb
+(`scripts/gamma.py`, at its cell, 0.31% above that of Yoneda):
+
+| | [100] T | [100] L | [110] T1 | [110] T2 | [110] L | [111] T | [111] L | Debye temperature |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Yoneda 1990 | 6.578 | 8.892 | 4.221 | 6.578 | 10.223 | 5.128 | 10.630 | 851 K |
+| phonondb mp-3536 | 6.194 | 9.140 | 5.032 | 6.194 | 9.825 | 5.446 | 10.045 | 884 K |
+| difference | -5.8% | +2.8% | +19.2% | -5.8% | -3.9% | +6.2% | -5.5% | +3.9% |
+
+The shear of (C11-C12)/2 is much too stiff in phonondb (+19% in velocity,
++42% in the constant), that of C44 too soft (-11% in the constant). The
+curves themselves, as Debye temperatures of VDOS/E^2 (total, per atom):
+
+| | 2 meV | 3 meV | 4 meV | 6 meV | 8 meV | 12 meV | T^3 law against the elastic constants |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| old file | 743 K | 743 K | 743 K | 743 K | 743 K | 743 K | x1.50 |
+| proposed (phonondb) | 902 K | 872 K | 877 K | 856 K | 846 K | 801 K | x0.84 |
+| MP total DOS (histogram, 0.63 meV bins) | 841 K | 809 K | 799 K | 800 K | 804 K | 801 K | |
+
+![Low energy VDOS against the elastic constants](results/plots/lowenergy.svg)
+
+The old curves start at 13.5 meV, below which NCrystal extends them as
+E^2: a Debye temperature of 743K, 13% below that of the elastic
+constants, so their Cv is 50% too high at the lowest temperatures. The
+proposal is 2 to 6% too stiff below 5 meV (its first point, 902K, is mesh
+noise of the 17x17x17 sum, its force constants give 884K), so its Cv is
+16% too low there. The MP total DOS is 5 to 6% too soft at 3 to 12 meV (closer to the measured Cp
+below 20K for that reason).
+The elastic constants at 0K are somewhat stiffer than at room temperature
+(dKs/dT = -0.015 GPa/K, Chang and Barsch 1973 as quoted in Table 2 of
+Yoneda, so Ks rises by at most 2.3% to 0K), which widens the gap of the old curves and
+narrows that of the proposal a little.
+
+What this says about the measured Cp below 20K: the Debye temperatures of
+the Cp/T^3 of Klemme and Ahrens, 802 to 806K from 8 to 12K and 817 to 819K
+from 12 to 20K, are below the 851K of the elastic constants, so the
+measured Cp from 8 to 20K is 12 to 19% above their T^3 law, and below 8K
+it lies above a T^3 law of 646K. Dispersion raises Cv/T^3 with
+temperature, but the proposal, whose own Debye temperature of Cv falls
+from 884K to 874K at 10K, shows how little it does at 10K. So the
+measured points below about 20K carry a part not from the phonons of a
+VDOS that has the measured sound velocities (the sample is a powder with
+an unmeasured degree of inversion), and the 16% by which the proposal is
+below them from 8 to 20K is partly that part. The measured elastic
+constants put the proposal 16% low and the old curves 50% high in the T^3
+law, so at the lowest energies the proposal is still the better of the two.
+
+### Displacements at high temperature
+
+Yamanaka 1983 (Table 1, TDS corrected, Ueq = beta11 a^2/(2 pi^2)) against
+the msd of the curves at the same temperatures:
+
+| | 20C | 1230C | 1390C | 1660C | rise 1230 to 1660C: measured/old | measured/proposed |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mg (8a) | 0.00784 | 0.02190 | 0.02383 | 0.02723 | 0.87 | 0.95 |
+| Al (16d) | 0.00834 | 0.02204 | 0.02417 | 0.02842 | 1.38 | 1.49 |
+| O | 0.01118 | 0.02701 | 0.02984 | 0.03395 | 1.34 | 1.46 |
+| cations, (Mg + 2 Al)/3 | | | | | 1.18 | 1.28 |
+| Ueq/msd of the proposal | 1.80 to 2.77 | 1.11 to 1.60 | 1.09 to 1.60 | 1.08 to 1.57 | | |
+
+At 20C the Ueq are 1.7 to 2.8 times the msd of the curves and about twice
+the Uiso of Carbonin et al. and Peterson et al., a temperature independent
+excess of the refinement (Yamanaka gives no absorption correction or
+sample size in the tables), so only the rise with temperature is
+compared. From 1230 to 1660C, where the harmonic msd is proportional to T,
+the O rise is 1.34 (old) and 1.46 (proposed) times the harmonic one, that
+of the mean of the cations 1.18 and 1.28. Mg and Al exchange sites on
+heating, which lowers the rise of the tetrahedral site and raises that of
+the octahedral one, as measured. The excess over the harmonic rise is the
+expected one of a hot crystal: the cell grows by 1.6% from 20 to 1660C
+(Table 1), which with gamma 1.29 (Yoneda, Table 2) lowers the phonon
+energies by about 6% and raises the msd by about 12%, and explicit
+anharmonicity adds to it. Both candidates are harmonic, so these data do
+not decide between them (the old curves come closer through the softness
+which the heat capacity shows to be wrong). Table 2 (anharmonic
+refinements) gives harmonic parts within 16% of Table 1 (Ueq of O at 20C 0.0129). Not in the
+validation plots (the excess at 20C), shown in the README plot of the msd.
+
 ### Earlier checks
 
 Earlier the curves were checked against NIST-JANAF only, from 100K, where
@@ -269,13 +383,27 @@ each element against the Uiso of Carbonin et al. 2002 (X-ray, 298K) and
 Peterson et al. 1991 (neutron, 293K), both of inverted spinels (the
 cation sites have mixed occupancy, so their Uiso are only roughly those
 of Mg and Al), and of the phonon spectra, and the summary of
-`results/summary.md`. The old curves are mentioned in the comments only.
+`results/summary.md`. The comment of the heat capacity plot gives the
+Debye temperatures of the elastic constants of Yoneda 1990 and of the
+acoustic branches of phonondb (no plot of ncrystal-datalib shows sound
+velocities without measured dispersion, so `lowenergy.svg` stays in this
+README). The Ueq of Yamanaka 1983 are left out of the msd plots, with the
+reason in their comments. The old curves are mentioned in the comments only.
 
 ## Open issues
 
 - Decision: replace the VDOS curves by those of phonondb mp-3536
   (`output/MgAl2O4_sg227_MAS.ncmat`). Neither agrees with the measured
-  heat capacity within its uncertainty.
+  heat capacity within its uncertainty. Against the elastic constants of
+  Yoneda 1990 the proposal is 2 to 6% too stiff below 5 meV, the old curves
+  13% too soft. Replacing the proposal below about 7 meV by the E^2 law of
+  the elastic constants (851K) would remove the first, at the cost of a
+  spliced curve. Not done, as the measured Cp below 20K has a part not
+  from the phonons (see Elastic constants) and the change hardly matters
+  above 30K.
+- Above 1200C the measured displacements rise 18 to 46% faster than the
+  harmonic ones (Yamanaka 1983): no harmonic VDOS describes the hot
+  crystal.
 - The MP total DOS is closer to the measured heat capacity, but a data
   file needs the force constants of mp-3536 (Materials Project API key).
   An own DFT calculation is another route. The zone centre optic modes of
@@ -291,7 +419,8 @@ of Mg and Al), and of the phonon spectra, and the summary of
 
 - M. Ishii, J. Hiraishi, T. Yamanaka, Phys. Chem. Miner. 8, 64 (1982),
   https://doi.org/10.1007/BF00309015, COD 9005767.
-- T. Yamanaka, J. Mineral. Soc. Japan 16, 221 (1983),
+- T. Yamanaka, Thermal movement of atoms in the spinel structure (in
+  Japanese), J. Mineral. Soc. Japan 16, 221 (1983),
   https://doi.org/10.2465/gkk1952.16.221, COD 5000120.
 - P. Carbonin, F. Martignago, G. Menegazzo, A. Dal Negro, Phys. Chem.
   Miner. 29, 503 (2002), https://doi.org/10.1007/s00269-002-0262-6,
@@ -304,6 +433,9 @@ of Mg and Al), and of the phonon spectra, and the summary of
 - E. G. King, Heat capacities at low temperatures and entropies at
   298.16 K of crystalline calcium and magnesium aluminates, J. Phys. Chem.
   59, 218 (1955), https://doi.org/10.1021/j150525a005
+- A. Yoneda, Pressure derivatives of elastic constants of single crystal
+  MgO and MgAl2O4, J. Phys. Earth 38, 19 (1990),
+  https://doi.org/10.4294/jpe1952.38.19
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table
   Al-089.
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
