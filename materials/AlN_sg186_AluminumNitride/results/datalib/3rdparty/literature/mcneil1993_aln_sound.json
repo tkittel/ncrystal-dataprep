@@ -1,0 +1,79 @@
+{
+ "id": "mcneil1993_aln_sound",
+ "reference": {
+  "authors": ["L.E.McNeil", "M.Grimsditch", "R.H.French"],
+  "title": "Vibrational spectroscopy of aluminum nitride",
+  "publication": "Journal of the American Ceramic Society 76 (1993) 1132-1136",
+  "year": 1993,
+  "doi": "10.1111/j.1151-2916.1993.tb03730.x"
+ },
+ "origin": "Sound velocities v = sqrt(C/rho) of the elastic constants measured by Brillouin scattering on a single crystal of AlN grown by sublimation-recondensation at 2250 C (343(17) ppm by weight of oxygen), at room temperature (taken as 293 K), Table IV of the publication, with the density used there, 3.255 g/cm^3: in the basal plane (the same along Gamma-M and Gamma-K) sqrt(C44/rho) (TA polarised along c), sqrt(C66/rho) with C66 = (C11-C12)/2 (TA in the plane) and sqrt(C11/rho) (LA), along c sqrt(C44/rho) (both TA) and sqrt(C33/rho) (LA), with the errors of the constants.",
+ "terms": "publication-values",
+ "quantity": "sound_velocity",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA (along c)",
+   "velocity_m_per_s": 6187,
+   "velocity_err_m_per_s": 112,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "TA (in plane)",
+   "velocity_m_per_s": 6344,
+   "velocity_err_m_per_s": 171,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-M",
+   "branch": "LA",
+   "velocity_m_per_s": 11230,
+   "velocity_err_m_per_s": 137,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K",
+   "branch": "TA (along c)",
+   "velocity_m_per_s": 6187,
+   "velocity_err_m_per_s": 112,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K",
+   "branch": "TA (in plane)",
+   "velocity_m_per_s": 6344,
+   "velocity_err_m_per_s": 171,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-K",
+   "branch": "LA",
+   "velocity_m_per_s": 11230,
+   "velocity_err_m_per_s": 137,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-A",
+   "branch": "TA",
+   "velocity_m_per_s": 6187,
+   "velocity_err_m_per_s": 112,
+   "method": "elastic constants"
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma-A",
+   "branch": "LA",
+   "velocity_m_per_s": 10925,
+   "velocity_err_m_per_s": 141,
+   "method": "elastic constants"
+  }
+ ]
+}

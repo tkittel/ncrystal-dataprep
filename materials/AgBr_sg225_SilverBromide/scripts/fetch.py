@@ -38,6 +38,194 @@ from ncdataprep import fetch
 # Tables of publications, transcribed (all rows needed, digits as printed).
 
 TABLES = {
+    'buhrer1975_table2_agbr.csv' : ( '10.1002/pssb.2220680235', (
+        'W. Buhrer, phys. stat. sol. (b) 68 (1975) 739' ), '''\
+# Buhrer, phys. stat. sol. (b) 68 (1975) 739, Table 2a (p. 742, 80 K) and
+# Table 2b (p. 743, 295 K): phonon energies of AgBr (meV) measured by
+# coherent inelastic neutron scattering (triple axis) on a single crystal,
+# with the statistical error of the fitted peak printed after +-, along
+# Delta (xi00), Lambda (xixixi), Sigma (xixi0) and Z (1xi0), xi in units of
+# 2pi/a0, and at Gamma. Branch names as printed (columns LO, LA, TO1, TA1,
+# TO2, TA2): the modes are labelled by the irreducible representation of the
+# wave vector, the upper of each pair optic and the lower acoustic whatever
+# the polarisation (p. 741). One line per printed value, in the printed
+# order. At 80 K, Z xi=0.7, LO is printed "12 4" (decimal point missing),
+# read as 12.4. The peaks near L (Lambda, xi 0.45 to 0.5) were corrected for
+# the resolution (p. 747).
+T_K,direction,xi,branch,energy_meV,err_meV
+80,Gamma,0.0,TO1,10.7,0.2
+80,Delta,0.1,LO,17.4,0.3
+80,Delta,0.1,TO1,10.7,0.2
+80,Delta,0.2,LO,16.4,0.2
+80,Delta,0.2,LA,4.5,0.2
+80,Delta,0.2,TO1,10.5,0.2
+80,Delta,0.3,LA,6.9,0.2
+80,Delta,0.4,LO,16.2,0.3
+80,Delta,0.4,LA,9.0,0.2
+80,Delta,0.4,TO1,11.1,0.2
+80,Delta,0.5,LA,10.7,0.4
+80,Delta,0.6,LO,14.8,0.4
+80,Delta,0.6,LA,10.8,0.4
+80,Delta,0.6,TO1,12.7,0.2
+80,Delta,0.6,TA1,3.3,0.2
+80,Delta,0.7,LO,15.1,0.2
+80,Delta,0.7,LA,8.1,0.2
+80,Delta,0.8,LO,16.0,0.2
+80,Delta,0.8,LA,7.1,0.2
+80,Delta,0.8,TO1,13.0,0.3
+80,Delta,0.8,TA1,3.9,0.2
+80,Delta,0.9,LO,16.7,0.2
+80,Delta,0.9,LA,6.3,0.2
+80,Delta,1.0,LO,16.8,0.3
+80,Delta,1.0,LA,6.0,0.2
+80,Delta,1.0,TO1,13.5,0.3
+80,Delta,1.0,TA1,4.1,0.2
+80,Lambda,0.1,LO,16.6,0.2
+80,Lambda,0.1,LA,4.6,0.2
+80,Lambda,0.1,TO1,10.5,0.2
+80,Lambda,0.15,LA,6.4,0.2
+80,Lambda,0.2,LO,16.1,0.4
+80,Lambda,0.2,TO1,9.8,0.2
+80,Lambda,0.2,TA1,2.9,0.2
+80,Lambda,0.25,TA1,4.1,0.2
+80,Lambda,0.3,LO,16.4,0.2
+80,Lambda,0.3,LA,10.0,0.2
+80,Lambda,0.3,TO1,9.5,0.2
+80,Lambda,0.3,TA1,4.9,0.2
+80,Lambda,0.35,TO1,8.7,0.2
+80,Lambda,0.35,TA1,5.4,0.2
+80,Lambda,0.4,LO,16.6,0.4
+80,Lambda,0.4,LA,11.5,0.2
+80,Lambda,0.4,TO1,8.5,0.3
+80,Lambda,0.4,TA1,5.9,0.2
+80,Lambda,0.45,TO1,7.7,0.2
+80,Lambda,0.45,TA1,6.2,0.2
+80,Lambda,0.475,TO1,7.6,0.3
+80,Lambda,0.475,TA1,6.3,0.2
+80,Lambda,0.5,LO,17.0,0.2
+80,Lambda,0.5,LA,12.1,0.2
+80,Lambda,0.5,TA1,6.3,0.3
+80,Sigma,0.2,LA,6.0,0.2
+80,Sigma,0.2,TO1,11.3,0.2
+80,Sigma,0.3,LA,8.4,0.2
+80,Sigma,0.3,TA2,4.2,0.2
+80,Sigma,0.4,LO,15.7,0.2
+80,Sigma,0.4,LA,10.2,0.2
+80,Sigma,0.4,TO1,12.6,0.2
+80,Sigma,0.4,TA1,3.8,0.2
+80,Sigma,0.4,TA2,5.4,0.2
+80,Sigma,0.5,LA,11.2,0.4
+80,Sigma,0.5,TO2,8.0,0.2
+80,Sigma,0.6,LO,15.4,0.3
+80,Sigma,0.6,LA,10.0,0.3
+80,Sigma,0.6,TO1,15.3,0.3
+80,Sigma,0.6,TA1,4.9,0.2
+80,Sigma,0.6,TO2,9.2,0.2
+80,Sigma,0.7,LO,15.1,0.3
+80,Sigma,0.7,LA,10.0,0.3
+80,Sigma,0.8,LO,14.4,0.3
+80,Sigma,0.8,LA,7.0,0.2
+80,Sigma,0.8,TO1,15.8,0.3
+80,Sigma,0.8,TA1,5.4,0.2
+80,Sigma,0.8,TO2,12.7,0.2
+80,Sigma,0.9,LO,13.9,0.2
+80,Sigma,0.9,LA,4.8,0.2
+80,Z,0.1,LA,4.3,0.2
+80,Z,0.2,LA,5.7,0.2
+80,Z,0.2,TO1,16.1,0.2
+80,Z,0.3,LA,7.2,0.2
+80,Z,0.4,LA,9.1,0.2
+80,Z,0.4,TO1,15.5,0.2
+80,Z,0.5,LO,12.2,0.4
+80,Z,0.5,LA,9.6,0.4
+80,Z,0.5,TO1,15.1,0.2
+80,Z,0.5,TA1,4.8,0.2
+80,Z,0.6,TO1,14.4,0.3
+80,Z,0.7,LO,12.4,0.5
+80,Z,0.8,LO,13.1,0.3
+80,Z,0.8,TO1,13.7,0.3
+80,Z,0.9,LO,14.0,0.2
+295,Gamma,0.0,TO1,9.4,0.3
+295,Delta,0.2,LA,4.8,0.3
+295,Delta,0.2,TO1,9.8,0.2
+295,Delta,0.4,LA,7.3,0.2
+295,Delta,0.4,TO1,10.2,0.2
+295,Delta,0.4,TA1,2.5,0.2
+295,Delta,0.6,TO1,10.8,0.3
+295,Delta,0.6,TA1,3.1,0.2
+295,Delta,0.7,LA,8.0,0.2
+295,Delta,0.8,LA,6.5,0.2
+295,Delta,0.8,TA1,3.4,0.2
+295,Delta,0.9,LA,5.4,0.2
+295,Delta,1.0,LA,5.1,0.2
+295,Delta,1.0,TO1,11.9,0.4
+295,Delta,1.0,TA1,3.5,0.2
+295,Sigma,0.2,TO1,9.6,0.4
+295,Sigma,0.4,TO1,10.9,0.3
+295,Sigma,0.4,TA1,3.4,0.1
+295,Sigma,0.6,TA1,4.3,0.1
+295,Sigma,0.8,TA1,5.1,0.1
+295,Sigma,0.9,LA,3.9,0.2
+295,Lambda,0.1,LA,2.9,0.2
+295,Lambda,0.1,TO1,9.3,0.5
+295,Lambda,0.2,LA,6.1,0.2
+295,Lambda,0.2,TO1,8.2,0.3
+295,Lambda,0.2,TA1,2.6,0.2
+295,Lambda,0.3,LO,15.9,0.5
+295,Lambda,0.3,LA,9.0,0.2
+295,Lambda,0.3,TO1,6.9,0.3
+295,Lambda,0.3,TA1,3.8,0.2
+295,Lambda,0.4,LO,16.4,0.4
+295,Lambda,0.4,LA,11.1,0.2
+295,Lambda,0.4,TO1,6.4,0.3
+295,Lambda,0.4,TA1,4.9,0.2
+295,Lambda,0.45,LO,15.8,0.4
+295,Lambda,0.45,TO1,6.4,0.3
+295,Lambda,0.45,TA1,5.1,0.2
+295,Lambda,0.5,LO,16.3,0.5
+295,Lambda,0.5,TA1,5.2,0.3
+''' ),
+    'buhrer1975_table1_agbr.csv' : ( '10.1002/pssb.2220680235', (
+        'W. Buhrer, phys. stat. sol. (b) 68 (1975) 739' ), '''\
+# Buhrer, phys. stat. sol. (b) 68 (1975) 739, Table 1 (p. 741): lattice
+# constant a0 of AgBr (Aa) at the two temperatures of Table 2, quoted from
+# Wyckoff, Crystal Structures I (1963). The other rows of the table (quoted
+# infrared, elastic, polarisability and scattering length values) are left
+# out.
+T_K,a0_A
+295,5.775
+80,5.735
+''' ),
+    'buhrer1975_table3_agbr.csv' : ( '10.1002/pssb.2220680235', (
+        'W. Buhrer, phys. stat. sol. (b) 68 (1975) 739' ), '''\
+# Buhrer, phys. stat. sol. (b) 68 (1975) 739, Table 3 (p. 746): parameters
+# of the eleven parameter shell model of AgBr (both ions polarisable,
+# Ag-Br and Br-Br short range forces, quadrupolar and rotational
+# deformability of Ag) fitted at 80 and 295 K, with their errors. Short range
+# forces A and B in units of e^2/2v (v the volume of the primitive cell, 1
+# Ag, 2 Br), Z in e, electrical polarisabilities alpha in Aa^3, mechanical
+# polarisabilities d in e, the quadrupolar (S_G12) and rotational (S_G15)
+# terms in e^2/2v. Z to S_G15 are printed once for both temperatures (only
+# the short range forces were refitted at 295 K, p. 745) and repeated here.
+# A11 and B11 are printed as 0 without error (left empty). E_stand (no unit
+# printed, meV by its definition on p. 745) and chi^2 of the fits.
+parameter,unit,value_80K,err_80K,value_295K,err_295K
+A12,e^2/2v,11.77,0.36,10.69,0.21
+B12,e^2/2v,-1.75,0.09,-1.79,0.11
+A11,e^2/2v,0,,0,
+B11,e^2/2v,0,,0,
+A22,e^2/2v,2.51,0.32,1.84,0.52
+B22,e^2/2v,-0.21,0.16,-0.07,0.09
+Z,e,0.89,0.02,0.89,0.02
+alpha1,Aa^3,1.36,0.86,1.36,0.86
+d1,e,0.01,0.02,0.01,0.02
+alpha2,Aa^3,3.54,0.21,3.54,0.21
+d2,e,0.17,0.05,0.17,0.05
+S_G12,e^2/2v,0.75,0.67,0.75,0.67
+S_G15,e^2/2v,0.56,0.52,0.56,0.52
+E_stand,,0.47,,0.61,
+chi2,,2.36,,3.70,
+''' ),
     'lowndes1969_agbr.csv' : ( '10.1098/rspa.1969.0021', (
         'R. P. Lowndes and D. H. Martin, Proc. R. Soc. Lond. A 308 (1969)'
         ' 473' ), '''\

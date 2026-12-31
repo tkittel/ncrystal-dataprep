@@ -1,3 +1,8 @@
 stdlib = [ "AgBr_sg225_SilverBromide.ncmat" ]
 slow = [ "fetch.py", "phonons.py", "shellmodel.py" ]
 quick = [ "produce.py", "plots.py" ]
+changelog = """AgBr_sg225_SilverBromide.ncmat: VDOS curves of a shell model \
+fitted to the phonon frequencies measured at 85 K instead of the 2018 \
+phonondb curves through OCLIMAX (mean B at 293 K 2.13 instead of 2.87 \
+Aa^2, measured 2.14(6)), header updated (title, phonondb address, OCLIMAX \
+authors, DOIs, Br at 1/2 1/2 1/2)."""

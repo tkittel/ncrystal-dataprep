@@ -31,8 +31,9 @@
 # single crystal X-ray refinement of Schulz and Thiemann 1977, the entropy
 # and enthalpy from the relaxation calorimetry of Sedmidubsky et al. 2009,
 # the zone centre frequencies and sound velocities quoted by Nipko and Loong
-# 1998, and the values from other calorimetry given in the text of NIST-JANAF
-# Al-071. EXFOR has no cross sections of AlN (see README.md).
+# 1998, the values from other calorimetry given in the text of NIST-JANAF
+# Al-071, and the Raman energies and elastic constants of McNeil, Grimsditch
+# and French 1993. EXFOR has no cross sections of AlN (see README.md).
 
 from ncdataprep import fetch
 
@@ -110,6 +111,40 @@ Demidenko1975,S298,4.804,cal/(K mol)
 Demidenko1975,H298-H0,925,cal/mol
 """
 
+mcneil_raman = """\
+# L. E. McNeil, M. Grimsditch and R. H. French, J. Am. Ceram. Soc. 76 (1993)
+# 1132, Table II (p. 1134): Raman modes of single crystal AlN (cm^-1) at room
+# temperature (514.5 nm, resolution 1 cm^-1), all measured with an error of
+# +-1.0 cm^-1 (text, p. 1134). Symmetry as printed (the two E2 modes are
+# not told apart in the table). Sample: amber single crystal grown by
+# sublimation-recondensation at 2250 C, 343(17) ppm by weight of oxygen,
+# platelets oriented by Laue diffraction (p. 1132).
+frequency_invcm,symmetry
+252,E2
+614,A1(TO)
+660,E2
+673,E1(TO)
+893,A1(LO)
+916,E1(LO)
+"""
+
+mcneil_elastic = """\
+# L. E. McNeil, M. Grimsditch and R. H. French, J. Am. Ceram. Soc. 76 (1993)
+# 1132, Table IV (p. 1135): elastic constants of single crystal AlN (GPa)
+# from Brillouin scattering at room temperature, with their uncertainties
+# (for C33 and C13 set by fits to two data sets separately, otherwise the
+# variation along high symmetry directions, p. 1135), and the values of
+# Tsubouchi et al. 1981 (ref. 11, surface acoustic waves on thin films, no
+# uncertainties) printed beside them. The density used, 3.255 g/cm^3, is in
+# the text (p. 1135).
+constant,value_GPa,err_GPa,ref11_GPa
+C11,410.5,10.0,345
+C33,388.5,10.0,395
+C44,124.6,4.5,118
+C12,148.5,10.0,125
+C13,98.9,3.5,120
+"""
+
 def typed( p ):
     for fn, text, origin, url, doi, note in (
             ( 'schulz1977.csv', schulz, 'H. Schulz and K. H. Thiemann, Solid'
@@ -131,7 +166,17 @@ def typed( p ):
             ( 'janaf_Al-071_text.csv', janaf_text, 'NIST-JANAF'
               ' Thermochemical Tables (1998), text of table Al-071',
               'https://janaf.nist.gov/pdf/JANAF-FourthEd-1998-Aluminum.pdf',
-              '10.18434/T42S31', 'values given in the text' ) ):
+              '10.18434/T42S31', 'values given in the text' ),
+            ( 'mcneil1993_table2.csv', mcneil_raman, 'L. E. McNeil, M.'
+              ' Grimsditch and R. H. French, J. Am. Ceram. Soc. 76 (1993)'
+              ' 1132', 'https://doi.org/10.1111/j.1151-2916.1993.tb03730.x',
+              '10.1111/j.1151-2916.1993.tb03730.x',
+              'values transcribed from Table II and the text' ),
+            ( 'mcneil1993_table4.csv', mcneil_elastic, 'L. E. McNeil, M.'
+              ' Grimsditch and R. H. French, J. Am. Ceram. Soc. 76 (1993)'
+              ' 1132', 'https://doi.org/10.1111/j.1151-2916.1993.tb03730.x',
+              '10.1111/j.1151-2916.1993.tb03730.x',
+              'values transcribed from Table IV and the text' ) ):
         p.add( fn, origin = origin, url = url, doi = doi,
                terms = 'publication-values', note = note ).write_text( text )
 

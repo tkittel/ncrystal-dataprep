@@ -28,7 +28,8 @@
 # VDOS curves (of the data file, of phonondb and of the Materials Project),
 # msd against the displacements of Schulz and Thiemann 1977, heat capacity
 # and entropy against NIST-JANAF Al-071, the phonon branches against the
-# Raman frequencies, and total cross sections of the data file and the
+# Raman frequencies and the sound velocities of the elastic constants of
+# McNeil et al. 1993, and total cross sections of the data file and the
 # proposed one. Also the files for ncrystal-datalib: validation plots, the
 # data sets, and the alternative data file.
 
@@ -43,6 +44,12 @@ from ncdataprep import compare, matutils, phonons, plots, review
 janaf_table = 'Al-071'
 NAT = 2 # atoms per formula unit
 MEV_PER_THZ = 4.135667696
+MEV_PER_INVCM = 0.1239841984 # meV per cm^-1 (h c)
+HBAR_MEV_S = 6.582119569e-13 # meV s
+# Density used by McNeil et al. 1993 (p. 1135, kg/m^3), and the error of
+# their Raman frequencies (p. 1134, cm^-1).
+RHO_MCNEIL = 3255.0
+RAMAN_ERR = 1.0
 PDB = compare.proposed( 'phonondb mp-661 (PBEsol, with LO-TO)' )
 MP = compare.candidate( 'Materials Project mp-661 (pheasy)' )
 OLD = compare.old( 'phonondb 2018, OCLIMAX (Ramic)' )
@@ -72,13 +79,76 @@ def schulz():
     return out
 
 def nipko():
-    # Zone centre energies (meV) and sound velocities (km/s) quoted by Nipko
-    # and Loong 1998.
-    r = rows( 'nipko1998.csv' )
-    return ( { x['label'] : float( x['value'] ) for x in r
-               if x['quantity'] == 'energy' and x['value'] },
-             { x['label'] : float( x['value'] ) for x in r
-               if x['quantity'] == 'velocity' } )
+    # Sound velocities (km/s) of polycrystalline AlN quoted by Nipko and Loong
+    # 1998.
+    return { x['label'] : float( x['value'] )
+             for x in rows( 'nipko1998.csv' ) if x['quantity'] == 'velocity' }
+
+def raman( unit = MEV_PER_INVCM ):
+    # Raman energies of McNeil et al. 1993 (Table II), meV (or cm^-1 with
+    # unit 1), the two E2 modes named E2(low) and E2(high) by energy.
+    out = {}
+    for x in sorted( rows( 'mcneil1993_table2.csv' ),
+                     key = lambda x: float( x['frequency_invcm'] ) ):
+        k = x['symmetry']
+        if k == 'E2':
+            k = 'E2(high)' if 'E2(low)' in out else 'E2(low)'
+        out[k] = float( x['frequency_invcm'] ) * unit
+    return out
+
+def elastic():
+    # Elastic constants of McNeil et al. 1993 (Table IV): {name: (GPa, err)}.
+    return { r['constant'] : ( float( r['value_GPa'] ), float( r['err_GPa'] ) )
+             for r in rows( 'mcneil1993_table4.csv' ) }
+
+def christoffel( C, ct ):
+    # Sound velocities (km/s, ascending) of a hexagonal crystal with elastic
+    # constants C ({name: GPa}, arrays allowed) along a direction at cos(theta)
+    # = ct to the c axis, with the density of McNeil et al.
+    c11, c12, c13, c33, c44 = ( np.asarray( C[k], float ) for k in (
+        'C11', 'C12', 'C13', 'C33', 'C44' ) )
+    st = np.sqrt( 1 - ct * ct )
+    G = np.zeros( ( *c11.shape, 3, 3 ) )
+    G[...,0,0] = c11 * st**2 + c44 * ct**2
+    G[...,1,1] = ( c11 - c12 ) / 2 * st**2 + c44 * ct**2
+    G[...,2,2] = c44 * st**2 + c33 * ct**2
+    G[...,0,2] = G[...,2,0] = ( c13 + c44 ) * st * ct
+    return np.sqrt( np.linalg.eigvalsh( G ) * 1e9 / RHO_MCNEIL ) / 1e3
+
+def debye_mean( C ):
+    # Debye mean velocity <1/v^3>^(-1/3) over directions and branches (km/s),
+    # as phonons.py takes it for the calculations.
+    x, w = np.polynomial.legendre.leggauss( 16 )
+    inv3 = sum( wi / 2 * np.mean( christoffel( C, xi )**-3.0, axis = -1 )
+                for xi, wi in zip( x, w, strict = True ) )
+    return inv3**( -1 / 3 )
+
+def elastic_sound():
+    # Sound velocities (km/s) of the elastic constants of McNeil et al. along
+    # a and c (ascending, each with its error), the Debye mean velocity and
+    # Debye temperature with their errors (constants varied independently
+    # within their errors).
+    e = elastic()
+    C = { k : v for k, ( v, _ ) in e.items() }
+    out = {}
+    for name, ct in ( ( 'a', 0.0 ), ( 'c', 1.0 ) ):
+        v = christoffel( C, ct )
+        # each velocity is sqrt(Cx/rho) of one constant (or of C66)
+        cx = { 'a' : ( C['C44'], ( C['C11'] - C['C12'] ) / 2, C['C11'] ),
+               'c' : ( C['C44'], C['C44'], C['C33'] ) }[name]
+        ex = { 'a' : ( e['C44'][1], np.hypot( e['C11'][1], e['C12'][1] ) / 2,
+                       e['C11'][1] ),
+               'c' : ( e['C44'][1], e['C44'][1], e['C33'][1] ) }[name]
+        out[name] = [ ( float( x ), float( x * dc / ( 2 * c_ ) ) )
+                      for x, c_, dc in zip( v, cx, ex, strict = True ) ]
+    rng = np.random.default_rng( 1 )
+    mc = { k : rng.normal( v, dv, 4000 ) for k, ( v, dv ) in e.items() }
+    vd = debye_mean( mc )
+    out['debye_mean'] = ( float( debye_mean( C ) ), float( vd.std() ) )
+    td = debye_temperature( vd )
+    out['debye_temperature'] = ( float( debye_temperature(
+        out['debye_mean'][0] ) ), float( td.std() ) )
+    return out
 
 def sedmidubsky():
     return { r['quantity'] : float( r['value'] )
@@ -200,10 +270,18 @@ def plot_thermo():
 def branches( key ):
     return ph( key )['bands']
 
+def qlen( dn ):
+    # |q| (1/Aa) at xi = 1 along a direction (cell of Schulz and Thiemann).
+    astar = 4 * np.pi / ( np.sqrt( 3 ) * a )
+    return { 'Gamma-M' : astar, 'Gamma-K' : np.sqrt( 3 ) * astar,
+             'Gamma-A' : 2 * np.pi / c }[dn]
+
 def plot_dispersion( plt ):
     # Branches of phonondb and of the Materials Project, with the Raman
-    # frequencies at Gamma quoted by Nipko and Loong 1998.
-    ram, _ = nipko()
+    # frequencies at Gamma and the sound velocities of the elastic constants
+    # of McNeil et al. 1993.
+    ram = raman()
+    snd = elastic_sound()
     fig, axs = plt.subplots( 1, 3, figsize = ( 9.6, 4.2 ), sharey = True,
                              layout = 'constrained',
                              gridspec_kw = { 'width_ratios' : [ 1, 0.58, 0.8 ]
@@ -222,10 +300,17 @@ def plot_dispersion( plt ):
         ax.plot( [ 0 ] * len( ram ), list( ram.values() ), 'ks', mfc = 'none',
                  ms = 5, label = compare.measured(
                      'Raman, McNeil et al. 1993' ) )
+        xm = { 'Gamma-M' : 0.2, 'Gamma-K' : 0.12, 'Gamma-A' : 0.3 }[dn]
+        for i, ( v, _ ) in enumerate( snd['c' if dn == 'Gamma-A' else 'a'] ):
+            ax.plot( [ 0, xm ], [ 0, HBAR_MEV_S * v * 1e13 * qlen( dn ) * xm ],
+                     'k-', lw = 1.6, label = compare.measured(
+                         'sound velocities, elastic constants of McNeil et'
+                         ' al. 1993' ) if i == 0 else None )
         ax.set_title( dn, fontsize = 9 )
         ax.set_xlim( 0, b['xi'][-1] )
         ax.set_xlabel( 'xi [r.l.u.]' )
-    axs[0].legend( frameon = False, fontsize = 6, loc = 'lower right' )
+    fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower'
+                ' center', ncols = 2, frameon = False, fontsize = 6 )
     axs[0].set_ylabel( 'Energy [meV]' )
     axs[0].set_ylim( 0, 120 )
     plots.save( fig, 'dispersion.svg' )
@@ -282,7 +367,7 @@ def debye_temperature( v_kms ):
 def measured_debye():
     # Debye mean of the longitudinal and shear velocities of Gerlich et al.
     # (polycrystal), and its Debye temperature.
-    _, v = nipko()
+    v = nipko()
     vm = ( ( 1 / v['longitudinal']**3 + 2 / v['shear']**3 ) / 3 )**( -1 / 3 )
     return vm, debye_temperature( vm )
 
@@ -302,7 +387,7 @@ S_LO, S_HI, E_LO, E_HI = None, None, 0.030, 0.070
 def scale_factors():
     # Ratios of measured to phonondb energies at Gamma: E2(low) for the low
     # energies, the mean of E2(high), A1(TO) and E1(TO) for the high ones.
-    ram, _ = nipko()
+    ram = raman()
     g = dict( ph()['gamma']['modes'] )
     modes = sorted( ph()['gamma']['modes'], key = lambda x: x[1] )
     e2 = [ MEV_PER_THZ * f for k, f in modes if k == 'E2' ]
@@ -361,8 +446,11 @@ def summary():
                    f'{k} {v:.5f} ({100 * ( v / s[k][2] - 1 ):+.0f}% from'
                    ' Schulz)' for k, v in msd.items() ) + ', at 20K: '
                + ', '.join( f'{k} {v:.5f}' for k, v in m20.items() ) )
+        vd = vdos_debye( f )
         print( '  Debye temperature of the E^2 limit: ' + ', '.join(
-            f'{k} {v:.0f} K' for k, v in vdos_debye( f ).items() ) )
+            f'{k} {v:.0f} K' for k, v in vd.items() ) + ', both'
+               f' {np.mean( [ v**-3 for v in vd.values() ] )**( -1 / 3 ):.0f}'
+               ' K' )
         for el in elements:
             E, gg = compare.full_vdos( f, el )
             lo = E < 0.02
@@ -372,7 +460,16 @@ def summary():
     vm, td = measured_debye()
     print( f'Gerlich et al. (as quoted): Debye mean velocity {vm:.3f} km/s,'
            f' Debye temperature {td:.0f} K' )
-    ram, _ = nipko()
+    es = elastic_sound()
+    vm = es['debye_mean'][0]
+    print( 'McNeil et al. 1993 (elastic constants): sound along a ' + ', '.join(
+        f'{x:.3f}({1e3 * e:.0f})' for x, e in es['a'] ) + ', along c '
+           + ', '.join( f'{x:.3f}({1e3 * e:.0f})' for x, e in es['c'] )
+           + ' km/s, Debye mean velocity {:.3f}({:.0f}) km/s, Debye'
+           ' temperature {:.0f}({:.0f}) K'.format(
+               es['debye_mean'][0], 1e3 * es['debye_mean'][1],
+               *es['debye_temperature'] ) )
+    ram = raman()
     for k in ( 'phonondb', 'phonondb_without_nac', 'mp' ):
         v = ph( k )
         c_ = v['msd_meshes']
@@ -383,10 +480,13 @@ def summary():
                f' ({100 * ( v["sound"]["debye_mean"] / vm - 1 ):+.1f}%),'
                ' Debye temperature'
                f' {debye_temperature( v["sound"]["debye_mean"] ):.0f} K' )
-        print( '  sound along a ' + ', '.join( f'{x:.2f}' for x in
-                                               v['sound']['a'][0] )
-               + ', along c ' + ', '.join( f'{x:.2f}' for x in
-                                           v['sound']['c'][0] ) + ' km/s' )
+        print( '  sound along a ' + ', '.join(
+            f'{x:.2f} ({100 * ( x / y - 1 ):+.1f}%)' for x, ( y, _ ) in zip(
+                sorted( v['sound']['a'][0] ), es['a'], strict = True ) )
+               + ', along c ' + ', '.join(
+            f'{x:.2f} ({100 * ( x / y - 1 ):+.1f}%)' for x, ( y, _ ) in zip(
+                sorted( v['sound']['c'][0] ), es['c'], strict = True ) )
+               + ' km/s (against McNeil et al.)' )
         print( '  uij at 293K: ' + ', '.join(
             f'{st} U11 {x["uij"][0]:.5f} U33 {x["uij"][2]:.5f} anisotropy'
             f' {x["anisotropy"]:.3f}' for st, x in v['sites'].items() ) )
@@ -447,10 +547,10 @@ SEDM_REF = ref( [ 'D.Sedmidubsky', 'J.Leitner', 'P.Svoboda', 'Z.Sofer',
                 ' A(III)N. Experiment and calculation', 'Journal of Thermal'
                 ' Analysis and Calorimetry 95 (2009) 403-407', 2009,
                 '10.1007/s10973-008-9246-1' )
-NIPKO_REF = ref( [ 'J.C.Nipko', 'C.-K.Loong' ], 'Phonon excitations and'
-                 ' related thermal properties of aluminum nitride',
-                 'Physical Review B 57 (1998) 10550-10554', 1998,
-                 '10.1103/PhysRevB.57.10550' )
+MCNEIL_REF = ref( [ 'L.E.McNeil', 'M.Grimsditch', 'R.H.French' ],
+                  'Vibrational spectroscopy of aluminum nitride', 'Journal'
+                  ' of the American Ceramic Society 76 (1993) 1132-1136',
+                  1993, '10.1111/j.1151-2916.1993.tb03730.x' )
 PHONONDB_REF = ref( [ 'A.Togo' ], 'First-principles phonon calculations with'
                     ' phonopy and phono3py', 'Journal of the Physical Society'
                     ' of Japan 92 (2023) 012001', 2023,
@@ -468,7 +568,7 @@ def raman_dev( key ):
     # Calculated/measured - 1 of the zone centre energies: {label: value},
     # the LO energies of phonondb (with Born charges) along c (A1) and a
     # (E1).
-    ram, _ = nipko()
+    ram = raman()
     v = ph( key )
     modes = sorted( v['gamma']['modes'], key = lambda x: x[1] )
     e2 = [ MEV_PER_THZ * f for k, f in modes if k == 'E2' ]
@@ -492,6 +592,14 @@ def thermo_dev( f, temps = ( 100, 200, 298.15 ) ):
     s = NAT * compare.entropy_file( f, T[idx] )
     return cv / cp[idx] - 1, s / S[idx] - 1, s[-1]
 
+def sdev( key ):
+    # Sound velocities of a calculation against those of the elastic
+    # constants of McNeil et al. (both ascending): {'a': [...], 'c': [...]}.
+    es, v = elastic_sound(), ph( key )['sound']
+    return { d : [ x / y - 1 for x, ( y, _ ) in zip( sorted( v[d][0] ), es[d],
+                                                     strict = True ) ]
+             for d in ( 'a', 'c' ) }
+
 def validation():
     # Texts of the validation page, written for the proposed data file
     # (output/) as the data file of the material, with the curves of the
@@ -505,7 +613,10 @@ def validation():
     msd = msd_at( fp, 293 )
     msdm = msd_at( fm, 293 )
     rp, rm = raman_dev( 'phonondb' ), raman_dev( 'mp' )
-    vm, td = measured_debye()
+    es = elastic_sound()
+    vm, evm = es['debye_mean']
+    td, etd = es['debye_temperature']
+    vg, _ = measured_debye()
     vp = ph()['sound']['debye_mean']
     vmp = ph( 'mp' )['sound']['debye_mean']
     _, cp, _ = janaf_range( 100, 1000 )
@@ -521,8 +632,11 @@ def validation():
         f' 298.15 K {smp:.2f} J/(K mol AlN) ({fn}: {sp:.2f}), its lowest'
         f' Raman mode (E2) {pct( rm["E2(low)"] )} from the measured one'
         f' ({fn}: {pct( rp["E2(low)"] )}), its mean sound velocity'
-        f' {pct( vmp / vm - 1 )} from that of polycrystalline AlN ({fn}:'
-        f' {pct( vp / vm - 1 )}), and its mean squared displacements'
+        f' {pct( vmp / vm - 1 )} from that of the elastic constants of'
+        f' McNeil et al. 1993 ({fn}: {pct( vp / vm - 1 )}), its longitudinal'
+        f' acoustic branch along c {pct( sdev( "mp" )["c"][2] )} ({fn}:'
+        f' {pct( sdev( "phonondb" )["c"][2] )}), and its mean squared'
+        ' displacements'
         f' at 293 K {msdm["Al"]:.5f} (Al) and {msdm["N"]:.5f} Aa^2 (N)'
         f' ({fn}: {msd["Al"]:.5f} and {msd["N"]:.5f} Aa^2).' )
     cp_comment = (
@@ -574,22 +688,32 @@ def validation():
         f' {pct( msd["Al"] / s["Al"][2] - 1, 0 )} from the measured ones.' )
     def lst( r, keys ):
         return ', '.join( f'{k} {pct( r[k] )}' for k in keys )
+    sp_, sm_ = sdev( 'phonondb' ), sdev( 'mp' )
     disp_comment = (
-        'No measured phonon dispersion of AlN was found. At the zone centre:'
-        ' the Raman energies of McNeil et al. 1993 at room temperature, as'
-        f' given by Nipko and Loong 1998. The branches of {fn}, phonondb'
-        ' mp-661 (PBEsol, with Born charges), give '
+        'Raman energies of single crystal AlN at room temperature (McNeil et'
+        ' al. 1993, +-1 cm^-1) and the sound velocities of the elastic'
+        ' constants they measured by Brillouin scattering (with their'
+        ' density, 3.255 g/cm^3). The phonon dispersion measured by inelastic'
+        ' X-ray scattering (Schwoerer-Boehning et al. 1999, resolution about 9'
+        f' meV) is published only as a figure. The branches of {fn},'
+        ' phonondb mp-661 (PBEsol, with Born charges), give '
         + lst( rp, ( 'E2(low)', 'E2(high)', 'A1(TO)', 'E1(TO)', 'A1(LO)',
                      'E1(LO)' ) )
-        + ' from the measured energies. Their mean sound velocity'
+        + ' from the measured energies, transverse acoustic velocities'
+        f' {pct( sp_["a"][0] )} and {pct( sp_["a"][1] )} along a and'
+        f' {pct( sp_["c"][0] )} along c, longitudinal {pct( sp_["a"][2] )}'
+        f' and {pct( sp_["c"][2] )}. Their mean sound velocity'
         f' <1/v^3>^(-1/3) is {vp:.2f} km/s, {pct( vp / vm - 1 )} from'
-        f' {vm:.2f} km/s of the longitudinal and shear velocities of'
-        ' polycrystalline AlN (Gerlich et al. 1986, 10.1 and 6.3 km/s), a'
-        f' Debye temperature of {td:.0f} K. The force constants of the'
+        f' {vm:.2f}({round( 100 * evm ):d}) km/s of the elastic constants, a'
+        f' Debye temperature of {td:.0f}({etd:.0f}) K (polycrystalline AlN,'
+        f' Gerlich et al. 1986: {vg:.2f} km/s). The force constants of the'
         ' Materials Project (mp-661, pheasy, with its Born charges) give '
         + lst( rm, ( 'E2(low)', 'E2(high)', 'A1(TO)', 'E1(TO)', 'A1(LO)',
                      'E1(LO)' ) )
-        + f' and a mean sound velocity of {vmp:.2f} km/s.' )
+        + f', transverse acoustic velocities {pct( sm_["a"][0] )},'
+        f' {pct( sm_["a"][1] )} and {pct( sm_["c"][0] )}, longitudinal'
+        f' {pct( sm_["a"][2] )} and {pct( sm_["c"][2] )}, and a mean sound'
+        f' velocity of {vmp:.2f} km/s.' )
     sec = lambda k: max( ph( k )['bands'][d]['max_second_difference'] # noqa: E731
                          for d in ( 'Gamma-M', 'Gamma-K', 'Gamma-A' ) )
     def line_reason( k ):
@@ -607,8 +731,8 @@ def validation():
     return f'''\
 # Validation of {fn} against the heat
 # capacity and entropy of NIST-JANAF and Sedmidubsky et al. 2009, the
-# displacements of Schulz and Thiemann 1977 and the Raman energies of
-# McNeil et al. 1993.
+# displacements of Schulz and Thiemann 1977 and the Raman energies and
+# elastic constants of McNeil et al. 1993.
 
 [[datafile]]
 file = "{fn_mp}"
@@ -692,10 +816,15 @@ no_data_reason = {q( vdos_reason )}
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-M", "Gamma-K", "Gamma-A"]
+direction_vectors = {{ "Gamma-M" = [1, 0, 0], "Gamma-K" = [1, 1, 0],\
+ "Gamma-A" = [0, 0, 1] }}
 comment = {q( disp_comment )}
 
 [[plot.data]]
-literature = "nipko1998_aln_raman"
+literature = "mcneil1993_aln_raman"
+
+[[plot.data]]
+literature = "mcneil1993_aln_sound"
 
 [[plot.data]]
 literature = "togo_phonondb_mp661_aln"
@@ -778,18 +907,42 @@ def datalib():
             'uij_AA2' : [ float( r[comp] ) ],
             'uij_err_AA2' : [ 1e-4 * float( r[comp + '_err'] ) ] }
           for comp in ( 'U11', 'U33' ) ] )
-    ram, _ = nipko()
+    sample = ( ' single crystal of AlN grown by sublimation-recondensation'
+               ' at 2250 C (343(17) ppm by weight of oxygen), at room'
+               ' temperature (taken as 293 K)' )
     compare.export_literature(
-        'nipko1998_aln_raman', NIPKO_REF, 'Energies of the optical phonons of'
-        ' AlN at the zone centre at room temperature (taken as 293 K), from'
-        ' the Raman measurements on a single crystal of L.E.McNeil,'
-        ' M.Grimsditch and R.H.French, Journal of the American Ceramic'
-        ' Society 76 (1993) 1132, as given in Table II of the publication,'
-        ' one series per mode (A1 and E1 transverse (TO) and longitudinal'
-        ' (LO) optical modes, low and high E2 modes).', 'dispersion',
-        [ { 'temperature_K' : 293.0, 'direction' : 'Gamma', 'branch' : k,
-            'method' : 'Raman', 'xi' : [ 0.0 ], 'energy_meV' : [ v ] }
-          for k, v in ram.items() ] )
+        'mcneil1993_aln_raman', MCNEIL_REF, 'Energies of the optical phonons'
+        ' at the zone centre measured by Raman scattering on a' + sample
+        + ', all with an error of 1.0 cm^-1, Table II of the publication, one'
+        ' series per mode (A1 and E1 transverse (TO) and longitudinal (LO)'
+        ' optical modes, low and high E2 modes, both printed E2).',
+        'dispersion',
+        [ { 'temperature_K' : 293.0, 'direction' : 'Gamma',
+            'branch' : k.split( '(' )[0] if k.startswith( 'E2' ) else k,
+            'method' : 'Raman', 'xi' : [ 0.0 ], 'wavenumber_invcm' : [ v ],
+            'wavenumber_err_invcm' : [ RAMAN_ERR ] }
+          for k, v in raman( 1.0 ).items() ] )
+    es = elastic_sound()
+    pol = { 'a' : ( 'TA (along c)', 'TA (in plane)', 'LA' ),
+            'c' : ( 'TA', 'TA', 'LA' ) }
+    compare.export_literature(
+        'mcneil1993_aln_sound', MCNEIL_REF, 'Sound velocities v = sqrt(C/rho)'
+        ' of the elastic constants measured by Brillouin scattering on a'
+        + sample + ', Table IV of the publication, with the density used'
+        ' there, 3.255 g/cm^3: in the basal plane (the same along Gamma-M and'
+        ' Gamma-K) sqrt(C44/rho) (TA polarised along c), sqrt(C66/rho) with'
+        ' C66 = (C11-C12)/2 (TA in the plane) and sqrt(C11/rho) (LA), along c'
+        ' sqrt(C44/rho) (both TA) and sqrt(C33/rho) (LA), with the errors of'
+        ' the constants.', 'sound_velocity',
+        [ { 'temperature_K' : 293.0, 'direction' : d, 'branch' : b,
+            'velocity_m_per_s' : round( 1e3 * v ),
+            'velocity_err_m_per_s' : round( 1e3 * e ),
+            'method' : 'elastic constants' }
+          for d, k in ( ( 'Gamma-M', 'a' ), ( 'Gamma-K', 'a' ),
+                        ( 'Gamma-A', 'c' ) )
+          for i, ( b, ( v, e ) ) in enumerate( zip( pol[k], es[k],
+                                                    strict = True ) )
+          if not ( k == 'c' and i == 1 ) ] )
     export_bands(
         'phonondb', 'togo_phonondb_mp661_aln', PHONONDB_REF,
         'Phonon branches of AlN calculated with phonopy from the force'

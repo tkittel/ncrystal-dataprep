@@ -1,0 +1,14 @@
+# L. E. McNeil, M. Grimsditch and R. H. French, J. Am. Ceram. Soc. 76 (1993)
+# 1132, Table IV (p. 1135): elastic constants of single crystal AlN (GPa)
+# from Brillouin scattering at room temperature, with their uncertainties
+# (for C33 and C13 set by fits to two data sets separately, otherwise the
+# variation along high symmetry directions, p. 1135), and the values of
+# Tsubouchi et al. 1981 (ref. 11, surface acoustic waves on thin films, no
+# uncertainties) printed beside them. The density used, 3.255 g/cm^3, is in
+# the text (p. 1135).
+constant,value_GPa,err_GPa,ref11_GPa
+C11,410.5,10.0,345
+C33,388.5,10.0,395
+C44,124.6,4.5,118
+C12,148.5,10.0,125
+C13,98.9,3.5,120

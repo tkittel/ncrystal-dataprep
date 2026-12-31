@@ -372,9 +372,11 @@ def phonopy_modes( key ):
     return f
 
 @functools.cache
-def shell_model():
+def shell_model( key = 'shellmodel' ):
     return json.loads( ( matutils.subdir( 'output' )
-                         / 'shellmodel_fit.json' ).read_text() )
+                         / f'{key}_fit.json' ).read_text() )
+
+LBL_ROOM = 'shell model refitted at 295 K (check)'
 
 def calcs():
     # The calculations compared with the measured frequencies: key, label,
@@ -383,7 +385,9 @@ def calcs():
              ( 'phonondb', LBL_PDB, phonopy_modes( 'phonondb' ) ),
              ( 'nonac', 'phonondb without NAC (force constants of the file)',
                phonopy_modes( 'nonac' ) ),
-             ( 'mp', LBL_MP, phonopy_modes( 'mp' ) ) )
+             ( 'mp', LBL_MP, phonopy_modes( 'mp' ) ),
+             ( 'room', LBL_ROOM, sm.model_modes(
+                 shell_model( 'shellmodel295' )['model'] ) ) )
 
 def bands( fmodes ):
     # Branches (THz) along the paths at xi in steps of 0.01 (1e-3 for xi=0,
@@ -419,13 +423,15 @@ def offby( d ):
 def plot_dispersion( b ):
     plt = plots.plt()
     pts = sm.dorner()
+    buh = sm.buhrer( 295 )
     widths = [ np.linalg.norm( h ) * xm for _, _, h, xm in paths.values() ]
     fig, axs = plt.subplots( 1, 4, figsize = ( 7.6, 3.8 ), sharey = True,
                              width_ratios = widths, layout = 'constrained' )
     st = { 'shell' : { 'color' : 'C3', 'lw' : 1.4 },
            'phonondb' : { 'color' : 'C0', 'lw' : 1.0, 'ls' : '--' },
            'nonac' : { 'color' : '0.55', 'lw' : 0.8, 'ls' : ':' },
-           'mp' : { 'color' : 'C2', 'lw' : 0.8, 'ls' : '-.' } }
+           'mp' : { 'color' : 'C2', 'lw' : 0.8, 'ls' : '-.' },
+           'room' : { 'color' : 'C1', 'lw' : 0.8, 'ls' : (0, (5, 1, 1, 1)) } }
     for ax, ( name, ( dn, _, h, xm ) ) in zip( axs, paths.items(),
                                                strict = True ):
         s = np.linalg.norm( h )
@@ -440,6 +446,12 @@ def plot_dispersion( b ):
                      yerr = [ x['err'] for x in p ], fmt = 'o', ms = 3,
                      color = 'k', mfc = 'none', capsize = 1.5, lw = 0.8,
                      label = compare.measured( 'Dorner et al. 1976, 85 K' ) )
+        p = [ x for x in buh if x['direction'] == dn ]
+        ax.errorbar( [ x['xi'] * s for x in p ],
+                     [ x['frequency'] for x in p ],
+                     yerr = [ x['err'] for x in p ], fmt = '^', ms = 3,
+                     color = 'k', capsize = 1.5, lw = 0.8,
+                     label = compare.measured( 'Buhrer 1975, 295 K' ) )
         ax.set_title( name.replace( 'Gamma', 'G' ), loc = 'left',
                       fontsize = 8 )
         ax.set_xlim( 0, s * xm )
@@ -490,6 +502,107 @@ def dispersion_numbers():
             for t, r in lw.items() ) )
     return dev, out
 
+def rms( d ):
+    return float( np.sqrt( np.mean( d**2 ) ) )
+
+def buhrer_numbers():
+    # Each calculation against the energies of Buhrer 1975 at 80 and 295 K,
+    # per kind of branch, the measured change from 80 to 295 K, and the 80 K
+    # values against those of Dorner et al. at 85 K. Returns {T: {key:
+    # (mean, rms)}}, {kind: (n, change)} and {T: {key: {kind: rms}}}.
+    pts = sm.buhrer()
+    kinds = ( 'LA', 'TA', 'LO', 'TO' )
+    out, per = {}, {}
+    for t in ( 80, 295 ):
+        p = [ x for x in pts if x['T'] == t ]
+        meas = np.array( [ x['frequency'] for x in p ] )
+        kd = np.array( [ x['kind'] for x in p ] )
+        out[t], per[t] = {}, {}
+        for k, lbl, m in calcs():
+            d = sm.at_points( m, p ) / meas - 1
+            out[t][k] = ( float( d.mean() ), rms( d ) )
+            per[t][k] = { c : ( int( ( kd == c ).sum() ), float(
+                d[kd == c].mean() ), rms( d[kd == c] ) ) for c in kinds
+                          if ( kd == c ).any() }
+            print( f'{lbl}: against Buhrer 1975 at {t} K ({len( d )} modes)'
+                   f' {stats( d )}; ' + '; '.join(
+                       f'{c} ({n}) mean {pc( x )} rms {100 * y:.1f}%'
+                       for c, ( n, x, y ) in per[t][k].items() ) )
+    at = { ( x['printed'], x['xi'] ) : x for x in pts if x['T'] == 80 }
+    pairs = [ ( at[( x['printed'], x['xi'] )], x ) for x in pts
+              if x['T'] == 295 and ( x['printed'], x['xi'] ) in at ]
+    r = np.array( [ b['energy'] / a['energy'] - 1 for a, b in pairs ] )
+    kd = np.array( [ a['kind'] for a, _ in pairs ] )
+    soft = { c : ( int( ( kd == c ).sum() ), float( r[kd == c].mean() ) )
+             for c in kinds if ( kd == c ).any() }
+    print( f'Buhrer 1975, 295 K against 80 K ({len( r )} modes at both):'
+           f' {stats( r )}; ' + '; '.join(
+               f'{c} ({n}) {pc( x )}' for c, ( n, x ) in soft.items() ) )
+    soft['all'] = ( len( r ), float( r.mean() ) )
+    dn = { ( x['direction'], x['branch'], x['xi'] ) : x
+           for x in sm.unique( sm.dorner() ) }
+    pd = [ ( x, dn[( x['direction'], x['branch'], x['xi'] )] ) for x in pts
+           if x['T'] == 80 and ( x['direction'], x['branch'], x['xi'] ) in dn ]
+    r = np.array( [ a['frequency'] / b['frequency'] - 1 for a, b in pd ] )
+    print( f'Buhrer 1975 at 80 K against Dorner et al. at 85 K ({len( r )}'
+           f' modes at both): {stats( r )}' )
+    # LA at xi <= 0.2 against the line of the sound velocity of Barber et
+    # al. at 77 or 300 K (E = hbar v q, with the a0 of Buhrer's Table 1).
+    a0 = { int( x['T_K'] ) : float( x['a0_A'] )
+           for x in table( 'buhrer1975_table1_agbr.csv' ) }
+    for x in pts:
+        if x['kind'] == 'LA' and x['xi'] <= 0.2 and x['direction'] in (
+                'xi00', 'xixixi' ):
+            ev = elastic_velocities( 77 if x['T'] == 80 else 300 )
+            v = ev[0 if x['direction'] == 'xi00' else 5][2]
+            q = 2 * np.pi / a0[x['T']] * x['xi'] * np.linalg.norm(
+                sm.directions[x['direction']][1] )
+            e = 1e13 * 6.582119569e-13 * v * q
+            print( f'Buhrer 1975 {x["T"]} K {x["printed"]} xi={x["xi"]}:'
+                   f' {x["energy"]} meV, sound velocity line {e:.2f} meV'
+                   f' ({pc( x["energy"] / e - 1 )})' )
+    return out, soft, per
+
+def room_check( soft ):
+    # Checks, not candidates: the VDOS of the shell model refitted at 295 K
+    # (scripts/shellmodel.py), and the curves of the proposed file with all
+    # energies scaled by the mean change of the energies measured by Buhrer
+    # 1975 from 80 to 295 K. msd at 293 K, mean B and S(298.15 K) (J/(K mol
+    # AgBr), Cv against the Cp of Eastman and Milner. Returns {key: (msd, B,
+    # S, mean and rms of Cv/Cp-1 from 24 to 60 K, Cv/Cp-1 at 289 K)}.
+    from produce import composer, msd_293
+    from produce import curves as pcurves
+    x = 1 + soft['all'][1]
+    sets = { 'refit' : pcurves( 'shellmodel295' ),
+             'scaled' : { el : phonons.warped( cv, lambda E: x * E )
+                          for el, cv in pcurves( 'shellmodel' ).items() } }
+    out = {}
+    fit = shell_model( 'shellmodel295' )
+    print( f'{LBL_ROOM}: {fit["fit"]["points"]} modes at 295 K, rms'
+           f' {100 * fit["fit"]["rms_deviation"]:.1f}%, chi^2 per point'
+           f' {fit["fit"]["chi2_per_point"]:.1f}, parameters ' + ', '.join(
+               f'{k} {fit["model"][k]:.3f}' for k in sm.names_room ) )
+    for k, cv in sets.items():
+        c = composer( '' )
+        for el, v in cv.items():
+            c.set_dyninfo_vdos( el, *v )
+        m = msd_293( c )
+        S = 2 * review.entropy( cv, dict.fromkeys( elements, 0.5 ), 298.15 )
+        T, cp = eastman()
+        lo = T < 61
+        cvs = np.array( [ sum( compare.cv( *compare.full_curve( *cv[el] ),
+                                           t ) for el in elements )
+                          for t in T ] ) / cp - 1
+        out[k] = ( m, mean_b( m ), S, float( cvs[lo].mean() ),
+                   rms( cvs[lo] ), float( cvs[-1] ) )
+        print( f'{k} (x{x:.3f} for scaled): msd at 293 K ' + ', '.join(
+            f'{e} {v:.4f}' for e, v in m.items() )
+               + f' Aa^2, mean B {mean_b( m ):.2f} Aa^2, S(298.15 K) {S:.2f}'
+               f' J/(K mol AgBr), Cv/Cp-1 from 24 to 60 K mean'
+               f' {pc( cvs[lo].mean() )} rms {100 * rms( cvs[lo] ):.1f}%, at'
+               f' {T[-1]:g} K {pc( cvs[-1] )}' )
+    return out
+
 # ---------------------------------------------------------------- sound
 
 SOUND = ( ( 'Gamma-X', '[100]', ( 1, 0, 0 ), ( 1, 0, 0 ) ),
@@ -527,7 +640,8 @@ def model_sound( fmodes, a, k = 0.005 ):
 
 def sound_all():
     # {key: [v]} of the calculations, in the order of SOUND.
-    a = { 'shell' : shell_model()['model']['a'] }
+    a = { 'shell' : shell_model()['model']['a'],
+          'room' : shell_model( 'shellmodel295' )['model']['a'] }
     out = {}
     for k, _, m in calcs():
         ac = a.get( k ) or 2 * phonopy_obj( k ).primitive.cell[0][1]
@@ -686,12 +800,15 @@ barber_ref = ref( [ 'R.Barber', 'J.R.Buchanan', 'L.S.Cain' ], 'The'
                   ' second-order elastic constants of AgBr from 77 to 300 K',
                   'Journal of Physics and Chemistry of Solids 46 (1985)'
                   ' 249-252', 1985, '10.1016/0022-3697(85)90038-1' )
+buhrer_ref = ref( [ 'W.Buhrer' ], 'Crystal dynamics of silver bromide at 80'
+                  ' and 295 K', 'physica status solidi (b) 68 (1975)'
+                  ' 739-748', 1975, '10.1002/pssb.2220680235' )
 lowndes_ref = ref( [ 'R.P.Lowndes', 'D.H.Martin' ], 'Dielectric dispersion'
                    ' and the structures of ionic lattices', 'Proceedings of'
                    ' the Royal Society of London A 308 (1969) 473-496', 1969,
                    '10.1098/rspa.1969.0021' )
 
-def validation( dev, sel, snd, ent ):
+def validation( dev, sel, snd, ent, buh, soft, per, room ):
     T, cp, calc = cp_numbers()
     msd = msd_room()
     b, eb = srinivas()
@@ -753,7 +870,13 @@ def validation( dev, sel, snd, ent ):
             ' and the recommended value of Butt et al. 1993, from a lattice'
             f' dynamical model. At {TROOM:g} K the msd of the curves is'
             f' {msd["shell"][el]:.4f} Aa^2 (B = {msd["shell"][el] / B2MSD:.2f}'
-            f' Aa^2), their mass weighted mean B {mb["shell"]:.2f} Aa^2.' )
+            f' Aa^2), their mass weighted mean B {mb["shell"]:.2f} Aa^2. The'
+            ' phonon energies measured at 295 K (Buhrer 1975) are'
+            f' {pc( -soft["all"][1] ).lstrip( "+" )} lower than at 80 K: the'
+            ' curves with all energies lowered so give a mean B of'
+            f' {room["scaled"][1]:.2f} Aa^2, but a heat capacity'
+            f' {pc( room["scaled"][3] ).lstrip( "+" )} above the measured one'
+            ' from 24 to 60 K.' )
     def msd_plot( el ):
         return f'''[[plot]]
 kind = "msd"
@@ -798,7 +921,20 @@ extra = true
         ' velocities of the shell model are off from those at 77 K by'
         f' {offby( sd77["shell"] )}, those of phonondb by'
         f' {offby( sd77["phonondb"] )}. The transverse optic frequency'
-        f' changes by {pc( to_change )} from 2 to 290 K.' )
+        f' changes by {pc( to_change )} from 2 to 290 K. At 295 K (Buhrer'
+        ' 1975, neutrons, his values at 80 K on request) the energies are'
+        f' {pc( soft["all"][1] )} from those at 80 K on average (longitudinal'
+        f' optic {pc( soft["LO"][1] )}, the other branches'
+        f' {pc( max( soft[c][1] for c in ( "LA", "TA", "TO" ) ) )} to'
+        f' {pc( min( soft[c][1] for c in ( "LA", "TA", "TO" ) ) )}). The shell'
+        f' model is off from them by {pc( buh[295]["shell"][0] )} on average'
+        f' (rms {100 * buh[295]["shell"][1]:.1f}%, transverse acoustic'
+        f' {pc( per[295]["shell"]["TA"][1] )}), phonondb by'
+        f' {pc( buh[295]["phonondb"][0] )} (rms'
+        f' {100 * buh[295]["phonondb"][1]:.1f}%, transverse acoustic'
+        f' {pc( per[295]["phonondb"]["TA"][1] )}): no harmonic calculation'
+        ' follows this softening. The low wave vector LA values of the'
+        ' publication scatter around the lines of the sound velocities.' )
     branch_reason = (
         'Each mode is named by its polarisation: along the line (L) or across'
         ' it (T, along [xixi0] and [1xi0] T1 polarised along [001], as in the'
@@ -813,7 +949,8 @@ extra = true
     return f'''\
 # Validation of {fn} against the calorimetry of Eastman and
 # Milner and the NBS tables, the measured Debye-Waller factors, the phonon
-# frequencies of Dorner et al. and the elastic constants of Barber et al.
+# frequencies of Dorner et al. and Buhrer and the elastic constants of Barber
+# et al.
 
 [[datafile]]
 file = "{fn_phonondb}"
@@ -868,6 +1005,10 @@ comment = {q( disp_comment )}
 literature = "dorner1976_agbr"
 
 [[plot.data]]
+literature = "buhrer1975_agbr"
+extra_temperatures = [80]
+
+[[plot.data]]
 literature = "lowndes1969_agbr"
 
 [[plot.data]]
@@ -902,8 +1043,9 @@ def bands_series( x ):
                'frequency_THz' : [ round( float( y ), 3 ) + 0.0 for y in f ] }
              for name, ( xi, d ) in x.items() for br, f in d.items() ]
 
-def datalib( b, dev, sel, snd, ent ):
-    compare.export_validation( fn, validation( dev, sel, snd, ent ) )
+def datalib( b, dev, sel, snd, ent, buh, soft, per, room ):
+    compare.export_validation( fn, validation( dev, sel, snd, ent, buh,
+                                               soft, per, room ) )
     compare.export_datafile( fn_phonondb )
     T, cp = eastman()
     compare.export_literature(
@@ -1004,6 +1146,37 @@ def datalib( b, dev, sel, snd, ent ):
         ' frequencies at the zone centre are given once (direction Gamma).'
         ' The value 0.89 THz at (1,0.1,0) has a broken second digit in the'
         ' print.', 'dispersion', series )
+    series = []
+    for p in sm.buhrer():
+        d, br = p['printed']
+        name = 'Gamma' if d == 'Gamma' else next(
+            k for k, v in paths.items() if v[0] == p['direction'] )
+        s = next( ( s for s in series if s['temperature_K'] == p['T']
+                    and s['direction'] == name and s['branch'] == br ), None )
+        if s is None:
+            s = { 'temperature_K' : float( p['T'] ), 'direction' : name,
+                  'branch' : br, 'xi' : [], 'energy_meV' : [],
+                  'energy_err_meV' : [] }
+            if name == 'Gamma':
+                s['method'] = 'neutron'
+            series.append( s )
+        s['xi'].append( p['xi'] )
+        s['energy_meV'].append( p['energy'] )
+        s['energy_err_meV'].append( p['err_meV'] )
+    compare.export_literature(
+        'buhrer1975_agbr', buhrer_ref,
+        'Phonon energies of a single crystal of AgBr at 80 and 295 K measured'
+        ' by coherent inelastic neutron scattering (triple axis), with the'
+        ' statistical errors printed, Tables 2a and 2b of the publication,'
+        ' along (xi,0,0) (Gamma-X), (xi,xi,0) (Gamma-K-X), (xi,xi,xi)'
+        ' (Gamma-L) and, at 80 K only, (1,xi,0) (X-W-X), xi in units of 2'
+        ' pi/a, and at the zone centre (direction Gamma). Branch labels as'
+        ' published: by the irreducible representation of the wave vector,'
+        ' the upper of each pair optic and the lower acoustic whatever the'
+        ' polarisation (along (xi,xi,0) TO1 and TA1 are polarised along'
+        ' [001], along (1,xi,0) TO1 continues the LO mode at X). The value'
+        ' 12.4 meV at (1,0.7,0), LO, 80 K, is printed "12 4".', 'dispersion',
+        series )
     lw = lowndes()
     compare.export_literature(
         'lowndes1969_agbr', lowndes_ref,
@@ -1089,10 +1262,12 @@ def main():
     b = { k : bands( m ) for k, _, m in calcs() }
     plot_dispersion( b )
     dev, sel = dispersion_numbers()
+    buh, soft, per = buhrer_numbers()
+    room = room_check( soft )
     snd = sound_numbers()
     plot_xs()
     plot_elements()
-    datalib( b, dev, sel, snd, ent )
+    datalib( b, dev, sel, snd, ent, buh, soft, per, room )
     review.summary( [ ( 'NCrystal 4.4.6', stdlib() ),
                       ( 'proposed (shell model)', proposed() ),
                       ( 'phonondb', alt_phonondb() ),

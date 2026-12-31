@@ -1,0 +1,69 @@
+{
+ "id": "mcneil1993_aln_raman",
+ "reference": {
+  "authors": ["L.E.McNeil", "M.Grimsditch", "R.H.French"],
+  "title": "Vibrational spectroscopy of aluminum nitride",
+  "publication": "Journal of the American Ceramic Society 76 (1993) 1132-1136",
+  "year": 1993,
+  "doi": "10.1111/j.1151-2916.1993.tb03730.x"
+ },
+ "origin": "Energies of the optical phonons at the zone centre measured by Raman scattering on a single crystal of AlN grown by sublimation-recondensation at 2250 C (343(17) ppm by weight of oxygen), at room temperature (taken as 293 K), all with an error of 1.0 cm^-1, Table II of the publication, one series per mode (A1 and E1 transverse (TO) and longitudinal (LO) optical modes, low and high E2 modes, both printed E2).",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "E2",
+   "method": "Raman",
+   "xi": [0.0],
+   "wavenumber_invcm": [252.0],
+   "wavenumber_err_invcm": [1.0]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "A1(TO)",
+   "method": "Raman",
+   "xi": [0.0],
+   "wavenumber_invcm": [614.0],
+   "wavenumber_err_invcm": [1.0]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "E2",
+   "method": "Raman",
+   "xi": [0.0],
+   "wavenumber_invcm": [660.0],
+   "wavenumber_err_invcm": [1.0]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "E1(TO)",
+   "method": "Raman",
+   "xi": [0.0],
+   "wavenumber_invcm": [673.0],
+   "wavenumber_err_invcm": [1.0]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "A1(LO)",
+   "method": "Raman",
+   "xi": [0.0],
+   "wavenumber_invcm": [893.0],
+   "wavenumber_err_invcm": [1.0]
+  },
+  {
+   "temperature_K": 293.0,
+   "direction": "Gamma",
+   "branch": "E1(LO)",
+   "method": "Raman",
+   "xi": [0.0],
+   "wavenumber_invcm": [916.0],
+   "wavenumber_err_invcm": [1.0]
+  }
+ ]
+}

@@ -28,14 +28,17 @@
 - An alternative with the force constants and Born charges of the
   Materials Project (`output/AlN_sg186_AluminumNitride_mp.ncmat`, pheasy)
   gives the same heat capacity and entropy within 0.2% and is shown as an
-  extra data file. It is softer at low energy (E2(low) -7.5%, mean sound
-  velocity -7.7%), closer for the LO modes (-1.6% and -1.4%, phonondb
+  extra data file. It is softer at low energy (E2(low) -7.7%, mean sound
+  velocity -9.6%), closer for the LO modes (-1.6% and -1.4%, phonondb
   -2.5% and -2.3%).
 - All DFT candidates are a little soft at low energy: the lowest Raman
-  mode (E2) is 6.4% (phonondb) and 7.5% (Materials Project) below the
-  measured one, and the mean sound velocity 5.1% and 7.7% below that of
-  polycrystalline AlN. The calorimetry does not settle a scaling (see
-  Dynamics).
+  mode (E2) is 6.5% (phonondb) and 7.7% (Materials Project) below the
+  measured one, and the mean sound velocity 7.0% and 9.6% below that of
+  the elastic constants measured on a single crystal by Brillouin
+  scattering (McNeil et al. 1993: 7.08(9) km/s, Debye temperature
+  965(12) K). The transverse acoustic velocities of phonondb are 5 to 7%
+  low, its longitudinal ones within 2.6%. The calorimetry does not settle a
+  scaling (see Dynamics).
 - The X-ray displacements of Schulz and Thiemann 1977 are 16% (Al) and
   25% (N) above phonondb, which the heat capacity rules out.
 
@@ -105,11 +108,31 @@ them.
   the independent values of Demidenko et al. 1975 (55 to 330 K): S(298.15
   K) = 4.804 cal/(K mol) = 20.100 J/(K mol), H(298.15 K) - H(0) = 925
   cal/mol = 3.870 kJ/mol. In `input/janaf_Al-071_text.csv`.
+- L. E. McNeil, M. Grimsditch and R. H. French 1993: Raman and Brillouin
+  scattering at room temperature on an amber single crystal grown by
+  sublimation-recondensation (343(17) ppm by weight of oxygen). Table II:
+  the six Raman modes (252 and 660 cm^-1 E2, 614 A1(TO), 673 E1(TO), 893
+  A1(LO), 916 E1(LO), all +-1.0 cm^-1, the silent B1 modes not seen).
+  Table IV: the five elastic constants with their uncertainties (C11
+  410.5(100), C33 388.5(100), C44 124.6(45), C12 148.5(100), C13 98.9(35)
+  GPa), with the density 3.255 g/cm3 of the text (0.25% below the X-ray
+  density of the cell, 3.2633). The temperature dependence and widths of
+  the modes are only in figures. In `input/mcneil1993_table2.csv` and
+  `input/mcneil1993_table4.csv`.
+- M. Schwoerer-Boehning, A. T. Macrander, M. Pabst and P. Pavone 1999:
+  phonon dispersion of AlN by inelastic X-ray scattering (resolution about
+  9 meV, no error bars, temperature not stated) along Gamma-K-M-Gamma-A,
+  in Fig. 2 only, together with their LDA calculation. Not digitised:
+  `ncdataprep.digitise` traces curves, not markers, the points sit on the
+  calculated lines, and the elastic constants and Raman energies of McNeil
+  et al. already measure the acoustic slopes and the zone centre that
+  decide between the candidates. The text calls the agreement of their
+  calculation with the points remarkable, with minor discrepancies where
+  close branches were not resolved.
 - J. C. Nipko and C.-K. Loong 1998: generalised phonon density of states
   of AlN powder by inelastic neutron scattering (figure only), and their
   Table II: zone centre energies from the Raman data of McNeil et al. 1993
-  (A1(TO) 76.1, E1(TO) 83.4, A1(LO) 110.7, E1(LO) 113.6, E2 31.2 and 81.8
-  meV, the silent B1 modes not measured) and longitudinal and shear sound
+  (the same values in meV, rounded) and longitudinal and shear sound
   velocities of polycrystalline AlN from Gerlich et al. 1986 (10.1 and 6.3
   km/s). Its model column was fitted to the Raman energies, so it is not
   compared. In the text a Debye
@@ -131,9 +154,7 @@ them.
   and other compounds (11026036 is Al2O3, 23102006 AlMg3). No thermal
   cross sections of AlN.
 - Not open access, not read: the Cp of Mah et al. 1961 and of Koshchenko
-  et al. 1984 (from 5 K), the inelastic X-ray dispersion of
-  Schwoerer-Boehning et al. 1999 and the elastic constants of McNeil et
-  al. 1993 (`open.json`, papers_wanted).
+  et al. 1984 (from 5 K, `open.json`, papers_wanted).
 
 ## Structure
 
@@ -216,9 +237,10 @@ lies between them (+3.3% and -0.4%). A check, not proposed: the phonondb energie
 scaled by 1.02 give Cv/Cp-1 of +3.4% at 100 K and S 0.3% above JANAF at
 298.15 K. Scaled by 1.035 they bring Cv to Cp at 100 K (+0.2%) but S
 1.8% below JANAF and 5.4% below Sedmidubsky. Scaling only the low
-energies by the ratio of the E2(low) mode (x1.068 below 30 meV, x1.009
-above 70 meV) gives Cv 3.3% below Cp at 100 K. No scaling fits all three
-measurements, and the low temperature Cp behind JANAF (Mah et al. 1961)
+energies by the ratio of the E2(low) mode (x1.070 below 30 meV, x1.009
+above 70 meV), about what the elastic constants ask for, gives Cv 3.6%
+below Cp at 100 K and S 2.1% below JANAF at 298.15 K. No scaling fits all
+three measurements, and the low temperature Cp behind JANAF (Mah et al. 1961)
 and the Cp below 50 K of Koshchenko et al. 1984 could not be read
 (`open.json`). The proposed file keeps phonondb as calculated.
 
@@ -229,35 +251,50 @@ and anharmonicity.
 
 ![Dispersion](results/plots/dispersion.svg)
 
-Zone centre energies (meV) against the Raman data of McNeil et al. 1993:
+Zone centre energies (meV) against the Raman data of McNeil et al. 1993
+(Table II, cm^-1 converted, +-0.12 meV):
 
 | | E2(low) | B1 (silent) | A1(TO) | E2(high) | E1(TO) | A1(LO) | E1(LO) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| measured | 31.2 | | 76.1 | 81.8 | 83.4 | 110.7 | 113.6 |
-| phonondb | 29.20 (-6.4%) | 67.27 | 75.44 (-0.9%) | 81.20 (-0.7%) | 82.52 (-1.1%) | 107.94 (-2.5%) | 111.00 (-2.3%) |
-| Materials Project | 28.85 (-7.5%) | 66.91 | 76.83 (+1.0%) | 81.46 (-0.4%) | 83.81 (+0.5%) | 108.92 (-1.6%) | 112.01 (-1.4%) |
+| measured | 31.24 | | 76.13 | 81.83 | 83.44 | 110.72 | 113.57 |
+| phonondb | 29.20 (-6.5%) | 67.27 | 75.44 (-0.9%) | 81.20 (-0.8%) | 82.52 (-1.1%) | 107.94 (-2.5%) | 111.00 (-2.3%) |
+| Materials Project | 28.85 (-7.7%) | 66.91 | 76.83 (+0.9%) | 81.46 (-0.5%) | 83.81 (+0.4%) | 108.92 (-1.6%) | 112.01 (-1.4%) |
 
-Sound velocities from the slopes at 0.01 r.l.u. (km/s), and their Debye
-mean <1/v^3>^(-1/3) over directions:
+Sound velocities (km/s) of the elastic constants of McNeil et al. 1993
+(Table IV, Brillouin scattering, with their density 3.255 g/cm3: along a
+sqrt(C44/rho), sqrt(C66/rho) and sqrt(C11/rho), along c sqrt(C44/rho) and
+sqrt(C33/rho)), against those of the calculations from the slopes at 0.01
+r.l.u., and the Debye mean <1/v^3>^(-1/3) over directions (Christoffel
+equations, errors from the constants varied within theirs):
 
 | | along a (TA, TA, LA) | along c (TA, TA, LA) | Debye mean | Debye temperature |
 | --- | --- | --- | --- | --- |
-| phonondb | 5.75, 5.95, 10.94 | 5.86, 5.86, 10.91 | 6.59 (-5.1%) | 898 K |
-| Materials Project | 5.80, 6.05, 10.92 | 5.50, 5.50, 9.61 | 6.41 (-7.7%) | 873 K |
-| phonondb without Born charges | 5.43, 5.94, 10.95 | 5.86, 5.86, 12.88 | 6.90 (-0.6%) | 940 K |
+| measured (McNeil et al. 1993) | 6.19(11), 6.34(17), 11.23(14) | 6.19(11), 6.19(11), 10.93(14) | 7.08(9) | 965(12) K |
+| phonondb | 5.75 (-7.0%), 5.95 (-6.2%), 10.94 (-2.6%) | 5.86 (-5.2%), 5.86, 10.91 (-0.1%) | 6.59 (-7.0%) | 898 K |
+| Materials Project | 5.80 (-6.3%), 6.05 (-4.7%), 10.92 (-2.7%) | 5.50 (-11.1%), 5.50, 9.61 (-12.1%) | 6.41 (-9.6%) | 873 K |
+| phonondb without Born charges | 5.43 (-12.2%), 5.94 (-6.4%), 10.95 (-2.5%) | 5.86 (-5.2%), 5.86, 12.88 (+17.9%) | 6.90 (-2.6%) | 940 K |
 | polycrystal (Gerlich et al. 1986) | | | 6.94 | 946 K |
 
-The polycrystal velocities (10.1 and 6.3 km/s) give only an average.
-Without Born charges the longitudinal acoustic branch along c is steeper
-(12.88 against 10.91 km/s) and the LO-TO splitting measured by Raman is
-missing, so its closer mean velocity is not a better result. The Born
-charges of the Materials Project lower its longitudinal acoustic branch
-along c from 11.70 to 9.61 km/s, which makes it the softest candidate in
-the mean velocity. The E2(low) mode and the mean sound
-velocity both say that phonondb is about 5% soft in the low energy modes,
-in line with the heat capacity at 100 K. The Debye temperature of 800 to
-825 K from specific heat quoted by Nipko and Loong is below that of the
-sound velocities (946 K) and of all candidates.
+The E^2 parts of the VDOS curves below their first points give Debye
+temperatures of 826 K (data file, from 23.2 meV), 862 K (phonondb) and 837
+K (Materials Project): the curves start where the dispersion is no longer
+linear, so these are lower than the sound velocities give. The
+polycrystal velocities (10.1 and 6.3 km/s, quoted by Nipko and Loong)
+average to 2% below the single crystal ones.
+
+Without Born charges the longitudinal acoustic branch along c is far too
+steep (+17.9%) and the LO-TO splitting measured by Raman is missing, so
+its closer mean velocity is not a better result. The Born charges of the
+Materials Project lower its longitudinal acoustic branch along c from
+11.70 to 9.61 km/s, 12.1% below C33, which makes it the softest candidate.
+phonondb gets both longitudinal velocities within 2.6%, while its
+transverse acoustic ones are 5 to 7% low and its E2(low) mode (the
+transverse acoustic branch folded back at A) 6.5% low: its low energy
+modes are about 6% soft, which is in line with Cv 7.9% above the Cp of
+JANAF at 100 K, but more than the 3.5% that would bring Cv to that Cp (see
+above). The Debye temperature of 800 to 825 K from specific heat quoted by
+Nipko and Loong is far below that of the elastic constants (965(12) K, at
+room temperature) and of all candidates.
 
 ### Displacements
 
@@ -296,22 +333,27 @@ Delivered to ncrystal-datalib (`results/datalib/`, written by
 heat capacity against NIST-JANAF Al-071 up to 1000 K, of the entropy
 against NIST-JANAF and the value of Sedmidubsky et al. 2009, of the msd of
 Al and N and the uij of Al against Schulz and Thiemann 1977, of the phonon
-dispersion against the Raman energies, with the branches of phonondb and
-of the Materials Project, and of the phonon spectra (no measured data in
-numbers), with the Materials Project alternative as an extra data file,
-and the summary of `results/summary.md`. The sound velocities of the
-polycrystal have no direction, so they are only in the comment of the
-dispersion plot.
+dispersion against the Raman energies and the sound velocities of the
+elastic constants of McNeil et al. 1993, with the branches of phonondb
+and of the Materials Project, and of the phonon spectra (no measured data
+in numbers), with the Materials Project alternative as an extra data
+file, and the summary of `results/summary.md`. The sound velocities of
+the polycrystal have no direction, so they are only in the comment of the
+dispersion plot. The inelastic X-ray dispersion of Schwoerer-Boehning et
+al. 1999 is not shown (Fig. 2 only, not digitised, see Sources).
 
 ## Open issues
 
 - The proposed file (VDOS, structure reference, uij, header): decisions
   for the maintainer in `open.json`.
-- phonondb is about 5% soft in the low energy modes (E2(low), sound
-  velocities, Cv at 100 K), but the calorimetry (JANAF against
-  Sedmidubsky et al.) is not consistent enough to fix a scaling. The Cp of
-  Mah et al. 1961 and Koshchenko et al. 1984 (both not available free of
-  charge, papers_wanted) would help decide it.
+- phonondb is about 6% soft in the low energy modes (E2(low) -6.5%,
+  transverse sound velocities -5 to -7% against the single crystal elastic
+  constants of McNeil et al. 1993, Cv 7.9% above Cp at 100 K), but the
+  calorimetry (JANAF against Sedmidubsky et al.) is not consistent enough
+  to fix a scaling, and the scaling the spectroscopy asks for puts Cv 3.6%
+  below the Cp of JANAF at 100 K. The Cp of Mah et al. 1961 and Koshchenko
+  et al. 1984 (both not available free of charge, papers_wanted) would
+  help decide it.
 - The measured displacements disagree with all candidates and with the
   heat capacity. No neutron diffraction refinement with displacements was
   found.
@@ -329,6 +371,9 @@ dispersion plot.
   https://doi.org/10.1103/PhysRevB.57.10550
 - L. E. McNeil, M. Grimsditch and R. H. French, J. Am. Ceram. Soc. 76
   (1993) 1132-1136, https://doi.org/10.1111/j.1151-2916.1993.tb03730.x
+- M. Schwoerer-Boehning, A. T. Macrander, M. Pabst and P. Pavone, phys.
+  stat. sol. (b) 215 (1999) 177-180,
+  https://doi.org/10.1002/(SICI)1521-3951(199909)215:1<177::AID-PSSB177>3.0.CO;2-8
 - H. Kroencke, S. Figge, B. M. Epelbaum and D. Hommel, Acta Phys. Pol. A
   114 (2008) 1193-1200, https://doi.org/10.12693/APhysPolA.114.1193
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed., J. Phys. Chem.

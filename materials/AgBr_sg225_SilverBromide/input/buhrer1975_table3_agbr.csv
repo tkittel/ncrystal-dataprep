@@ -1,0 +1,27 @@
+# Buhrer, phys. stat. sol. (b) 68 (1975) 739, Table 3 (p. 746): parameters
+# of the eleven parameter shell model of AgBr (both ions polarisable,
+# Ag-Br and Br-Br short range forces, quadrupolar and rotational
+# deformability of Ag) fitted at 80 and 295 K, with their errors. Short range
+# forces A and B in units of e^2/2v (v the volume of the primitive cell, 1
+# Ag, 2 Br), Z in e, electrical polarisabilities alpha in Aa^3, mechanical
+# polarisabilities d in e, the quadrupolar (S_G12) and rotational (S_G15)
+# terms in e^2/2v. Z to S_G15 are printed once for both temperatures (only
+# the short range forces were refitted at 295 K, p. 745) and repeated here.
+# A11 and B11 are printed as 0 without error (left empty). E_stand (no unit
+# printed, meV by its definition on p. 745) and chi^2 of the fits.
+parameter,unit,value_80K,err_80K,value_295K,err_295K
+A12,e^2/2v,11.77,0.36,10.69,0.21
+B12,e^2/2v,-1.75,0.09,-1.79,0.11
+A11,e^2/2v,0,,0,
+B11,e^2/2v,0,,0,
+A22,e^2/2v,2.51,0.32,1.84,0.52
+B22,e^2/2v,-0.21,0.16,-0.07,0.09
+Z,e,0.89,0.02,0.89,0.02
+alpha1,Aa^3,1.36,0.86,1.36,0.86
+d1,e,0.01,0.02,0.01,0.02
+alpha2,Aa^3,3.54,0.21,3.54,0.21
+d2,e,0.17,0.05,0.17,0.05
+S_G12,e^2/2v,0.75,0.67,0.75,0.67
+S_G15,e^2/2v,0.56,0.52,0.56,0.52
+E_stand,,0.47,,0.61,
+chi2,,2.36,,3.70,
