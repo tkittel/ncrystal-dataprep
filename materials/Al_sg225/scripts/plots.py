@@ -26,18 +26,21 @@
 # force constants of Gilat and Nicklow 1966, other candidates), msd against
 # the measured B of Butt et al. 1988 and other models, its change with
 # temperature against Nicklow and Young 1966 and Flinn and McManus 1963,
-# heat capacity against Berg 1968, Phillips 1959 and Giauque and Meads 1941,
-# total cross sections against EXFOR data. Also the parts of the cross
+# heat capacity against Berg 1968, Phillips 1959 and Giauque and Meads 1941
+# (with Dickson et al. 2019 and Morishita et al. 2011 as checks), total
+# cross sections against EXFOR data. Also the parts of the cross
 # section at eV energies.
 
 import csv
 import functools
+import json
 import tarfile
 import tempfile
 
 import NCrystal as NC
 import numpy as np
 import produce
+from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq
 
 from ncdataprep import bvk, compare, matutils, plots, qe
@@ -110,19 +113,20 @@ def sears_msd( T ):
 
 # Validation plots for ncrystal-datalib. Cross sections: those it had, with
 # Zhitarev 1981, Malik 1970 and the ultracold data at 33 and 95.5K added
-# (Bally 1962 is left out: 25% above the other data beyond the Bragg
-# cut-off). Heat capacity up to room temperature, the end of the
-# measurements, where Cp is 4% above Cv. NIST-JANAF is left out: an
-# evaluation, with only four values in this range, all covered by
-# measurements. msd: the absolute values corrected for TDS (Butt et al.,
-# Chipman, McDonald), up to 900K to show the anharmonic rise. The slopes of
-# Nicklow and Young have no format in ncrystal-datalib yet (README plot),
-# and Flinn and McManus are left out (no TDS correction, scatter beyond
-# their error bars). VDOS: all temperatures of Kresch et al., 300K by
-# default. Dispersion: Stedman and Nilsson (300K, 80K extra) against the
-# models with force constants that are data files (the own DFPT has no
-# publication to cite, so it is only in the README plot). The files of the
-# other candidates are extra.
+# (Bally 1962 is left out: 25% above the other data beyond the Bragg cut-off).
+# Heat capacity up to room temperature, the end of the measurements, where Cp
+# is 4% above Cv. NIST-JANAF is left out: an evaluation, with only four values
+# in this range, all covered by measurements. Dickson et al. 2019 is extra (an
+# independent check, with larger uncertainties), Morishita et al. 2011 is left
+# out (values below 20K to two or three digits, adds nothing). msd: the
+# absolute values corrected for TDS (Butt et al., Chipman, McDonald), up to
+# 900K to show the anharmonic rise. The slopes of Nicklow and Young have no
+# format in ncrystal-datalib yet (README plot), and Flinn and McManus are left
+# out (no TDS correction, scatter beyond their error bars). VDOS: all
+# temperatures of Kresch et al., 300K by default. Dispersion: Stedman and
+# Nilsson (300K, 80K extra) against the models with force constants that are
+# data files (the own DFPT has no publication to cite, so it is only in the
+# README plot). The files of the other candidates are extra.
 line_reason = ( 'Each branch is computed from the force constants at steps'
                 ' of 0.01 in xi, smooth by construction.' )
 branch_reason = ( 'Branches are labelled by their polarisation, fixed by'
@@ -254,7 +258,11 @@ from 20 to 100 K, that of Kresch et al. 2008, 300K 1 to 7% high below \
 21 K and up to 11% at 30 to 50 K, and DFPT within 6.5% from 2 to 100 K. \
 Measured Cp is above Cv by 2.4% at 200 K and 4.1% at 300 K (thermal \
 expansion, Giauque and Meads 1941), so the plot stops at room \
-temperature."
+temperature. The relaxation calorimetry of Dickson et al. 2019 (on \
+request, uncertainty 4 to 5%) is within 1.2% of Berg 1968 at 10 to 20 K \
+and within 2.3% of Giauque and Meads from 25 K (lattice parts): against \
+it, Al_sg225.ncmat is 16 to 17% high at 10 to 21 K, 9 to 15% at 29 to \
+50 K and 2% at 100 K."
 xmin = 2
 xmax = 310
 
@@ -270,6 +278,12 @@ gamma_reference = "10.1103/PhysRev.114.676"
 
 [[plot.data]]
 literature = "giauque1941_al"
+gamma = [1.340e-3, 1.360e-3]
+gamma_reference = "10.1103/PhysRev.114.676"
+
+[[plot.data]]
+literature = "dickson2019_al"
+extra = true
 gamma = [1.340e-3, 1.360e-3]
 gamma_reference = "10.1103/PhysRev.114.676"
 
@@ -421,6 +435,54 @@ def giauque():
     # international joules, 4.184 J within 0.01%.
     m, s = ( table( f'giauque1941_table{n}.csv' ) for n in ( 1, 3 ) )
     return ( m[:, 0], 4.184 * m[:, 1] ), ( s[:, 0], *( 4.184 * s[:, 1:].T ) )
+
+def thermoml( name, n ):
+    # Data set n of input/<name>_thermoml.json: T (K), Cp (J/(K mol)) and
+    # expanded uncertainty (95%).
+    d = json.loads( ( matutils.subdir( 'input' )
+                      / f'{name}_thermoml.json' ).read_text() )
+    p = next( p for p in d['PureOrMixtureData']
+              if p['nPureOrMixtureDataNumber'] == n )
+    return np.array( [ ( v['VariableValue'][0]['nVarValue'],
+                         v['PropertyValue'][0]['nPropValue'],
+                         v['PropertyValue'][0]['CombinedUncertainty']
+                         ['nCombExpandUncertValue'] )
+                       for v in p['NumValues'] ] ).T
+
+def checks_cp():
+    # The Cp measured by Dickson et al. 2019 (data set 2) and Morishita et
+    # al. 2011 (data set 10), as {label: (T, Cp, uncertainty)}.
+    return { 'Dickson et al. 2019' : thermoml( 'dickson2019', 2 ),
+             'Morishita et al. 2011' : thermoml( 'morishita2011', 10 ) }
+
+def lattice_sel( T, c, u ):
+    # Points whose lattice part Cp - gamma T is known to 10% or better.
+    return u / ( c - gamma * T ) < 0.1
+
+def berg_lattice( T ):
+    # Lattice heat capacity of Berg 1968 at T (2.77 to 20.6K), interpolated
+    # in its Debye temperature.
+    ( tb, cb ), _ = measured_lattice_cp()
+    o = np.argsort( tb )
+    th = np.interp( T, tb[o], theta( tb[o], cb[o] ) )
+    return np.array( [ compare.cv( *compare.debye_vdos( x ), t )
+                       for x, t in zip( th, T, strict = True ) ] )
+
+def giauque_cp( T ):
+    # Cp of Giauque and Meads 1941 (Table III, smoothed) at T (from 25K),
+    # interpolated as ln Cp against ln T.
+    _, ( ts, cps, _, _ ) = giauque()
+    return np.exp( CubicSpline( np.log( ts ), np.log( cps ) )( np.log( T ) ) )
+
+def entropy_298( T, c, u ):
+    # Entropy (J/(K mol)) at 298.1K from Cp/T (trapezoids, from that of gamma
+    # T and a T^3 lattice part at the first point), and its uncertainty for
+    # fully correlated errors of Cp.
+    t = np.append( T[T < 298.1], 298.1 )
+    trap = lambda y: ( 0.5 * ( y[1:] + y[:-1] ) * np.diff( t ) ).sum() # noqa: E731
+    S0 = gamma * T[0] + ( c[0] - gamma * T[0] ) / 3
+    return ( S0 + trap( np.interp( t, T, c ) / t ),
+             u[0] / 3 + trap( np.interp( t, T, u ) / t ) )
 
 def theta( T, c ):
     # Debye temperatures with the heat capacities c (J/(K mol)) at T.
@@ -757,6 +819,7 @@ def plot_heatcapacity( plt, cs ):
     # Debye temperatures of the lattice heat capacity below 25K against Berg
     # 1968, Phillips 1959 and Giauque and Meads 1941, and Cv against the Cp
     # of Giauque and Meads (minus gamma T) above 25K, with their Cv for Cp-Cv.
+    # Dickson et al. 2019 and Morishita et al. 2011 as checks of both.
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 6.4 ),
                              layout = 'constrained' )
     T = np.linspace( 1.5, 25, 48 )
@@ -810,6 +873,50 @@ def plot_heatcapacity( plt, cs ):
     axs[0].plot( tg[lo], theta( tg[lo], lg[lo] ), '^', ms = 4, color = 'k',
                  mfc = 'none', label = compare.measured(
                      'Giauque and Meads 1941' ) )
+    for ( name, ( t, c, u ) ), mk in zip( checks_cp().items(), ( 'x', '+' ),
+                                          strict = True ):
+        mb = ( t >= tb.min() ) & ( t <= tb.max() )
+        cl = berg_lattice( t[mb] )
+        rt = c[mb] / ( cl + gamma * t[mb] ) - 1
+        rl = ( c[mb] - gamma * t[mb] ) / cl - 1
+        q = t[mb] >= 10
+        h = t >= 25
+        rg = ( c[h] - gamma * t[h] ) / ( giauque_cp( t[h] ) - gamma * t[h] ) - 1
+        hh = t[h] >= 150
+        print( f'{name}: uncertainty (95%) {100 * ( u / c ).min():.2g} to'
+               f' {100 * ( u / c ).max():.2g}%; Cp/Berg-1 {100 * rt.min():+.1f}'
+               f' to {100 * rt.max():+.1f}% at {t[mb][0]:g} to {t[mb][-1]:g}K'
+               f' ({len( rt )} points, mean {100 * rt.mean():+.1f}%), lattice'
+               f' part from 10K {100 * rl[q].min():+.1f} to'
+               f' {100 * rl[q].max():+.1f}%; (Cp-gamma T)/that of Giauque and'
+               f' Meads (Table III)-1 {100 * rg.min():+.1f} to'
+               f' {100 * rg.max():+.1f}% at {t[h][0]:g} to {t[h][-1]:g}K'
+               f' (mean {100 * rg.mean():+.1f}%, from 150K'
+               f' {100 * rg[hh].min():+.1f} to {100 * rg[hh].max():+.1f}%)' )
+        Sc, Su = entropy_298( t, c, u )
+        print( f'{name}: S at 298.1K from Cp/T {Sc:.2f}({100 * Su:.0f})'
+               f' J/(K mol), Giauque and Meads (Table III)'
+               f' {Ss[ ts == 298.1 ][0]:.2f}; S-(S-gamma T) at 298.1K',
+               ' '.join( f'{lbl.split( ":" )[-1].strip()}'
+                         f' {S( 298.1 ) - Sc + gamma * 298.1:+.2f}'
+                         for lbl, _, _, _, S in cs ) )
+        s = lattice_sel( t, c, u )
+        ls = c[s] - gamma * t[s]
+        for lbl, _, _, cv, _ in cs:
+            r = np.array( [ cv( x ) for x in t[s] ] ) / ls
+            j = [ np.abs( t[s] - x ).argmin() for x in ( 10, 20, 30, 50, 100,
+                                                         200, 300 ) ]
+            a, b = ( t[s] >= 10 ) & ( t[s] <= 21 ), ( t[s] >= 29 ) & (
+                t[s] <= 51 )
+            print( f'  {lbl}: Cv/(Cp-gamma T) of {name}', ' '.join(
+                f'{t[s][k]:g}K {r[k]:.3f}' for k in j ),
+                   f'({r[a].min():.3f} to {r[a].max():.3f} at 10 to 21K,'
+                   f' {r[b].min():.3f} to {r[b].max():.3f} at 29 to 51K)' )
+        low = s & ( t < 25 )
+        axs[0].plot( t[low], theta( t[low], c[low] - gamma * t[low] ), mk,
+                     ms = 4, color = 'k', label = compare.measured( name ) )
+        axs[1].plot( t[h], rg, mk, ms = 3, color = 'k', label =
+                     compare.measured( f'{name}, Cp - gamma T' ) )
     axs[0].errorbar( [ 0.3 ], [ phillips_theta[0] ], [ phillips_theta[1] ],
                      fmt = 'D', ms = 4, color = 'k', capsize = 3, label =
                      compare.measured( 'Phillips 1959, T->0 (427.7(10)K)' ) )
@@ -1091,6 +1198,31 @@ def datalib():
         'entropy', [ { 'temperatures_K' : T[keep],
                        's_J_per_K_mol' : [ float( f'{x*4.184:.4g}' )
                                            for x in S[keep] ] } ] )
+    t, c, u = checks_cp()['Dickson et al. 2019']
+    keep = lattice_sel( t, c, u )
+    doi = '10.1016/j.jct.2019.05.009'
+    compare.export_literature(
+        'dickson2019_al', ref( [ 'M.S.Dickson', 'J.J.Calvin', 'P.F.Rosen',
+                                 'B.F.Woodfield' ], 'Low-temperature heat'
+                               ' capacity measurements on insulating powders'
+                               ' sealed under pressure', 'The Journal of'
+                               ' Chemical Thermodynamics 136 (2019) 170-179',
+                               2019, doi ),
+        'Heat capacity Cp of aluminium (commercial, purity 99% as estimated by'
+        ' NIST TRC), measured by relaxation calorimetry (data set 2), from the'
+        ' ThermoML file of the publication in the ThermoML archive of NIST TRC'
+        f' (https://trc.nist.gov/ThermoML/{doi}.json), with the expanded'
+        ' uncertainties (95%) evaluated there, including the electronic part.'
+        f' Only the {keep.sum()} values from {t[keep][0]:g} K, where the'
+        ' uncertainty of Cp - gamma T is below 10%: below, the electronic'
+        ' part dominates. Cp rounded to the 5 significant figures given'
+        ' there, uncertainties to 2.',
+        'heat_capacity', [ { 'temperatures_K' : t[keep],
+                             'cp_J_per_K_mol' : [ float( f'{x:.5g}' )
+                                                  for x in c[keep] ],
+                             'cp_err_J_per_K_mol' : [ float( f'{x:.2g}' )
+                                                      for x in u[keep] ] } ],
+        stated_at = 'https://www.nist.gov/open/license' )
     compare.export_literature(
         'butt1988_al', ref( [ 'N.M.Butt', 'J.Bashir', 'B.T.M.Willis',
                               'G.Heger' ], 'Compilation of temperature factors'

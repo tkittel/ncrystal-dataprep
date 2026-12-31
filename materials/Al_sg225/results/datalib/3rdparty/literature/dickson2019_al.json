@@ -1,0 +1,21 @@
+{
+ "id": "dickson2019_al",
+ "reference": {
+  "authors": ["M.S.Dickson", "J.J.Calvin", "P.F.Rosen", "B.F.Woodfield"],
+  "title": "Low-temperature heat capacity measurements on insulating powders sealed under pressure",
+  "publication": "The Journal of Chemical Thermodynamics 136 (2019) 170-179",
+  "year": 2019,
+  "doi": "10.1016/j.jct.2019.05.009"
+ },
+ "origin": "Heat capacity Cp of aluminium (commercial, purity 99% as estimated by NIST TRC), measured by relaxation calorimetry (data set 2), from the ThermoML file of the publication in the ThermoML archive of NIST TRC (https://trc.nist.gov/ThermoML/10.1016/j.jct.2019.05.009.json), with the expanded uncertainties (95%) evaluated there, including the electronic part. Only the 57 values from 8.2341 K, where the uncertainty of Cp - gamma T is below 10%: below, the electronic part dominates. Cp rounded to the 5 significant figures given there, uncertainties to 2.",
+ "terms": "publication-values",
+ "licence_stated_at": "https://www.nist.gov/open/license",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [8.2341, 8.5954, 8.9811, 9.3777, 9.7952, 10.239, 10.707, 11.188, 11.687, 12.206, 12.748, 13.311, 13.902, 14.516, 15.157, 15.663, 17.116, 18.703, 20.439, 22.337, 24.416, 26.67, 29.145, 31.849, 34.807, 38.045, 41.582, 45.442, 49.662, 54.272, 59.309, 64.809, 70.809, 77.383, 84.527, 92.373, 100.93, 111.01, 121.1, 131.22, 141.3, 151.36, 161.49, 171.61, 181.69, 191.79, 201.89, 211.98, 222.08, 232.18, 242.28, 252.36, 262.46, 272.56, 282.64, 292.73, 302.81],
+   "cp_J_per_K_mol": [0.024673, 0.026407, 0.029421, 0.032313, 0.034971, 0.038967, 0.043165, 0.047674, 0.052843, 0.058677, 0.065376, 0.073039, 0.081492, 0.091125, 0.10215, 0.11153, 0.14251, 0.18415, 0.23997, 0.31698, 0.42302, 0.56688, 0.76069, 1.02, 1.3564, 1.7838, 2.3193, 2.9674, 3.728, 4.6152, 5.613, 6.7176, 7.9094, 9.1702, 10.511, 11.83, 13.118, 14.489, 15.737, 16.795, 17.722, 18.542, 19.25, 19.881, 20.469, 21.015, 21.476, 21.885, 22.243, 22.578, 22.906, 23.159, 23.412, 23.643, 23.885, 24.076, 24.246],
+   "cp_err_J_per_K_mol": [0.0013, 0.0014, 0.0016, 0.0017, 0.0019, 0.0016, 0.0018, 0.0019, 0.0021, 0.0024, 0.0027, 0.003, 0.0033, 0.0037, 0.0042, 0.0045, 0.0058, 0.0075, 0.0098, 0.013, 0.017, 0.023, 0.031, 0.041, 0.055, 0.072, 0.094, 0.12, 0.15, 0.19, 0.23, 0.27, 0.32, 0.37, 0.43, 0.48, 0.53, 0.59, 0.64, 0.68, 0.72, 0.75, 0.78, 0.81, 0.83, 0.85, 0.87, 0.89, 0.9, 0.92, 0.93, 0.94, 0.95, 0.96, 0.97, 0.98, 0.98]
+  }
+ ]
+}

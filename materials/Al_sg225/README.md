@@ -42,6 +42,10 @@
   300K model of Gilat and Nicklow, held to the elastic constants at 300K,
   gives 407.3K. The measured dispersion at 300K is against it. A decision
   for the maintainer.
+- Two later heat capacity measurements (Dickson et al. 2019, Morishita et
+  al. 2011, from the ThermoML archive of NIST TRC) agree with Berg 1968
+  and Giauque and Meads 1941 within 2.3% and 3.7% (lattice parts from
+  10K) and change no conclusion.
 - The own DFPT curve (`output/Al_sg225_dfpt.ncmat`) is not proposed:
   it is close to the low temperature models (msd 0.01011).
 - Al approaches the free atom cross section from below at eV energies
@@ -103,6 +107,23 @@ Transcribed tables (`scripts/fetch.py`, provenance `publication-values`):
   (`input/giauque1941_table3.csv`). Their Cv is Cp minus A T Cp^2 with A
   from thermal expansion and compressibility at room temperature (p. 1899).
   Stated accuracy 0.1 to 0.2% above 35K, 1% at 20K, 2 to 3% at 15K.
+
+From the ThermoML archive of NIST TRC (`scripts/fetch.py`, provenance
+`publication-values`, with the expanded uncertainties (95%) evaluated by
+NIST TRC):
+
+- M. S. Dickson, J. J. Calvin, P. F. Rosen and B. F. Woodfield, J. Chem.
+  Thermodyn. 136 (2019) 170, doi:10.1016/j.jct.2019.05.009: Cp of
+  commercial aluminium (purity 99% as estimated by NIST TRC), relaxation
+  calorimetry, 92 points from 1.86 to 302.8K, uncertainty 5.3 to 5.4%
+  below 10K and 4.1% above (`input/dickson2019_thermoml.json`, data set 2).
+- M. Morishita et al., Thermochim. Acta 526 (2011) 90,
+  doi:10.1016/j.tca.2011.08.025: Cp of aluminium (99.99%), relaxation
+  calorimetry, 70 points from 5.28 to 303.8K, measured with AlNd2 and Nd
+  for entropies of formation (`input/morishita2011_thermoml.json`, data
+  set 10). Values below 20K have two or three digits, and the
+  uncertainties of the file (0.001 to 0.01 J/(K mol)) are those of the
+  last digit, not of the measurement.
 
 Digitised from figures (no tables exist, points traced from the page
 scans, or taken from the vector graphics, by a script, not by eye,
@@ -437,6 +458,38 @@ does not separate the candidates and their measured entropy still favours
 GN 300K. It widens the case against GN 300K at low temperatures: its heat
 capacity is too high up to about 100K, not only below 20K.
 
+Two later measurements are independent checks (crosses in the heat
+capacity plot, `scripts/plots.py`):
+
+- Dickson et al. 2019 (1.86 to 302.8K, uncertainty 4 to 5%): Cp is -1.7
+  to +1.4% from Berg 1968 at 2.79 to 20.4K (44 points, mean +0.1%, Berg
+  interpolated in its Debye temperature), its lattice part 0.0 to +1.2%
+  from 10K. The lattice part is -2.3 to +0.4% from that of Giauque and
+  Meads (Table III) at 26.7 to 302.8K, -1.0 to -0.5% from 150K.
+- Morishita et al. 2011 (5.28 to 303.8K): Cp is +1.6 to +3.1% above Berg
+  at its four points up to 18.5K. The lattice part is -1.7 to +2.1% from
+  that of Giauque and Meads at 27.1 to 303.8K, -1.3 to -0.5% from 150K.
+
+Cv/(Cp - gamma T) against them, at the points where the lattice part is
+known to 10% (from 8.2K for Dickson et al., 9.7K for Morishita et al.):
+
+| | Dickson 10-21K | Dickson 29-51K | Dickson 100.9K | Morishita 14-18K | Morishita 31-49K | Morishita 100.7K |
+| --- | --- | --- | --- | --- | --- | --- |
+| file | 0.761-0.911 | 0.980-1.005 | 0.994 | 0.806-0.859 | 0.969-0.990 | 0.989 |
+| **GN 300K (proposed)** | 1.158-1.172 | 1.089-1.148 | 1.018 | 1.128-1.148 | 1.072-1.129 | 1.013 |
+| own DFPT | 0.952-0.970 | 0.988-0.999 | 0.991 | 0.932-0.941 | 0.967-0.985 | 0.986 |
+| GN 80K | 0.984-1.005 | 0.992-0.997 | 0.987 | 0.959-0.981 | 0.967-0.984 | 0.982 |
+| Kresch 300K | 1.037-1.068 | 1.095-1.111 | 1.029 | 1.027 | 1.077-1.098 | 1.024 |
+
+The entropy at 298.1K from their Cp/T is 28.19 J/(K mol) (Dickson et
+al., 1.15 for fully correlated errors of 4%) and 28.23 (Morishita et
+al.), against 28.32 of Giauque and Meads. With them, S - S_m at 298.1K
+is +0.10 and +0.06 for GN 300K, +0.26 and +0.22 for Kresch 300K, -0.60
+and -0.65 for GN 80K, -0.49 and -0.54 for the file. So both sets give
+the same picture: GN 300K is too high up to 100K, GN 80K fits at low
+temperatures, and GN 300K is still closest in entropy at room
+temperature. No conclusion changes.
+
 The 10K set of Kresch et al. has the 3xy and 3yy constants exchanged
 with respect to their 150 and 300K sets and the models of Gilat and
 Nicklow. Their Eq. 18 and Table III (L3 = -0.82) agree with the printed
@@ -484,7 +537,9 @@ favour the proposal. It lowers Bragg scattering at 293K by 10.4%, 6.4%,
 
 The validation plots of ncrystal-datalib also compare the heat capacity
 with Phillips 1959 (above 2K), Berg 1968 and Giauque and Meads 1941 up to
-310K, with the electronic part of Phillips subtracted, the msd with Butt
+310K, and Dickson et al. 2019 on request (from 8.2K, where its lattice
+part is known to 10%), with the electronic part of Phillips subtracted
+(Morishita et al. 2011 is left out: it adds nothing to these), the msd with Butt
 et al. 1988, Chipman 1960 and McDonald 1967 up to 900K, the VDOS with
 Kresch et al. 2008 (300K, the other temperatures as extra series, from
 8 meV), and the dispersion with Stedman and Nilsson 1966 (300K, 80K

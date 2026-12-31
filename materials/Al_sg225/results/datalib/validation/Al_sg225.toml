@@ -89,7 +89,7 @@ exfor = "21017004"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "The phonons of Al stiffen by about 3% on cooling, so the heat capacity of Al_sg225.ncmat, made for room temperature, is 15 to 19% above the measured one below 21 K, 9 to 12% at 30 to 50 K and 1% at 100 K. That of Gilat and Nicklow 1966, 80K is within 2% below 21 K and 1 to 4% low from 20 to 100 K, that of Kresch et al. 2008, 300K 1 to 7% high below 21 K and up to 11% at 30 to 50 K, and DFPT within 6.5% from 2 to 100 K. Measured Cp is above Cv by 2.4% at 200 K and 4.1% at 300 K (thermal expansion, Giauque and Meads 1941), so the plot stops at room temperature."
+comment = "The phonons of Al stiffen by about 3% on cooling, so the heat capacity of Al_sg225.ncmat, made for room temperature, is 15 to 19% above the measured one below 21 K, 9 to 12% at 30 to 50 K and 1% at 100 K. That of Gilat and Nicklow 1966, 80K is within 2% below 21 K and 1 to 4% low from 20 to 100 K, that of Kresch et al. 2008, 300K 1 to 7% high below 21 K and up to 11% at 30 to 50 K, and DFPT within 6.5% from 2 to 100 K. Measured Cp is above Cv by 2.4% at 200 K and 4.1% at 300 K (thermal expansion, Giauque and Meads 1941), so the plot stops at room temperature. The relaxation calorimetry of Dickson et al. 2019 (on request, uncertainty 4 to 5%) is within 1.2% of Berg 1968 at 10 to 20 K and within 2.3% of Giauque and Meads from 25 K (lattice parts): against it, Al_sg225.ncmat is 16 to 17% high at 10 to 21 K, 9 to 15% at 29 to 50 K and 2% at 100 K."
 xmin = 2
 xmax = 310
 
@@ -105,6 +105,12 @@ gamma_reference = "10.1103/PhysRev.114.676"
 
 [[plot.data]]
 literature = "giauque1941_al"
+gamma = [1.340e-3, 1.360e-3]
+gamma_reference = "10.1103/PhysRev.114.676"
+
+[[plot.data]]
+literature = "dickson2019_al"
+extra = true
 gamma = [1.340e-3, 1.360e-3]
 gamma_reference = "10.1103/PhysRev.114.676"
 

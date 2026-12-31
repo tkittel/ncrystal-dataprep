@@ -24,7 +24,8 @@
 
 # Fetches the input files: the data file as it was, CIF files of the
 # structures compared, the phonons of phonondb and the force constants of
-# the Materials Project (VDOS candidates and uij), the NIST-JANAF table,
+# the Materials Project (VDOS candidates and uij), the NIST-JANAF table, the
+# heat capacity of Dai et al. 2016 from the ThermoML archive of NIST TRC,
 # EXFOR total cross sections, and tables of publications (transcribed as
 # printed, in CSV files).
 
@@ -814,6 +815,16 @@ def digitised( p ):
                         'script, not by eye, see the header of the file' ) )
     assert f.exists(), f
 
+def thermoml( p ):
+    fetch.thermoml( p, '10.1016/j.jct.2015.08.031', 'dai2016_thermoml.json',
+                    'Dai et al., J. Chem. Thermodyn. 92 (2016) 60, sapphire'
+                    ' (a standard reference material, 99.95%), relaxation'
+                    ' calorimetry (method RELAXCAL in the file): data set 5'
+                    ' the measured Cp (80 points, 1.93 to 397.77 K), per mol'
+                    ' of Al2O3, with expanded uncertainties (95%) evaluated'
+                    ' by NIST TRC. The other data sets are of other'
+                    ' substances.' )
+
 def main():
     p = fetch.Provenance()
     # keep the entry of the note written by ncdataprep mpsearch:
@@ -840,6 +851,7 @@ def main():
                                                 'relaxed cell, compared' ) )
     fetch.mp_born( p, 1143 )
     fetch.janaf( p, 'Al-096', note = 'alpha-Al2O3' )
+    thermoml( p )
     fetch.exfor( p, [ '13761006', '14302002', '31743002' ] )
     tables( p )
     digitised( p )

@@ -24,10 +24,10 @@
 
 # Fetches the input files: the data file as it was, CIF files of the
 # structures compared, a pseudopotential for own DFT, the heat capacity
-# from the NIST-JANAF tables, EXFOR data, and tables of publications
-# (transcribed as printed, in CSV files). Also the provenance of points
-# digitised once from figures of publications (not open access), kept in
-# input/ as they were written.
+# from the NIST-JANAF tables and the ThermoML archive of NIST TRC, EXFOR
+# data, and tables of publications (transcribed as printed, in CSV files).
+# Also the provenance of points digitised once from figures of publications
+# (not open access), kept in input/ as they were written.
 
 from ncdataprep import fetch
 
@@ -330,6 +330,22 @@ def digitised( p ):
                        ' of the file' ) )
         assert f.exists(), f
 
+def thermoml( p ):
+    fetch.thermoml( p, '10.1016/j.jct.2019.05.009', 'dickson2019_thermoml.json',
+                    'Dickson et al., J. Chem. Thermodyn. 136 (2019) 170,'
+                    ' aluminium (commercial, purity 99% as estimated by NIST'
+                    ' TRC), relaxation calorimetry (method RELAXCAL in the'
+                    ' file): data set 2 the measured Cp (92 points, 1.86 to'
+                    ' 302.81 K), with expanded uncertainties (95%) evaluated'
+                    ' by NIST TRC. Data set 1 is of benzoic acid.' )
+    fetch.thermoml( p, '10.1016/j.tca.2011.08.025',
+                    'morishita2011_thermoml.json',
+                    'Morishita et al., Thermochim. Acta 526 (2011) 90,'
+                    ' aluminium (99.99%), relaxation calorimetry: data set 10'
+                    ' the measured Cp (70 points, 5.28 to 303.8 K), with'
+                    ' expanded uncertainties (95%) evaluated by NIST TRC. The'
+                    ' other data sets are of AlNd2 and Nd.' )
+
 def main():
     p = fetch.Provenance()
     fetch.upstream_ncmat( p, 'Al_sg225.ncmat' )
@@ -343,6 +359,7 @@ def main():
                       '41323002', '10501003' ] )
     tables( p )
     digitised( p )
+    thermoml( p )
     p.write()
 
 if __name__ == '__main__':

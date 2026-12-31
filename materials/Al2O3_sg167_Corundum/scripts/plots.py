@@ -22,7 +22,8 @@
 ################################################################################
 
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
-# curves, heat capacity against Ditmars et al. (1982) and NIST-JANAF, entropy
+# curves, heat capacity against Ditmars et al. (1982), Dai et al. (2016) and
+# NIST-JANAF, entropy
 # against Furukawa et al. (1956), msd against the X-ray displacements, phonon
 # dispersion against Schober et al. (1993), neutron-weighted DOS against
 # Loong (1999), total cross sections against EXFOR. Also a check of the uij
@@ -35,6 +36,7 @@ import NCrystal as NC
 import numpy as np
 import produce
 from produce import fn, fractions
+from scipy.interpolate import CubicSpline
 
 from ncdataprep import compare, matutils, plots, review
 
@@ -136,14 +138,44 @@ def ditmars():
     return np.loadtxt( inp( 'ditmars1982_table2.csv' ), delimiter = ',',
                        comments = '#', skiprows = 8, unpack = True )
 
+def dai():
+    # Cp of sapphire measured by Dai et al. 2016 (data set 5 of the ThermoML
+    # file), per mol of Al2O3: T (K), Cp and expanded uncertainty (95%).
+    d = json.loads( inp( 'dai2016_thermoml.json' ).read_text() )
+    p = next( p for p in d['PureOrMixtureData']
+              if p['nPureOrMixtureDataNumber'] == 5 )
+    return np.array( [ ( v['VariableValue'][0]['nVarValue'],
+                         v['PropertyValue'][0]['nPropValue'],
+                         v['PropertyValue'][0]['CombinedUncertainty']
+                         ['nCombExpandUncertValue'] )
+                       for v in p['NumValues'] ] ).T
+
+def ditmars_cp( T ):
+    # Cp of Ditmars et al. at T (10 to 1020K), interpolated as ln Cp against
+    # ln T.
+    t, cp = ditmars()
+    return np.exp( CubicSpline( np.log( t ), np.log( cp ) )( np.log( T ) ) )
+
 def plot_heatcapacity():
     # Cv of the candidates against Cp of Ditmars et al. (per mol of atoms),
-    # and Cv/Cp-1, from 10K. Printed: Cv/Cp-1 and the share of Al and O in
-    # Cv at a few temperatures.
+    # and Cv/Cp-1, from 10K, and below 10K against Cp of Dai et al. 2016,
+    # with Dai et al. over Ditmars et al. Printed: Cv/Cp-1 and the share of
+    # Al and O in Cv at a few temperatures.
     plt = plots.plt()
     T, cp = ditmars()
     cp = cp / 5
-    Tc = np.geomspace( 8, 1050, 300 )
+    td, cd, ud = dai()
+    cd, ud = cd / 5, ud / 5
+    lo = td < 10
+    rd = cd[~lo] / ditmars_cp( td[~lo] ) * 5 - 1
+    hi = ( td[~lo] > 26.5 ) & ( td[~lo] < 400 )
+    print( f'Dai et al. 2016: uncertainty (95%) {100 * ( ud / cd ).min():.1f}'
+           f' to {100 * ( ud / cd ).max():.1f}%; Cp/Ditmars-1'
+           f' {100 * rd[~hi].min():+.1f} to {100 * rd[~hi].max():+.1f}% at'
+           f' {td[~lo][~hi].min():g} to {td[~lo][~hi].max():g}K,'
+           f' {100 * rd[hi].min():+.1f} to {100 * rd[hi].max():+.1f}% at'
+           f' {td[~lo][hi].min():g} to {td[~lo][hi].max():g}K' )
+    Tc = np.geomspace( 1.8, 1050, 300 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ), sharex = True,
                              layout = 'constrained' )
     for ( lbl, f ), st in zip( dyn(), compare.styles(
@@ -155,6 +187,15 @@ def plot_heatcapacity():
             f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, r, strict = True )
             if t in ( 10, 20, 30, 50, 100, 150, 200, 298.15, 400, 600,
                       1000 ) ) )
+        rl = compare.cv_file( f, td[lo] ) / cd[lo] - 1
+        axs[1].plot( td[lo], 100 * rl, 'o', ms = 2.5, mfc = 'none',
+                     color = st['color'] )
+        print( f'  Cv/Cp-1 of Dai et al. below 10K '
+               f'{100 * rl.min():+.1f} to {100 * rl.max():+.1f}%'
+               f' (from {td[lo][1]:g}K {100 * rl[1:].min():+.1f} to'
+               f' {100 * rl[1:].max():+.1f}%):', ', '.join(
+                   f'{t:g}K {100 * x:+.1f}%' for t, x in zip(
+                       td[lo], rl, strict = True ) ) )
         for t in ( 50, 100, 298.15 ):
             print( f'  {t:g}K, Cv per mol of atoms of each element: '
                    + ', '.join(
@@ -162,6 +203,10 @@ def plot_heatcapacity():
                 for e in elements ) )
     axs[0].plot( T, cp, 'ko', ms = 2.5, label = compare.measured(
         'Cp, Ditmars et al. 1982 (SRM 720)' ) )
+    axs[0].plot( td, cd, 'ks', ms = 3, mfc = 'none', label = compare.measured(
+        'Cp, Dai et al. 2016' ) )
+    axs[1].plot( td[~lo], 100 * rd, 'kx', ms = 3, label = compare.measured(
+        'Cp of Dai et al. 2016 over that of Ditmars et al. 1982' ) )
     axs[0].set_xscale( 'log' )
     axs[0].set_yscale( 'log' )
     axs[0].set_ylabel( 'Heat capacity\n[J/(K mol atoms)]' )
@@ -171,10 +216,14 @@ def plot_heatcapacity():
     # from 100 to 350K):
     axs[1].fill_between( [ 10, 50, 100, 350 ], [ -10, -1, -0.1, -0.1 ],
                          [ 10, 1, 0.1, 0.1 ], color = '0.85', lw = 0 )
-    axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
-    axs[1].set_ylim( -25, 45 )
+    # below 10K (open circles), against Dai et al., with their uncertainty:
+    axs[1].fill_between( td[lo], -100 * ud[lo] / cd[lo],
+                         100 * ud[lo] / cd[lo], color = '0.92', lw = 0 )
+    axs[1].set_ylabel( 'Cv / Cp - 1 [%]\n(Cp of Dai et al. below 10K)' )
+    axs[1].set_ylim( -35, 45 )
+    axs[1].legend( frameon = False, fontsize = 7 )
     axs[1].set_xlabel( 'Temperature [K]' )
-    axs[1].set_xlim( 8, 1050 )
+    axs[1].set_xlim( 1.8, 1050 )
     plots.save( fig, 'heatcapacity.svg' )
 
 def plot_thermo():
@@ -870,12 +919,22 @@ cfg = [""]
 comment = "A harmonic heat capacity (Cv) can not exceed the measured Cp: \
 where it does, the phonon energies are too low. Above 500K the curves \
 differ by under 1.5%, and Cp exceeds them by up to 5% at 1000K (thermal \
-expansion, anharmonicity), so the plot stops there."
-xmin = 5
+expansion, anharmonicity), so the plot stops there. Below 10 K, where \
+Ditmars et al. 1982 are accurate to 10%, the relaxation calorimetry of \
+Dai et al. 2016 (uncertainty 7 to 9%) is up to 5% below the curve of \
+Al2O3_sg167_Corundum.ncmat from 2.15 K, and within 3.2% of that of \
+DFPT (LDA). Dai et al. are 0.3 to 1.7% above Ditmars et al. at 10 to 26 K \
+and within 1% from 29 to 398 K."
+xmin = 2
 xmax = 500
 
 [[plot.data]]
 literature = "ditmars1982_al2o3"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "dai2016_al2o3"
 divide_by = 5
 gamma = [0, 0]
 
@@ -1229,6 +1288,23 @@ def datalib():
         ' 100 to 350 K. Values above 1020 K are left out.',
         'heat_capacity', [ { 'temperatures_K' : T,
                              'cp_J_per_K_mol' : cp } ] )
+    T, cp, u = dai()
+    doi = '10.1016/j.jct.2015.08.031'
+    compare.export_literature(
+        'dai2016_al2o3', ref(
+            [ 'R.Dai', 'S.Zhang', 'N.Yin', 'Z.-C.Tan', 'Q.Shi' ],
+            'Low-temperature heat capacity and standard thermodynamic'
+            ' functions of beta-D-(-)-arabinose (C5H10O5)', 'The Journal of'
+            ' Chemical Thermodynamics 92 (2016) 60-65', 2016, doi ),
+        'Heat capacity Cp of sapphire (a standard reference material,'
+        ' 99.95%), per mol of Al2O3, measured by relaxation calorimetry from'
+        f' {T.min():g} to {T.max():g} K (data set 5), from the ThermoML file'
+        ' of the publication in the ThermoML archive of NIST TRC'
+        f' (https://trc.nist.gov/ThermoML/{doi}.json), with the expanded'
+        ' uncertainties (95%) evaluated there.', 'heat_capacity',
+        [ { 'temperatures_K' : T, 'cp_J_per_K_mol' : cp,
+            'cp_err_J_per_K_mol' : u } ],
+        stated_at = 'https://www.nist.gov/open/license' )
     T, _, S = furukawa()
     keep = T >= 15
     compare.export_literature(

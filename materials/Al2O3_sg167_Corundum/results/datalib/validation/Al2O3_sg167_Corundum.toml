@@ -48,12 +48,17 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "A harmonic heat capacity (Cv) can not exceed the measured Cp: where it does, the phonon energies are too low. Above 500K the curves differ by under 1.5%, and Cp exceeds them by up to 5% at 1000K (thermal expansion, anharmonicity), so the plot stops there."
-xmin = 5
+comment = "A harmonic heat capacity (Cv) can not exceed the measured Cp: where it does, the phonon energies are too low. Above 500K the curves differ by under 1.5%, and Cp exceeds them by up to 5% at 1000K (thermal expansion, anharmonicity), so the plot stops there. Below 10 K, where Ditmars et al. 1982 are accurate to 10%, the relaxation calorimetry of Dai et al. 2016 (uncertainty 7 to 9%) is up to 5% below the curve of Al2O3_sg167_Corundum.ncmat from 2.15 K, and within 3.2% of that of DFPT (LDA). Dai et al. are 0.3 to 1.7% above Ditmars et al. at 10 to 26 K and within 1% from 29 to 398 K."
+xmin = 2
 xmax = 500
 
 [[plot.data]]
 literature = "ditmars1982_al2o3"
+divide_by = 5
+gamma = [0, 0]
+
+[[plot.data]]
+literature = "dai2016_al2o3"
 divide_by = 5
 gamma = [0, 0]
 

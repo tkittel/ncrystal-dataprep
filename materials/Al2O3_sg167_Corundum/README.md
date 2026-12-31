@@ -29,7 +29,8 @@
   phonondb is an open question.
 - **New validation data**: entropy (Furukawa et al. 1956), msd up to
   1173K (Ishizawa et al. 2006), neutron-weighted DOS (Loong 1999,
-  digitised, README only).
+  digitised, README only), heat capacity from 1.93K (Dai et al. 2016),
+  which confirms Ditmars et al. and changes no conclusion.
 
 ## Review of the existing file
 
@@ -135,6 +136,14 @@ Triage claims, checked:
   by a script: 77 markers from 13 to 119 meV (`input/loong1999_fig7.csv`,
   see its header). Sample form, incident energy and resolution are not
   given.
+- R. Dai, S. Zhang, N. Yin, Z.-C. Tan, Q. Shi, J. Chem. Thermodyn. 92,
+  60 (2016), https://doi.org/10.1016/j.jct.2015.08.031. Not held. Its
+  ThermoML file (archive of NIST TRC, `input/dai2016_thermoml.json`, data
+  set 5, the other sets being copper, benzoic acid and the subject of the
+  paper): Cp of sapphire (a standard reference material, 99.95%), 80
+  points from 1.93 to 397.8K by relaxation calorimetry, with expanded
+  uncertainties (95%) evaluated by NIST TRC: 7.0 to 8.6% below 21K, 4.1%
+  above.
 - EXFOR 31743002 (Cantargi 2015, single crystal, 293K), 13761006 (Harvey
   1977, single crystal, thick direction), 14302002 (Mildner 1993, sapphire
   filters). 13761007 (the thin direction of the same crystal) is not kept:
@@ -189,6 +198,7 @@ was applied to the refinement used (MUSY), so Al has no uij. O: the longest axis
 | msd O at 295K [Aa^2] | 0.00349 | 0.00340 | 0.00339 | 0.00326 | 0.00285 (MUSY), 0.00343 (Lewis, 293K), 0.00387 (Ishizawa, 296K) |
 | msd/Ishizawa-1 at 873, 1173K, Al and O | +3, +3%, -8, -7% | -11, -11%, -11, -10% | -11, -11%, -11, -10% | -15, -16%, -15, -14% | |
 | mean energy Al, O [meV] | 49.8, 62.6 | 53.1, 65.5 | 53.2, 65.5 | 54.7, 67.4 | |
+| Cv/Cp-1 at 2.15 to 9.3K (Cp of Dai et al.) | -24 to -18% | +0.4 to +5.0% | -0.1 to +4.4% | -2.2 to +3.2% | 7 to 8% |
 | Cv/Cp-1 at 10, 20, 30K | -18, -10, +15% | +4, +7, +9% | +3, +6, +8% | -0.5, +1.1, +1.1% | accuracy 10% at 10K |
 | Cv/Cp-1 at 50, 100K | +42, +27% | +11, +8.2% | +11, +8.0% | +1.3, +0.3% | 1%, 0.1% |
 | Cv/Cp-1 at 200, 298K | +11, +5.1% | +3.5, +1.3% | +3.3, +1.1% | -0.7, -1.1% | 0.1% |
@@ -203,6 +213,18 @@ was applied to the refinement used (MUSY), so Al has no uij. O: the longest axis
 Cv can not exceed Cp, so wherever Cv is above Cp the excess is a lower
 bound of the error, whatever Cp - Cv is. No data on Cp - Cv are needed
 below 300K.
+
+Below 10K, where Ditmars et al. are only accurate to 10%, the heat
+capacity of Dai et al. 2016 (open circles, against their Cp, with their
+uncertainty shaded) is the only measurement used. It agrees with
+Ditmars et al. where both exist: +0.3 to +1.7% at 10.3 to 26.2K and -1.0
+to +0.5% at 29 to 398K (Ditmars et al. interpolated as ln Cp against ln
+T, crosses). Below 10K, from 2.15 to 9.3K, the Cv of phonondb is +0.4 to
++5.0% from it, MP -0.1 to +4.4%, own DFPT -2.2 to +3.2%, all within the
+uncertainty, and the old curves -24 to -18%. At 1.93K all four are 8%
+(old 30%) low: that point is high against its neighbours, within its
+8.6%. So the T^3 range does not separate phonondb, MP and own DFPT, and
+confirms that the old curves are too stiff there. No conclusion changes.
 
 Per element (Cv in J/(K mol atoms) of each element):
 
@@ -220,9 +242,10 @@ differ by 15 to 20%, so the msd alone does not settle O.
 
 Where the candidates differ by more than the measurement uncertainty:
 
-- Old file against proposed: at all temperatures from 10 to 400K, except
-  near 25K where the curves cross (30K: 6% apart against about 3%, 100K:
-  19% against 0.1%, 298K: 3.8% against 0.1%). From 500K on they differ
+- Old file against proposed: at all temperatures from 2 to 400K, except
+  near 25K where the curves cross (below 10K: 21 to 24% apart against 7
+  to 8%, 30K: 6% apart against about 3%, 100K: 19% against 0.1%, 298K:
+  3.8% against 0.1%). From 500K on they differ
   by 1% or less, and all fall below Cp (by 1 to 4.5% at 600 to 1000K),
   which is where Cp - Cv matters: there the heat capacity does not
   decide.
@@ -308,8 +331,9 @@ not applied: the excess at 80 to 300K is spread over the whole spectrum.
 
 **Proposed**: replace both curves by phonondb (Al and O).
 
-- For, at low T: Cv within the accuracy at 10K (+4%), 7 to 11% above Cp
-  at 20 to 100K, against -18% to +42% for the old curves. Acoustic
+- For, at low T: Cv within the accuracy at 10K (+4%) and within 5% of
+  Dai et al. from 2.15 to 9.3K (uncertainty 7 to 8%), 7 to 11% above Cp
+  at 20 to 100K, against -24% to +42% for the old curves. Acoustic
   branches 5.4(13)% soft against 20K data.
 - For, at room T: Cv 1.3% above Cp (old 5.1%). Al msd 0.00296 against
   0.00243 and 0.00285 measured (old 0.00336). O 0.00340 against 0.00285
@@ -432,7 +456,8 @@ divide_by 5):
   is 20 to 40% below both others from 3 meV to 0.3 eV, and the paper
   (Mildner et al. 1993) is not held to see why. 13761007 left out (see
   Sources).
-- heat_capacity: Ditmars et al. 1982, gamma [0, 0], up to 500K. Above,
+- heat_capacity: Ditmars et al. 1982 and Dai et al. 2016 (all 80
+  points, the only data below 10K), gamma [0, 0], from 2 to 500K. Above,
   the curves differ by under 1.5% and Cp exceeds them by up to 5% at
   1000K (thermal expansion, anharmonicity).
 - entropy: Furukawa et al. 1956 (`furukawa1956_al2o3_entropy`, 15 to
