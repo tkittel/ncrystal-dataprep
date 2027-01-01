@@ -27,10 +27,16 @@ NCMAT v8
 # The VDOS curves were calculated using VASP DFT [1], with Phonopy [2] and
 # OCLIMAX [3] software by Kemal Ramic from ESS Spallation Physics group. They
 # start at 9.5meV, below which NCrystal extrapolates them as E^2. Their
-# harmonic heat capacity is within -5% to +6% of the measured one [4] from 20
-# to 300K, but 29% above it at 15K and 115% above it at 10K, where the
-# extrapolation gives too many low energy phonons. Their entropy at 298.15K is
-# 1.5% below the measured one [5]. The mean squared displacements at 293K are
+# harmonic heat capacity is within -5.5% to +6.2% of the measured one [4] from
+# 20 to 300K, but 29% above it at 15K and 115% above it at 10K, where the
+# extrapolation gives too many low energy phonons. That part below 9.5meV holds
+# 2% of the modes but 42% (Si) and 39% (O) of the mean squared displacements at
+# 293K, which weigh modes as 1/E^2. The heat capacity at T comes mostly from
+# phonons near 4kT: it shows too many phonons below about 7meV (Cv above Cp at
+# 10 to 20K) and too few near 10 to 17meV (Cv 4.2% to 5.5% below Cp at 30 to
+# 50K), errors which shift the displacements in opposite directions, so the net
+# error of the displacements is not known. Their entropy at 298.15K is 1.5%
+# below the measured one [5]. The mean squared displacements at 293K are
 # 0.0061Aa^2 (Si) and 0.0119Aa^2 (O), while single crystal diffraction at room
 # temperature gives 0.0051 to 0.0078Aa^2 (Si) and 0.0104 to 0.0134Aa^2 (O),
 # with 0.0067Aa^2 and 0.0126Aa^2 by X-rays corrected for thermal diffuse

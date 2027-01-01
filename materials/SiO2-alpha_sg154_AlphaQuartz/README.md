@@ -17,12 +17,12 @@ proposed `output/SiO2-alpha_sg154_AlphaQuartz.ncmat` are the same file):
   298K the msd of the file are 0.69 to 1.31 times those of the five room
   temperature refinements, within their spread, and the axes of O agree
   within 3 degrees (9 for Levien et al. 1980). Without Bragg scattering the
-  cross section drops by 0.2 to 2% below 0.3 eV (orientation averaged
-  Debye-Waller factor). Bragg cross sections change by up to 0.05
+  cross section drops by 0.1 to 2.4% from 1 meV to 0.3 eV (orientation
+  averaged Debye-Waller factor). Bragg cross sections change by up to 0.05
   barn/atom (rms 1.3%).
 - **VDOS curves unchanged** (VASP, Phonopy and OCLIMAX, K. Ramic). They
   beat phonondb and the Materials Project on the heat capacity (-5.5 to
-  +6% from 20 to 300K, against +1 to +29% and +1 to +21%) and the entropy
+  +6.2% from 20 to 300K, against +1 to +29% and +1 to +21%) and the entropy
   (-1.5%, against +5.5% and +4.4%), which decide. phonondb is as close or
   closer on the msd (Kihara 1990 at 298K: Si -5%, O 0%, against -8% and
   -5%, mean of the five room temperature refinements: -2% and +4%,
@@ -32,7 +32,10 @@ proposed `output/SiO2-alpha_sg154_AlphaQuartz.ncmat` are the same file):
   Smith), but these do not decide (see Choice). Below 15K the heat
   capacity of the kept curves is too high (+29% at 15K, +115% at 10K):
   the curves start at 9.5 meV, and the E^2 extrapolation below gives too
-  many low energy phonons. Cooled quartz filters are not affected: at 77K
+  many low energy phonons. That extrapolated part holds 2% of the modes but
+  42% (Si) and 39% (O) of the msd at 293K, with an error the heat capacity
+  shows but can not size. No candidate agrees with the measured Cp within
+  its uncertainty. Cooled quartz filters are not affected: at 77K
   the three candidates give single crystal cross sections within 1.3%
   below 5 meV, where absorption is 81% or more of the total.
 - **Header**: phase range 0 to 847K (was 850K, NIST-JANAF O-037), COD
@@ -261,6 +264,24 @@ Table 2) give 580(20)K for quartz, from Striefler and Barsch (1975, not
 checked): Cv of the kept curves would then be about (580/401)^3 = 3 times
 the measured one below 5K, phonondb 1.6 times.
 
+The E^2 extrapolation below 9.5 meV holds 2.1% of the modes of the kept
+curves, but 42% (Si) and 39% (O) of their msd at 293K, as the msd weighs
+modes as coth(E/2kT)/E, nearly 1/E^2 at room temperature
+(`produce.msd_below_grid`). docs/process.md asks for a grid start where
+this share is small: it is not. The heat capacity at T comes mostly from
+phonons near 4kT (the peak of the Debye weight x^4 e^x/(e^x-1)^2 is at
+x = 3.83: 3.3 meV at 10K, 6.6 meV at 20K, 10 meV at 30K, 17 meV at 50K). So
+Cv above Cp at 10 to 20K (+115%, +29%, +6.2%) says that the extrapolation
+holds too many phonons below about 7 meV, and Cv 4.2 to 5.5% below Cp at 30
+to 50K (NBS Monograph 21, 0.2% above 40K) says that the curves hold too
+few near 10 to 17 meV, around the grid start. The first raises the msd,
+the second lowers it, so the heat capacity shows that this part is
+misshapen but not the sign or size of the net error of the msd. As a
+scale: an error of 10% of the density below 9.5 meV changes the msd at
+293K by about 4%, and msd 3.9% larger (the file at 306K instead of 293K)
+lower the Bragg cross sections by 0.1 to 3.7% (most at short
+wavelengths), rms 0.8%, at most 0.040 barn/atom (`plots.below_grid`).
+
 ![Heat capacity](results/plots/heatcapacity.svg)
 
 Cp - Cv = T V beta^2 K_T, with V and the volume expansion beta from the
@@ -333,7 +354,9 @@ measurements.
   coherent scatterer like quartz misses the coherent one phonon scattering
   of a single crystal. So they do not decide.
 - msd: phonondb is closer to Kihara at 298K (Si -5%, O 0%, against -8% and
-  -5%), the file closer to the mean of the five room temperature
+  -5%) and to Lignie et al. 2012 (Si -8%, O +2%, against -10% and -3%),
+  the two refinements judged best (Kihara corrected for thermal diffuse
+  scattering, Lignie et al. the most recent), the file closer to the mean of the five room temperature
   refinements for O (-1% against +4%) and phonondb for Si (-2% against
   -5%). The Materials Project is closest for Si (-3% to Kihara, 0% to the
   mean) and +2% (Kihara) and +6% (mean) for O. The refinements spread from
@@ -345,24 +368,32 @@ measurements.
   298.15K is 5.5% high (uncertainty 0.5%). The Materials Project is +21%,
   +8% and +4.4%. Their lowest phonons are too soft (the lowest branch of
   phonondb along Gamma-A is 11 to 28% low) or unstable (the Materials
-  Project). The file is within -5.5 to +6% from 20 to 300K and 1.5% low
+  Project). The file is within -5.5 to +6.2% from 20 to 300K and 1.5% low
   in entropy, as expected of phonons that soften on heating.
 - Against the file: Cv above Cp at 10 to 20K (+115% at 10K, +29% at 15K,
-  +6% at 20K), from the E^2 extrapolation below 9.5 meV, and 4 to 5.5%
+  +6.2% at 20K), from the E^2 extrapolation below 9.5 meV, and 4.2 to 5.5%
   below Cp from 30 to 50K. Cooled quartz filters are not affected: at 77K
   the candidates give single crystal cross sections within 1.3% below 5
-  meV, where absorption is 81% or more of the total.
+  meV, where absorption is 81% or more of the total. The E^2
+  extrapolation carries 42% (Si) and 39% (O) of the msd at 293K, with an
+  error of unknown sign (see above).
 
-So the evidence does not favour a switch to phonondb, and none is
-prepared.
+So no candidate agrees with the measurements within their uncertainties:
+the file violates Cv <= Cp below 20K and is 4.2 to 5.5% low at 30 to 50K,
+phonondb and the Materials Project exceed Cp from 10 to 300K. The two
+refinements judged best favour phonondb on the msd by a few percent, but
+the heat capacity and entropy tell the candidates apart far more
+clearly, so the evidence does not favour a switch to phonondb, and none
+is prepared.
 
 A DFPT calculation of our own (LDA at the measured cell, as for MgF2)
-could give a VDOS from 0 meV with a matching dispersion, about half a day
-to a day on 4 cores. It was not run: it would mainly fix the heat
-capacity below 20K, which matters little for neutron scattering (at 77K
-the candidates differ by 1.3% at most below 5 meV), and the cross sections
-of single crystals are limited by the incoherent approximation, not by
-the VDOS.
+could give a VDOS from 0 meV with a matching dispersion, about half a
+day to a day on 4 cores, beyond the few hours that are run without
+asking, so it is left for the maintainer to decide (`open.json`). It
+would fix the heat capacity below 20K, and settle the part of the VDOS
+below 9.5 meV that carries about 40% of the msd at 293K. The cross
+sections of single crystals would stay limited by the incoherent
+approximation, not by the VDOS.
 
 ## Validation
 
@@ -420,8 +451,10 @@ files:
 ## Open issues
 
 - The VDOS of the file starts at 9.5 meV, and the E^2 extrapolation
-  below gives Cv 29% above Cp at 15K and 115% at 10K. Only an own DFPT
-  would fix this (see Choice).
+  below gives Cv 29% above Cp at 15K and 115% at 10K. It holds 2.1% of the
+  modes but 42% (Si) and 39% (O) of the msd at 293K, with an error of
+  unknown sign (too many phonons below about 7 meV, too few near 10 to 17
+  meV). Only an own DFPT would fix this (see Choice).
 - The single crystal cross sections (Harvey and Smith, Rustad et al.)
   differ from each other by up to 25%, and from the curves by up to 20%,
   from the incoherent approximation.

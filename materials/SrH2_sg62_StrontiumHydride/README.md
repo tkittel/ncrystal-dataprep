@@ -22,6 +22,11 @@
   - msd of Sr at 293K: NCrystal 4.4.6 0.01064, proposed 0.00975, phonondb
     0.00928Aa^2, measured in SrD2 by single crystal X-ray 0.00888(4)Aa^2.
   - All three sites are anisotropic (anisotropy 0.17 to 0.21).
+  - Both H sites share one msd (one VDOS curve of H), while the same force
+    constants give them Ueq 0.0249 and 0.0321Aa^2 at 293K and the neutron
+    refinement of SrD2 a ratio of 1.37: in the file the msd of H1 is 14%
+    larger and that of H2 11% smaller than calculated. NCrystal can give
+    the two sites separate curves (offered in `open.json`).
 - Alternative: the same structure with the VDOS curves and uij of phonondb
   (`output/SrH2_sg62_StrontiumHydride_phonondb.ncmat`, an extra data file
   of the page): closer for the msd of Sr, further for the H spectrum.
@@ -96,6 +101,15 @@ publication has no table of the spectrum), and writes the tables of Brese
 et al. 1990 and Ting et al. 2010 used, transcribed as printed.
 `input/provenance.json` lists them with their terms.
 
+The spectrum is traced by a tracer of its own in `scripts/fetch.py`
+rather than by `fetch.digitised`: the tracer of `ncdataprep.digitise`
+skips dark runs taller than 30 pixels and jumps of more than 14 pixels,
+and on this figure it loses the curve in 266 of its 441 pixel columns,
+all but two of them from 68.5meV on, where the first H band rises
+steeply and error bars join the curve. The tracer of `fetch.py` merges
+runs closer than 4 pixels and takes the middle of each run, so it
+follows these flanks.
+
 Publications used:
 
 - M. C. Verbraeken, E. Suard, J. T. S. Irvine, "Structural and electrical
@@ -162,9 +176,13 @@ Distances of sites after mapping to the proposed positions, each in its
 own cell (`scripts/plots.py`, from the tables in `input/`). Sr within
 0.009Aa in all but Brese et al., whose Sr x, 0.2438(6), is 0.025Aa from
 the others, 6 of its standard deviations. The neutron D occupancies
-(0.965(8), 0.937(7)) are taken as 1, as the material is stoichiometric SrH2 within what the refinement
-can tell: with the refined occupancies Bragg cross sections change by
-0.6% (density 3.3081 against 3.3117 g/cm3). The proposed file has density
+(0.965(8), 0.937(7), 4 and 9 standard deviations below 1) give SrD1.90,
+as Verbraeken et al. state (p. 2767): their sample is understoichiometric.
+The data file is for stoichiometric SrH2, so both sites are taken as full:
+Peterson and Colburn (1966, pp. 470-471) find the hydride phase almost
+exactly SrH2 in equilibrium with Sr below 500C. With the refined
+occupancies Bragg cross sections change by 0.6% (density 3.3081 against
+3.3117 g/cm3). The proposed file has density
 3.3117 g/cm3 (NCrystal 4.4.6 3.3228). Sr-H distances 2.420-2.824Aa (mean
 2.5978), NCrystal 4.4.6 2.360-2.795Aa (mean 2.5917).
 
@@ -174,9 +192,14 @@ SrH2 is 0.32, 0.34 and 0.30% longer in a, b and c than that of SrD2,
 positions within 0.016Aa (the x of H2, 0.0235(5) against 0.0270(2) for
 D2 in their setting, a shift of 0.022Aa, is the one significant
 difference, p. 2086). They quote 1.2% in volume at room temperature from
-earlier work (p. 2086), and find that the volumes of SrH2 and SrD2
-converge on heating (Fig. 3, a figure only). No cell of SrH2 at room
-temperature is tabulated. So the proposed cell, that of SrD2, is likely
+their refs. 19 and 25 (p. 2086): E. Zintl and A. Harder, "Konstitution
+der Erdalkalihydride", Z. Elektrochem. 41 (1935) 33,
+https://doi.org/10.1002/bbpc.19350410110, and Brese et al. 1990 (SrD2),
+and find that the volumes of SrH2 and SrD2 converge on heating (Fig. 3, a
+figure only, their cells in the supporting information). Zintl and
+Harder is not held and has no free copy (closed at the publisher,
+OpenAlex lists no repository copy), so whether it tabulates a room
+temperature cell of SrH2, and in which units, is not checked. So the proposed cell, that of SrD2, is likely
 about 1% too small in volume for SrH2 at room temperature: density and
 cross sections per volume about 1% too high, Bragg edges about 0.3% too
 short. It is kept (a measured cell, no construct), and stated for the
@@ -269,14 +292,15 @@ less than 0.3% in both calculations):
   refinements: little weight for the VDOS.
 - Sr, neutron powder, 298K (Verbraeken et al.): Ueq 0.0060(4), U11
   0.0072, U22 0.0052, U33 0.0057, U13 +0.0012(6) (COD 7200688). D1 Ueq
-  0.0141, D2 0.0193 (mean 0.0167(5)). The calculations with the mass of D
-  give at 298K D 0.02408 (MP) and 0.02303 (phonondb) and Sr 0.00991 and
-  0.00943: the powder values are 30 to 40% below for all sites, as often
-  for displacements from powder refinements. The ratio D2/D1 is
-  1.37 measured, 1.32 (MP) and 1.29 (phonondb).
+  0.0141, D2 0.0193 (mean 0.0167(5)). Against the calculations with the
+  mass of D at 298K (phonopy, MP and phonondb), the powder values are
+  below by 37 and 33% for Sr, 31 and 29% for D1, 29 and 25% for D2
+  (`plots.verbraeken_sites`), so 25 to 37% for all sites, as often for
+  displacements from powder refinements. The ratio D2/D1 is 1.37
+  measured, 1.32 (MP) and 1.29 (phonondb).
 
 The two powder refinements of SrD2 bracket the calculations, Brese et al.
-30 to 45% above them for D, Verbraeken et al. 30 to 40% below, so they do
+29 to 45% above them for D, Verbraeken et al. 25 to 31% below, so they do
 not test the VDOS of H. The single crystal X-ray value of Sr (Sichla and
 Jacobs) remains the test.
 
@@ -294,9 +318,38 @@ of MP scaled by NCrystal to the msd of the VDOS):
 Measured U22 of Sr is the smallest in both SrD2 refinements, as
 calculated, but 33% (X-ray) below U11 against 10% (MP). For D1 both
 calculations and the neutron data have U11 largest, for D2 the neutron
-data have U22 largest, the calculations U33. `review.check_uij`: structure
-factors of the file and of an independent sum over the sites agree to
-1e-13 (1.0 with U13 of the other sign).
+data have U22 largest, the calculations U33. `review.check_uij`:
+structure factors of the file and of an independent sum over the sites
+agree to 1e-13 (1.0 with U13 of the other sign).
+
+The shape of the uij of Sr is taken from the calculation, not from the
+measurements. Both measured shapes are more anisotropic (0.448, Sichla
+and Jacobs, single crystal X-ray, and 0.469, Verbraeken et al., neutron
+powder, against 0.193 for MP and 0.119 for phonondb), but they differ in
+form: U33/U11 1.02 and 0.79, U13 -0.0006(1) and +0.0012(6). Neither is
+confirmed by the other beyond U22 being smallest, the X-ray refinement
+may carry an absorption effect (mu 16.0 mm^-1 for Ag Kalpha, no
+correction stated in COD 4030810), and the calculation gives all three
+sites on one footing. With either measured shape for Sr the Bragg cross
+sections change by at most 1.0 and 1.2%, rms 0.08% (`plots.sr_shapes`),
+so the choice hardly matters.
+
+The two H sites share one msd in the data file, as NCrystal takes one
+VDOS curve per element label. The force constants of MP give Ueq 0.0249
+(H1, four Sr neighbours) and 0.0321Aa^2 (H2, five) at 293K, H2/H1 1.29
+(1.32 with the mass of D), and the neutron refinement of SrD2 has D2/D1
+1.37. Scaled to the msd of the VDOS of H (0.0289Aa^2), H1 gets an msd 14%
+larger and H2 one 11% smaller than calculated (at the same mean), so the
+Debye-Waller factors exp(-Q^2 U) of H1 and H2 are 13% too small and 15%
+too large at d = 1Aa.
+NCrystal can give the two sites separate VDOS curves (custom labels, X1
+and X2 "is H" in @ATOMDB, each with its own @DYNINFO). A test with the
+per-site curves of MP (the mean of the per-axis curves of each site, on
+the 13x21x11 mesh of the uij, `produce.per_site`) gives msd 0.0254 (H1)
+and 0.0326Aa^2 (H2) at 293K, Bragg cross sections within 3.3% (rms
+0.16%) and total cross sections from 1meV to 1eV within 2.9% at 20 and
+293.15K of the proposed file (`plots.h_sites`). The proposal keeps one
+curve for H, the split is offered as an option in `open.json`.
 
 ## Validation
 
@@ -319,7 +372,17 @@ NCrystal 4.4.6 mean -0.32% (largest -1.5%) at 20K and -0.22% (-1.4%) at
 - Questions to the maintainer in `open.json`: the proposed file, or else
   the header-only variant.
 - The cell of SrH2 at room temperature: Ting et al. 2010 tabulate it at
-  2K only (0.97% larger in volume than SrD2). The proposed file keeps the
-  cell of SrD2 at 298K (about 1% too dense, question in `open.json`).
-  Their room temperature cells are in figures and the supporting
-  information (not held).
+  2K only (0.97% larger in volume than SrD2), their room temperature
+  cells are in a figure and the supporting information (not held), and
+  for the room temperature difference of 1.2% they cite Zintl and Harder
+  1935 (not held, no free copy) and Brese et al. 1990. The proposed file
+  keeps the cell of SrD2 at 298K (about 1% too dense, question in
+  `open.json`).
+- One msd for both H sites (14% too large for H1, 11% too small for H2
+  against the calculation): separate curves per site are possible, an
+  option in `open.json`.
+- No own calculation: both DFT candidates are at cells 4.5% (MP) and 6.2%
+  (phonondb) below the measured volume and differ by 5% in the msd of Sr.
+  A DFPT or finite displacement calculation at the measured cell of SrD2
+  (12 atoms, Pnma) with phonons per site would settle the Sr msd and give
+  per-site H curves on one footing. What it needs is in `open.json`.

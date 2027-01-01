@@ -37,6 +37,7 @@ import json
 
 import NCrystal as NC
 import numpy as np
+import produce
 from produce import cell, fn, fn_phonondb, positions
 from scipy.signal import find_peaks
 
@@ -389,6 +390,66 @@ def xs_differences():
                                 float( d[np.argmax( np.abs( d ) )] ) )
     return out
 
+def h_sites():
+    # The two H sites share one msd in the data file (one VDOS per element).
+    # Their Ueq from the uij of the Materials Project at 293K, what the
+    # shared msd does to each, and the proposed file with one VDOS curve per
+    # H site (produce.per_site) against it.
+    ph = review.phonopy_results( 'mp' )['sites']
+    ue = { k : sum( ph[k]['uij'][:3] ) / 3 for k in ( 'H1', 'H2' ) }
+    mean = 0.5 * ( ue['H1'] + ue['H2'] )
+    print( 'H sites, Ueq at 293K (MP):', { k : round( v, 5 )
+                                           for k, v in ue.items() },
+           f'H2/H1 {ue["H2"] / ue["H1"]:.3f}; the shared msd gives H1'
+           f' {mean / ue["H1"] - 1:+.1%} and H2 {mean / ue["H2"] - 1:+.1%}'
+           ' against the calculation (same mean)' )
+    msd = review.msd_at( path( 'output', fn ), 293 )['H']
+    q2 = ( 2 * np.pi )**2 # d = 1 Aa
+    print( 'Debye-Waller factors at d = 1 Aa against the calculation (same'
+           ' mean): ' + ', '.join(
+               f'{k} {np.exp( -q2 * ( msd - ue[k] * msd / mean ) ) - 1:+.1%}'
+               for k in ( 'H1', 'H2' ) ) )
+    c = produce.per_site( 'mp' )
+    f = path( 'output', fn )
+    for t in ( 20, 293.15 ):
+        info = c.load( f'temp={t}K' ).info
+        print( f'one curve per H site, msd at {t}K:',
+               [ ( a.atomData.displayLabel(), round( a.msd, 5 ) )
+                 for a in info.atominfos ] )
+    bragg, xs, rms = produce.differences(
+        NC.NCMATComposer( f ), c )
+    print( f'one curve per H site against {fn}: Bragg largest'
+           f' {bragg:.2%}, rms {rms:.2%}, total xs 1 meV-1 eV at 20 and'
+           f' 293.15K largest {xs:.2%}' )
+
+def sr_shapes():
+    # Anisotropy of the uij of Sr, calculated and measured in SrD2, and the
+    # Bragg cross sections of the proposed file with the measured shapes.
+    c = NC.NCMATComposer( path( 'output', fn ) )
+    v = produce.cif_uij( 'cod_7200688.cif' )['Sr']
+    x = produce.cif_uij( 'cod_4030810.cif' )['Sr']
+    for k, u in ( ( 'MP', produce.sites( 'mp' )[0][4] ),
+                  ( 'phonondb', produce.sites( 'phonondb' )[0][4] ),
+                  ( 'Sichla and Jacobs', x ), ( 'Verbraeken et al.', v ) ):
+        bragg, _, rms = produce.differences( c, produce.with_sr_uij(
+            c, 'mp', u ) )
+        print( f'Sr uij of {k}: anisotropy {produce.anisotropy( u ):.3f},'
+               f' U22/U11 {u[1] / u[0]:.2f}, U33/U11 {u[2] / u[0]:.2f};'
+               f' Bragg against {fn}: largest {bragg:.2%}, rms {rms:.2%}' )
+
+def verbraeken_sites():
+    # Ueq of the sites of Verbraeken et al. (COD 7200688) against phonopy
+    # with the mass of D at 298K.
+    v = measured_displacements()['uij']['verbraeken']
+    ph = json.loads( path( 'output', 'phonons.json' ).read_text() )
+    for site in ( 'Sr', 'D1', 'D2' ):
+        u = ueq( v[site] )[0]
+        calc = { k : sum( ph[k]['deuterated']['298']['sites'][
+            site.replace( 'D', 'H' )][:3] ) / 3 for k in ( 'mp', 'phonondb' ) }
+        print( f'Verbraeken et al. {site}: Ueq {u:.5f}, against phonopy (D,'
+               ' 298K) ' + ', '.join( f'{k} {c:.5f} ({u / c - 1:+.1%})'
+                                      for k, c in calc.items() ) )
+
 def q( text ):
     return json.dumps( text, ensure_ascii = False )
 
@@ -404,6 +465,11 @@ def validation():
     tv, uv, _ = md['verbraeken_sr']
     us11, us22 = md['uij']['sichla']['Sr'][0][:2]
     uf = review.phonopy_results( 'mp' )['sites']['Sr']['uij']
+    ux = produce.cif_uij( 'cod_4030810.cif' )['Sr']
+    uvv = produce.cif_uij( 'cod_7200688.cif' )['Sr']
+    comp = NC.NCMATComposer( f )
+    sr_rms = max( produce.differences( comp, produce.with_sr_uij(
+        comp, 'mp', u ) )[2] for u in ( ux, uvv ) )
     dev = lambda lbl: max( abs( x ) for x in ins[lbl]['dev'] ) # noqa: E731
     reason = (
         'VDOS and uij from the PBEsol phonon calculation of SrH2 in phonondb'
@@ -448,7 +514,13 @@ def validation():
         f' al. 2009), whose Ueq is {1 - uv / us:.0%} smaller. Both have'
         f' U22 smallest, as {fn} and phonondb, but the X-ray U22 is'
         f' {1 - us22 / us11:.0%} below U11, against'
-        f' {1 - uf[1] / uf[0]:.0%} in {fn}. Displacements of H in SrH2 have'
+        f' {1 - uf[1] / uf[0]:.0%} in {fn}. Both measured shapes are more'
+        f' anisotropic (spread of the principal values over the mean'
+        f' {produce.anisotropy( ux ):.2f} and {produce.anisotropy( uvv ):.2f},'
+        f' against {produce.anisotropy( uf ):.2f}) but differ in form (U33/U11'
+        f' {ux[2] / ux[0]:.2f} and {uvv[2] / uvv[0]:.2f}), so the calculated'
+        ' shape is used: with either measured shape the Bragg cross sections'
+        f' change by {sr_rms:.2%} rms. Displacements of H in SrH2 have'
         ' not been measured, those of D in SrD2 only in powder refinements.' )
     return f'''\
 # Validation of {fn} against the
@@ -610,6 +682,9 @@ def summary():
                ( 3 * compare.cv_file( f, T ) ).round( 2 ).tolist(),
                'S(298.15K):',
                round( 3 * compare.entropy_file( f, [ 298.15 ] )[0], 2 ) )
+    h_sites()
+    sr_shapes()
+    verbraeken_sites()
     for k, v in xs_differences().items():
         print( 'total xs against NCrystal 4.4.6, 1 meV-1 eV', k,
                f'mean {v[0]:+.4f} largest {v[1]:+.4f}' )

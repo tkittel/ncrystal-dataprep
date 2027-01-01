@@ -15,15 +15,17 @@ NCMAT v8
 #    Crystallography Open Database entry 7200688
 #    https://www.crystallography.net/cod/7200688.html [with D->H]
 #
-# The structure is that of SrD2 from neutron powder diffraction at 298K. The
-# D sites, refined there with occupancies of 0.965 and 0.937, are taken as
-# fully occupied. Single crystal X-ray diffraction of SrD2 (Sichla and Jacobs,
-# Eur. J. Solid State Inorg. Chem. 33, 453 (1996)) gives the same cell within
-# 0.3% and Sr position, but H positions known only to about 0.06Aa, which lie
-# 0.11 and 0.17Aa from these. At 2K the cell of SrH2 is 0.97% larger in
-# volume than that of SrD2, with H positions within 0.016Aa of these (neutron
-# powder diffraction, Ting et al., Phys. Chem. Chem. Phys. 12, 2083 (2010)),
-# so the density here is likely about 1% too high for SrH2.
+# The structure is that of SrD2 from neutron powder diffraction at 298K. The D
+# sites, refined there with occupancies of 0.965 and 0.937 (SrD1.90), are taken
+# as fully occupied, for stoichiometric SrH2 (Peterson and Colburn found almost
+# exactly SrH2 in equilibrium with Sr below 500C). Single crystal X-ray
+# diffraction of SrD2 (Sichla and Jacobs, Eur. J. Solid State Inorg. Chem. 33,
+# 453 (1996)) gives the same cell within 0.3% and Sr position, but H positions
+# known only to about 0.06Aa, which lie 0.11 and 0.17Aa from these. At 2K the
+# cell of SrH2 is 0.97% larger in volume than that of SrD2, with H positions
+# within 0.016Aa of these (neutron powder diffraction, Ting et al., Phys. Chem.
+# Chem. Phys. 12, 2083 (2010)), so the density here is likely about 1% too high
+# for SrH2.
 #
 # This crystal structure is also compatible with structure obtained from:
 #
@@ -40,6 +42,21 @@ NCMAT v8
 # The shapes of the anisotropic displacements (uij) were calculated with
 # Phonopy for 293K from the same phonon calculation. Only the shapes are
 # used, the magnitudes of the displacements follow from the VDOS curves.
+#
+# This file has one VDOS curve for H, so both H sites get the mean squared
+# displacement of that curve (0.0278Aa^2 at 293K). The same phonons give the
+# site with four Sr neighbours 0.0242Aa^2 and that with five 0.0307Aa^2 (Ueq at
+# 293K), and neutron diffraction of SrD2 a ratio of 1.37 between the second and
+# the first: here the msd of the first is 13% larger and that of the second 11%
+# smaller than calculated. With one VDOS curve per site (from the same phonons)
+# the Bragg cross sections change by 2.9% at most, the total cross section from
+# 1meV to 1eV by 3.1% at most.
+#
+# The uij of Sr measured in SrD2 are more anisotropic than these (spread of the
+# principal values over the mean 0.45 by single crystal X-ray diffraction, 0.47
+# by neutron powder diffraction, against 0.12), but differ in form from each
+# other (U33/U11 1.02 and 0.79). With either measured shape the Bragg cross
+# sections change by 0.09% rms.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",

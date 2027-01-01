@@ -130,6 +130,26 @@ def plot_uij():
     axs[1].set_xlim( 0.5, 7.0 )
     plots.save( fig, 'uij.svg' )
 
+def below_grid():
+    # Share of the modes and of the msd at 293K from the E^2 law below the
+    # first point of the VDOS of the file, and how much the Bragg cross
+    # sections change with the msd: the file at 306K, where its msd are
+    # about 4% larger than at 293K (NCrystal keeps the cell).
+    for e, ( modes, msd ) in produce.msd_below_grid( out( fn ) ).items():
+        print( f'{e}: below the grid {modes:.2%} of the modes, {msd:.1%} of'
+               ' the msd at 293K' )
+    m0, m1 = review.msd_at( out( fn ), 293 ), review.msd_at( out( fn ), 306 )
+    wl = np.linspace( 0.5, 7.0, 2601 )
+    a, b = ( NC.load( f'{out( fn )};temp={t}K;comp=bragg' ).scatter.xsect(
+        wl = wl ) for t in ( 293, 306 ) )
+    sel = a > 0.01
+    print( 'msd at 306K / 293K - 1: ' + ', '.join(
+        f'{e} {m1[e] / m0[e] - 1:+.1%}' for e in elements )
+           + f'. Bragg: largest change {np.abs( b - a ).max():.3f} barn/atom,'
+           f' {( ( b - a ) / a )[sel].max():+.1%} to'
+           f' {( ( b - a ) / a )[sel].min():+.1%}, rms'
+           f' {np.sqrt( np.mean( ( b - a )**2 ) ) / a.mean():.1%} of the mean' )
+
 def plot_vdos():
     review.plot_vdos( [ ( lbl, { e : compare.full_vdos( f, e )
                                  for e in elements } )
@@ -489,6 +509,17 @@ def facts():
                            max( d['cv']['file'][t] for t in T[sel] ) )
     m = NC.load( f'{out( fn )};temp=293.15K;bragg=0' )
     d['sc'] = produce.single_crystal( m )
+    d['below'] = produce.msd_below_grid( out( fn ) )
+    # Relative change of the total cross section (bragg=0) from 1meV to
+    # 0.3eV by the uij (file against the same without uij).
+    E = np.geomspace( 1e-3, 0.3, 300 )
+    iso = review.with_curves( produce.composer( '', with_uij = False ),
+                              produce.old() ).load( 'temp=293.15K;bragg=0' )
+    r = compare.total_xs( m, NC.ekin2wl( E ) ) / compare.total_xs(
+        iso, NC.ekin2wl( E ) ) - 1
+    d['uij_xs'] = ( float( -r.max() ), float( -r.min() ) )
+    print( 'uij lower the cross section (bragg=0) from 1meV to 0.3eV by'
+           f' {d["uij_xs"][0]:.2%} to {d["uij_xs"][1]:.2%}' )
     E, xs, _ = compare.exfor( '20603002' )
     d['waschkowski'] = float( np.mean( xs / 3 / compare.total_xs(
         NC.load( f'{out( fn )};temp=293.15K' ), NC.ekin2wl( E ) ) ) - 1 )
@@ -649,8 +680,9 @@ they do not decide between them. From 1.5 to 4 meV phonondb is closer to both \\
 eV {fn} is closer to Rustad et al. ({sc( 'file', '11586002', 0.004 )} against \\
 {sc( 'pdb', '11586002', 0.004 )}) and phonondb to Harvey and Smith \\
 ({sc( 'pdb', '14225002', 0.004 )} against \\
-{sc( 'file', '14225002', 0.004 )}). The uij of {fn} lower the curve by 0.2 \\
-to 2% below 0.3 eV."
+{sc( 'file', '14225002', 0.004 )}). The uij of {fn} lower the curve by \\
+{100 * d['uij_xs'][0]:.1f} to {100 * d['uij_xs'][1]:.1f}% from 1 meV to 0.3 \\
+eV."
 xmin = 5e-4
 xmax = 10
 
@@ -705,10 +737,15 @@ bulk modulus of Levien et al. 1980). The plot stops at 500 K, where Cp-Cv \\
 becomes larger than the differences between the curves (1.4%). Above it all \\
 curves fall 1.5 to 5% below the data, as the heat capacity rises towards the \\
 transition to beta-quartz at 847 K. The curve is within \\
-{pct( d['cv_file_range'][0] )} to \\
-{pct( d['cv_file_range'][1] )} of the data from 20 to 300 K, but \\
+{pct( d['cv_file_range'][0], 1 )} to \\
+{pct( d['cv_file_range'][1], 1 )} of the data from 20 to 300 K, but \\
 {at( 'file', 15 )} at 15 K and {at( 'file', 10 )} at 10 K, where the E^2 \\
-extrapolation of the phonon spectra below 9.5 meV is too high. phonondb and \\
+extrapolation of the phonon spectra below 9.5 meV is too high. That part \\
+holds {100 * d['below']['Si'][0]:.0f}% of the modes but \\
+{100 * d['below']['Si'][1]:.0f}% (Si) and {100 * d['below']['O'][1]:.0f}% (O) \\
+of the msd at 293 K. The heat capacity shows too many phonons below about \\
+7 meV and too few near 10 to 17 meV, errors which shift the msd in opposite \\
+directions, so the net error of the msd is not known. phonondb and \\
 the Materials Project (extra) are {at( 'pdb', 20 )} and {at( 'mp', 20 )} at \\
 20 K, {at( 'pdb', 50 )} and {at( 'mp', 50 )} at 50 K: their lowest phonons \\
 are too soft. At 15 and 10 K they are {at( 'pdb', 15 )} and \\
@@ -1127,6 +1164,7 @@ def main():
     structures()
     check_uij()
     plot_uij()
+    below_grid()
     plot_vdos()
     plot_heatcapacity()
     plot_thermo()

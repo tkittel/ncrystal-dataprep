@@ -73,10 +73,17 @@ COMPATIBLE
 The VDOS curves were calculated using VASP DFT [1], with Phonopy [2] and
 OCLIMAX [3] software by Kemal Ramic from ESS Spallation Physics group. They
 start at 9.5meV, below which NCrystal extrapolates them as E^2. Their
-harmonic heat capacity is within {cvlo:+.0%} to {cvhi:+.0%} of the
+harmonic heat capacity is within {cvlo:+.1%} to {cvhi:+.1%} of the
 measured one [4] from 20 to 300K, but {cv15:.0%} above it at 15K and
 {cv10:.0%} above it at 10K, where the
-extrapolation gives too many low energy phonons. Their entropy at 298.15K is
+extrapolation gives too many low energy phonons. That part below 9.5meV
+holds {below_modes:.0%} of the modes but {below_si:.0%} (Si) and
+{below_o:.0%} (O) of the mean squared displacements at 293K, which weigh
+modes as 1/E^2. The heat capacity at T comes mostly from phonons near 4kT:
+it shows too many phonons below about 7meV (Cv above Cp at 10 to 20K) and
+too few near 10 to 17meV (Cv {cvmid_lo:.1%} to {cvmid_hi:.1%} below Cp at
+30 to 50K), errors which shift the displacements in opposite directions, so
+the net error of the displacements is not known. Their entropy at 298.15K is
 {ds:.1%} below the measured one [5]. The mean squared displacements at 293K
 are {msi}Aa^2 (Si) and {mo}Aa^2 (O), while single crystal diffraction
 at room temperature gives {sirange}Aa^2 (Si) and {orange}Aa^2 (O), with
@@ -276,6 +283,23 @@ def single_crystal( m ):
         ( 0.1, 0.3 ) ) ]
     return ru.min() - 1, ru.max() - 1, min( ha ) - 1, max( ha ) - 1, off - 1
 
+def msd_below_grid( f, T = 293 ):
+    # Share of the modes, and of the msd at T, of each element of data file
+    # f that come from the E^2 law below the first point of its VDOS
+    # ({element: (modes, msd)}). The msd weighs modes as coth(E/2kT)/E.
+    out = {}
+    info = NC.createInfo( str( f ) )
+    for d in info.dyninfos:
+        e0 = d.vdosOrigEgrid()[0]
+        E, g = compare.full_curve( d.vdosOrigEgrid(), d.vdosOrigDensity() )
+        E, g = E[1:], g[1:]
+        w = g / E / np.tanh( E / ( 2 * compare.KB * T ) )
+        lo = e0 >= E
+        out[d.atomData.displayLabel()] = (
+            float( np.trapezoid( g[lo], E[lo] ) ),
+            float( np.trapezoid( w[lo], E[lo] ) / np.trapezoid( w, E ) ) )
+    return out
+
 def site_list( with_uij = True ):
     # (element, x, y, z[, uij]) of the sites.
     ph = review.phonopy_results()['sites']
@@ -296,6 +320,8 @@ def text():
     T, cp = corruccini()
     r = compare.cv_file( f, T ) / cp - 1
     sel = ( T >= 20 ) & ( T <= 300 )
+    mid = -r[ ( T >= 30 ) & ( T <= 50 ) ]
+    below = msd_below_grid( f )
     s = 3 * compare.entropy_file( f, [ 298.15 ] )[0]
     rt = room_temperature_ueq()
     k = rt['Kihara 1990']
@@ -316,6 +342,9 @@ def text():
         f'   {u}' for u in compatible ) ).format(
             cvlo = r[sel].min(), cvhi = r[sel].max(),
             cv15 = r[ T == 15 ][0], cv10 = r[ T == 10 ][0],
+            cvmid_lo = mid.min(), cvmid_hi = mid.max(),
+            below_modes = below['Si'][0], below_si = below['Si'][1],
+            below_o = below['O'][1],
             ds = 1 - s / codata_s298[0], msi = m['Si'], mo = m['O'],
             sirange = rng( 'Si' ), orange = rng( 'O' ),
             kihara_si = k['Si'], kihara_o = k['O'],
