@@ -23,12 +23,13 @@
 
 # Plots for the README: Bragg cross sections of the structures compared and
 # with and without uij, VDOS curves (Materials Project for wollastonite-1A,
-# phonondb for wollastonite-2M, old Debye model), heat capacity and entropy
-# against measured values, msd against the displacements measured in
-# wollastonite-2M, and total cross sections of the old and new file. Also a
-# check of the uij orientation with independent structure factors, and the
-# files for ncrystal-datalib: validation plots, the measured heat capacity
-# and entropy, and the displacements of wollastonite-2M.
+# phonondb for wollastonite-2M, Debye model of NCrystal 4.4.6), heat capacity
+# and entropy against measured values, msd against measured displacements,
+# and total cross sections of the file of NCrystal 4.4.6 and the proposed
+# file. Also a check of the uij orientation with independent structure
+# factors, and the files for ncrystal-datalib (written for the proposed
+# file): validation plots, the measured heat capacity and entropy, and the
+# measured displacements.
 
 import json
 
@@ -183,10 +184,14 @@ def ohashi1984_ueq():
              for e in elements() }
 
 def files():
-    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
-             ( 'new file', matutils.subdir( 'results' ) / fn ),
-             ( 'new file, Debye model of the old file',
-               matutils.subdir( 'output' ) / fn ) )
+    # The file of NCrystal 4.4.6, the proposed file (output/) and the
+    # structure of the proposed file with the Debye model of NCrystal 4.4.6
+    # (results/).
+    return ( ( compare.old( 'Debye 539K' ), matutils.subdir( 'input' ) / fn ),
+             ( compare.proposed( 'Materials Project mp-4429' ),
+               matutils.subdir( 'output' ) / fn ),
+             ( compare.candidate( 'Debye 539K, structure of Ohashi 1984' ),
+               matutils.subdir( 'results' ) / fn ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
@@ -217,8 +222,8 @@ def hesse_ueq():
     return { el : [ ueq( A, u ) for u in us ] for el, us in hesse_uij.items() }
 
 def variant( uij = True ):
-    # The new file without uij.
-    new = NC.createInfo( str( matutils.subdir( 'results' ) / fn ) )
+    # The proposed file without uij.
+    new = NC.createInfo( str( matutils.subdir( 'output' ) / fn ) )
     c = NC.NCMATComposer()
     c.set_cellsg( **cell, spacegroup = 2 )
     c.set_atomsites( [ ( el, *p, *( [ u ] if uij else [] ) )
@@ -228,15 +233,15 @@ def variant( uij = True ):
 
 def structures():
     inp = matutils.subdir( 'input' )
-    new = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
+    new = load( matutils.subdir( 'output' ) / fn, ';comp=bragg' )
     c = NC.NCMATComposer( str( inp / fn ) )
     c.transfer_dyninfo_objects( new.info, strict = True )
     old_new_dyn = NC.directLoad( c.create_ncmat(), 'temp=293.15K;comp=bragg' )
     cif = lambda f: plots.bragg_from_cif( inp / f, new.info ) # noqa: E731
-    return [ ( 'new file', new, '-' ),
-             ( 'new file without uij', variant( uij = False ), '-.' ),
-             ( 'old file structure (Ito et al. 1969), dynamics of the new '
-               'file', old_new_dyn, '--' ),
+    return [ ( 'proposed file', new, '-' ),
+             ( 'proposed file without uij', variant( uij = False ), '-.' ),
+             ( 'structure of NCrystal 4.4.6 (Ito et al. 1969), dynamics of'
+               ' the proposed file', old_new_dyn, '--' ),
              ( 'COD 9005777 (Ohashi 1984)', cif( 'cod_9005777.cif' ), ':' ),
              ( 'COD 9012890 (Ito et al. 1969)', cif( 'cod_9012890.cif' ),
                ':' ),
@@ -255,12 +260,12 @@ def plot_structures( plt, structs ):
         inf = m.info
         print( f'{lbl}: V={inf.structure_info["volume"]:.2f}Aa^3, density '
                f'{inf.density:.4f} g/cm3, Bragg cross section: mean '
-               f'|difference| to the new file '
+               f'|difference| to the proposed file '
                f'{np.abs( xs - ref ).mean() / ref.mean():.2%} (0.5-9Aa)' )
     axs[0].set_ylabel( 'Bragg cross section [barn/atom]' )
     axs[0].set_title( 'CaSiO3 at 293.15 K, structures compared' )
     axs[0].legend( frameon = False, fontsize = 7 )
-    axs[1].set_ylabel( 'Difference to new file [barn/atom]' )
+    axs[1].set_ylabel( 'Difference to proposed file\n[barn/atom]' )
     axs[1].set_xlabel( 'Neutron wavelength [Aa]' )
     axs[1].set_xlim( wl[0], wl[-1] )
     plots.save( fig, 'structures.svg' )
@@ -275,10 +280,10 @@ def print_distances( structs ):
                f'{cao.max():.3f} (mean {cao.mean():.3f}) Aa' )
 
 def check_uij():
-    # Structure factors of the new file against an independent sum over the
-    # listed sites and uij (operations of P-1, spglib hall number 2), also
-    # with the off-diagonal uij of O negated.
-    f = matutils.subdir( 'results' ) / fn
+    # Structure factors of the proposed file against an independent sum over
+    # the listed sites and uij (operations of P-1, spglib hall number 2),
+    # also with the off-diagonal uij of O negated.
+    f = matutils.subdir( 'output' ) / fn
     s = sites()
     flip = [ ( el, p, u[:3] + [ -x for x in u[3:] ] if el == 'O' else u )
              for el, p, u in s ]
@@ -293,7 +298,7 @@ def plot_vdos( plt ):
     fig, axs = plt.subplots( n, 1, figsize = ( 6.4, 2.0 * n ), sharex = True,
                              layout = 'constrained' )
     for name, lbl, ls in (
-            ( 'vdos_mp.txt', 'new file (Materials Project mp-4429, 1A)', '-' ),
+            ( 'vdos_mp.txt', 'proposed (Materials Project mp-4429, 1A)', '-' ),
             ( 'vdos_phonondb_2M.txt', 'phonondb mp-5733 (PBEsol, 2M)',
               ':' ) ):
         E, g = read_curves( name )
@@ -304,7 +309,7 @@ def plot_vdos( plt ):
     E, g = compare.full_vdos( files()[0][1], 'O' )
     for ax in axs:
         ax.plot( 1e3 * E, g / 1e3, 'k', lw = 0.8,
-                 label = 'old file (Debye 539K)' )
+                 label = 'NCrystal 4.4.6 (Debye 539K)' )
     for ax, e in zip( axs, ( *elements(), 'Total' ), strict = True ):
         ax.set_title( e, loc = 'left' )
         ax.set_ylabel( 'VDOS [1/meV]' )
@@ -324,9 +329,11 @@ def plot_thermo( plt ):
     for lbl, f in files()[:2]:
         cv = compare.cv_file( f, T )
         d = softening( f )
-        axs[0].plot( T, cv, lw = 1, label = f'Cv, {lbl}' )
-        axs[1].plot( T, cv / cp - 1, 'o-', ms = 3, lw = 1, label = lbl )
-        axs[2].plot( T, 100 * d, 'o-', ms = 3, lw = 1, label = lbl )
+        axs[0].plot( T, cv, label = f'Cv, {lbl}', **compare.style( lbl ) )
+        axs[1].plot( T, cv / cp - 1, 'o-', ms = 3, label = lbl,
+                     **compare.style( lbl ) )
+        axs[2].plot( T, 100 * d, 'o-', ms = 3, label = lbl,
+                     **compare.style( lbl ) )
         for t, a, b, c in zip( T, cv, cp, d, strict = True ):
             if t in ( 50, 100, 200, 298.15, 500, 1000, 1400 ):
                 print( f'{lbl}, {t:g}K: Cv/Cp-1 {a / b - 1:+.3f}, phonon '
@@ -355,10 +362,11 @@ def plot_msd( plt ):
     ph = phonopy_results()
     fig, axs = plt.subplots( 1, 3, figsize = ( 6.4, 3.0 ),
                              layout = 'constrained', sharey = True )
-    for ( lbl, f ), ls in zip( files()[:2], ( '--', '-' ), strict = True ):
+    for lbl, f in files()[:2]:
         m = [ msd_at( f, t ) for t in T ]
         for ax, e in zip( axs, elements(), strict = True ):
-            ax.plot( T, [ v[e] for v in m ], ls, lw = 1, label = lbl )
+            ax.plot( T, [ v[e] for v in m ], label = lbl,
+                     **compare.style( lbl ) )
     for ax, e in zip( axs, elements(), strict = True ):
         ax.plot( [ 293 ] * len( hu[e] ), hu[e], 'r^', ms = 3,
                  label = 'Ueq of the sites, wollastonite-2M\n(Hesse 1984)' )
@@ -398,7 +406,8 @@ def plot_msd( plt ):
         f'{max( hu[e] ):.4f})' for e in elements() ) )
 
 def plot_xs( plt ):
-    # Total cross sections of the old and new file, at 293.15 and 77 K.
+    # Total cross sections of the file of NCrystal 4.4.6 and the proposed
+    # file, at 293.15 and 77 K.
     wl = np.linspace( 0.3, 10.0, 1940 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
                              layout = 'constrained' )
@@ -477,8 +486,10 @@ def validation():
             zip( RANGES, cr, strict = True ) ) + '. Cp/T^3 of the'
         ' measured points from 9.6 to 15.1 K gives Debye temperatures of'
         f' {th0.min():.0f} to {th0.max():.0f} K, while the curves of {fn}'
-        f' have {theta0_file( f ):.0f} K at 0 K: their lowest acoustic'
-        ' modes are too soft.' )
+        f' have {theta0_file( f ):.0f} K at 0 K. A harmonic Cv can not'
+        ' exceed Cp, so the curves are too soft at low energies, not only in'
+        ' the acoustic branches (Cv at 100 K comes mostly from modes below'
+        ' about 35 meV).' )
     s_comment = (
         'Krupka et al. 1985 up to 380 K, and Robie and Hemingway 1995 (an'
         ' evaluation of calorimetric data) from 400 to 1300 K. The entropy'

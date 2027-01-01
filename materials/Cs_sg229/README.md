@@ -24,7 +24,7 @@ powder examples), the last alkali metal missing from the library.
   Buchenau 1985 fitted to other measurements at 290K. The entropy at
   298K implies energies 3.7% higher. Like every room temperature
   spectrum it is too soft at low temperatures (Cv 19% too high at 10K).
-- **VDOS of `results/Cs_sg229.ncmat`** (unchanged): own DFPT (PBE) scaled
+- **VDOS of `results/Cs_sg229.ncmat`**: own DFPT (PBE) scaled
   by 0.906 to the entropy at 298.15K. Its branches are 11.9% (rms) from
   the measured frequencies and 4.9% too high on average, and its msd at
   293K is 15% below the proposal (Bragg cross sections at 1 Aa 22%

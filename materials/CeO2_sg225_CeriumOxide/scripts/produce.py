@@ -27,11 +27,11 @@
 # Writes CeO2_sg225_CeriumOxide.ncmat as it is in NCrystal 4.4.6 (no error
 # of its data that a quick fix would correct). In output/: the data file
 # proposed instead (the same name, a header following docs/ncmat_style.md
-# and VDOS curves made with phonopy from the phonondb entry,
-# scripts/phonons.py), CeO2_sg225_CeriumOxide_oclimax.ncmat, the data lines
-# of NCrystal 4.4.6 with that header (the proposal if the VDOS curves are
-# kept), and CeO2_sg225_CeriumOxide_mp.ncmat with the VDOS curves of the
-# Materials Project force constants (an extra data file of the validation
+# and VDOS curves made with phonopy from the force constants of the
+# Materials Project, scripts/phonons.py), CeO2_sg225_CeriumOxide_oclimax.ncmat,
+# the data lines of NCrystal 4.4.6 with that header (the proposal if the
+# VDOS curves are kept), and CeO2_sg225_CeriumOxide_phonondb.ncmat with the
+# VDOS curves of the phonondb entry (an extra data file of the validation
 # page). Also the measured values the headers and plots use.
 
 import csv
@@ -44,7 +44,7 @@ from ncdataprep import compare, matutils, review
 
 fn = 'CeO2_sg225_CeriumOxide.ncmat'
 fn_oclimax = 'CeO2_sg225_CeriumOxide_oclimax.ncmat'
-fn_mp = 'CeO2_sg225_CeriumOxide_mp.ncmat'
+fn_pdb = 'CeO2_sg225_CeriumOxide_phonondb.ncmat'
 elements = ( 'Ce', 'O' )
 fractions = { 'Ce' : 1 / 3, 'O' : 2 / 3 }
 a = 5.40972
@@ -226,7 +226,7 @@ References:
 {oclimax}"""
 
 url_phonondb = \
-    '    https://mdr.nims.go.jp/datasets/bc026437-ba6c-4125-87ff-b9c8f16c8260\n'
+    '      https://mdr.nims.go.jp/datasets/bc026437-ba6c-4125-87ff-b9c8f16c8260\n'
 
 ref_phonondb = """\
  [3]: phonondb of A. Togo, PBEsol calculation of CeO2 (mp-20194):
@@ -234,7 +234,7 @@ ref_phonondb = """\
 
 ref_mp = """\
  [3]: Materials Project, phonons of mp-20194 (force constants, pheasy):
-    https://www.materialsproject.org/materials/mp-20194
+      https://www.materialsproject.org/materials/mp-20194
 """
 
 ref_2018 = """\
@@ -294,13 +294,14 @@ def main():
     head = text( vdos_oclimax, old() )
     matutils.write_ncmat_text( matutils.with_header( src, head ), fn_oclimax,
                                where = 'output' )
-    cur = phonopy_curves()
-    matutils.write_ncmat( review.with_curves(
-        composer( text( vdos_phonopy, cur ) ), cur ), fn, where = 'output' )
     mp = phonopy_curves( 'mp' )
     matutils.write_ncmat( review.with_curves(
-        composer( text( vdos_mp, mp, 'mp' ) ), mp ), fn_mp, where = 'output' )
-    for lbl, c in ( ( 'OCLIMAX', old() ), ( 'phonopy', cur ),
+        composer( text( vdos_mp, mp, 'mp' ) ), mp ), fn, where = 'output' )
+    pdb = phonopy_curves()
+    matutils.write_ncmat( review.with_curves(
+        composer( text( vdos_phonopy, pdb ) ), pdb ), fn_pdb,
+                          where = 'output' )
+    for lbl, c in ( ( 'OCLIMAX', old() ), ( 'phonondb', pdb ),
                     ( 'Materials Project', mp ) ):
         print( lbl, { k : round( float( v ), 4 ) for k, v in
                       ratios( c ).items() } )

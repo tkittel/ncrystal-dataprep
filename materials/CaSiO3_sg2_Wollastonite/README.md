@@ -2,38 +2,48 @@
 
 ## Summary
 
-- **Dynamics replaced**: VDOS curves of Ca, Si and O from the force
-  constants of the Materials Project (mp-4429, wollastonite-1A, VASP and
-  pheasy) with its Born effective charges, instead of one Debye model of
-  539K for all elements. The Debye model gave an entropy 25% above the
-  measured one at room temperature, a heat capacity 24% too high, and a
-  msd of Ca 44% below the one measured in wollastonite-2M. The new curves
-  reproduce the measured entropy (Krupka et al. 1985, Robie and Hemingway
-  1995) to within 5.0% in phonon energy from 50 to 1400K, Cv within 1% of
-  Cp from 250 to 380K, and the measured displacements of Ca and O within
-  2% (Si 10.5% below) of wollastonite-2M, and all three within 4% of the
-  isotropic B of a crystal of wollastonite-1A (Ohashi and Finger 1978).
-  Their lowest acoustic modes are about 10% too soft (Cv 28% above Cp from
-  15 to 30K). The old Debye model, with the new structure, is
-  kept in `output/` for comparison: a decision for the maintainer.
+- **Dynamics proposed** (`output/CaSiO3_sg2_Wollastonite.ncmat`): VDOS
+  curves of Ca, Si and O from the force constants of the Materials Project
+  (mp-4429, wollastonite-1A, VASP and pheasy) with its Born effective
+  charges, instead of one Debye model of 539K for all elements. The Debye
+  model of NCrystal 4.4.6 gives an entropy 25% above the measured one at
+  room temperature, a heat capacity 24% too high, and a msd of Ca 44%
+  below the one measured in wollastonite-2M. The mp-4429 curves reproduce
+  the measured entropy (Krupka et al. 1985, Robie and Hemingway 1995) to
+  within 5.0% in phonon energy from 50 to 1300K, and Cv is within 1% of Cp
+  from 250 to 380K. Their msd at 293K are 7 to 16% below the mean Ueq of
+  wollastonite-1A from Willsboro (Ohashi 1984), 1 to 4% below and 20 to
+  23% below the isotropic B of two other crystals of wollastonite-1A
+  (Ohashi and Finger 1978), and 1 to 11% below the mean Ueq of
+  wollastonite-2M (Hesse 1984).
+- **No candidate passes the heat capacity check.** The mp-4429 curves are
+  too soft at low energies: their Cv is above the measured Cp from 5 to
+  about 250K (+1.5% at 200K, +4.4% at 100K, +8.2% at 50K, +28% on average
+  from 15 to 30K, against uncertainties of 0.15% above 25K and 1% at
+  15K), which a harmonic Cv can not be. The Debye model fails by more
+  (+34% at 200K, +25% at 100K, -21% at 50K). The mp-4429 curves are
+  proposed as the best candidate held: a decision for the maintainer.
 - **uij added** for all 15 sites (anisotropy 0.14 to 1.31), shapes at
-  293K from the same calculation.
+  293K from the same calculation (proposed file only).
 - **Structure**: Ohashi 1984 (COD 9005777: cell and positions to 4-5
   decimals) instead of Ito et al. 1969 (COD 9012890, 3 decimals), in the
   same setting. Density from 2.9092 to 2.9155 g/cm3 (+0.2%), Bragg cross
   sections 1.3% different on average.
+- `results/CaSiO3_sg2_Wollastonite.ncmat` holds this structure with the
+  Debye model of NCrystal 4.4.6 (539K for all elements, isotropic, as
+  there) until the maintainer decides on the VDOS curves.
 - Header rewritten: phase name (wollastonite-1A) and range (0 to 1398K),
-  structure source, sources of the dynamics with their checks.
+  structure source, sources of the dynamics with their checks and limits.
 
 ## Review of the existing file
 
 The file had the structure of Ito, Sadanaga and Takeuchi 1969 (COD
 9012890, Proc. Japan Acad. 45, 913), with the axes a and c swapped (a=7.07,
 b=7.32, c=7.94 Aa, alpha=103.43, beta=95.37, gamma=90.03), and a single
-Debye temperature of 539K for Ca, Si and O. The review found the dynamics
-clearly wrong. Confirmed:
+Debye temperature of 539K for Ca, Si and O. The dynamics are clearly
+wrong:
 
-| | old file | new file | measured |
+| | NCrystal 4.4.6 | proposed file | measured |
 | --- | --- | --- | --- |
 | entropy at 298.15K [J/(K mol CaSiO3)] | 102.1 | 84.1 | 81.69 (Krupka et al. 1985) |
 | Cv / Cp at 298.15K | 1.24 | 1.00 | |
@@ -41,9 +51,9 @@ clearly wrong. Confirmed:
 
 The Debye temperature is from R. A. Robie, "Debye temperatures of
 selected silicate minerals", U.S. Geological Survey Open-File Report
-88-663 (1988), https://doi.org/10.3133/ofr88663 (the old header gave no
-number). There, 539K is fitted to the Cp of Krupka et al. 1985 below about
-15K (caption of Figure 1, but Table 1 lists 528K): it describes only the
+88-663 (1988), https://doi.org/10.3133/ofr88663 (the header of NCrystal
+4.4.6 gives no number). There, 539K is fitted to the Cp of Krupka et al. 1985 below about
+15K (T < theta_D/35, caption of Figure 1, p. 12, but Table 1 lists 528K): it describes only the
 lowest acoustic modes. A Debye model of 539K ends at 46 meV, while the
 phonons of wollastonite reach 135 meV (Si-O stretching), and it gives the
 heavy Ca the smallest msd. It matches the entropy only near 100K.
@@ -64,7 +74,7 @@ heavy Ca the smallest msd. It matches the entropy only near 100K.
   Beq and not the rms are swapped follows from Ohashi and Finger 1978
   (OA3 0.68, OB3 0.56 Aa^2 in Mn-WO) and from the phonopy Ueq (OA3 above
   OB3). Kept as printed in `input/`, the Ueq here come from the rms.
-- COD 9012890 (Ito et al. 1969, old file), mp-4429 CIF: compared.
+- COD 9012890 (Ito et al. 1969, NCrystal 4.4.6), mp-4429 CIF: compared.
 - Materials Project force constants of mp-4429 (VASP, pheasy, CC BY 4.0),
   at its relaxed cell (396.8 Aa^3, Ohashi 397.0 Aa^3), retrieved on
   2026-12-30, with the Born effective charges and the electronic
@@ -125,18 +135,18 @@ heavy Ca the smallest msd. It matches the entropy only near 100K.
 ## Structure
 
 Ohashi 1984 with a and c swapped (a=7.0653, b=7.3202, c=7.9258 Aa,
-alpha=103.426, beta=95.217, gamma=90.055), as Ito et al. in the old file
-and as mp-4429. The relaxed positions of mp-4429 are within 0.06 Aa of
+alpha=103.426, beta=95.217, gamma=90.055), as Ito et al. in the file of
+NCrystal 4.4.6 and as mp-4429. The relaxed positions of mp-4429 are within 0.06 Aa of
 those of Ohashi (same origin). The positions of Ito et al. have a wider
 spread of Si-O distances (1.583-1.692 Aa, Ohashi 1.578-1.664):
 
 ![Structures compared](results/plots/structures.svg)
 
-| Structure | V [Aa^3] | density [g/cm3] | Bragg, mean diff. to new file |
+| Structure | V [Aa^3] | density [g/cm3] | Bragg, mean diff. to proposed file |
 | --- | --- | --- | --- |
-| new file (Ohashi 1984, uij of mp-4429) | 396.96 | 2.9155 | |
-| new file without uij | 396.96 | 2.9155 | 0.58% |
-| old file structure (Ito et al. 1969) | 397.82 | 2.9092 | 1.33% |
+| proposed file (Ohashi 1984, uij of mp-4429) | 396.96 | 2.9155 | |
+| proposed file without uij | 396.96 | 2.9155 | 0.58% |
+| structure of NCrystal 4.4.6 (Ito et al. 1969) | 397.82 | 2.9092 | 1.33% |
 | mp-4429 (CIF of 2026-12-13) | 398.68 | 2.9029 | 0.74% |
 
 **uij** from phonopy at 293K at the sites of Ohashi (labels of COD
@@ -166,8 +176,8 @@ off-diagonal uij of O gives deviations of 4.1.
 
 ## Dynamics
 
-VDOS curves of mp-4429 (new file) and of phonondb for wollastonite-2M,
-and the Debye model of the old file:
+VDOS curves of mp-4429 (proposed file) and of phonondb for
+wollastonite-2M, and the Debye model of NCrystal 4.4.6:
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -179,10 +189,10 @@ phonon energies must be scaled for the harmonic entropy to match):
 
 | | 50K | 100K | 200K | 298.15K | 500K | 1000K | 1400K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| new file, Cv/Cp-1 | +0.082 | +0.044 | +0.015 | -0.002 | -0.018 | -0.044 | -0.066 |
-| new file, energies from entropy | +5.0% | +3.8% | +3.4% | +2.8% | +1.7% | -0.5% | -2.4% |
-| old file, Cv/Cp-1 | -0.213 | +0.249 | +0.343 | +0.236 | +0.096 | -0.012 | -0.049 |
-| old file, energies from entropy | -10.5% | -0.3% | +14.5% | +21.9% | +27.7% | +29.0% | +27.4% |
+| proposed file, Cv/Cp-1 | +0.082 | +0.044 | +0.015 | -0.002 | -0.018 | -0.044 | -0.066 |
+| proposed file, energies from entropy | +5.0% | +3.8% | +3.4% | +2.8% | +1.7% | -0.5% | -2.4% |
+| NCrystal 4.4.6, Cv/Cp-1 | -0.213 | +0.249 | +0.343 | +0.236 | +0.096 | -0.012 | -0.049 |
+| NCrystal 4.4.6, energies from entropy | -10.5% | -0.3% | +14.5% | +21.9% | +27.7% | +29.0% | +27.4% |
 
 The curves are about 3% too soft near room temperature (as usual for
 these calculations), and Cv falls below Cp at high temperatures (Cp-Cv
@@ -192,7 +202,7 @@ separate them).
 Against the 94 measured points of Krupka et al. 1985 (Table 7), mean
 Cv/Cp-1 in each range (lowest to highest, number of points):
 
-| K | new file | old file (Debye 539K) |
+| K | proposed file | NCrystal 4.4.6 (Debye 539K) |
 | --- | --- | --- |
 | 5-15 | +39.2% (+1.2 to +133.7%, 10) | +5.3% (-22.3 to +78.0%, 10) |
 | 15-30 | +28.1% (+18.0 to +38.3%, 8) | -20.2% (-32.9 to -3.9%, 8) |
@@ -205,42 +215,55 @@ Cv/Cp-1 in each range (lowest to highest, number of points):
 The points below 9.5K scatter by up to 55% about the smoothed values (5%
 uncertainty at 5K as stated). Cp/T^3 of the points from 9.6 to 15.1K
 gives Debye temperatures of 508 to 548K (Robie 1988: 539K), the curves of
-the new file have 486K at 0K. Their lowest acoustic modes are about 10%
-too soft, which puts Cv 28% above Cp from 15 to 30K. This part of the
-spectrum holds little weight: above 100K Cv is within 4.4%, and the
-entropy within 5.0% in phonon energy from 50K on.
+the proposed file have 486K at 0K (4 to 11% lower).
 
-The msd of the new file also agree with the isotropic displacements of
-wollastonite-1A itself (Ohashi and Finger 1978, Table 5), mean U =
+So the mp-4429 curves fail the rule that a harmonic Cv can not exceed the
+measured Cp, from 5 to about 250K: by 1.5% at 200K, 4.4% at 100K and 8.2%
+at 50K (smoothed values, uncertainty 0.15%), and by 28% on average from
+15 to 30K (uncertainty about 1%). Cp-Cv can not explain an excess, so each
+is a lower bound of the error. The softness is not limited to the
+acoustic branches: Cv at 100K comes mostly from modes below about 35 meV
+(4 kT), and the entropy implies phonon energies 3.4 to 5.0% higher from
+50 to 200K. The Debye model of NCrystal 4.4.6 fails by more (Cv +25% at
+100K, +34% at 200K). No other candidate is held: phonondb has no entry for
+wollastonite-1A, and its entry for wollastonite-2M is unstable. The
+mp-4429 curves are proposed as the best candidate, not as one that agrees
+with the measurements (question in `open.json`).
+
+Displacements of wollastonite-1A itself are measured on three crystals.
+Ohashi 1984 (Table 6) refined anisotropic displacements of a crystal from
+Willsboro, the locality of the calorimetry sample: mean Ueq of the sites
+Ca 0.00783, Si 0.00623, O 0.01007 Aa^2, the proposed file 9.4%, 16.0% and
+7.2% below, the file of NCrystal 4.4.6 49%, 9% and 0.5% below. Ohashi and
+Finger 1978 (Table 5) refined isotropic B of two others, mean U =
 B/(8 pi^2) of the sites (Aa^2):
 
 | | Ca | Si | O |
 | --- | --- | --- | --- |
 | Mn-WO (Broken Hill) | 0.00718 | 0.00540 | 0.00971 |
 | Fe-WO (Scawt Hill) | 0.00891 | 0.00671 | 0.01213 |
-| new file at 293K | 0.0071 (-1.2%, -20.4%) | 0.0052 (-3.2%, -22.0%) | 0.0093 (-3.8%, -23.0%) |
-| old file at 293K | 0.0040 (-44.3%, -55.1%) | 0.0057 (+5.6%, -15.0%) | 0.0100 (+3.1%, -17.5%) |
+| proposed file at 293K | 0.0071 (-1.2%, -20.4%) | 0.0052 (-3.2%, -22.0%) | 0.0093 (-3.8%, -23.0%) |
+| NCrystal 4.4.6 at 293K | 0.0040 (-44.3%, -55.1%) | 0.0057 (+5.6%, -15.0%) | 0.0100 (+3.1%, -17.5%) |
 
-The two crystals differ by 20 to 25% for all elements, more than their
+The two crystals differ by 24 to 25% for all elements, more than their
 few % of Mn or Fe explain, so the spread is a measure of the accuracy of
-such B. Ohashi 1984 (Table 6) refined anisotropic displacements of a third
-crystal, from Willsboro: mean Ueq of the sites Ca 0.00783, Si 0.00623, O
-0.01007 Aa^2, the new file 9.4%, 16.0% and 7.2% below, the old file 49%
-below, 9% below and 0.5% below. Mn-WO, the closer to CaSiO3, agrees with
-the new file within 4%, also for Si, which is 10.5% below the mean Ueq of
-wollastonite-2M. The msd of Ca and O agree with the displacements
-measured by Hesse 1984 in wollastonite-2M (mean Ueq of the sites, Ca
--1.4%, O -1.6%), that of Si is 10.5% below (the three Si sites of Hesse
-spread only from 0.0057 to 0.0060 Aa^2):
+such B. The proposed file agrees with Mn-WO within 4% and is 20 to 23%
+below Fe-WO. Against the displacements measured by Hesse 1984 in
+wollastonite-2M (mean Ueq of the sites) it is 1.4% below for Ca, 1.6% for
+O and 10.5% for Si (the three Si sites of Hesse spread only from 0.0057
+to 0.0060 Aa^2). So the proposed msd are at or below all X-ray values, by
+up to 16% (Si against Ohashi 1984). A VDOS stiff enough to meet Cv <= Cp
+would lower them further. The X-ray values scatter by up to 25% between
+crystals, so this decides nothing:
 
 ![msd](results/plots/msd.svg)
 
 Shapes. Principal msd (Aa^2) of the sites of WO1T of Ohashi 1984
-(rms^2) against those of the new file at 293.15K (the phonopy uij scaled
+(rms^2) against those of the proposed file at 293.15K (the phonopy uij scaled
 to the msd of the element, as NCrystal does), anisotropy (largest less
 smallest over mean):
 
-| Site | Ohashi 1984 | anisotropy | new file | anisotropy | file/measured |
+| Site | Ohashi 1984 | anisotropy | proposed file | anisotropy | file/measured |
 | --- | --- | --- | --- | --- | --- |
 | CaM1 | 0.00449 0.00884 0.01061 | 0.77 | 0.00549 0.00688 0.00890 | 0.48 | 1.22 0.78 0.84 |
 | CaM2 | 0.00423 0.00884 0.01166 | 0.90 | 0.00558 0.00681 0.00889 | 0.47 | 1.32 0.77 0.76 |
@@ -273,7 +296,7 @@ put in the file. Kept: the phonopy uij (question in `open.json`).
 
 The force constants retrieved on 2026-12-30 and the Born charges both
 stiffen the acoustic branches near Gamma, and leave the rest of the
-spectrum as it was. phonopy msd at 293K on 11x11x11 (Ca / Si / O, Aa^2):
+spectrum unchanged. phonopy msd at 293K on 11x11x11 (Ca / Si / O, Aa^2):
 
 | Force constants | Born charges | imaginary modes | msd |
 | --- | --- | --- | --- |
@@ -290,13 +313,13 @@ than 0.1%. The LO-TO splitting raises the highest mode at Gamma from
 
 ## Validation
 
-No measured cross sections exist in EXFOR. Old and new file at 293.15
-and 77K:
+No measured cross sections exist in EXFOR. The file of NCrystal 4.4.6
+and the proposed file at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
 Delivered to ncrystal-datalib (`results/datalib/`, written by
-`scripts/plots.py`): plots of the heat capacity against Krupka et al. 1985
+`scripts/plots.py` for the proposed file): plots of the heat capacity against Krupka et al. 1985
 (to 400K, the measurements end at 380K), of the entropy against Krupka et
 al. 1985 and Robie and Hemingway 1995 (to 1300K, below the transition to
 pseudowollastonite), of the msd of each element against the mean Ueq of
@@ -310,15 +333,17 @@ modes).
 
 ## Open issues
 
-- New VDOS curves or the old Debye model (`output/`): for the maintainer.
+- The mp-4429 curves (`output/`) or the Debye model of NCrystal 4.4.6
+  (`results/`, with the structure of Ohashi 1984): for the maintainer.
+  Neither meets Cv <= Cp (see Dynamics).
 - Displacements of wollastonite-1A itself: isotropic X-ray B of two
-  natural crystals (Ohashi and Finger 1978), which differ by 20 to 25%,
+  natural crystals (Ohashi and Finger 1978), which differ by 24 to 25%,
   and principal rms displacements of a third (Ohashi 1984, Table 6). The
-  msd of the file are 7 to 16% below those of Ohashi 1984 (Si most), and
-  its Ca and Si are about half as anisotropic, which the 2M refinements of
-  Hesse 1984 do not support (see Dynamics). Keep the phonopy shapes:
-  question in `open.json`.
-- The curves are about 10% too soft in the lowest acoustic modes (Debye
-  temperature 486K at 0K against 508 to 548K of Cp/T^3), so Cv is 28%
-  above Cp from 15 to 30K. Elastic constants of wollastonite would test
-  this.
+  msd of the proposed file are 7 to 16% below those of Ohashi 1984 (Si
+  most), and its Ca and Si are about half as anisotropic, which the 2M
+  refinements of Hesse 1984 do not support (see Dynamics). Keep the
+  phonopy shapes: question in `open.json`.
+- The curves are too soft at low energies (Cv above Cp from 5 to about
+  250K, Debye temperature 486K at 0K against 508 to 548K of Cp/T^3).
+  Elastic constants or an inelastic spectrum of wollastonite would test
+  this (no measured phonon spectrum was found).

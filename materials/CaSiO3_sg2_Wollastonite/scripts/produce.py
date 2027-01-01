@@ -21,11 +21,13 @@
 ##                                                                            ##
 ################################################################################
 
-# Writes results/CaSiO3_sg2_Wollastonite.ncmat: the structure of Ohashi
-# (1984, COD 9005777), the VDOS curves and the shapes of the displacements
-# (uij) from the force constants and Born effective charges of the
-# Materials Project (scripts/phonons.py). Also output/ with the Debye model
-# of the file in NCrystal 4.4.6 instead, for comparisons only.
+# Writes output/CaSiO3_sg2_Wollastonite.ncmat, the proposed file: the
+# structure of Ohashi (1984, COD 9005777), the VDOS curves and the shapes of
+# the displacements (uij) from the force constants and Born effective
+# charges of the Materials Project (scripts/phonons.py). Also
+# results/CaSiO3_sg2_Wollastonite.ncmat with the same structure and the
+# Debye model of the file in NCrystal 4.4.6 (isotropic, as there), until the
+# maintainer decides on the VDOS curves.
 
 import json
 
@@ -80,6 +82,11 @@ This crystal structure is also compatible with structure obtained from:
    https://www.crystallography.net/cod/9012890.html
    https://www.materialsproject.org/materials/mp-4429
 
+{dyn}
+References:
+{refs}"""
+
+dyn_mp = """\
 The VDOS curves and the shapes of the anisotropic displacements (uij) were
 calculated with Phonopy [1] for 293K, from the force constants of the
 Materials Project [2] (VASP and pheasy, at its relaxed cell, whose volume
@@ -87,28 +94,59 @@ is within 0.1% of the measured one), with the Born effective charges and
 dielectric tensor of the same calculation (LO-TO splitting). Only the
 shapes of the uij are used, the magnitudes of the displacements follow
 from the VDOS curves. The measured entropy [3,4] corresponds to phonon
-energies within {sd} of those of the curves from 50 to 1400K. The mean
-squared displacements at 293K (Ca {ca}Aa^2, Si {si}Aa^2,
-O {o}Aa^2) are {dca}, {dsi} and {do} from the mean Ueq measured in
-wollastonite-2M [5].
+energies within {sd} of those of the curves from 50 to 1300K. The curves
+are too soft at low energies: their harmonic heat capacity is above the
+measured Cp [3] below 250K, by {c200} at 200K, {c100} at 100K and {c50}
+at 50K. The mean squared displacements at 293K (Ca {ca}Aa^2,
+Si {si}Aa^2, O {o}Aa^2) are {oca}, {osi} and {oo} from the mean Ueq
+measured in wollastonite-1A from Willsboro, New York (Ohashi 1984, the
+structure source, Table 6), {mca}, {msi} and {mo} from the isotropic B of
+a crystal from Broken Hill [5] (a crystal from Scawt Hill has 24 to 25%
+larger B [5]), and {hca}, {hsi} and {ho} from the mean Ueq of
+wollastonite-2M [6].
+"""
 
-References:
+dyn_debye = """\
+The dynamics use one Debye temperature of 539K for all elements, as the
+file in NCrystal 4.4.6, taken from [1], where it is fitted to the measured
+heat capacity [2] below about 15K. It describes only the lowest acoustic
+modes: the Debye model ends at 46meV, while the phonons of wollastonite
+reach about 137meV. The entropy at 298.15K is {s298} above the measured
+one [2], and the harmonic heat capacity {c298} above the measured Cp. The
+displacements are isotropic, as in that file.
+"""
+
+refs_mp = """\
  [1]: "First principles phonon calculations in materials science",
        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
  [2]: Materials Project, phonons of mp-4429,
       https://www.materialsproject.org/materials/mp-4429
- [3]: K. M. Krupka, R. A. Robie, B. S. Hemingway, D. M. Kerrick and
-      J. Ito, "Low-temperature heat capacities and derived thermodynamic
-      properties of anthophyllite, diopside, enstatite, bronzite, and
-      wollastonite", American Mineralogist 70 (1985) 249
+ [3]: {krupka}
  [4]: R. A. Robie and B. S. Hemingway, "Thermodynamic properties of
       minerals and related substances at 298.15 K and 1 bar (10^5 pascals)
       pressure and at higher temperatures", U.S. Geological Survey
       Bulletin 2131 (1995), https://doi.org/10.3133/b2131
- [5]: K.-F. Hesse, "Refinement of the crystal structure of wollastonite-2M
+ [5]: Y. Ohashi and L. W. Finger, "The role of octahedral cations in
+      pyroxenoid crystal chemistry. I. Bustamite, wollastonite, and the
+      pectolite-schizolite-serandite series", American Mineralogist 63
+      (1978) 274
+ [6]: K.-F. Hesse, "Refinement of the crystal structure of wollastonite-2M
       (parawollastonite)", Zeitschrift fur Kristallographie 168 (1984) 93,
       Crystallography Open Database entry 9011452
 """
+
+refs_debye = """\
+ [1]: R. A. Robie, "Debye temperatures of selected silicate minerals",
+      U.S. Geological Survey Open-File Report 88-663 (1988),
+      https://doi.org/10.3133/ofr88663
+ [2]: {krupka}
+"""
+
+krupka = """\
+K. M. Krupka, R. A. Robie, B. S. Hemingway, D. M. Kerrick and
+      J. Ito, "Low-temperature heat capacities and derived thermodynamic
+      properties of anthophyllite, diopside, enstatite, bronzite, and
+      wollastonite", American Mineralogist 70 (1985) 249"""
 
 def read_table( name ):
     # Rows of a CSV file of input/ (comment lines skipped) as dicts.
@@ -148,12 +186,14 @@ def sites():
                [ float( f'{u:.4g}' ) for u in ph[lbl]['uij'] ] )
              for lbl, p in ohashi.items() ]
 
-def composer( text ):
+def composer( dyn, refs, uij = True ):
+    text = header.format( dyn = dyn, refs = refs.format( krupka = krupka ) )
     comp = NC.NCMATComposer()
     comp.add_comments( [ '<<disableautotitle>>', '',
                          *text.strip( '\n' ).split( '\n' ) ] )
     comp.set_cellsg( **cell, spacegroup = 2 )
-    comp.set_atomsites( [ ( el, *p, u ) for el, p, u in sites() ] )
+    comp.set_atomsites( [ ( el, *p, *( [ u ] if uij else [] ) )
+                          for el, p, u in sites() ] )
     return comp
 
 def with_curves( comp ):
@@ -170,28 +210,49 @@ def softening( f ):
     return compare.softening_file( f, thermo_T, np.asarray( thermo_S ) / 5 )
 
 def entropy_dev( f ):
-    # Largest |softening| of a data file from 50 to 1400K.
+    # Largest |softening| of a data file from 50 to 1300K (wollastonite-1A
+    # turns into pseudowollastonite at 1398K).
     return max( abs( d ) for t, d in zip( thermo_T, softening( f ),
-                                          strict = True ) if t >= 50 )
+                                          strict = True ) if 50 <= t <= 1300 )
+
+def cv_excess( f, temps ):
+    # Cv/Cp - 1 of a data file at temperatures of thermo_T, as percentages.
+    c = compare.cv_file( f, temps ) / np.asarray(
+        [ thermo_cp[thermo_T.index( t )] / 5 for t in temps ] ) - 1
+    return [ f'{100 * x:.1f}%' for x in c ]
+
+def pct( x, y ):
+    return f'{100 * ( x / y - 1 ):+.0f}%'
 
 def main():
-    from plots import hesse_ueq
-    comp = with_curves( composer( '' ) )
+    from plots import hesse_ueq, ohashi1984_ueq, ohashi_u
+    comp = with_curves( composer( '', '' ) )
     info = comp.load( 'temp=293.15K;comp=bragg' ).info
     msd = { ai.atomData.displayLabel() : ai.msd for ai in info.atominfos }
-    dev = { e : f'{100 * ( msd[e] / np.mean( u ) - 1 ):+.0f}%'
-            for e, u in hesse_ueq().items() }
-    tmp = matutils.write_ncmat( comp, fn )
-    comp = with_curves( composer( header.format(
-        sd = f'{entropy_dev( tmp ):.1%}', ca = f'{msd["Ca"]:.4f}',
-        si = f'{msd["Si"]:.4f}', o = f'{msd["O"]:.4f}', dca = dev['Ca'],
-        dsi = dev['Si'], do = dev['O'] ) ) )
-    matutils.write_ncmat( comp, fn )
-    comp = composer( 'As the stdlib file, with the Debye model of the file in '
-                     'NCrystal 4.4.6 instead (539K for all elements).' )
-    for el in elements():
-        comp.set_dyninfo_debyetemp( el, 539 )
-    matutils.write_ncmat( comp, fn, where = 'output' )
+    ref = { 'o' : ohashi1984_ueq(),
+            'm' : { e : np.mean( u ) for e, u in ohashi_u()['Mn-WO'].items() },
+            'h' : { e : np.mean( u ) for e, u in hesse_ueq().items() } }
+    dev = { f'{k}{e.lower()}' : pct( msd[e], r[e] ) for k, r in ref.items()
+            for e in elements() }
+    tmp = matutils.write_ncmat( comp, fn, where = 'output' )
+    c200, c100, c50 = cv_excess( tmp, ( 200, 100, 50 ) )
+    dyn = dyn_mp.format( sd = f'{entropy_dev( tmp ):.1%}', c200 = c200,
+                         c100 = c100, c50 = c50, ca = f'{msd["Ca"]:.4f}',
+                         si = f'{msd["Si"]:.4f}', o = f'{msd["O"]:.4f}',
+                         **dev )
+    matutils.write_ncmat( with_curves( composer( dyn, refs_mp ) ), fn,
+                          where = 'output' )
+    def debye( dyn ):
+        comp = composer( dyn, refs_debye, uij = False )
+        for el in elements():
+            comp.set_dyninfo_debyetemp( el, 539 )
+        return comp
+    tmp = matutils.write_ncmat( debye( '' ), fn )
+    s298 = compare.entropy_file( tmp, [ 298.15 ] )[0] * 5
+    c298 = compare.cv_file( tmp, [ 298.15 ] )[0] * 5 / _k13[298.15][0]
+    matutils.write_ncmat( debye( dyn_debye.format(
+        s298 = f'{100 * ( s298 / _k13[298.15][1] - 1 ):.0f}%',
+        c298 = f'{100 * ( c298 - 1 ):.0f}%' ) ), fn )
 
 if __name__ == '__main__':
     main()

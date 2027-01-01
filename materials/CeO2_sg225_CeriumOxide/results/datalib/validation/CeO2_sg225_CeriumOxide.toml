@@ -1,7 +1,7 @@
 summary = """
-Cerium dioxide (ceria), fluorite structure, stable up to its melting point at 3083 K, with the lattice parameter measured at 295 K (a=5.40972Aa). On heating it loses oxygen, which the file does not describe. The VDOS curves come from the phonondb calculation mp-20194 (PBEsol, with Born charges), made with phonopy. Their heat capacity is within 1% of the measured one from 20 to 40 K and 4% above it near 100 K, and their entropy at 298 K is 2.4% above calorimetry: the optical phonons are a few per cent too soft, as the Raman energy (6.4% low) shows. Below 10 K the heat capacity is 6% below the T^3 law measured on sintered ceria.
+Cerium dioxide (ceria), fluorite structure, stable up to its melting point at 3083 K, with the lattice parameter measured at 295 K (a=5.40972Aa). On heating it loses oxygen, which the file does not describe. The VDOS curves come from the force constants of the Materials Project (mp-20194, with Born charges), made with phonopy. Their heat capacity is within 1% of the T^3 law measured below 10 K and of the measured one from 20 to 40 K, and 4% above it near 100 K, and their entropy at 298 K is 2.4% above calorimetry: the optical phonons are a few per cent too soft, as the Raman energy (6.5% low) shows.
 
-The displacements at 295 K (Ce 0.0033Aa^2, O 0.0061Aa^2) are about half those of synchrotron X-ray powder diffraction (0.0062Aa^2 and 0.0110Aa^2), and neutron powder diffraction from 313 to 1770 K gives larger values for Ce still. The force constants of the Materials Project give nearly the same curves, closer to the T^3 law (+1% at 5 K).
+The displacements at 295 K (Ce 0.0034Aa^2, O 0.0061Aa^2) are about half those of synchrotron X-ray powder diffraction (0.0062Aa^2 and 0.0110Aa^2), and neutron powder diffraction from 313 to 1770 K gives larger values for Ce still. The phonondb calculation of mp-20194 (PBEsol) gives nearly the same curves, but a heat capacity 6% below the T^3 law at 5 K.
 """
 summary_ncrystal = "4.4.7"
 
@@ -11,16 +11,16 @@ summary_ncrystal = "4.4.7"
 # measured phonon dispersion.
 
 [[datafile]]
-file = "CeO2_sg225_CeriumOxide_mp.ncmat"
-label = "Materials Project (pheasy)"
-reason = "VDOS from the force constants of the Materials Project (mp-20194, pheasy, with Born charges, a = 5.397 Aa). Heat capacity +1% from the T^3 law of Morrison et al. (2019) at 5 K, +0.8% at 30 K and +4.0% at 102 K from Westrum and Beale (1961) (CeO2_sg225_CeriumOxide.ncmat -6%, +0.8% and +4.1%), entropy at 298 K +2.4% (+2.4%), displacements within 1.1% of those of CeO2_sg225_CeriumOxide.ncmat, LO energy at Gamma 65.9 meV (65.9 meV), sound velocities -15% to -1% from those of the shell model of Clausen et al. 1987 (-13% to +3%)."
+file = "CeO2_sg225_CeriumOxide_phonondb.ncmat"
+label = "phonondb (PBEsol)"
+reason = "VDOS from the phonondb calculation mp-20194 (PBEsol, with Born charges, a = 5.398 Aa). Heat capacity -5.8% from the T^3 law of Morrison et al. (2019) at 5 K, beyond its uncertainty of 5%, where CeO2_sg225_CeriumOxide.ncmat is +0.7%. Elsewhere the two agree within the uncertainties of the measurements: +0.8% at 30 K and +4.1% at 102 K from Westrum and Beale (1961) (CeO2_sg225_CeriumOxide.ncmat +0.8% and +4.0%), entropy at 298 K +2.4% (+2.4%), displacements within 1.0% of those of CeO2_sg225_CeriumOxide.ncmat, Raman energy -6.4% (-6.5%), sound velocities -13% to +3% from those of the shell model of Clausen et al. 1987 (-15% to -1%)."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Heat capacity of a powder from 4.8 to 302 K (Westrum and Beale 1961) and the T^3 law with a Debye temperature of 455 K which Morrison et al. (2019) fitted to their measurements on sintered CeO2 below 10 K. CeO2_sg225_CeriumOxide.ncmat is -6% from that law at 5 K (Debye temperature 464 K), and -0.5% at 21 K, +0.8% at 30 K, +1.8% at 52 K, +4.1% at 102 K and +3.6% at 148 K from Westrum and Beale: its phonons above the acoustic range are a few per cent too soft, in line with its Raman energy. The curves of the Materials Project give +1%, +0.6%, +0.8%, +1.7%, +4.0% and +3.5%. Below 15 K the values of Westrum and Beale lie above the T^3 law of Morrison et al. (CeO2_sg225_CeriumOxide.ncmat is -15% from them at 14 K). The difference between Cp and the harmonic Cv, from the thermal expansion and the bulk modulus, is 0.8% at 150 K and 2.4% at 298 K, so the plot ends at 150 K."
+comment = "Heat capacity of a powder from 4.8 to 302 K (Westrum and Beale 1961) and the T^3 law with a Debye temperature of 455 K which Morrison et al. (2019) fitted to their measurements on sintered CeO2 below 10 K. CeO2_sg225_CeriumOxide.ncmat is +1% from that law at 5 K (Debye temperature 454 K), and +0.6% at 21 K, +0.8% at 30 K, +1.7% at 52 K, +4.0% at 102 K and +3.5% at 148 K from Westrum and Beale: its phonons above the acoustic range are a few per cent too soft, in line with its Raman energy. The curves of phonondb give -6%, -0.5%, +0.8%, +1.8%, +4.1% and +3.6%. Below 15 K the values of Westrum and Beale lie above the T^3 law of Morrison et al. (CeO2_sg225_CeriumOxide.ncmat is -12% from them at 14 K). The difference between Cp and the harmonic Cv, from the thermal expansion and the bulk modulus, is 0.8% at 150 K and 2.4% at 298 K, so the plot ends at 150 K."
 xmin = 2
 xmax = 150
 
@@ -40,7 +40,7 @@ note = "T^3 law fitted below 10 K"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropy from the heat capacity of Westrum and Beale (1961) up to 300 K, and from 62.29 J/(K mol) at 298.15 K and the heat capacity equation of the evaluation of Konings et al. (2014) above. CeO2_sg225_CeriumOxide.ncmat is 0.0% at 50 K, +2.5% at 100 K and +2.4% at 298 K from Westrum and Beale, +0.8% at 500 K, -1.3% at 1000 K and -2.6% at 1500 K from Konings et al., the curves of the Materials Project +2.4% at 298 K. A harmonic entropy above the measured one means phonon energies too low. At high temperatures the measured entropy also holds thermal expansion and anharmonicity, which the harmonic curves lack."
+comment = "Entropy from the heat capacity of Westrum and Beale (1961) up to 300 K, and from 62.29 J/(K mol) at 298.15 K and the heat capacity equation of the evaluation of Konings et al. (2014) above. CeO2_sg225_CeriumOxide.ncmat is +0.1% at 50 K, +2.4% at 100 K and +2.4% at 298 K from Westrum and Beale, +0.8% at 500 K, -1.4% at 1000 K and -2.6% at 1500 K from Konings et al., the curves of phonondb +2.4% at 298 K. A harmonic entropy above the measured one means phonon energies too low. At high temperatures the measured entropy also holds thermal expansion and anharmonicity, which the harmonic curves lack."
 xmin = 10
 xmax = 1500
 
@@ -58,7 +58,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Ce"
 cfg = [""]
-comment = "Synchrotron X-ray powder diffraction at 295 K (Artini et al. 2015, 0.00619(15) Aa^2) and neutron powder diffraction from 313 to 1770 K (Yashima et al. 2006). CeO2_sg225_CeriumOxide.ncmat is -46% from the first, the curves of the Materials Project -45%. At 313 K the neutron value is 2.58 times that of CeO2_sg225_CeriumOxide.ncmat, and a straight line through the neutron values against those of the file has a slope of 1.55(9) and an offset of 0.0029(12) Aa^2. The heat capacity of the file is within 2% of the measured one from 21 to 52 K, where the low energy phonons that dominate the displacements count most, which leaves no room for phonons soft enough to double them. A slope above 1 is expected from thermal expansion and anharmonicity, which the harmonic curves lack. Butt et al. 1993 recommend a mass weighted mean B of 0.49(4) Aa^2 at 293 K for CeO2 (from one study, Suryanarayana and Sadanandam 1976, with no values per element), 1.62 times that of CeO2_sg225_CeriumOxide.ncmat (0.302 Aa^2)."
+comment = "Synchrotron X-ray powder diffraction at 295 K (Artini et al. 2015, 0.00619(15) Aa^2) and neutron powder diffraction from 313 to 1770 K (Yashima et al. 2006). CeO2_sg225_CeriumOxide.ncmat is -45% from the first, the curves of phonondb -46%. At 313 K the neutron value is 2.55 times that of CeO2_sg225_CeriumOxide.ncmat, and a straight line through the neutron values against those of the file has a slope of 1.53(9) and an offset of 0.0029(12) Aa^2. The heat capacity of the file is within 2% of the measured one from 21 to 52 K, where the low energy phonons that dominate the displacements count most, which leaves no room for phonons soft enough to double them. A slope above 1 is expected from thermal expansion and anharmonicity, which the harmonic curves lack. Butt et al. 1993 recommend a mass weighted mean B of 0.49(4) Aa^2 at 293 K for CeO2 (from one study, Suryanarayana and Sadanandam 1976, with no values per element), 1.61 times that of CeO2_sg225_CeriumOxide.ncmat (0.305 Aa^2)."
 xmin = 5
 xmax = 1800
 
@@ -74,7 +74,7 @@ element = "Ce"
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Synchrotron X-ray powder diffraction at 295 K (Artini et al. 2015, 0.0110(8) Aa^2) and neutron powder diffraction from 313 to 1770 K (Yashima et al. 2006). CeO2_sg225_CeriumOxide.ncmat is -45% from the first, the curves of the Materials Project -45%. At 313 K the neutron value is 1.36 times that of CeO2_sg225_CeriumOxide.ncmat, and a straight line through the neutron values against those of the file has a slope of 1.26(5) and an offset of -0.0008(9) Aa^2. Yashima et al. refined O on two sites, with 5% of the O atoms displaced along <111> from the fluorite site at 40 C. Butt et al. 1993 recommend a mass weighted mean B of 0.49(4) Aa^2 at 293 K for CeO2 (from one study, Suryanarayana and Sadanandam 1976, with no values per element), 1.62 times that of CeO2_sg225_CeriumOxide.ncmat (0.302 Aa^2)."
+comment = "Synchrotron X-ray powder diffraction at 295 K (Artini et al. 2015, 0.0110(8) Aa^2) and neutron powder diffraction from 313 to 1770 K (Yashima et al. 2006). CeO2_sg225_CeriumOxide.ncmat is -45% from the first, the curves of phonondb -45%. At 313 K the neutron value is 1.35 times that of CeO2_sg225_CeriumOxide.ncmat, and a straight line through the neutron values against those of the file has a slope of 1.26(5) and an offset of -0.0008(9) Aa^2. Yashima et al. refined O on two sites, with 5% of the O atoms displaced along <111> from the fluorite site at 40 C. Butt et al. 1993 recommend a mass weighted mean B of 0.49(4) Aa^2 at 293 K for CeO2 (from one study, Suryanarayana and Sadanandam 1976, with no values per element), 1.61 times that of CeO2_sg225_CeriumOxide.ncmat (0.305 Aa^2)."
 xmin = 5
 xmax = 1800
 
@@ -98,7 +98,7 @@ kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
 direction_vectors = { "Gamma-X" = [1, 0, 0], "Gamma-K-X" = [1, 1, 0], "Gamma-L" = [1, 1, 1] }
-comment = "Raman energy of the T2g mode of a single crystal at room temperature (Khanolkar et al. 2026, 465 cm-1 or 57.65 meV, as found by Morrison et al. 2019 for their samples), and the TO and LO energies and sound velocities of the shell model which Clausen et al. (1987) fitted to the phonon dispersion they measured by inelastic neutron scattering at 293 K (shown in a figure only), against the branches of phonondb (PBEsol, a = 5.398 Aa), from which the phonon spectra of CeO2_sg225_CeriumOxide.ncmat come, and of the Materials Project (a = 5.397 Aa). phonondb gives the Raman energy -6.4% from the measured one, and the TO and LO energies +1.3% and -19.2% and the sound velocities -13% to +3% from those of the model. The Materials Project gives -6.5%, +1.5% and -19.2%, and sound velocities -15% to -1%. The Debye temperature at 0 K of the elastic constants of the model is 483 K, that of the sound velocities of phonondb 467 K, and that of the measured heat capacity below 10 K 455 K."
+comment = "Raman energy of the T2g mode of a single crystal at room temperature (Khanolkar et al. 2026, 465 cm-1 or 57.65 meV, as found by Morrison et al. 2019 for their samples), and the TO and LO energies and sound velocities of the shell model which Clausen et al. (1987) fitted to the phonon dispersion they measured by inelastic neutron scattering at 293 K (shown in a figure only), against the branches of the Materials Project (a = 5.397 Aa), from which the phonon spectra of CeO2_sg225_CeriumOxide.ncmat come, and of phonondb (PBEsol, a = 5.398 Aa). The Materials Project gives the Raman energy -6.5% from the measured one, and the TO energy +1.5% and the sound velocities -15% to -1% from those of the model, phonondb -6.4%, +1.3% and -13% to +3%. The LO energy of the model (81.5 meV) is not a measurement: Clausen et al. had no reliable LO energy at the zone centre, fitted only the TO and Raman energies among the optical data, and show no measured points on the upper LO branch, so it tests nothing (both calculations give 65.9 meV). The Debye temperature at 0 K of the elastic constants of the model is 483 K, that of the sound velocities of the Materials Project 456 K (phonondb 467 K), and that of the measured heat capacity below 10 K 455 K."
 
 [[plot.data]]
 literature = "khanolkar2026_ceo2_gamma"
@@ -112,13 +112,13 @@ literature = "clausen1987_ceo2_sound"
 branch_reason = "Longitudinal (LA) and transverse (TA) sound waves along each direction, with the polarisation of the transverse waves along [110] in the label, from the elastic constants of Table 1 of the publication."
 
 [[plot.data]]
-literature = "togo_phonondb_mp20194_ceo2"
+literature = "materialsproject_mp20194_ceo2"
 line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap (phonopy): the largest second difference along a branch is 0.01 THz, and the curves were checked by eye."
 vdos_of_cfg = ""
 
 [[plot.data]]
-literature = "materialsproject_mp20194_ceo2"
+literature = "togo_phonondb_mp20194_ceo2"
 line = true
 line_reason = "Branches at steps of 0.01 in xi, followed through crossings by eigenvector overlap (phonopy): the largest second difference along a branch is 0.01 THz, and the curves were checked by eye."
-vdos_of_datafile = "CeO2_sg225_CeriumOxide_mp.ncmat"
+vdos_of_datafile = "CeO2_sg225_CeriumOxide_phonondb.ncmat"

@@ -37,7 +37,7 @@ from produce import (
     debye_t3,
     elements,
     fn,
-    fn_mp,
+    fn_pdb,
     fractions,
     konings,
     konings_entropy,
@@ -50,8 +50,8 @@ from produce import (
 from ncdataprep import compare, matutils, plots, review
 
 OLD = compare.old( 'phonondb 2018 and OCLIMAX (Ramic)' )
-NEW = compare.proposed( 'phonondb mp-20194 (PBEsol), phonopy' )
-MP = compare.candidate( 'Materials Project mp-20194 (pheasy), phonopy' )
+NEW = compare.proposed( 'Materials Project mp-20194 (pheasy), phonopy' )
+PDB = compare.candidate( 'phonondb mp-20194 (PBEsol), phonopy' )
 THz_meV = 4.135667696
 cal = 4.184
 cm_meV = 0.1239841984
@@ -81,7 +81,7 @@ def out( f ):
 def dyn():
     # (label, file) of the VDOS candidates.
     return ( ( OLD, matutils.subdir( 'results' ) / fn ), ( NEW, out( fn ) ),
-             ( MP, out( fn_mp ) ) )
+             ( PDB, out( fn_pdb ) ) )
 
 def value( text ):
     # A number as printed with its esd in brackets: (value, esd or None).
@@ -260,7 +260,7 @@ def plot_heatcapacity():
     for t in ( 50, 100, 150, 200 ):
         c = [ 3 * compare.cv_file( f, [ t ] )[0] for _, f in dyn() ]
         print( f'Cv at {t}K / that of {NEW} - 1: {OLD} {c[0] / c[1] - 1:+.2%}'
-               f', {MP} {c[2] / c[1] - 1:+.2%}' )
+               f', {PDB} {c[2] / c[1] - 1:+.2%}' )
     for lbl, f in dyn():
         print( f'{lbl}: Debye temperature of Cv at 5K {debye_low( f ):.0f}K'
                f' (Morrison et al. {th:g}K)' )
@@ -410,7 +410,7 @@ def debye0_elastic():
                                      / 172.115 )
 
 def plot_dispersion():
-    # Branches of phonondb and of the Materials Project against the Raman
+    # Branches of the Materials Project and of phonondb against the Raman
     # energy of Khanolkar et al. (room temperature) and the TO and LO energies
     # and sound velocities of the shell model of Clausen et al. (fitted to the
     # measured dispersion at 293 K). Printed: ratios.
@@ -419,9 +419,9 @@ def plot_dispersion():
     fig, axs = plt.subplots( 1, 3, figsize = ( 7.2, 3.8 ), sharey = True,
                              layout = 'constrained',
                              width_ratios = [ 1, 1.41, 0.87 ] )
-    for key, lbl, st in ( ( 'phonondb', NEW, { 'color' : 'C3', 'lw' : 1 } ),
-                          ( 'mp', MP, { 'color' : 'C0', 'lw' : 0.8,
-                                        'ls' : '--' } ) ):
+    for key, lbl, st in ( ( 'mp', NEW, { 'color' : 'C3', 'lw' : 1 } ),
+                          ( 'phonondb', PDB, { 'color' : 'C0', 'lw' : 0.8,
+                                              'ls' : '--' } ) ):
         b = branches( key )
         for ax, d in zip( axs, directions, strict = True ):
             xi = np.array( b[d]['xi'] )
@@ -699,7 +699,7 @@ def export_dispersion():
         ' constants of the Materials Project (pheasy, with the non-analytic'
         f' term from Born charges), entry mp-20194, {mp_url}, the same'
         ' calculation as the phonon'
-        ' spectra of CeO2_sg225_CeriumOxide_mp.ncmat, along (xi,0,0)'
+        ' spectra of CeO2_sg225_CeriumOxide.ncmat, along (xi,0,0)'
         ' (Gamma-X), (xi,xi,0) (Gamma-K-X) and (xi,xi,xi) (Gamma-L) in units'
         ' of 2 pi/a of the cubic cell, xi in steps of 0.01, one series per'
         ' branch, followed through crossings by the overlap of the'
@@ -714,8 +714,9 @@ def export_dispersion():
         'Phonon branches of CeO2 calculated with phonopy from the force'
         ' constants of phonondb (A. Togo, PBEsol, with the non-analytic term'
         f' from Born charges), entry mp-20194, {phonondb_url}, the same'
-        ' calculation as the phonon spectra of CeO2_sg225_CeriumOxide.ncmat,'
-        ' along (xi,0,0) (Gamma-X), (xi,xi,0) (Gamma-K-X) and (xi,xi,xi)'
+        ' calculation as the phonon spectra of'
+        ' CeO2_sg225_CeriumOxide_phonondb.ncmat, along (xi,0,0) (Gamma-X),'
+        ' (xi,xi,0) (Gamma-K-X) and (xi,xi,xi)'
         ' (Gamma-L) in units of 2 pi/a of the cubic cell, xi in steps of'
         ' 0.01, one series per branch, followed through crossings by the'
         ' overlap of the eigenvectors at neighbouring wave vectors.',
@@ -731,9 +732,9 @@ validation = """\
 # measured phonon dispersion.
 
 [[datafile]]
-file = "CeO2_sg225_CeriumOxide_mp.ncmat"
-label = "Materials Project (pheasy)"
-reason = "{reason_mp}"
+file = "CeO2_sg225_CeriumOxide_phonondb.ncmat"
+label = "phonondb (PBEsol)"
+reason = "{reason_pdb}"
 extra = true
 
 [[plot]]
@@ -836,16 +837,16 @@ direction, with the polarisation of the transverse waves along [110] in the \
 label, from the elastic constants of Table 1 of the publication."
 
 [[plot.data]]
-literature = "togo_phonondb_mp20194_ceo2"
+literature = "materialsproject_mp20194_ceo2"
 line = true
 line_reason = "{line_reason}"
 vdos_of_cfg = ""
 
 [[plot.data]]
-literature = "materialsproject_mp20194_ceo2"
+literature = "togo_phonondb_mp20194_ceo2"
 line = true
-line_reason = "{line_reason_mp}"
-vdos_of_datafile = "CeO2_sg225_CeriumOxide_mp.ncmat"
+line_reason = "{line_reason_pdb}"
+vdos_of_datafile = "CeO2_sg225_CeriumOxide_phonondb.ncmat"
 """
 
 def pc( x, digits = 0 ):
@@ -854,7 +855,7 @@ def pc( x, digits = 0 ):
 
 def numbers():
     # The numbers of the comments of the validation plots, for the proposed
-    # file (new) and the Materials Project (mp).
+    # file (new, Materials Project) and phonondb (pdb).
     T, cp = westrum()
     t2, _, s2 = westrum_smooth()
     th = morrison_theta()
@@ -862,7 +863,7 @@ def numbers():
     y = yashima()
     ty = np.array( [ t for t, _, _ in y ] )
     n = {}
-    for key, ( _, f ) in zip( ( 'old', 'new', 'mp' ), dyn(), strict = True ):
+    for key, ( _, f ) in zip( ( 'old', 'new', 'pdb' ), dyn(), strict = True ):
         def r( t, f = f ):
             i = int( np.argmin( abs( T - t ) ) )
             return 3 * compare.cv_file( f, [ T[i] ] )[0] / cp[i] - 1
@@ -909,7 +910,7 @@ def esd( v, e, digits ):
 
 def comments():
     n = numbers()
-    p, q = n['new'], n['mp']
+    p, q = n['new'], n['pdb']
     th = morrison_theta()
     tt, ct, _ = westrum_smooth()
     d = cp_minus_cv( tt, ct ) / ct
@@ -924,20 +925,28 @@ def comments():
 
     def rng( x ):
         return f'{pc( min( x ), 0 )} to {pc( max( x ), 0 )}'
-    reason_mp = (
-        'VDOS from the force constants of the Materials Project (mp-20194,'
-        f' pheasy, with Born charges, a = {mp["cell"]:.3f} Aa). Heat'
-        f' capacity {pc( q["m5"] )} from the T^3 law of Morrison et al.'
-        f' (2019) at 5 K, {pc( q["cv30"], 1 )} at 30 K and'
-        f' {pc( q["cv102"], 1 )} at 102 K from Westrum and Beale (1961)'
-        f' (CeO2_sg225_CeriumOxide.ncmat {pc( p["m5"] )},'
-        f' {pc( p["cv30"], 1 )} and {pc( p["cv102"], 1 )}), entropy at'
-        f' 298 K {pc( q["s"][298.15], 1 )} ({pc( p["s"][298.15], 1 )}),'
-        ' displacements within 1.1% of those of'
-        ' CeO2_sg225_CeriumOxide.ncmat, LO energy at Gamma'
-        f' {ge["mp"]["LO"]:.1f} meV ({ge["phonondb"]["LO"]:.1f} meV), sound'
-        f' velocities {rng( ds["mp"] )} from those of the shell model of'
-        f' Clausen et al. 1987 ({rng( ds["phonondb"] )}).' )
+    m_new, m_pdb = ( review.msd_at( f, 293.15 ) for _, f in dyn()[1:] )
+    dm = max( abs( m_pdb[e] / m_new[e] - 1 ) for e in elements )
+    reason_pdb = (
+        'VDOS from the phonondb calculation mp-20194 (PBEsol, with Born'
+        f' charges, a = {ph["cell"]:.3f} Aa). Heat capacity'
+        f' {pc( q["m5"], 1 )} from the T^3 law of Morrison et al. (2019) at'
+        ' 5 K, '
+        + ( 'beyond' if abs( q['m5'] ) > 0.05 else 'within' ) +
+        ' its uncertainty of 5%, where CeO2_sg225_CeriumOxide.ncmat is'
+        f' {pc( p["m5"], 1 )}. Elsewhere the two agree within the'
+        ' uncertainties of the measurements:'
+        f' {pc( q["cv30"], 1 )} at 30 K and {pc( q["cv102"], 1 )} at 102 K'
+        ' from Westrum and Beale (1961)'
+        f' (CeO2_sg225_CeriumOxide.ncmat {pc( p["cv30"], 1 )} and'
+        f' {pc( p["cv102"], 1 )}), entropy at 298 K'
+        f' {pc( q["s"][298.15], 1 )} ({pc( p["s"][298.15], 1 )}),'
+        f' displacements within {100 * dm:.1f}% of those of'
+        ' CeO2_sg225_CeriumOxide.ncmat, Raman energy'
+        f' {pc( ge["phonondb"]["Raman"] / raman() - 1, 1 )}'
+        f' ({pc( ge["mp"]["Raman"] / raman() - 1, 1 )}), sound'
+        f' velocities {rng( ds["phonondb"] )} from those of the shell model'
+        f' of Clausen et al. 1987 ({rng( ds["mp"] )}).' )
     c_cp = (
         'Heat capacity of a powder from 4.8 to 302 K (Westrum and Beale'
         ' 1961) and the T^3 law with a Debye temperature of'
@@ -949,7 +958,7 @@ def comments():
         f' {pc( p["cv102"], 1 )} at 102 K and {pc( p["cv148"], 1 )} at'
         ' 148 K from Westrum and Beale: its phonons above the acoustic'
         ' range are a few per cent too soft, in line with its Raman energy.'
-        ' The curves of the Materials Project give'
+        ' The curves of phonondb give'
         f' {pc( q["m5"] )}, {pc( q["cv21"], 1 )}, {pc( q["cv30"], 1 )},'
         f' {pc( q["cv52"], 1 )}, {pc( q["cv102"], 1 )} and'
         f' {pc( q["cv148"], 1 )}. Below 15 K the values of Westrum and Beale'
@@ -969,7 +978,7 @@ def comments():
         f' Beale, {pc( p["sk"][500.0], 1 )} at 500 K,'
         f' {pc( p["sk"][1000.0], 1 )} at 1000 K and'
         f' {pc( p["sk"][1500.0], 1 )} at 1500 K from Konings et al., the'
-        f' curves of the Materials Project {pc( q["s"][298.15], 1 )} at'
+        f' curves of phonondb {pc( q["s"][298.15], 1 )} at'
         f' 298 K. A harmonic entropy above the measured one means phonon'
         ' energies too low. At high temperatures the measured entropy also'
         ' holds thermal expansion and anharmonicity, which the harmonic'
@@ -985,7 +994,7 @@ def comments():
             ' powder'
             ' diffraction from 313 to 1770 K (Yashima et al. 2006).'
             f' CeO2_sg225_CeriumOxide.ncmat is {pc( p["artini"][el] )} from'
-            ' the first, the curves of the Materials Project'
+            ' the first, the curves of phonondb'
             f' {pc( q["artini"][el] )}. At 313 K the neutron value is'
             f' {r:.2f} times that of CeO2_sg225_CeriumOxide.ncmat, and a'
             ' straight line through the neutron values against those of'
@@ -1001,7 +1010,7 @@ def comments():
         ' curves lack.' )
     g2 = float( rows( 'yashima2006_table1.csv' )[0]['g_O2'].split( '(' )[0] )
     bt = butt()
-    bb = { k : bbar( f ) for k, f in zip( ( 'old', 'new', 'mp' ),
+    bb = { k : bbar( f ) for k, f in zip( ( 'old', 'new', 'pdb' ),
                                           ( lf for _, lf in dyn() ),
                                           strict = True ) }
     c_butt = (
@@ -1023,23 +1032,27 @@ def comments():
         ' energies and sound velocities of the shell model which Clausen et'
         ' al. (1987) fitted to the phonon dispersion they measured by'
         ' inelastic neutron scattering at 293 K (shown in a figure only),'
-        ' against the branches of phonondb (PBEsol, a ='
-        f' {ph["cell"]:.3f} Aa), from which the phonon spectra of'
-        ' CeO2_sg225_CeriumOxide.ncmat come, and of the Materials Project'
-        f' (a = {mp["cell"]:.3f} Aa). phonondb gives the Raman energy'
-        f' {pc( ge["phonondb"]["Raman"] / raman() - 1, 1 )} from the'
-        ' measured one, and the TO and LO energies'
+        ' against the branches of the Materials Project (a ='
+        f' {mp["cell"]:.3f} Aa), from which the phonon spectra of'
+        ' CeO2_sg225_CeriumOxide.ncmat come, and of phonondb (PBEsol, a ='
+        f' {ph["cell"]:.3f} Aa). The Materials Project gives the Raman'
+        f' energy {pc( ge["mp"]["Raman"] / raman() - 1, 1 )} from the'
+        ' measured one, and the TO energy'
+        f' {pc( ge["mp"]["TO"] / c["omega_TO"] - 1, 1 )} and the sound'
+        f' velocities {rng( ds["mp"] )} from those of the model, phonondb'
+        f' {pc( ge["phonondb"]["Raman"] / raman() - 1, 1 )},'
         f' {pc( ge["phonondb"]["TO"] / c["omega_TO"] - 1, 1 )} and'
-        f' {pc( ge["phonondb"]["LO"] / c["omega_LO"] - 1, 1 )} and the'
-        f' sound velocities {rng( ds["phonondb"] )} from those of the'
-        ' model. The Materials Project gives'
-        f' {pc( ge["mp"]["Raman"] / raman() - 1, 1 )},'
-        f' {pc( ge["mp"]["TO"] / c["omega_TO"] - 1, 1 )} and'
-        f' {pc( ge["mp"]["LO"] / c["omega_LO"] - 1, 1 )}, and sound velocities'
-        f' {rng( ds["mp"] )}. The Debye temperature at 0 K of the elastic'
-        f' constants of the model is {debye0_elastic():.0f} K, that of the'
-        f' sound velocities of phonondb {ph["debye0"]:.0f} K, and that of the'
-        f' measured heat capacity below 10 K {th:g} K.' )
+        f' {rng( ds["phonondb"] )}. The LO energy of the model'
+        f' ({c["omega_LO"]:g} meV) is not a measurement: Clausen et al. had'
+        ' no reliable LO energy at the zone centre, fitted only the TO and'
+        ' Raman energies among the optical data, and show no measured'
+        ' points on the upper LO branch, so it tests nothing (both'
+        f' calculations give {ge["mp"]["LO"]:.1f} meV). The Debye'
+        ' temperature at 0 K of'
+        f' the elastic constants of the model is {debye0_elastic():.0f} K,'
+        ' that of the sound velocities of the Materials Project'
+        f' {mp["debye0"]:.0f} K (phonondb {ph["debye0"]:.0f} K), and that of'
+        f' the measured heat capacity below 10 K {th:g} K.' )
 
     def line_reason( key ):
         dmax = max( branches( key )[d]['max_second_difference']
@@ -1048,19 +1061,19 @@ def comments():
                  ' by eigenvector overlap (phonopy): the largest second'
                  f' difference along a branch is {dmax:.2f} THz, and the'
                  ' curves were checked by eye.' )
-    return { 'reason_mp' : reason_mp, 'c_cp' : c_cp, 'c_s' : c_s,
+    return { 'reason_pdb' : reason_pdb, 'c_cp' : c_cp, 'c_s' : c_s,
              'c_ce' : c_ce, 'c_o' : c_o, 'no_vdos' : no_vdos,
-             'c_disp' : c_disp, 'line_reason' : line_reason( 'phonondb' ),
-             'line_reason_mp' : line_reason( 'mp' ) }
+             'c_disp' : c_disp, 'line_reason' : line_reason( 'mp' ),
+             'line_reason_pdb' : line_reason( 'phonondb' ) }
 
 def datalib():
     # Files for ncrystal-datalib, for the proposed data file as final:
-    # validation plots, measured data and the Materials Project curves.
+    # validation plots, measured data and the phonondb curves.
     cm = comments()
     for v in cm.values():
         print( v, '\n' )
     compare.export_validation( fn, validation.format( **cm ) )
-    compare.export_datafile( fn_mp )
+    compare.export_datafile( fn_pdb )
     export_thermo()
     export_msd()
     export_dispersion()

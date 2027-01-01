@@ -190,30 +190,34 @@ The phonons of Cs soften on heating, so this curve suits low
 temperatures: the measured entropy (Alcock et al. 1994) implies energies
 within 6% of it up to 200K, but {{s298}}% below at 298K. The mean squared
 displacement at 293K is {{msd}}Aa^2.""",
-    '298K' : common + """
+    '298K' : common + f"""
 Cs melts at 301.6K and its phonons soften strongly on heating: at 298K
-the measured entropy implies energies 9% below those calculated, and
-their mean squared displacement at 293K, 0.185Aa^2, is 16% below 0.221Aa^2
-obtained from the phonons measured by neutron scattering (Nuecker and
-Buchenau 1985, via Peng et al. 1996). The energies of this curve are
-therefore scaled by {scale:.3f}, to match the entropy at 298.15K (an
-empirical correction). This gives 0.226Aa^2 at 293K and 0.060Aa^2 at
-78K, 2% above and 1% below the values from the measured phonons. Below
-200K the entropy implies energies 6 to 12% above those of this curve, and
-its heat capacity is 16% too high at 10K: there the unscaled curve, shown
-on the validation page of this file, fits the entropy within 2.3% and the
-heat capacity within 4%.
+the measured entropy [1] implies energies {{s298u}}% below those calculated.
+The energies of this curve are therefore scaled by {{scale:.3f}}, to match
+the entropy at 298.15K (an empirical correction). Its mean squared
+displacement at 293K, {{msd}}Aa^2 (unscaled {{msdu}}Aa^2), is still {{dm}}% and
+{{dn}}% below those of the force constants fitted to the phonons measured at
+280K [2] and 290K [3]: the calculated spectrum lacks the soft modes
+measured near room temperature. The 0.221Aa^2 of [4] at 293K, within {{dp}}%
+of this curve, is the harmonic displacement of the phonons measured at
+100K [3], not of those at room temperature. Below 200K the entropy
+implies energies 6 to 12% above those of this curve, and its heat
+capacity is {{c10}}% too high at 10K: up to 100K the unscaled curve, shown
+on the validation page, fits the entropy within {{s100u}}% and the heat
+capacity within {{c100u}}%.
 
 References:
-
-   "Thermodynamic properties of the group IA elements"
-   Alcock, C. B. et al. [J. Phys. Chem. Ref. Data 23, 1994]
-   DOI: https://dx.doi.org/10.1063/1.555945
-
+ [1]:
+{ref_alcock}
+ [2]:
+{ref_mizuki}
+ [3]:
+{ref_nucker}
+ [4]:
    "Debye-Waller factors and absorptive scattering factors of elemental
    crystals"
-   Peng, L.-M. et al. [Acta Crystallographica A52, 1996]
-   DOI: https://dx.doi.org/10.1107/S010876739600089X""",
+   L.-M. Peng, G. Ren, S. L. Dudarev and M. J. Whelan, Acta Cryst. A52
+   (1996) 456, https://doi.org/10.1107/S010876739600089X""",
     'dfpt_scaled' : common + """
 Cs melts at 301.6K and its phonons soften strongly on heating: at 298K
 the measured entropy (Alcock et al. 1994) implies energies 9% below those
@@ -241,14 +245,19 @@ MACE-MPA-0 at the cell at 5K, a=6.045Aa (unstable at larger cells).""" }
 # of the branches against the frequencies of Mizuki and Stassis (%), Debye
 # temperature at 0K (K), msd at 293K (Aa^2), the phonon energies the entropy
 # implies at 298K against the curve (%), heat capacity against the
-# evaluated one at 10 and 20K (%), and msd against other curves (%).
+# evaluated one at 10 and 20K (%), and msd against other curves (%). For
+# the header of results/ ('298K'), also the entropy and heat capacity of
+# the unscaled DFPT curve up to 100K (%).
 quoted = { 'mizuki' : { 'rms' : '4.8', 'th0' : '41.2', 's298' : '3.7',
                         'msd' : '0.266', 'dn290' : '2', 'c10' : '19',
                         'c20' : '5' },
            'nucker290' : { 'rms' : '15.8', 'msd' : '0.272' },
            'nucker100' : { 's298' : '7', 'msd' : '0.222' },
            'dfpt_scaled' : { 'rms' : '11.9', 'mean' : '4.9', 'msd' : '0.226',
-                             'dmsd' : '15' } }
+                             'dmsd' : '15' },
+           '298K' : { 's298u' : '9', 'msd' : '0.226', 'msdu' : '0.185',
+                      'dm' : '15', 'dn' : '17', 'dp' : '2', 'c10' : '16',
+                      's100u' : '2.3', 'c100u' : '4' } }
 
 def composer( key, results = False ):
     # Composer of a candidate: '298K' with the header of
