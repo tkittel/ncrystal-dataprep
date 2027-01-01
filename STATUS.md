@@ -121,10 +121,13 @@ the file is, and by the effect of anisotropic `uij`):
   `open.json`: the VDOS, the cell, the Alcock errors, a denser DFPT.
 - Co_sg194: new material, VDOS of the Born-von Karman model of the
   measured dispersion of fcc Co0.92Fe0.08 (Svensson et al. 1979, force
-  constants transcribed twice), Cv within 2% of NIST-JANAF from 100 to
-  298K, isotropic displacements. Magnetic Bragg scattering (up to 130% of
-  some peaks) is stated in the header only. Questions in its `open.json`:
-  the VDOS, uij, magnetic scattering.
+  constants checked against the page image of Landolt-Boernstein), a few
+  per cent soft at low energies (Cv 1.7% and entropy 3.5% above
+  NIST-JANAF less gamma T at 100K, elastic Debye temperature 4% low). The
+  hcp dispersion of Wakabayashi et al. 1982 (digitised) does not single
+  out a better candidate. Isotropic displacements. Magnetic Bragg
+  scattering (up to 130% of some peaks) is stated in the header only.
+  Questions in its `open.json`: the VDOS, uij, magnetic scattering.
 - Survey of December 2026: also possible alpha-U and h-BN, C60 not
   modelled as its molecules rotate at room temperature.
 - NCrystal patches: 080100 (app_fillhkl without space group, with uij),

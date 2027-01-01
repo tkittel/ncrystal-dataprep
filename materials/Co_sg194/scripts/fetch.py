@@ -26,14 +26,16 @@
 # Materials Project), the heat capacity of NIST-JANAF and the total cross
 # sections of EXFOR. The force constants of Svensson et al. 1979 (as
 # tabulated in Landolt-Boernstein) and the elastic constants of McSkimin
-# 1955 are transcriptions kept in input/ with their own provenance entries
-# (see README.md).
+# 1955 are transcriptions, and the dispersion of Wakabayashi et al. 1982
+# points digitised once from a figure, kept in input/ with their own
+# provenance entries (see README.md).
 
 from ncdataprep import fetch
 
 def main():
     p = fetch.Provenance()
-    keep = ( 'mcskimin1955_elastic.csv', 'svensson1979_table3.csv' )
+    keep = ( 'mcskimin1955_elastic.csv', 'svensson1979_table3.csv',
+             'wakabayashi1982_fig4.csv' )
     for k in keep:
         if k in p.old:
             p.entries[k] = p.old[k]

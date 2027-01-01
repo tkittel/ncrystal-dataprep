@@ -1,0 +1,125 @@
+# N. Wakabayashi, R. H. Scherm and H. G. Smith, Phys. Rev. B 25 (1982) 5122,
+# https://doi.org/10.1103/PhysRevB.25.5122, Fig. 4 (p. 5127): phonon
+# frequencies of hcp Co measured by inelastic neutron scattering (triple
+# axis, constant Q, "in a similar experimental condition" as Ti, which was
+# measured at room temperature, p. 5127), along [zz0] (Gamma-K-M), [z00]
+# (M-Gamma) and [00z] (Gamma-A). Markers only: the model lines and the error
+# bars are left out. The caption gives no key to the three symbols, so no
+# branch or polarisation is assigned.
+# Columns: panel; symbol (circle, square or triangle as drawn, two names
+# where the two readings differ); symbol_unsure (1 where the shape is not
+# clear, the readings differ or the marker overlaps others); zeta, the
+# reduced wave vector as on the axis ([zz0] in units of 4pi/a, K at 1/3, M
+# at 0.5, [z00] in units of 4pi/(sqrt3 a), M at 0.5, [00z] in units of
+# 2pi/c, A at 0.5; the markers at Gamma and M are listed once under their
+# own names); frequency (THz).
+# Digitised from the page scan (1-bit): in both readings the marker centres
+# were found by a script (centroid of the marker or of its white hole) and
+# the axes from affine fits to the major ticks including the skew of the
+# scan (frequency residuals rms 0.010 to 0.015 THz). The marker shapes
+# (symbol) were classed by eye. They are not used in any test: no branch
+# is assigned from them. [00z] has only two labelled positions (0 and 0.5);
+# its markers sit 0.005 to 0.008 below round zeta values in both readings,
+# as drawn.
+# Two independent readings, 96 markers each, all matched: zeta rms 0.0008
+# (largest 0.0034), frequency rms 0.008 THz (largest 0.029). The values are
+# their means. Markers hidden under others are missing (one square may be
+# hidden at Gamma near 4.3 THz). The marker at [zz0] 0.200, 7.30 THz is
+# crossed by lines and least secure.
+panel,symbol,symbol_unsure,zeta,frequency_THz
+Gamma-K-M [zz0],triangle,1,0.0003,4.277
+Gamma-K-M [zz0],square,0,0.0006,7.559
+Gamma-K-M [zz0],circle,0,0.0387,1.974
+Gamma-K-M [zz0],circle,0,0.049,2.167
+Gamma-K-M [zz0],circle,0,0.049,4.464
+Gamma-K-M [zz0],square,0,0.0499,1.144
+Gamma-K-M [zz0],circle,0,0.0629,4.979
+Gamma-K-M [zz0],circle,0,0.0794,3.586
+Gamma-K-M [zz0],triangle,1,0.0917,2.47
+Gamma-K-M [zz0],square,0,0.0973,7.354
+Gamma-K-M [zz0],circle,0,0.0999,4.391
+Gamma-K-M [zz0],square,0,0.1,2.29
+Gamma-K-M [zz0],circle,0,0.1,5.989
+Gamma-K-M [zz0],triangle,1,0.1358,5.977
+Gamma-K-M [zz0],triangle,1,0.1378,3.405
+Gamma-K-M [zz0],circle,0,0.1487,4.984
+Gamma-K-M [zz0],circle,0,0.1498,6.79
+Gamma-K-M [zz0],circle,0,0.1547,4.775
+Gamma-K-M [zz0],triangle,0,0.1619,6.776
+Gamma-K-M [zz0],square,0,0.1992,7.12
+Gamma-K-M [zz0],circle,0,0.1999,7.595
+Gamma-K-M [zz0],triangle,1,0.2001,7.298
+Gamma-K-M [zz0],square,0,0.2007,4.364
+Gamma-K-M [zz0],triangle,0,0.2062,4.973
+Gamma-K-M [zz0],triangle,0,0.2484,5.652
+Gamma-K-M [zz0],circle,0,0.2495,7.576
+Gamma-K-M [zz0],square,0,0.2499,5.168
+Gamma-K-M [zz0],triangle,0,0.2499,7.904
+Gamma-K-M [zz0],square,0,0.299,6.579
+Gamma-K-M [zz0],circle,0,0.2993,7.675
+Gamma-K-M [zz0],triangle,0,0.2993,7.938
+Gamma-K-M [zz0],square,0,0.3,5.873
+Gamma-K-M [zz0],triangle,0,0.3503,6.28
+Gamma-K-M [zz0],square,0,0.3509,5.979
+Gamma-K-M [zz0],triangle,0,0.391,5.78
+Gamma-K-M [zz0],square,1,0.3993,6.771
+Gamma-K-M [zz0],circle,1,0.3993,6.899
+Gamma-K-M [zz0],triangle,0,0.4,5.482
+Gamma-K-M [zz0],triangle,0,0.4157,5.003
+Gamma-K-M [zz0],triangle,0,0.4488,4.551
+Gamma-K-M [zz0],square,0,0.4488,4.693
+Gamma-K-M [zz0],circle,0,0.4494,6.199
+Gamma-K-M [zz0],square,0,0.4505,7.297
+M,triangle,0,0.5,4.021
+M,circle/square,1,0.5,4.732
+M,circle,0,0.5,6.0
+M,square,0,0.5,7.108
+M,circle,0,0.5,7.675
+M,circle,0,0.5,7.995
+M-Gamma [z00],circle,0,0.0697,1.982
+M-Gamma [z00],square,0,0.0998,1.332
+M-Gamma [z00],square,0,0.1,7.499
+M-Gamma [z00],square/circle,1,0.1012,4.581
+M-Gamma [z00],circle,0,0.1015,2.676
+M-Gamma [z00],triangle,1,0.1081,1.486
+M-Gamma [z00],circle,0,0.1133,2.991
+M-Gamma [z00],circle,0,0.1523,4.002
+M-Gamma [z00],square,0,0.1524,1.984
+M-Gamma [z00],circle,0,0.1602,5.402
+M-Gamma [z00],triangle,1,0.191,2.466
+M-Gamma [z00],triangle,0,0.2008,4.7
+M-Gamma [z00],square,0,0.2009,2.574
+M-Gamma [z00],circle,0,0.2018,6.168
+M-Gamma [z00],square,0,0.2026,7.31
+M-Gamma [z00],circle,1,0.2217,5.513
+M-Gamma [z00],circle,0,0.2758,7.189
+M-Gamma [z00],circle,0,0.2919,6.49
+M-Gamma [z00],triangle,0,0.3,3.583
+M-Gamma [z00],square,1,0.3018,7.309
+M-Gamma [z00],square,0,0.302,3.901
+M-Gamma [z00],triangle,0,0.3022,5.409
+M-Gamma [z00],square,0,0.4017,4.636
+M-Gamma [z00],square/circle,1,0.4018,7.308
+M-Gamma [z00],triangle,0,0.402,5.693
+M-Gamma [z00],triangle,0,0.4025,3.895
+M-Gamma [z00],circle,0,0.4025,8.186
+M-Gamma [z00],circle,0,0.404,7.61
+M-Gamma [z00],circle/square,1,0.4512,7.895
+Gamma,triangle,1,0.0,4.3
+Gamma,square,0,0.0,7.607
+Gamma-A [00z],square,0,0.0936,7.758
+Gamma-A [00z],triangle,0,0.094,4.202
+Gamma-A [00z],square,0,0.1179,2.002
+Gamma-A [00z],square,0,0.1433,7.546
+Gamma-A [00z],square,0,0.192,7.7
+Gamma-A [00z],triangle,0,0.1923,1.235
+Gamma-A [00z],triangle,0,0.1929,3.99
+Gamma-A [00z],square,0,0.1941,2.891
+Gamma-A [00z],square,0,0.2924,7.79
+Gamma-A [00z],square,0,0.294,4.511
+Gamma-A [00z],triangle,0,0.3922,2.542
+Gamma-A [00z],square,0,0.3922,7.457
+Gamma-A [00z],square,0,0.3944,5.8
+Gamma-A [00z],triangle,0,0.3956,3.729
+Gamma-A [00z],triangle,0,0.4983,2.993
+Gamma-A [00z],square,0,0.4987,6.672

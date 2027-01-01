@@ -121,10 +121,17 @@
  },
  "svensson1979_table3.csv": {
   "doi": "10.1007/10201666_12",
-  "note": "values transcribed from the table (12 numbers with uncertainties), checked against the measured frequencies of Table 2 at X, L and along [00z], [zzz], [zz0] (scripts/phonons.py)",
+  "note": "values transcribed from the table (12 numbers with uncertainties), checked against the page image of the table (p. 38) and against the measured frequencies of Table 2 at X, L and along [00z], [zzz], [zz0] (scripts/phonons.py)",
   "origin": "H. Schober and P. H. Dederichs, Landolt-Boernstein III/13a (1981), Co, Table 3: Born-von Karman force constants of fcc Co0.92Fe0.08 at 297K of E. C. Svensson, B. M. Powell, A. D. B. Woods and W. D. Teuchert, Can. J. Phys. 57 (1979) 253, https://doi.org/10.1139/p79-032",
   "retrieved": "2026-12-29",
   "terms": "publication-values",
   "url": "https://doi.org/10.1007/10201666_12"
+ },
+ "wakabayashi1982_fig4.csv": {
+  "doi": "10.1103/PhysRevB.25.5122",
+  "note": "points digitised from Fig. 4 (marker centres from the page scan by a script, marker shapes classed by eye and not used), see the header of the file",
+  "origin": "N. Wakabayashi, R. H. Scherm and H. G. Smith, \"Lattice dynamics of Ti, Co, Tc, and other hcp transition metals\", Phys. Rev. B 25 (1982) 5122-5132",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1103/PhysRevB.25.5122"
  }
 }

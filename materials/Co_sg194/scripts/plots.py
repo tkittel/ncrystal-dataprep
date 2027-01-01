@@ -37,7 +37,7 @@ import json
 
 import NCrystal as NC
 import numpy as np
-from phonons import DIRECTIONS
+from dispersion import markers
 from produce import cell, fn
 
 from ncdataprep import compare, matutils, plots, review
@@ -292,37 +292,112 @@ def thermo():
                + f' K (calorimetric at 0K {THETA0}K: '
                f'{th[0] / THETA0 - 1:+.1%})' )
 
+def dispersion_results():
+    return json.loads( ( matutils.subdir( 'output' ) / 'dispersion.json' )
+                       .read_text() )
+
+# Groups of the markers of Wakabayashi et al. 1982 for the tables (Gamma
+# and M go with the panels that end there), and the directions of the
+# website.
+GROUPS = { 'Gamma-K-M' : ( 'Gamma-K-M [zz0]', ),
+           'Gamma-M' : ( 'M-Gamma [z00]', 'M' ),
+           'Gamma-A' : ( 'Gamma-A [00z]', 'Gamma' ) }
+BVK_HCP = 'Born-von Karman model of Svensson et al. 1979 on the hcp lattice'
+
+def candidates_dispersion():
+    # (name, results of output/dispersion.json) of all candidates.
+    d = dispersion_results()
+    return [ ( BVK_HCP, d['svensson1979_on_hcp'] ) ] + [
+        ( f'{NAMES[m]}, {tag} cell', r[tag] )
+        for m, r in d['models'].items() for tag in ( 'relaxed', 'measured' ) ]
+
+def nearest_branch( res ):
+    # Differences (THz) of the nearest calculated frequency to each marker,
+    # the markers' frequencies and panels.
+    pts = markers()
+    f = np.array( [ p[3] for p in pts ] )
+    F = np.array( res['markers_THz'] )
+    near = F[ np.arange( len( f ) ), np.argmin( np.abs( F - f[:, None] ),
+                                                axis = 1 ) ]
+    return near - f, f, [ p[0] for p in pts ]
+
+def measured_dispersion():
+    # Nearest-branch rms (THz, and relative) of every candidate against the
+    # markers of Wakabayashi et al. 1982, per panel and overall, the mean
+    # difference below 4 THz, and the modes at Gamma and A.
+    pts = markers()
+    print( 'Wakabayashi et al. 1982: markers per group ' + ', '.join(
+        f'{g} {sum( p[0] in v for p in pts )}' for g, v in GROUPS.items() )
+           + '; Gamma ' + ' '.join( f'{p[3]:.2f}' for p in pts
+                                    if p[0] == 'Gamma' ) + ' THz, A ' +
+           ' '.join( f'{p[3]:.2f}' for p in pts
+                     if p[0] == 'Gamma-A [00z]' and p[2] > 0.49 ) + ' THz' )
+    out = {}
+    for name, res in candidates_dispersion():
+        d, f, pan = nearest_branch( res )
+        pan = np.array( pan )
+        rms = { g : float( np.sqrt( ( d[np.isin( pan, v )]**2 ).mean() ) )
+                for g, v in GROUPS.items() }
+        lo = f < 4
+        out[name] = dict( rms, all = float( np.sqrt( ( d**2 ).mean() ) ),
+                          rel = float( np.sqrt( ( ( d / f )**2 ).mean() ) ),
+                          low = float( ( d[lo] / f[lo] ).mean() ) )
+        g, a = res['gamma_THz'][3:], res['A_THz']
+        print( f'{name}: nearest-branch rms ' + ', '.join(
+            f'{k} {v:.3f}' for k, v in rms.items() ) + f', all '
+               f'{out[name]["all"]:.3f} THz ({out[name]["rel"]:.1%}); mean '
+               f'below 4 THz {out[name]["low"]:+.1%} ({lo.sum()} markers); '
+               f'Gamma {g[0]:.2f} {g[2]:.2f}, A {a[0]:.2f} {a[4]:.2f} THz' )
+    b = dispersion_results()['svensson1979_on_hcp']
+    print( f'{BVK_HCP}: elastic Debye temperature {b["theta_elastic"]}K, '
+           f'msd at 293.15K {b["msd"]:.5f} Aa^2' )
+    return out
+
 def plot_dispersion( plt, meas ):
-    d = phonon_results()['models']
-    fig, axs = plt.subplots( 1, 3, figsize = ( 6.4, 3.6 ), sharey = True,
+    # Branches of the candidates along the measured directions, with the
+    # markers of Wakabayashi et al. 1982 and the sound velocities of
+    # McSkimin 1955.
+    d = dispersion_results()
+    xi = np.array( d['xi'] )
+    fig, axs = plt.subplots( 1, 3, figsize = ( 7.2, 3.9 ), sharey = True,
                              layout = 'constrained' )
-    cases = ( ( ALT1, 'mace-omat-0', 'relaxed' ),
-              ( ALT2, 'sevennet-omat', 'relaxed' ),
-              ( ALT3, 'mace-omat-0', 'measured' ) )
-    rec = { 'Gamma-M' : 2 * np.pi / ( cell['a'] * np.sqrt( 3 ) / 2 ),
-            'Gamma-K' : 4 * np.pi / ( 3 * cell['a'] ),
-            'Gamma-A' : 2 * np.pi / cell['c'] }  # 1/Aa at xi = 1
-    for ( lbl, m, tag ), st in zip( cases, compare.styles(
+    dirs = { 'Gamma-K-M' : '[xixi0]', 'Gamma-M' : '[xi00]',
+             'Gamma-A' : '[00xi]' }
+    prop = compare.proposed( 'Born-von Karman model of fcc Co0.92Fe0.08 '
+                             '(Svensson et al. 1979) on the hcp lattice' )
+    cases = ( ( prop, d['svensson1979_on_hcp'] ),
+              ( ALT1, d['models']['mace-omat-0']['relaxed'] ),
+              ( ALT2, d['models']['sevennet-omat']['relaxed'] ),
+              ( ALT3, d['models']['mace-omat-0']['measured'] ) )
+    for ( lbl, res ), st in zip( cases, compare.styles(
             [ c[0] for c in cases ] ), strict = True ):
-        for ax, dr in zip( axs, DIRECTIONS, strict = True ):
-            b = d[m][tag]['bands'][dr]
-            for i, br in enumerate( b['branches'] ):
-                ax.plot( b['xi'], br, label = lbl if (
-                    i == 0 and dr == 'Gamma-M' ) else None, **st )
-    for ax, dr in zip( axs, DIRECTIONS, strict = True ):
-        if dr in meas:
+        for ax, ( g, dr ) in zip( axs, dirs.items(), strict = True ):
+            for i, br in enumerate( res['bands'][dr] ):
+                ax.plot( xi, br, label = lbl if (
+                    i == 0 and g == 'Gamma-K-M' ) else None, **st )
+    pts = markers()
+    rec = { 'Gamma-M' : 4 * np.pi / ( cell['a'] * np.sqrt( 3 ) ),
+            'Gamma-A' : 2 * np.pi / cell['c'] }  # 1/Aa at xi = 1
+    for ax, ( g, dr ) in zip( axs, dirs.items(), strict = True ):
+        # Gamma in each panel, M at the end of both basal directions
+        p = [ x for x in pts if x[0] in GROUPS[g] + ( 'Gamma', 'M' )
+              and not ( x[0] == 'M' and g == 'Gamma-A' ) ]
+        ax.plot( [ x[2] for x in p ], [ x[3] for x in p ], 'o', ms = 2.5,
+                 mfc = 'none', color = 'k', label = compare.measured(
+                     'Wakabayashi et al. 1982, digitised' )
+                 if g == 'Gamma-K-M' else None )
+        if g in meas:
             q = np.linspace( 0, 0.12, 2 )
-            k = rec[dr] * 1e10
-            for j, ( v, _ ) in enumerate( meas[dr].values() ):
-                ax.plot( q, v * k * q / ( 2 * np.pi ) / 1e12, 'k', lw = 1.5,
-                         label = compare.measured(
+            for j, ( v, _ ) in enumerate( meas[g].values() ):
+                ax.plot( q, v * rec[g] * 1e10 * q / ( 2 * np.pi ) / 1e12, 'k',
+                         lw = 1.5, label = compare.measured(
                              'sound velocities, McSkimin 1955' )
-                         if ( j == 0 and dr == 'Gamma-M' ) else None )
-        ax.set_title( dr, loc = 'left' )
-        ax.set_xlabel( 'xi [r.l.u.]' )
-        ax.set_xlim( 0, max( DIRECTIONS[dr] ) )
+                         if ( j == 0 and g == 'Gamma-M' ) else None )
+        ax.set_title( f'{g} {dr.replace( "xi", "ξ" )}', loc = 'left' )
+        ax.set_xlabel( 'ξ [r.l.u.]' )
+        ax.set_xlim( 0, 0.5 )
     axs[0].set_ylabel( 'Frequency [THz]' )
-    axs[0].set_ylim( 0, None )
+    axs[0].set_ylim( 0, 9 )
     fig.legend( loc = 'outside lower center', frameon = False, fontsize = 6,
                 ncols = 2 )
     plots.save( fig, 'dispersion.svg' )
@@ -403,12 +478,16 @@ GAMMA_REASON = ( 'The electronic heat capacity coefficient of cobalt, 4.73 '
                  'with a margin of about 3% chosen here (not a measured '
                  'spread).' )
 
+# of the directions with sound velocities only
+DIRECTION_VECTORS = '{ "Gamma-M" = [1, 0, 0], "Gamma-A" = [0, 0, 1] }'
+
 def validation_text( n ):
     return f"""
 # Validation of Co_sg194.ncmat against measured total cross sections,
-# evaluated heat capacities and entropies, and sound velocities from
-# measured elastic constants. No measured displacements, phonon spectra or
-# tabulated phonon dispersion of hcp cobalt were at hand.
+# evaluated heat capacities and entropies, the phonon dispersion measured
+# by Wakabayashi et al. 1982 (digitised from a figure) and sound velocities
+# from measured elastic constants. No measured displacements or phonon
+# spectra of hcp cobalt were at hand.
 
 [[datafile]]
 file = "Co_sg194_mace-omat-0.ncmat"
@@ -487,13 +566,21 @@ gamma_reason = "{GAMMA_REASON}"
 
 [[plot]]
 kind = "dispersion"
-title = "sound velocities"
-directions = ["Gamma-M", "Gamma-K", "Gamma-A"]
-direction_vectors = {{ "Gamma-M" = [1, 0, 0], "Gamma-A" = [0, 0, 1] }}
+title = "phonon dispersion"
+directions = ["Gamma-K-M", "Gamma-M", "Gamma-A"]
+direction_vectors = {DIRECTION_VECTORS}
 comment = "{n['comment_disp']}"
 
 [[plot.data]]
+literature = "wakabayashi1982_co"
+
+[[plot.data]]
 literature = "mcskimin1955_co"
+
+[[plot.data]]
+literature = "ncrystal_dataprep_svensson_hcp_co"
+line = true
+line_reason = "{n['line_reason_bvk']}"
 
 [[plot.data]]
 literature = "ncrystal_dataprep_maceomat_co"
@@ -547,12 +634,61 @@ def datalib( n ):
         [ { 'direction' : dr, 'branch' : br, 'velocity_m_per_s' : v,
             'velocity_err_m_per_s' : e, 'method' : 'elastic constants' }
           for dr, bs in meas.items() for br, ( v, e ) in bs.items() ] )
+    disp = dispersion_results()
+    xi = disp['xi']
+    dirs = { 'Gamma-K-M' : '[xixi0]', 'Gamma-M' : '[xi00]',
+             'Gamma-A' : '[00xi]' }
+    WAKABAYASHI = ref( [ 'N.Wakabayashi', 'R.H.Scherm', 'H.G.Smith' ],
+                       'Lattice dynamics of Ti, Co, Tc, and other hcp '
+                       'transition metals', 'Physical Review B 25 (1982) '
+                       '5122-5132', 1982, '10.1103/PhysRevB.25.5122' )
+    series = []
+    for g, panels in ( ( 'Gamma-K-M', ( 'Gamma-K-M [zz0]', ) ),
+                       ( 'Gamma-M', ( 'M-Gamma [z00]', 'M' ) ),
+                       ( 'Gamma-A', ( 'Gamma-A [00z]', ) ),
+                       ( 'Gamma', ( 'Gamma', ) ) ):
+        p = sorted( ( x[2], x[3] ) for x in markers() if x[0] in panels )
+        series.append( dict( { 'direction' : g, 'xi' : [ x for x, _ in p ],
+                               'frequency_THz' : [ f for _, f in p ] },
+                             **( { 'method' : 'neutron' } if g == 'Gamma'
+                                 else {} ) ) )
+    compare.export_literature(
+        'wakabayashi1982_co', WAKABAYASHI, 'Phonon frequencies of hcp '
+        'cobalt measured by inelastic neutron scattering (triple axis, '
+        'constant Q, in conditions similar to those of titanium, measured at'
+        ' room temperature), along (xi,xi,0) (Gamma-K-M, K at xi=1/3, M at '
+        '0.5), (xi,0,0) (Gamma-M) and (0,0,xi) (Gamma-A), xi in reciprocal '
+        'lattice units. The 96 markers of Fig. 4 (p. 5127), digitised from '
+        'the page scan twice independently, with the marker centres found by'
+        ' a script (the two readings agree within 0.008 THz rms), their mean'
+        ' given. The figure gives no key to its symbols, so no branch is '
+        'assigned, and its error bars are left out.', 'dispersion', series )
+    b = disp['svensson1979_on_hcp']['bands']
+    r = dict( OWN, title = 'The Born-von Karman model of Svensson et al. '
+              '1979 placed on the hcp lattice, for Co_sg194.ncmat' )
+    compare.export_literature(
+        'ncrystal_dataprep_svensson_hcp_co', r, 'Phonon branches of hcp '
+        'cobalt from the Born-von Karman force constants of fcc '
+        'Co0.92Fe0.08 of Svensson et al. 1979 (Can. J. Phys. 57 (1979) 253, '
+        'https://doi.org/10.1139/p79-032, as tabulated by Schober and '
+        'Dederichs in Landolt-Boernstein III/13a, Table 3 Co), with the mass '
+        'of Co, placed on the hcp lattice (a=2.5074, c=4.0699 Aa): bonds '
+        'within a close-packed plane and to the planes next to it as in fcc,'
+        ' those to planes two apart, where fcc and hcp differ, left out. '
+        'Co_sg194.ncmat holds the frequency distribution of the fcc model '
+        'itself, not of this one. Along (xi,xi,0) (Gamma-K-M), (xi,0,0) '
+        '(Gamma-M) and (0,0,xi) (Gamma-A), at steps of 0.0125 in xi. How it '
+        'was done: the section Own calculation of the reference.',
+        'dispersion', [ { 'direction' : g, 'xi' : xi, 'frequency_THz' : br }
+                        for g, dr in dirs.items() for br in b[dr] ],
+        calculated = True, terms = 'Apache-2.0',
+        stated_at = 'https://github.com/tkittel/ncrystal-dataprep' )
     d = phonon_results()['models']
     for ident, m, what in (
             ( 'ncrystal_dataprep_maceomat_co', 'mace-omat-0', 'MACE-OMAT-0' ),
             ( 'ncrystal_dataprep_sevennetomat_co', 'sevennet-omat',
               'SevenNet-MF-ompa (OMat24 head)' ) ):
-        b = d[m]['relaxed']['bands']
+        b = disp['models'][m]['relaxed']['bands']
         r = dict( OWN, title = f'Phonons of hcp cobalt from the '
                   f'machine-learned potential {what}, for Co_sg194.ncmat' )
         compare.export_literature(
@@ -561,13 +697,13 @@ def datalib( n ):
             'polarised training data), in the cell the potential relaxes to '
             f'(a={d[m]["cell_relaxed"][0]:.4f}, '
             f'c={d[m]["cell_relaxed"][1]:.4f} Aa), 4x4x3 supercell, along '
-            '(xi,0,0) (Gamma-M), (xi,xi,0) (Gamma-K) and (0,0,xi) '
-            '(Gamma-A), in steps of 0.0125 to 0.0083 in xi, one series per '
-            'branch, followed through crossings by the band connection of '
-            'phonopy. How it was done: the section Own calculation of the '
-            'reference.', 'dispersion',
-            [ { 'direction' : dr, 'xi' : v['xi'], 'frequency_THz' : br }
-              for dr, v in b.items() for br in v['branches'] ],
+            '(xi,xi,0) (Gamma-K-M), (xi,0,0) (Gamma-M) and (0,0,xi) '
+            '(Gamma-A), at steps of 0.0125 in xi, one series per branch, '
+            'followed through crossings by the band connection of phonopy. '
+            'How it was done: the section Own calculation of the reference.',
+            'dispersion',
+            [ { 'direction' : g, 'xi' : xi, 'frequency_THz' : br }
+              for g, dr in dirs.items() for br in b[dr] ],
             calculated = True, terms = 'Apache-2.0',
             stated_at = 'https://github.com/tkittel/ncrystal-dataprep' )
 
@@ -581,6 +717,7 @@ def main():
     plot_msd()
     thermo()
     thermo_potentials()
+    measured_dispersion()
     plot_dispersion( plt, meas )
     plot_xs_exfor( plt )
     review.summary( files(), [ 'Co' ] )
@@ -599,25 +736,38 @@ def texts():
             ' from 100 to 298 K. But it is too stiff at low energies: elastic '
             'Debye temperature 494 K against 453 K from the measured elastic '
             'constants, Debye temperature of Cv at 5 K 491 K against 445 K '
-            'from calorimetry, entropy at 298 K 27.79 against 28.66 J/(K mol)'
-            '. msd at 293 K 0.00443 Aa^2, 13% below Co_sg194.ncmat.' ),
+            'from calorimetry, entropy 5.3% and 3.0% below NIST-JANAF less '
+            'gamma T at 100 and 298 K (27.79 against 28.66 J/(K mol)), modes '
+            'at Gamma 4.90 and 8.40 THz (measured 4.30 and 7.61). Measured '
+            'dispersion of hcp cobalt (Wakabayashi et al. 1982, nearest '
+            'branch): rms 0.33 THz (6.5%), as the model behind Co_sg194.ncmat '
+            'placed on the hcp lattice (0.34 THz). msd at 293 K 0.00443 Aa^2, '
+            '13% below Co_sg194.ncmat.' ),
         'reason2' : (
             'Phonons of the potential SevenNet-MF-ompa (OMat24 head) in the '
-            'cell it relaxes to (volume 2.3% below the measured one): elastic '
-            'Debye temperature 455 K (453 K from the measured elastic '
-            'constants) and entropy at 298 K 28.80 J/(K mol) (NIST-JANAF less'
-            ' gamma T 28.66), but its transverse sound velocities are 13 to '
-            '17% off, its fcc phonons 3.9% below the model of the measured '
-            'fcc dispersion, and its Cv 2.9% above Cp of NIST-JANAF less '
-            'gamma T at 100 K. msd at 293 K 0.00489 Aa^2, 4% below '
-            'Co_sg194.ncmat.' ),
+            'cell it relaxes to (volume 2.3% below the measured one). Closest '
+            'of all candidates to the measured dispersion of hcp cobalt '
+            '(Wakabayashi et al. 1982, nearest branch, rms 0.27 THz or 5.2%, '
+            'against 0.34 THz for the model behind Co_sg194.ncmat placed on '
+            'the hcp lattice), elastic Debye temperature 455 K (453 K from the'
+            ' measured elastic constants) and entropy at 298 K 28.80 J/(K mol)'
+            ' (NIST-JANAF less gamma T 28.66). But its transverse sound '
+            'velocities are 13 to 17% off those of the elastic constants, in '
+            'opposite directions (which the nearest-branch comparison with '
+            'unassigned points can not see), its fcc phonons are 3.9% below '
+            'the model of the measured fcc dispersion, and at 100 K its Cv and'
+            ' entropy are 2.9% and 3.2% above NIST-JANAF less gamma T, as '
+            'soft as Co_sg194.ncmat there (1.7% and 3.5%). msd at 293 K '
+            '0.00489 Aa^2, 4% below Co_sg194.ncmat.' ),
         'reason3' : (
             'Phonons of MACE-OMAT-0 in the measured cell (volume 2.9% above '
-            'that the potential relaxes to): softer than in its own cell, '
-            'with Cv 5.7% above Cp of NIST-JANAF less gamma T at 100 K, which'
-            ' rules it out, entropy at 298 K 29.35 J/(K mol) (28.66) and '
-            'elastic Debye temperature 466 K (453 K). msd at 293 K 0.00501 '
-            'Aa^2.' ),
+            'that the potential relaxes to): softer than in its own cell. At '
+            '100 K its Cv is 5.7% above Cp of NIST-JANAF less gamma T, and '
+            '2.1% above Cp of NIST-JANAF with the electronic part, which a '
+            'harmonic Cv can not exceed: this rules it out. Entropy at 298 K '
+            '29.35 J/(K mol) (28.66), elastic Debye temperature 466 K (453 K),'
+            ' measured dispersion of hcp cobalt within 0.29 THz (rms, 5.4%). '
+            'msd at 293 K 0.00501 Aa^2.' ),
         'comment_xs' : (
             'Absorption (37.2 barn at 0.0253 eV) and incoherent scattering '
             'make up most of the total: another phonon spectrum (MACE-OMAT-0)'
@@ -636,45 +786,68 @@ def texts():
             'Waschkowski 1997 and another point of Dilg et al. 1973 are shown'
             ' on request.' ),
         'comment_cp' : (
-            'NIST-JANAF from 100 K, with the electronic part gamma T '
-            'subtracted in the plot (gamma = 4.73 mJ/(K^2 mol), Kittel). '
-            'Co_sg194.ncmat is 1.7% above it at 100 K, and 0.9%, 1.9% and '
-            '1.3% below at 200, 250 and 298 K. MACE-OMAT-0 in its relaxed '
-            'cell is 1.6 to 2.4% below at these temperatures, SevenNet-MF-'
-            'ompa (OMat24 head) 2.9% above at 100 K, and MACE-OMAT-0 in the '
-            'measured cell 5.7% above. No measurement below 100 K was at '
-            'hand: the Debye temperatures of Cv at 5 K are 433 K '
+            'NIST-JANAF, an evaluation of calorimetry without stated '
+            'uncertainties, from 100 K, with the electronic part gamma T '
+            'subtracted in the plot (gamma = 4.73 mJ/(K^2 mol), Kittel, 3.4% '
+            'of Cp at 100 K). The gamma of low temperatures includes an '
+            'electron-phonon enhancement which fades as the temperature rises,'
+            ' so at 100 K gamma T may overstate the electronic part. A '
+            'harmonic Cv above Cp with the electronic part rules a curve out '
+            '(MACE-OMAT-0 in the measured cell, 2.1% above at 100 K). Between '
+            'Cp and Cp less gamma T the excess is an error of at least its '
+            'size: Co_sg194.ncmat is 1.7% above Cp less gamma T at 100 K (a '
+            'few per cent soft at low energies), and 0.9%, 1.9% and 1.3% '
+            'below at 200, 250 and 298 K. SevenNet-MF-ompa (OMat24 head) is '
+            '2.9% above at 100 K, MACE-OMAT-0 in its relaxed cell 1.6 to 2.4% '
+            'below at all four temperatures. No measurement below 100 K was '
+            'at hand: the Debye temperatures of Cv at 5 K are 433 K '
             '(Co_sg194.ncmat), 491, 453 and 463 K, against 445 K from '
             'calorimetry at low temperatures (compiled by Kittel). Towards '
             'room temperature Cp exceeds the harmonic Cv by thermal expansion'
             ' and anharmonicity, so the plot ends at 300 K.' ),
         'comment_s' : (
-            'NIST-JANAF less the electronic part gamma T: 28.66 J/(K mol) at '
-            '298 K. Co_sg194.ncmat gives 28.68, MACE-OMAT-0 in its relaxed '
-            'cell 27.79 (too stiff), SevenNet-MF-ompa (OMat24 head) 28.80, '
-            'and MACE-OMAT-0 in the measured cell 29.35. As Cp exceeds the '
-            'harmonic Cv, a harmonic entropy slightly below the measured one '
-            'is expected.' ),
+            'NIST-JANAF less the electronic part gamma T: 7.21, 19.64, 24.56 '
+            'and 28.66 J/(K mol) at 100, 200, 250 and 298 K (NIST-JANAF '
+            'itself 30.07 at 298 K). Co_sg194.ncmat is 3.5%, 0.9%, 0.5% and '
+            '0.1% above (28.68 at 298 K): as Cp exceeds the harmonic Cv, a '
+            'harmonic entropy above the measured one means a curve a few per '
+            'cent too soft at low energies, though the electronic entropy '
+            '(6.6% of the reference at 100 K) is uncertain too. MACE-OMAT-0 '
+            'in its relaxed cell is 5.3% and 3.0% below at 100 and 298 K (too '
+            'stiff), SevenNet-MF-ompa (OMat24 head) 3.2% and 0.5% above, and '
+            'MACE-OMAT-0 in the measured cell 7.3% and 2.4% above.' ),
         'comment_disp' : (
-            'Sound velocities of hcp cobalt at 25 C from the elastic '
-            'constants of McSkimin 1955: along [100] (Gamma-M) 2836 m/s (TA '
-            'polarised in the basal plane), 2923 m/s (TA polarised along c) '
-            'and 5895 m/s (LA), along [001] (Gamma-A) 2923 m/s (TA) and '
-            '6366 m/s (LA), an elastic Debye temperature of 453 K. Branches '
-            'of MACE-OMAT-0 in its relaxed cell (shown) and of SevenNet-MF-'
-            'ompa, OMat24 head (on request), whose data files are on this '
-            'page. MACE-OMAT-0 fits the lower TA along [100] and the TA along'
-            ' [001] within 1%, but its upper TA along [100] is 19% high and '
-            'its LA 2 and 10% high (elastic Debye temperature 494 K). '
-            'SevenNet-MF-ompa has TA velocities 13 to 17% off (455 K). The '
+            'Phonon frequencies of hcp cobalt measured by inelastic neutron '
+            'scattering (Wakabayashi et al. 1982, 96 markers digitised from '
+            'their Fig. 4, no branches assigned as the figure gives no key to '
+            'its symbols), and sound velocities from the elastic constants of'
+            ' McSkimin 1955 (elastic Debye temperature 453 K). Lines: the '
             'Born-von Karman model of fcc Co0.92Fe0.08 behind Co_sg194.ncmat '
-            'has no hcp branches: its elastic Debye temperature is 434 K. No '
-            'tabulated measured dispersion of hcp cobalt was at hand.' ),
+            'placed on the hcp lattice, and the potentials MACE-OMAT-0 '
+            '(relaxed cell) and SevenNet-MF-ompa, OMat24 head (on request), '
+            'whose data files are on this page. rms of the nearest branch to '
+            'each point: model 0.34 THz (6.9%), MACE-OMAT-0 0.33 THz (6.5%), '
+            'SevenNet-MF-ompa 0.27 THz (5.2%). The model misses the hcp modes '
+            'at Gamma (3.87 and 8.42 THz, measured 4.30 and 7.61) and A (2.74 '
+            'and 5.95 THz, measured 2.99 and 6.67), where MACE-OMAT-0 gives '
+            '4.90, 8.40, 3.38, 6.88 and SevenNet-MF-ompa 4.46, 8.15, 3.26, '
+            '6.42 THz. Below 4 THz the model is 6.5% low on average, '
+            'MACE-OMAT-0 3.7% high. MACE-OMAT-0 fits the lower TA along [100] '
+            'and the TA along [001] within 1%, but its upper TA along [100] is'
+            ' 19% high (elastic Debye temperature 494 K). SevenNet-MF-ompa has'
+            ' TA velocities 13 to 17% off, too low and too high (455 K). The '
+            'fcc model itself gives 434 K.' ),
         'line_reason' : (
-            'Branches at steps of 0.0125 (Gamma-M and Gamma-A) and 0.0083 '
-            '(Gamma-K) in xi, followed through crossings by the band '
-            'connection of phonopy: the largest second difference along a '
-            'branch is 0.035 THz, and the curves were checked by eye.' ) }
+            'Branches at steps of 0.0125 in xi, followed through crossings by '
+            'the band connection of phonopy: the largest second difference '
+            'along a branch is 0.09 THz, near M along Gamma-K-M where the '
+            'branches bend, and the curves were checked by eye.' ),
+        'line_reason_bvk' : (
+            'Branches at steps of 0.0125 in xi, followed through crossings by '
+            'the overlap of the eigenvectors at successive xi: the largest '
+            'second difference along a branch is 0.08 THz, near Gamma along '
+            'Gamma-K-M where the branches bend, and the curves were checked '
+            'by eye.' ) }
 
 if __name__ == '__main__':
     main()

@@ -78,19 +78,37 @@ COMPATIBLE
 
 The VDOS is that of the Born-von Karman model fitted by [1] to the phonon
 dispersion of fcc Co0.92Fe0.08 measured by neutron scattering at 297K
-(force constants as tabulated in [2]), with the mass of Co. No such model
-of hcp cobalt was at hand. Fcc and hcp cobalt have the same nearest
-neighbours, and the curve fits the measured heat capacity: with the
-electronic part removed (4.73mJ/(K^2 mol) times T), Cp of NIST-JANAF is
-1.7% below Cv of the curve at 100K and 0.9 to 1.9% above it from 200 to
-298K, and the entropy at 298K is 28.68J/(K mol) (NIST-JANAF 28.66). The
-sound velocities of the curve give an elastic Debye temperature of 434K,
-4% below the 453K of the elastic constants of hcp cobalt [3]: the low
-energy part is somewhat soft, as expected of fcc phonons used for hcp.
+(force constants as tabulated in [2]), with the mass of Co. The dispersion
+of hcp cobalt measured by [3] is only drawn in a figure, with no Born-von
+Karman constants. Fcc and hcp cobalt have the same nearest neighbours:
+placed on the hcp lattice, the force constants of [1] are within 0.34THz
+(rms, 6.9%) of the nearest branch to the 96 frequencies of [3]
+(digitised), but miss the hcp modes at Gamma (3.87 and 8.42THz, measured
+4.30 and 7.61THz).
+
+Against NIST-JANAF (an evaluation of calorimetry, without stated
+uncertainties) less the electronic part (4.73mJ/(K^2 mol) times T), Cv of
+the curve is 1.7% higher at 100K and 0.9 to 1.9% lower from 200 to 298K,
+and its entropy is 3.5%, 0.9%, 0.5% and 0.1% higher at 100, 200, 250 and
+298K (28.68J/(K mol) at 298K, NIST-JANAF less gamma T 28.66, NIST-JANAF
+30.07). The sound velocities of the curve give an elastic Debye
+temperature of 434K, 4% below the 453K of the elastic constants of hcp
+cobalt [4]. So the curve is probably a few per cent too
+soft at low energies, as expected of fcc phonons used for hcp. The
+electronic part at 100K is uncertain too (3.4% of Cp there). Scaled to the
+elastic or to the calorimetric Debye temperature (453 and 445K), the curve
+would give an 8 or 5% lower mean squared displacement and 1.6 or 1.0%
+stronger Bragg peaks at d=1Aa, but an entropy at 298K 3 or 2% below
+NIST-JANAF less gamma T.
+
 The mean squared displacement at 293K is 0.00507Aa^2 (B=0.400Aa^2). No
-measured value was found. Phonons of machine-learned potentials (MACE-
-OMAT-0 and SevenNet-MF-ompa) give 0.0044 to 0.0050Aa^2, but fit the heat
-capacity or the elastic constants less well.
+measured value was found. Phonons of the machine-learned potentials
+MACE-OMAT-0 and SevenNet-MF-ompa (OMat24 head) give 0.0044 to 0.0050Aa^2.
+In the cells they relax to, MACE-OMAT-0 is too stiff at low energies
+(elastic Debye temperature 494K, entropy at 298K 3% low), and
+SevenNet-MF-ompa, the closest to the dispersion of [3] (0.27THz), has
+transverse sound velocities 13 to 17% off those of [4]. In the measured
+cell both give Cv above Cp of NIST-JANAF at 100K.
 
 The site (-6m2) allows different displacements in the basal plane and along
 c. No measured values were found. Phonons of machine-learned potentials
@@ -104,7 +122,10 @@ References:
  [2]: Schober, H. R. and Dederichs, P. H., Landolt-Boernstein III/13a,
       Phonon states of elements: Co, pp. 37-39 (1981),
       https://doi.org/10.1007/10201666_12
- [3]: McSkimin, H. J., "Measurement of the elastic constants of single
+ [3]: Wakabayashi, N., Scherm, R. H. and Smith, H. G., "Lattice dynamics
+      of Ti, Co, Tc, and other hcp transition metals", Phys. Rev. B 25,
+      5122-5132 (1982), https://doi.org/10.1103/PhysRevB.25.5122
+ [4]: McSkimin, H. J., "Measurement of the elastic constants of single
       crystal cobalt", J. Appl. Phys. 26, 406-409 (1955),
       https://doi.org/10.1063/1.1722007
 """

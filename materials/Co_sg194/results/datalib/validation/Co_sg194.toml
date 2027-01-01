@@ -1,30 +1,31 @@
 summary = """
-Cobalt in its hcp form (alpha-Co), stable up to about 700K, with the cell of Taylor and Floyd 1950 (COD 9010967, a=2.5074Aa, c=4.0699Aa). Other COD entries and Materials Project mp-54 give the same structure.
+Cobalt in its hcp form (alpha-Co), stable up to about 700K, with the cell of Taylor and Floyd 1950 (COD 9010967, a=2.5074Aa, c=4.0699Aa).
 
-No tabulated measured phonons of hcp cobalt were at hand, so the VDOS is that of force constants fitted to the dispersion measured at 297K in fcc Co0.92Fe0.08 (Svensson et al. 1979). It fits the heat capacity of NIST-JANAF within 2% from 100 to 298K and the entropy at 298K, but its elastic Debye temperature is 4% below that of the measured elastic constants. Phonons of eight machine-learned potentials fit no better. No measured displacements were found, and the site is taken as isotropic. Magnetic scattering is not included: it adds up to 130% to some Bragg peaks, but under 1% to the total cross section, which absorption dominates.
+The VDOS is that of force constants fitted to the dispersion of fcc Co0.92Fe0.08 at 297K (Svensson et al. 1979). Placed on the hcp lattice they are within 6.9% (rms) of the hcp dispersion of Wakabayashi et al. 1982, which is only drawn. Against NIST-JANAF less gamma T, Cv is 1.7% and the entropy 3.5% high at 100K: the curve is a few per cent soft at low energies (elastic Debye temperature 434K, 453K measured). Of eight machine-learned potentials, MACE-OMAT-0 is too stiff (entropy 3% low at 298K), SevenNet-MF-ompa fits the dispersion best (5.2%) but has transverse sound velocities 13 to 17% off and Cv 2.9% high at 100K, and in the measured cell all give Cv above Cp. No measured displacements were found, the site is taken as isotropic. Magnetic scattering is missing: up to 130% of some Bragg peaks, under 1% of the total.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of Co_sg194.ncmat against measured total cross sections,
-# evaluated heat capacities and entropies, and sound velocities from
-# measured elastic constants. No measured displacements, phonon spectra or
-# tabulated phonon dispersion of hcp cobalt were at hand.
+# evaluated heat capacities and entropies, the phonon dispersion measured
+# by Wakabayashi et al. 1982 (digitised from a figure) and sound velocities
+# from measured elastic constants. No measured displacements or phonon
+# spectra of hcp cobalt were at hand.
 
 [[datafile]]
 file = "Co_sg194_mace-omat-0.ncmat"
 label = "MACE-OMAT-0, relaxed cell"
-reason = "Phonons of the machine-learned potential MACE-OMAT-0 in the cell it relaxes to (volume 2.8% below the measured one). Its fcc phonons are 0.9% below the Born-von Karman model of the measured dispersion of fcc Co0.92Fe0.08, the best of eight potentials, and its Cv stays 1.6 to 2.4% below Cp of NIST-JANAF less gamma T from 100 to 298 K. But it is too stiff at low energies: elastic Debye temperature 494 K against 453 K from the measured elastic constants, Debye temperature of Cv at 5 K 491 K against 445 K from calorimetry, entropy at 298 K 27.79 against 28.66 J/(K mol). msd at 293 K 0.00443 Aa^2, 13% below Co_sg194.ncmat."
+reason = "Phonons of the machine-learned potential MACE-OMAT-0 in the cell it relaxes to (volume 2.8% below the measured one). Its fcc phonons are 0.9% below the Born-von Karman model of the measured dispersion of fcc Co0.92Fe0.08, the best of eight potentials, and its Cv stays 1.6 to 2.4% below Cp of NIST-JANAF less gamma T from 100 to 298 K. But it is too stiff at low energies: elastic Debye temperature 494 K against 453 K from the measured elastic constants, Debye temperature of Cv at 5 K 491 K against 445 K from calorimetry, entropy 5.3% and 3.0% below NIST-JANAF less gamma T at 100 and 298 K (27.79 against 28.66 J/(K mol)), modes at Gamma 4.90 and 8.40 THz (measured 4.30 and 7.61). Measured dispersion of hcp cobalt (Wakabayashi et al. 1982, nearest branch): rms 0.33 THz (6.5%), as the model behind Co_sg194.ncmat placed on the hcp lattice (0.34 THz). msd at 293 K 0.00443 Aa^2, 13% below Co_sg194.ncmat."
 
 [[datafile]]
 file = "Co_sg194_sevennet-omat.ncmat"
 label = "SevenNet-MF-ompa (OMat24 head), relaxed cell"
-reason = "Phonons of the potential SevenNet-MF-ompa (OMat24 head) in the cell it relaxes to (volume 2.3% below the measured one): elastic Debye temperature 455 K (453 K from the measured elastic constants) and entropy at 298 K 28.80 J/(K mol) (NIST-JANAF less gamma T 28.66), but its transverse sound velocities are 13 to 17% off, its fcc phonons 3.9% below the model of the measured fcc dispersion, and its Cv 2.9% above Cp of NIST-JANAF less gamma T at 100 K. msd at 293 K 0.00489 Aa^2, 4% below Co_sg194.ncmat."
+reason = "Phonons of the potential SevenNet-MF-ompa (OMat24 head) in the cell it relaxes to (volume 2.3% below the measured one). Closest of all candidates to the measured dispersion of hcp cobalt (Wakabayashi et al. 1982, nearest branch, rms 0.27 THz or 5.2%, against 0.34 THz for the model behind Co_sg194.ncmat placed on the hcp lattice), elastic Debye temperature 455 K (453 K from the measured elastic constants) and entropy at 298 K 28.80 J/(K mol) (NIST-JANAF less gamma T 28.66). But its transverse sound velocities are 13 to 17% off those of the elastic constants, in opposite directions (which the nearest-branch comparison with unassigned points can not see), its fcc phonons are 3.9% below the model of the measured fcc dispersion, and at 100 K its Cv and entropy are 2.9% and 3.2% above NIST-JANAF less gamma T, as soft as Co_sg194.ncmat there (1.7% and 3.5%). msd at 293 K 0.00489 Aa^2, 4% below Co_sg194.ncmat."
 extra = true
 
 [[datafile]]
 file = "Co_sg194_mace-omat-0_measuredcell.ncmat"
 label = "MACE-OMAT-0, measured cell"
-reason = "Phonons of MACE-OMAT-0 in the measured cell (volume 2.9% above that the potential relaxes to): softer than in its own cell, with Cv 5.7% above Cp of NIST-JANAF less gamma T at 100 K, which rules it out, entropy at 298 K 29.35 J/(K mol) (28.66) and elastic Debye temperature 466 K (453 K). msd at 293 K 0.00501 Aa^2."
+reason = "Phonons of MACE-OMAT-0 in the measured cell (volume 2.9% above that the potential relaxes to): softer than in its own cell. At 100 K its Cv is 5.7% above Cp of NIST-JANAF less gamma T, and 2.1% above Cp of NIST-JANAF with the electronic part, which a harmonic Cv can not exceed: this rules it out. Entropy at 298 K 29.35 J/(K mol) (28.66), elastic Debye temperature 466 K (453 K), measured dispersion of hcp cobalt within 0.29 THz (rms, 5.4%). msd at 293 K 0.00501 Aa^2."
 extra = true
 
 [[plot]]
@@ -63,7 +64,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF from 100 K, with the electronic part gamma T subtracted in the plot (gamma = 4.73 mJ/(K^2 mol), Kittel). Co_sg194.ncmat is 1.7% above it at 100 K, and 0.9%, 1.9% and 1.3% below at 200, 250 and 298 K. MACE-OMAT-0 in its relaxed cell is 1.6 to 2.4% below at these temperatures, SevenNet-MF-ompa (OMat24 head) 2.9% above at 100 K, and MACE-OMAT-0 in the measured cell 5.7% above. No measurement below 100 K was at hand: the Debye temperatures of Cv at 5 K are 433 K (Co_sg194.ncmat), 491, 453 and 463 K, against 445 K from calorimetry at low temperatures (compiled by Kittel). Towards room temperature Cp exceeds the harmonic Cv by thermal expansion and anharmonicity, so the plot ends at 300 K."
+comment = "NIST-JANAF, an evaluation of calorimetry without stated uncertainties, from 100 K, with the electronic part gamma T subtracted in the plot (gamma = 4.73 mJ/(K^2 mol), Kittel, 3.4% of Cp at 100 K). The gamma of low temperatures includes an electron-phonon enhancement which fades as the temperature rises, so at 100 K gamma T may overstate the electronic part. A harmonic Cv above Cp with the electronic part rules a curve out (MACE-OMAT-0 in the measured cell, 2.1% above at 100 K). Between Cp and Cp less gamma T the excess is an error of at least its size: Co_sg194.ncmat is 1.7% above Cp less gamma T at 100 K (a few per cent soft at low energies), and 0.9%, 1.9% and 1.3% below at 200, 250 and 298 K. SevenNet-MF-ompa (OMat24 head) is 2.9% above at 100 K, MACE-OMAT-0 in its relaxed cell 1.6 to 2.4% below at all four temperatures. No measurement below 100 K was at hand: the Debye temperatures of Cv at 5 K are 433 K (Co_sg194.ncmat), 491, 453 and 463 K, against 445 K from calorimetry at low temperatures (compiled by Kittel). Towards room temperature Cp exceeds the harmonic Cv by thermal expansion and anharmonicity, so the plot ends at 300 K."
 xmin = 50
 xmax = 300
 
@@ -76,7 +77,7 @@ gamma_reason = "The electronic heat capacity coefficient of cobalt, 4.73 mJ/(K^2
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF less the electronic part gamma T: 28.66 J/(K mol) at 298 K. Co_sg194.ncmat gives 28.68, MACE-OMAT-0 in its relaxed cell 27.79 (too stiff), SevenNet-MF-ompa (OMat24 head) 28.80, and MACE-OMAT-0 in the measured cell 29.35. As Cp exceeds the harmonic Cv, a harmonic entropy slightly below the measured one is expected."
+comment = "NIST-JANAF less the electronic part gamma T: 7.21, 19.64, 24.56 and 28.66 J/(K mol) at 100, 200, 250 and 298 K (NIST-JANAF itself 30.07 at 298 K). Co_sg194.ncmat is 3.5%, 0.9%, 0.5% and 0.1% above (28.68 at 298 K): as Cp exceeds the harmonic Cv, a harmonic entropy above the measured one means a curve a few per cent too soft at low energies, though the electronic entropy (6.6% of the reference at 100 K) is uncertain too. MACE-OMAT-0 in its relaxed cell is 5.3% and 3.0% below at 100 and 298 K (too stiff), SevenNet-MF-ompa (OMat24 head) 3.2% and 0.5% above, and MACE-OMAT-0 in the measured cell 7.3% and 2.4% above."
 xmin = 50
 xmax = 300
 
@@ -87,24 +88,32 @@ gamma_reason = "The electronic heat capacity coefficient of cobalt, 4.73 mJ/(K^2
 
 [[plot]]
 kind = "dispersion"
-title = "sound velocities"
-directions = ["Gamma-M", "Gamma-K", "Gamma-A"]
+title = "phonon dispersion"
+directions = ["Gamma-K-M", "Gamma-M", "Gamma-A"]
 direction_vectors = { "Gamma-M" = [1, 0, 0], "Gamma-A" = [0, 0, 1] }
-comment = "Sound velocities of hcp cobalt at 25 C from the elastic constants of McSkimin 1955: along [100] (Gamma-M) 2836 m/s (TA polarised in the basal plane), 2923 m/s (TA polarised along c) and 5895 m/s (LA), along [001] (Gamma-A) 2923 m/s (TA) and 6366 m/s (LA), an elastic Debye temperature of 453 K. Branches of MACE-OMAT-0 in its relaxed cell (shown) and of SevenNet-MF-ompa, OMat24 head (on request), whose data files are on this page. MACE-OMAT-0 fits the lower TA along [100] and the TA along [001] within 1%, but its upper TA along [100] is 19% high and its LA 2 and 10% high (elastic Debye temperature 494 K). SevenNet-MF-ompa has TA velocities 13 to 17% off (455 K). The Born-von Karman model of fcc Co0.92Fe0.08 behind Co_sg194.ncmat has no hcp branches: its elastic Debye temperature is 434 K. No tabulated measured dispersion of hcp cobalt was at hand."
+comment = "Phonon frequencies of hcp cobalt measured by inelastic neutron scattering (Wakabayashi et al. 1982, 96 markers digitised from their Fig. 4, no branches assigned as the figure gives no key to its symbols), and sound velocities from the elastic constants of McSkimin 1955 (elastic Debye temperature 453 K). Lines: the Born-von Karman model of fcc Co0.92Fe0.08 behind Co_sg194.ncmat placed on the hcp lattice, and the potentials MACE-OMAT-0 (relaxed cell) and SevenNet-MF-ompa, OMat24 head (on request), whose data files are on this page. rms of the nearest branch to each point: model 0.34 THz (6.9%), MACE-OMAT-0 0.33 THz (6.5%), SevenNet-MF-ompa 0.27 THz (5.2%). The model misses the hcp modes at Gamma (3.87 and 8.42 THz, measured 4.30 and 7.61) and A (2.74 and 5.95 THz, measured 2.99 and 6.67), where MACE-OMAT-0 gives 4.90, 8.40, 3.38, 6.88 and SevenNet-MF-ompa 4.46, 8.15, 3.26, 6.42 THz. Below 4 THz the model is 6.5% low on average, MACE-OMAT-0 3.7% high. MACE-OMAT-0 fits the lower TA along [100] and the TA along [001] within 1%, but its upper TA along [100] is 19% high (elastic Debye temperature 494 K). SevenNet-MF-ompa has TA velocities 13 to 17% off, too low and too high (455 K). The fcc model itself gives 434 K."
+
+[[plot.data]]
+literature = "wakabayashi1982_co"
 
 [[plot.data]]
 literature = "mcskimin1955_co"
 
 [[plot.data]]
+literature = "ncrystal_dataprep_svensson_hcp_co"
+line = true
+line_reason = "Branches at steps of 0.0125 in xi, followed through crossings by the overlap of the eigenvectors at successive xi: the largest second difference along a branch is 0.08 THz, near Gamma along Gamma-K-M where the branches bend, and the curves were checked by eye."
+
+[[plot.data]]
 literature = "ncrystal_dataprep_maceomat_co"
 line = true
-line_reason = "Branches at steps of 0.0125 (Gamma-M and Gamma-A) and 0.0083 (Gamma-K) in xi, followed through crossings by the band connection of phonopy: the largest second difference along a branch is 0.035 THz, and the curves were checked by eye."
+line_reason = "Branches at steps of 0.0125 in xi, followed through crossings by the band connection of phonopy: the largest second difference along a branch is 0.09 THz, near M along Gamma-K-M where the branches bend, and the curves were checked by eye."
 vdos_of_datafile = "Co_sg194_mace-omat-0.ncmat"
 
 [[plot.data]]
 literature = "ncrystal_dataprep_sevennetomat_co"
 line = true
-line_reason = "Branches at steps of 0.0125 (Gamma-M and Gamma-A) and 0.0083 (Gamma-K) in xi, followed through crossings by the band connection of phonopy: the largest second difference along a branch is 0.035 THz, and the curves were checked by eye."
+line_reason = "Branches at steps of 0.0125 in xi, followed through crossings by the band connection of phonopy: the largest second difference along a branch is 0.09 THz, near M along Gamma-K-M where the branches bend, and the curves were checked by eye."
 vdos_of_datafile = "Co_sg194_sevennet-omat.ncmat"
 extra = true
 
