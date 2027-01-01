@@ -247,6 +247,12 @@ def janaf_entropy( t ):
     T, _, S = compare.janaf( 'O-043' )
     return S[ np.argmin( np.abs( T - t ) ) ] / 3
 
+def softening( c, t ):
+    # Relative change of the phonon energies of the curves c implied by the
+    # NIST-JANAF entropy at t (as compare.softening).
+    s = janaf_entropy( t )
+    return brentq( lambda f: entropy( c, t / ( 1 + f ) ) - s, -0.7, 2.0 )
+
 def taper( s ):
     # Upper end (eV, 0.1meV) of the taper matching the NIST-JANAF entropy
     # at 298.15K.
@@ -404,8 +410,7 @@ def main():
     e2 = taper( s )
     c, c0 = proposed( s, e2 ), curves()
     m, m0 = ( msd( with_curves( composer( '' ), x ) ) for x in ( c, c0 ) )
-    sdev, sdev0 = ( max( abs( entropy( x, t ) - janaf_entropy( t ) )
-                         / ( 3 * compare.R )
+    sdev, sdev0 = ( max( abs( softening( x, t ) )
                          for t in ( 100, 200, 298.15, 500, 1000 ) )
                     for x in ( c, c0 ) )
     comp = with_curves( composer( text( dyn_new.format(

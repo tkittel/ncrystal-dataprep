@@ -1,7 +1,7 @@
 summary = """
 Sodium fluoride (villiaumite, rock salt structure), stable up to the melting point at 1269K. The lattice parameter is a=4.634Aa at 29.6C (Deshpande 1961). Both sites are cubic: displacements are isotropic. The VDOS curves were calculated with phonopy from phonondb mp-682 (PBEsol, with the LO-TO splitting).
 
-At 293K their mean squared displacements are within 2% of the X-ray values of Howard and Jones (1977), Sharma (1974, corrected 1975) and Butt et al. (1993), and the entropy of NIST-JANAF implies phonon energies 0.9 to 1.8% above theirs. Their acoustic modes are too soft: from 2 to 20K Cv is 14% above the Cp of Birch et al. (1979). The shell model of Buyers (1967), fitted to the phonons he measured, fits that Cp within 1.2% and the entropy within 0.7%, but its displacements are 4 to 6% below. Curves calculated with OCLIMAX from phonondb input files of 2018 lack the LO branch, are 45% above that Cp and their displacements 5 to 11% above. No measured total cross sections were found.
+At 293K their mean squared displacements are within 2% of the X-ray values of Howard and Jones (1977), Sharma (1974, corrected 1975) and Butt et al. (1993), and the entropy of NIST-JANAF implies phonon energies 1.0 to 3.2% above theirs. Their acoustic modes are too soft: from 2 to 20K Cv is 14% above the Cp of Birch et al. (1979). The shell model of Buyers (1967), fitted to the phonons he measured, fits that Cp within 1.2% and the entropy within 1.1%, but its displacements are 4 to 6% below. Curves calculated with OCLIMAX from phonondb input files of 2018 lack the LO branch, are 45% above that Cp and their displacements 5 to 11% above. No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -11,7 +11,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "NaF_sg225_SodiumFlouride_buyers.ncmat"
 label = "shell model VI, Buyers 1967"
-reason = "VDOS of the shell model VI of Buyers 1967 (Table III of the publication), fitted to his phonon dispersion of NaF measured by inelastic neutron scattering at room temperature. It gives the frequencies measured along the symmetry directions within 2.4% (NaF_sg225_SodiumFlouride.ncmat: 4.5%, for TA at X), with the top of the LO branch at 12.44 THz (NaF_sg225_SodiumFlouride.ncmat: 12.10 THz, measured 12.65 THz), and the entropy of NIST-JANAF implies phonon energies which differ from its own by +0.5% and -0.7% at 100 and 298.15 K (NaF_sg225_SodiumFlouride.ncmat: +1.4% and +0.9%). Against the heat capacity measured by Birch et al. 1979 its Cv is on average -0.4%, -1.2% and -1.0% off from 2 to 5, 5 to 10 and 10 to 20 K (NaF_sg225_SodiumFlouride.ncmat: +13.8%, +13.9% and +14.1%), and its Debye temperature at 0 K is 489 K (NaF_sg225_SodiumFlouride.ncmat: 468 K, measured 488(2) K). But its mean squared displacements at 293 K are -4.8% (Na) and -5.1% (F) from the X-ray value of Howard and Jones 1977, outside its 95% limits (NaF_sg225_SodiumFlouride.ncmat: +0.4% and -0.2%)."
+reason = "VDOS of the shell model VI of Buyers 1967 (Table III of the publication), fitted to his phonon dispersion of NaF measured by inelastic neutron scattering at room temperature. It gives the frequencies measured along the symmetry directions within 2.4% (NaF_sg225_SodiumFlouride.ncmat: 4.5%, for TA at X), with the top of the LO branch at 12.44 THz (NaF_sg225_SodiumFlouride.ncmat: 12.10 THz, measured 12.65 THz), and the entropy of NIST-JANAF implies phonon energies which differ from its own by +1.1% and -0.8% at 100 and 298.15 K (NaF_sg225_SodiumFlouride.ncmat: +3.2% and +1.0%). Against the heat capacity measured by Birch et al. 1979 its Cv is on average -0.4%, -1.2% and -1.0% off from 2 to 5, 5 to 10 and 10 to 20 K (NaF_sg225_SodiumFlouride.ncmat: +13.8%, +13.9% and +14.1%), and its Debye temperature at 0 K is 489 K (NaF_sg225_SodiumFlouride.ncmat: 468 K, measured 488(2) K). But its mean squared displacements at 293 K are -4.8% (Na) and -5.1% (F) from the X-ray value of Howard and Jones 1977, outside its 95% limits (NaF_sg225_SodiumFlouride.ncmat: +0.4% and -0.2%)."
 extra = true
 
 [[plot]]
@@ -49,7 +49,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table F-033 (melting point 1269 K). The entropy implies phonon energies which differ from those of NaF_sg225_SodiumFlouride.ncmat by +1.4%, +0.9% and -9.5% at 100, 298.15 and 1000 K, from those of the shell model of Buyers 1967 by +0.5%, -0.7% and -11.2% and from those of the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic) by +2.4%, +2.2% and -8.1%, positive where the measured entropy is lower. Above room temperature the phonons soften (thermal expansion, anharmonicity), which harmonic curves lack."
+comment = "NIST-JANAF table F-033 (melting point 1269 K). The entropy implies phonon energies which differ from those of NaF_sg225_SodiumFlouride.ncmat by +3.2%, +1.0% and -9.1% at 100, 298.15 and 1000 K, from those of the shell model of Buyers 1967 by +1.1%, -0.8% and -10.7% and from those of the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic) by +5.3%, +2.5% and -7.8%, positive where the measured entropy is lower. Above room temperature the phonons soften (thermal expansion, anharmonicity), which harmonic curves lack."
 xmin = 5
 xmax = 1200
 

@@ -587,17 +587,17 @@ def signed( xs ):
 
 def thermo_numbers():
     # Per data file: Cv/Cv(Berg and Morrison)-1 at the temperatures of their
-    # Table 2 and Cv/Cp-1 and the change of the phonon energies implied by
-    # the entropy of NIST-JANAF (dlnE, positive where the measured entropy is
-    # lower) at its temperatures from 100 to 900K.
+    # Table 2 and Cv/Cp-1 and the relative change of the phonon energies
+    # implied by the entropy of NIST-JANAF (compare.softening_file, positive
+    # where the measured entropy is lower) at its temperatures from 100 to
+    # 900K.
     Tb, cp, d = berg()
     T, cpj, S = compare.janaf( janaf_table, tmin = 100, tmax = 900 )
     out = {}
     for lbl, f in files():
         out[lbl] = { 'berg' : cv_mol( f, Tb ) / ( cp - d ) - 1,
                      'cp' : compare.cv_file( f, T ) / ( cpj / 2 ) - 1,
-                     's' : ( compare.entropy_file( f, T ) - S / 2 )
-                     / ( 3 * compare.R ) }
+                     's' : compare.softening_file( f, T, S / 2 ) }
     return list( Tb ), list( T ), out
 
 def ref( authors, title, publication, year, doi ):

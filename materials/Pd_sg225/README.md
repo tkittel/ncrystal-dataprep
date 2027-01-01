@@ -157,7 +157,7 @@ the curve and 276.8K of MP1.
 
 Against higher temperatures: the entropy of the spectra measured at 673 and
 853K (Table 9) is 2.0 and 2.5% above that of the curve, phonon energies
-4.6 and 6.2% lower (Table 8: 3.2 and 5.1% lower than at 296K). The curve
+4.6 and 6.0% lower (Table 8: 3.2 and 5.1% lower than at 296K). The curve
 is harmonic.
 
 ### Heat capacity
@@ -201,8 +201,8 @@ Debye temperatures (K) from Cv:
   harmonic Cv below Cp is allowed, so this is no clear fault.
 - From 20 to 60K it is within 2.3%.
 - From 60 to 298K it is 1.5 to 3.4% above Cp - gamma T, and the entropy
-  1.7 to 1.9% above from 100 to 298K (phonon energies 0.8% above those of
-  the curve at 100K, 2.6% at 298K). The electronic heat capacity of Pd is
+  1.7 to 1.9% above from 100 to 298K (phonon energies 1.2% above those of
+  the curve at 100K, 2.7% at 298K). The electronic heat capacity of Pd is
   enhanced by spin fluctuations and phonons at low temperatures, and this
   enhancement need not hold higher up, and Cp - Cv (Table 10 of Miiller and
   Brockhouse) adds to Cp. With Cp - Cv removed the excess grows to 2.8 to
@@ -251,7 +251,7 @@ Arblaster 2018 evaluates.
   decision depends on it.
 - The curve is the spectrum at 120K (MP1), its phonons 1.3% stiffer than
   at 296K: MP1 or MP2 instead, question in `open.json`. Above room
-  temperature the measured spectra soften further (4.6% at 673K, 6.2% at
+  temperature the measured spectra soften further (4.6% at 673K, 6.0% at
   853K by the entropy), which the harmonic file does not follow.
 - Resonance near 2.9eV and the interference below it missing (NCrystal
   feature).

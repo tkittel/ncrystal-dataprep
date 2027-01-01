@@ -242,9 +242,10 @@ def numbers():
     # Per data file of thermo_files(): Cv/Cp-1 and S/S-1 against the
     # smoothed values of Gurevich et al. at the temperatures of gur_at, with
     # their relative uncertainties, the mean Cv/Cp-1 over the measured
-    # points in the ranges of gur_ranges, and the change of the phonon
-    # energies implied by the entropy of Robie and Hemingway (dlnE, positive
-    # where the measured entropy is lower) at their temperatures.
+    # points in the ranges of gur_ranges, and the relative change of the
+    # phonon energies implied by the entropy of Robie and Hemingway
+    # (compare.softening_file, positive where the measured entropy is lower)
+    # at their temperatures.
     Tg, cpg, ug = gurevich( 2 )
     _, Sg, usg = gurevich( 3 )
     at = [ int( np.argmin( abs( Tg - t ) ) ) for t in gur_at ]
@@ -257,8 +258,7 @@ def numbers():
             'cv' : compare.cv_file( f, Tg[at] ) / ( cpg[at] / 2 ) - 1,
             's' : compare.entropy_file( f, Tg[at] ) / ( Sg[at] / 2 ) - 1,
             'raw' : [ r[x].mean() for x in ranges ],
-            'dlnE' : ( compare.entropy_file( f, rh_T ) - np.asarray( rh_S )
-                       / 2 ) / ( 3 * compare.R ) }
+            'de' : compare.softening_file( f, rh_T, np.asarray( rh_S ) / 2 ) }
     unc = { 'cv' : ug[at] / cpg[at], 's' : usg[at] / Sg[at],
             'raw' : [ ( u / cp )[x].mean() for x in ranges ] }
     return out, unc
@@ -321,9 +321,9 @@ def validation():
         f' {spct( old["s"][i[100]] )} and {spct( old["s"][i[300]] )}. At'
         ' higher temperatures the'
         ' phonons soften with thermal expansion: the entropy of Robie and'
-        f' Hemingway implies phonon energies {pct( new["dlnE"][r[800]] )}'
+        f' Hemingway implies phonon energies {pct( new["de"][r[800]] )}'
         f' below those of {fn} at 800 K and'
-        f' {pct( new["dlnE"][r[1300]] )} at 1300 K.' )
+        f' {pct( new["de"][r[1300]] )} at 1300 K.' )
     vdos_reason = (
         'No measured phonon spectrum of ZnS is shown: that of Vagelatos,'
         ' Wehe and King 1974 (inelastic neutron scattering) is not among the'

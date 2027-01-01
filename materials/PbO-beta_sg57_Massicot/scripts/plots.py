@@ -407,13 +407,14 @@ def hill():
     return out
 
 def thermo_numbers():
-    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
-    # (dlnE, positive where the measured entropy is lower), per data file,
-    # at the temperatures of NIST-JANAF (per mol of atoms).
+    # Cv/Cp-1 and the relative change of the phonon energies implied by the
+    # entropy (compare.softening_file, positive where the measured entropy is
+    # lower), per data file, at the temperatures of NIST-JANAF (per mol of
+    # atoms).
     T, cp, S = compare.janaf( janaf_table, tmin = 100 )
     return list( T ), [ ( compare.cv_file( f, T ) / ( cp / 2 ) - 1,
-                          ( compare.entropy_file( f, T ) - S / 2 )
-                          / ( 3 * compare.R ) ) for _, f in files()[1:] ]
+                          compare.softening_file( f, T, S / 2 ) )
+                        for _, f in files()[1:] ]
 
 def validation():
     T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()

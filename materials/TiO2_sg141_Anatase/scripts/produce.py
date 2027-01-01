@@ -28,6 +28,7 @@
 
 import numpy as np
 from phonons import cell, sites, spacegroup
+from scipy.optimize import brentq
 
 from ncdataprep import compare, matutils, review
 
@@ -155,9 +156,11 @@ def shomate():
 
 def softening( c, s298 = None ):
     # Phonon energies implied by the measured entropy at 298.15K (Shomate
-    # 1947, or s298 per mol of atoms), relative to those of the curves c.
+    # 1947, or s298 per mol of atoms), relative to those of the curves c (as
+    # compare.softening).
     s298 = shomate()[2] / 3 if s298 is None else s298
-    return ( review.entropy( c, fractions, 298.15 ) - s298 ) / 8.314462618 / 3
+    return brentq( lambda f: review.entropy( c, fractions, 298.15 / ( 1 + f ) )
+                   - s298, -0.7, 2.0 )
 
 def cv_shomate( c ):
     # Cv/Cp-1 of the curves c at the first and last points of Shomate 1947.

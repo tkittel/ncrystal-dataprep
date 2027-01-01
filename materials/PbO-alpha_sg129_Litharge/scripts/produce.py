@@ -32,6 +32,7 @@ import json
 
 import NCrystal as NC
 from phonons import cell, sites
+from scipy.optimize import brentq
 
 from ncdataprep import compare, matutils, phonons
 
@@ -170,14 +171,17 @@ def with_phonondb( comp ):
     return comp
 
 def dynamics( comp ):
-    # msd at 293K, and the change of phonon energies implied by the entropy
-    # at 298.15K, of a composer with VDOS curves.
+    # msd at 293K, and the relative change of phonon energies implied by the
+    # entropy at 298.15K (as compare.softening), of a composer with VDOS
+    # curves.
     info = comp.load( 'temp=293K;comp=bragg' ).info
-    s = sum( di.fraction * compare.entropy( *compare.full_curve(
-        di.vdosOrigEgrid(), di.vdosOrigDensity() ), 298.15 )
-             for di in info.dyninfos )
+    curves = [ ( di.fraction, compare.full_curve( di.vdosOrigEgrid(),
+                                                  di.vdosOrigDensity() ) )
+               for di in info.dyninfos ]
     _, _, S = compare.janaf( 'O-005', 298.15, 298.15 )
-    d = ( s - S[0] / 2 ) / ( 3 * compare.R )
+    d = brentq( lambda f: sum( w * compare.entropy( E, g, 298.15 / ( 1 + f ) )
+                               for w, ( E, g ) in curves ) - S[0] / 2,
+                -0.7, 2.0 )
     return { ai.atomData.displayLabel() : f'{ai.msd:.4f}'
              for ai in info.atominfos } | { 'sd' : f'{d:.1%}' }
 

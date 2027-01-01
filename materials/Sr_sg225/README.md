@@ -143,9 +143,9 @@ J/(K mol) at 298.15K, against the 55.702(33) they give.
 | T [K] | 20 | 50 | 100 | 200 | 298.15 |
 | --- | --- | --- | --- | --- | --- |
 | S, Boerio and Westrum | -4.1% | -1.8% | -1.4% | -1.6% | -1.9% |
-| phonon energies | -0.4% | -0.9% | -1.6% | -2.9% | -4.2% |
+| phonon energies | -1.6% | -1.3% | -1.7% | -3.0% | -4.2% |
 | S, Alcock et al. | +20.3% | +3.6% | +1.0% | -0.2% | -0.7% |
-| phonon energies | +1.4% | +1.8% | +1.1% | -0.3% | -1.6% |
+| phonon energies | +7.3% | +2.5% | +1.2% | -0.3% | -1.6% |
 
 Alcock et al. give 0.3 J/(K mol) for their S(298.15K) of 55.00 (1.2% in
 the phonon energies), which reflects the dispute below 30K.
@@ -176,7 +176,7 @@ What it means:
 - Against Boerio and Westrum the file is below the measured Cp at all
   temperatures: 3.5 to 19% at 6 to 10K, 1.1 to 7% at 10 to 20K, 0.9 to
   1.8% from 20 to 100K, and more towards room temperature, as thermal expansion and anharmonicity
-  allow. Their entropy implies phonon energies 0.9 to 4.2% lower than
+  allow. Their entropy implies phonon energies 1.3 to 4.2% lower than
   those of the file from 50 to 298K. So by these measurements the curve is
   slightly too stiff everywhere, the low energy part included.
 - Against Roberts the low energy part (E^2 fill and the curve up to about

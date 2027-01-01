@@ -167,9 +167,10 @@ def calorimetry():
                      ( 'Boerio and Westrum', boerio_entropy( s_at ) ) ):
         for t, x in zip( s_at, sm, strict = True ):
             s, v = compare.entropy( E, g, t ), x - gamma * t
+            de = compare.softening( E, g, [ t ], [ v ] )[0]
             print( f'T={t:g}K: S/(S-gamma T)-1 ({src}) '
                    f'{100 * ( s / v - 1 ):+.1f}%, phonon energies from '
-                   f'entropy {100 * ( s - v ) / ( 3 * compare.R ):+.1f}%' )
+                   f'entropy {100 * de:+.1f}%' )
     ta, al = ( np.asarray( x, dtype = float ) for x in alpha_tprc )
     d = compare.cp_minus_cv( stdlib(), ta, 3e-6 * al, bulk_buchenau )
     c = np.interp( ta, T, cp - gamma * T )
@@ -223,14 +224,13 @@ def plot_calorimetry( plt ):
     axs[0].plot( [ 1, 5 ], [ a, a ], 'k:', lw = 1.2, label = (
         f'T^3 law of Roberts 1957 (Debye temperature '
         f'{theta0_roberts[0]:g} K)' ) )
-    s = np.array( [ compare.entropy( E, g, t ) for t in T ] )
-    axs[2].plot( T, 100 * ( s - S + gamma * T ) / ( 3 * compare.R ), 'o',
+    axs[2].plot( T, 100 * compare.softening( E, g, T, S, gamma ), 'o',
                  ms = 3, mfc = 'none', color = st['color'],
                  label = f'{lbl}, against Alcock et al. 1993' )
     ts = np.geomspace( 10, 350, 40 )
-    sb = np.array( [ compare.entropy( E, g, t ) for t in ts ] )
-    axs[2].plot( ts, 100 * ( sb - boerio_entropy( ts ) + gamma * ts )
-                 / ( 3 * compare.R ), 'x', ms = 3, color = st['color'],
+    axs[2].plot( ts, 100 * compare.softening( E, g, ts, boerio_entropy( ts ),
+                                              gamma ), 'x', ms = 3,
+                 color = st['color'],
                  label = f'{lbl}, against Boerio and Westrum 1978 (Cp of '
                  'Table 5-13 integrated)' )
     for x in ( 20, 30 ):
@@ -345,9 +345,9 @@ comments = {
     NIST-JANAF (55.69 J/(K mol)) agrees with Boerio and Westrum 1978
     (55.702(33) J/(K mol)). Against the smoothed heat capacity of Boerio and
     Westrum, integrated, Sr_sg225.ncmat is 1.8%, 1.4% and 1.9% below at 50,
-    100 and 298 K, which implies phonon energies 0.9%, 1.6% and 4.2% lower
+    100 and 298 K, which implies phonon energies 1.3%, 1.7% and 4.2% lower
     than those of the spectrum. Against Alcock et al. it is 3.6% above at 50
-    K and 0.7% below at 298 K (phonon energies 1.8% higher and 1.6% lower).
+    K and 0.7% below at 298 K (phonon energies 2.5% higher and 1.6% lower).
     Below 4.2 meV the spectrum is filled as E^2 by NCrystal, which carries
     35% of the mean squared displacement at 293 K. No measured Debye-Waller
     factor of fcc strontium was found.""",

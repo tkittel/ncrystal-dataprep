@@ -1,7 +1,7 @@
 summary = """
 Beta lead fluoride (fluorite structure), stable from 583K to the melting point at 1103K and metastable below, where it persists once formed. Above about 700K the fluoride ions become mobile (superionic phase), which the phonon spectra do not describe. The lattice parameter is that of synthetic beta-PbF2 (Achary and Tyagi 2005, a=5.9397Aa). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files (PBEsol).
 
-Against NIST-JANAF, the harmonic heat capacity is 4.6% below Cp at 298.15K, and the entropy implies phonon energies 3.3% below those of the curves, as the phonons soften with thermal expansion. The later phonondb calculation, made at a lattice parameter 0.8% below the measured one, gives 4.5%. The neutron msd of Dickens et al. (1982) are 12 to 18% above the harmonic ones at 298K and 30 to 39% at 473K. No measured total cross sections of PbF2 were found.
+Against NIST-JANAF, the harmonic heat capacity is 4.6% below Cp at 298.15K, and the entropy implies phonon energies 3.4% below those of the curves, as the phonons soften with thermal expansion. The later phonondb calculation, made at a lattice parameter 0.8% below the measured one, gives 4.6%. The neutron msd of Dickens et al. (1982) are 12 to 18% above the harmonic ones at 298K and 30 to 39% at 473K. No measured total cross sections of PbF2 were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -11,7 +11,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "PbF2-beta_sg225_BetaLeadFlouride_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the PBEsol phonon calculation of phonondb (mp-315, with Born charges), made at a lattice parameter 0.8% below the measured one. Its mean squared displacements at 293 K are 0.0105 (Pb) and 0.0171 Aa^2 (F), against 0.0108 and 0.0167 Aa^2 of PbF2-beta_sg225_BetaLeadFlouride.ncmat. The entropy of NIST-JANAF at 298.15 K implies phonon energies 4.5% below its own (PbF2-beta_sg225_BetaLeadFlouride.ncmat: 3.3%)."
+reason = "VDOS from the PBEsol phonon calculation of phonondb (mp-315, with Born charges), made at a lattice parameter 0.8% below the measured one. Its mean squared displacements at 293 K are 0.0105 (Pb) and 0.0171 Aa^2 (F), against 0.0108 and 0.0167 Aa^2 of PbF2-beta_sg225_BetaLeadFlouride.ncmat. The entropy of NIST-JANAF at 298.15 K implies phonon energies 4.6% below its own (PbF2-beta_sg225_BetaLeadFlouride.ncmat: 3.4%)."
 extra = true
 
 [[plot]]
@@ -31,7 +31,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table F-092, whose entropy of beta-PbF2 is derived from that of alpha-PbF2 and the transition at 583 K. It implies phonon energies 3.3% below those of PbF2-beta_sg225_BetaLeadFlouride.ncmat at 298.15 K and 6.3% at 500 K, and 4.5% and 7.6% below those of phonondb, as the phonons soften with thermal expansion, which harmonic spectra at a fixed cell do not include."
+comment = "NIST-JANAF table F-092, whose entropy of beta-PbF2 is derived from that of alpha-PbF2 and the transition at 583 K. It implies phonon energies 3.4% below those of PbF2-beta_sg225_BetaLeadFlouride.ncmat at 298.15 K and 6.2% at 500 K, and 4.6% and 7.4% below those of phonondb, as the phonons soften with thermal expansion, which harmonic spectra at a fixed cell do not include."
 xmin = 5
 xmax = 600
 

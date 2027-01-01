@@ -31,7 +31,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Shomate 1947 (S(298.16 K) = 49.92 J/(K mol), uncertainty 0.29, of which 4% extrapolated below 52 K) and NIST-JANAF table O-042 (anatase, metastable with respect to rutile at all temperatures). The harmonic entropy of TiO2_sg141_Anatase.ncmat is +5.1% from that of Shomate 1947 at 298.15 K, which implies phonon energies 3.4% above those of TiO2_sg141_Anatase.ncmat (the curves made with OCLIMAX from the 2018 version of phonondb mp-390: +10.1%, implied phonon energies 6.8% higher). Against NIST-JANAF the implied phonon energies are 1.4% and 0.9% above those of TiO2_sg141_Anatase.ncmat at 100 and 1000 K (the curves made with OCLIMAX from the 2018 version of phonondb mp-390: 3.0% and 4.9%)."
+comment = "Shomate 1947 (S(298.16 K) = 49.92 J/(K mol), uncertainty 0.29, of which 4% extrapolated below 52 K) and NIST-JANAF table O-042 (anatase, metastable with respect to rutile at all temperatures). The harmonic entropy of TiO2_sg141_Anatase.ncmat is +5.1% from that of Shomate 1947 at 298.15 K, which implies phonon energies 4.7% above those of TiO2_sg141_Anatase.ncmat (the curves made with OCLIMAX from the 2018 version of phonondb mp-390: +10.1%, implied phonon energies 9.6% higher). Against NIST-JANAF the implied phonon energies are 5.4% and 0.9% above those of TiO2_sg141_Anatase.ncmat at 100 and 1000 K (the curves made with OCLIMAX from the 2018 version of phonondb mp-390: 11.8% and 5.2%)."
 xmin = 5
 xmax = 1200
 

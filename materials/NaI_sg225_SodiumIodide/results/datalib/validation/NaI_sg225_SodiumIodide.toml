@@ -43,7 +43,7 @@ extra = true
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table I-015 (melting point 933 K). The entropy implies phonon energies which differ from those of NaI_sg225_SodiumIodide.ncmat by -0.2%, -4.0% and -17.3% at 100, 298.15 and 900 K, and from those of phonondb by +3.1%, -0.7% and -13.9%, positive where the measured entropy is lower. Above 100 K the measured entropy includes the softening of the phonons by thermal expansion, which the harmonic curves lack: the curves of NaI_sg225_SodiumIodide.ncmat are fitted to the heat capacity below 30 K."
+comment = "NIST-JANAF table I-015 (melting point 933 K). The entropy implies phonon energies which differ from those of NaI_sg225_SodiumIodide.ncmat by -0.2%, -4.0% and -15.9% at 100, 298.15 and 900 K, and from those of phonondb by +3.7%, -0.7% and -13.0%, positive where the measured entropy is lower. Above 100 K the measured entropy includes the softening of the phonons by thermal expansion, which the harmonic curves lack: the curves of NaI_sg225_SodiumIodide.ncmat are fitted to the heat capacity below 30 K."
 xmin = 5
 xmax = 900
 

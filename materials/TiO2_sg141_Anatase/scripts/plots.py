@@ -127,6 +127,9 @@ def shomate_numbers():
     d = cv_s( np.concatenate( ( T, [ 298.15 ] ) ) )
     c1 = cv_only( [ 1.0 ] )
     th = compare.debye_from_cv( T[:1], cp[:1] / 3 )[0]
+    de = { lbl : compare.softening_file( f, [ 298.15 ], [ s298 / 3 ] )[0]
+           for lbl, f in dyn() }
+    de[ALT1] = compare.softening( *mp_total(), [ 298.15 ], [ s298 / 3 ] )[0]
     out = {}
     for lbl, ( c, sv ) in d.items():
         dev = c[:-1] / ( cp / 3 ) - 1
@@ -135,7 +138,7 @@ def shomate_numbers():
                                                  T, shomate_ranges,
                                                  closed = True ) ],
                      's298' : sv[-1] / ( s298 / 3 ) - 1,
-                     'dlne' : ( sv[-1] - s298 / 3 ) / ( 3 * compare.R ),
+                     'de' : de[lbl],
                      'theta0' : compare.debye_from_t3( c1[lbl][0] ),
                      'theta1' : compare.debye_from_cv( T[:1], c[:1] )[0] }
     return T, cp, out, th
@@ -228,13 +231,13 @@ def file_uij( f, el, t ):
     return np.asarray( u ) * msd_at( f, t )[el] / ( sum( u[:3] ) / 3 )
 
 def thermo_numbers():
-    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
-    # (dlnE, positive where the measured entropy is lower), per data file,
-    # at the temperatures of NIST-JANAF (per mol of atoms).
+    # Cv/Cp-1 and the relative change of the phonon energies implied by the
+    # entropy (compare.softening_file, positive where the measured entropy is
+    # lower), per data file, at the temperatures of NIST-JANAF (per mol of
+    # atoms).
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1200 )
     return list( T ), [ ( compare.cv_file( f, T ) / ( cp / 3 ) - 1,
-                          ( compare.entropy_file( f, T ) - S / 3 )
-                          / ( 3 * compare.R ) )
+                          compare.softening_file( f, T, S / 3 ) )
                         for _, f, _ in files()[1:] ]
 
 def validation():
@@ -277,9 +280,9 @@ def validation():
         ' table O-042 (anatase, metastable with respect to rutile at all'
         f' temperatures). The harmonic entropy of {fn} is'
         f' {spct( new["s298"] )} from that of {SHOMATE} at 298.15 K, which'
-        f' implies phonon energies {pct( new["dlne"] )} above those of'
+        f' implies phonon energies {pct( new["de"] )} above those of'
         f' {fn} ({oclimax}: {spct( old["s298"] )}, implied phonon energies'
-        f' {pct( old["dlne"] )} higher). Against NIST-JANAF the'
+        f' {pct( old["de"] )} higher). Against NIST-JANAF the'
         f' implied phonon energies are {pct( spd[at[100]] )} and'
         f' {pct( spd[at[1000]] )} above those of {fn} at 100 and 1000 K'
         f' ({oclimax}: {pct( s[at[100]] )} and {pct( s[at[1000]] )}).' )

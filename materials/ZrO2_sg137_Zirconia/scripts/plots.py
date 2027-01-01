@@ -452,11 +452,12 @@ def janaf_tetragonal():
 
 def entropy_dev( f ):
     # Entropies of a data file (J/(K mol ZrO2)) at the temperatures of
-    # janaf_tetragonal, and the mean change of the phonon energies implied
-    # by the NIST-JANAF entropies, positive where those are lower.
+    # janaf_tetragonal, and the relative change of the phonon energies
+    # implied by the NIST-JANAF entropies (compare.softening_file), positive
+    # where those are lower.
     T, _, S = janaf_tetragonal()
-    s = compare.entropy_file( f, T )
-    return 3 * s, ( s - S / 3 ) / ( 3 * compare.R )
+    return ( 3 * compare.entropy_file( f, T ),
+             compare.softening_file( f, T, S / 3 ) )
 
 def plot_entropy( plt ):
     T, _, S = janaf_tetragonal()

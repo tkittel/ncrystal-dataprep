@@ -43,7 +43,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table Pb-008 (melting point 1386.5 K). The entropy implies phonon energies which differ from those of the shell model by +3.2%, +2.8% and +2.0% at 100, 200 and 298.15 K, positive where the curves have the lower phonon energies. The entropy at 100 K depends on the heat capacity below 100 K, where NIST-JANAF rests on calorimetry from 20 K."
+comment = "NIST-JANAF table Pb-008 (melting point 1386.5 K). The entropy implies phonon energies which differ from those of the shell model by +4.2%, +3.0% and +2.1% at 100, 200 and 298.15 K, positive where the curves have the lower phonon energies. The entropy at 100 K depends on the heat capacity below 100 K, where NIST-JANAF rests on calorimetry from 20 K."
 xmin = 5
 xmax = 1300
 

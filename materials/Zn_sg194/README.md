@@ -171,8 +171,8 @@ Nuss et al. probably carry an offset (their fits give U11=0.0030 and
 U33=0.0037 Aa^2 at 0K). Above 300K the gap grows, as expected from
 anharmonic softening. The entropy of NIST-JANAF, less gamma T (gamma
 0.63 mJ/(K^2 mol), NBS Monograph 21, Table 3), implies phonon energies of
-the file +0.5% at 100K, -0.8% at 200K, -2.2% at 298K, -3.8% at 400K and
--7.7% at 600K (Garland and Silverman 1961,
+the file +0.7% at 100K, -0.8% at 200K, -2.3% at 298K, -3.8% at 400K and
+-7.4% at 600K (Garland and Silverman 1961,
 https://doi.org/10.1063/1.1731674, give gamma 1.56e-4 cal/(K^2 mol), 0.653
 mJ/(K^2 mol)).
 
@@ -239,18 +239,18 @@ Monograph 21 at 100K, 0.2% below at 200K. Against it, less gamma T and Cp
 | | NCrystal 4.4.6 | scaled by 0.978 | own DFPT | measured |
 | --- | --- | --- | --- | --- |
 | Debye temperature at 0K | 228K | 223K | 139K | 325.4(3.5)K (Cetas et al. 1969), 300K (NBS Monograph 21), 328K (elastic, Ledbetter 1977) |
-| phonon energies from S at 100, 200, 298K (NBS Monograph 21) | +0.8, 0.0, -1.4% | +2.5, +2.1, +0.8% | +1.9, +1.2, -0.1% | |
-| same (NIST-JANAF) | +0.5, -0.8, -2.2% | +2.2, +1.3, -0.1% | +1.6, +0.5, -0.9% | |
+| phonon energies from S at 100, 200, 298K (NBS Monograph 21) | +1.1, 0.0, -1.4% | +3.4, +2.2, +0.8% | +2.5, +1.3, -0.1% | |
+| same (NIST-JANAF) | +0.7, -0.8, -2.3% | +2.9, +1.4, -0.1% | +2.1, +0.5, -1.0% | |
 | msd rise 100 to 300K / measured | 0.99 | 1.04 | 1.39 | Nuss et al. 2010 |
 
-(Phonon energies from the entropy: the mean change of the phonon energies
-of the curve that would give the measured entropy, less gamma T.)
+(Phonon energies from the entropy: the relative change of all phonon
+energies of the curve that would give the measured entropy, less gamma T.)
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
 The curve of the file fits the heat capacity from 30 to 140K and the
 entropy at 100 and 200K within about 1%. At room temperature the entropy
-implies phonons 1.4% (NBS Monograph 21) to 2.2% (NIST-JANAF) softer than
+implies phonons 1.4% (NBS Monograph 21) to 2.3% (NIST-JANAF) softer than
 the file: the two entropies differ by 0.5% at 298K (0.2 J/(K mol)), and
 their Cp by 1.5% at 100K. The curve scaled by 0.978 matches the entropy of
 NIST-JANAF at 298K only. Its heat capacity is 1 to 5% above the measured
@@ -259,7 +259,7 @@ NIST-JANAF), which a harmonic Cv can not be, and its msd rises 4% faster
 than the measured one from 100 to 300K. So the heat capacity does not
 support the scaling: it would fit only the entropy of NIST-JANAF at room
 temperature, while the measured msd gap is an offset. One VDOS can not fit
-both ends exactly: the file is right at 30 to 200K and about 1.4 to 2.2%
+both ends exactly: the file is right at 30 to 200K and about 1.4 to 2.3%
 too stiff at 298K.
 
 Below 30K all curves are far above the measured heat capacity: against
@@ -348,7 +348,7 @@ measurements agree: at the 192 points where Almqvist and Stedman list the
 same branch at the same q, their frequencies at 80K are above those of
 McDonald et al. by 1.5% (median, mean 1.1%, rms 5.2%, Delta 1.6%, Sigma
 1.4%, T 1.4%), the softening expected from 80K to room temperature (the
-entropy implies 2.7% from 100 to 298K for the file, section Heat
+entropy implies 3.0% from 100 to 298K for the file, section Heat
 capacity). One pair (Delta1(LA) at q/qmax 0.2 of Borgonovi et al., not
 in Table 1 of Almqvist and Stedman) is left out.
 

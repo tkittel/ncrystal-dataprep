@@ -25,7 +25,7 @@ NCMAT v8
 # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. They
 # start at 9.7meV (Ti) and 12.7meV (O), below which NCrystal extrapolates them
 # as E^2, and are too soft: the measured entropy [4] implies phonon energies
-# 7% higher at 298K, and the mean squared displacements at 293K are
+# 10% higher at 298K, and the mean squared displacements at 293K are
 # 0.0064Aa^2 (Ti) and 0.0080Aa^2 (O), while neutron diffraction [5] gives
 # 0.0058Aa^2 and 0.0072Aa^2.
 #

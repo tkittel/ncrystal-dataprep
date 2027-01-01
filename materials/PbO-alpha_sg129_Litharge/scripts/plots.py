@@ -470,13 +470,13 @@ def file_uij( f, el, t ):
     return np.asarray( u ) * msd_at( f, t )[el] / ( sum( u[:3] ) / 3 )
 
 def thermo_numbers():
-    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
-    # (dlnE, positive where the measured entropy is lower), per data file,
-    # at the temperatures of NIST-JANAF (per mol of atoms).
+    # Cv/Cp-1 and the relative change of the phonon energies implied by the
+    # entropy (compare.softening_file, positive where the measured entropy is
+    # lower), per data file, at the temperatures of NIST-JANAF (per mol of
+    # atoms).
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = ttrans )
     return list( T ), [ ( compare.cv_file( f, T ) / ( cp / 2 ) - 1,
-                          ( compare.entropy_file( f, T ) - S / 2 )
-                          / ( 3 * compare.R ) )
+                          compare.softening_file( f, T, S / 2 ) )
                         for _, f in files()[1:] ]
 
 def validation():

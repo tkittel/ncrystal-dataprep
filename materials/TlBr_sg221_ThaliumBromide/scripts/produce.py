@@ -199,17 +199,17 @@ def entropy_agreement( key ):
         f.unlink()
 
 def room_msd( key, t = 298.15 ):
-    # msd at 293K of the curves of key with all energies scaled by the mean
-    # softening that the entropy of Takahashi and Westrum at t implies (most
-    # phonons are excited there): the softening and {element: msd}.
+    # msd at 293K of the curves of key with all energies scaled by 1 + s,
+    # where s is the relative change that the entropy of Takahashi and
+    # Westrum at t implies (compare.softening_file, most phonons are excited
+    # there): s and {element: msd}.
     T, _, S = takahashi( t, t )
     f = temporary( key )
     try:
-        s = float( ( compare.entropy_file( f, T )[0] - S[0] )
-                   / ( 3 * compare.R ) )
+        s = float( compare.softening_file( f, T, S )[0] )
     finally:
         f.unlink()
-    f = temporary( key, np.exp( s ) )
+    f = temporary( key, 1 + s )
     try:
         info = NC.createInfo( f'{f};temp=293K' )
         return s, { x.atomData.displayLabel() : x.msd

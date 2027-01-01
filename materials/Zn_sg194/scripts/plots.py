@@ -50,7 +50,7 @@ OLD = compare.old( 'Landolt-Boernstein VDOS (kept), uij shape of '
                    'Nuss 2010' )
 ALT1 = compare.candidate( 'own DFPT (PBE, unstable at qz=c*/2)' )
 # The VDOS of the file with its energies scaled by SCALE: the entropy of
-# NIST-JANAF at 298.15K, less gamma T, implies phonons 2.2% softer.
+# NIST-JANAF at 298.15K, less gamma T, implies phonons 2.3% softer.
 SCALE = 0.978
 ALT2 = compare.candidate( f'VDOS of NCrystal 4.4.6 scaled by {SCALE}' )
 # R. J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), Table 4
@@ -339,9 +339,10 @@ def numbers():
     # Per curve of dyn(): Cv against the Cp of NBS Monograph 21 less gamma T
     # and Cp - Cv (Cv/Cv-1 at its rows, smallest and largest in cp_ranges),
     # and less gamma T only, against NIST-JANAF the same way at s_at, the
-    # change of the phonon energies implied by the entropy (that integrated
-    # from NBS Monograph 21, and that of NIST-JANAF, less gamma T) at s_at,
-    # the Debye temperature at 0K and the slope of the msd.
+    # relative change of the phonon energies implied by the entropy
+    # (compare.softening_file: that integrated from NBS Monograph 21, and
+    # that of NIST-JANAF, less gamma T) at s_at, the Debye temperature at 0K
+    # and the slope of the msd.
     tm, cp = mono21()
     lat = lattice( tm, cp )
     Tj, cpj, Sj = compare.janaf( 'Zn-001', tmax = 300 )
@@ -352,14 +353,13 @@ def numbers():
     out = {}
     for lbl, f in dyn():
         r = compare.cv_file( f, tm ) / lat - 1
-        sc = compare.entropy_file( f, at )
         out[lbl] = {
             'r' : r, 'ranges' : [ ( r[k].min(), r[k].max() ) for k in
                           compare.in_ranges( tm, cp_ranges, closed = True ) ],
             'r_gamma' : compare.cv_file( f, tm ) / ( cp - gamma * tm ) - 1,
             'janaf' : compare.cv_file( f, Tj ) / lattice( Tj, cpj ) - 1,
-            'dlnE_mono21' : ( sc - sm ) / ( 3 * compare.R ),
-            'dlnE_janaf' : ( sc - Sj + gamma * Tj ) / ( 3 * compare.R ),
+            'de_mono21' : compare.softening_file( f, at, sm ),
+            'de_janaf' : compare.softening_file( f, Tj, Sj - gamma * Tj ),
             'theta0' : compare.theta0_e2( f ), 'slope' : msd_slope( f ) }
     return out
 
@@ -386,12 +386,11 @@ def plot_thermo( plt ):
                      ms = 3, mfc = 'none', color = st['color'] )
         axs[1].plot( Tj, 100 * ( compare.cv_file( f, Tj ) / lattice(
             Tj, cpj ) - 1 ), 'x', ms = 4, color = st['color'] )
-        axs[2].plot( TS, 100 * ( compare.entropy_file( f, TS ) - SM )
-                     / ( 3 * compare.R ), 'o', ms = 3, mfc = 'none',
-                     color = st['color'] )
-        axs[2].plot( Tj, 100 * ( compare.entropy_file( f, Tj ) - Sj
-                                 + gamma * Tj ) / ( 3 * compare.R ), 'x',
-                     ms = 4, color = st['color'] )
+        axs[2].plot( TS, 100 * compare.softening_file( f, TS, SM ), 'o',
+                     ms = 3, mfc = 'none', color = st['color'] )
+        axs[2].plot( Tj, 100 * compare.softening_file( f, Tj,
+                                                       Sj - gamma * Tj ),
+                     'x', ms = 4, color = st['color'] )
     Tc_, cpc = cetas()
     latc = cpc - a1_cetas[0] * Tc_
     for ( _, f ), st in zip( dyn(), sts, strict = True ):
@@ -477,13 +476,11 @@ def print_thermo( n ):
         for k in ( 'mono21', 'janaf' ):
             print( f'  phonon energies from the entropy ({k}) at', ', '.join(
                 f'{t:g}K {spct( x )}' for t, x in zip(
-                    s_at, d[f'dlnE_{k}'], strict = True ) ) )
+                    s_at, d[f'de_{k}'], strict = True ) ) )
         Th, _, Sh = compare.janaf( 'Zn-001', tmin = 400 )
-        sh = compare.entropy_file( dict( dyn() )[lbl], Th )
+        sh = compare.softening_file( dict( dyn() )[lbl], Th, Sh - gamma * Th )
         print( '  phonon energies from the entropy (janaf) at', ', '.join(
-            f'{t:g}K {spct( x )}' for t, x in zip(
-                Th, ( sh - Sh + gamma * Th ) / ( 3 * compare.R ),
-                strict = True ) ) )
+            f'{t:g}K {spct( x )}' for t, x in zip( Th, sh, strict = True ) ) )
         sf, sm, off = d['slope']
         print( f'  msd slope 100-300K {sf:.3g} Aa^2/K, Nuss 2010 {sm:.3g} '
                f'(ratio {sf / sm:.3f}), Nuss less file at 100, 200, 300K '

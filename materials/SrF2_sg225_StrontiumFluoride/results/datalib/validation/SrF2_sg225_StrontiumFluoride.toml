@@ -13,7 +13,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "SrF2_sg225_StrontiumFluoride_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-981, with Born charges) from which the curves of SrF2_sg225_StrontiumFluoride.ncmat were made, at a lattice parameter 0.6% below the measured one. Its mean squared displacements at 293 K are 0.00696 (Sr) and 0.01029 Aa^2 (F), -0.8% and +1.1% from those of SrF2_sg225_StrontiumFluoride.ncmat. The entropy of NIST-JANAF at 298.15 K implies phonon energies 0.2% above its own (SrF2_sg225_StrontiumFluoride.ncmat: 1.0% above)."
+reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-981, with Born charges) from which the curves of SrF2_sg225_StrontiumFluoride.ncmat were made, at a lattice parameter 0.6% below the measured one. Its mean squared displacements at 293 K are 0.00696 (Sr) and 0.01029 Aa^2 (F), -0.8% and +1.1% from those of SrF2_sg225_StrontiumFluoride.ncmat. The entropy of NIST-JANAF at 298.15 K implies phonon energies 0.3% above its own (SrF2_sg225_StrontiumFluoride.ncmat: 1.1% above)."
 extra = true
 
 [[plot]]
@@ -46,7 +46,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table F-102. The entropy implies phonon energies 1.4% and 1.0% above those of SrF2_sg225_StrontiumFluoride.ncmat at 100 and 298.15 K (phonondb: 0.9% and 0.2% above), and 7.8% below at 1000 K, as the phonons soften with thermal expansion. Above 1000 K Cp rises towards the superionic transition (165 J/(K mol) of SrF2 at 1421 K), as the F ions become mobile, which a phonon spectrum does not describe: the plot ends at 1000 K."
+comment = "NIST-JANAF table F-102. The entropy implies phonon energies 2.8% and 1.1% above those of SrF2_sg225_StrontiumFluoride.ncmat at 100 and 298.15 K (phonondb: 1.9% and 0.3% above), and 7.5% below at 1000 K, as the phonons soften with thermal expansion. Above 1000 K Cp rises towards the superionic transition (165 J/(K mol) of SrF2 at 1421 K), as the F ions become mobile, which a phonon spectrum does not describe: the plot ends at 1000 K."
 xmin = 5
 xmax = 1000
 

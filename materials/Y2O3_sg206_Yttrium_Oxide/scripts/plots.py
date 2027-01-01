@@ -549,10 +549,11 @@ def uij_comment( key ):
                   f' and {anisotropy( u ):.2f} measured.' )
     return text
 
-def implied( s, s0 ):
-    # How the phonon energies implied by the entropy s0 compare with those of
-    # a harmonic entropy s (per mol of Y2O3, 5 atoms).
-    d = ( s - s0 ) / ( 5 * 3 * compare.R )
+def implied( f, s0 ):
+    # How the phonon energies implied by the entropy s0 at 298.15K (per mol
+    # of Y2O3, 5 atoms) compare with those of the data file f
+    # (compare.softening_file).
+    d = compare.softening_file( f, [ 298.15 ], [ s0 / 5 ] )[0]
     if abs( d ) < 0.0005:
         return 'within 0.05% of'
     return f'{pct( d )} {"above" if d > 0 else "below"}'
@@ -602,8 +603,8 @@ def validation():
         f' entropy of {fn} is {s:.2f} J/(K mol)'
         f' ({spct2( s / nbs_s298 - 1 )}), that of phonondb {spd:.2f}'
         f' ({spct2( spd / nbs_s298 - 1 )}): the evaluated entropy implies'
-        f' phonon energies {implied( s, nbs_s298 )} those of {fn}, and'
-        f' {implied( spd, nbs_s298 )} those of phonondb. The calorimetric'
+        f' phonon energies {implied( f, nbs_s298 )} those of {fn}, and'
+        f' {implied( fpd, nbs_s298 )} those of phonondb. The calorimetric'
         ' entropy of Goldstein et al. 1959 (Table II, measured from 16 K) is'
         f' {23.693 * cal:.2f} J/(K mol) at 298.16 K (uncertainty'
         f' {goldstein_s_err:.2f}),'

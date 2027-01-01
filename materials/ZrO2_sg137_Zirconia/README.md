@@ -280,8 +280,8 @@ Entropy: above 1478 K NIST-JANAF O-052 gives the tetragonal phase, from
 the monoclinic entropy, the transition enthalpy and a constant Cp. The
 harmonic entropy of the file at 1500, 2000 and 2600 K is 166.66, 187.98
 and 207.50 J/(K mol ZrO2), against 168.22, 189.65 and 209.19: the entropy
-implies phonon energies 2.1 to 2.3% lower than those of the file (2.5 to
-2.7% for phonondb, 2.7 to 2.9% for the Materials Project), as expected
+implies phonon energies 2.1 to 2.2% lower than those of the file (2.5 to
+2.6% for phonondb, 2.7 to 2.9% for the Materials Project), as expected
 from thermal expansion and anharmonicity at these temperatures. The
 three candidates differ by 0.3% in entropy: the entropy can not choose
 between them.

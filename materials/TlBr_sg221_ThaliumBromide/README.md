@@ -200,15 +200,15 @@ evidence. Where most phonons are excited (above the Debye temperature of
 about 100 K), the measured entropy gives the mean softening of the
 phonons: at 298.15K it implies phonon energies 2.5% below the shell model
 and 1.5% above phonondb. Scaled by these factors, the shell model gives at
-293K Tl 0.0389, Br 0.0262 Aa^2, phonondb Tl 0.0402, Br 0.0256 Aa^2. Against
+293K Tl 0.0390, Br 0.0262 Aa^2, phonondb Tl 0.0402, Br 0.0256 Aa^2. Against
 the scaled shell model the curves differ by:
 
 | | Tl | Br |
 | --- | --- | --- |
-| file | +19.8% | +17.7% |
+| file | +19.7% | +17.7% |
 | shell model | -4.9% | -4.9% |
 | phonondb | +6.2% | +0.6% |
-| Materials Project | +12.8% | +5.4% |
+| Materials Project | +12.8% | +5.3% |
 
 ![msd](results/plots/msd.svg)
 

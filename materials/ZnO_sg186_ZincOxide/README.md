@@ -196,8 +196,8 @@ positive when the curves are too soft):
 
 | | Cv/Cp-1 at 298K | 600K | phonon energies from S at 298K | 400K | 600K | 1000K | 1800K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NCrystal 4.4.6 | -0.5% | -2.4% | +4.4% | +4.1% | +3.5% | +1.4% | -5.4% |
-| phonondb | -0.7% | -2.5% | +3.6% | +3.3% | +2.6% | +0.4% | -6.3% |
+| NCrystal 4.4.6 | -0.5% | -2.4% | +5.7% | +4.8% | +3.8% | +1.4% | -5.3% |
+| phonondb | -0.7% | -2.5% | +4.6% | +3.8% | +2.8% | +0.5% | -6.1% |
 
 At 298.15K the entropy of NCrystal 4.4.6 is 22.70 J/(K mol atoms),
 phonondb 22.49, the Materials Project DOS 22.46, measured 21.60 (Robie and
@@ -215,8 +215,8 @@ The measured displacements at room temperature are smaller still:
 Zn: NCrystal 4.4.6 0.0083, phonondb 0.0078 against Ueq 0.0065(4) (Sowa and
 Ahsbahs) and Uiso 0.0062(2) (Schreyer et al.). O: 0.0076 and 0.0074
 against 0.0075(11) and 0.0058(8). Scaling the phonon energies to match the
-entropy at 298K (by 1.045 for NCrystal 4.4.6, 1.036 for phonondb) gives
-0.0076 and 0.0073 (Zn), 0.0070 and 0.0069 (O): it removes about 40% of the
+entropy at 298K (by 1.057 for NCrystal 4.4.6, 1.046 for phonondb) gives
+0.0074 and 0.0072 (Zn), 0.0069 and 0.0068 (O): it removes about half of the
 difference for Zn. X-ray displacements can be biased low (thermal diffuse
 scattering, absorption), and those of the neutron study of Kisi and
 Elcombe (1989) and of Albertsson et al. (1989) were not read.

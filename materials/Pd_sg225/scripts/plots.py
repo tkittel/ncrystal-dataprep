@@ -272,10 +272,10 @@ def miiller_numbers():
                f' {100 * ( sf / se - 1 ):+.2f}%' )
     s296 = CAL * float( t9[1]['S_gT'] )
     sf = compare.entropy( E, g, 296 )
+    de = compare.softening( E, g, [ 296 ], [ s296 ] )[0]
     print( 'Entropy of the curve against Table 9 at 296K:'
            f' {100 * ( sf / s296 - 1 ):+.2f}%, phonon energies of the curve'
-           f' {100 * ( s296 - sf ) / ( 3 * compare.R ):+.2f}% against those'
-           ' at 296K' )
+           f' {100 * ( 1 / ( 1 + de ) - 1 ):+.2f}% against those at 296K' )
     print( 'Table 10, (C_l - C_h) / C_h (Cp - Cv):', ', '.join(
         f'{t:g}K {100 * ( a / b - 1 ):.2f}%' for t, a, b in zip(
             T10, cl, ch, strict = True ) if t in ( 60, 100, 200, 300 ) ) )
@@ -411,8 +411,8 @@ def plot_heat( plt ):
                                                gamma + furukawa_gamma[1] ) ]
         print( 'Cv/(Cp - gamma T) - 1 with gamma -1 and +1 sd at 10, 20K: '
                + ', '.join( f'{100 * x:+.1f}%' for x in rg ) )
-        de = [ ( sf[t == T][0] - S[t == T][0] + gamma * t ) / ( 3 * compare.R )
-               for t in hc_s_at ]
+        de = compare.softening( E, g, hc_s_at,
+                                [ S[t == T][0] for t in hc_s_at ], gamma )
         print( 'phonon energies from the entropy at ' + ', '.join(
             f'{t:g}K {100 * x:+.1f}%' for t, x in zip( hc_s_at, de,
                                                          strict = True ) ) )

@@ -340,21 +340,14 @@ def plot_cv():
         print( f'{lbl}: Cv/Cp(JANAF)-1 at 100, 200, 298.15, 500K:',
                ' '.join( f'{x:+.3f}' for x in d[[0, 1, 2, 5]] ) )
 
-def entropy_file( f, T ):
-    # Harmonic entropy per mol of atoms of a data file at temperatures T.
-    info = NC.createInfo( str( f ) )
-    curves = [ ( d.fraction, compare.full_vdos( f, d.atomData.displayLabel() ) )
-               for d in info.dyninfos ]
-    return np.array( [ sum( w * compare.entropy( E, g, t )
-                            for w, ( E, g ) in curves ) for t in T ] )
-
 def entropy_check():
-    # Mean change of the phonon energies implied by the entropy of JANAF.
+    # Relative change of the phonon energies implied by the entropy of JANAF
+    # (compare.softening_file).
     T, _, S = compare.janaf( janaf_table, tmax = 1500 )
     sel = T >= 200
     T, S = T[sel], S[sel] / 2
     for lbl, f in files()[1:]:
-        d = ( entropy_file( f, T ) - S ) / ( 3 * compare.R )
+        d = compare.softening_file( f, T, S )
         print( f'{lbl}: phonon energies from the JANAF entropy:',
                ' '.join( f'{t:g}K {100 * x:+.1f}%' for t, x
                          in zip( T, d, strict = True ) if t in ( 200, 298.15,
@@ -397,14 +390,14 @@ def msd_at( f, t = 293.0 ):
     return { a.atomData.displayLabel() : a.msd for a in info.atominfos }
 
 def thermo_numbers():
-    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
-    # (dlnE, positive where the measured entropy is lower), per data file,
-    # at the temperatures of NIST-JANAF from 100 to 1500K (per mol of
-    # atoms).
+    # Cv/Cp-1 and the relative change of the phonon energies implied by the
+    # entropy (compare.softening_file, positive where the measured entropy is
+    # lower), per data file, at the temperatures of NIST-JANAF from 100 to
+    # 1500K (per mol of atoms).
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1500 )
     return list( T ), [ ( compare.cv_file( f, T ) / ( cp / 2 ) - 1,
-                          ( compare.entropy_file( f, T ) - S / 2 )
-                          / ( 3 * compare.R ) ) for _, f in files()[1:] ]
+                          compare.softening_file( f, T, S / 2 ) )
+                        for _, f in files()[1:] ]
 
 def validation():
     T, ( ( c, s ), ( cpd, spd ) ) = thermo_numbers()

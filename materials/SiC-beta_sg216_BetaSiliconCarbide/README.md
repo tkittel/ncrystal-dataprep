@@ -138,7 +138,7 @@ divided by 2): +11%, +2.7%, +0.4% and +0.1% at 100, 200, 298.15 and 500K
 (phonondb curves: +8.0%, +2.9%, +1.0%, +0.5%). Cv cannot exceed Cp, so
 both sets of curves have too much weight at low energy. Above, Cp-Cv and
 anharmonicity grow. From the JANAF entropy, the phonon energies of the
-curves are 1.1-1.4% too low from 200 to 500K:
+curves are 1.8-3.4% too low from 200 to 500K:
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 

@@ -1,7 +1,7 @@
 summary = """
 Litharge (alpha-PbO, tetragonal), stable up to 762K, where it turns into massicot, and slightly distorted below 208K. The structure is the X-ray powder refinement of Boher et al. (1985) at 295K. The anisotropic displacements have the shapes of the phonons of phonondb (mp-19921), which match those of the neutron refinement of the same work. The VDOS curves were made by K. Ramic with OCLIMAX from phonondb.
 
-The curves start at 1.5meV, and their extension below has too many modes: the mean squared displacements at 300K are 30% (Pb) and 19% (O) above the neutron values, and the NIST-JANAF entropy implies phonon energies 5.5% higher at 298.15K. Their heat capacity is 1 to 2% above that measured by King (1958) from 53 to 100K. The later phonondb calculation, nearly the same above 2meV, gives displacements 2% and 10% below, 2.6% by the entropy, and Cp within 0.5% below 100K. Above 500K Cp exceeds the harmonic Cv by over 10%. No measured total cross sections were found.
+The curves start at 1.5meV, and their extension below has too many modes: the mean squared displacements at 300K are 30% (Pb) and 19% (O) above the neutron values, and the NIST-JANAF entropy implies phonon energies 6.4% higher at 298.15K. Their heat capacity is 1 to 2% above that measured by King (1958) from 53 to 100K. The later phonondb calculation, nearly the same above 2meV, gives displacements 2% and 10% below, 3.0% by the entropy, and Cp within 0.5% below 100K. Above 500K Cp exceeds the harmonic Cv by over 10%. No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -12,7 +12,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "PbO-alpha_sg129_Litharge_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-19921) from which the curves of PbO-alpha_sg129_Litharge.ncmat were made. Above 2 meV the curves are nearly the same, but those of PbO-alpha_sg129_Litharge.ncmat start at 1.5 meV, and NCrystal extends them as E^2 below, with more modes. Its mean squared displacements at 300 K, 0.0182 (Pb) and 0.0213 Aa^2 (O), are -2% and -10% from the Ueq measured with neutrons by Boher et al. 1985 (PbO-alpha_sg129_Litharge.ncmat: +30% and +19%). The entropy of NIST-JANAF implies phonon energies 2.6% above its own at 298.15 K (PbO-alpha_sg129_Litharge.ncmat: 5.5%)."
+reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-19921) from which the curves of PbO-alpha_sg129_Litharge.ncmat were made. Above 2 meV the curves are nearly the same, but those of PbO-alpha_sg129_Litharge.ncmat start at 1.5 meV, and NCrystal extends them as E^2 below, with more modes. Its mean squared displacements at 300 K, 0.0182 (Pb) and 0.0213 Aa^2 (O), are -2% and -10% from the Ueq measured with neutrons by Boher et al. 1985 (PbO-alpha_sg129_Litharge.ncmat: +30% and +19%). The entropy of NIST-JANAF implies phonon energies 3.0% above its own at 298.15 K (PbO-alpha_sg129_Litharge.ncmat: 6.4%)."
 extra = true
 
 [[plot]]
@@ -37,7 +37,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table O-005 (red PbO, stable up to 762 K). The entropy implies phonon energies +8.8%, +5.5% and -2.8% from those of PbO-alpha_sg129_Litharge.ncmat at 100, 298.15 and 700 K, and +6.4%, +2.6% and -5.8% from those of phonondb. King 1958 gives 65.3(8) J/(K mol PbO) at 298.15 K, of which 54.85 from his measurements from 51 K and the rest from a Debye plus Einstein function fitted to them. From 51 to 298.15 K the harmonic entropy of PbO-alpha_sg129_Litharge.ncmat is -0.7% from his, that of phonondb -1.5%, but at 298.15 K they are +5.8% and +3.6% from his total: the difference lies below 51 K, where his extrapolation is not measured. NIST-JANAF is +1.6% from him at 298.15 K."
+comment = "NIST-JANAF table O-005 (red PbO, stable up to 762 K). The entropy implies phonon energies +18.8%, +6.4% and -2.8% from those of PbO-alpha_sg129_Litharge.ncmat at 100, 298.15 and 700 K, and +13.2%, +3.0% and -5.8% from those of phonondb. King 1958 gives 65.3(8) J/(K mol PbO) at 298.15 K, of which 54.85 from his measurements from 51 K and the rest from a Debye plus Einstein function fitted to them. From 51 to 298.15 K the harmonic entropy of PbO-alpha_sg129_Litharge.ncmat is -0.7% from his, that of phonondb -1.5%, but at 298.15 K they are +5.8% and +3.6% from his total: the difference lies below 51 K, where his extrapolation is not measured. NIST-JANAF is +1.6% from him at 298.15 K."
 xmin = 5
 xmax = 762
 

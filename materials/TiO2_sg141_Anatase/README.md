@@ -116,7 +116,7 @@ U22 of O swapped the deviation is 8.3.
 | msd O at 293K [Aa^2] | 0.0080 | 0.0075 | 0.0074 | 0.0072 (Howard), 0.0078 (Horn, Uiso) |
 | mean energy Ti, O [meV] | 33.9, 51.3 | 35.8, 52.6 | 35.9, 52.7 | |
 | S at 298.15K [J/(K mol atoms)] | 18.33 | 17.48 | 17.43 | 16.64(10) (Shomate), 16.64 (JANAF) |
-| phonon energies from S, 100-1000K | +3.0 to +6.8% | +0.9 to +3.4% | | |
+| phonon energies from S, 100-1000K | +5.2 to +11.8% | +0.9 to +5.4% | | |
 | Debye temperature at 0K [K] | 470 | 483 | | |
 | Debye temperature of Cv at 52.5K [K] | 474 | 497 | 498 | 527 (Cp, Shomate) |
 

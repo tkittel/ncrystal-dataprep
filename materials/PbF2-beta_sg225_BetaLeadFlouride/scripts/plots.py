@@ -189,15 +189,15 @@ def msd( f, t = 293.0 ):
     return { a.atomData.displayLabel() : a.msd for a in info.atominfos }
 
 def thermo_numbers():
-    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
-    # (dlnE, negative where the measured entropy is higher), per data file,
-    # at the temperatures of NIST-JANAF up to 600K (per mol of atoms).
+    # Cv/Cp-1 and the relative change of the phonon energies implied by the
+    # entropy (compare.softening_file, negative where the measured entropy is
+    # higher), per data file, at the temperatures of NIST-JANAF up to 600K
+    # (per mol of atoms).
     T, cp, S = compare.janaf( janaf_table, tmax = 600 )
     out = []
     for _, f in files()[1:]:
         out.append( ( compare.cv_file( f, T ) / ( cp / 3 ) - 1,
-                      ( compare.entropy_file( f, T ) - S / 3 )
-                      / ( 3 * compare.R ) ) )
+                      compare.softening_file( f, T, S / 3 ) ) )
     return list( T ), out
 
 def validation():

@@ -31,7 +31,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table C-101 (calorimetry from 54 to 296 K, enthalpy measurements above). The entropy implies phonon energies 1.1% above those of SiC-beta_sg216_BetaSiliconCarbide.ncmat at 200 K and 1.4% at 500 K (phonondb 0.8% and 1.4%), and 1.8% below at 1500 K (phonondb 1.6%), as the phonons soften with thermal expansion."
+comment = "NIST-JANAF table C-101 (calorimetry from 54 to 296 K, enthalpy measurements above). The entropy implies phonon energies 3.4% above those of SiC-beta_sg216_BetaSiliconCarbide.ncmat at 200 K and 1.8% at 500 K (phonondb 2.5% and 1.8%), and 1.8% below at 1500 K (phonondb 1.6%), as the phonons soften with thermal expansion."
 xmin = 5
 xmax = 1500
 

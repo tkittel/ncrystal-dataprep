@@ -19,7 +19,7 @@ extra = true
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NBS tables (Wagman et al. 1982), an evaluation which does not give its sources: 99.08 J/(K mol) at 298.15 K. The harmonic entropy of Y2O3_sg206_Yttrium_Oxide.ncmat is 95.95 J/(K mol) (-3.15%), that of phonondb 99.09 (+0.02%): the evaluated entropy implies phonon energies 2.5% below those of Y2O3_sg206_Yttrium_Oxide.ncmat, and within 0.05% of those of phonondb. The calorimetric entropy of Goldstein et al. 1959 (Table II, measured from 16 K) is 99.13 J/(K mol) at 298.16 K (uncertainty 0.29), within 0.05% of the NBS value. Below 100 K both curves are below the measured entropy, which includes the excess heat capacity below 30 K (see the heat capacity plot)."
+comment = "NBS tables (Wagman et al. 1982), an evaluation which does not give its sources: 99.08 J/(K mol) at 298.15 K. The harmonic entropy of Y2O3_sg206_Yttrium_Oxide.ncmat is 95.95 J/(K mol) (-3.15%), that of phonondb 99.09 (+0.02%): the evaluated entropy implies phonon energies 3.0% below those of Y2O3_sg206_Yttrium_Oxide.ncmat, and within 0.05% of those of phonondb. The calorimetric entropy of Goldstein et al. 1959 (Table II, measured from 16 K) is 99.13 J/(K mol) at 298.16 K (uncertainty 0.29), within 0.05% of the NBS value. Below 100 K both curves are below the measured entropy, which includes the excess heat capacity below 30 K (see the heat capacity plot)."
 xmin = 5
 xmax = 400
 

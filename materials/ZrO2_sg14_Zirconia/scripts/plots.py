@@ -630,10 +630,11 @@ def cp_end( T, r ):
     raise SystemExit( 'Cp does not exceed Cv by more than the candidates'
                       ' differ' )
 
-def implied( s, s0 ):
-    # How the phonon energies implied by the entropy s0 compare with those
-    # of a harmonic entropy s (both per mol of atoms).
-    d = ( s - s0 ) / ( 3 * compare.R )
+def implied( f, t, s0 ):
+    # How the phonon energies implied by the entropy s0 (per mol of atoms) at
+    # temperature t compare with those of the data file f
+    # (compare.softening_file).
+    d = compare.softening_file( f, [ t ], [ s0 ] )[0]
     return f'{pct( d )} {"above" if d > 0 else "below"}'
 
 
@@ -695,8 +696,8 @@ def validation():
         f' and 1400 K: {listed( [ spct( x ) for x in rs[0] ] )} for {fn},'
         f' {listed( [ spct( x ) for x in rs[1] ] )} for the curves made with'
         ' OCLIMAX. At 1000 K the entropy of NIST-JANAF implies phonon energies'
-        f' {implied( sat[1000][0], s0[1000] )} those of {fn} and'
-        f' {implied( sat[1000][1], s0[1000] )} those of the curves made with'
+        f' {implied( new, 1000, s0[1000] )} those of {fn} and'
+        f' {implied( old, 1000, s0[1000] )} those of the curves made with'
         ' OCLIMAX.' )
     msd = [ review.msd_at( f, measured[0][1] ) for f in ( new, old ) ]
     msd_comments = {}

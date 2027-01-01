@@ -284,9 +284,9 @@ def numbers():
     # Per data file of thermo_files(): Cv/Cp-1 and S/S-1 against the
     # smoothed values of Ma et al. at the temperatures of ma_at, with their
     # relative uncertainties, the mean Cv/Cp-1 over the measured points in
-    # the ranges of ma_ranges, and the change of the phonon energies implied
-    # by the entropy of Robie and Hemingway (dlnE, positive where the
-    # measured entropy is lower) at their temperatures.
+    # the ranges of ma_ranges, and the relative change of the phonon energies
+    # implied by the entropy of Robie and Hemingway (compare.softening_file,
+    # positive where the measured entropy is lower) at their temperatures.
     Tm, cpm, um = ma( 2 )
     Tsm, Sm, usm = ma( 4 )
     at = [ int( np.argmin( abs( Tm - t ) ) ) for t in ma_at ]
@@ -300,8 +300,7 @@ def numbers():
             'cv' : compare.cv_file( f, Tm[at] ) / ( cpm[at] / 2 ) - 1,
             's' : compare.entropy_file( f, Tsm[ats] ) / ( Sm[ats] / 2 ) - 1,
             'raw' : [ r[x].mean() for x in ranges ],
-            'dlnE' : ( compare.entropy_file( f, rh_T ) - np.asarray( rh_S )
-                       / 2 ) / ( 3 * compare.R ) }
+            'de' : compare.softening_file( f, rh_T, np.asarray( rh_S ) / 2 ) }
     unc = { 'cv' : um[at] / cpm[at], 's' : usm[ats] / Sm[ats],
             'raw' : [ ( u / cp )[x].mean() for x in ranges ] }
     return out, unc
@@ -330,7 +329,7 @@ def validation():
     r = { t : k for k, t in enumerate( rh_T ) }
     fo, f = files()[0][1], files()[2][1]
     m, mo = msd_at( f, 293 ), msd_at( fo, 293 )
-    x = np.exp( new['dlnE'][r[298.15]] )
+    x = 1 + new['de'][r[298.15]]
     msc = scaled_msd( f, x, 293 )
     rel = lambda a, b: f'{100 * ( a / b - 1 ):+.0f}%' # noqa: E731
     sowa = ueq[0][2]
@@ -367,8 +366,8 @@ def validation():
         ' 298.15 K (43.20 against 43.09 J/(K mol ZnO)). At higher'
         ' temperatures the phonons soften with thermal expansion: the'
         ' entropy of Robie and Hemingway implies phonon energies'
-        f' {pct( new["dlnE"][r[1000]] )} above those of {fn} at 1000 K and'
-        f' {pct( new["dlnE"][r[1800]] )} below at 1800 K.' )
+        f' {pct( new["de"][r[1000]] )} above those of {fn} at 1000 K and'
+        f' {pct( new["de"][r[1800]] )} below at 1800 K.' )
     vdos_reason = (
         'No measured phonon spectrum of ZnO is among the data used. The mean'
         f' squared displacements of {fn} at 293 K are {m["Zn"]:.4f} (Zn) and'
@@ -576,7 +575,7 @@ def summary( dev ):
         s = compare.entropy_file( f, [ 298.15 ] )[0]
         print( f'  S at 298.15K {s:.3f} J/(K mol atoms) (Robie and'
                ' Hemingway 21.60, Ma et al. 21.545)' )
-        x = np.exp( dev[lbl][1][0] )
+        x = 1 + dev[lbl][1][0]
         m = scaled_msd( f, x, 293.15 )
         print( f'  with energies scaled by {x:.3f} (entropy of Robie and'
                ' Hemingway at 298.15K), msd at 293.15K [Aa^2]: '

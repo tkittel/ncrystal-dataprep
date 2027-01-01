@@ -301,15 +301,16 @@ def plot_cp_low():
                    for k, v in calc.items() ) )
 
 def thermo_numbers():
-    # Cv/Cp-1 and the change of the phonon energies implied by the entropy,
-    # of each candidate, at the temperatures of Takahashi and Westrum from
-    # 10 K (per mol of atoms): T, {short label: (dc, ds)}.
+    # Cv/Cp-1 and the relative change of the phonon energies implied by the
+    # entropy (compare.softening_file), of each candidate, at the
+    # temperatures of Takahashi and Westrum from 10 K (per mol of atoms): T,
+    # {short label: (dc, ds)}.
     T, cp, S = takahashi()
     k = T >= 10
     T, cp, S = T[k], cp[k] / 2, S[k] / 2
     return list( T ), { short( lbl ) : (
         compare.cv_file( f, T ) / cp - 1,
-        ( compare.entropy_file( f, T ) - S ) / ( 3 * compare.R ) )
+        compare.softening_file( f, T, S ) )
                         for lbl, f in vdos_files() }
 
 def thermo():

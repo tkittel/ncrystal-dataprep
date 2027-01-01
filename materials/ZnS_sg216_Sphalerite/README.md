@@ -159,9 +159,9 @@ the curves are too soft):
 
 At 298.15K the entropy of NCrystal 4.4.6 is 29.70 J/(K mol atoms), of
 phonondb 29.29 and of the Materials Project DOS 29.40, measured 29.35: the
-curves of NCrystal 4.4.6 are 1.4% too soft, phonondb 0.3% too stiff. At 500,
-800 and 1300 K the entropy implies phonon energies 1.6%, 4.2% and 8.7% below
-those of phonondb, and +0.1%, -2.5% and -7.0% from those of NCrystal 4.4.6:
+curves of NCrystal 4.4.6 are 1.6% too soft, phonondb 0.3% too stiff. At 500,
+800 and 1300 K the entropy implies phonon energies 1.7%, 4.2% and 8.4% below
+those of phonondb, and +0.1%, -2.5% and -6.8% from those of NCrystal 4.4.6:
 thermal expansion softens the phonons, which the softer curves match by
 accident, not by better low energy modes. Cv/Cp-1 at 298K is -0.017
 (NCrystal 4.4.6) and -0.019 (phonondb).
