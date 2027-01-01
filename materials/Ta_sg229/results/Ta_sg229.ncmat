@@ -38,17 +38,19 @@ NCMAT v8
 # The frequencies are reproduced with a root mean square deviation of 2.3%
 # (chi^2 per mode 0.94). Against the heat capacity of the normal state of R.
 # J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), less gamma T,
-# its Cv is 7% below from 4 to 10K, 10% below from 10 to 30K and within 2%
-# from 30 to 300K, its Debye temperature at 0K 256K against 250K measured.
-# The mean squared displacement at 293K is 0.00438Aa^2 (B=0.346Aa^2), 8.1%
-# above the B=0.32(1)Aa^2 measured by X-ray diffraction and recommended by
-# N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
-# (1988) 396, https://doi.org/10.1107/S0108767387011929, which the measured
-# dispersion does not support: the two models of Woods and this one give
-# 0.00436 to 0.00439Aa^2. The entropy is 1.8% above that of NIST-JANAF (an
-# evaluation) at 298K. Harmonic phonons of universal machine-learned
-# potentials (e.g. MACE-OMAT-0) give 30% more msd: their transverse acoustic
-# branches are far too soft (c44 below half the measured one).
+# its Cv is on average 7% below from 4 to 10K and 10% below from 10 to 30K,
+# 4.0% below at 30K and within 2.6% from 40 to 300K, its Debye temperature
+# at 0K 256K against 250K measured. The mean squared displacement at 293K is
+# 0.00438Aa^2 (B=0.346Aa^2), 8.1% above the B=0.32(1)Aa^2 measured by X-ray
+# diffraction and recommended by N. M. Butt, J. Bashir, B. T. M. Willis and
+# G. Heger, Acta Cryst. A44 (1988) 396,
+# https://doi.org/10.1107/S0108767387011929, which the measured dispersion
+# does not support: the two models of Woods and this one give 0.00436 to
+# 0.00439Aa^2. The entropy is 1.8% above that of NIST-JANAF (an evaluation)
+# less gamma T at 298K. Harmonic phonons of the universal machine-learned
+# potentials tried give 27 to 136% more msd (MACE-OMAT-0 30%): their
+# transverse acoustic branches are far too soft (c44 9 to 61GPa against
+# 81.8GPa measured).
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #

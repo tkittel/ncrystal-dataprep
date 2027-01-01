@@ -2,7 +2,9 @@
 
 Proposed: a new VDOS, from the force constants that Sinha et al. 1970
 fitted to the dispersion they measured at 295K (`output/Y_sg194.ncmat`),
-the model behind the curve of the file. Until the maintainer decides,
+the model behind the curve of the file. Neither it nor the curve of the
+file passes the heat capacity check (Cv above the measured Cp from 10 to
+30K, see Dynamics). Until the maintainer decides,
 `results/Y_sg194.ncmat` keeps the data lines of NCrystal 4.4.6 with a new
 header.
 
@@ -43,9 +45,13 @@ Triage found no physics problem, checked here:
   1970) 0.855. The heat capacity (below) shows the same: the curve is too
   soft at low energies.
 - Anisotropy, left open by the triage: the measured B_c/B_a is 0.96
-  (U11 larger, anisotropy about 0.03), so the site is close to isotropic,
-  and the ML potential values of the triage (0.02 to 0.25) are not needed.
-  The measured shape changes cross sections by under 0.05%. No uij.
+  (U11 larger, anisotropy 0.04). The model of Sinha et al. 1970 (below)
+  gives the opposite: U33/U11 = 1.06 at 295K (anisotropy 0.059, above
+  `matutils.ANISO_THRESHOLD`, 0.05), from its eigenvectors on a 36^3 mesh
+  (`model_uij` in `scripts/plots.py`). With
+  the two in disagreement on the sign, and the ML potential values of the
+  triage spread from 0.02 to 0.25, the site is taken as isotropic. The
+  measured shape changes cross sections by under 0.05%. No uij.
 
 ## Dynamics: heat capacity
 
@@ -197,11 +203,20 @@ Debye temperatures from Cv of the proposed curve at 0, 5, 10, 15, 20, 30,
 232, 220, 204, 200, 201, 203, 206, 208K, Arblaster less gamma T 244.4(5)
 (Tsang), 244, 233, 216, 206, 204, 206, 207, 210K).
 
-- The model fixes the Debye temperature at 0K (246K against 244.4(5)K)
-  and Cv at 5K (+0.8% instead of +16.4%), and lowers the excess at 10
-  and 15K (10.5 and 13.2% instead of 19.5 and 17.6%). It is still above
-  Cp - gamma T from 10 to 30K, which a harmonic Cv can not be: about the
-  TA branches polarised in the basal plane along Gamma-M, fitted 5.6% low.
+- The model brings the Debye temperature at 0K to 246K (244.4(5)K
+  measured), but that value is set by the elastic constants at room
+  temperature that the model is fitted to (Smith and Gjevre 1960, Sinha et
+  al. p. 2432), so it is no independent test: the Debye temperature at 0K
+  of elastic constants used by Cetas et al. is 256K. Cv at 5K is +0.8%
+  instead of +16.4%, and the excess at 10 and 15K is lower (10.5 and 13.2%
+  instead of 19.5 and 17.6%). It is still above Cp - gamma T from 10 to
+  30K, which a harmonic Cv can not be. The measured dispersion does not
+  show why: at 10 and 15K Cv comes from modes of 2 to 10 meV (10 to 90% of
+  Cv, median 4.4 and 7.0 meV), and there the model is below some measured
+  TA points (Sigma4 TA(par) 12.6% at 8.40 meV, xi=0.3, Delta5 TA 7.6 and
+  9.6% at 6.9 and 7.4 meV) and above others (Delta5 TA 4 to 5% at 3.9 and
+  4.3 meV). Phonons measured at 295K may also stiffen on cooling, as the
+  elastic constants do.
 - B at 295K 0.860 Aa^2, 4.9% (2.0 sd) above the X-ray value of Gopi
   Krishna and Sirdeshmukh 0.82(2) (file 0.883, +7.7%, 3.2 sd). Sears and
   Shelley 1991 (fitted to the spectrum of the same model) 0.855.
@@ -213,8 +228,11 @@ Debye temperatures from Cv of the proposed curve at 0, 5, 10, 15, 20, 30,
   msd comes from the VDOS.
 
 The model is better than the curve of the file below 20K and in the msd,
-and the same elsewhere: it is proposed (`output/Y_sg194.ncmat`, header with
-the remaining fault). The choice is in `open.json`.
+and the same elsewhere. Neither passes the heat capacity check (Cv above
+the measured Cp at 10 to 30K, by more than the uncertainty of the data),
+so no candidate agrees with all measurements. The model is in
+`output/Y_sg194.ncmat` (header with the remaining fault), and the choice is
+the maintainer's (`open.json`).
 
 ## Born-von Karman model of Wakabayashi et al. 1982 (no data candidate)
 
@@ -284,7 +302,7 @@ Table III.
 ## Validation data (`results/datalib/`)
 
 - Total cross sections: Schmunk et al. 1960 (11634004), Rustad et al.
-  1954 (11886007), Koester et al. 1981 (21842022), Seth et al. 1958
+  1966 (11886007, report NYO-72-28), Koester et al. 1981 (21842022), Seth et al. 1958
   (11788005). Rustad et al. and Schmunk et al. agree within 1% (median)
   from 4 meV to 1 eV, Seth et al. are 3% below from 0.5 to 10 eV,
   Koester et al. 1% above at 1.26 and 5.19 eV. Below the Bragg cut-off
@@ -305,7 +323,8 @@ Table III.
 ## Open issues
 
 - Whether the VDOS of the model of Sinha et al. 1970 replaces the curve
-  of the file (proposed). Its remaining fault: Cv 10 to 13% above
+  of the file (proposed, no candidate passes the heat capacity check). Its
+  remaining fault: Cv 10 to 13% above
   Arblaster 2013 less gamma T at 10 and 15K. Question in `open.json`.
 - The Born-von Karman model of Wakabayashi et al. 1982 does not give a
   VDOS without the delta1 and delta3 the paper leaves out (theta0 232 to

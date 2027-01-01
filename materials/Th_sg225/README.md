@@ -3,7 +3,7 @@
 A quick fix (see `docs/process.md`): the header only. The data lines are
 those of Th_sg225.ncmat of NCrystal 4.4.6 (`matutils.with_header`).
 Proposed for the maintainer: `output/Th_sg225.ncmat`, the same structure
-with the VDOS of the force constants Reese, Sinha and Peterson 1973 fitted
+with the VDOS of the force constants of Reese, Sinha and Peterson 1973 fitted
 to the dispersion they measured (see Dynamics). The validation page is
 written for it.
 
@@ -65,7 +65,11 @@ cross sections at 293K 12%, 9% and 7% higher at 0.5, 0.8 and 1 Aa.
   the force constants of their seventh neighbour Born-von Karman model
   fitted to them and to the elastic constants of Armstrong et al. (Table
   III, all 24 in Squires' notation, fifth and seventh neighbours axially
-  symmetric). Both in `input/` (`scripts/fetch.py`, two independent
+  symmetric by the text, p. 1334). The printed seventh neighbour constants
+  are not axially symmetric: from the other five, alpha2(321) would be
+  -0.008, printed 0.043 (page image checked), and with -0.008 the model is
+  unstable. They are used as printed, which reproduce Table I (below). Both
+  in `input/` (`scripts/fetch.py`, two independent
   transcriptions checked against the page). Also quoted there (p. 1335):
   the electronic heat capacity coefficient 11.2e-4 cal/(K^2 mol) (4.69
   mJ/(K^2 mol)) of Gordon et al. and of Smith and Wolcott, and the Debye
@@ -135,10 +139,10 @@ et al. and Smith and Wolcott, as quoted by Reese et al.). With the
 electronic part left in, the gaps would be smaller (Cv +17.5% at 20K,
 energies 4.9 to 6.0% too low at 50 to 100K for the file).
 
-| mean Cv/(Cv-gamma T)(measured)-1 | 20-30K | 30-50K | 50-100K | 100-200K | 200-300K |
+| mean Cv/(Cv-gamma T)(measured)-1 (rows, ends included) | 20-30K | 30-50K | 50-100K | 100-200K | 200-298K |
 | --- | --- | --- | --- | --- | --- |
-| NCrystal 4.4.6 (Korshunov 1985) | +15.1% | +6.9% | +2.8% | +0.3% | -2.8% |
-| proposed (Reese et al. 1973) | +10.3% | +5.1% | +2.3% | +0.2% | -2.8% |
+| NCrystal 4.4.6 (Korshunov 1985) | +12.8% | +6.4% | +2.6% | -0.3% | -2.8% |
+| proposed (Reese et al. 1973) | +8.8% | +4.9% | +2.1% | -0.4% | -2.8% |
 
 | phonon energies from entropy | 20K | 50K | 100K | 150K | 200K | 250K | 298.16K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -151,8 +155,10 @@ Debye temperature at 0K: file 138.7K, proposed 157.7K, calorimetry
 100K, so the comparison rests on 20 to 100K (and the entropy). Both
 curves exceed the measured Cv below 100K, as phonons measured (or, for
 the file, of unknown origin) at room temperature are softer than at low
-temperatures: no candidate agrees within the measurements there, the
-proposed one is closer in every range and at every temperature.
+temperatures: no candidate agrees within the measurements there. The
+proposed one is closer in Cv at every row from 20 to 120K (by 6.1% at 20K,
+0.2% at 100K) and in entropy at every temperature. From 150K up the file is
+closer in Cv, by 0.1% or less (150K: -0.37% against -0.47%).
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
@@ -168,8 +174,10 @@ Effect of the proposed file at 293.15K: Bragg cross sections at 0.5, 0.8,
 
 Decision: the force constants of Reese et al. are proposed. They are the
 phonons measured at room temperature, where the file is used, and do
-better than the file in every check (heat capacity in every range,
-entropy at every temperature, Debye temperature at 0K). The question is
+better than the file in the checks that tell the two apart (heat capacity
+from 20 to 100K, entropy at every temperature, Debye temperature at 0K).
+Above 100K their Cv differ by less than 0.2%, less than Cp - Cv. The
+question is
 in `open.json`.
 
 ## Validation

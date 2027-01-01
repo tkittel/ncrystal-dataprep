@@ -23,14 +23,14 @@ NCMAT v8
 #
 # The VDOS curve was calculated for NCrystal from the harmonic phonons of
 # the universal machine-learned potential SevenNet-MF-ompa (OMat24 head) at
-# the measured cell (a=3.30256Aa), with finite displacements in a supercell
-# of 5x5x5 cubic cells (phonopy). The mean squared displacement at 293K is
-# 0.00568Aa^2, 40% above the B=0.32(1)Aa^2 measured by X-ray diffraction
-# (Butt et al., Acta Cryst. A44 (1988) 396). The elastic constants of the
-# potential (c11, c12, c44 = 212, 123, 42GPa from the acoustic branches) are
-# far from the measured ones (260.9, 157.4, 81.8GPa at 300K): the transverse
-# acoustic branches are too soft, which the zone boundary frequencies
-# (within 5% of the measured ones) do not show.
+# the cell of COD 1541266 (a=3.30256Aa), with finite displacements in a
+# supercell of 5x5x5 cubic cells (phonopy). The mean squared displacement at
+# 293K is 0.00568Aa^2, 40% above the B=0.32(1)Aa^2 measured by X-ray
+# diffraction (Butt et al., Acta Cryst. A44 (1988) 396). The elastic
+# constants of the potential (c11, c12, c44 = 212, 123, 42GPa from the
+# acoustic branches) are far from the measured ones (260.9, 157.4, 81.8GPa
+# at 300K): the transverse acoustic branches are too soft, which the zone
+# boundary frequencies (within 5% of the measured ones) do not show.
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #

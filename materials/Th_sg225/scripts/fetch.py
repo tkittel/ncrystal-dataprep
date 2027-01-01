@@ -148,7 +148,9 @@ reese3 = ( """\
 # (units in 10^4 dyn/cm). Footnote a: notation as in Ref. 6 (Squires).
 # Printed p. 1336, PDF p. 5.
 # Fit: 7th-neighbour model; 5th and 7th neighbour forces restricted to
-# axially symmetric.
+# axially symmetric. The printed 7th-neighbour constants are not: the axial
+# value of alpha2(321) from the other five is -0.008 (printed 0.043), with
+# which the model is unstable. Used as printed (they reproduce Table I).
 # Sample: Th single crystal c. 1 cm diam x 2.0 cm, strain-annealed; typical
 # impurities O 80, C 55, N 30 ppm. Room temperature (Fig. 1 says 296 K).
 # Triple-axis, constant Q.

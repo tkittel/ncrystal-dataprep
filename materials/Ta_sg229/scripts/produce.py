@@ -313,17 +313,19 @@ and to the elastic constants at 300K (Table II, c11, c12, c44 = 260.9,
 The frequencies are reproduced with a root mean square deviation of
 {{rms}}% (chi^2 per mode {{chi2}}). Against the heat capacity of the
 normal state of R. J. Corruccini and J. J. Gniewek, NBS Monograph 21
-(1960), less gamma T, its Cv is {{cv4}}% below from 4 to 10K, {{cv10}}%
-below from 10 to 30K and within {{cv30}}% from 30 to 300K, its Debye
-temperature at 0K {{th0}}K against {{th0m}}K measured. The mean squared
+(1960), less gamma T, its Cv is on average {{cv4}}% below from 4 to 10K
+and {{cv10}}% below from 10 to 30K, {{cv30a}}% below at 30K and within
+{{cv30}}% from 40 to 300K, its Debye temperature at 0K {{th0}}K against
+{{th0m}}K measured. The mean squared
 displacement at 293K is {{msd}}Aa^2 (B={{b}}Aa^2), {{butt}}% above the
 B=0.32(1)Aa^2 measured by X-ray diffraction and recommended by
 {ref_butt}, which the measured dispersion does not support: the two
 models of Woods and this one give {{msd_range}}Aa^2. The entropy is
-{{s298}} that of NIST-JANAF (an
-evaluation) at 298K. Harmonic phonons of universal machine-learned
-potentials (e.g. MACE-OMAT-0) give 30% more msd: their transverse acoustic
-branches are far too soft (c44 below half the measured one).
+{{s298}} that of NIST-JANAF (an evaluation) less gamma T at 298K.
+Harmonic phonons of the universal machine-learned potentials tried give
+{{mlip_msd}}% more msd (MACE-OMAT-0 30%): their transverse acoustic
+branches are far too soft (c44 {{mlip_c44}}GPa against 81.8GPa
+measured).
 """
 
 dyn_woods = f"""
@@ -361,7 +363,7 @@ squared displacement at 293K is {{msd}}Aa^2 (B={{b}}Aa^2).
 
 dyn_mlip = """
 The VDOS curve was calculated for NCrystal from the harmonic phonons of
-the universal machine-learned potential {pot} at the measured cell
+the universal machine-learned potential {pot} at the cell of COD 1541266
 (a=3.30256Aa), with finite displacements in a supercell of {n}x{n}x{n}
 cubic cells (phonopy). The mean squared displacement at 293K is
 {msd}Aa^2, {butt}% above the B=0.32(1)Aa^2 measured by X-ray diffraction
@@ -409,10 +411,12 @@ def write( dyn, name, set_dyn, where = 'output', **kw ):
 # Numbers quoted in the headers (printed by scripts/plots.py).
 quoted = {
     'refit' : { 'nmodes' : '53', 'rms' : '2.3', 'chi2' : '0.94',
-                'cv4' : '7', 'cv10' : '10', 'cv30' : '2', 'th0' : '256',
+                'cv4' : '7', 'cv10' : '10', 'cv30a' : '4.0', 'cv30' : '2.6',
+                'th0' : '256',
                 'th0m' : '250', 'msd' : '0.00438', 'b' : '0.346',
                 'butt' : '8.1', 'msd_range' : '0.00436 to 0.00439',
-                's298' : '1.8% above' },
+                's298' : '1.8% above', 'mlip_msd' : '27 to 136',
+                'mlip_c44' : '9 to 61' },
     'woods' : { 'c11' : '258.0', 'c12' : '160.2', 'c44' : '74.2',
                 'msd' : '0.00439', 'b' : '0.347' },
     'zb' : { 'rms' : '9.4', 'cv10' : '26', 'msd' : '0.00396', 'b' : '0.313' },

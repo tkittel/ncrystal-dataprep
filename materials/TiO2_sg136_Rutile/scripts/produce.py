@@ -133,8 +133,9 @@ average {s:.2f} times below those measured at 300K [3], as expected for
 these strongly anharmonic modes [4]. Phonon energies below {e1:g}meV (the TA
 modes) are therefore scaled up by {s:.2f}, tapering linearly to no change at
 {e2:.1f}meV, where the taper is chosen to reproduce the measured entropy at
-298.15K [5]. From 100 to 1000K the entropy then implies phonon energies
-within {sd} of the curves (instead of up to {sd0} higher), and the
+298.15K [5]. From 200 to 1000K the entropy then implies phonon energies
+within {sd} of the curves ({sd100} lower at 100K), instead of {sd0}
+higher ({sd0100} at 100K), and the
 mean squared displacements at 293K are {mti}Aa^2 (Ti) and {mo}Aa^2 (O)
 (instead of {mti0}Aa^2 and {mo0}Aa^2). Neutron diffraction [6] gives
 0.0061Aa^2 and 0.0046Aa^2.
@@ -410,13 +411,16 @@ def main():
     e2 = taper( s )
     c, c0 = proposed( s, e2 ), curves()
     m, m0 = ( msd( with_curves( composer( '' ), x ) ) for x in ( c, c0 ) )
-    sdev, sdev0 = ( max( abs( softening( x, t ) )
-                         for t in ( 100, 200, 298.15, 500, 1000 ) )
-                    for x in ( c, c0 ) )
+    # Softening from the entropy: largest |value| from 200 to 1000 K, the
+    # value at 100 K, and the range from 200 to 1000 K of the curves.
+    sdev = max( abs( softening( c, t ) ) for t in ( 200, 298.15, 500, 1000 ) )
+    s0 = [ softening( c0, t ) for t in ( 200, 298.15, 500, 1000 ) ]
     comp = with_curves( composer( text( dyn_new.format(
         s = s, e1 = 1e3 * e1, e2 = 1e3 * e2, sd = f'{sdev:.1%}',
-        sd0 = f'{sdev0:.0%}', mti = m['Ti'], mo = m['O'], mti0 = m0['Ti'],
-        mo0 = m0['O'] ) ) ), c )
+        sd100 = f'{-softening( c, 100 ):.1%}',
+        sd0 = f'{100 * min( s0 ):.0f} to {max( s0 ):.0%}',
+        sd0100 = f'{softening( c0, 100 ):.0%}', mti = m['Ti'], mo = m['O'],
+        mti0 = m0['Ti'], mo0 = m0['O'] ) ) ), c )
     matutils.write_ncmat( comp, fn.replace( '.ncmat', '_tascaled.ncmat' ),
                           where = 'output' )
     comp = with_curves( composer( text( dyn_unscaled.format(

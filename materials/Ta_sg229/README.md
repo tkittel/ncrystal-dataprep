@@ -16,11 +16,12 @@ tantalum) and for windows.
   to the 53 distinct phonon frequencies measured by Woods at 296K and to the
   elastic constants of Featherston and Neighbours 1963 at 300K. It
   reproduces the frequencies with a root mean square deviation of 2.3%
-  (chi^2 per mode 0.94). Heat capacity against Corruccini and Gniewek 1960
-  (NBS Monograph 21) less gamma T: 7% below from 4 to 10K, 10% below from
-  10 to 30K, within 2% from 30 to 300K, Debye temperature at 0K 256K
-  against 250K. Entropy 0.6% above the integrated one at 298K, 1.8% above
-  NIST-JANAF.
+  (chi^2 per mode 0.94, per degree of freedom 1.36). Heat capacity against
+  Corruccini and Gniewek 1960 (NBS Monograph 21) less gamma T: on average
+  7% below from 4 to 10K and 10% below from 10 to 30K, 4.0% below at 30K,
+  within 2.6% from 40 to 300K, Debye temperature at 0K 256K against 250K.
+  Entropy 0.6% above the integrated one at 298K, 1.8% above NIST-JANAF
+  (both less gamma T).
 - **Displacements**: msd at 293.15K 0.00438 Aa^2 (B=0.346 Aa^2), 8.1% above
   B=0.32(1) Aa^2 of Butt et al. 1988 (2.6 standard deviations, one X-ray
   study). The measured dispersion does not support that B: the two models
@@ -200,11 +201,11 @@ per branch (%):
 | SevenNet-MF-ompa, OMat24 head | -7.6% | 11.4% | 28.64 | -4.7/6.2 | -12.2/14.8 | -4.7/5.7 | -1.2/1.2 | -17.8/20.7 | -3.5/8.2 | -6.7/9.9 |
 
 The third-neighbour fit, exact at H and N, misses the dip of the
-longitudinal branch along [zzz] (2.70 THz measured at z=0.7) and is up to
-18% off between the fitted points. Frequencies at the zone boundary (THz,
+longitudinal branch along [zzz] (2.70 THz measured at z=0.7): between the
+fitted points that branch is 18.8% off (rms), 47.8% at z=0.7. Frequencies at the zone boundary (THz,
 measured: H 5.03, N L 4.35, N T1 2.63, N T2 4.35), elastic constants from
-the slopes of the branches (GPa, measured at 300K: 260.9, 157.4, 81.8, at
-0K: 266.3, 158.2, 87.4) and the Debye temperature at 0K of those elastic
+the slopes of the branches at z=0.01 (GPa, measured at 300K: 260.9,
+157.4, 81.8, at 0K: 266.3, 158.2, 87.4) and the Debye temperature at 0K of those elastic
 constants (average of 1/v^3 over directions):
 
 | VDOS | H | N L | N T1 | N T2 | c11 | c12 | c44 | Debye temperature |
@@ -224,8 +225,10 @@ constants (average of 1/v^3 over directions):
 | SevenNet-0 | 3.18 | 3.50 | 1.78 | 2.86 | 246.7 | 160.9 | 9.4 | 129.0K |
 | CHGNet 0.3.0 | 3.32 | 4.15 | 1.11 | 2.42 | 203.0 | 146.7 | 32.7 | 174.9K |
 
-The general model of Woods as printed fits the frequencies as well as the
-proposal but has c44 9% below the measured one, the axially symmetric one
+For the Born-von Karman models the limit z -> 0 gives the same elastic
+constants within 0.1 GPa, except c12 of the axially symmetric model of
+Woods, 32.7 GPa. The general model of Woods as printed fits the frequencies
+as well as the proposal but has c44 9% below the measured one, the axially symmetric one
 has c12 = 33 GPa. Both were fitted to the frequencies alone, whose first
 points (z = 0.1) do not fix the slopes. The best potentials are close to
 the measured frequencies at the zone boundary, but all have transverse
@@ -275,9 +278,9 @@ section at 293.15K and 1 Aa against the proposal:
 | other potentials | 0.0056 to 0.0103 | +37 to +155% | |
 
 All three models fitted to the measured dispersion give 0.00436 to
-0.00439 Aa^2, whatever their range and elastic constants: the dispersion
-fixes the msd within 1%. Butt et al. recommend B=0.32(1) Aa^2 from one
-X-ray study (Behr et al. 1983), 8% below. With their msd the Bragg cross
+0.00439 Aa^2, whatever their range and elastic constants. Butt et al.
+recommend B=0.32(1) Aa^2 from one X-ray study (Behr et al. 1983), 7.5%
+below. With their msd the Bragg cross
 section at 293.15K would be 2.4% higher than that of the proposal at 1 Aa
 and 5.3% at 0.6 Aa.
 
@@ -286,27 +289,28 @@ and 5.3% at 0.6 Aa.
 Heat capacity and entropy against Corruccini and Gniewek 1960, Cp less
 gamma T with gamma = 5.7 mJ/(K^2 mol) of its Table 3, entropy integrated
 from it (`results/plots/lowtemp.svg`). Cv: mean of Cv/(Cp - gamma T) - 1
-over the rows in each range. theta0: Debye temperature at 0K, from Cv/T^3
-at 1K (of the curve as NCrystal extends it, E^2 below the grid):
+over the rows in each range (from its lower end, below its upper end, 300K
+included). theta0: Debye temperature at 0K, from the E^2 law at the first
+point of the curve (as NCrystal extends it):
 
 | VDOS | theta0 | Cv 4-10K | 10-30K | 30-60K | 60-100K | 100-200K | 200-300K | S 20K | S 50K | S 100K | S 298K |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | measured | 250K | | | | | | | | | | |
 | fit to Woods and elastic constants (proposed) | 256K | -7.3% | -10.1% | -1.6% | +0.4% | +1.0% | +2.0% | -11.4% | -3.0% | -0.7% | +0.6% |
-| Woods, general model as printed | 248K | -1.3% | -11.8% | -1.9% | +0.6% | +1.1% | +2.0% | -13.2% | -3.6% | -0.7% | +0.6% |
-| third-neighbour fit | 259K | -13.7% | -25.8% | -11.5% | -2.9% | -0.1% | +1.7% | -27.3% | -14.3% | -6.7% | -2.3% |
+| Woods, general model as printed | 247K | -1.3% | -11.8% | -1.9% | +0.6% | +1.1% | +2.0% | -13.2% | -3.6% | -0.7% | +0.6% |
+| third-neighbour fit | 258K | -13.7% | -25.8% | -11.5% | -2.9% | -0.1% | +1.7% | -27.3% | -14.3% | -6.7% | -2.3% |
 | MACE-OMAT-0 | 185K | +115% | +29.4% | +10.1% | +4.5% | +2.3% | +2.4% | +33.2% | +12.8% | +7.4% | +4.3% |
 | SevenNet-MF-ompa, OMat24 head | 196K | +101% | +33.6% | +10.8% | +4.6% | +2.3% | +2.4% | +37.4% | +13.9% | +7.8% | +4.5% |
 
 The Debye temperature from the measured Cp - gamma T falls from 250K at
 0K to 232K at 10K, 224K at 20K and 222K at 25 to 30K, and is 228K from 60
 to 100K. That of the proposal is 253K at 5K, 246K at 10K, 229K at 20K and
-226 to 227K from 25 to 100K: from 20K on it is within 2% of the measured
-one, below 15K it lacks low energy modes. The theta0 of the elastic
+226 to 227K from 25 to 100K: from 20K on it is within 2.6% of the measured
+one (within 1% from 40 to 100K), below 15K it lacks low energy modes. The theta0 of the elastic
 constants at 0K (264K, Featherston and Neighbours) is above the
 calorimetric 250K too (their Table VII gives 261.9K against 231 to 255K
 from calorimetry). The general model of Woods as printed has the right
-theta0 (248K) only through its too small c44. The rows from 4 to 8K
+theta0 (247K) only through its too small c44. The rows from 4 to 8K
 scatter by about 6% in the lattice part, from the three digits of the
 table. The third-neighbour fit is far too stiff below 60K, the potentials
 too soft.
@@ -352,14 +356,15 @@ the phonons.
 
 Proposed: the seventh-neighbour model fitted to the dispersion of Woods
 and the elastic constants of Featherston and Neighbours at 300K. It
-reproduces the measured frequencies within their errors (chi^2 per mode
-0.94) and the elastic constants, and it is the closest to the measured
+reproduces the measured frequencies about within their errors (chi^2 per
+mode 0.94, per degree of freedom 1.36) and the elastic constants, and it is the closest to the measured
 heat capacity from 10 to 100K and to the integrated entropy (within 0.7%
 from 100 to 298K). It replaces the third-neighbour fit, which agrees with
 the B of Butt et al. but departs by 9.4% from the measured dispersion and
 by 26% from the heat capacity from 10 to 30K. The msd of the proposal is
-8.1% above that B (2.6 standard deviations), but any model of the measured
-dispersion gives it within 1%, so the single X-ray value is the outlier.
+8.1% above that B (2.6 standard deviations), but all three models fitted
+to the measured dispersion give 0.00436 to 0.00439 Aa^2, so the dispersion
+does not support the single X-ray value.
 Below 15K the proposal still lacks low energy modes (Cv 7% low from 4 to
 10K, 10% from 10 to 30K).
 No potential agrees with the measurements, so none is proposed. A decision
@@ -408,15 +413,15 @@ At 293.15K and 1 Aa: absorption 11.46 barn, Bragg 4.23 barn, inelastic
 
 `results/datalib/` (checked with `ncdatalibtool check -n biome` in a clone
 of ncrystal-datalib): total cross sections (Schmunk, Evans, Christensen,
-others on request), heat capacity (Corruccini and Gniewek 1960 from 4K,
-NIST-JANAF as calculated) and entropy (integrated from Corruccini and
+others on request), heat capacity from 4 to 200K (Corruccini and Gniewek
+1960, NIST-JANAF as calculated, ending where Cp - Cv, 0.6% of Cp at 200K,
+is as large as the differences between the candidates) and entropy (integrated from Corruccini and
 Gniewek and NIST-JANAF, both as calculated),
 msd (Butt et al., and Sears and Shelley as calculated), vdos without data,
 and the dispersion (Table I of Woods, sound velocities of Featherston and
 Neighbours at 300K, the branches of the proposal, and on request those of
 the general model of Woods as printed, of the third-neighbour fit and of
-MACE-OMAT-0). The file of the third-neighbour fit is shown by default, the
-others on request.
+MACE-OMAT-0). The files of the other candidates are all on request.
 
 ## Limits
 

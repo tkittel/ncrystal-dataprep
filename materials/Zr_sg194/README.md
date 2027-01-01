@@ -26,7 +26,8 @@ Born-von Karman model).
   Johnston 1951 from 30 to 60K and 5% from 60 to 100K, 2.9% above Cp of
   NIST-JANAF at 100K (both with the electronic part), msd at 293K 6% above
   the Sears and Shelley 1991 model of the dispersion measured by Stassis
-  et al. 1978. Why the site is isotropic. Lines within 80 characters.
+  et al. 1978 (where the model of Stassis et al. gives 5%, so the msd does
+  not tell the two apart). Why the site is isotropic. Lines within 80 characters.
 
 ## Review
 
@@ -110,7 +111,8 @@ the tail of a larger one, up to 12% at 30 to 35K. The conclusion stands
 C. Stassis, J. Zarestky, D. Arch, O. D. McMasters and B. N. Harmon, Phys.
 Rev. B 18 (1978) 2632, measured the phonons of a Zr single crystal (Hf
 below 100 ppm) by inelastic neutron scattering at 5.5, 295, 773 and 1007K
-(Table I, meV, 93 energies at 295K) and fitted a sixth-neighbour modified
+(Table I, meV, 93 energies at 295K, 83 distinct modes when energies at
+the same wave vector within 0.1 meV are merged) and fitted a sixth-neighbour modified
 axially symmetric (MAS) model of DeWames et al. to those at 295K (Table
 II, 10^3 dyn/cm). `scripts/bvkmodel.py` builds it with `bvk.hcp_mas`
 (positions and the form Phi_ij = K R_i R_j / R^2 + C_B delta_ij as in
@@ -127,10 +129,10 @@ Per branch at 295K (rms, `plots/dispersion.svg`): TA, LA, TO, LO along
 1.9, LO 1.2, TO(perp) 1.1, TO(par) 1.2%, along [xixi0] TA(perp) 2.6,
 TA(par) 4.1, LA 3.2, LO 2.0, TO(perp) 2.9, TO(par) 2.4%. At 773 and
 1007K the model is 6.3% and 7.5% above the measured energies on average.
-At 5.5K the energies measured at both temperatures are 1 to 5% higher
-than at 295K (TA at A 4.9%, E2g 3.9 to 4.4%), but for the B1g mode and
-the LO branch near Gamma along [00xi] (8% and 2 to 3% lower, see the
-misprint below).
+Of the seven modes measured at both 5.5K and 295K, three are higher at
+5.5K (TA at A 4.9%, E2g 3.9 to 4.4%, LA at A 1.2%), LO along [00xi] at
+xi=0.3 0.8% higher, and three lower: LO along [00xi] at xi=0.1 and 0.2
+(2.8 and 1.9%) and the B1g mode (5.9 to 8.2%, see the misprint below).
 
 ![Dispersion](results/plots/dispersion.svg)
 
@@ -147,11 +149,14 @@ from Cv of the proposed curve at 20.9 to 102.0K: 242, 239, 239, 242, 245,
 
 - The model halves the excess over Cp from 30 to 100K (4.3% and 0.9%
   instead of 9.9% and 5.0%) and the entropy excess at 50 and 100K. It is
-  still 4 to 5% above Cp from 25 to 60K, which a harmonic Cv can not be:
-  the model is fitted at 295K, and phonons are stiffer at low
-  temperatures. The same curve 3% stiffer, about the stiffening measured
-  at 5.5K, is below Cp at all points (1.2 to 3% from 25 to 100K). It is
-  shown only to size the effect: no low temperature model is held.
+  still above Cp at every point from 25 to 95K (up to 7.9% at 31.07K, 3.4
+  to 3.6% from 41 to 54K, 0.1 to 1.3% from 65 to 95K), which a harmonic Cv
+  can not be, and 0.4 to 1.9% below it from 100 to 150K: the model is
+  fitted at 295K, and some phonons are stiffer at low temperatures. The
+  same curve 3% stiffer, about the stiffening of the TA mode at A and the
+  E2g mode measured at 5.5K, is at or below Cp from 28 to 150K (+0.3% at
+  31.07K, otherwise 0.1 to 2.6% below). It is shown only to size the
+  effect: no low temperature model is held.
 - msd at 293.15K: B 0.600 Aa^2 (file 0.606, Sears and Shelley 1991
   0.570). The model of Sears and Shelley has <nu^-2> 0.1045 THz^-2 and
   <nu^2> 17.41 THz^2. Those of the model of Table II are 0.1100 and 16.63
@@ -165,8 +170,11 @@ from Cv of the proposed curve at 20.9 to 102.0K: 242, 239, 239, 242, 245,
 - Materials Project mp-131 stays out (54 imaginary modes).
 
 The model is clearly better than the curve of the file and rests on
-measured phonons, so it is proposed (`output/Zr_sg194.ncmat`, header
-with the remaining fault). The choice is in `open.json`.
+measured phonons, but neither passes the heat capacity check (Cv above
+the measured Cp from 25 to 95K, beyond the 0.3% scatter of the points), so
+no candidate agrees with all measurements. The model is in
+`output/Zr_sg194.ncmat` (header with the remaining fault), and the choice
+is the maintainer's (`open.json`).
 
 ## Sources
 
@@ -190,11 +198,12 @@ xi=0 and 1007K as 4.68 THz: Table I of Stassis et al. has 20.10 meV
 ## Validation data (`results/datalib/`)
 
 - Total cross sections: Salama et al. 1973 (30468008), Joki et al. 1961
-  (11635006, within 3%), Egelstaff 1952 (21144003, 4 to 10% above),
+  (11635006, within 3% from 20 meV to 10 eV), Egelstaff 1952 (21144003, 4 to 10% above),
   Rapeanu et al. 1973 (30726002), Koester et al. 1981 and Malik et al.
-  1970 on request (within 1.2%). Below the Bragg cut-off: Palevsky 1955
-  (11782006) +10% at 300K, +26% at 120K, +40% at 1039K (median,
-  `plots/xs_cold.svg`). 14225003 (zirconia) stays out.
+  1970 on request (within 1.2%, medians of 2 and 4 points). Below the
+  Bragg cut-off: Palevsky 1955 (11782006) +11% at 300K, +27% at 120K,
+  +42% at 1039K (median against the proposed file, the file of NCrystal
+  4.4.6 +10%, +26%, +40%, `plots/xs_cold.svg`). 14225003 (zirconia) stays out.
 - Heat capacity and entropy: Skinner and Johnston 1951 (points from 14K,
   entropy of Table II from 25K) and NIST-JANAF Zr-002 from 100K,
   electronic part not removed (no measured gamma held).
@@ -206,8 +215,9 @@ xi=0 and 1007K as 4.68 THz: Table I of Stassis et al. has 20.10 meV
 ## Open issues
 
 Whether the VDOS of the model of Stassis et al. 1978 replaces the curve
-of the file (proposed). Its remaining fault: fitted at 295K, it is 4 to
-5% above Cp from 25 to 60K. No measured gamma and no Debye-Waller factor
+of the file (proposed, no candidate passes the heat capacity check). Its
+remaining fault: fitted at 295K, it is above Cp from 25 to 95K, by up to
+7.9% at 31K. No measured gamma and no Debye-Waller factor
 of Zr are held. Question in `open.json`.
 
 ## References

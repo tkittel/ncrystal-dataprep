@@ -167,7 +167,7 @@ def elastic_limit():
     # constants of Table II and from the slopes of the model at xi = 0.002,
     # and the Debye temperatures at 0K of both (Christoffel equation, 40000
     # random directions), for the cell of the proposed file; also those of
-    # the VDOS curves of the files (E^2 below their grids).
+    # the VDOS curves of the files (the E^2 law at their first points).
     a = produce.seki_a( temp )
     rho = 4 * mass() * bvk.AMU / ( 1e-10 * a )**3
     c = compare.elastic_cubic( *elastic() )
@@ -192,7 +192,7 @@ def elastic_limit():
            f' {theta( christoffel( n ) ):.1f}K, model slopes'
            f' {theta( slopes( n ) ):.1f}K, text {zs_theta0}K, '
            + ', '.join( f'{lbl}'
-                        f' {compare.theta0( *compare.full_vdos( f ) ):.1f}K'
+                        f' {compare.theta0_e2( f ):.1f}K'
                         for lbl, f in files() ) )
 
 # Mauger et al. 2014, Fig. 11 (digitised): spectra of 57Fe (foil, 95%

@@ -27,8 +27,9 @@ NCMAT v8
 # these strongly anharmonic modes [4]. Phonon energies below 11meV (the TA
 # modes) are therefore scaled up by 1.50, tapering linearly to no change at
 # 43.8meV, where the taper is chosen to reproduce the measured entropy at
-# 298.15K [5]. From 100 to 1000K the entropy then implies phonon energies
-# within 5.1% of the curves (instead of up to 16% higher), and the
+# 298.15K [5]. From 200 to 1000K the entropy then implies phonon energies
+# within 1.2% of the curves (5.1% lower at 100K), instead of 7 to 11%
+# higher (16% at 100K), and the
 # mean squared displacements at 293K are 0.0060Aa^2 (Ti) and 0.0045Aa^2 (O)
 # (instead of 0.0119Aa^2 and 0.0053Aa^2). Neutron diffraction [6] gives
 # 0.0061Aa^2 and 0.0046Aa^2.

@@ -39,7 +39,9 @@ NCMAT v8
 # Shelley, Acta Cryst. A47 (1991) 441,
 # https://doi.org/10.1107/S0108767391002970, fitted to the phonon spectrum
 # from the dispersion measured by C. Stassis et al., Phys. Rev. B 18 (1978)
-# 2632, https://doi.org/10.1103/PhysRevB.18.2632.
+# 2632, https://doi.org/10.1103/PhysRevB.18.2632. The force constants that
+# Stassis et al. fitted to that dispersion give 5% above it too, so the msd
+# does not tell the two apart.
 #
 # The site (-6m2) allows different displacements in the basal plane and
 # along c. No measured values were found, and they are taken as isotropic

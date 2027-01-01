@@ -66,7 +66,7 @@ gamma_reference = "10.1063/1.555935"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Alcock et al. 1993 below 298.15 K and NIST-JANAF from 100 K, less the electronic part. The entropy at a temperature tests the phonon energies there. Mg_sg194.ncmat, from phonons at 290 K, is 2.8% above Alcock et al. at 50 K, 2.5% at 100 K, 0.8% at 200 K and 0.2% below at 298 K, which implies phonon energies 0.8 to 1.5% higher from 50 to 200 K and 0.2% lower at 298 K than those of the spectrum, within the uncertainty of 0.2 J/(K mol) of the standard entropy (0.8% in the phonon energies). The phonons of Materials Project mp-153 (DFT, not shown) are 1.8% below at 298 K: phonon energies 2.5% too high."
+comment = "Alcock et al. 1993 below 298.15 K and NIST-JANAF from 100 K, less the electronic part. The entropy at a temperature tests the phonon energies there. Mg_sg194.ncmat, from phonons at 290 K, is 2.8% above Alcock et al. at 50 K, 2.5% at 100 K, 0.8% at 200 K and 0.2% below at 298 K, which implies phonon energies 1.0, 1.5 and 0.8% higher at 50, 100 and 200 K and 0.2% lower at 298 K than those of the spectrum. At 298 K this is within the uncertainty of 0.2 J/(K mol) of the standard entropy (0.8% in the phonon energies), at 100 K it is not. The phonons of Materials Project mp-153 (DFT, not shown) are 1.8% below at 298 K: phonon energies 2.5% too high."
 xmin = 5
 xmax = 600
 

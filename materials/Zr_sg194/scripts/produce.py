@@ -84,7 +84,9 @@ exceed. Its mean squared displacement at 293K is 0.00767Aa^2
 Shelley, Acta Cryst. A47 (1991) 441,
 https://doi.org/10.1107/S0108767391002970, fitted to the phonon spectrum
 from the dispersion measured by C. Stassis et al., Phys. Rev. B 18 (1978)
-2632, https://doi.org/10.1103/PhysRevB.18.2632.
+2632, https://doi.org/10.1103/PhysRevB.18.2632. The force constants that
+Stassis et al. fitted to that dispersion give 5% above it too, so the msd
+does not tell the two apart.
 """
 
 vdos_stassis = """
@@ -98,15 +100,18 @@ to the phonon dispersion measured by inelastic neutron scattering at
    Phys. Rev. B 18 (1978) 2632
    https://doi.org/10.1103/PhysRevB.18.2632
 
-The model reproduces the 93 frequencies measured at 295K (Table I there)
-with a root mean square deviation of 2.5%. Its heat capacity is below Cp
-measured by G. B. Skinner and H. L. Johnston, J. Am. Chem. Soc. 73 (1951)
-4549, https://doi.org/10.1021/ja01154a016 (electronic part included)
-within 1.3% from 60 to 150K, but 5% above it from 25 to 60K, which a
-harmonic heat capacity can not be: phonons at low temperatures are a few
-percent stiffer than at 295K (Stassis et al. measured 1 to 5% higher
-frequencies at 5.5K for most modes). Its mean squared displacement at
-293K is {msd:.5f}Aa^2 (B={b:.3f}Aa^2).
+The model reproduces the 93 frequencies measured at 295K (Table I there,
+about 80 distinct modes) with a root mean square deviation of 2.5%. Its
+heat capacity is above Cp measured by G. B. Skinner and H. L. Johnston, J.
+Am. Chem. Soc. 73 (1951) 4549, https://doi.org/10.1021/ja01154a016
+(electronic part included) from 25 to 95K, by up to 7.9% at 31K, 3.4 to
+3.6% from 41 to 54K and 0.1 to 1.3% from 65 to 95K, which a harmonic heat
+capacity can not be, and 0.4 to 1.9% below it from 100 to 150K. Phonons at
+low temperatures are stiffer than at 295K: of the seven modes Stassis et
+al. measured at 5.5K and 295K, the transverse acoustic mode at A and the
+E2g mode at Gamma are 4 to 5% higher at 5.5K (one more 1.2%, one 0.8%,
+three 1.9 to 8.2% lower). Its mean squared displacement at 293K is
+{msd:.5f}Aa^2 (B={b:.3f}Aa^2).
 """
 
 def stassis_curve():

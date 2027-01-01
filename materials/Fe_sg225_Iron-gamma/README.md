@@ -22,8 +22,9 @@ the file:
   their Fig. 2, which was calculated from the same force constants. The
   model reproduces their 85 measured phonon energies (Table I, 1428K) with
   an rms deviation of 2.8%. msd at 1300K +2.7% (0.03124 against 0.03043
-  Aa^2), Debye temperature at 0K 328K (digitised curve 340K, elastic
-  constants of the paper 328K, its text 324K).
+  Aa^2), Debye temperature at 0K 327K (E^2 law at the first point of the
+  curve, as NCrystal extends it, digitised curve 340K, elastic constants of
+  the paper 328K, its text 324K).
 
 Unchanged in `results/` until the maintainer decides:
 
@@ -169,15 +170,17 @@ and 6% above the branch (5.3 and 4.7 errors).
 
 Elastic limit: the slopes of the model give sound velocities within 0.5%
 of the elastic constants of Table II (along [110] 1452, 3171, 5307 m/s
-against 1452, 3185, 5322 m/s, at the density of the proposed cell), and a
+against 1452, 3185, 5322 m/s, at the density of the proposed cell), so
+C11, C12 and C44 0.3, 0.4 and 0.8% below those of the table, and a
 Debye temperature at 0K of 327.5K, against 328.2K from the elastic
 constants and 324K in the text of the paper. The VDOS curves in NCrystal
-(E^2 below their first point): digitised 340.1K (grid from 10.3 meV),
-calculated 328.3K.
+(the E^2 law below their first point): digitised 340.1K (grid from 10.3
+meV), calculated 327.3K.
 
 The calculated VDOS (192^3 mesh, 200 bins, `scripts/produce.py`) follows
 the digitised one closely, with a mean energy of 21.53 against 21.75 meV
-and the cut-off at 30.62 against 30.83 meV, but has more weight at low
+and the highest energy at 30.70 meV (30.62 meV at the centre of the
+last bin) against 30.83 meV, but has more weight at low
 energies, where the digitised curve is the E^2 extension of its first point
 at 10.3 meV:
 
@@ -191,8 +194,9 @@ at 10.3 meV:
 | 1428 | 0.03342 | 0.03430 | 0.03370 Aa^2 |
 | 1665 | 0.03895 | 0.03998 | 0.03927 Aa^2 |
 
-The calculated curve has msd 2.7% above the digitised one, which comes from
-the low-energy part (msd weighs modes as 1/E^2). No measurement can decide
+The calculated curve has msd 2.7% above the digitised one. About 62% of
+the difference comes from below 10.35 meV, the first point of the digitised
+curve (msd weighs modes as 1/E^2), 38% from above. No measurement can decide
 between them (no measured displacements of gamma-iron), but the
 calculated curve is the one the publication describes, without the
 digitisation, and reproduces the measured dispersion and elastic constants.

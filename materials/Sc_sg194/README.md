@@ -201,9 +201,9 @@ B at 300K 0.777 Aa^2 (Saw et al. 0.68(2), +14.3%, 4.9 sd), at 295K 0.765
 Sears and Shelley 1991, fitted to the spectrum of the paper, 0.770 at
 300K.
 
-- The calculated curve has the measured Debye temperature at 0K (352K
-  against 345.3(1.0)K) and fits below 10K, where the file is 15 to 26%
-  low. This settles the origin of the fault of the file below 15K: its
+- The Debye temperature at 0K of the calculated curve is 352K, 1.9% above
+  the 345.3(1.0)K of Tsang et al. and close to the 352.2K selected by
+  Arblaster, and it fits below 10K, where the file is 15 to 26% low. This settles the origin of the fault of the file below 15K: its
   grid starts at 4.18 meV, and the E^2 law from there is too stiff.
 - From 10 to 30K the calculated curve is 5 to 14% too high (too soft),
   more than the file (-15 to +9%), and from 30 to 100K it is 1 to 2%

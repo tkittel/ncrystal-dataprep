@@ -163,7 +163,7 @@ lattice parameters of Tables 1 and 2 (1246 to 1550K) of:
    DOI: https://dx.doi.org/10.2355/isijinternational.45.1789
 
 a=3.5498Aa+8.156e-5Aa/K*T. Their Eq. 3 (3.5519Aa+8.1593e-5Aa/K*T) lies
-0.0017 to 0.0025Aa above each of these points. NCrystal does not model
+0.0017 to 0.0024Aa above each of these points. NCrystal does not model
 thermal expansion: the line gives {a0:.3f}Aa at 1184K and {a1:.3f}Aa at 1665K.
 """
 

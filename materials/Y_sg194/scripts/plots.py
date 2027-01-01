@@ -29,7 +29,8 @@
 # sections against EXFOR, and the effect of the anisotropic displacements
 # measured, for the file and the proposed output/Y_sg194.ncmat (VDOS of the
 # Born-von Karman model of Sinha et al. 1970), and that model against the
-# dispersion they measured. Also the files for ncrystal-datalib, written
+# dispersion they measured, and its displacements along a and c. Also the
+# files for ncrystal-datalib, written
 # for the proposed file. NIST-JANAF has no Y, and the Materials Project no
 # phonons of Y. Printed: the Born-von Karman model of Wakabayashi et al.
 # 1982 against the same data (no data file made, see README.md).
@@ -81,7 +82,7 @@ jennings_doi = '10.1063/1.1731516'
 arblaster_doi = '10.1016/B978-0-444-59536-2.00005-2'
 cetas_doi = '10.1103/PhysRev.182.679'
 tsang_doi = '10.1103/PhysRevB.31.235'
-exfor_sets = ( ( '11886007', 'Rustad et al. 1954' ),
+exfor_sets = ( ( '11886007', 'Rustad et al. 1966' ),
                ( '11634004', 'Schmunk et al. 1960' ),
                ( '11788005', 'Seth et al. 1958' ),
                ( '21842022', 'Koester et al. 1981' ) )
@@ -443,6 +444,28 @@ def uij_effect():
            f'mean |difference| {db:.2%}, total max '
            f'{np.abs( tot / ref_t - 1 ).max():.2%} (0.5-7Aa, 293.15K)' )
 
+def model_uij( n = 36, T = 295.0 ):
+    # Printed: U11 and U33 (Aa^2) at T of the model of Sinha et al. 1970,
+    # from its eigenvectors on a shifted n^3 mesh (q = 0 left out, so the
+    # msd is about 1% low, the ratio is not affected), and its anisotropy.
+    model, m = bvkmodel.sinha_model(), bvkmodel.mass()
+    f = np.stack( np.meshgrid( *[ ( np.arange( n ) + 0.5 ) / n ] * 3,
+                               indexing = 'ij' ), -1 ).reshape( -1, 3 )
+    u = np.zeros( 3 )
+    for i in range( 0, len( f ), 20000 ):
+        ev, V = np.linalg.eigh( bvk.hcp_dynmat(
+            model, m, f[i:i+20000] @ bvk.hcp_reciprocal( model ) ) )
+        e = bvk.HBAR * np.sqrt( ev )
+        x = bvk.HBAR**2 / ( 2 * m * bvk.AMU * e ) / np.tanh(
+            e / ( 2 * bvk.KB * T ) )
+        pol = ( np.abs( V[:, :3] )**2 + np.abs( V[:, 3:] )**2 ) / 2
+        u += np.einsum( 'qam,qm->a', pol, x )
+    u *= 1e20 / len( f )
+    u11 = ( u[0] + u[1] ) / 2
+    print( f'Model of Sinha et al. 1970 at {T:g}K: U11 {u11:.5f}, U33'
+           f' {u[2]:.5f} Aa^2, U33/U11 {u[2] / u11:.3f}, anisotropy'
+           f' {matutils.anisotropy( [ u11, u11, u[2] ] ):.3f}' )
+
 def xs_model( f, cfg = 'temp=293.15K' ):
     m = NC.load( f'{f};{cfg}' )
     def model( E ):
@@ -559,7 +582,7 @@ kind = "total_xs"
 cfg = [""]
 extra_cfg = ["bragg=0"]
 comment = "Below the last Bragg edge (2.05 meV) only absorption and \
-inelastic scattering remain: there Rustad et al. 1954 are 12 to 17% above \
+inelastic scattering remain: there Rustad et al. 1966 are 12 to 17% above \
 Y_sg194.ncmat, and Schmunk et al. 1960 scatter from 25% below to 36% above. \
 From 4 meV to 1 eV both agree within 1% (median). Seth et al. 1958 are 3% \
 below from 0.5 to 10 eV, Koester et al. 1981 1% above at 1.26 and 5.19 eV. \
@@ -596,11 +619,14 @@ Arblaster there), less the electronic part. Tsang et al. 1985 found gamma = \
 taken from gamma/1.74 to gamma. Cetas et al. are shown less their own \
 electronic coefficients (8.180 and 8.748 mJ/(K^2 mol)). Y_sg194.ncmat \
 (force constants fitted to the dispersion at 295 K) has a Debye temperature \
-at 0 K of 246 K, as the 244.4(5) K of Tsang et al. 1985, and is within 1% \
-of Cp - gamma T of Arblaster at 5 K, but 10.5 and 13.2% above it at 10 and \
-15 K and 5.1% from 20 to 30 K (1.8% with gamma T/1.74), which a harmonic \
+at 0 K of 246 K, close to the 244.4(5) K of Tsang et al. 1985, but set by \
+the elastic constants at room temperature that the model is fitted to, so \
+not an independent test (the Debye temperature at 0 K of elastic constants \
+used by Cetas et al. 1969 is 256 K). It is within 1% of Cp - gamma T of \
+Arblaster at 5 K, but 10.5 and 13.2% above it at 10 and 15 K and 5.1% from \
+20 to 30 K (1.8% with gamma T/1.74), which a harmonic \
 Cv can not be. The VDOS of NCrystal 4.4.6, the spectrum of the same model \
-in Landolt-Boernstein from 4.2 meV, was 16 to 20% above at 5 to 15 K \
+in Landolt-Boernstein from 4.2 meV, is 16 to 20% above at 5 to 15 K \
 (Debye temperature at 0 K 232 K). From 30 K Cv lies within 2.4% of \
 Arblaster, between the two limits of the electronic part."
 xmin = 5
@@ -654,7 +680,9 @@ cfg = [""]
 comment = "Gopi Krishna and Sirdeshmukh 1998 recommend B = 0.82(2) Aa^2 at \
 295 K from X-ray diffraction (0.83(2) along a and 0.80(3) along c). \
 Y_sg194.ncmat is 4.9% above (2.0 standard deviations), the VDOS of NCrystal \
-4.4.6 was 7.7% above."
+4.4.6 7.7% above. Along c the model of Y_sg194.ncmat gives displacements 6% \
+larger than in the basal plane (the file takes them as isotropic), the \
+measured ones are 4% smaller."
 xmin = 5
 xmax = 1751
 
@@ -672,9 +700,10 @@ comment = "Phonon frequencies measured by inelastic neutron scattering at \
 295 K by Sinha et al. 1970, along (0,0,xi), (xi,0,0) and (xi,xi,0) (K at \
 xi=1/3), and the branches of their Born-von Karman model fitted to them, \
 whose VDOS is that of Y_sg194.ncmat. The model is within 3.3% (rms) of the \
-91 frequencies, 1.0 to 4.6% per branch but for the transverse acoustic \
-ones (6.8 to 7.9%, TA polarised in the basal plane along Gamma-M 5.6% low \
-on average, as the publication notes)."
+91 frequencies, 1.0 to 4.6% per branch but for three transverse acoustic \
+ones (Delta5 along Gamma-A, Sigma3 and Sigma4 along Gamma-M, 6.8 to 7.9%, \
+Sigma4 polarised in the basal plane 5.6% low on average, as the publication \
+notes)."
 
 [[plot.data]]
 literature = "sinha1970_y"
@@ -821,6 +850,7 @@ def main():
     plot_heat( plt )
     plot_dispersion( plt )
     uij_effect()
+    model_uij()
     plot_xs_exfor( plt )
     wak_numbers()
     datalib()

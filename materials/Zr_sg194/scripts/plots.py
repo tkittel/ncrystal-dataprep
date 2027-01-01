@@ -71,8 +71,9 @@ exfor_sets = ( ( '30468008', 'Salama et al. 1973' ),
                ( '10501018', 'Malik et al. 1970' ) )
 exfor_cold = '11782006'
 # For comparison only: the energies of the proposed curve scaled by
-# stiffer, about the stiffening from 295 to 5.5 K of most modes measured
-# at both by Stassis et al. 1978 (1 to 5%).
+# stiffer, about the stiffening from 295 to 5.5 K of the TA mode at A and
+# the E2g mode measured by Stassis et al. 1978 (4 to 5%). Of the seven modes
+# measured at both, three are higher at 5.5 K, one within 1%, three lower.
 stiffer = 1.03
 
 def data_file():
@@ -461,8 +462,9 @@ validation = f"""
 kind = "total_xs"
 cfg = [""]
 extra_cfg = ["bragg=0"]
-comment = "Joki et al. 1961 agree within 3% (median) from 3 meV to 10 eV, \
-Malik et al. 1970 and Koester et al. 1981 (shown on request) within 1.2%. \
+comment = "Joki et al. 1961 agree within 3% (median) from 20 meV to 10 eV, \
+Malik et al. 1970 and Koester et al. 1981 (shown on request, 4 and 2 points) \
+within 1.2%. \
 Egelstaff 1952 is 4 to 10% above from 0.15 to 8 eV. Salama et al. 1973 \
 scatter mostly within 30%, 8 of 200 points to 33% below and 86% above (5% \
 errors stated). Rapeanu et al. 1973 are within 10% from 3.5 to 5.5 meV, \
@@ -497,11 +499,11 @@ title = "below the Bragg cut-off"
 cfg = ["temp=300K"]
 extra_cfg = ["temp=120K", "temp=1039K"]
 comment = "Below the last Bragg edge (2.61 meV) only absorption and \
-inelastic scattering remain. Palevsky 1955 is 6 to 14% above Zr_sg194.ncmat \
+inelastic scattering remain. Palevsky 1955 is 5 to 14% above Zr_sg194.ncmat \
 at 300 K, and (shown on request) 16 to 38% above at 120 K and 38 to 50% \
 above at 1039 K (the VDOS of NCrystal 4.4.6: 5 to 13%, 16 to 38% and 37 to \
-48%). The phonons measured at 1007 K are 7.5% softer than the model fitted \
-at 295 K (mean of 56 energies), which would raise the curve at 1039 K."
+48%). The phonons measured at 1007 K are on average 6.3% below the model \
+fitted at 295 K (56 energies), which would raise the curve at 1039 K."
 xmin = 3e-4
 xmax = 5e-3
 
@@ -520,13 +522,14 @@ comment = "Measured points of Skinner and Johnston 1951 (14 to 298 K, \
 corrected for 0.67 mole% Fe, calories of 4.184 J) and NIST-JANAF from 100 \
 K (which follows them from 200 to 300 K), both including the electronic \
 part. Zr_sg194.ncmat (force constants fitted to the dispersion at 295 K) \
-is within 1.3% of Cp from 60 to 150 K, but above it by 5.2% from 25 to 30 \
-K and 4.3% from 30 to 60 K, which a harmonic heat capacity without the \
-electronic part can not be: phonons are stiffer at low temperatures than \
-at 295 K (Stassis et al. 1978 measured 4 to 5% higher energies at 5.5 K \
-for the TA mode at A and the E2g mode at Gamma). The VDOS of NCrystal \
-4.4.6, from an embedded atom potential, was 10% above from 30 to 60 K and \
-5% from 60 to 100 K. Below 25 K the curve is below Cp, where the \
+is above Cp from 25 to 95 K, by up to 7.9% at 31 K, 3.4 to 3.6% from 41 to \
+54 K and 0.1 to 1.3% from 65 to 95 K, which a harmonic heat capacity \
+without the electronic part can not be, and 0.4 to 1.9% below it from 100 \
+to 150 K. Phonons are stiffer at low temperatures than at 295 K (Stassis et \
+al. 1978 measured 4 to 5% higher energies at 5.5 K for the TA mode at A and \
+the E2g mode at Gamma, but lower ones for three other modes). The VDOS of \
+NCrystal 4.4.6, from an embedded atom potential, is 10% above from 30 to 60 \
+K and 5% from 60 to 100 K. Below 25 K the curve is below Cp, where the \
 electronic part is a larger share of Cp. Above 150 K Cp exceeds the \
 harmonic Cv by the electronic part, thermal expansion and anharmonicity."
 xmin = 14
@@ -566,14 +569,14 @@ title = "phonon dispersion"
 directions = ["Gamma-A", "Gamma-M", "Gamma-K-M"]
 direction_vectors = {{ "Gamma-A" = [0, 0, 1], "Gamma-M" = [1, 0, 0], \
 "Gamma-K-M" = [1, 1, 0] }}
-comment = "Phonon energies measured by inelastic neutron scattering at 295 \
-K (shown) and at 5.5, 773 and 1007 K (on request) by Stassis et al. 1978, \
-along (0,0,xi), (xi,0,0) and (xi,xi,0) (K at xi=1/3), and the branches of \
-their Born-von Karman model fitted at 295 K, whose VDOS is that of \
-Zr_sg194.ncmat. The model is within 2.5% (rms) of the 93 energies at 295 \
-K, 1.1 to 4.1% per branch. At 5.5 K the TA mode at A and the E2g mode at \
-Gamma are 4 to 5% higher than at 295 K. At 773 and 1007 K most phonons \
-are softer (model 6.3% and 7.5% above on average)."
+comment = "Phonon energies measured by inelastic neutron scattering at 295 K \
+(shown) and at 5.5, 773 and 1007 K (on request) by Stassis et al. 1978, along \
+(0,0,xi), (xi,0,0) and (xi,xi,0) (K at xi=1/3), and the branches of their \
+Born-von Karman model fitted at 295 K, whose VDOS is that of Zr_sg194.ncmat. \
+The model is within 2.5% (rms) of the 93 energies at 295 K (about 80 distinct \
+modes), 1.1 to 4.1% per branch. At 5.5 K the TA mode at A and the E2g mode at \
+Gamma are 4 to 5% higher than at 295 K. At 773 and 1007 K most phonons are \
+softer (model 6.3% and 7.5% above on average)."
 
 [[plot.data]]
 literature = "stassis1978_zr_295k"

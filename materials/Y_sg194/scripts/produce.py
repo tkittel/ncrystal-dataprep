@@ -125,8 +125,11 @@ spectrum of the same model, but starts at 4.2meV, and the E^2 law that
 NCrystal puts below its first point gives too many phonons there.
 
 Its mean squared displacement at 295K is {msd:.4f}Aa^2 (B={b:.2f}Aa^2),
-{db:.0f}% above the value recommended in [1] (B=0.82(2)Aa^2). Its Debye
-temperature at 0K is {theta0:.0f}K, against 244.4(5)K measured in [3]. Its
+{db:.0f}% above the value recommended in [1] (B=0.82(2)Aa^2). Along c the
+model gives displacements 6% larger than in the basal plane, where [1]
+recommends values 4% smaller. Its Debye temperature at 0K is {theta0:.0f}K,
+set by the elastic constants at room temperature that the model is fitted
+to, against 244.4(5)K measured in [3]. Its
 heat capacity is within 1% of the evaluated one of [4] less the electronic
 part of [3] at 5K, but 11 and 13% above it at 10 and 15K and 5% from 20
 to 30K, which a harmonic heat capacity can not exceed (2% from 20 to 30K

@@ -72,7 +72,7 @@ peng_b = 0.7298
 gamma = 11.2e-4 * cal
 gamma_doi = '10.1103/PhysRevB.8.1332'
 
-# Ranges of the mean Cv/Cv(measured)-1 (K).
+# Ranges of the mean Cv/Cv(measured)-1 (K, ends included).
 cv_ranges = ( ( 20, 30 ), ( 30, 50 ), ( 50, 100 ), ( 100, 200 ),
               ( 200, 300 ) )
 
@@ -159,7 +159,7 @@ def thermo():
     T = np.asarray( skoch_T, dtype = float )
     cm = cal * np.asarray( skoch_cv ) - gamma * T
     sm = cal * np.asarray( skoch_S )
-    masks = compare.in_ranges( T, cv_ranges )
+    masks = compare.in_ranges( T, cv_ranges, closed = True )
     out = {}
     for lbl, f in files():
         E, g = compare.full_vdos( f )

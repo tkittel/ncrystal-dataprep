@@ -2,8 +2,9 @@ Tantalum in its bcc structure (Mueller 1977, a=3.30276Aa), stable from 0
 to 3258K. The VDOS comes from a Born-von Karman model fitted to the phonon
 dispersion measured by Woods (1964, 53 frequencies at 296K, root mean
 square deviation 2.3%) and to the elastic constants of Featherston and
-Neighbours (1963). Its heat capacity is within 2% of the measured one
-(Corruccini and Gniewek 1960) from 30 to 300K, 10% low from 10 to 30K. Its
+Neighbours (1963). Its heat capacity is within 2.6% of the measured one
+(Corruccini and Gniewek 1960) from 40 to 300K, 4 to 16% low from 10 to
+30K. Its
 mean squared displacement at 293K is 8% above B=0.32(1)Aa^2 of Butt et al.
 (1988), which no model of the measured dispersion reproduces. A simpler
 model fitted to the zone boundary alone matches that B but is 9% off the

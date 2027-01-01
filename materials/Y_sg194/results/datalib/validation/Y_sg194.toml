@@ -1,7 +1,7 @@
 summary = """
 Yttrium in its hcp structure, stable from 0 to 1751K, with the cell of Spedding et al. 1956 (COD 9010984, a=3.6474Aa, c=5.7306Aa). Materials Project mp-112 gives the same structure.
 
-The VDOS is that of the force constants Sinha et al. 1970 fitted to the phonons they measured at 295K (3.3% rms). Its Debye temperature at 0K is 246K, as measured by Tsang et al. 1985 (244.4(5)K), but its heat capacity is 10 to 13% above the evaluation of Arblaster 2013 (less the electronic part) at 10 and 15K. From 30 to 298K it agrees within 2.4%. B=0.86Aa^2 at 295K, 5% above the X-ray value of Gopi Krishna and Sirdeshmukh 1998 (0.82(2)Aa^2). The site is taken as isotropic (X-ray displacements along c 4% smaller, cross sections change by under 0.05%). Total cross sections agree within 1% from 4meV to 1eV (Rustad et al. 1954, Schmunk et al. 1960).
+The VDOS is that of the force constants of Sinha et al. 1970 fitted to the phonons they measured at 295K (3.3% rms). Its Debye temperature at 0K, 246K, is close to the 244.4(5)K of Tsang et al. 1985 (the model is fitted to elastic constants), but its heat capacity is 10 to 13% above the evaluation of Arblaster 2013 (less the electronic part) at 10 and 15K. From 30 to 298K it agrees within 2.4%. B=0.86Aa^2 at 295K, 5% above the X-ray value of Gopi Krishna and Sirdeshmukh 1998 (0.82(2)Aa^2). The site is taken as isotropic (X-ray displacements along c 4% smaller, those of the force constants 6% larger, cross sections change by under 0.05%). Total cross sections agree within 1% (median) from 4meV to 1eV (Rustad et al. 1966, Schmunk et al. 1960).
 """
 summary_ncrystal = "4.4.7"
 
@@ -15,7 +15,7 @@ summary_ncrystal = "4.4.7"
 kind = "total_xs"
 cfg = [""]
 extra_cfg = ["bragg=0"]
-comment = "Below the last Bragg edge (2.05 meV) only absorption and inelastic scattering remain: there Rustad et al. 1954 are 12 to 17% above Y_sg194.ncmat, and Schmunk et al. 1960 scatter from 25% below to 36% above. From 4 meV to 1 eV both agree within 1% (median). Seth et al. 1958 are 3% below from 0.5 to 10 eV, Koester et al. 1981 1% above at 1.26 and 5.19 eV. The VDOS of NCrystal 4.4.6 gives the same ratios within 0.1%."
+comment = "Below the last Bragg edge (2.05 meV) only absorption and inelastic scattering remain: there Rustad et al. 1966 are 12 to 17% above Y_sg194.ncmat, and Schmunk et al. 1960 scatter from 25% below to 36% above. From 4 meV to 1 eV both agree within 1% (median). Seth et al. 1958 are 3% below from 0.5 to 10 eV, Koester et al. 1981 1% above at 1.26 and 5.19 eV. The VDOS of NCrystal 4.4.6 gives the same ratios within 0.1%."
 xmin = 1e-3
 xmax = 10
 
@@ -35,7 +35,7 @@ exfor = "11788005"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Selected heat capacity of Arblaster 2013 (an evaluation based on the high purity samples of Tsang et al. 1985 and Berezovskii et al. 1989), smoothed heat capacity of Jennings et al. 1960 from 15 K (stated error at most 0.3% above 30 K, 2% at 15 K, but a sample with 0.44% Ta and 0.97% oxyfluoride, 1.4 to 2.3% below Arblaster from 40 to 100 K) and of Cetas et al. 1969 from 10 to 26 K (99.5% sample with magnetic impurities, within 2% of Arblaster there), less the electronic part. Tsang et al. 1985 found gamma = 7.878(4) mJ/(K^2 mol) from 1 to 20 K, enhanced by a factor 1 + lambda = 1.74. The enhancement need not hold at higher temperatures, so gamma is taken from gamma/1.74 to gamma. Cetas et al. are shown less their own electronic coefficients (8.180 and 8.748 mJ/(K^2 mol)). Y_sg194.ncmat (force constants fitted to the dispersion at 295 K) has a Debye temperature at 0 K of 246 K, as the 244.4(5) K of Tsang et al. 1985, and is within 1% of Cp - gamma T of Arblaster at 5 K, but 10.5 and 13.2% above it at 10 and 15 K and 5.1% from 20 to 30 K (1.8% with gamma T/1.74), which a harmonic Cv can not be. The VDOS of NCrystal 4.4.6, the spectrum of the same model in Landolt-Boernstein from 4.2 meV, was 16 to 20% above at 5 to 15 K (Debye temperature at 0 K 232 K). From 30 K Cv lies within 2.4% of Arblaster, between the two limits of the electronic part."
+comment = "Selected heat capacity of Arblaster 2013 (an evaluation based on the high purity samples of Tsang et al. 1985 and Berezovskii et al. 1989), smoothed heat capacity of Jennings et al. 1960 from 15 K (stated error at most 0.3% above 30 K, 2% at 15 K, but a sample with 0.44% Ta and 0.97% oxyfluoride, 1.4 to 2.3% below Arblaster from 40 to 100 K) and of Cetas et al. 1969 from 10 to 26 K (99.5% sample with magnetic impurities, within 2% of Arblaster there), less the electronic part. Tsang et al. 1985 found gamma = 7.878(4) mJ/(K^2 mol) from 1 to 20 K, enhanced by a factor 1 + lambda = 1.74. The enhancement need not hold at higher temperatures, so gamma is taken from gamma/1.74 to gamma. Cetas et al. are shown less their own electronic coefficients (8.180 and 8.748 mJ/(K^2 mol)). Y_sg194.ncmat (force constants fitted to the dispersion at 295 K) has a Debye temperature at 0 K of 246 K, close to the 244.4(5) K of Tsang et al. 1985, but set by the elastic constants at room temperature that the model is fitted to, so not an independent test (the Debye temperature at 0 K of elastic constants used by Cetas et al. 1969 is 256 K). It is within 1% of Cp - gamma T of Arblaster at 5 K, but 10.5 and 13.2% above it at 10 and 15 K and 5.1% from 20 to 30 K (1.8% with gamma T/1.74), which a harmonic Cv can not be. The VDOS of NCrystal 4.4.6, the spectrum of the same model in Landolt-Boernstein from 4.2 meV, is 16 to 20% above at 5 to 15 K (Debye temperature at 0 K 232 K). From 30 K Cv lies within 2.4% of Arblaster, between the two limits of the electronic part."
 xmin = 5
 xmax = 340
 
@@ -77,7 +77,7 @@ gamma_reference = "10.1103/PhysRevB.31.235"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Gopi Krishna and Sirdeshmukh 1998 recommend B = 0.82(2) Aa^2 at 295 K from X-ray diffraction (0.83(2) along a and 0.80(3) along c). Y_sg194.ncmat is 4.9% above (2.0 standard deviations), the VDOS of NCrystal 4.4.6 was 7.7% above."
+comment = "Gopi Krishna and Sirdeshmukh 1998 recommend B = 0.82(2) Aa^2 at 295 K from X-ray diffraction (0.83(2) along a and 0.80(3) along c). Y_sg194.ncmat is 4.9% above (2.0 standard deviations), the VDOS of NCrystal 4.4.6 7.7% above. Along c the model of Y_sg194.ncmat gives displacements 6% larger than in the basal plane (the file takes them as isotropic), the measured ones are 4% smaller."
 xmin = 5
 xmax = 1751
 
@@ -90,7 +90,7 @@ kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-A", "Gamma-M", "Gamma-K-M"]
 direction_vectors = { "Gamma-A" = [0, 0, 1], "Gamma-M" = [1, 0, 0], "Gamma-K-M" = [1, 1, 0] }
-comment = "Phonon frequencies measured by inelastic neutron scattering at 295 K by Sinha et al. 1970, along (0,0,xi), (xi,0,0) and (xi,xi,0) (K at xi=1/3), and the branches of their Born-von Karman model fitted to them, whose VDOS is that of Y_sg194.ncmat. The model is within 3.3% (rms) of the 91 frequencies, 1.0 to 4.6% per branch but for the transverse acoustic ones (6.8 to 7.9%, TA polarised in the basal plane along Gamma-M 5.6% low on average, as the publication notes)."
+comment = "Phonon frequencies measured by inelastic neutron scattering at 295 K by Sinha et al. 1970, along (0,0,xi), (xi,0,0) and (xi,xi,0) (K at xi=1/3), and the branches of their Born-von Karman model fitted to them, whose VDOS is that of Y_sg194.ncmat. The model is within 3.3% (rms) of the 91 frequencies, 1.0 to 4.6% per branch but for three transverse acoustic ones (Delta5 along Gamma-A, Sigma3 and Sigma4 along Gamma-M, 6.8 to 7.9%, Sigma4 polarised in the basal plane 5.6% low on average, as the publication notes)."
 
 [[plot.data]]
 literature = "sinha1970_y"
