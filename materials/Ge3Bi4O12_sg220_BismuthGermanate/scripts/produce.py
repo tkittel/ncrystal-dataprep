@@ -85,11 +85,18 @@ a={apdb:.3f}Aa, without Born charges). Its acoustic modes are too soft:
 their sound velocities give a Debye temperature of {thpdb:.0f}K, against
 {thel:.0f}K from the measured elastic constants [6]. Phonon energies below
 5meV are therefore scaled up by that ratio, {scale:.2f}, tapering linearly
-to no change at 20meV. The harmonic heat capacity is then within
-{cvlo:+.1f} to {cvhi:+.1f}% of the measured one [7] from 60 to 300K
-(unscaled: up to {cv0:+.1f}% at 60K), and the rise of the mean squared
-displacements from 220 to 480K is {slo:.0f} to {shi:.0f}% above that
-measured by X-ray diffraction [3] (unscaled: {s0lo:.0f} to {s0hi:.0f}%).
+to no change at 20meV. This end of the taper is fitted to the heat
+capacity of [7] from 60 to 100K. The linear taper maps 10 to 20meV onto
+{f10:.1f} to 20meV, which raises the VDOS just below 20meV by up to a
+factor {jump:.2f}: an artefact of the map, not a measured feature. The
+harmonic heat capacity then differs by {cvlo:+.1f} to {cvhi:+.1f}% from the
+measured one [7] from 60 to 300K (unscaled: up to {cv0:+.1f}% at 60K). It is
+above it by more than the stated uncertainty of 1% at {over}K, where a harmonic
+heat capacity should be below it, but another calorimetry [8] is
+{jlo:.1f} to {jhi:.1f}% above [7] from 100 to 300K. The rise of the mean
+squared displacements from 220 to 480K, not used for the scaling, is
+{slo:.0f} to {shi:.0f}% above that measured by X-ray diffraction [3]
+(unscaled: {s0lo:.0f} to {s0hi:.0f}%).
 """
 
 dyn_unscaled = """
@@ -97,8 +104,11 @@ The VDOS curves were calculated with Phonopy [4] from the PBEsol phonon
 calculation of mp-23560 in phonondb [5] (at its relaxed cell,
 a={apdb:.3f}Aa, without Born charges), as calculated. The harmonic heat
 capacity differs by {cvlo:+.1f} to {cvhi:+.1f}% from the measured one [7]
-from 60 to 300K, and the rise of the mean squared displacements from 220 to 480K
-is {slo:.0f} to {shi:.0f}% above that measured by X-ray diffraction [3].
+from 60 to 300K. It is above it by more than the stated uncertainty of 1% at
+{over}K, where a harmonic heat capacity should be below it (another
+calorimetry [8] is {jlo:.1f} to {jhi:.1f}% above [7] from 100 to 300K). The
+rise of the mean squared displacements from 220 to 480K is {slo:.0f} to
+{shi:.0f}% above that measured by X-ray diffraction [3].
 The sound velocities of the calculation give a Debye temperature of
 {thpdb:.0f}K, against {thel:.0f}K from the measured elastic constants
 [6].
@@ -133,6 +143,8 @@ References:
  [7]: Popov P A, Moiseev N V, Shlegel V N and Ivannikova N V, Physics of
       the Solid State 52 (2010) 1855,
       https://doi.org/10.1134/S1063783410090118
+ [8]: Junod A and Roulet C, J. Cryst. Growth 69 (1984) 138,
+      https://doi.org/10.1016/0022-0248(84)90020-4
 """
 
 def reflow( text, width = 76 ):
@@ -180,7 +192,9 @@ def scale():
     th = plots.debye_temperatures()
     return round( th['measured'] / th['phonondb'], 2 )
 
-def composer( text, s ):
+def composer( text, s, lo = e1, hi = e2 ):
+    # Data file text with the phonondb curves warped with phonons.warp( E, s,
+    # lo, hi ) (as calculated for s = 1).
     comp = NC.NCMATComposer()
     comp.add_comments( [ '<<disableautotitle>>', '',
                          *text.strip( '\n' ).split( '\n' ) ] )
@@ -192,7 +206,7 @@ def composer( text, s ):
         if s == 1.0:
             comp.set_dyninfo_vdos( el, *c )
             continue
-        eg, g = phonons.warped( c, lambda E: phonons.warp( E, s, e1, e2 ) )
+        eg, g = phonons.warped( c, lambda E: phonons.warp( E, s, lo, hi ) )
         comp.set_dyninfo_vdos( el, eg, [ x if x >= 1e-6 else 0.0
                                          for x in g ] )
     return comp
@@ -207,8 +221,10 @@ def numbers( s ):
     sel = T >= 60
     r = 100 * ( plots.cv_per_formula( f, T[sel] ) / cp[sel] - 1 )
     sl = plots.slope_ratios( f )
+    over = plots.run_text( T[sel][r > 1.0] )
     f.unlink()
     return { 'cvlo' : min( r ), 'cvhi' : max( r ), 'cv60' : r[0],
+             'over' : over,
              'slo' : 100 * ( min( sl.values() ) - 1 ),
              'shi' : 100 * ( max( sl.values() ) - 1 ) }
 
@@ -219,12 +235,16 @@ def main():
     s = scale()
     th = plots.debye_temperatures()
     n0, n1 = numbers( 1.0 ), numbers( s )
+    jp = plots.junod_over_popov()
     common = { 'apdb' : phonopy_results()['sound_velocities']['a_phonondb'],
                'thpdb' : th['phonondb'], 'thel' : th['measured'],
-               'url' : phonondb_url, 'angle' : plots.max_axis_angle( 'O' ) }
+               'url' : phonondb_url, 'angle' : plots.max_axis_angle( 'O' ),
+               'jlo' : 100 * min( jp ), 'jhi' : 100 * max( jp ) }
+    f10, jump = plots.warp_artefact( s )
     text = head + '\n' + reflow( dyn_scaled.format(
         scale = s, cv0 = n0['cv60'], s0lo = n0['slo'], s0hi = n0['shi'],
-        **n1, **common ) ) + '\n' + reflow( tail.format( **common ) )
+        f10 = 1e3 * f10, jump = jump, **n1, **common ) ) + '\n' + reflow(
+            tail.format( **common ) )
     matutils.write_ncmat( composer( text, s ), fn, where = 'output' )
     text = ( head + '\n' + reflow( dyn_unscaled.format( **n0, **common ) )
              + '\n' + reflow( tail.format( **common ) ) )

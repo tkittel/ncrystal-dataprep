@@ -16,13 +16,17 @@
   Their harmonic Cv is 76%, 50%, 23% and 8% above the Cv measured by Berg
   and Morrison 1957 at 5, 10, 20 and 50K. The NIST-JANAF entropy implies
   phonon energies 8.7% (100K) and 4.2% (298.15K) above those of the
-  curves. Total cross sections are not affected (within 0.25%).
+  curves. Total cross sections are not affected (within 0.25%). The
+  missing LO-TO splitting is not the cause: phonopy on the same force
+  constants without it gives msd only 1.1% above those with it. The
+  excess comes from how the curves were made (weight below 6 meV).
 - **Proposed, not applied**: the curves of phonondb entry mp-23251 (NIMS
   Materials Data Repository) with the LO-TO splitting (`output/KBr_sg225_PotassiumBromide.ncmat`, same
   force constants as the file). Their msd at 293K agree with all precise
   measurements within 2%. Their frequencies are 4.9% below those measured
-  at 90 K (Woods et al. 1963), 3.0-7.8% branch by branch and most on the
-  TO branches (the curves of the file: 13.6-17.9% on the LO branches), as
+  at 90 K (Woods et al. 1963), 3.0-7.2% branch by branch and most on the
+  TO branches (without the LO-TO splitting: 13.6-17.9% on the LO
+  branches), as
   expected of a calculation near the room
   temperature volume (the TO frequency drops 7% from 2 to 290K, Lowndes
   and Martin 1969, and phonondb is 1.8% below the 290K value), and their
@@ -34,6 +38,13 @@
   100K and the JANAF entropy at 100K within 0.2%, but its msd at 293K are
   9 to 12% below the measured ones (the frequencies fall with rising
   temperature). Better for cryogenic use, worse at room temperature.
+- **No candidate agrees** with all measurements within their
+  uncertainties. The Cv of phonondb is above the measured Cp by more than
+  its accuracy from 3 to 80K, that of the shell model from 10 to 50K (up
+  to 3.4%), and the msd of the shell model are 9 to 12% below the precise
+  measurements. The misfit is the softening of the phonons with rising
+  temperature, which no single VDOS can follow, so no curve is spliced or
+  adjusted.
 - No measured total cross sections of KBr exist in EXFOR. The Br element
   data agree with liquid bromine within 1% from 0.03 to 3 eV. K is 8%
   below the K metal data of Joki et al. 1955, as known from K_sg229.
@@ -103,8 +114,10 @@ proposed file):
   q=0, dielectric constants) and IV (nonsymmetric wave vectors, not used)
   in `input/woods1963_tables2-4.csv`.
 - N. M. Butt et al. 1976: B of KBr at room temperature from neutron powder
-  diffraction with a triple-axis spectrometer (no thermal diffuse
-  scattering), and their Table 1 of earlier room temperature B values of
+  diffraction with a triple-axis spectrometer, with the structure factors
+  corrected for a calculated thermal diffuse scattering (0.4 to 4.8% per
+  reflection, Table 2, changing B by 0.08 Aa^2, p. 675, although Table 1
+  does not mark the value as corrected), and their Table 1 of earlier room temperature B values of
   K and Br (`input/butt1976_table1.csv`).
 - N. M. Butt, J. Bashir and M. Nasir Khan 1993, Table 1: recommended B of
   K and Br in KBr at 293K (`input/butt1993_table1_kbr.csv`).
@@ -152,8 +165,12 @@ the file end at 18.25 meV like those without NAC (17.6 meV), while with
 NAC the LO branch reaches 19.75 meV. The NIMS entry was analysed with
 phonopy (`scripts/phonons.py`, Born charges Z*=+-1.131, eps_inf 2.604
 (measured 2.36 to 2.39), 2x2x2 conventional supercell, PBEsol a=6.5917
-Aa, 0.13% below the measured cell, no imaginary modes). The shell model is
-described in Own calculation.
+Aa, 0.13% below the measured cell, no imaginary modes). Without NAC
+phonopy gives msd at 293K of 0.02972 (K) and 0.02928 Aa^2 (Br), 1.1% above
+those with NAC (`output/phonons.json`), against 0.03396 and 0.03394 Aa^2
+of the curves of the file: their excess comes from how the curves were
+made, not from the force constants. The shell model is described in Own
+calculation.
 
 | | msd at 293K, file | phonondb | shell model | phonopy (phonondb) | mean energy, file | phonondb | shell model |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -191,50 +208,55 @@ Lyddane-Sachs-Teller relation, omega_LO = omega_TO sqrt(eps0/eps_inf)
 
 ![Dispersion](results/plots/dispersion.svg)
 
-Against the 74 measured modes (each once):
+Against the 70 distinct measured modes (each once: the four modes at X,
+listed in Table III under [00z] and again under [zz0], counted under
+[00z]). Without NAC means the force constants behind the file, not its
+curves (made with OCLIMAX, with more weight below 6 meV):
 
 | | mean | rms | largest | TA(X) | LA(X) | TO(Gamma) | LO(Gamma) | LO(X) | TA(L) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | measured [THz] | | | | 1.25 | 2.15 | 3.60 | 5.00 | 4.02 | 2.20 |
-| phonondb | -4.9% | 5.3% | -10.5% | -4.5% | -2.5% | -6.8% | -4.5% | -9.1% | -6.5% |
-| phonondb without NAC (the file) | -7.2% | 10.4% | -32.9% | -4.5% | -2.5% | -6.8% | -32.9% | -9.1% | -6.5% |
+| phonondb | -4.9% | 5.2% | -10.5% | -4.5% | -2.5% | -6.8% | -4.5% | -9.1% | -6.5% |
+| phonondb without NAC (force constants of the file) | -7.3% | 10.5% | -32.9% | -4.5% | -2.5% | -6.8% | -32.9% | -9.1% | -6.5% |
 | shell model | +0.2% | 1.8% | +7.3% | -0.1% | +0.6% | -0.3% | -1.5% | -2.0% | -1.0% |
 
 Branch by branch (as labelled by Woods et al., each mode once, the
-points at Gamma and X on the first branch that lists them, with the mean
+points at Gamma and X on the [00z] branches, with the mean
 and rms of the differences, from `scripts/plots.py`):
 
-| branch | modes | phonondb | phonondb without NAC (the file) | shell model |
+| branch | modes | phonondb | phonondb without NAC (force constants of the file) | shell model |
 | --- | --- | --- | --- | --- |
 | [00z] LA | 9 | -5.0%, 5.3% | -3.8%, 4.8% | -0.7%, 1.8% |
 | [00z] TA | 8 | -4.9%, 5.0% | -4.9%, 5.0% | +0.5%, 1.8% |
 | [00z] LO | 6 | -5.1%, 5.4% | -13.6%, 17.9% | -0.2%, 1.4% |
 | [00z] TO | 6 | -6.6%, 6.6% | -6.6%, 6.6% | +0.1%, 0.5% |
-| [zz0] LA | 7 | -4.6%, 4.9% | -3.5%, 3.9% | -0.2%, 2.0% |
-| [zz0] TA | 6 | -3.1%, 3.4% | -3.0%, 3.3% | +2.1%, 3.3% |
-| [zz0] LO | 5 | -4.5%, 4.7% | -14.4%, 18.6% | +0.2%, 1.0% |
-| [zz0] TO | 3 | -7.8%, 7.8% | -7.8%, 7.8% | -0.8%, 1.2% |
+| [zz0] LA | 6 | -4.6%, 4.9% | -3.3%, 3.8% | -0.2%, 2.2% |
+| [zz0] TA | 5 | -3.2%, 3.5% | -3.1%, 3.5% | +2.4%, 3.6% |
+| [zz0] LO | 4 | -3.9%, 4.0% | -16.3%, 20.6% | +0.2%, 1.2% |
+| [zz0] TO | 2 | -7.2%, 7.2% | -7.2%, 7.2% | -0.2%, 0.4% |
 | [zzz] LA | 6 | -4.1%, 4.2% | -3.7%, 3.7% | -0.3%, 1.3% |
 | [zzz] TA | 8 | -5.5%, 5.9% | -6.5%, 6.8% | +0.8%, 2.6% |
 | [zzz] LO | 6 | -3.0%, 3.1% | -17.9%, 21.1% | +0.2%, 0.4% |
 | [zzz] TO | 4 | -7.1%, 7.1% | -4.8%, 5.0% | -0.1%, 0.5% |
 
 phonondb is low on every branch, most on the TO branches (-6.6 to
--7.8%), whose zone centre mode softens most with temperature (-7.3% from 2
+-7.2%), whose zone centre mode softens most with temperature (-7.3% from 2
 to 290K in the infrared data), and least on the LO branches along [zzz]
-(-3.0%) and the TA branch along [zz0] (-3.1%). The curves of the file
-differ from phonondb mainly on the LO branches, 13.6 to 17.9% low on
-average (rms up to 21%), as they lack the LO-TO splitting: along [zzz]
-their TO branch is closer (-4.8%) and their TA branch further (-6.5%).
-The shell model is within 2.1% on average on every branch (rms at most
-3.3%, [zz0] TA).
+(-3.0%) and the TA branch along [zz0] (-3.2%). Without the LO-TO
+splitting the branches differ mainly on the LO branches, 13.6 to 17.9% low
+on average (rms up to 21%): along [zzz] the TO branch is closer (-4.8%)
+and the TA branch further (-6.5%). The shell model is within 2.4% on
+average on every branch (rms at most 3.6%, [zz0] TA).
 
 phonondb is about 5% softer than the crystal at 90K, in the acoustic
-(-4.6%) and the optic (-5.4%) modes alike. Its TO frequency (3.355 THz) is
+(-4.7%) and the optic (-5.2%) modes alike. Its TO frequency (3.355 THz) is
 9.0% below the 2K value and 1.8% below the 290K value: the PBEsol
 calculation, at a cell close to the room temperature one, resembles the
-crystal at room temperature. Woods et al. also note that the frequencies
-fall by a few per cent from 90 to 400K (figures only).
+crystal at room temperature. Woods et al. measured along [00z] and [zzz]
+at 400K as well (p. 1028, Fig. 4): the TO frequencies fall by about 8% and
+the LO frequencies by about 4% on average from 90 to 400K. Linear in
+temperature, that is about 5.2% and 2.6% at 293K, against which the TO
+branches of phonondb (-6.6 to -7.2% at 90K) are 1.4 to 2.1% low.
 
 Against Lowndes and Martin (THz):
 
@@ -259,8 +281,8 @@ used here (eps_inf of Table 6 is).
 
 Measured Debye-Waller factors of KBr at room temperature, as msd
 B/(8 pi^2), against the candidates at 293K. Filled markers: corrected for
-thermal diffuse scattering (in Butt et al. 1976 it is negligible,
-triple-axis). Butt et al. 1993 is a weighted mean of nine values, with and
+thermal diffuse scattering (in Butt et al. 1976 by calculation, which
+changes B by 0.08 Aa^2, within its error). Butt et al. 1993 is a weighted mean of nine values, with and
 without that correction, including some of the others:
 
 ![msd at room temperature](results/plots/msd_room.svg)
@@ -290,12 +312,29 @@ Bragg intensities of the proposed file against the file at 0.6, 0.8, 1,
 
 ### Decision
 
-The curves of the file are kept. Proposed, not applied: the phonondb
-curves, which agree with the measured displacements at room temperature,
-where NCrystal is mostly used and where the displacements set the Bragg
-intensities, and which are closer to the calorimetry than the file (Cv up
-to 150K, entropy up to 400K). The shell model curves are the alternative for low
-temperatures (see `open.json`).
+No candidate agrees with all measurements within their uncertainties:
+
+- phonondb: Cv above the measured Cp by more than its accuracy from 3 to
+  80K (+22.2% at 3K, +14.7% at 20K, +5.8% at 50K, +1.6% at 80K, against
+  2%, 0.5% and 0.2%), msd at 293K within 2% of the precise values.
+- Shell model: Cv above Cp by more than its accuracy from 10 to 50K (up
+  to +3.4% at 15K, +0.4% at 50K), msd at 293K 9 to 12% below the precise
+  values (uncertainties 2 to 4%).
+- File: Cv up to 88% above Cp, msd 12 to 15% above.
+
+The misfit of both candidates is the softening of the phonons with rising
+temperature (the TO frequency falls 7.3% from 2 to 290K). A VDOS stiff
+enough for the calorimetry below 100K gives displacements too small at
+room temperature, and the reverse, so no spliced or adjusted curve would
+do better than one of the two, and none is made.
+
+The curves of the file are kept. The phonondb curves are written as the
+proposed file (not applied): they agree with the measured displacements
+at room temperature, where NCrystal is mostly used and where the
+displacements set the Bragg intensities, and are closer to the calorimetry
+than the file (Cv up to 150K, entropy up to 400K). The shell model curves
+are the alternative for low temperatures. The choice is left to the
+maintainer (see `open.json`).
 
 ## Validation
 
@@ -335,8 +374,10 @@ their Cp-Cv, 1.5% of Cp at 100K), and the Debye temperatures from Cv:
 
 The accuracy of the measurements is 2% at 3K, 0.5% from 10 to 20K and
 0.2% above. The shell model, fitted only to the frequencies, reproduces
-the calorimetry within 3.4% from 3 to 100K. The file is far off at low
-temperatures:
+the calorimetry within 3.4% from 3 to 100K, but is above the measured Cp
+by more than that accuracy from 10 to 50K (+2.0%, +3.4%, +2.3% at 10,
+15 and 20K, +0.4% at 50K). phonondb is above it from 3 to 80K (+1.6% at
+80K, +0.2% at 100K). The file is far off at low temperatures:
 
 ![Heat capacity below room temperature](results/plots/heatcapacity_low.svg)
 
@@ -375,7 +416,9 @@ NCrystal 4.4.6 appear only in the README plots.
 
 `scripts/shellmodel.py` fits a shell model of the form of Cowley et al.
 1963 (ncdataprep.rocksalt, dipole approximation, Ewald sums) to the 74
-distinct frequencies of Table III of Woods et al. (90K), weighted by their
+frequencies of Table III of Woods et al. (90K) without the repeats at
+Gamma (70 distinct modes: the four at X, listed under [00z] and again
+under [zz0], count twice), weighted by their
 uncertainties, and to eps_inf = 2.39 at 2K (Lowndes and Martin, weighted
 with 0.5%). Both ions are polarisable, with nearest neighbour short range
 forces A, B and Br-Br forces A2, B2 between the shells, ionic charge Z,
@@ -392,8 +435,7 @@ gives:
 
 with chi^2 per point 0.45, mean deviation +0.2%, rms 1.8%, largest +7.3%
 (TA along [zz0] at aq/2pi=0.4, measured 0.82(4) THz), eps_inf 2.389.
-Simpler models (only Br polarisable, with or without Br-Br forces) fit
-worse (chi^2 per point 2.2 to 2.3, rms 2.9%). The parameters are
+The parameters are
 empirical: alpha_K (2.1 Aa^3) is larger and alpha_Br (3.3 Aa^3) smaller
 than the free ion values, only their sum being fixed by eps_inf. The VDOS
 per element and the msd come from a 36^3 shifted mesh with a Gaussian
@@ -405,7 +447,8 @@ script takes under a minute on one core.
 ## Open issues
 
 - Keep the curves of the file, or take those of phonondb (proposed) or of
-  the shell model: a choice for the maintainer, the default (keep) was
+  the shell model, none of which agrees with all measurements: a choice
+  for the maintainer, the default (keep) was
   taken (see `open.json`). If one is taken, the validation page is to be
   written for it as the data file.
 - COD 9009734 (Ahtee 1969) probably in kX units: listed in

@@ -14,11 +14,18 @@
   `docs/ncmat_style.md` (`output/Ge3Bi4O12_sg220_BismuthGermanate.ncmat`).
   The factor is the ratio of the Debye temperatures of the acoustic modes
   from the measured elastic constants (329 K) and from the sound
-  velocities of phonondb (276 K). The proposed file fits the measured
-  heat capacity (within -0.1 to +1.4% from 60 to 300 K) and the X-ray
-  displacements of Bi and Ge (2% above them at 293 K, rising 3 to 9%
-  faster from 220 to 480 K, O 14% above). The validation page is written
-  for this proposed file as the data file.
+  velocities of phonondb (276 K). The end of the taper (20 meV) is fitted
+  to the heat capacity of Popov et al. 2010 from 60 to 100 K. The
+  proposed file is within -0.1 to +1.4% of that heat capacity from 60 to
+  300 K, but above it by more than its stated 1% at 80 to 90 and 110 to
+  150 K (up to +1.45% at 140 K, +1.56% with Cp - Cv), while Junod and
+  Roulet 1984 lie 1.6 to 3.2% above Popov et al. It fits the X-ray
+  displacements of Bi and Ge (2% above them at 293 K, O 14% above), and
+  their rise from 220 to 480 K, not used in the fit, is 3 to 9% faster
+  than measured. The validation page is written for this proposed file
+  as the data file.
+- No candidate agrees with all measurements within their uncertainties
+  (see Decision below), so the choice is left to the maintainer.
 - Alternative: the phonondb curves as calculated
   (`output/Ge3Bi4O12_sg220_BismuthGermanate_phonondb.ncmat`, an extra data
   file on the page). Its heat capacity is 5.8% above the measured one at
@@ -33,11 +40,11 @@
   calorimetry of Popov et al. (see Sources).
 - Junod and Roulet 1984 (calorimetry from 100 to 360 K) lie 1.6 to 3.2%
   above Popov et al. 2010, so the heat capacity from 100 K up decides
-  nothing: all three candidates are within -2.1 to +1.0% of it. The rise
-  of the single crystal transmission of Parshin et al. 2023 from 7 to
-  260 K (a figure only) is smaller than that of any candidate, closest to
-  the proposed file. Neither has data below 56 K, so no measured heat
-  capacity tests the scaling directly.
+  nothing: all three candidates are within -2.1 to +1.0% of it. The
+  single crystal transmission of Parshin et al. 2023 from 7 to 260 K is
+  in a figure only and not digitised, so it is not used. No heat capacity
+  below 56 K was found, so no measured heat capacity tests the scaling
+  directly.
 - Header problems of the file, to fix with any change of it: see below.
 
 ## Review of the existing file
@@ -239,23 +246,42 @@ optical mode at Gamma (5.9 meV) and above most of the acoustic branches.
 e2 was chosen with the heat capacity from 60 to 100 K: with e2 = 10 or
 12 meV (e1 = 5 or 6 meV) the heat capacity at 60 K stays 4.6 or 3.8%
 above the measured one, with 20 meV it is 0.6% above. So s comes from
-the elastic constants alone, e2 from the heat capacity, and the rise of the X-ray msd with temperature
-is an independent test. Variants (Cv/Cp - 1 at 60 K, rise of the msd from
-220 to 480 K over the measured one for Bi, Ge, O):
+the elastic constants alone, e2 from the heat capacity, and the rise of
+the X-ray msd with temperature is an independent test. Variants
+(`plots.variants`: Cv/Cp - 1 at 60 K, rise of the msd from 220 to 480 K
+over the measured one for Bi, Ge, O):
 
 | scaling | Cv/Cp - 1 at 60 K | msd rise / measured |
 |---|---|---|
 | none (phonondb) | +5.8% | 1.39, 1.39, 1.32 |
 | 1.19 below 5 meV, to 1 at 10 meV | +4.6% | 1.09, 1.14, 1.13 |
+| 1.19 below 6 meV, to 1 at 12 meV | +3.8% | 1.06, 1.12, 1.11 |
 | 1.19 below 5 meV, to 1 at 20 meV (proposed) | +0.6% | 1.03, 1.09, 1.07 |
 | 1.19 below 8 meV, to 1 at 20 meV | -0.5% | 1.01, 1.07, 1.05 |
-| all energies below 80 meV x1.04 | +1.3% | 1.29, 1.28, 1.22 |
+| all energies x1.04 | +1.3% | 1.29, 1.28, 1.22 |
 
-The nearly uniform scaling by 1.04 fits the heat capacity about as well,
-but not the msd: the error is in the low energy modes. After the scaling the
-transverse acoustic branch along [110] is still 15% below the measured
-sound velocity and the longitudinal ones 19% above (`dispersion.svg`):
-the scaling corrects the average of the acoustic modes, not each branch.
+The uniform scaling by 1.04 fits the heat capacity about as well, but
+not the msd: the error is in the low energy modes. After the scaling the
+sound velocities (m/s, scaled phonondb against the measured elastic
+constants) are, for TA, TA and LA: [100] 2695, 2695 and 4820 against
+2476, 2476 and 4036, [110] 2095, 2695 and 5109 against 2476, 2499 and
+4022, [111] 2312, 2312 and 5201 against 2491, 2491 and 4017
+(`dispersion.svg`). So the transverse branches are 15% below to 9%
+above the measured ones, and the longitudinal ones 19 to 29% above,
+while unscaled phonondb has them right ([100] 4050 against 4036 m/s).
+The scaling corrects the average of the acoustic modes, which is set by
+the transverse ones, not each branch.
+
+The linear taper of `phonons.warp` distorts the curves between e1 and
+e2: it maps 10 to 20 meV onto 11.27 to 20 meV, with a slope of 0.747
+just below 20 meV, so the VDOS there is raised by a factor 1.34 and
+drops by the same factor at 20 meV. At e1 the slope falls from 1.19 to
+1.127, a step of 1.056 in the density. Against phonondb at the same
+energies the proposed Bi VDOS is 1.42, 1.91, 1.28 and 1.57 times higher
+at 17, 18, 19 and 19.5 meV (Ge 1.32, 1.26, 1.15 and 1.43), as its
+features shift into that band. These are artefacts of the chosen map,
+not measured features. A smooth taper would avoid the steps, but would
+need e2 to be chosen again.
 
 ![Lowest phonon branches against sound velocities](results/plots/dispersion.svg)
 
@@ -291,6 +317,12 @@ the proposed file, +5.8, +3.7, +2.3, +1.8, +1.0 and +0.1% for phonondb as
 calculated, +8.2, +5.4, +3.4, +2.5, +1.4 and +0.3% for NCrystal 4.4.6. Cp
 - Cv from the expansion and the elastic constants is 0.13 to 0.15, 0.55
 to 0.65 and 1.10 to 1.31 J/(K mol) at 100, 200 and 300 K (0.3% at 300 K).
+A harmonic Cv should stay below Cp, but every candidate exceeds it by
+more than the stated 1% somewhere: the proposed file at 80 to 90 and 110
+to 150 K (largest +1.45% at 140 K, +1.56% with Cp - Cv at K_T 62.5 GPa),
+phonondb as calculated at 60 to 170 and 190 K (largest +5.80% at 60 K),
+NCrystal 4.4.6 at 60 to 230 K (largest +8.20% at 60 K). From 60 to 100 K
+the agreement of the proposed file is partly fitted (e2).
 The entropy gained from 60 to 300 K is 392.2 (proposed), 396.0
 (phonondb) and 399.0 J/(K mol) (NCrystal 4.4.6), against 389.3 from the
 measured Cp.
@@ -358,15 +390,32 @@ temperature independent excess of that sample. From 7.3 to 260 K the
 total without Bragg scattering rises by 0.833 (proposed), 1.051
 (phonondb) and 1.210 barn/atom (NCrystal 4.4.6), 15.8, 20.0 and 23.0 b
 per Bi4Ge3O12. The measured rise is shown only in a figure (Fig. 3 of
-the publication) and is smaller than any of them, closest to the
-proposed file. Multiple scattering, not corrected, lowers it, and so may
-reflections of the crystal, so the figure supports the order of the
-candidates but is not used for numbers (it would have to be
-digitised).
+the publication), not digitised, so it is not used as evidence.
+Multiple scattering, not corrected, lowers it, and so may reflections
+of the crystal.
 
 ![Total cross sections](results/plots/xs.svg)
 
 ![Cross sections without Bragg scattering](results/plots/xs_single_crystal.svg)
+
+### Decision
+
+No candidate agrees with all measurements within their uncertainties
+(docs/process.md, step 5). The proposed curves exceed the Cp of Popov et
+al. 2010 by more than its 1% at 80 to 90 and 110 to 150 K (up to +1.45%),
+and they are adjusted by hand (a scaling from quoted elastic constants,
+with the end of the taper fitted to the same heat capacity), which the
+process allows only when no single candidate agrees. phonondb as
+calculated exceeds that Cp by up to 5.8% (60 to 190 K beyond 1%) and
+its msd at 293 K are 29 to 38% above the X-ray values, NCrystal 4.4.6 by
+up to 8.2% and 50 to 56%. Against Junod and Roulet 1984, 1.6 to 3.2%
+above Popov et al., only NCrystal 4.4.6 exceeds Cp (up to +1.0% at
+100 K, Cp - Cv included), and the proposed curves are 1.5 to 2.1% below
+it from 100 to 250 K. So the excess of the proposed curves is smaller
+than the disagreement between the two calorimetries. The proposed curves
+are the best candidate held in the heat capacity below 100 K and in the
+displacements, the independent msd rise included, and the choice is
+left to the maintainer (`open.json`).
 
 ## Open issues
 
@@ -375,6 +424,12 @@ digitised).
 - No measurement tests the low energy modes through the heat capacity
   below 56 K: Junod and Roulet 1984 start at 100 K, and Parshin et al.
   2023 give the transmission at one wavelength, in figures only.
+- No own calculation: the primitive cell has 28 atoms (76 in the
+  conventional cell of phonondb), expected to take much longer than the
+  few hours on 4 cores that docs/process.md allows without asking.
+  Whether the long wave anomaly of phonondb (c12 of 74 GPa) comes from
+  its single conventional supercell is not tested, nor the effect of
+  LO-TO splitting (phonondb has no Born charges).
 - The two calorimetries from 100 to 300 K (Popov et al. 2010, Junod and
   Roulet 1984) differ by 1.6 to 3.2%, beyond their stated uncertainties.
 - Not checked: Radaev et al. 1990 (Kristallografiya, the structure of the

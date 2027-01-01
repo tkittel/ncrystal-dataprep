@@ -25,11 +25,13 @@ NCMAT v8
 # The VDOS curves were calculated with Phonopy [4] from the PBEsol phonon
 # calculation of mp-23560 in phonondb [5] (at its relaxed cell, a=10.469Aa,
 # without Born charges), as calculated. The harmonic heat capacity differs by
-# +0.0 to +5.8% from the measured one [7] from 60 to 300K, and the rise of the
-# mean squared displacements from 220 to 480K is 32 to 39% above that measured
-# by X-ray diffraction [3]. The sound velocities of the calculation give a
-# Debye temperature of 276K, against 329K from the measured elastic constants
-# [6].
+# +0.0 to +5.8% from the measured one [7] from 60 to 300K. It is above it by
+# more than the stated uncertainty of 1% at 60 to 170 and 190K, where a
+# harmonic heat capacity should be below it (another calorimetry [8] is 1.6 to
+# 3.2% above [7] from 100 to 300K). The rise of the mean squared displacements
+# from 220 to 480K is 32 to 39% above that measured by X-ray diffraction [3].
+# The sound velocities of the calculation give a Debye temperature of 276K,
+# against 329K from the measured elastic constants [6].
 #
 # The shapes of the anisotropic displacements (uij) of O and Ge were
 # calculated with Phonopy for 293K from the same calculation. Only the shapes
@@ -58,6 +60,8 @@ NCMAT v8
 #  [7]: Popov P A, Moiseev N V, Shlegel V N and Ivannikova N V, Physics of
 #       the Solid State 52 (2010) 1855,
 #       https://doi.org/10.1134/S1063783410090118
+#  [8]: Junod A and Roulet C, J. Cryst. Growth 69 (1984) 138,
+#       https://doi.org/10.1016/0022-0248(84)90020-4
 #
 @CELL
   cubic 10.524

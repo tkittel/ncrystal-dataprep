@@ -126,8 +126,10 @@ The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
 calculation of mp-352 (with Born charges) in phonondb [2], made at its
 relaxed cell (a={a:.4f}Aa, b={b:.4f}Aa, c={c:.4f}Aa, beta={beta:.2f}deg).
 Their harmonic heat capacity is above the measured one [3] by 3% at 20K
-and 2.2% at 50K, and within 0.3% of it at 100K. Their entropy at 298.15K
-is 0.3% below the measured one.
+and 2.2% at 50K (stated accuracy 1%), and within 0.3% of it at 100K.
+Below 10K, where the heat capacity is tiny, it is 10 to 25% below it
+(stated accuracy 5%). Their entropy at 298.15K is 0.3% below the measured
+one.
 
 References:
 PHONOPY,

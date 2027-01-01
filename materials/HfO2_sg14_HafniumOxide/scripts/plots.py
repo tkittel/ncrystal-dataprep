@@ -584,6 +584,80 @@ def plot_zhou( plt ):
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'zhou.svg' )
 
+# Zhou et al. 2011: coefficients of their fit gamma T + B3 T^3 + B5 T^5 of
+# the measured Cp from 1.9 to 7.5 K (Table 2, p. 971, J/(K^n+1 mol HfO2),
+# printed in rows labelled 1, 2, 3), the thermal expansion coefficient and
+# bulk modulus at room temperature they quote (p. 972), and their stated
+# accuracy of Cp (p. 972: 5% below 20 K, 1% above).
+zhou_fit = { 'gamma' : 7.92544176562681e-05, 'B3' : 6.15005467469311e-05,
+             'B5' : -2.12410765654332e-08 }
+zhou_alpha, zhou_bulk = 4.4e-6, 233.1e9
+zhou_accuracy = ( 0.05, 0.01 )
+
+def low_t_numbers():
+    # The mean Cv/(Cp - gamma T) - 1 of phonondb from 1.9 to 5 and 5 to 10 K
+    # (Cp less the linear term of the fit of Zhou et al.), the Debye
+    # temperatures at 0 K of their T^3 term and of the curves, and Cp - Cv
+    # at 298.15 K over Cp, from the expansion and bulk modulus they quote.
+    T, cp, _ = zhou( 1 )
+    g = zhou_fit['gamma']
+    ranges = compare.in_ranges( T, zhou_ranges[:2] )
+    out = { 'gamma_all' : {}, 'theta' : {} }
+    for lbl, ( c, _ ) in cv_s( T ).items():
+        r = c / ( ( cp - g * T ) / 3 ) - 1
+        out['gamma_all'][lbl] = [ float( r[x].mean() ) for x in ranges ]
+    out['gamma'] = out['gamma_all'][NEW]
+    out['theta'][ZHOU] = compare.debye_from_t3( zhou_fit['B3'], 3 )
+    for lbl, f in thermo_files():
+        out['theta'][lbl] = compare.debye_from_t3(
+            compare.cv_file( f, [ 1.0 ] )[0] )
+    f = thermo_files()[1][1]
+    out['cpcv298'] = float( 3 * compare.cp_minus_cv(
+        f, 298.15, 3 * zhou_alpha, zhou_bulk ) / zhou_smoothed( 298.15 )[0] )
+    return out
+
+def print_low_t():
+    # The linear term of the fit of Zhou et al. against their Cp, the
+    # harmonic Cv against Cp less that term, the Debye temperatures at 0 K
+    # of their T^3 term and of the curves, Cp - Cv from the expansion and
+    # bulk modulus they quote, and the weight of the Hf curves at low
+    # energies.
+    T, cp, _ = zhou( 1 )
+    g = zhou_fit['gamma']
+    print( f'{ZHOU}: gamma T / Cp at ' + ', '.join(
+        f'{t:g} K {100 * g * t / c:.1f}%' for t, c in zip( T, cp,
+                                                         strict = True )
+        if t < 11 ) )
+    fit = g * T + zhou_fit['B3'] * T**3 + zhou_fit['B5'] * T**5
+    lo = T < 7.5
+    print( f'{ZHOU}: fit of Table 2 (powers 1, 3, 5) against the measured Cp'
+           f' below 7.5 K: {100 * ( fit[lo] / cp[lo] - 1 ).min():+.1f} to'
+           f' {100 * ( fit[lo] / cp[lo] - 1 ).max():+.1f}%' )
+    n = low_t_numbers()
+    for lbl, r in n['gamma_all'].items():
+        print( f'{lbl}: mean Cv/(Cp - gamma T) - 1 ' + ', '.join(
+            f'{a:g}-{b:g} K {spct( x )}' for ( a, b ), x in zip(
+                zhou_ranges[:2], r, strict = True ) ) )
+    print( 'Debye temperature at 0 K: ' + ', '.join(
+        f'{lbl} {v:.0f} K' for lbl, v in n['theta'].items() ) )
+    f = thermo_files()[1][1]
+    Tc = np.array( [ 100.0, 190.0, 298.15 ] )
+    zc = zhou_smoothed( Tc )[0]
+    d = 3 * compare.cp_minus_cv( f, Tc, 3 * zhou_alpha, zhou_bulk )
+    print( 'Cp - Cv (T V (3 alpha)^2 B, alpha and B quoted by Zhou et al.) at'
+           ' ' + ', '.join( f'{t:g} K {x:.3f} J/(K mol HfO2) ({pct( x / c )}'
+                            ' of Cp)' for t, x, c in zip( Tc, d, zc,
+                                                          strict = True ) )
+           + f'; T V alpha^2 B at 190 K {d[1] / 9:.4f}' )
+    def weight( en, g, lo, hi ):
+        sel = ( en >= lo ) & ( en <= hi )
+        return np.trapezoid( g[sel], en[sel] )
+    for lbl, f in thermo_files():
+        E, gh = compare.full_vdos( f, 'Hf' )
+        print( f'{lbl}, Hf curve: weight from 6.75 to 15 meV'
+               f' {pct( weight( E, gh, 0.00675, 0.015 ) )}, below 10 meV'
+               f' {pct( weight( E, gh, 0.0, 0.010 ) )}' )
+
 def print_numbers():
     n, unc = numbers()
     for lbl, d in n.items():
@@ -665,34 +739,50 @@ def validation():
     def tr( d, k ):
         # Mean of range k of todd_ranges, as a signed percentage.
         return spct( d[k][0] )
+    low = low_t_numbers()
     cp_comment = (
-        f'{ZHOU} (relaxation calorimetry of a 99.95% powder, uncertainties'
-        f' of 95% evaluated by NIST TRC: 10% below 20 K, 2% above). The'
+        f'{ZHOU} (relaxation calorimetry of a 99.95% powder, accuracy'
+        f' {100 * zhou_accuracy[0]:.0f}% below 20 K and'
+        f' {100 * zhou_accuracy[1]:.0f}%'
+        ' above as stated by the authors, shown with the uncertainties of'
+        ' 95% evaluated by NIST TRC: 10% below 20 K, 2% above). The'
         f' harmonic Cv of {fn} (phonondb mp-{mpid}) is'
         f' {", ".join( spct( new["cv"][i[t]] ) for t in ( 20, 50, 100 ) )}'
-        ' from the measured Cp at 20, 50 and 100 K (uncertainties'
-        f' {", ".join( pct( unc["cv"][i[t]] ) for t in ( 20, 50, 100 ) )}):'
-        ' its acoustic phonons are slightly too soft (Cv can not exceed Cp,'
-        ' so the excess is a lower bound of the error). The curves made with'
+        ' from the measured Cp at 20, 50 and 100 K, and'
+        f' {raw( new, ( 20, 30 ) )} and {raw( new, ( 30, 60 ) )} on average'
+        ' over the measured points from 20 to 30 and 30 to 60 K, about'
+        ' three times the stated accuracy: its phonons of roughly 5 to 25 meV'
+        ' are too soft (Cv can not exceed Cp, so the excess is a lower bound'
+        ' of the error). The curves made with'
         f' OCLIMAX from the 2018 version of phonondb mp-{mpid} are much'
         f' softer: {cv3( old )} above, and {raw( old, lo )} and'
         f' {raw( old, mid )} on average over the measured points from 5 to 10'
         ' and 10 to 20 K, where their grid starts (6.75 meV) with too much'
         ' weight. Below 10 K the Cv of phonondb is below the measured Cp'
-        f' ({raw( new, lo )} from 5 to 10 K), where Cp is tiny (below 0.06'
-        ' J/(K mol HfO2)) and may hold contributions other than phonons.'
-        ' From about 200 K both Cv lie below Cp, as expected from thermal'
-        f' expansion and anharmonicity ({spct( new["cv"][i[298.15]] )} and'
-        f' {spct( old["cv"][i[298.15]] )} at 298.15 K). Also shown: the'
+        f' ({raw( new, ( 1.9, 5 ) )} from 1.9 to 5 K, {raw( new, lo )} from 5'
+        f' to 10 K, {spct( low["gamma"][0] )} and {spct( low["gamma"][1] )}'
+        ' against Cp less the linear term of the fit of Zhou et al.),'
+        ' beyond the stated accuracy: its acoustic slopes are too stiff'
+        f' (Debye temperature at 0 K {low["theta"][NEW]:.0f} K, against'
+        f' {low["theta"][ZHOU]:.0f} K from the T^3 term of Zhou et al.). Cp'
+        ' is tiny there (below 0.06 J/(K mol HfO2)).'
+        ' From about 200 K both Cv lie below Cp'
+        f' ({spct( new["cv"][i[298.15]] )} and'
+        f' {spct( old["cv"][i[298.15]] )} at 298.15 K), more than Cp - Cv'
+        f' from the expansion and bulk modulus quoted by {ZHOU}'
+        f' ({pct( low["cpcv298"] )}). Also shown: the'
         f' adiabatic calorimetry of {TODD} (52 to 296 K, sample with 1.66%'
         ' ZrO2, corrected for it), on average'
         f' {pct( tz[0][0] )} above the smoothed Cp of {ZHOU} from 50 to 70 K,'
         f' {pct( tz[2][0] )} from 95 to 150 K and {pct( tz[5][0] )} from 250'
         ' to 300'
-        ' K, beyond the 2% uncertainty. The two measurements disagree: the'
+        ' K, beyond the uncertainties. The two measurements disagree: the'
         f' harmonic Cv of {fn} is {tr( tn["curves"][NEW], 0 )},'
         f' {tr( tn["curves"][NEW], 2 )} and {tr( tn["curves"][NEW], 5 )}'
-        f' from the Cp of {TODD} in the same ranges. {ZHOU} are preferred'
+        f' from the Cp of {TODD} in the same ranges. At 298.15 K the high'
+        ' temperature enthalpies of Orr 1953 (same material as Todd),'
+        f' extrapolated by {ZHOU}, lie between the two (Todd 1.80% above,'
+        f' {ZHOU} 2.11% below). {ZHOU} are preferred'
         ' (see the entropy plot). The plot ends with the measurements, at'
         ' 310 K. No measured Cp of HfO2 above 300 K is among the data used.' )
     s_comment = (
@@ -848,8 +938,7 @@ def datalib():
         f'zhou2011_{lo}', zhou_ref, 'Heat capacity Cp' + zhou_src + ' All'
         f' measured points (data set 1), {T[0]:g} to {T[-1]:g} K.',
         'heat_capacity', [ { 'temperatures_K' : T, 'cp_J_per_K_mol' : cp,
-                             'cp_err_J_per_K_mol' : u } ],
-        stated_at = 'https://www.nist.gov/open/license' )
+                             'cp_err_J_per_K_mol' : u } ] )
     Ts, S, us = zhou( 4 )
     sel = Ts >= 5
     compare.export_literature(
@@ -857,8 +946,7 @@ def datalib():
         ' smoothed values (data set 4, from a fit of the measured Cp) from 5'
         ' to 298.15 K.', 'entropy',
         [ { 'temperatures_K' : Ts[sel], 's_J_per_K_mol' : S[sel],
-            's_err_J_per_K_mol' : us[sel] } ],
-        stated_at = 'https://www.nist.gov/open/license' )
+            's_err_J_per_K_mol' : us[sel] } ] )
     T, cp, ( s_ex, s_meas, s_tot, ds ) = todd()
     todd_src = ( f' of monoclinic {name} per mol of {name}, from adiabatic'
                  ' calorimetry of 339.96 g from the Bureau of Mines (Albany,'
@@ -894,6 +982,7 @@ def main():
     plot_vdos( plt )
     plot_zhou( plt )
     print_numbers()
+    print_low_t()
     plot_todd( plt )
     print_todd()
     plot_msd()

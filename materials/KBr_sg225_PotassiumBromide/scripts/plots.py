@@ -83,10 +83,13 @@ def measured_b():
     for k, r in butt_table().items():
         lbl = ( f'Butt et al. 1976, {r["method"]}' if k == 'present work'
                 else f'{k}, {r["method"]}' )
+        # Table 1 marks no TDS correction for the present work, but its
+        # structure factors are corrected for a calculated TDS (Table 2,
+        # 0.4 to 4.8%, changing B by 0.08 Aa^2, p. 675).
         out.append( ( lbl, { 'K' : ( float( r['B_K'] ), num( r['err_K'] ) ),
                              'Br' : ( float( r['B_Br'] ),
                                       num( r['err_Br'] ) ) },
-                      r['tds'] == '1' ) )
+                      r['tds'] == '1' or k == 'present work' ) )
     b = butt1993()
     out.append( ( 'Butt et al. 1993, recommended (weighted mean)',
                   { 'K' : ( float( b['B_plus'] ), float( b['err_plus'] ) ),
@@ -364,6 +367,7 @@ def deviations():
     # Relative differences of each calculation to the measured frequencies
     # (each mode once): {key: array}, and the points.
     pts = sm.unique( sm.woods() )
+    pts = [ p for p, m in zip( pts, distinct( pts ), strict = True ) if m ]
     meas = np.array( [ p['frequency'] for p in pts ] )
     return pts, { k : sm.at_points( m, pts ) / meas - 1
                   for k, _, m in calcs() }
@@ -451,10 +455,61 @@ def dispersion_numbers():
                f' ({100 * ( g["file top"] / lo - 1 ):+.1f}%)' )
     return dev, out
 
+def distinct( pts ):
+    # Mask of the points of shellmodel.unique() without the modes at X listed
+    # again under [zz0] (X is (1,1,0) there, equivalent to (0,0,1)).
+    seen, out = set(), []
+    for p in pts:
+        x = abs( p['z'] - 1 ) < 1e-6 and p['direction'] in ( '00z', 'zz0' )
+        k = ( 'X', p['frequency'] ) if x else ( p['direction'], p['branch'],
+                                               p['s'] )
+        out.append( k not in seen )
+        seen.add( k )
+    return np.array( out )
+
+def berg_accuracy( T ):
+    # Accuracy of Cp stated by Berg and Morrison (p. 474).
+    return np.where( T < 10, 0.02, np.where( T <= 20, 0.005, 0.002 ) )
+
+def over_cp():
+    # Harmonic Cv of the curves against the Cp of Berg and Morrison (a
+    # harmonic Cv can not exceed Cp), the extrapolated value left out:
+    # {short label: (T, Cv/Cp - 1)} where Cv exceeds Cp by more than the
+    # stated accuracy.
+    T, cp, _, ex = berg()
+    T, cp = T[~ex], cp[~ex] / 2
+    out = {}
+    for lbl, f in vdos_files():
+        r = compare.cv_file( f, T ) / cp - 1
+        sel = r > berg_accuracy( T )
+        out[short( lbl )] = ( T[sel], r[sel] )
+    return out
+
+def berg_cp_numbers():
+    for k, ( T, r ) in over_cp().items():
+        print( f'{k}: Cv above Cp of Berg and Morrison by more than the'
+               ' stated accuracy at ' + ', '.join(
+                   f'{t:g} K {100 * x:+.1f}%' for t, x in zip(
+                       T, r, strict = True ) ) )
+
+def nac_numbers():
+    # msd at 293 K of phonopy on the phonondb force constants with and
+    # without the LO-TO splitting, against the curves of the file.
+    ph = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
+                     .read_text() )
+    w, wo = ph['elements'], ph['phonondb_2018']['elements_without_nac']
+    f = review.msd_at( stdlib(), TROOM )
+    for e in elements:
+        print( f'{e}: phonopy msd at {ph["temperature"]} K with NAC'
+               f' {w[e]["msd"]:.5f}, without {wo[e]["msd"]:.5f} Aa^2'
+               f' ({100 * ( wo[e]["msd"] / w[e]["msd"] - 1 ):+.1f}%), curves'
+               f' of NCrystal 4.4.6 at {TROOM:g} K {f[e]:.5f}'
+               f' ({100 * ( f[e] / wo[e]["msd"] - 1 ):+.1f}% over without)' )
+
 def branch_numbers():
     # Deviations from the frequencies of Woods et al. branch by branch (as
     # labelled there, each mode once: the points at Gamma and X count on the
-    # first branch that lists them), mean and rms in per cent.
+    # [00z] branch that lists them first), mean and rms in per cent.
     pts, dev = deviations()
     keys = list( dict.fromkeys( ( p['direction'], p['branch'] )
                                 for p in pts ) )
@@ -608,6 +663,11 @@ def validation( dev, sel ):
     def lowt( k ):
         return listed( pc( calc[k][ib[t]] / cvb[ib[t]] - 1 )
                        for t in ( 5, 10, 20, 50, 100 ) )
+    oc = over_cp()
+    def over( k ):
+        t, r = oc[k]
+        return ( f'from {t[0]:g} to {t[-1]:g} K (by up to'
+                 f' {pc( r[np.argmax( r )] )}, at {t[np.argmax( r )]:g} K)' )
     def ent( k, ts = ( 100, 298.15 ) ):
         return listed( pc( th[k][1][at[t]] ) for t in ts )
     reason_sm = (
@@ -632,9 +692,11 @@ def validation( dev, sel ):
         f' {lowt( "shell" )}. The phonon frequencies of phonondb (PBEsol)'
         f' are {-100 * np.mean( dev["phonondb"] ):.1f}% below those measured'
         ' at 90 K on average, which raises Cv at low temperatures. The shell'
-        ' model, fitted to the measured frequencies, matches best there.'
-        ' Above 100 K Cp exceeds the harmonic Cv more and more (thermal'
-        ' expansion and anharmonicity).' )
+        ' model, fitted to the measured frequencies, matches best there,'
+        ' but no curve stays within the stated accuracy: Cv exceeds the'
+        f' measured Cp by more than it {over( "phonondb" )} for {fn} and'
+        f' {over( "shell" )} for the shell model. Above 100 K Cp exceeds the'
+        ' harmonic Cv more and more (thermal expansion and anharmonicity).' )
     s_comment = (
         'NIST-JANAF table Br-015 (melting point 1007 K). The entropy implies'
         ' phonon energies which differ from those of'
@@ -648,7 +710,8 @@ def validation( dev, sel ):
         return (
             f'Room temperature Debye-Waller factors of {el} in KBr, shown at'
             f' {TROOM:g} K: Butt et al. 1976 (neutron powder diffraction on a'
-            ' triple-axis spectrometer, without thermal diffuse scattering,'
+            ' triple-axis spectrometer, corrected for a calculated thermal'
+            ' diffuse scattering, which changes B by 0.08 Aa^2,'
             f' B = {b}({eb * 100:.0f}) Aa^2, the mean of K and Br) and Bacon'
             ' et al. 1973 (single crystal neutron diffraction, corrected for'
             f' thermal diffuse scattering, B = {bac[f"B_{el}"]}'
@@ -702,7 +765,8 @@ extra = true
         ' against the branches of phonondb mp-23251 (PBEsol, with the LO-TO'
         f' splitting, at its relaxed cell a = {cell_phonondb():.4f} Aa), from'
         f' which the VDOS of {fn} was calculated, and of the shell model'
-        ' fitted to the measured frequencies. Over all measured modes the'
+        ' fitted to the measured frequencies. Over the'
+        f' {len( dev["phonondb"] )} distinct measured modes the'
         f' frequencies of phonondb are off by {offby( dev["phonondb"] )},'
         f' those of the shell model by {offby( dev["shell"] )}. The'
         f' transverse optic frequency changes by {pc( to_change )} from 2 to'
@@ -833,7 +897,7 @@ def datalib( b, dev, sel ):
         [ { 'temperatures_K' : T.tolist(), 's_J_per_K_mol' : S.tolist() } ],
         calculated = True )
     tb, cpb, _, ex = berg()
-    err = np.where( tb < 10, 0.02, np.where( tb <= 20, 0.005, 0.002 ) )
+    err = berg_accuracy( tb )
     compare.export_literature(
         'berg1957_kbr', ref(
             [ 'W.T.Berg', 'J.A.Morrison' ], 'The thermal properties of alkali'
@@ -856,8 +920,10 @@ def datalib( b, dev, sel ):
         'Debye-Waller factor B of KBr at room temperature (taken as 293 K),'
         ' the mean of K and Br, from neutron powder diffraction on a'
         ' triple-axis spectrometer (PINSTECH, 1.07 Aa, 11 reflections up to'
-        ' 620, least squares fit, R = 2.6%), where thermal diffuse'
-        ' scattering is negligible (abstract and text of the publication).',
+        ' 620, least squares fit, R = 2.6%), with the structure factors'
+        ' corrected for a calculated thermal diffuse scattering (0.4 to 4.8%'
+        ' per reflection, Table 2), which changes B by 0.08 Aa^2, within the'
+        ' error (p. 675).',
         'debye_waller_b', [ { 'temperatures_K' : [ TROOM ],
                               'b_AA2' : [ butt()[0] ],
                               'b_err_AA2' : [ butt()[1] ] } ] )
@@ -1024,6 +1090,8 @@ def main():
     plot_dispersion( b )
     dev, sel = dispersion_numbers()
     branch_numbers()
+    berg_cp_numbers()
+    nac_numbers()
     plot_xs()
     plot_elements()
     datalib( b, dev, sel )

@@ -24,7 +24,7 @@
   measured by Zhou et al. 2011 (2 to 303K, NIST TRC ThermoML archive), the
   harmonic Cv of the curves of NCrystal 4.4.6 is 27.8%, 11.7% and 3.5%
   above Cp at 20, 50 and 100K, that of phonondb 3.2%, 2.2% and -0.2%
-  (uncertainties 1.6 to 2.0%). Entropy at 298.15K: phonondb -0.3%,
+  (accuracy 1% stated by Zhou et al., 1.6 to 2.0% at 95% by NIST TRC). Entropy at 298.15K: phonondb -0.3%,
   NCrystal 4.4.6 +2.8% from Zhou et al. (56.15 J/(K mol)). The adiabatic
   calorimetry of Todd 1953 is 4 to 9% above the Cp of Zhou et al. from 52
   to 296K, and his entropy at 298.16K (59.33 J/(K mol), the value of Robie
@@ -106,7 +106,12 @@ transition).
 - Zhou et al. 2011 (ThermoML archive of NIST TRC, `input/zhou2011_thermoml.json`):
   Cp from 1.92 to 302.5K (59 measured points), smoothed Cp, enthalpy and
   entropy from 2 to 298.15K, with uncertainties evaluated by NIST TRC.
-  Used. The publication itself is not held (not open access). Other
+  Used, and checked against the publication (Tables 1 and 3). The
+  publication states an accuracy of 5% below 20K and 1% above (p. 972),
+  S(298.15K) = 56.15(57) J/(K mol), and fits gamma T + B3 T^3 + B5 T^5 to
+  Cp below 7.5K (Table 2, p. 971). It also quotes alpha = 4.4e-6/K and
+  B = 233.1 GPa at room temperature (p. 972), and compares with the high
+  temperature enthalpies of Orr 1953 (p. 971). Other
   measurements searched (Crossref, OpenAlex, the works citing Zhou et
   al.): below 300K only Todd 1953 (see Dynamics). Above 300K
   the high temperature enthalpies of Orr 1953 (not held): the heat
@@ -189,7 +194,9 @@ stated by the supplier) by relaxation calorimetry (PPMS) from 1.92 to
 302.5K (59 points), and give smoothed Cp, enthalpy and entropy from 2 to
 298.15K. All come from the ThermoML archive of NIST TRC, with expanded
 uncertainties (95%) evaluated there: 10% below 20K and 2% above for Cp,
-3% for the entropy above 30K. The harmonic Cv of the curves against the
+3% for the entropy above 30K. Zhou et al. state an accuracy of 5% below
+20K and 1% above (p. 972), and 56.15(57) J/(K mol) for S(298.15K). The
+plots and tables use the uncertainties of NIST TRC. The harmonic Cv of the curves against the
 measured Cp, Cv/Cp-1 at the measured points with the uncertainty of Cp,
 and the entropy against the smoothed one (squares: against Robie and
 Hemingway at 298.15K), per mol of atoms:
@@ -227,22 +234,39 @@ the measured points:
 
 The curves of NCrystal 4.4.6 are far too soft at low energies: from 5 to
 60K their Cv is 14 to 27% above the measured Cp, five to ten times the
-uncertainty. Their Hf curve starts at 6.75 meV, with 32% of its weight
-from there to 15 meV against 27% for phonondb (6.6% below 10 meV against
-5.2%).
-phonondb is slightly too soft (Cv 3% above Cp from 20 to 60K, just beyond
-the uncertainty), the Materials Project DOS more so (4 to 6%). Below 10K
-the Cv of phonondb (MP below 5K) is below the measured Cp, which is allowed
-(contributions other than phonons, e.g. a term linear in T, as Schliesser
-and Woodfield 2015 discuss for insulators) and tiny: below 0.06 J/(K mol
-HfO2).
+uncertainty of NIST TRC. Their Hf curve starts at 6.75 meV, with 31.4% of
+its weight from there to 15 meV against 23.5% for phonondb (5.8% below
+10 meV against 5.2%, the E^2 extension included, `print_low_t` of
+`scripts/plots.py`).
 
-No Cp - Cv correction is applied: the folder has no thermal expansion or
-bulk modulus data. Below 100K it does not matter for the decision, since a
-harmonic Cv above the measured Cp is wrong whatever Cp - Cv is. From about
-200K both Cv are below the measured Cp (-2.4% and -1.7% at 298.15K), as
-expected from thermal expansion and anharmonicity, and the heat capacity
-no longer tells the curves apart (they differ by 0.7% there).
+phonondb is too soft at low energies too, less so: its Cv is +3.5% and
++2.7% above the measured Cp on average from 20 to 30 and 30 to 60K,
+beyond the 2% of NIST TRC and about three times the 1% that Zhou et al.
+state. The Materials Project DOS is softer still (4 to 6%). Cv from 20 to
+60K comes mostly from modes below 5 kT, so the excess is in phonons of
+roughly 5 to 25 meV, not in the acoustic limit: the T^3 term of the fit of Zhou et al. gives a Debye
+temperature at 0K of 456K, the E^2 extension of the phonondb curves 476K
+(NCrystal 4.4.6: 427K). So the acoustic part of phonondb is, if anything,
+4% too stiff at the lowest energies, and its Cv is below the measured Cp
+below 10K: -25.3% from 1.9 to 5K and -10.3% from 5 to 10K (MP -16.8%
+below 5K), beyond the 5% Zhou et al. state. Their fit below 7.5K has a
+linear term, gamma = 7.9e-5 J/(K^2 mol HfO2), which they call close to
+zero for an insulator (p. 971): it is 25% of Cp at 1.92K, 4.5% at 5.17K
+and 1.4% at 9.77K. Against Cp less this term phonondb is still -12.8% and
+-7.8% in the same ranges, so most of the deficit is a misfit of the
+acoustic slopes, which below about 5K is that of the E^2 extension below
+the grid start (2 meV). In absolute terms it is tiny: Cp is below 0.06 J/(K mol HfO2) below 10K.
+
+Cp - Cv = T V (3 alpha)^2 B, with alpha = 4.4e-6/K and B = 233.1 GPa at
+room temperature as quoted by Zhou et al. (p. 972), is 0.085, 0.161 and
+0.252 J/(K mol HfO2) at 100, 190 and 298.15K, 0.4% of Cp (an upper bound
+below room temperature, where alpha is smaller). Zhou et al. give 0.003
+J/(K mol) at 190K, which does not follow from their alpha and B (0.018
+with alpha in place of 3 alpha). Below 100K Cp - Cv does not matter for
+the decision, since a harmonic Cv above the measured Cp is wrong whatever
+Cp - Cv is. From about 200K both Cv are below the measured Cp (-2.4% and
+-1.7% at 298.15K), more than Cp - Cv (0.4%) explains, and the heat
+capacity no longer tells the curves apart (they differ by 0.7% there).
 
 ### Entropy at 298.15K: Zhou et al. or Robie and Hemingway
 
@@ -298,6 +322,17 @@ is better:
   the entropy by 1.3 to 4%. This fits Zhou et al., not a value 5.6% higher.
   The curves made with OCLIMAX agree: +5.3% against NIST-JANAF for ZrO2,
   +2.8% against Zhou et al. for HfO2 (-2.7% against Robie and Hemingway).
+- **High temperatures.** Zhou et al. extrapolate the high temperature
+  enthalpies of Orr 1953 to 298.15K (p. 971, Fig. 2): Todd's Cp is 1.80%
+  above that extrapolation and theirs 2.11% below it. Orr measured the
+  same material as Todd. So near room temperature the true Cp may lie
+  between the two calorimetries. Orr says nothing below 298K, where the
+  entropy comes from, and below 100K phonondb and the Materials Project
+  are much closer to Zhou et al. than to Todd.
+- **Sample.** Zhou et al. coarsened their powder at 1500C to remove
+  adsorbed water (p. 971). Todd does not describe a heat treatment of his
+  (the Bureau of Mines material of Orr, p. 3035). Adsorbed water is one
+  possible cause of his excess, not shown.
 - **Assessments.** NIST-JANAF has no HfO2 table, the OECD-NEA review
   series has no hafnium volume, and the review of Konings et al. 2014 covers
   only lanthanide and actinide oxides. Low et al. 2021 (Calphad) quote both
@@ -308,8 +343,8 @@ is better:
 So Zhou et al. are the better reference: measured down to 2K, with no
 extrapolation, a stated purity and published uncertainties, and
 consistent with the same calculation for ZrO2. Robie and Hemingway rest on
-Todd 1953 alone. Why Todd's Cp is 4 to 9% high is not known (the cause is
-not in his paper).
+Todd 1953 alone. Why Todd's Cp is 4 to 9% high is not known (adsorbed
+water is possible, see above).
 
 **Heat capacity of Todd 1953.** Cp/Cp(Zhou et al., smoothed) - 1 and the
 harmonic Cv of the curves against Todd's Cp, per range of his points
@@ -359,8 +394,11 @@ with Zhou et al. within about 3%, while the curves of NCrystal 4.4.6 are
 14 to 27% above the measured Cp from 5 to 60K, far beyond the
 uncertainties. They are better only against the entropy of Robie and
 Hemingway, which Zhou et al. contradict. Neither candidate agrees with the
-measured heat capacity within its uncertainty from 20 to 60K (phonondb
-+3%). The Materials Project DOS (no data file, total only) is close to
+measured heat capacity within its uncertainty: phonondb is +2.7 to +3.5%
+from 20 to 60K (accuracy 1% stated by Zhou et al., 2% by NIST TRC), and
+-10 to -25% below 10K (5% and 10%), where Cp is tiny. No spliced or
+adjusted curve is made: the misfits are small in the quantities that
+matter for scattering (msd, cross sections below). The Materials Project DOS (no data file, total only) is close to
 phonondb but softer. With phonondb the scattering cross section at
 293.15K is 1.1 to 1.3% lower beyond the Bragg cut-off (8 to 12 Aa) and 3
 to 5% lower without Bragg scattering at 1 to 2 Aa. The total cross section
@@ -414,10 +452,15 @@ phonon spectra.
   the entropy reference (Zhou et al. 2011 preferred to Todd 1953 and Robie
   and Hemingway 1995): for the maintainer.
 - The Cp of Todd 1953 is 4 to 9% above that of Zhou et al. from 52 to
-  296K, and his entropy at 298.16K 5.7%: the cause is not known. Both his
-  extrapolated and his measured part are high.
-- phonondb is still 3% above the measured Cp from 20 to 60K: perhaps its
-  PBEsol cell, 2.1% below the measured volume (not checked).
+  296K, and his entropy at 298.16K 5.7%: the cause is not known (adsorbed
+  water is possible). Both his extrapolated and his measured part are
+  high. At 298.15K the extrapolation of Orr 1953 lies between them.
+- phonondb is 2.7 to 3.5% above the measured Cp from 20 to 60K, about
+  three times the accuracy stated by Zhou et al. The cause is not known
+  (its PBEsol cell, 2.1% below the measured volume, would make the
+  phonons stiffer, not softer). Below 10K it is 10 to 25%
+  below, beyond their 5%, with its acoustic limit 4% too stiff (Debye
+  temperature at 0K 476K against 456K).
 
 ## References
 
@@ -443,7 +486,8 @@ phonon spectra.
 - C. Wang, M. Zinkevich, F. Aldinger, J. Am. Ceram. Soc. 89, 3751 (2006),
   https://doi.org/10.1111/j.1551-2916.2006.01286.x
 - R. L. Orr, J. Am. Chem. Soc. 75, 1231 (1953),
-  https://doi.org/10.1021/ja01101a065, not held.
+  https://doi.org/10.1021/ja01101a065, not held, as quoted by Zhou et al.
+  2011.
 - R. A. Robie, B. S. Hemingway, U.S. Geol. Surv. Bull. 2131 (1995),
   https://doi.org/10.3133/b2131
 - L. B. Pankratz, U.S. Bur. Mines Bull. 672 (1982), as cited by Robie and
@@ -455,8 +499,6 @@ phonon spectra.
   ThermoML archive of NIST TRC.
 - J. J. Low, N. H. Paulson, M. D'Mello, M. Stan, Calphad 72, 102210
   (2021), https://doi.org/10.1016/j.calphad.2020.102210
-- J. M. Schliesser, B. F. Woodfield, Phys. Rev. B 91, 024109 (2015),
-  https://doi.org/10.1103/PhysRevB.91.024109
 - R. J. M. Konings et al., J. Phys. Chem. Ref. Data 43, 013101 (2014),
   https://doi.org/10.1063/1.4825256
 - S. Park, I.-H. Jung, J. Am. Ceram. Soc. 109 (2026),

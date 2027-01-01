@@ -7,7 +7,7 @@
   "year": 1976,
   "doi": "10.1107/S0567739476001435"
  },
- "origin": "Debye-Waller factor B of KBr at room temperature (taken as 293 K), the mean of K and Br, from neutron powder diffraction on a triple-axis spectrometer (PINSTECH, 1.07 Aa, 11 reflections up to 620, least squares fit, R = 2.6%), where thermal diffuse scattering is negligible (abstract and text of the publication).",
+ "origin": "Debye-Waller factor B of KBr at room temperature (taken as 293 K), the mean of K and Br, from neutron powder diffraction on a triple-axis spectrometer (PINSTECH, 1.07 Aa, 11 reflections up to 620, least squares fit, R = 2.6%), with the structure factors corrected for a calculated thermal diffuse scattering (0.4 to 4.8% per reflection, Table 2), which changes B by 0.08 Aa^2, within the error (p. 675).",
  "terms": "publication-values",
  "quantity": "debye_waller_b",
  "series": [

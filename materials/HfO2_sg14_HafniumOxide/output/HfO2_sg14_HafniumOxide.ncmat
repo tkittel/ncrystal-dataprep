@@ -37,8 +37,10 @@ NCMAT v8
 # calculation of mp-352 (with Born charges) in phonondb [2], made at its
 # relaxed cell (a=5.0773Aa, b=5.1571Aa, c=5.2453Aa, beta=99.64deg).
 # Their harmonic heat capacity is above the measured one [3] by 3% at 20K
-# and 2.2% at 50K, and within 0.3% of it at 100K. Their entropy at 298.15K
-# is 0.3% below the measured one.
+# and 2.2% at 50K (stated accuracy 1%), and within 0.3% of it at 100K.
+# Below 10K, where the heat capacity is tiny, it is 10 to 25% below it
+# (stated accuracy 5%). Their entropy at 298.15K is 0.3% below the measured
+# one.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",

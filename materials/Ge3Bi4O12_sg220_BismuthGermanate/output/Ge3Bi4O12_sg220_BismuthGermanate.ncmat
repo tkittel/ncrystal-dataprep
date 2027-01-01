@@ -27,11 +27,17 @@ NCMAT v8
 # without Born charges). Its acoustic modes are too soft: their sound
 # velocities give a Debye temperature of 276K, against 329K from the measured
 # elastic constants [6]. Phonon energies below 5meV are therefore scaled up by
-# that ratio, 1.19, tapering linearly to no change at 20meV. The harmonic heat
-# capacity is then within -0.1 to +1.4% of the measured one [7] from 60 to
-# 300K (unscaled: up to +5.8% at 60K), and the rise of the mean squared
-# displacements from 220 to 480K is 3 to 9% above that measured by X-ray
-# diffraction [3] (unscaled: 32 to 39%).
+# that ratio, 1.19, tapering linearly to no change at 20meV. This end of the
+# taper is fitted to the heat capacity of [7] from 60 to 100K. The linear
+# taper maps 10 to 20meV onto 11.3 to 20meV, which raises the VDOS just below
+# 20meV by up to a factor 1.34: an artefact of the map, not a measured
+# feature. The harmonic heat capacity then differs by -0.1 to +1.4% from the
+# measured one [7] from 60 to 300K (unscaled: up to +5.8% at 60K). It is above
+# it by more than the stated uncertainty of 1% at 80 to 90 and 110 to 150K,
+# where a harmonic heat capacity should be below it, but another calorimetry
+# [8] is 1.6 to 3.2% above [7] from 100 to 300K. The rise of the mean squared
+# displacements from 220 to 480K, not used for the scaling, is 3 to 9% above
+# that measured by X-ray diffraction [3] (unscaled: 32 to 39%).
 #
 # The shapes of the anisotropic displacements (uij) of O and Ge were
 # calculated with Phonopy for 293K from the same calculation. Only the shapes
@@ -60,6 +66,8 @@ NCMAT v8
 #  [7]: Popov P A, Moiseev N V, Shlegel V N and Ivannikova N V, Physics of
 #       the Solid State 52 (2010) 1855,
 #       https://doi.org/10.1134/S1063783410090118
+#  [8]: Junod A and Roulet C, J. Cryst. Growth 69 (1984) 138,
+#       https://doi.org/10.1016/0022-0248(84)90020-4
 #
 @CELL
   cubic 10.524

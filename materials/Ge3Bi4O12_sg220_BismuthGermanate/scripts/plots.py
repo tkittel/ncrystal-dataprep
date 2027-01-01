@@ -158,6 +158,35 @@ def junod( T = None ):
     T = np.asarray( T, dtype = float )
     return T, sum( c * T**n for n, c in enumerate( a ) ) * MOLAR_MASS / 1e3
 
+def junod_over_popov():
+    # Cp of Junod and Roulet 1984 over that of Popov et al. 2010 - 1, from
+    # 100 to 300 K in steps of 10 K.
+    T, cp = popov()
+    Tj, cj = junod( np.arange( 100.0, 301.0, 10.0 ) )
+    return cj / np.interp( Tj, T, cp ) - 1
+
+def run_text( T ):
+    # Temperatures of rows of Popov et al. 2010 (steps of 10 K) as text, runs
+    # joined: e.g. "80 to 90 and 110 to 150".
+    runs = []
+    for t in T:
+        if runs and t - runs[-1][-1] < 10.5:
+            runs[-1].append( t )
+        else:
+            runs.append( [ t ] )
+    parts = [ f'{r[0]:g}' if len( r ) == 1 else f'{r[0]:g} to {r[-1]:g}'
+              for r in runs ]
+    return ( ', '.join( parts[:-1] ) + ' and ' + parts[-1]
+             if len( parts ) > 1 else parts[0] )
+
+def warp_artefact( s ):
+    # The linear taper of phonons.warp (as in the proposed file): the energy
+    # onto which 10 meV is mapped (eV), and the factor by which the density
+    # just below e2 is raised (1/f'(E) at e2).
+    from produce import e1, e2
+    f10 = float( phonons.warp( 0.010, s, e1, e2 ) )
+    return f10, 1.0 / ( 1.0 - ( s - 1.0 ) * e2 / ( e2 - e1 ) )
+
 def denisov():
     # Cp and Cv (J/(K mol Bi4Ge3O12)) of the table of Denisov et al. 2010,
     # 400 to 1000 K (the row at 298.15 K, below the range measured, left
@@ -429,7 +458,7 @@ def debye_elastic( c11, c12, c44, rho ):
     v = compare.christoffel( compare.elastic_cubic( 1e9 * c11, 1e9 * c12,
                                                     1e9 * c44 ),
                              1e3 * rho, compare.random_directions( 4000 ) )
-    nat = natoms * rho * 1e6 * 6.02214076e23 / 1245.69 # atoms per m^3
+    nat = natoms * rho * 1e6 * 6.02214076e23 / MOLAR_MASS # atoms per m^3
     return compare.debye_from_sound( v, nat )
 
 def debye_extension( f ):
@@ -622,6 +651,17 @@ def summary():
         print( f'  total without Bragg scattering at 1.67 Aa: {xs[0]:.3f}'
                f' (7.3 K), {xs[1]:.3f} (260 K), rise {xs[1] - xs[0]:.3f}'
                f' barn/atom ({natoms * ( xs[1] - xs[0] ):.1f} per Bi4Ge3O12)' )
+    # Rows where the harmonic Cv exceeds the Cp of Popov et al. 2010 by more
+    # than its stated 1%, also with Cp - Cv added (K_T 62.5 GPa).
+    for lbl, f in files():
+        cv = cv_per_formula( f, T )
+        r = cv / cp - 1
+        r2 = ( cv + cp_minus_cv( T, 62.5 ) ) / cp - 1
+        print( f'{lbl}: Cv/Cp - 1 above 1% at {run_text( T[r > 0.01] )} K'
+               f' (largest {100 * r.max():+.2f}% at {T[np.argmax( r )]:g} K,'
+               f' {100 * r2.max():+.2f}% with Cp - Cv)' )
+    variants()
+    warp_numbers()
     # A check, not proposed: phonondb with all energies scaled.
     fp = files()[2][1]
     sel = T <= 150
@@ -651,6 +691,58 @@ def summary():
     print( f'check_uij of the proposed file: largest deviation {err:.1e}'
            f' ({n} hkl)' )
 
+def variants():
+    # Variants of the warp of the phonondb curves: Cv/Cp - 1 at 60 K (Popov et
+    # al. 2010) and the rise of the msd from 220 to 480 K over the measured
+    # one. phonons.warp( E, s, lo, hi ) with lo = 1 eV scales all energies.
+    from produce import composer, scale
+    T, cp = popov()
+    s = scale()
+    f = matutils.subdir( 'output' ) / 'tmp_variant.ncmat'
+    for lbl, sv, lo, hi in (
+            ( 'none (phonondb)', 1.0, 0.005, 0.020 ),
+            ( f'{s} below 5 meV, to 1 at 10 meV', s, 0.005, 0.010 ),
+            ( f'{s} below 6 meV, to 1 at 12 meV', s, 0.006, 0.012 ),
+            ( f'{s} below 5 meV, to 1 at 20 meV (proposed)', s, 0.005, 0.020 ),
+            ( f'{s} below 8 meV, to 1 at 20 meV', s, 0.008, 0.020 ),
+            ( 'all energies x1.04', 1.04, 1.0, 2.0 ) ):
+        f.write_text( composer( '', sv, lo, hi ).create_ncmat() )
+        r = cv_per_formula( f, [ 60.0 ] )[0] / cp[list( T ).index( 60.0 )] - 1
+        sl = slope_ratios( f )
+        print( f'variant {lbl}: Cv/Cp - 1 at 60 K {100 * r:+.1f}%, rise of the'
+               ' msd over the measured ' + ', '.join(
+                   f'{el} {sl[el]:.2f}' for el in elements ) )
+    f.unlink()
+
+def warp_numbers():
+    # The sound velocities of phonondb with the scaling of the proposed file
+    # against those of the measured elastic constants, and the distortion of
+    # the curves by the linear taper of phonons.warp.
+    from produce import e1, e2, scale
+    s = scale()
+    sv = phonopy_results()['sound_velocities']
+    rho = density_measured()
+    for d, n in ( ( '100', ( 1, 0, 0 ) ), ( '110', ( 1, 1, 0 ) ),
+                  ( '111', ( 1, 1, 1 ) ) ):
+        vp = s * np.array( sv[d]['velocity_m_per_s'] )
+        vm = christoffel( *elastic['c12, c44 swapped'], rho, n )
+        print( f'[{d}] scaled phonondb against measured: ' + ', '.join(
+            f'{a:.0f}/{b:.0f} ({100 * ( a / b - 1 ):+.0f}%)' for a, b in zip(
+                vp, vm, strict = True ) ) + ' m/s (TA, TA, LA)' )
+    f10, jump = warp_artefact( s )
+    dp = 1 + ( s - 1 ) * ( e2 - 2 * e1 ) / ( e2 - e1 )
+    print( f'warp: 10 to 20 meV mapped onto {1e3 * f10:.2f} to 20 meV, slope'
+           f' just below 20 meV {1 / jump:.3f} (density x{jump:.2f}), above'
+           f' 5 meV {dp:.3f} against {s} below (density step'
+           f' x{s / dp:.3f})' )
+    fp, fa = files()[1][1], files()[2][1]
+    E = np.array( [ 0.017, 0.018, 0.019, 0.0195 ] )
+    for el in ( 'Bi', 'Ge' ):
+        g = [ np.interp( E, *compare.full_vdos( f, el ) ) for f in ( fp, fa ) ]
+        print( f'{el}: proposed/phonondb VDOS at ' + ', '.join(
+            f'{1e3 * e:g}' for e in E ) + ' meV: ' + ', '.join(
+                f'{a / b:.2f}' for a, b in zip( *g, strict = True ) ) )
+
 def christoffel( c11, c12, c44, rho, n ):
     # Sound velocities (m/s, ascending) along the direction n of a cubic
     # crystal with elastic constants (GPa) and density rho (g/cm3).
@@ -661,7 +753,7 @@ def christoffel( c11, c12, c44, rho, n ):
 
 def density_measured():
     # g/cm3, for a = 10.5187 Aa (NBS Monograph 25, section 20, 1984).
-    return 4 * 1245.80 / ( 6.02214076e23 * 10.5187**3 * 1e-24 )
+    return 4 * MOLAR_MASS / ( 6.02214076e23 * 10.5187**3 * 1e-24 )
 
 def mp_elastic():
     t = json.loads( ( matutils.subdir( 'input' ) / 'mp-23560_elasticity.json'
@@ -739,7 +831,7 @@ def validation():
     dcp = cp_minus_cv( [ 300.0 ], 57.0 )[0] / cp[list( T ).index( 300.0 )]
     Tj, cj = junod( np.arange( 100.0, 301.0, 10.0 ) )
     rj = cv_per_formula( fp, Tj ) / cj - 1
-    jp = cj / np.interp( Tj, T, cp ) - 1
+    jp = junod_over_popov()
     ueq = measured_ueq_at( 293.0 )
     mp, ma = msd_at( fp, 293 ), msd_at( fa, 293 )
     sp, sa = slope_ratios( fp ), slope_ratios( fa )
@@ -769,8 +861,13 @@ def validation():
         ' 2010). A harmonic heat capacity (Cv) cannot exceed the measured'
         ' Cp, which also holds the effect of thermal expansion (about'
         f' {100 * dcp:.1f}% of Cp at 300K, from the expansion and the elastic'
-        ' constants). The curve is within'
-        f' {signed_range( rp )} of the data from 60 to 300K. The phonondb'
+        ' constants). The phonon energies of the curve below 20meV are scaled'
+        ' up to match the measured elastic constants, and the end of this'
+        ' taper (20meV) is fitted to these data from 60 to 100K, so the'
+        ' agreement there is partly fitted. The curve is within'
+        f' {signed_range( rp )} of the data from 60 to 300K, above them by'
+        f' more than the stated 1% at {run_text( Ta[rp > 0.01] )}K. The'
+        ' phonondb'
         f' curves as calculated ({fn_phonondb}) are up to'
         f' {100 * max( ra ):.1f}% above the data (at'
         f' {Ta[int( np.argmax( ra ) )]:g}K): their low energy phonons are too'
