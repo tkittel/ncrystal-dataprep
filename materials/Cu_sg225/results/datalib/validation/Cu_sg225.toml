@@ -11,7 +11,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Cu_sg225_nicklow49K.ncmat"
 label = "force constants of Nicklow et al. 1967 (49 K)"
-reason = "Phonon spectrum of the sixth neighbour force constants that Nicklow et al. 1967 fitted to the phonons they measured at 49 K (within 1.2% rms), the model of the same publication as the curve of Cu_sg225.ncmat (fitted at 298 K). Its heat capacity is within 0.6% of the measured one from 30 to 100 K, its Debye temperature at 0 K 345 K (344.5 K from the copper reference equation, 340 K for Cu_sg225.ncmat), but the measured entropy implies phonon energies 1.2% lower at 298 K, and its mean squared displacement at 293 K is 7.5% below the measured one."
+reason = "Phonon spectrum of the sixth neighbour force constants that Nicklow et al. 1967 fitted to the phonons they measured at 49 K (within 1.2% rms), the model of the same publication as the curve of Cu_sg225.ncmat (fitted at 298 K). Its heat capacity is within 0.6% of the measured one from 30 to 100 K, its Debye temperature at 0 K 347 K (344.5 K from the copper reference equation, 340 K for Cu_sg225.ncmat), but the measured entropy implies phonon energies 1.2% lower at 298 K, and its mean squared displacement at 293 K is 7.5% below the measured one."
 extra = true
 
 [[plot]]

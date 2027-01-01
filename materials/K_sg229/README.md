@@ -345,14 +345,12 @@ does not depend on the cell):
 | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 (Landolt-Boernstein) | 0.646 | 107.2K | 106.5K | |
 | x0.88 | 0.569 | 94.3K | 93.2K | |
-| model A, 192^3 mesh | 0.075 | 90.1K | 90.6K | 91.0K |
-| Dolling and Meyer, 192^3 mesh | 0.074 | 93.1K | 94.4K | 94.8K |
+| model A, 192^3 mesh | 0.075 | 91.0K | 90.6K | 91.0K |
+| Dolling and Meyer, 192^3 mesh | 0.074 | 94.9K | 94.4K | 94.8K |
 
-For both meshes the first point of the curve lies above the E^2 trend of
-the next points, which lowers the Debye temperature of the E^2 law by 1 to
-2% against the elastic limit (with a 64^3 or 128^3 mesh model A gives
-85.6K and 87.8K). Cv/T^3 at 1K averages over more points and is within
-0.5% of the elastic limit. The curve of NCrystal 4.4.6 gives a Debye
+For both force constant models the E^2 law at the first point (the value
+of E^2 at the centre of its bin, on a mesh refined near q=0) is within
+0.1% of the elastic limit, and Cv/T^3 at 1K within 0.5%. The curve of NCrystal 4.4.6 gives a Debye
 temperature at 0K 12% above the elastic limit of the force constants it
 was calculated from (see above).
 

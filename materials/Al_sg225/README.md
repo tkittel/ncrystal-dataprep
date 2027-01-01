@@ -275,10 +275,10 @@ the nearest branch, mean and rms:
 | | msd 293.15K [Aa^2] | msd 20K | Cv/C 2.77K | Cv/C 10-20K | S-S_m 298K |
 | --- | --- | --- | --- | --- | --- |
 | file | 0.00981 | 0.00342 | 0.698 | 0.77-0.91 | -0.62 |
-| **GN 300K (proposed)** | 0.01092 | 0.00356 | 1.161 | 1.17-1.19 | -0.03 |
+| **GN 300K (proposed)** | 0.01092 | 0.00356 | 1.158 | 1.17-1.19 | -0.03 |
 | own DFPT | 0.01011 | 0.00344 | 1.047 | 0.96-0.98 | -0.67 |
-| GN 80K | 0.01010 | 0.00343 | 1.001 | 0.99-1.02 | -0.73 |
-| Kresch 300K | 0.01072 | 0.00356 | 1.019 | 1.04-1.07 | +0.13 |
+| GN 80K | 0.01011 | 0.00343 | 0.999 | 0.99-1.02 | -0.73 |
+| Kresch 300K | 0.01072 | 0.00356 | 1.017 | 1.04-1.07 | +0.13 |
 | measured | 0.01089(13) | | 1 | 1 | 0 |
 
 C is the lattice heat capacity Cp - gamma T of Berg. S_m is the entropy
@@ -295,10 +295,10 @@ Sources), as msd of the curve over the measured one:
 | --- | --- | --- | --- | --- | --- | --- |
 | measured msd [Aa^2] | 0.00400(24) | 0.01096(56) | 0.01110(55) | 0.01974(87) | 0.03008(116) | 0.04552(193) |
 | file | 1.014 | 0.915 | 0.893 | 0.795 | 0.700 | 0.606 |
-| **GN 300K (proposed)** | 1.091 | 1.019 | 0.995 | 0.888 | 0.783 | 0.678 |
+| **GN 300K (proposed)** | 1.090 | 1.019 | 0.994 | 0.888 | 0.782 | 0.677 |
 | own DFPT | 1.034 | 0.944 | 0.921 | 0.820 | 0.722 | 0.625 |
-| GN 80K | 1.032 | 0.942 | 0.920 | 0.819 | 0.721 | 0.624 |
-| Kresch 300K | 1.079 | 1.001 | 0.977 | 0.872 | 0.768 | 0.665 |
+| GN 80K | 1.033 | 0.943 | 0.921 | 0.820 | 0.722 | 0.625 |
+| Kresch 300K | 1.078 | 1.000 | 0.976 | 0.871 | 0.768 | 0.665 |
 
 - McDonald 1967: neutrons (1.10 Aa), two single crystal cylinders,
   99.995%, 300 to 860K, extinction corrected (only reflections with
@@ -352,10 +352,10 @@ of a Debye model with the same dmsd/dT, with NCrystal's Debye msd):
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Nicklow and Young | 404.5(34) | 405.4(35) | 405.8(32) | 403.5(31) | 400.4(23) | 395.9(22) | 393.5(20) |
 | file | 414.2 | 413.2 | 412.8 | 412.5 | 412.4 | 412.3 | 412.2 |
-| **GN 300K (proposed)** | 389.7 | 389.5 | 389.5 | 389.5 | 389.5 | 389.6 | 389.6 |
+| **GN 300K (proposed)** | 389.8 | 389.6 | 389.6 | 389.6 | 389.6 | 389.6 | 389.6 |
 | own DFPT | 406.6 | 406.1 | 405.9 | 405.8 | 405.7 | 405.7 | 405.7 |
-| GN 80K | 406.8 | 406.3 | 406.1 | 406.0 | 406.0 | 405.9 | 405.9 |
-| Kresch 300K | 394.3 | 393.8 | 393.6 | 393.5 | 393.4 | 393.4 | 393.3 |
+| GN 80K | 406.5 | 406.0 | 405.9 | 405.8 | 405.7 | 405.7 | 405.7 |
+| Kresch 300K | 394.4 | 393.9 | 393.6 | 393.5 | 393.5 | 393.4 | 393.4 |
 
 - The measured Theta_M' falls by 2.7% from 100 to 290K: the phonons
   soften. Nicklow and Young show that this is the 80K model of Gilat and
@@ -365,14 +365,14 @@ of a Debye model with the same dmsd/dT, with NCrystal's Debye msd):
   bars): there the slope of GN 300K is 7 to 8% too high. The file is 2%
   too stiff.
 - At 290K the data are 1.0% above GN 300K (2 error bars, 1.4 with the
-  shift of the TDS correction added), 3.1% below GN 80K (6 error bars),
+  shift of the TDS correction added), 3.0% below GN 80K (6 error bars),
   3.0% below DFPT and 4.5% below the file. Kresch 300K matches (0.0%).
   In slopes: 2% below GN 300K, 6% above GN 80K. Independently of Butt
   et al., this puts the msd at room temperature near the phonons at
   300K.
-- Check of the method: at 290K the Theta_M' of GN 80K (405.9K) is the
+- Check of the method: at 290K the Theta_M' of GN 80K (405.7K) is the
   high temperature limit hbar omega_-2/k of our evaluation (omega_-2 =
-  5.315e13 rad/s), 0.2% above that of Table II of Gilat and Nicklow
+  5.312e13 rad/s), 0.2% above that of Table II of Gilat and Nicklow
   (405.1K).
 
 msd(T) - msd(4.2K) [Aa^2], Flinn and McManus with their error bars:
@@ -383,8 +383,8 @@ msd(T) - msd(4.2K) [Aa^2], Flinn and McManus with their error bars:
 | file | 0.00064 | 0.00368 | 0.00662 | 0.00967 |
 | **GN 300K (proposed)** | 0.00082 | 0.00432 | 0.00764 | 0.01107 |
 | own DFPT | 0.00071 | 0.00388 | 0.00693 | 0.01008 |
-| GN 80K | 0.00071 | 0.00387 | 0.00692 | 0.01007 |
-| Kresch 300K | 0.00077 | 0.00418 | 0.00743 | 0.01080 |
+| GN 80K | 0.00071 | 0.00388 | 0.00693 | 0.01009 |
+| Kresch 300K | 0.00077 | 0.00418 | 0.00743 | 0.01079 |
 
 Their change to 300K is 18% below GN 300K, 10% below GN 80K and 6% below
 the file, their change to 400K matches GN 300K and is 9% above GN 80K.
@@ -424,7 +424,7 @@ and 300K also against their Cv (Table III), Cv/(Cv_m - gamma T):
 
 The phonons of Al soften by about 3% from 80 to 300K (Gilat and Nicklow
 p. 491, Kresch et al. Table I), which raises the msd at 293K by 8% (GN 80K
-0.01010, GN 300K 0.01092). A single VDOS can not fit both ends:
+0.01011, GN 300K 0.01092). A single VDOS can not fit both ends:
 
 - GN 80K fits the low temperature heat capacity of Berg within 2% (2.8
   to 21K) and is 1 to 4% low from 20 to 100K (Giauque and Meads), but
@@ -495,7 +495,7 @@ The 10K set of Kresch et al. has the 3xy and 3yy constants exchanged
 with respect to their 150 and 300K sets and the models of Gilat and
 Nicklow. Their Eq. 18 and Table III (L3 = -0.82) agree with the printed
 values, so it is not a transcription error here. It gives a Debye
-temperature of 395K and a msd at 293K of 0.01074 Aa^2. With the two
+temperature of 395K and a msd at 293K of 0.01075 Aa^2. With the two
 exchanged: 444.7K and 0.00983. So it does not show that the low
 temperature models scatter from 0.0101 to 0.0107. The 525 and 775K sets
 (three shells) give msd 39 and 53% above the file, far more than their
@@ -513,7 +513,7 @@ Total cross sections (EXFOR), median of data over model:
 | Zhitarev 1981, 295K | 0.998 | 0.993 | 0.998 |
 | Grabcev et al. 1979, single crystal, Bragg off | 1.053 | 1.023 | 1.048 |
 
-Against Grabcev et al. (1.0 to 4.5 Aa), Kresch 300K gives 1.031 and GN 80K
+Against Grabcev et al. (1.0 to 4.5 Aa), Kresch 300K gives 1.032 and GN 80K
 1.048.
 
 Below the Bragg cut-off, Palevsky et al. are 5% above Zhitarev and all

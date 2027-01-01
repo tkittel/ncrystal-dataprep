@@ -162,7 +162,7 @@ than the file):
 
 | | file | model 298K | model 49K (candidate) |
 | --- | --- | --- | --- |
-| Debye temperature at 0K | 339.6K | 333.2K | 345.1K |
+| Debye temperature at 0K | 339.6K | 334.0K | 346.6K |
 | mean energy (meV) | 20.17 | 20.22 | 20.38 |
 | S/S-1 of the file at 10K | | -4.1% | +5.6% |
 | at 30K | | -0.5% | +4.9% |
@@ -170,12 +170,12 @@ than the file):
 | at 298K | | +0.1% | +0.8% |
 | energies from S, 50K | | +0.1% | +1.3% |
 | energies from S, 298K | | +0.2% | +1.1% |
-| msd at 293.15K (Aa^2) | 0.006855 | 0.006876 | 0.006679 |
+| msd at 293.15K (Aa^2) | 0.006855 | 0.006876 | 0.006677 |
 
 The digitised curve is the spectrum of the 298K model within 0.3% in
 entropy from 30 to 298K. Below 5.8 meV, the start of the digitised curve,
 NCrystal extends it as E^2, with fewer modes at the lowest energies than
-the model: its Debye temperature at 0K is 6K higher. The 49K model has a Debye temperature at 0K of 345K,
+the model: its Debye temperature at 0K is 6K higher. The 49K model has a Debye temperature at 0K of 347K,
 against 344.5K from the copper reference equation (A3 = 0.047548 mJ/(K^4
 mol), White and Collocott 1984).
 
@@ -207,8 +207,8 @@ uncertainty of the measurement (95%):
 
 | Data | T [K] | Nicklow 1967 (file) | mp-30 | Nicklow 49K model | Nicklow 298K model | Uncertainty |
 |---|---|---|---|---|---|---|
-| reference equation | 2 | +4.3% | -83% | -0.8% | +10.5% | 0.4% |
-| reference equation | 4 | +4.2% | -27% | -1.0% | +9.9% | 0.4% |
+| reference equation | 2 | +4.3% | -83% | -1.0% | +10.3% | 0.4% |
+| reference equation | 4 | +4.2% | -27% | -1.0% | +9.8% | 0.4% |
 | reference equation | 10 | +3.2% | +12.7% | -2.3% | +6.7% | 0.4% |
 | reference equation | 15 | +2.8% | +9.4% | -2.7% | +4.6% | 0.4% |
 | reference equation | 25 | +2.6% | -1.5% | -2.0% | +2.7% | 0.4% |
@@ -259,7 +259,7 @@ What it means:
   below the measured one.
 - The 49K model of Nicklow et al.: Cv within 0.6% from 30 to 400K (0.3%
   above 100K, as for the file, where Cv hardly depends on the energies),
-  1.7% low at 16 to 30K and 0.8 to 2.7% below the reference equation from
+  1.7% low at 16 to 30K and 1.0 to 2.7% below the reference equation from
   2 to 25K (phonons about 0.5% too stiff there), and the entropy right
   within 0.1% in energies at 50 and 100K. At room temperature its phonons
   are 1.2% too stiff (entropy at 298K), and its msd at 293K is 7.5% below

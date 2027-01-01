@@ -200,7 +200,7 @@ title = "polycrystals and a single crystal"
 cfg = ["", "bragg=0"]
 comment = "The single crystal of Grabcev et al. 1979 is compared with the \
 curves without Bragg scattering (bragg=0): from 1.0 to 4.5 Aa it is 2.3% \
-above Al_sg225.ncmat (median of measured over calculated), 3.1% above \
+above Al_sg225.ncmat (median of measured over calculated), 3.2% above \
 Kresch et al. 2008, and 4.8% above Gilat and Nicklow 1966, 80K and DFPT, \
 whose smaller displacements give less inelastic scattering. The \
 polycrystal of Brown and Bollinger 1958 is 4 to 10% above the curve from \

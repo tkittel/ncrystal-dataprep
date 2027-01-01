@@ -254,9 +254,9 @@ phonons there, and the Bragg cross sections of the two curves at 1, 2 and
 | Bragg at 1 Aa, x0.937 | -9.2% | -11.3% | -10.3% | -7.6% | -4.2% | 0.0% |
 | Bragg at 2 Aa, kept | -0.2% | -0.2% | +1.8% | +4.8% | +9.0% | +14.4% |
 | Bragg at 2 Aa, x0.937 | -3.9% | -5.6% | -7.1% | -6.1% | -3.7% | 0.0% |
-| msd, 296K force constants [Aa^2] | 0.0209 | 0.0305 | 0.0543 | 0.0717 | 0.0893 | 0.1062 |
-| Bragg at 1 Aa, 296K force constants | -17.4% | -21.1% | -21.6% | -19.7% | -17.1% | -13.8% |
-| Bragg at 2 Aa, 296K force constants | -7.6% | -11.1% | -15.6% | -16.3% | -15.3% | -12.9% |
+| msd, 296K force constants [Aa^2] | 0.0209 | 0.0304 | 0.0543 | 0.0717 | 0.0892 | 0.1061 |
+| Bragg at 1 Aa, 296K force constants | -17.6% | -21.1% | -21.4% | -19.6% | -17.1% | -14.0% |
+| Bragg at 2 Aa, 296K force constants | -7.8% | -11.2% | -15.5% | -16.2% | -15.3% | -13.1% |
 
 The kept curve is better below about 210K, the scaled one above (and
 NCrystal uses 293.15K by default). With the msd of Butt et al. instead of
@@ -264,8 +264,8 @@ the entropy, the kept curve would be worse still at 293K (energies
 x0.898 lower its Bragg cross section at 1 Aa by 22%, `triage.json`). The
 reference of this table is the scaled curve itself at 298.15K, so it
 favours scaled curves: against the measured msd the curve of the 296K
-force constants is right at 293K (its Bragg cross sections are 25.7%,
-23.8% and 11.4% below those of the kept curve at 1, 2 and 4 Aa, those of
+force constants is right at 293K (its Bragg cross sections are 25.6%,
+23.7% and 11.3% below those of the kept curve at 1, 2 and 4 Aa, those of
 the curve matching the msd 22% at 1 Aa). Total cross sections at 293.15K:
 the scaled curve changes them by -0.6 to +0.3% below the Bragg cut-off
 (6.07 Aa) and +1.1 to +1.2% beyond it, the curve of the 296K force

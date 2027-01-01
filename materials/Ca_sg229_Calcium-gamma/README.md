@@ -168,18 +168,18 @@ for 740K, so the value of the file is kept.
 The Debye model is a simplification: a bcc metal has low transverse
 modes. The force constants of Heiroth et al. 1986 (Table II) were used to
 calculate a VDOS curve (`ncdataprep.bvk`: 64^3 q points with a 4 times
-finer mesh near q=0, histogram). The 726K set reproduces their Fig. 4 (H
-4.94, N 1.32, 2.98 and 4.80, P 3.29 THz) and gives f_-2=5.234 with nu_m
-4.97 THz, against 5.220 in the model of Sears and Shelley, so it is the
-VDOS they used. The 750K set gives a 4% smaller msd:
+finer mesh near q=0, finer again at the lowest energies, histogram). The 726K set reproduces their Fig. 4 (H
+4.94, N 1.32, 2.98 and 4.80, P 3.29 THz) and gives f_-2=5.220 with nu_m
+4.97 THz, as in the model of Sears and Shelley, so it is the
+VDOS they used. The 750K set gives a 3% smaller msd:
 
 ![VDOS](results/plots/vdos.svg)
 
 | Curve | mean energy [meV] | cut-off [meV] | msd 740K [Aa^2] | msd 1100K [Aa^2] |
 | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 (Debye, 180.7K, kept) | 11.68 | 15.57 | 0.0824 | 0.1224 |
-| Heiroth et al. 726K (candidate) | 13.21 | 20.40 | 0.0825 | 0.1226 |
-| Heiroth et al. 750K | 13.35 | 20.23 | 0.0793 | 0.1178 |
+| Heiroth et al. 726K (candidate) | 13.21 | 20.40 | 0.0823 | 0.1223 |
+| Heiroth et al. 750K | 13.35 | 20.23 | 0.0797 | 0.1183 |
 
 The candidate curve has the msd of the file (both come from the same
 measurement) with the spectrum of the measured phonons: 38% of the modes

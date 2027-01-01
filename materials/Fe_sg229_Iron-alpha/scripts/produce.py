@@ -319,19 +319,19 @@ Debye temperature at 0K is {th0}K (465(3)K [4]).
 # Abou-Helal (%), the msd and B at 293K (Aa^2), the msd against that of Butt
 # et al., Cv/Cv-1 against Desai at 40 to 60K and the Debye temperature at 0K
 # (K).
-quoted_old = { 'dc_mink' : '0.6%', 'dc_abou' : '0.9%', 'th_mink' : '466',
+quoted_old = { 'dc_mink' : '0.6%', 'dc_abou' : '0.9%', 'th_mink' : '467',
                'c_low' : '2 to 10%', 'c_rt' : '9 to 17%', 'soft' : '3 to 21%',
                'dmsd773' : '19%', 'dmsd1000' : '34%' }
 quoted = { 'minkiewicz' : { 'rms' : '2.2', 'msd' : '0.00429', 'b' : '0.339',
                             'dmsd' : '3.2%', 'c4060' : '14 to 19%',
-                            'th0' : '466' },
+                            'th0' : '467' },
            'abouhelal' : { 'rms' : '1.6', 'msd' : '0.00421', 'b' : '0.332',
                            'dmsd' : '5.0%', 'c4060' : '15 to 18%',
-                           'th0' : '490' },
+                           'th0' : '489' },
            key_maug : { 'rms' : '4.3', 'mean' : '3.9% higher',
                         'msd' : '0.00396', 'dmsd' : '10.6%',
                         'c4060' : '2 to 6%', 'c20' : '12% below it',
-                        'th0' : '500' } }
+                        'th0' : '492' } }
 
 def fill( text ):
     # Paragraphs refilled to 78 columns (80 in the data file).

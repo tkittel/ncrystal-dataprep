@@ -1,7 +1,7 @@
 summary = """
 Caesium in its bcc structure, stable from 0 to 301.6K (melting point), with the X-ray cell measured at 78K, a=6.067Aa (Barrett 1956, COD 9011011). Near room temperature the cell is about 1.6% larger (estimated), so the density is about 5% too high and Bragg edges 1.6% too short.
 
-The VDOS is calculated from the force constants Mizuki and Stassis (1986) fitted to the phonons they measured at 280K (4.8% rms). Its msd at 293K is within 2% of the force constants of Nuecker and Buchenau (1985) at 290K, and the entropy at 298K implies energies 3.7% higher. Cs softens strongly on heating, so the curve is too soft below 200K (heat capacity 19% too high at 10K). Low temperature curves (Nuecker and Buchenau at 100K, own DFPT) fit there but give 17 to 30% less msd at 293K, and DFPT scaled to the entropy at 298K 15% less. Absorption dominates the total cross section, within 3% of Hickman (1965) below 0.8eV.
+The VDOS is calculated from the force constants Mizuki and Stassis (1986) fitted to the phonons they measured at 280K (4.8% rms). Its msd at 293K is within 2% of the force constants of Nuecker and Buchenau (1985) at 290K, and the entropy at 298K implies energies 3.7% higher. Cs softens strongly on heating, so the curve is too soft below 200K (heat capacity 19% too high at 10K). Low temperature curves (Nuecker and Buchenau at 100K, own DFPT) fit there but give 17 to 31% less msd at 293K, and DFPT scaled to the entropy at 298K 15% less. Absorption dominates the total cross section, within 3% of Hickman (1965) below 0.8eV.
 """
 summary_ncrystal = "4.4.7"
 
@@ -22,7 +22,7 @@ reason = "Force constants that Nuecker and Buchenau 1985 fitted to time-of-fligh
 [[datafile]]
 file = "Cs_sg229_dfpt.ncmat"
 label = "DFPT unscaled"
-reason = "The own DFPT phonons (PBE) at a=6.160 Aa, unscaled: heat capacity within 3.7% of the measured one from 5 to 100 K, phonon energies within 2.3% of those the entropy implies up to 100 K. But 9% too stiff at 298 K, 19.8% rms from the frequencies measured at 280 K, and msd at 293 K 0.186 Aa^2, 30% below Cs_sg229.ncmat."
+reason = "The own DFPT phonons (PBE) at a=6.160 Aa, unscaled: heat capacity within 3.7% of the measured one from 5 to 100 K, phonon energies within 2.3% of those the entropy implies up to 100 K. But 9% too stiff at 298 K, 19.8% rms from the frequencies measured at 280 K, and msd at 293 K 0.185 Aa^2, 31% below Cs_sg229.ncmat."
 
 [[datafile]]
 file = "Cs_sg229_nucker290.ncmat"
@@ -33,19 +33,19 @@ extra = true
 [[datafile]]
 file = "Cs_sg229_dfpt_5K.ncmat"
 label = "DFPT at the cell at 5K"
-reason = "The same calculation at the measured cell at 5 K (a=6.045 Aa), where PBE gives 0.11 GPa: phonon energies 5% above those the entropy implies at 20 K and 15% at 298 K, 27.0% rms from the frequencies measured at 280 K, msd at 293 K 0.163 Aa^2."
+reason = "The same calculation at the measured cell at 5 K (a=6.045 Aa), where PBE gives 0.11 GPa: phonon energies 5% above those the entropy implies at 20 K and 15% at 298 K, 27.0% rms from the frequencies measured at 280 K, msd at 293 K 0.162 Aa^2."
 extra = true
 
 [[datafile]]
 file = "Cs_sg229_sevennet.ncmat"
 label = "SevenNet-omat"
-reason = "Harmonic phonons of the machine-learned potential SevenNet-omat (7net-mf-ompa) at a=6.160 Aa: phonon energies 12% above those the entropy implies at 20 K and 21% at 298 K, 36.6% rms from the frequencies measured at 280 K, msd at 293 K 0.154 Aa^2."
+reason = "Harmonic phonons of the machine-learned potential SevenNet-omat (7net-mf-ompa) at a=6.160 Aa: phonon energies 12% above those the entropy implies at 20 K and 21% at 298 K, 36.6% rms from the frequencies measured at 280 K, msd at 293 K 0.153 Aa^2."
 extra = true
 
 [[datafile]]
 file = "Cs_sg229_mace.ncmat"
 label = "MACE-MPA-0"
-reason = "Harmonic phonons of the machine-learned potential MACE-MPA-0 at a=6.045 Aa (it has imaginary modes at 6.160 Aa): phonon energies 8.2% above those the entropy implies at 20 K and 18% at 298 K, 30.1% rms from the frequencies measured at 280 K, msd at 293 K 0.200 Aa^2."
+reason = "Harmonic phonons of the machine-learned potential MACE-MPA-0 at a=6.045 Aa (it has imaginary modes at 6.160 Aa): phonon energies 8.2% above those the entropy implies at 20 K and 18% at 298 K, 30.1% rms from the frequencies measured at 280 K, msd at 293 K 0.198 Aa^2."
 extra = true
 
 [[plot]]

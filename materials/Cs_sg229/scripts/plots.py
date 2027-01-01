@@ -620,7 +620,7 @@ this spectrum.' ),
 unscaled: heat capacity within 3.7% of the measured one from 5 to 100 K, \
 phonon energies within 2.3% of those the entropy implies up to 100 K. But \
 9% too stiff at 298 K, 19.8% rms from the frequencies measured at 280 K, \
-and msd at 293 K 0.186 Aa^2, 30% below Cs_sg229.ncmat.' ),
+and msd at 293 K 0.185 Aa^2, 31% below Cs_sg229.ncmat.' ),
     'nucker290' : ( 'force constants of Nuecker and Buchenau, 290K', \
 'Force constants that Nuecker and Buchenau 1985 fitted to time-of-flight \
 spectra of polycrystals at 290 K: msd at 293 K 0.272 Aa^2, within 2% of \
@@ -631,18 +631,18 @@ Cs_sg229.ncmat, phonon energies 2.1% above those the entropy implies at \
     'dfpt_5K' : ( 'DFPT at the cell at 5K', 'The same calculation at the \
 measured cell at 5 K (a=6.045 Aa), where PBE gives 0.11 GPa: phonon \
 energies 5% above those the entropy implies at 20 K and 15% at 298 K, \
-27.0% rms from the frequencies measured at 280 K, msd at 293 K 0.163 \
+27.0% rms from the frequencies measured at 280 K, msd at 293 K 0.162 \
 Aa^2.' ),
     'sevennet' : ( 'SevenNet-omat', 'Harmonic phonons of the \
 machine-learned potential SevenNet-omat (7net-mf-ompa) at a=6.160 Aa: \
 phonon energies 12% above those the entropy implies at 20 K and 21% at 298 \
-K, 36.6% rms from the frequencies measured at 280 K, msd at 293 K 0.154 \
+K, 36.6% rms from the frequencies measured at 280 K, msd at 293 K 0.153 \
 Aa^2.' ),
     'mace' : ( 'MACE-MPA-0', 'Harmonic phonons of the machine-learned \
 potential MACE-MPA-0 at a=6.045 Aa (it has imaginary modes at 6.160 Aa): \
 phonon energies 8.2% above those the entropy implies at 20 K and 18% at \
 298 K, 30.1% rms from the frequencies measured at 280 K, msd at 293 K \
-0.200 Aa^2.' ) }
+0.198 Aa^2.' ) }
 EXTRA = ( 'nucker290', 'dfpt_5K', 'sevennet', 'mace' )
 comments = {
     'XS_COMMENT' : 'Absorption (29.0 b at 25.3 meV, 1/v) is 88% of the \

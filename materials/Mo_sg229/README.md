@@ -144,8 +144,8 @@ frequencies of their Table 8 (296 K):
 
 A seventh-neighbour model misses the Kohn anomalies, hence chi^2 above 1.
 The VDOS of the model on a 128^3 mesh (`output/vdos_powell.txt`) has a msd
-of 0.002784 Aa^2 at 293K (curve of the file 0.002783), a mean energy of
-24.31 meV (file 24.43) and a Debye temperature at 0K of 464.8K (file
+of 0.002786 Aa^2 at 293K (curve of the file 0.002783), a mean energy of
+24.31 meV (file 24.43) and a Debye temperature at 0K of 464.6K (file
 457.3K, from the E^2 law below its grid). Its Cv is within 1.3% of the
 lattice part of Desai from 60 to 298K (file 0.8%) and 3.2% (file 2.5%)
 from 25 to 50K, and its entropy implies phonon energies within 0.8% of

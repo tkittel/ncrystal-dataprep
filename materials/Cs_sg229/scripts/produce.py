@@ -193,11 +193,11 @@ displacement at 293K is {{msd}}Aa^2.""",
     '298K' : common + """
 Cs melts at 301.6K and its phonons soften strongly on heating: at 298K
 the measured entropy implies energies 9% below those calculated, and
-their mean squared displacement at 293K, 0.186Aa^2, is 16% below 0.221Aa^2
+their mean squared displacement at 293K, 0.185Aa^2, is 16% below 0.221Aa^2
 obtained from the phonons measured by neutron scattering (Nuecker and
 Buchenau 1985, via Peng et al. 1996). The energies of this curve are
 therefore scaled by {scale:.3f}, to match the entropy at 298.15K (an
-empirical correction). This gives 0.226Aa^2 at 293K and 0.061Aa^2 at
+empirical correction). This gives 0.226Aa^2 at 293K and 0.060Aa^2 at
 78K, 2% above and 1% below the values from the measured phonons. Below
 200K the entropy implies energies 6 to 12% above those of this curve, and
 its heat capacity is 16% too high at 10K: there the unscaled curve, shown

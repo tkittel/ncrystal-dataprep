@@ -37,7 +37,7 @@
   temperatures, which explains part of the excess only. A third candidate
   from the fit at 30K (`output/Fe_sg229_Iron-alpha_mauger30K.ncmat`, extra
   data file on the validation page) is 2 to 6% above at 40 to 60K but 10 to
-  13% below at 15 to 30K, with a Debye temperature at 0K of 500K: not
+  13% below at 15 to 30K, with a Debye temperature at 0K of 492K: not
   proposed. Their entropies from 510 to 1180K imply phonon energies 3 to 21%
   below those of the curve (msd 19% larger at 773K, 34% at 1000K), stated
   in the header.
@@ -207,7 +207,7 @@ branches against the measured phonons, branch by branch:
 | mean energy (meV) | 27.19 | 27.14 | 27.07 |
 | msd at 293K (Aa^2) | 0.00431 | 0.00429 | 0.00421 |
 | msd against Butt et al. 1988 | -2.8% | -3.2% | -5.0% |
-| Debye temperature at 0K | 458.1K | 465.9K | 489.7K |
+| Debye temperature at 0K | 458.1K | 466.7K | 488.8K |
 | Cv against Desai, 40 to 60K | +13.7 to +17.9% | +14.3 to +18.5% | +14.6 to +18.3% |
 | Cv against Desai, 20K | +6.0% | +3.7% | -4.3% |
 
@@ -216,11 +216,11 @@ curve of NCrystal 4.4.6, which was digitised from it (heat capacity within
 0.6% at 40 to 60K and within 1% from 30 to 298K, msd at 293K 0.5% less): it
 confirms the digitisation. It differs only below the grid of the curve,
 where NCrystal extends the curve as E^2: its Debye temperature at 0K is
-465.9K against 458.1K, closer to 465(3)K of Desai, but that only changes
+466.7K against 458.1K, closer to 465(3)K of Desai, but that only changes
 the heat capacity below about 20K (by 2.2% at 20K), where the uncertainty
 of the lattice part (2.8% at 20K, from that of gamma) hides it. Its T1 branch along [xx0] is 4.9% (rms) below the points measured with
 the McMaster spectrometer. The force constants of Abou-Helal fit his own
-points better (1.6% rms) but give a Debye temperature at 0K of 490K (8
+points better (1.6% rms) but give a Debye temperature at 0K of 489K (8
 standard deviations above Desai) and a msd at 293K 5.0% below the measured
 one (1.8 standard deviations). Both have the same excess in heat capacity
 at 40 to 60K as the curve (see Validation).
@@ -271,17 +271,17 @@ the 56 phonons of Abou-Helal (room temperature):
 
 | Table | T [K] | Cv/Cv-1, 40 to 60K | 20K | 100K | theta(0) | S/S-1 | msd 293K [Aa^2] | mean energy [meV] | branches rms (mean) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| II | 30 | +2.4 to +6.4% | -11.6% | -1.6% | 492K | +0.0% | 0.00395 | 28.05 | 4.3% (+3.9%) |
-| II | 50 | +6.7 to +10.0% | -7.0% | -0.4% | 484K | -2.9% | 0.00405 | 27.82 | 3.3% (+2.9%) |
-| II | 130 | +6.0 to +9.6% | -8.0% | -0.4% | 486K | -2.2% | 0.00403 | 27.82 | 3.4% (+2.9%) |
-| II | 298 | +9.1 to +12.4% | -5.3% | +0.7% | 481K | -1.7% | 0.00410 | 27.57 | 3.0% (+1.9%) |
-| II | 299 | +12.2 to +15.8% | -0.8% | +1.9% | 474K | -1.5% | 0.00420 | 27.32 | 2.3% (+0.9%) |
-| II | 300 | +11.0 to +14.2% | -3.4% | +1.4% | 478K | -2.1% | 0.00415 | 27.43 | 3.1% (+1.3%) |
-| II | 300 | +13.4 to +17.1% | +0.4% | +2.6% | 472K | -0.5% | 0.00423 | 27.18 | 1.8% (+0.5%) |
+| II | 30 | +2.4 to +6.4% | -11.6% | -1.6% | 492K | +0.0% | 0.00396 | 28.05 | 4.3% (+3.9%) |
+| II | 50 | +6.7 to +10.0% | -7.0% | -0.4% | 484K | -2.9% | 0.00406 | 27.82 | 3.3% (+2.9%) |
+| II | 130 | +6.0 to +9.6% | -8.0% | -0.4% | 486K | -2.2% | 0.00404 | 27.82 | 3.4% (+2.9%) |
+| II | 298 | +9.1 to +12.4% | -5.3% | +0.7% | 481K | -1.7% | 0.00411 | 27.57 | 3.0% (+1.9%) |
+| II | 299 | +12.2 to +15.8% | -0.8% | +1.9% | 474K | -1.5% | 0.00421 | 27.32 | 2.3% (+0.9%) |
+| II | 300 | +11.0 to +14.2% | -3.4% | +1.4% | 478K | -2.1% | 0.00416 | 27.43 | 3.1% (+1.3%) |
+| II | 300 | +13.4 to +17.1% | +0.4% | +2.6% | 472K | -0.5% | 0.00424 | 27.18 | 1.8% (+0.5%) |
 | III | 30 | -0.4 to +4.7% | -18.3% | -1.8% | 511K | -6.6% | 0.00387 | 28.11 | 5.0% (+4.1%) |
 | III | 50 | +4.6 to +8.8% | -13.0% | -0.5% | 500K | -5.4% | 0.00398 | 27.83 | 3.7% (+3.2%) |
-| III | 130 | +7.0 to +10.3% | -5.5% | -0.1% | 478K | -1.8% | 0.00407 | 27.76 | 3.4% (+2.5%) |
-| III | 298 to 300 | +9.4 to +17.4% | -5.3 to +3.2% | +0.9 to +2.7% | 460 to 482K | -1.6 to -1.2% | 0.00411 to 0.00427 | 27.16 to 27.55 | 2.5 to 3.9% |
+| III | 130 | +7.0 to +10.3% | -5.5% | -0.1% | 478K | -1.8% | 0.00408 | 27.76 | 3.4% (+2.5%) |
+| III | 298 to 300 | +9.4 to +17.4% | -5.3 to +3.2% | +0.9 to +2.7% | 460 to 482K | -1.6 to -1.2% | 0.00412 to 0.00428 | 27.16 to 27.55 | 2.5 to 3.9% |
 
 The four fits at room temperature scatter by 4 to 5% in Cv at 40 to 60K
 and by 22K in the Debye temperature at 0K, a guide to the uncertainty of
@@ -297,8 +297,8 @@ curve at 40 to 100K, not below. The fits do not reproduce the entropy of
 their own spectra exactly (0 to 6.6% low).
 
 Candidate `output/Fe_sg229_Iron-alpha_mauger30K.ncmat` from the fit at 30K
-(Table II), on a 128^3 mesh: Debye temperature at 0K 500K (elastic limit of
-the force constants 492K), Cv against Desai
+(Table II), on a 128^3 mesh: Debye temperature at 0K 492K (the elastic
+limit of the force constants), Cv against Desai
 -10.4 to -13.3% at 15 to 30K (uncertainty 2.0 to 4.1%), +2.4 to +6.4% at 40
 to 60K, -1.6 to +0.5% at 70 to 100K, entropy -14.2% (20K), -1.8% (50K),
 +0.2% (100K), -1.3% (200K) against Desai less gamma T (uncertainty 10, 2.6,
@@ -355,20 +355,19 @@ neighbours), on a 128^3 mesh as a data file, against the curve of NCrystal
 
 | | NCrystal 4.4.6 | Table II, first 300K row | Table II, second 300K row |
 | --- | --- | --- | --- |
-| Debye temperature at 0K, E^2 law at the first point | 458.1K (10.39 meV) | 463.1K (0.297 meV) | 454.7K (0.292 meV) |
+| Debye temperature at 0K, E^2 law at the first point | 458.1K (10.39 meV) | 477.6K (0.297 meV) | 472.0K (0.292 meV) |
 | Debye temperature at 0K, elastic limit | | 478.2K | 471.7K |
 | mean energy (natural Fe) | 27.19 meV | 27.42 meV | 27.18 meV |
-| msd at 293.15K | 0.00431 Aa^2 | 0.00416 (-3.6%) | 0.00424 (-1.7%) |
+| msd at 293.15K | 0.00431 Aa^2 | 0.00416 (-3.5%) | 0.00424 (-1.6%) |
 | Cv against Desai, 40 to 60K | +13.7 to +17.9% | +11.0 to +14.2% | +13.4 to +17.2% |
 | rms against the spectra at 298 to 300K | 1.6 to 3.6% | 2.3 to 5.2% | 1.3 to 3.5% |
 | mean energy, spectra at 298 to 300K | -0.2 to +1.3% | -1.1 to +0.5% | -0.2 to +1.4% |
 
-The E^2 law at the first point of a histogram of a 128^3 mesh lies 3% below
-the elastic limit of the same force constants (too few mesh points in the
-first bin), so the elastic limit is the better Debye temperature of the
-fits, 472 to 478K against 465(3)K of Desai. The second row is essentially
-the curve (mean energy, rms, Cv at 40 to 60K), with an msd 1.7% lower. The
-first row is stiffer (msd 3.6% lower, 6.2% below Butt et al.), about 3%
+The E^2 law at the first point of the curves agrees with the elastic limit
+of the same force constants within 0.1%: the Debye temperatures of the
+fits are 472 to 478K, against 465(3)K of Desai. The second row is essentially
+the curve (mean energy, rms, Cv at 40 to 60K), with an msd 1.6% lower. The
+first row is stiffer (msd 3.5% lower, 6.1% below Butt et al.), about 3%
 lower in Cv at 40 to 60K but still 11 to 14% above Desai, and fits the
 spectra at
 room temperature worse, the curve 300K (a) worst (5.2%), although its

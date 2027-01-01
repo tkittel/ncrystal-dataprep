@@ -22,7 +22,7 @@ the file:
   their Fig. 2, which was calculated from the same force constants. The
   model reproduces their 85 measured phonon energies (Table I, 1428K) with
   an rms deviation of 2.8%. msd at 1300K +2.7% (0.03124 against 0.03043
-  Aa^2), Debye temperature at 0K 327K (digitised curve 340K, elastic
+  Aa^2), Debye temperature at 0K 328K (digitised curve 340K, elastic
   constants of the paper 328K, its text 324K).
 
 Unchanged in `results/` until the maintainer decides:
@@ -173,7 +173,7 @@ against 1452, 3185, 5322 m/s, at the density of the proposed cell), and a
 Debye temperature at 0K of 327.5K, against 328.2K from the elastic
 constants and 324K in the text of the paper. The VDOS curves in NCrystal
 (E^2 below their first point): digitised 340.1K (grid from 10.3 meV),
-calculated 327.3K.
+calculated 328.3K.
 
 The calculated VDOS (192^3 mesh, 200 bins, `scripts/produce.py`) follows
 the digitised one closely, with a mean energy of 21.53 against 21.75 meV
@@ -185,11 +185,11 @@ at 10.3 meV:
 
 | T [K] | digitised (file) | calculated (proposed) | Sears and Shelley 1991 |
 | --- | --- | --- | --- |
-| 293.15 | 0.00709 | 0.00728 | 0.00715 Aa^2 |
-| 1184 | 0.02773 | 0.02847 | 0.02796 Aa^2 |
+| 293.15 | 0.00709 | 0.00727 | 0.00715 Aa^2 |
+| 1184 | 0.02773 | 0.02846 | 0.02796 Aa^2 |
 | 1300 | 0.03043 | 0.03124 | 0.03069 Aa^2 |
-| 1428 | 0.03342 | 0.03431 | 0.03370 Aa^2 |
-| 1665 | 0.03895 | 0.03999 | 0.03927 Aa^2 |
+| 1428 | 0.03342 | 0.03430 | 0.03370 Aa^2 |
+| 1665 | 0.03895 | 0.03998 | 0.03927 Aa^2 |
 
 The calculated curve has msd 2.7% above the digitised one, which comes from
 the low-energy part (msd weighs modes as 1/E^2). No measurement can decide

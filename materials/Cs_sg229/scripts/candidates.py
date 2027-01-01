@@ -174,19 +174,15 @@ def elastic( source, a, xi = 1e-3 ):
     c11, c44 = c( ( 1, 0, 0 ), ( 1, 0, 0 ) ), c( ( 1, 0, 0 ), ( 0, 1, 0 ) )
     return c11, c44, c11 - 2 * c( ( 1, 1, 0 ), ( 1, -1, 0 ) )
 
-def _mesh( n, k, m ):
-    # q-points and weights as in bvk.mesh_energies (same seed).
-    rng = np.random.default_rng( 1 )
-    g = lambda f: np.stack( np.meshgrid( f, f, f, indexing = 'ij' ), # noqa: E731
-                            -1 ).reshape( -1, 3 )
-    F = g( np.arange( n ) / n - 0.5 )
-    near = np.all( np.abs( F + 1e-9 ) < k / n, axis = 1 )
-    Ff = g( np.arange( 2 * k * m ) / ( n * m ) - k / n )
-    F = np.concatenate( ( F[~near] + rng.random( ( ( ~near ).sum(), 3 ) ) / n,
-                          Ff + 0.5 / ( n * m ) ) )
-    w = np.concatenate( ( np.full( ( ~near ).sum(), 1.0 ),
-                          np.full( len( Ff ), 1.0 / m**3 ) ) ) / n**3
-    return F, w
+@functools.cache
+def _cells_energies( source, cells, n, k, m ):
+    # Energies (meV) at each of the cells and the weights, on one mesh of
+    # bvk.mesh_energies for all (refined near q=0 as far as a mode of any of
+    # them needs), so that they can be interpolated mode by mode.
+    E, w = bvk._mesh( lambda q: np.hstack( [ energies( source, a, q )
+                                             for a in cells ] ),
+                      np.eye( 3 ), n, k, m )
+    return [ E[:, 3 * i:3 * i + 3] for i in range( len( cells ) ) ], w
 
 @functools.cache
 def mesh_energies( source, a, n = 48, k = 6, m = 4 ):
@@ -196,10 +192,10 @@ def mesh_energies( source, a, n = 48, k = 6, m = 4 ):
     if source in BVK:
         return bvk.mesh_energies( shells( source ), MASS, 'bcc', 2 * n, 2 * k,
                                   m )
-    F, w = _mesh( n, k, m )
-    E = np.concatenate( [ energies( source, a, F[i:i+100000] )
-                          for i in range( 0, len( F ), 100000 ) ] )
-    return E, w
+    cells = CELLS if any( np.isclose( a, c ) for c in CELLS ) else ( a, )
+    Es, w = _cells_energies( source, cells, n, k, m )
+    return next( E for E, c in zip( Es, cells, strict = True )
+                 if np.isclose( a, c ) ), w
 
 def at_cell( source, a ):
     # Mesh energies and weights at cell a, interpolated (or extrapolated)

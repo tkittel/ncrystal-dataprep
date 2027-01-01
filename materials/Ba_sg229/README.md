@@ -26,7 +26,7 @@
 - The phonons of Ba stiffen on cooling, so every room temperature
   spectrum has too much heat capacity at low temperatures: the proposal
   11% at 20K and 47% at 10K. The Debye-Waller factors at low temperatures
-  hardly depend on it (Bragg cross sections at 20K within 1.8% at 1 Aa).
+  hardly depend on it (Bragg cross sections at 20K within 1.9% at 1 Aa).
 - Own DFPT (Quantum ESPRESSO, PBE, SG15, `output/Ba_sg229_dfpt.ncmat`):
   relaxed a=5.0188 Aa (5.000 Aa measured at 5K), no unstable modes,
   Debye temperature at 0K 113K (110.5(1.8)K from the heat capacity), and
@@ -177,8 +177,8 @@ Aa) with a small inelastic part. Candidates (all from
 | --- | --- | --- | --- | --- | --- |
 | proposed: force constants of Mizuki et al. (295K) | 0.0367 | | 2.5% | +1.3% | +47%, +11% |
 | Debye 89.6K (`results/`) | 0.0388 | -5.5%, -3.1% | | +2.9% | +38%, +18% |
-| force constants of Buchenau et al. (293K) | 0.0345 | +6.6%, +3.5% | 12.7% | -0.7% | +27%, +3.9% |
-| force constants of Buchenau et al. (100K) | 0.0313 | | 13.8% | -2.0% | +15%, -1.3% |
+| force constants of Buchenau et al. (293K) | 0.0345 | +6.6%, +3.6% | 12.7% | -0.7% | +27%, +3.9% |
+| force constants of Buchenau et al. (100K) | 0.0314 | | 13.8% | -2.0% | +15%, -1.3% |
 | own DFPT (PBE, a relaxed) | 0.0331 | +11%, +5.8% | 8.9% | +0.1% | +30%, +7.0% |
 | NCrystal 4.4.6 (Oli 1988) | 0.0706 | -50%, -38% | | +8.4% | +143%, +34% |
 
@@ -294,7 +294,7 @@ Trade-offs:
   is 94 to 96K against 101K measured. Below 20K no spectrum matches (DFPT
   Cv +30% at 10K), and for transport the Debye-Waller factor at low
   temperatures is set by zero point motion, where the candidates agree
-  within 1.8% (Bragg cross section at 20K and 1 Aa).
+  within 1.9% (Bragg cross section at 20K and 1 Aa).
 
 So the proposal is the VDOS of the force constants of Mizuki et al.
 (`output/Ba_sg229.ncmat`). It is within the uncertainties of every

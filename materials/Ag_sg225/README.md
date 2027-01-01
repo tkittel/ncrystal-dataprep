@@ -162,8 +162,8 @@ gamma T, and Butt et al. (msd 0.0100(3) Aa^2 at 293 K):
 | S/S-1, 20 K | +33% | +44% | +52% | +72% | -10% | +6.7% | +6.8% |
 | 100 K | +10.5% | +12% | +12% | +11% | -0.1% | +2.2% | +2.6% |
 | 298.15 K | +4.0% | +4.6% | +4.7% | +3.9% | -1.0% | 0.0% | +0.2% |
-| Debye temperature at 0 K [K] | 145.9 | 204.6 | 198.4 | 138.2 | 252.2 | 225.6 | 225.0 |
-| msd at 293.15 K [Aa^2] | 0.01089 | 0.01072 | 0.01103 | 0.01303 | 0.00817 | 0.00894 | 0.00897 |
+| Debye temperature at 0 K [K] | 145.9 | 204.5 | 198.3 | 138.0 | 252.1 | 225.7 | 225.4 |
+| msd at 293.15 K [Aa^2] | 0.01089 | 0.01073 | 0.01104 | 0.01304 | 0.00818 | 0.00895 | 0.00898 |
 
 The model of Kamitakahara and Brockhouse is a fit to their own 68
 phonons at 296 K, while the paper of Dutton et al. does not say where
@@ -171,7 +171,7 @@ its constants of Ag come from. The two agree within 0.7% in Cv from 10
 to 298 K, 0.4% in entropy and 0.3% in msd, so the documented one is the
 candidate in `output/`. With 3YZ = +0.005 instead of -0.005 the rms is
 the same and Cv is unchanged from 20 K, but it rises below 10 K (+5.1%
-at 5 K, Debye temperature 222.6 K against 225.0 K and the measured 226.6
+at 5 K, Debye temperature 222.5 K against 225.4 K and the measured 226.6
 K): the negative sign, as read, agrees better.
 
 The models of Drexel, with the constants rounded to 0.1 N/m as printed,
@@ -197,15 +197,15 @@ Cv/(Cp-gamma T)-1:
 | T [K] | 3 | 5 | 10 | 15 | 20 | 25 | 30 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | file | +54% | +30% | +31% | +34% | +31% | +27% | +22% |
-| Dutton et al., Table 5 | +1.5% | +2.0% | +4.4% | +7.5% | +7.2% | +6.5% | +5.6% |
-| Kamitakahara and Brockhouse | +2.0% | +2.6% | +4.3% | +7.4% | +7.6% | +7.1% | +6.4% |
-| the same, 3YZ = +0.005 | +5.8% | +6.2% | +6.7% | +8.6% | +8.1% | +7.4% | +6.5% |
+| Dutton et al., Table 5 | +1.4% | +2.0% | +4.4% | +7.5% | +7.2% | +6.5% | +5.6% |
+| Kamitakahara and Brockhouse | +1.9% | +2.6% | +4.3% | +7.4% | +7.6% | +7.1% | +6.4% |
+| the same, 3YZ = +0.005 | +5.7% | +6.1% | +6.7% | +8.6% | +8.1% | +7.4% | +6.5% |
 
 Debye temperatures at 0 K: calorimetric 226.6 K (Martin), 227.0 K from
 the elastic constants at 0 K (215.2 K at 300 K, sound velocities averaged
 over 20000 directions, density of the file's cell), file 145.9 K, model
-of Table 5 225.6 K (225.9 K from its slopes at q = 0.005), model of
-Kamitakahara and Brockhouse 225.0 K (225.7 K from its slopes). Sound
+of Table 5 225.7 K (225.9 K from its slopes at q = 0.005), model of
+Kamitakahara and Brockhouse 225.4 K (225.7 K from its slopes). Sound
 velocities along [001], transverse and longitudinal, in m/s:
 
 | | T [001] | L [001] | T1 [110] | L [110] | T [111] | L [111] |

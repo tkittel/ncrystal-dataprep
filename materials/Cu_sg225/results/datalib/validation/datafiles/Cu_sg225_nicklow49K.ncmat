@@ -12,11 +12,11 @@ NCMAT v8
 # phonons of copper measured at 49K in [1].
 #
 # Its branches are within 1.2% (rms) of the phonons measured at 49K in [1]. Its
-# Debye temperature at 0K is 345K (344.5K from the copper reference equation
+# Debye temperature at 0K is 347K (344.5K from the copper reference equation
 # [2]). Against the heat capacity measured by adiabatic calorimetry [3], less
 # the electronic part (gamma=0.69434mJ/(K^2 mol) [2]) and Cp - Cv, its heat
 # capacity is 1.7% below at 16 to 30K, 0.4% above at 30 to 60K and 0.6% above at
-# 60 to 100K, and 0.8 to 2.7% below the reference equation from 2 to 25K. The
+# 60 to 100K, and 1.0 to 2.7% below the reference equation from 2 to 25K. The
 # phonons are stiffer than at room temperature: its mean squared displacement at
 # 293K is 0.00668Aa^2, 7.5% below the 0.0072(1)Aa^2 measured by diffraction
 # (B=0.57(1)Aa^2 [4]), and the entropy measured at 298K [3] implies phonon
@@ -49,11 +49,11 @@ NCMAT v8
   fraction 1
   type vdos
   vdos_egrid 0.00022623023835179 0.03023944185969
-  vdos_density .005993919 .01666441 .03138574 .05282553 .07752574 .110624
-     .1457971 .1861079 .2343886 .2838549 .3429048 .4044578 .4691394 .5424167
-     .6184604 .701552 .7910326 .8818965 .9824428 1.081013 1.189826 1.305225
-     1.416179 1.543928 1.669175 1.802325 1.958332 2.092964 2.238037 2.386732
-     2.568394 2.678392 2.930038 3.094278 3.247189 3.478646 3.618944 3.835845
+  vdos_density .005776322 .01640826 .03197123 .05261695 .07871501 .1087529
+     .1463985 .1855651 .2355364 .2826314 .3432561 .4041162 .4691894 .5438902
+     .6171602 .7028144 .7906655 .8817891 .9817183 1.081288 1.189142 1.305244
+     1.416413 1.543635 1.66935 1.802611 1.958068 2.093133 2.238319 2.386615
+     2.568478 2.678488 2.930049 3.094278 3.247189 3.478646 3.618944 3.835845
      4.064173 4.269811 4.515331 4.723373 4.977126 5.189186 5.49975 5.689052
      6.087351 6.221885 6.451169 6.823023 7.143203 7.465228 7.748589 8.086587
      8.5167 8.887368 9.158181 9.439697 10.04433 10.34017 10.65228 11.08845

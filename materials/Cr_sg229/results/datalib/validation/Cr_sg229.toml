@@ -11,7 +11,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Cr_sg229_bvk_shaw1971.ncmat"
 label = "Shaw and Muhlestein 1971, Table I, recomputed"
-reason = "A check of the curve of Cr_sg229.ncmat: the VDOS recomputed on a fine mesh from the fourth neighbour force constants of Shaw and Muhlestein 1971 (Table I), the model whose spectrum, tabulated in Landolt-Boernstein, Cr_sg229.ncmat holds from 2.5 THz. Above 2.5 THz the two differ by 0.45% of the peak on average, their mean phonon energies by 0.1% and their msd at 293 K by 0.9%, and they give the same heat capacity within 0.2% from 50 to 298 K. Below 2.5 THz the recomputed curve is stiffer than the E^2 law of the file (Debye temperature at 0 K 597 K against 592 K, Cv 25% and 17% below Cp - gamma T of Arblaster 2025 at 10 K)."
+reason = "A check of the curve of Cr_sg229.ncmat: the VDOS recomputed on a fine mesh from the fourth neighbour force constants of Shaw and Muhlestein 1971 (Table I), the model whose spectrum, tabulated in Landolt-Boernstein, Cr_sg229.ncmat holds from 2.5 THz. Above 2.5 THz the two differ by 0.45% of the peak on average, their mean phonon energies by 0.1% and their msd at 293 K by 1.0%, and they give the same heat capacity within 0.2% from 50 to 298 K. Below 2.5 THz the recomputed curve is stiffer than the E^2 law of the file (Debye temperature at 0 K 619 K against 592 K, Cv 25% and 17% below Cp - gamma T of Arblaster 2025 at 10 K)."
 extra = true
 
 [[plot]]

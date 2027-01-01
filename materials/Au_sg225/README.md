@@ -110,7 +110,7 @@ measured ones are higher):
 
 | | file | M1 | M2 |
 | --- | --- | --- | --- |
-| Debye temperature at 0K | 166.8K | 159.2K | 162.1K |
+| Debye temperature at 0K | 166.8K | 159.5K | 162.3K |
 | mean energy (meV) | 11.59 | 11.59 | 11.64 |
 | msd at 293.15K (Aa^2) | 0.00781 | 0.00795 | 0.00786 |
 | S of the file against it, 10K | | -3.8% | -1.9% |
@@ -128,7 +128,7 @@ measured ones are higher):
 The file is the spectrum of M1 within 0.2% in entropy from 50 to 298K.
 Below 3.1 meV (0.75 THz, the start of Table 4 of Landolt-Boernstein)
 NCrystal extends it as E^2, with fewer modes than M1 at the lowest
-energies: its Debye temperature at 0K is 7.6K higher. This happens to
+energies: its Debye temperature at 0K is 7.3K higher. This happens to
 bring its heat capacity closer to the measured one at 10 to 20K than M1
 (the electronic part is 22% of Cp at 10K, so gamma, 0.689(1) mJ/(K^2 mol),
 matters little). M2 is within 1.6% from 5 to 30K, but 1.2% too stiff at

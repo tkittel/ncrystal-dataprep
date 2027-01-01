@@ -846,7 +846,7 @@ temperature (as quoted by Dornes et al. 2019), from which the curve of \
 Fe_sg229_Iron-alpha.ncmat was digitised. It confirms the curve: heat \
 capacity within 0.6% at 40 to 60 K and within 1% from 30 to 298 K, mean \
 squared displacement at 293 K 0.5% smaller. Its Debye temperature at 0 K is \
-466 K (465(3) K of Desai 1986, 458 K of the curve, extended as E^2 below \
+467 K (465(3) K of Desai 1986, 458 K of the curve, extended as E^2 below \
 10.4 meV), but its heat capacity is as far above the measured one at 40 to \
 60 K (14 to 19%)."
 extra = true
@@ -858,7 +858,7 @@ reason = "Phonon spectrum of the fifth neighbour force constants that \
 Abou-Helal 1967 fitted to the phonons he measured at room temperature \
 (within 1.6% rms of them, those of Minkiewicz et al. 2.2%): heat capacity \
 as far above the measured one at 40 to 60 K (15 to 18%), a Debye \
-temperature at 0 K of 490 K (465(3) K of Desai 1986), and a mean squared \
+temperature at 0 K of 489 K (465(3) K of Desai 1986), and a mean squared \
 displacement at 293 K 2.3% smaller than that of Fe_sg229_Iron-alpha.ncmat, \
 5.0% below the measured B of Butt et al. 1988."
 extra = true
@@ -872,7 +872,7 @@ X-ray scattering at 30 K (first and second neighbours, the others fixed to \
 those of Minkiewicz et al. 1967). Phonons 3.2% stiffer on average than those \
 of Fe_sg229_Iron-alpha.ncmat. Its heat capacity is 2 to 6% above the \
 measured one at 40 to 60 K (14 to 18% for Fe_sg229_Iron-alpha.ncmat), but \
-10 to 13% below it at 15 to 30 K, and its Debye temperature at 0 K is 500 K \
+10 to 13% below it at 15 to 30 K, and its Debye temperature at 0 K is 492 K \
 (465(3) K of Desai 1986). Its branches are 3.9% above the phonons measured \
 at room temperature on average, and its mean squared displacement at 293 K \
 is 10.6% below the measured one, as expected for phonons of 30 K."

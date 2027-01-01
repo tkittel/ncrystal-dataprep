@@ -17,7 +17,7 @@
   energy modes and makes the msd 6% too high. The header says so.
 - **Proposed** (`output/Ca_sg225_stassis_fc.ncmat`, not applied): the VDOS
   calculated from the force constants of Stassis et al. (Table II), msd
-  at 293.15K 0.0240 Aa^2 (-5.6%). The force constants reproduce the 66
+  at 293.15K 0.0240 Aa^2 (-5.7%). The force constants reproduce the 66
   phonons measured on a single crystal (Table I of the same paper) within
   0.069 THz rms (chi^2 per point 1.15 with the printed errors). The force
   constants of Heiroth et al. 1986 at 293K give the same msd within 0.2%
@@ -153,7 +153,7 @@ to 19.4 meV and NCrystal extends it as E^2 below.
 
 The force constants of Stassis et al. (Table II) were used to calculate
 the VDOS again (`ncdataprep.bvk`: 64^3 q points with a 4 times finer mesh
-near q=0, histogram). They reproduce the measured phonons at X (3.64 and
+near q=0, finer again at the lowest energies, histogram). They reproduce the measured phonons at X (3.64 and
 4.63 THz against 3.63(6) and 4.52(8)) and give a mean phonon energy of
 13.61 meV (file 13.59) and a cut-off at 19.2 meV. Below 7.3 meV they give
 fewer modes than the E^2 extension (6.5% against 6.8%, Debye temperature
@@ -223,19 +223,13 @@ first point of the curve (as NCrystal extends it below), from Cv/T^3 at
 | Curve | first point [meV] | from E^2 start [K] | from Cv/T^3 at 1K [K] | elastic limit [K] |
 | --- | --- | --- | --- | --- |
 | old (file) | 7.291 | 207.1 | 207.1 | |
-| proposed (Stassis et al.) | 0.144 | 223.9 | 233.6 | 235.4 |
-| Heiroth et al. 293K | 0.156 | 215.4 | 210.2 | 210.1 |
+| proposed (Stassis et al.) | 0.144 | 234.7 | 235.4 | 235.4 |
+| Heiroth et al. 293K | 0.156 | 210.3 | 210.7 | 210.1 |
 
-The first kept point of the curves from force constants is off the E^2
-trend of the elastic limit: for the proposed curve it carries 16% more
-modes than that trend (Debye temperature 223.9 against 235.4K), for
-that of Heiroth et al. 7% fewer (215.4 against 210.1K). The next points
-of the proposed curve scatter by up to 4% about the trend on the 64^3
-mesh. On a 128^3 mesh its first point gives 228.6K, the next ones agree
-with the elastic limit within 1.5%, and from the fourth on within 0.5%.
-This artefact changes the msd at 293.15K by less than 0.1% (0.02392 on
-the 64^3 mesh, 0.02394 on the 128^3 mesh) and lowers the Debye
-temperature from Cv/T^3 at 1K by 0.8%. Stassis et al. give 216.35K for
+The first five points of the curves from force constants are within 1%
+of the E^2 trend of the elastic limit, and their Debye temperatures from
+the E^2 start within 0.3% of it (the first point is the value of E^2 at
+the centre of its bin). Stassis et al. give 216.35K for
 their VDOS (p. 3307), below the elastic limit of their own constants,
 without saying how it was obtained. Calorimetry: 249.5K from Cp - gamma T of Alcock et al. 1993 at
 5K, 219 to 250K from the measurements quoted by Stassis et al.
@@ -248,9 +242,9 @@ phonons of mp-45, calculated for a cell 2.3% smaller):
 | Curve | mean energy [meV] | msd 293.15K [Aa^2] |
 | --- | --- | --- |
 | old (file, E^2 below 7.3 meV) | 13.59 | 0.02542 |
-| proposed (Stassis et al. force constants) | 13.61 | 0.02399 |
-| Heiroth et al. 293K | 13.90 | 0.02396 |
-| Heiroth et al. 705K | 13.43 | 0.02874 |
+| proposed (Stassis et al. force constants) | 13.61 | 0.02396 |
+| Heiroth et al. 293K | 13.90 | 0.02401 |
+| Heiroth et al. 705K | 13.43 | 0.02876 |
 | mp-45 (DFT) | 14.17 | 0.02132 |
 
 Thermodynamics, as for K_sg229: Cv of the curves against Cp minus the
@@ -316,7 +310,7 @@ the B factors of Peng et al. 1996:
 | T [K] | 85 | 140 | 210 | 280 |
 | --- | --- | --- | --- | --- |
 | msd file [Aa^2] | 0.00839 | 0.01268 | 0.01844 | 0.02431 |
-| msd proposed [Aa^2] | 0.00798 | | | 0.02294 |
+| msd proposed [Aa^2] | 0.00797 | | | 0.02291 |
 | Sears and Shelley [Aa^2] | 0.00830 | 0.01254 | 0.01823 | 0.02403 |
 | Peng et al. [Aa^2] | 0.00735 | 0.01211 | 0.01815 | 0.02417 |
 
@@ -324,7 +318,7 @@ Neither is a measurement: both come from the published VDOS of Stassis
 et al. (Sears and Shelley, ref. k), so their agreement with the file
 (which is 0.6 and 1.2% above them at 280K) is no independent check.
 Their f_-2=3.568 (with nu_m 4.71 THz) is close to that of the file
-curve (3.597) and above that of the force constants (3.405), so they
+curve (3.597) and above that of the force constants (3.400), so they
 used the figure with a low energy part like the E^2 extension. The values of Peng et al. are proportional
 to T (B/T constant within 0.2% from 85 to 280K): they leave out the zero
 point motion. With its energies scaled to the entropy, the msd of the
@@ -383,7 +377,7 @@ of `results/summary.md`. Not shown: the B factors of Peng et al. 1996
 ## Open issues
 
 - Proposal: VDOS from the force constants of Stassis et al. 1983 instead
-  of the curve from 7.3 meV with its E^2 extension (msd at 293K -5.6%).
+  of the curve from 7.3 meV with its E^2 extension (msd at 293K -5.7%).
   The force constants match the 66 phonons of Table I within 0.069 THz
   rms, those of Heiroth et al. 1986 (the other candidate with the same
   msd) within 0.197 THz.

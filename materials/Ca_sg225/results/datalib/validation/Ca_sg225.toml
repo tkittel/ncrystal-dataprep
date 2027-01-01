@@ -12,7 +12,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Ca_sg225_stassis_fc.ncmat"
 label = "force constants of Stassis et al. 1983"
-reason = "VDOS calculated from the force constants that Stassis et al. 1983 fitted to the phonons they measured at 295 K (reproduced within 0.07 THz rms), from which the published curve of Ca_sg225.ncmat was made. It starts at 0, while the curve of Ca_sg225.ncmat starts at 7.3 meV and is extended below as E^2, with more low energy modes: mean squared displacement at 293 K 0.0240 Aa^2 (Ca_sg225.ncmat: 0.0254 Aa^2, -5.6%). Heat capacity +11.2% from the measured one at 10 K (Ca_sg225.ncmat: +26.0%). The entropy at 298.15 K implies phonon energies 1.8% above its own (Ca_sg225.ncmat: 2.3%)."
+reason = "VDOS calculated from the force constants that Stassis et al. 1983 fitted to the phonons they measured at 295 K (reproduced within 0.07 THz rms), from which the published curve of Ca_sg225.ncmat was made. It starts at 0, while the curve of Ca_sg225.ncmat starts at 7.3 meV and is extended below as E^2, with more low energy modes: mean squared displacement at 293 K 0.0240 Aa^2 (Ca_sg225.ncmat: 0.0254 Aa^2, -5.7%). Heat capacity +11.2% from the measured one at 10 K (Ca_sg225.ncmat: +26.0%). The entropy at 298.15 K implies phonon energies 1.8% above its own (Ca_sg225.ncmat: 2.3%)."
 extra = true
 
 [[datafile]]

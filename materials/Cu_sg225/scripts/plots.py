@@ -718,7 +718,7 @@ def validation():
         f' {fn} (fitted at 298 K). Its heat capacity is within'
         f' {pct( n49_max )}'
         ' of the measured one from 30 to 100 K, its Debye temperature at 0'
-        ' K 345 K (344.5 K from the copper reference equation, 340 K for'
+        ' K 347 K (344.5 K from the copper reference equation, 340 K for'
         f' {fn}), but the measured entropy implies phonon energies'
         f' {pct( n49["dE"][sa[298.15]] )} lower at 298 K, and its mean'
         ' squared displacement at 293 K is 7.5% below the measured one.' )

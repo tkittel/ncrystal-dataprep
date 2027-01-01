@@ -28,7 +28,7 @@ powder examples), the last alkali metal missing from the library.
   by 0.906 to the entropy at 298.15K. Its branches are 11.9% (rms) from
   the measured frequencies and 4.9% too high on average, and its msd at
   293K is 15% below the proposal (Bragg cross sections at 1 Aa 22%
-  higher). The msd of Peng et al. 1996, which it matches within 2.2%,
+  higher). The msd of Peng et al. 1996, which it matches within 1.8%,
   rests on the spectrum of Nuecker and Buchenau at 50 and 100K, not at
   room temperature (see Dynamics).
 - Table II of Nuecker and Buchenau has two problems: the row 2XY can only
@@ -296,8 +296,9 @@ the modes imaginary on our mesh (21% of the DOS by the Materials Project,
 stability class "gamma_artifact"). Not usable.
 
 Mesh: energies on a jittered 48^3 mesh of the Brillouin zone with the
-region near q=0 four times finer (`scripts/candidates.py`, as
-`ncdataprep.bvk.mesh_energies`), 96^3 for the Born-von Karman models,
+region near q=0 four times finer and finer again at the lowest energies
+(`scripts/candidates.py`, as `ncdataprep.bvk.mesh_energies`, the same
+points at both cells), 96^3 for the Born-von Karman models,
 binned to 200 points for the data files.
 
 ### Candidates
@@ -308,10 +309,10 @@ binned to 200 points for the data files.
 | Nuecker and Buchenau 1985, 290K | 15.8% (+3.2%) | 30.8K | 0.272 | -2.1% | +7.6% | +11.8% |
 | Nuecker and Buchenau 1985, 100K | 16.4% (+9.9%) | 38.7K | 0.222 | -6.8% | +2.4% | +6.2% |
 | DFPT a=6.160, x0.906 (results/) | 11.9% (+4.9%) | 43.8K | 0.226 | 0.0% | +9.9% | +16.2% |
-| DFPT a=6.160 | 19.8% (+15.8%) | 48.3K | 0.186 | -9.4% | -0.5% | +3.6% |
-| DFPT a=6.045 (5K cell) | 27.0% (+23.9%) | 50.8K | 0.163 | -15.5% | -7.1% | -5.0% |
-| SevenNet-omat a=6.160 | 36.6% (+30.7%) | 43.0K | 0.154 | -21.3% | -13.5% | -14.8% |
-| MACE-MPA-0 a=6.045 | 30.1% (+22.7%) | 28.3K | 0.200 | -18.2% | -10.1% | -10.1% |
+| DFPT a=6.160 | 19.8% (+15.8%) | 48.3K | 0.185 | -9.4% | -0.5% | +3.6% |
+| DFPT a=6.045 (5K cell) | 27.0% (+23.9%) | 50.8K | 0.162 | -15.5% | -7.1% | -5.0% |
+| SevenNet-omat a=6.160 | 36.6% (+30.7%) | 43.0K | 0.153 | -21.3% | -13.5% | -14.8% |
+| MACE-MPA-0 a=6.045 | 30.1% (+22.7%) | 28.3K | 0.198 | -18.2% | -10.1% | -10.1% |
 
 Branches by polarisation, followed through crossings (along [xixixi] L
 falls below T beyond xi=0.55), at the same reduced q for all. Debye
@@ -383,12 +384,12 @@ Shelley, that of Nuecker and Buchenau at 50 and 100K):
 | T [K] | 77 | 150 | 200 | 250 | 293 |
 | --- | --- | --- | --- | --- | --- |
 | Peng et al. 1996 [Aa^2] | 0.0606 | 0.1171 | 0.1547 | 0.1912 | 0.2214 |
-| Mizuki and Stassis [Aa^2] | 0.0703 | 0.1364 | 0.1817 | 0.2271 | 0.2661 |
+| Mizuki and Stassis [Aa^2] | 0.0704 | 0.1365 | 0.1819 | 0.2273 | 0.2664 |
 | Nuecker and Buchenau 290K | +2.0% | +2.0% | +2.0% | +2.0% | +2.0% |
-| Nuecker and Buchenau 100K | -16.5% | -16.5% | -16.5% | -16.5% | -16.5% |
-| DFPT x0.906 | -14.9% | -15.0% | -15.0% | -15.0% | -15.0% |
-| DFPT unscaled | -30.1% | -30.2% | -30.2% | -30.2% | -30.2% |
-| MACE-MPA-0 | -24.6% | -24.7% | -24.7% | -24.7% | -24.7% |
+| Nuecker and Buchenau 100K | -16.5% | -16.6% | -16.6% | -16.6% | -16.6% |
+| DFPT x0.906 | -15.3% | -15.3% | -15.3% | -15.4% | -15.4% |
+| DFPT unscaled | -30.4% | -30.5% | -30.5% | -30.5% | -30.5% |
+| MACE-MPA-0 | -25.5% | -25.7% | -25.7% | -25.7% | -25.7% |
 
 (percentages against Mizuki and Stassis). The msd weighs soft modes most,
 which the calculated spectra lack: so the DFPT curve, scaled to fit the
@@ -404,15 +405,15 @@ Bragg cross sections at 1 Aa against the proposal (2 Aa in brackets):
 
 | T [K] | 20 | 80 | 293 |
 | --- | --- | --- | --- |
-| DFPT x0.906 (results/) | +13.5% (+5.0%) | +18.6% (+14.6%) | +22.0% (+22.0%) |
-| DFPT unscaled | +30.5% (+10.3%) | +45.6% (+33.1%) | +53.9% (+53.8%) |
-| Nuecker and Buchenau 290K | -1.6% (-0.7%) | -2.2% (-1.8%) | -2.5% (-2.5%) |
-| Nuecker and Buchenau 100K | +15.0% (+5.5%) | +20.9% (+16.2%) | +24.6% (+24.5%) |
+| DFPT x0.906 (results/) | +13.8% (+5.1%) | +19.1% (+15.0%) | +22.5% (+22.5%) |
+| DFPT unscaled | +30.9% (+10.4%) | +46.2% (+33.5%) | +54.6% (+54.5%) |
+| Nuecker and Buchenau 290K | -1.6% (-0.6%) | -2.1% (-1.7%) | -2.4% (-2.4%) |
+| Nuecker and Buchenau 100K | +15.1% (+5.5%) | +20.9% (+16.3%) | +24.7% (+24.7%) |
 
 Trade-off by temperature (`tradeoff` in `scripts/plots.py`): with the
 proposed curve scaled at each temperature to the entropy, as an estimate
 of the phonons there, the proposal gives msd 34%, 32% and 25% too high
-at 20, 80 and 150K (0.0196 against 0.0146, 0.0730 against 0.0555, 0.1365
+at 20, 80 and 150K (0.0196 against 0.0146, 0.0731 against 0.0556, 0.1365
 against 0.1088 Aa^2), 20% at 200K and 8% at 298K (Bragg cross sections
 at 1 Aa 21%, 25%, 22%, 19% and 9% too low). The force constants of
 Nuecker and Buchenau at 100K are within 10% in msd from 80 to 200K (14%
@@ -431,7 +432,7 @@ Not proposed:
   the measured branches, and a Debye temperature at 0K of 30.8K.
 - Low temperature curves (Nuecker and Buchenau at 100K, the unscaled
   DFPT): better below 150K, but 7 to 9% too stiff at 298K, with msd 17
-  to 30% below the measured phonons at 293K. Cs is used mostly near room
+  to 31% below the measured phonons at 293K. Cs is used mostly near room
   temperature (McStas powder examples).
 
 ## Validation
