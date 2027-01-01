@@ -19,7 +19,7 @@ Changes against Cu_sg225.ncmat of NCrystal 4.4.6:
   equation from 2 to 60K, phonons about 1% too soft when cold, entropy at
   298K right within 0.1%), the isotropic site. Now also the spectrum of
   the force constants that Nicklow et al. fitted at 49K (heat capacity
-  within 0.6% from 30 to 100K, phonons 1.1% too stiff at 298K).
+  within 0.6% from 30 to 100K, phonons 1.2% too stiff at 298K).
 - Data lines: unchanged. Cross sections and Bragg edges are unchanged.
 - Candidate `output/Cu_sg225_nicklow49K.ncmat`: the VDOS of the force
   constants of Nicklow et al. 1967 fitted at 49K (Table II), built with
@@ -30,12 +30,12 @@ Heat capacity and entropy are tested against the adiabatic calorimetry of
 Stevens and Boerio-Goates 2004 (copper as a calorimetric reference,
 uncertainty 0.2%), and the copper reference equation below 16K. The curve
 of the file stays the best candidate: Cv 2.6 to 4.3% high from 2 to 60K
-(phonons fitted at 298K, about 1% too soft when cold), entropy within 0.9%
+(phonons fitted at 298K, about 1% too soft when cold), entropy within 1.3%
 in phonon energies from 50 to 390K. The phonons of
-mp-30 are 2.7% too stiff at 298K by the entropy, and their msd is 10% below
+mp-30 are 2.9% too stiff at 298K by the entropy, and their msd is 10% below
 the measured one. The spectrum of the force constants fitted at 49K by
 Nicklow et al. fixes the low temperatures (Cv within 0.6% from 30 to 100K,
-2.7% low at most from 2 to 30K) but is 1.1% too stiff at 298K and gives a
+2.7% low at most from 2 to 30K) but is 1.2% too stiff at 298K and gives a
 msd 7.5% below the measured one, against 5.0% for the file.
 
 ## Review of the existing file
@@ -168,7 +168,7 @@ than the file):
 | at 30K | | -0.5% | +4.9% |
 | at 100K | | +0.3% | +1.9% |
 | at 298K | | +0.1% | +0.8% |
-| energies from S, 50K | | -0.0% | +0.3% |
+| energies from S, 50K | | +0.1% | +1.3% |
 | energies from S, 298K | | +0.2% | +1.1% |
 | msd at 293.15K (Aa^2) | 0.006855 | 0.006876 | 0.006679 |
 
@@ -227,11 +227,11 @@ phonon energies it implies (positive: the measured energies are higher):
 
 | T [K] | file S | file energies | mp-30 S | mp-30 energies | 49K model S | 49K model energies | Uncertainty of S |
 |---|---|---|---|---|---|---|---|
-| 50 | +3.3% | +0.3% | -1.8% | -0.2% | -0.2% | -0.0% | 0.3% |
-| 100 | +2.1% | +0.8% | -2.0% | -0.8% | +0.2% | +0.1% | 0.2% |
-| 200 | +0.7% | +0.6% | -1.9% | -1.8% | -0.4% | -0.4% | 0.2% |
-| 298.15 | -0.1% | -0.1% | -2.1% | -2.7% | -0.9% | -1.1% | 0.2% |
-| 390 | -0.5% | -0.9% | -2.3% | -3.6% | -1.2% | -2.0% | 0.2% |
+| 50 | +3.3% | +1.2% | -1.8% | -0.7% | -0.2% | -0.1% | 0.3% |
+| 100 | +2.1% | +1.3% | -2.0% | -1.3% | +0.2% | +0.1% | 0.2% |
+| 200 | +0.7% | +0.7% | -1.9% | -2.0% | -0.4% | -0.4% | 0.2% |
+| 298.15 | -0.1% | -0.1% | -2.1% | -2.9% | -0.9% | -1.2% | 0.2% |
+| 390 | -0.5% | -0.9% | -2.3% | -3.7% | -1.2% | -2.0% | 0.2% |
 
 (`results/plots/calorimetry.svg`, the numbers are printed by
 `scripts/plots.py`.)
@@ -246,13 +246,13 @@ What it means:
   fitted at 298K: the low-energy density is 4% above the T^3 limit of the
   reference equation (Debye temperature 344.5K). Near room temperature the
   entropy implies phonon energies within 0.1% of those of the file, at 100
-  to 200K 0.6 to 0.8% higher, and at 390K 0.9% lower (thermal softening).
+  to 200K 0.7 to 1.3% higher, and at 390K 0.9% lower (thermal softening).
   So one VDOS can not fit both ends, and the file fits where the material
   is mostly used. Above 200K Cv is 0.3 to 0.4% above the measured value,
   but it hardly depends on the phonon energies there (the file and mp-30
   differ by 0.5% in Cv but 2% in entropy).
 - mp-30: its Cv is closer from 30 to 400K (by 0.1 to 0.8%), but on the
-  other side (stiffer), and its entropy implies phonons 1.8 to 3.6% too
+  other side (stiffer), and its entropy implies phonons 2.0 to 3.7% too
   stiff from 200 to 390K, beyond the uncertainty (0.2%). Its DOS has
   almost no modes below 1 meV (coarse mesh) and 8 to 20% more than the
   curve of the file at 2 to 4 meV, hence -27% at 4K and +13% at 10K. Its msd at 293K is 10%
@@ -262,7 +262,7 @@ What it means:
   1.7% low at 16 to 30K and 0.8 to 2.7% below the reference equation from
   2 to 25K (phonons about 0.5% too stiff there), and the entropy right
   within 0.1% in energies at 50 and 100K. At room temperature its phonons
-  are 1.1% too stiff (entropy at 298K), and its msd at 293K is 7.5% below
+  are 1.2% too stiff (entropy at 298K), and its msd at 293K is 7.5% below
   Butt et al. (4.3 standard deviations), against 5.0% for the file. It is
   what the file is at 298K: the phonons of copper soften by about 1.3%
   from 49 to 298K, and one VDOS can only be right at one end.
@@ -283,7 +283,7 @@ which stay. Their C_h is 2.4 to 2.6% below the Cv of the file at 30 to
 
 Against NIST-JANAF less gamma T (`results/plots/thermo.svg`): Cv/Cp-1 of
 the file +0.8% at 100K, -1.6% at 200K, -2.6% at 298K, and the entropy
-implies phonon energies +0.9%, +0.6% and -0.2% from those of the file at
+implies phonon energies +1.4%, +0.6% and -0.2% from those of the file at
 100, 200 and 298K, -2.9% at 600K where the phonons soften. Stevens and
 Boerio-Goates are within 0.4% of NIST-JANAF in Cp and 0.2% in entropy from
 100 to 298K.
@@ -315,7 +315,7 @@ published: that of Bissengaliyeva et al. agrees with it within 0.1%. Palevsky 19
 ## Open issues
 
 - One VDOS for all temperatures: the file (298K) has Cv 3% high below
-  60K, the 49K model of Nicklow et al. has phonons 1.1% too stiff and the
+  60K, the 49K model of Nicklow et al. has phonons 1.2% too stiff and the
   msd 7.5% low at room temperature. Question in `open.json`.
 
 - COD 5000216: `_journal_volume 359` should be 539 (NBS Circular 539, vol.

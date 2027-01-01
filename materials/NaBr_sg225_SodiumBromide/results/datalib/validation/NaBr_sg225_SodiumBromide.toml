@@ -57,7 +57,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table Br-027 (melting point 1020 K). The entropy implies phonon energies which differ from those of NaBr_sg225_SodiumBromide.ncmat by +1.7%, -1.2% and -15.2% at 100, 298.15 and 1000 K, from those of phonondb by +2.0%, -1.0% and -15.1%, and from those of the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic, without the LO-TO splitting) by +4.0%, +1.1% and -13.2%, positive where the measured entropy is lower. At high temperatures the phonons soften with thermal expansion."
+comment = "NIST-JANAF table Br-027 (melting point 1020 K). The entropy implies phonon energies which differ from those of NaBr_sg225_SodiumBromide.ncmat by +2.1%, -1.2% and -15.3% at 100, 298.15 and 1000 K, from those of phonondb by +2.6%, -1.1% and -15.2%, and from those of the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic, without the LO-TO splitting) by +5.1%, +1.1% and -13.3%, positive where the measured entropy is lower. At high temperatures the phonons soften with thermal expansion."
 xmin = 5
 xmax = 1000
 

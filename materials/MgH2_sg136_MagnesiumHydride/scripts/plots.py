@@ -172,9 +172,9 @@ def plot_thermo( plt ):
                      ms = 3, **st )
         axs[1].plot( tb, compare.cv_file( f, tb ) / cpb - 1, marker = 's',
                      ms = 3, **st )
-        ds = ( compare.entropy_file( f, T ) - S ) / ( 3 * compare.R )
-        db = ( compare.entropy_file( f, [ bogdanovic_s[0] ] )[0]
-               - bogdanovic_s[1] / 3 ) / ( 3 * compare.R )
+        ds = compare.softening_file( f, T, S )
+        db = compare.softening_file( f, [ bogdanovic_s[0] ],
+                                     [ bogdanovic_s[1] / 3 ] )[0]
         axs[2].plot( T, 100 * ds, marker = 'o', ms = 3, label = lbl, **st )
         axs[2].plot( [ bogdanovic_s[0] ], [ 100 * db ], marker = 's', ms = 4,
                      ls = 'none', color = st['color'] )
@@ -296,8 +296,8 @@ def thermo_numbers():
             'cvb' : dict( zip( bogdanovic_t, compare.cv_file(
                 f, bogdanovic_t ) / ( bogdanovic_cp( np.asarray(
                     bogdanovic_t ) ) / 3 ) - 1, strict = True ) ),
-            's' : dict( zip( T, ( compare.entropy_file( f, T ) - S )
-                             / ( 3 * compare.R ), strict = True ) ),
+            's' : dict( zip( T, compare.softening_file( f, T, S ),
+                             strict = True ) ),
             's298' : 3 * compare.entropy_file( f, [ 298.15 ] )[0] }
     return out
 

@@ -192,12 +192,13 @@ def cp_ranges( f ):
              for m in compare.in_ranges( T, RANGES ) ]
 
 def robie_numbers( f ):
-    # Cv/Cp - 1 and the change of the phonon energies implied by the entropy
-    # (positive where the measured entropy is lower) of a data file against
-    # Table 5 of Robie et al. 1982, at the temperatures of the table.
+    # Cv/Cp - 1 and the relative change of the phonon energies implied by
+    # the entropy (softening_file, positive where the measured entropy is
+    # lower) of a data file against Table 5 of Robie et al. 1982, at the
+    # temperatures of the table.
     T, cp, S = robie_smoothed()
     return ( T, 7 * compare.cv_file( f, T ) / cp - 1,
-             ( 7 * compare.entropy_file( f, T ) - S ) / ( 7 * 3 * compare.R ) )
+             compare.softening_file( f, T, S / 7 ) )
 
 def theta0_measured():
     # Debye temperatures of Cp/T^3 of the measured points from 8.4 to 13.8 K
@@ -385,7 +386,7 @@ def summary():
                                                    strict = True ) ) )
         T, c, d = robie_numbers( f )
         print( '  against Table 5: ' + ', '.join(
-            f'{t:g}K Cv/Cp-1 {100 * x:+.1f}% dlnE {100 * y:+.2f}%'
+            f'{t:g}K Cv/Cp-1 {100 * x:+.1f}% energies {100 * y:+.2f}%'
             for t, x, y in zip( T, c, d, strict = True )
             if t in ( 20, 30, 50, 100, 200, 298.15, 380 ) ) )
     print( 'Debye temperatures of Cp/T^3, 8.4 to 13.8 K: ' + ', '.join(
@@ -452,14 +453,14 @@ def rel( x, y ):
     return f'{v:+d}%' if v else '0%'
 
 def thermo_numbers():
-    # Temperatures of NIST-JANAF (from 100 K), and Cv/Cp-1 and the change of
-    # the phonon energies implied by the entropy (dlnE, positive where the
-    # measured entropy is lower) of the data file and of the phonondb
-    # variant there (per mol of atoms).
+    # Temperatures of NIST-JANAF (from 100 K), and Cv/Cp-1 and the relative
+    # change of the phonon energies implied by the entropy (softening_file,
+    # positive where the measured entropy is lower) of the data file and of
+    # the phonondb variant there (per mol of atoms).
     T, cp, S = compare.janaf( janaf_table, tmin = 100 )
     return T, [ ( compare.cv_file( f, T ) / ( cp / 7 ) - 1,
-                  ( compare.entropy_file( f, T ) - S / 7 )
-                  / ( 3 * compare.R ) ) for _, f in files()[1:] ]
+                  compare.softening_file( f, T, S / 7 ) )
+                for _, f in files()[1:] ]
 
 def crossing( T, d ):
     # The temperature where d first changes from positive to negative,

@@ -319,14 +319,14 @@ def file_uij( f, el, t ):
                                                        cell['c'] )
 
 def thermo_numbers():
-    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
-    # (dlnE, positive where the measured entropy is lower), per data file,
-    # at the temperatures of NIST-JANAF from 100K up to the transition at
-    # 500K (per mol of atoms).
+    # Cv/Cp-1 and the relative change of the phonon energies implied by the
+    # entropy (softening_file, positive where the measured entropy is lower),
+    # per data file, at the temperatures of NIST-JANAF from 100K up to the
+    # transition at 500K (per mol of atoms).
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 499 )
     return list( T ), [ ( compare.cv_file( f, T ) / ( cp / 3 ) - 1,
-                          ( compare.entropy_file( f, T ) - S / 3 )
-                          / ( 3 * compare.R ) ) for _, f in files()[1:] ]
+                          compare.softening_file( f, T, S / 3 ) )
+                        for _, f in files()[1:] ]
 
 # The components of the uij of Wright et al. 1988 shown: for Be (site
 # symmetry 2, along a) U12 = U22/2 and U13 = U23/2, for F U13 and U23 are

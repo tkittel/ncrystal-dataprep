@@ -63,7 +63,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Evaluation of Archer 1992 (melting point 1073.8 K). The entropy implies phonon energies which differ from those of NaCl_sg225_SodiumChloride.ncmat by +2.1%, -0.1% and -14.5% at 100, 298.15 and 1000 K, from those of phonondb by +2.3%, -0.1% and -14.5%, from those of the shell model of Raunio and Rolandson by -0.3%, -3.4% and -17.4%, positive where the entropy is lower than that of the curves. At high temperatures the phonons soften with thermal expansion."
+comment = "Evaluation of Archer 1992 (melting point 1073.8 K). The entropy implies phonon energies which differ from those of NaCl_sg225_SodiumChloride.ncmat by +3.0%, -0.2% and -14.6% at 100, 298.15 and 1000 K, from those of phonondb by +3.4%, -0.1% and -14.5%, from those of the shell model of Raunio and Rolandson by -0.4%, -3.5% and -17.4%, positive where the entropy is lower than that of the curves. At high temperatures the phonons soften with thermal expansion."
 xmin = 5
 xmax = 1000
 

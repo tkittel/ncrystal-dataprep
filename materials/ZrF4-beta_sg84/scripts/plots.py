@@ -39,6 +39,7 @@ import NCrystal as NC
 import numpy as np
 from phonons import cell, sites
 from produce import HALL, fn, fn_phonondb, site_list, westrum
+from scipy.interpolate import PchipInterpolator
 
 from ncdataprep import compare, matutils, plots, review
 
@@ -180,13 +181,24 @@ def thermo_table():
     return T, np.array( [ w[t][0] for t in T ] ), \
         np.array( [ w[t][1] for t in T ] )
 
+def scale_beta( T, S ):
+    # Relative change of the phonon energies of beta-ZrF4 of the Materials
+    # Project (only its thermal properties are kept) for its harmonic entropy
+    # to equal S (J/(K mol ZrF4)) at temperatures T, as compare.softening:
+    # scaling the energies by 1 + f is T divided by 1 + f (its entropy
+    # interpolated in log-log).
+    Tb, _, sb = beta_mp()
+    t = np.exp( PchipInterpolator( np.log( sb ), np.log( Tb ) )(
+        np.log( S ) ) )
+    return np.asarray( T ) / t - 1
+
 def plot_thermo():
     # Cv of the files (per mol ZrF4) and of the Materials Project phonons of
     # beta-ZrF4 against the Cp of Westrum 1965 (beta-ZrF4), their ratios, and
-    # the change of the phonon energies implied by its entropy.
+    # the relative change of the phonon energies implied by its entropy.
     plt = plots.plt()
     T, cp, S = thermo_table()
-    Tb, cvb, sb = beta_mp()
+    Tb, cvb, _ = beta_mp()
     sel = np.isin( Tb, T )
     Tc = np.linspace( 2, 300, 300 )
     fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 7.6 ), sharex = True,
@@ -195,20 +207,19 @@ def plot_thermo():
             [ lb for lb, _ in files() ] ), strict = True ):
         axs[0].plot( Tc, 5 * compare.cv_file( f, Tc ), label = lbl, **st )
         axs[1].plot( T, 5 * compare.cv_file( f, T ) / cp - 1, **st )
-        axs[2].plot( T, 100 * ( 5 * compare.entropy_file( f, T ) - S )
-                     / ( 15 * compare.R ), **st )
+        axs[2].plot( T, 100 * compare.softening_file( f, T, S / 5 ), **st )
     lb = 'Materials Project mp-1194272 (beta-ZrF4, phonopy)'
     kw = { 'color' : 'C1', 'lw' : 1, 'ls' : '-.' }
     axs[0].plot( Tb[sel], cvb[sel], label = lb, **kw )
     axs[1].plot( Tb[sel], cvb[sel] / cp - 1, **kw )
-    axs[2].plot( Tb[sel], 100 * ( sb[sel] - S ) / ( 15 * compare.R ), **kw )
+    axs[2].plot( T, 100 * scale_beta( T, S ), **kw )
     axs[0].plot( T, cp, 'ko', ms = 3, mfc = 'none', label = compare.measured(
         'Cp, Westrum 1965 (beta-ZrF4)' ) )
     axs[0].set_ylabel( 'Heat capacity\n[J/(K mol ZrF4)]' )
     axs[1].set_ylabel( 'Cv / Cp(beta) - 1' )
     axs[1].set_ylim( -0.3, 1.0 )
     axs[2].set_ylabel( 'Phonon energies from\nentropy of beta [%]' )
-    axs[2].set_ylim( -3, 5 )
+    axs[2].set_ylim( -10, 100 )
     axs[2].set_xlabel( 'Temperature [K]' )
     axs[2].set_xlim( 0, 300 )
     for ax in axs[1:]:
@@ -217,18 +228,18 @@ def plot_thermo():
     plots.save( fig, 'thermo.svg' )
 
 def thermo_numbers():
-    # Cv/Cp-1 and phonon energies implied by the entropy (dlnE, positive
-    # where the measured entropy is lower) of each file and of beta-ZrF4 of
-    # the Materials Project, against Westrum 1965, at temperatures ts.
+    # Cv/Cp-1 and the relative change of the phonon energies implied by the
+    # entropy (softening_file, positive where the measured entropy is lower)
+    # of each file and of beta-ZrF4 of the Materials Project, against
+    # Westrum 1965, at temperatures ts.
     T, cp, S = thermo_table()
-    Tb, cvb, sb = beta_mp()
+    Tb, cvb, _ = beta_mp()
     out = {}
     for lbl, f in files():
         out[lbl] = ( 5 * compare.cv_file( f, T ) / cp - 1,
-                     ( 5 * compare.entropy_file( f, T ) - S )
-                     / ( 15 * compare.R ) )
+                     compare.softening_file( f, T, S / 5 ) )
     sel = np.isin( Tb, T )
-    out['beta'] = ( cvb[sel] / cp - 1, ( sb[sel] - S ) / ( 15 * compare.R ) )
+    out['beta'] = ( cvb[sel] / cp - 1, scale_beta( T, S ) )
     return list( T ), out
 
 def polymorphs( ts ):
@@ -243,7 +254,7 @@ def print_thermo():
     T, out = thermo_numbers()
     ts = ( 20, 30, 50, 100, 200, 298.15 )
     for lbl, ( c, s ) in out.items():
-        print( f'{lbl}: Cv/Cp(Westrum)-1 and dlnE from S at ' + ', '.join(
+        print( f'{lbl}: Cv/Cp(Westrum)-1 and energies from S at ' + ', '.join(
             f'{t:g}K {c[T.index( t )]:+.3f} {100 * s[T.index( t )]:+.1f}%'
             for t in ts ) )
     dc, ds = polymorphs( ts )
@@ -319,7 +330,9 @@ def validation():
     at = { t : T.index( t ) for t in ( 20, 30, 50, 100, 200, 298.15 ) }
     f, fpd = ( p for _, p in files()[1:] )
     cmp_, spd_ = out[MP], out[PDB]
-    cb, sbeta = out['beta']
+    cb = out['beta'][0]
+    Tb, _, sb = beta_mp()
+    dsb = sb[list( Tb ).index( 298.15 )] - thermo_table()[2][at[298.15]]
     dc, ds = polymorphs( ( 20, 50, 100, 298.15 ) )
     m, mpd = msd_at( f, 293 ), msd_at( fpd, 293 )
     _, el = papiernik()
@@ -361,7 +374,7 @@ def validation():
         ' beta-ZrF4. The Materials Project phonons give beta an entropy'
         f' {ds[3]:.1f} J/(K mol ZrF4) above alpha at 298.15 K, and the same'
         ' calculation for beta exceeds the measured entropy by'
-        f' {15 * compare.R * sbeta[at[298.15]]:.1f} J/(K mol ZrF4)'
+        f' {dsb:.1f} J/(K mol ZrF4)'
         f' there. The entropy of beta implies phonon energies'
         f' {pct( cmp_[1][at[298.15]] )}'
         f' {"above" if cmp_[1][at[298.15]] > 0 else "below"} those of {fn}'

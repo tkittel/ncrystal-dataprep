@@ -12,13 +12,13 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "MgCO3_sg167_MagnesiumCarbonate_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the phonon calculation of phonondb (PBEsol, mp-5348, with the non-analytic term from Born charges), for comparison. Cv/Cp-1 against Hemingway et al. 1977: +13.2% at 50 K and +4.1% at 100 K. The entropy at 298.15 K implies phonon energies +1.0% from its own (positive where the measured entropy is lower). Mean squared displacements at 295 K against the Ueq of Maslen et al. 1995: -13% (Mg), -14% (C), -9% (O). Sound velocities of the elastic constants of Sanchez-Valle et al. 2011: rms deviation 6%. (MgCO3_sg167_MagnesiumCarbonate.ncmat: Cv/Cp-1 +6.9% and +1.9%, sound velocities 15%.)"
+reason = "VDOS from the phonon calculation of phonondb (PBEsol, mp-5348, with the non-analytic term from Born charges), for comparison. Cv/Cp-1 against Hemingway et al. 1977: +13.2% at 50 K and +4.1% at 100 K. The entropy at 298.15 K implies phonon energies +1.6% from its own (positive where the measured entropy is lower). Mean squared displacements at 295 K against the Ueq of Maslen et al. 1995: -13% (Mg), -14% (C), -9% (O). Sound velocities of the elastic constants of Sanchez-Valle et al. 2011: rms deviation 6%. (MgCO3_sg167_MagnesiumCarbonate.ncmat: Cv/Cp-1 +6.9% and +1.9%, sound velocities 15%.)"
 extra = true
 
 [[datafile]]
 file = "MgCO3_sg167_MagnesiumCarbonate_mp_nonac.ncmat"
 label = "Materials Project, no LO-TO term"
-reason = "VDOS from the same force constants of the Materials Project as MgCO3_sg167_MagnesiumCarbonate.ncmat, without the non-analytic term (no LO-TO splitting), for comparison. Cv/Cp-1 against Hemingway et al. 1977: +4.8% at 50 K and +1.9% at 100 K. The entropy at 298.15 K implies phonon energies +0.2% from its own (positive where the measured entropy is lower). Mean squared displacements at 295 K against the Ueq of Maslen et al. 1995: -18% (Mg), -21% (C), -16% (O). Sound velocities of the elastic constants of Sanchez-Valle et al. 2011: rms deviation 9%."
+reason = "VDOS from the same force constants of the Materials Project as MgCO3_sg167_MagnesiumCarbonate.ncmat, without the non-analytic term (no LO-TO splitting), for comparison. Cv/Cp-1 against Hemingway et al. 1977: +4.8% at 50 K and +1.9% at 100 K. The entropy at 298.15 K implies phonon energies +0.4% from its own (positive where the measured entropy is lower). Mean squared displacements at 295 K against the Ueq of Maslen et al. 1995: -18% (Mg), -21% (C), -16% (O). Sound velocities of the elastic constants of Sanchez-Valle et al. 2011: rms deviation 9%."
 extra = true
 
 [[plot]]
@@ -45,7 +45,7 @@ extra = true
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Hemingway et al. 1977 up to 380 K, with S(298.15 K) = 65.09 J/(K mol MgCO3), and the evaluation of Robie and Hemingway 1995 from 298.15 to 1000 K (magnesite decomposes into MgO and CO2 under 1 bar of CO2 above about 680 K). The harmonic entropy of MgCO3_sg167_MagnesiumCarbonate.ncmat at 298.15 K is 65.48 J/(K mol MgCO3). The measured entropy implies phonon energies +0.3%, -1.5% and -5.5% from those of MgCO3_sg167_MagnesiumCarbonate.ncmat at 298.15, 600 and 1000 K, positive where the measured entropy is lower, as the phonons soften with thermal expansion."
+comment = "Hemingway et al. 1977 up to 380 K, with S(298.15 K) = 65.09 J/(K mol MgCO3), and the evaluation of Robie and Hemingway 1995 from 298.15 to 1000 K (magnesite decomposes into MgO and CO2 under 1 bar of CO2 above about 680 K). The harmonic entropy of MgCO3_sg167_MagnesiumCarbonate.ncmat at 298.15 K is 65.48 J/(K mol MgCO3). The measured entropy implies phonon energies +0.5%, -1.8% and -5.7% from those of MgCO3_sg167_MagnesiumCarbonate.ncmat at 298.15, 600 and 1000 K, positive where the measured entropy is lower, as the phonons soften with thermal expansion."
 xmin = 5
 xmax = 1000
 

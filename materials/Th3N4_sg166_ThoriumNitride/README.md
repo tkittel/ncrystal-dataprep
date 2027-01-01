@@ -42,7 +42,7 @@
   1984, the text Rand 1975, and it mentions low temperature calorimetry
   of Th3N4 without naming it). The other value, 155.7 J/(K mol) of Ono et
   al. 1973 from formation data, is 15% lower and below every harmonic
-  candidate by 18 to 21%: it would need phonon energies 18% higher on
+  candidate by 18 to 21%: it would need phonon energies 23% higher on
   average than the proposed ones, which no calculation gives. The heat
   capacity of Ono et al. (500 to 800 K) is above the classical limit and
   does not tell the candidates apart, and the single overall B of Bowman
@@ -235,8 +235,8 @@ factors of the file agree with an independent sum over the sites within
   modulus of mp-467, 137.9 GPa), which would favour the proposed curves
   slightly more. Ono et al. 1973 give 155.7 J/(K mol), from formation
   data: file +21.3%, proposed +18.7%, Materials Project +19.0%. Their value
-  would need phonon energies 18% higher on average than the proposed
-  curves (from the entropy difference, 3NR ln of the energy ratio), while
+  would need phonon energies 23% higher on average than the proposed
+  curves (the scale of all their energies that gives this entropy), while
   the candidates differ from each other by a few percent at most, so it
   rules out all of them equally and does not choose between them. It
   rests on an enthalpy and a Gibbs energy of formation (-310.0 and -282.4

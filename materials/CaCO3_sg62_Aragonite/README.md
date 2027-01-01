@@ -31,7 +31,7 @@
   THz), more than phonondb (108, lowest -0.98 THz). msd 13-15% above the
   measured values for Ca, -16 to +23% from the X-ray ones for C and O
   (+43% and +30% from the neutron refinement), entropy
-  within 2.3% in phonon energy (298-1000K). Still too soft at low
+  within 3.7% in phonon energy (298-1000K). Still too soft at low
   temperature (Cv 33% above the measured Cp at 30K, 8% at 70K).
 
 ## Review of the existing file
@@ -231,7 +231,7 @@ off-diagonal uij of O negated the deviation is 9.1.
 | msd C at 293K [Aa^2] | 0.0127 | 0.0086 | 0.0087 | 0.0060-0.0102 |
 | msd O at 293K [Aa^2] | 0.0181 | 0.0133 | 0.0139 | 0.0102-0.0153 |
 | S at 298.15K [J/(K mol atoms)] | 18.42 | 18.18 | 18.23 | 17.60 (R&H) |
-| phonon energies from S, 298/1000K | +3.3/+0.4% | +2.3/-0.5% | +2.5/-0.3% | |
+| phonon energies from S, 298/1000K | +5.3/+0.4% | +3.7/-0.5% | +4.0/-0.3% | |
 | Cv/Cp-1 at 30, 50, 70K (S&L) | +0.63 +0.20 +0.09 | +0.33 +0.14 +0.08 | +0.40 +0.16 +0.08 | |
 | S/S(S&L)-1 at 30, 100, 290K | +1.17 +0.17 +0.05 | +0.46 +0.11 +0.03 | +0.57 +0.12 +0.04 | |
 

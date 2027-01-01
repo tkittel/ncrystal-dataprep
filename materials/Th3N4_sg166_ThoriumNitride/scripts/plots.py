@@ -44,7 +44,6 @@ from ncdataprep import compare, matutils, plots
 elements = ( 'Th', 'N' )
 NAT = 7 # atoms per formula unit
 CAL = 4.184
-R = 8.314462618 # J/(K mol)
 T_REF = 298.15
 
 def files():
@@ -426,7 +425,8 @@ def validation():
     r = measured()['konings2010']
     s298, se = r['S298_J_per_K_mol'], r['S298_err_J_per_K_mol']
     so298 = ono_table( False )[2][0]
-    ds = thermo_numbers()[vdos_files()[1][0]]['s298'] - so298
+    ds = compare.softening_file( vdos_files()[1][1], [ T_REF ],
+                                 [ so298 / NAT ] )[0]
     n = thermo_numbers()
     vf = vdos_files()
     lo, lp, lm = vf[0][0], vf[1][0], vf[2][0]
@@ -466,7 +466,7 @@ def validation():
         f' adds less than {dcp[0]:.1f} J/(K mol Th3N4) to the measured'
         ' entropy at 298.15 K. A harmonic entropy as low as that of Ono et'
         ' al. would need phonon energies about'
-        f' {100 * ( np.exp( ds / ( 3 * NAT * R ) ) - 1 ):.0f}% higher on'
+        f' {100 * ds:.0f}% higher on'
         f' average than those of {fn}.' )
     cp_comment = (
         'Heat capacity of Ono et al. (1973) from adiabatic calorimetry'

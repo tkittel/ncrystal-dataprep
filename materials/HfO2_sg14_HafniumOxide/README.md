@@ -250,7 +250,7 @@ Zhou et al. give S(298.15K) = 56.15 J/(K mol) (+-0.57 in the publication,
 1.68 at 95% by NIST TRC). Robie and Hemingway 1995 give 59.3(4), 5.6%
 higher, Todd 1953 59.33(42), 5.7% higher. Against Robie and Hemingway the
 harmonic entropy of phonondb is
--5.6% and that of NCrystal 4.4.6 -2.7% (phonon energies 4.5% and 2.1% too
+-5.6% and that of NCrystal 4.4.6 -2.7% (phonon energies 5.7% and 2.8% too
 high), against Zhou et al. -0.3% and +2.8%. Why the two differ, and which
 is better:
 

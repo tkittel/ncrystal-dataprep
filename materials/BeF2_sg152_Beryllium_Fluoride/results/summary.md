@@ -8,9 +8,9 @@ refined one is more anisotropic (0.71 against 0.40). The VDOS curves were
 calculated by K. Ramic with OCLIMAX from phonondb input files.
 
 Against NIST-JANAF the harmonic heat capacity is within 3.2% of Cp from
-100 to 298.15K, and the entropy implies phonon energies 1.4% above those
-of the curves. The mean squared displacements at 293K are 13% (Be) and 5%
+100 to 298.15K, and the entropy implies phonon energies 5.2% (100K) and
+2.1% (298.15K) above those of the curves. The mean squared displacements at 293K are 13% (Be) and 5%
 (F) above the neutron values of Wright et al. The later phonondb
-calculation gives 4% above and 5% below them, and phonon energies 1.0%
-below those implied by the entropy. No measured total cross sections of
+calculation gives 4% above and 5% below them, and phonon energies 1.5%
+below those implied by the entropy at 298.15K. No measured total cross sections of
 BeF2 were found.

@@ -121,8 +121,8 @@ measured ones are higher):
 | Cv at 20K | +1.7% | +2.1% | +1.2% |
 | Cv at 50K | +0.7% | +0.7% | +0.3% |
 | Cv at 100K | -0.3% | -0.4% | -0.5% |
-| energies from S, 20K | +0.1% | +0.1% | +0.1% |
-| energies from S, 100K | +0.5% | +0.6% | +0.2% |
+| energies from S, 20K | +0.4% | +0.9% | +0.5% |
+| energies from S, 100K | +0.6% | +0.7% | +0.3% |
 | energies from S, 298K | -0.8% | -0.8% | -1.2% |
 
 The file is the spectrum of M1 within 0.2% in entropy from 50 to 298K.

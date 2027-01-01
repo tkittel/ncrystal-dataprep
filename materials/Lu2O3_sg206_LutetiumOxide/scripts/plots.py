@@ -636,10 +636,9 @@ def at( T, r, temps, fmt = spct ):
     v = [ fmt( r[list( T ).index( t )] ) for t in temps ]
     return ' and '.join( [ ', '.join( v[:-1] ), v[-1] ] if v[:-1] else v )
 
-def implied( s, s0 ):
-    # How the phonon energies implied by the measured entropy s0 compare with
-    # those of a harmonic entropy s (per mol of Lu2O3, 5 atoms).
-    d = ( s - s0 ) / ( 5 * 3 * compare.R )
+def implied( d ):
+    # How the phonon energies implied by a measured entropy compare with
+    # those of the curves, from their relative change d (softening_file).
     return f'{pct( d )} {"above" if d > 0 else "below"}'
 
 def validation():
@@ -660,14 +659,17 @@ def validation():
         ' by more than they differ (by thermal expansion and anharmonicity),'
         ' so the plot ends there.' )
     i, j = T.index( 298.15 ), T.index( 100 )
+    ds = [ compare.softening_file( f, [ 298.15, 100 ],
+                                   [ s0[i] / 5, s0[j] / 5 ] )
+           for _, f in dyn() ]
     s_comment = (
         'Justice et al. 1969, from the measured heat capacity. At 298.15 K'
         f' the harmonic entropy of {fn} is {s[0][i]:.2f} J/(K mol), that of'
         f' phonondb {s[1][i]:.2f}, measured {s0[i]:.2f}. The measured'
-        f' entropy implies phonon energies {implied( s[0][i], s0[i] )} those'
-        f' of {fn} and {implied( s[1][i], s0[i] )} those of phonondb at'
-        f' 298.15 K, and {implied( s[0][j], s0[j] )} and'
-        f' {implied( s[1][j], s0[j] )} them at 100 K.' )
+        f' entropy implies phonon energies {implied( ds[0][0] )} those'
+        f' of {fn} and {implied( ds[1][0] )} those of phonondb at'
+        f' 298.15 K, and {implied( ds[0][1] )} and'
+        f' {implied( ds[1][1] )} them at 100 K.' )
     k = T.index( 20 )
     msd_f, msd_pd = ( review.msd_at( f, 293 ) for _, f in dyn() )
     ueq = guzik()[0]

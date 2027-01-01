@@ -156,8 +156,9 @@ def theta0_mp():
 def calorimetry():
     # Per curve: Cv against Cp - gamma T of Alcock et al. (mean of
     # Cv/(Cp - gamma T) - 1 over the rows in cp_ranges), the entropy against
-    # S - gamma T at s_at (S/S-1, and the change of the phonon energies it
-    # implies, positive where the measured entropy is lower), and the Debye
+    # S - gamma T at s_at (S/S-1, and the relative change of the phonon
+    # energies it implies (softening), positive where the measured entropy is
+    # lower), and the Debye
     # temperatures at 0K.
     T, cp, S = alcock_table()
     for lbl, ( E, g ) in thermo_curves():
@@ -173,9 +174,10 @@ def calorimetry():
         for t in s_at:
             sm = S[t == T][0] - gamma * t
             s = compare.entropy( E, g, t )
+            d = compare.softening( E, g, [ t ], [ sm ] )[0]
             print( f'{lbl}: T={t:g}K: S/(S-gamma T)-1 (Alcock et al.) '
                    f'{100 * ( s / sm - 1 ):+.1f}%, phonon energies from '
-                   f'entropy {100 * ( s - sm ) / ( 3 * compare.R ):+.1f}%' )
+                   f'entropy {100 * d:+.1f}%' )
     ta, al = ( np.asarray( x, dtype = float ) for x in alpha_mono29 )
     d = np.interp( T, ta, compare.cp_minus_cv( data_file(), ta, 3e-6 * al,
                                                bulk_naimon ) )
@@ -212,8 +214,7 @@ def plot_calorimetry( plt ):
         axs[0].plot( Tc, 1e6 * cv( Tc ) / Tc**3, label = lbl, **st )
         axs[1].plot( T, 100 * ( cv( T ) / ( cp - gamma * T ) - 1 ),
                      marker = 'o', ms = 3, label = lbl, **st )
-        s = np.array( [ compare.entropy( E, g, t ) for t in T ] )
-        axs[2].plot( T, 100 * ( s - S + gamma * T ) / ( 3 * compare.R ),
+        axs[2].plot( T, 100 * compare.softening( E, g, T, S, gamma ),
                      marker = 'o', ms = 3, label = lbl, **st )
     meas = compare.measured( 'Alcock et al. 1993, Table 3-7, less gamma T' )
     axs[0].plot( T, 1e6 * ( cp - gamma * T ) / T**3, 'ko', ms = 3,
@@ -540,11 +541,11 @@ comment = "Alcock et al. 1993 below 298.15 K and NIST-JANAF from 100 K, \
 less the electronic part. The entropy at a temperature tests the phonon \
 energies there. Mg_sg194.ncmat, from phonons at 290 K, is 2.8% above Alcock \
 et al. at 50 K, 2.5% at 100 K, 0.8% at 200 K and 0.2% below at 298 K, which \
-implies phonon energies 0.2 to 0.9% higher from 50 to 200 K and 0.2% lower \
+implies phonon energies 0.8 to 1.5% higher from 50 to 200 K and 0.2% lower \
 at 298 K than those of the spectrum, within the uncertainty of 0.2 J/(K \
 mol) of the standard entropy (0.8% in the phonon energies). The phonons of \
 Materials Project mp-153 (DFT, not shown) are 1.8% below at 298 K: phonon \
-energies 2.4% too high."
+energies 2.5% too high."
 xmin = 5
 xmax = 600
 

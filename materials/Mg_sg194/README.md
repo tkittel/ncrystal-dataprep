@@ -94,9 +94,9 @@ implies (positive: the measured energies are higher):
 | T [K] | 20 | 50 | 100 | 200 | 298.15 |
 | --- | --- | --- | --- | --- | --- |
 | S, file | -7.1% | +2.8% | +2.5% | +0.8% | -0.2% |
-| phonon energies, file | 0.0% | +0.2% | +0.9% | +0.7% | -0.2% |
+| phonon energies, file | -2.1% | +1.0% | +1.5% | +0.8% | -0.2% |
 | S, mp-153 | -5.9% | -0.6% | -0.8% | -1.3% | -1.8% |
-| phonon energies, mp-153 | 0.0% | -0.1% | -0.3% | -1.2% | -2.4% |
+| phonon energies, mp-153 | -1.7% | -0.2% | -0.5% | -1.4% | -2.5% |
 
 Debye temperature at 0K: 405K for the E^2 fill of the file (grid from
 4.1 meV), 418K for mp-153 (sound velocities of its force constants, at
@@ -122,7 +122,7 @@ What it means:
   measured Cp, so its low energy phonons are too soft by about 1% there
   (the excess is a lower bound of the error). mp-153 is within 2.3%.
 - Room temperature: the entropy implies phonon energies 0.2% below those
-  of the file (within 0.8%) and 2.4% below those of mp-153. The msd of
+  of the file (within 0.8%) and 2.5% below those of mp-153. The msd of
   mp-153 is 5% below that of the file, which is 2% below Pathak and Desai
   1981 at 300K. So the file fits where it is used, mp-153 at 30 to 100K:
   as for a VDOS of 290K, one curve can not fit both ends.

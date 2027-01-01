@@ -12,7 +12,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "BeF2_sg152_Beryllium_Fluoride_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-15951, with Born charges) from which the curves of BeF2_sg152_Beryllium_Fluoride.ncmat were made. Its mean squared displacements at 293 K, 0.0125 (Be) and 0.0213 Aa^2 (F), are +4% and -5% from the Ueq measured by neutron diffraction (Wright et al. 1988, BeF2_sg152_Beryllium_Fluoride.ncmat: +13% and +5%). The entropy of NIST-JANAF at 298.15 K implies phonon energies 1.0% above its own (BeF2_sg152_Beryllium_Fluoride.ncmat: 1.4% above)."
+reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-15951, with Born charges) from which the curves of BeF2_sg152_Beryllium_Fluoride.ncmat were made. Its mean squared displacements at 293 K, 0.0125 (Be) and 0.0213 Aa^2 (F), are +4% and -5% from the Ueq measured by neutron diffraction (Wright et al. 1988, BeF2_sg152_Beryllium_Fluoride.ncmat: +13% and +5%). The entropy of NIST-JANAF at 298.15 K implies phonon energies 1.5% above its own (BeF2_sg152_Beryllium_Fluoride.ncmat: 2.1% above)."
 extra = true
 
 [[plot]]
@@ -32,7 +32,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table Be-019, up to the transition to the high-quartz form at 500 K. The entropy implies phonon energies which differ from those of BeF2_sg152_Beryllium_Fluoride.ncmat by +1.4%, +1.4% and +0.4% at 100, 298.15 and 400 K (phonondb +1.1%, +1.0% and +0.0%), positive where the measured entropy is lower."
+comment = "NIST-JANAF table Be-019, up to the transition to the high-quartz form at 500 K. The entropy implies phonon energies which differ from those of BeF2_sg152_Beryllium_Fluoride.ncmat by +5.2%, +2.1% and +0.5% at 100, 298.15 and 400 K (phonondb +4.1%, +1.5% and +0.0%), positive where the measured entropy is lower."
 xmin = 5
 xmax = 500
 

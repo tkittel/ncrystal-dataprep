@@ -42,7 +42,6 @@ from produce import fn, fn_mp, mpid
 
 from ncdataprep import compare, matutils, plots, review
 
-R = 8.314462618
 CAL = 4.184
 
 # R. J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), Table 4
@@ -256,8 +255,10 @@ def numbers():
                           compare.in_ranges( tm, cp_ranges, closed = True ) ],
             'desorbo' : compare.cv_file( f, dT ) / ( CAL * np.asarray(
                 desorbo_cp ) ) - 1,
-            's_mono21' : sc / sm - 1, 'dlnE_mono21' : ( sc - sm ) / ( 3 * R ),
-            's_desorbo' : sc / sd - 1, 'dlnE_desorbo' : ( sc - sd ) / ( 3 * R ),
+            's_mono21' : sc / sm - 1,
+            'dE_mono21' : compare.softening_file( f, at, sm ),
+            's_desorbo' : sc / sd - 1,
+            'dE_desorbo' : compare.softening_file( f, at, sd ),
             'theta0' : compare.theta0_e2( f ) }
     return out
 
@@ -285,11 +286,10 @@ def plot_thermo( plt ):
                      ms = 3, mfc = 'none', color = st['color'] )
         axs[1].plot( dT, 100 * ( compare.cv_file( f, dT ) / dcp - 1 ), 'x',
                      ms = 3, color = st['color'] )
-        axs[2].plot( TS, 100 * ( compare.entropy_file( f, TS ) - SM )
-                     / ( 3 * R ), 'o', ms = 3, mfc = 'none',
-                     color = st['color'] )
-        axs[2].plot( dTS, 100 * ( compare.entropy_file( f, dTS ) - dS )
-                     / ( 3 * R ), 'x', ms = 3, color = st['color'] )
+        axs[2].plot( TS, 100 * compare.softening_file( f, TS, SM ), 'o',
+                     ms = 3, mfc = 'none', color = st['color'] )
+        axs[2].plot( dTS, 100 * compare.softening_file( f, dTS, dS ), 'x',
+                     ms = 3, color = st['color'] )
     axs[0].axhline( 1e6 * compare.debye_t3( theta0_mono21 ),
                     color = 'k', ls = ':', lw = 1, label = f'T^3 law of '
                     f'{MONO21}, Debye temperature at 0K '
@@ -303,7 +303,7 @@ def plot_thermo( plt ):
     axs[1].set_ylabel( 'Cv / Cp - 1 [%]' )
     axs[1].set_ylim( -40, 40 )
     axs[2].set_ylabel( 'Phonon energies\nfrom entropy [%]' )
-    axs[2].set_ylim( -0.5, 0.5 )
+    axs[2].set_ylim( -20, 5 )
     axs[2].set_xscale( 'log' )
     axs[2].set_xlim( Tc[0], Tc[-1] )
     axs[2].set_xlabel( 'Temperature [K]' )
@@ -337,7 +337,7 @@ def print_thermo( n ):
         for k in ( 'mono21', 'desorbo' ):
             print( f'  S/S-1 and phonon energies from it ({k}):', ', '.join(
                 f'{t:g}K {spct( s )} {100 * x:+.2f}%' for t, s, x in zip(
-                    s_at, d[f's_{k}'], d[f'dlnE_{k}'], strict = True ) ) )
+                    s_at, d[f's_{k}'], d[f'dE_{k}'], strict = True ) ) )
     ta, al = ( np.asarray( x, dtype = float ) for x in alpha_mono29 )
     d = compare.cp_minus_cv( files()[0][1], ta, 3e-6 * al, bulk_diamond )
     cpa = np.interp( ta, T, cp )
@@ -443,7 +443,7 @@ def validation():
         'DeSorbo 1953, from his measured heat capacity, 50 to 300 K:'
         f' {fn} is {pct( f["s_desorbo"][i300] )} below it at 300 K, which'
         f' corresponds to phonon energies'
-        f' {100 * abs( f["dlnE_desorbo"][i300] ):.1f}% too high on average.'
+        f' {100 * abs( f["dE_desorbo"][i300] ):.1f}% too high on average.'
         f' The entropy integrated from the Cp of {MONO21} is'
         f' {pct( sm / ( CAL * desorbo_S[-1] ) - 1 )} lower at 300 K: {fn} is'
         f' {pct( f["s_mono21"][i300] )} below that, the Materials Project'

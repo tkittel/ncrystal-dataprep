@@ -25,8 +25,8 @@
   +34.6%, +23.7% and +14.3% above Cp from 15 to 30, 30 to 60 and 60 to
   100K, the phonondb curves +11.9%, +11.3% and +7.6%. Their Debye
   temperature at 0K is 745K (file 680K, measured 768(15) K), and the
-  measured entropy implies phonon energies 1.7% above them at 298.15K
-  (file 3.3%). The validation page is written for the proposed file.
+  measured entropy implies phonon energies 2.5% above them at 298.15K
+  (file 4.9%). The validation page is written for the proposed file.
 
 ## Review of the existing file
 
@@ -185,9 +185,9 @@ Cv/Cp-1 in each range (lowest to highest, number of points):
 The points below 15K scatter (calorimeter 88% of the total at 10K).
 Cp/T^3 of the points from 8.4 to 13.8K gives Debye temperatures of 757 to
 792K (768(15) K stated), the phonondb curves have 745K at 0K, the curves
-of the file 680K. With Table 5 the entropy implies phonon energies +1.2%,
-+2.7%, +3.3% above those of the file at 100, 200 and 298.15K, and +0.6%,
-+1.4%, +1.7% above those of phonondb. No thermal expansion and bulk
+of the file 680K. With Table 5 the entropy implies phonon energies +6.5%,
++5.5%, +4.9% above those of the file at 100, 200 and 298.15K, and +3.3%,
++2.9%, +2.5% above those of phonondb. No thermal expansion and bulk
 modulus were sourced for Cp-Cv, which is small below 300K.
 
 Both sets of curves are too soft (Cv above Cp below 300K), the phonondb

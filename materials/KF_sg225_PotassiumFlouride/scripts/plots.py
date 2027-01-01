@@ -536,14 +536,14 @@ def summary():
                f' {signed( v / sound_of( *c ) - 1 )}' )
 
 def thermo_numbers():
-    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
-    # (dlnE, positive where the measured entropy is lower), per data file,
-    # at the temperatures of NIST-JANAF from 100 to 1100K (per mol of
-    # atoms), and the entropies per mol of KF.
+    # Cv/Cp-1 and the relative change of the phonon energies implied by the
+    # entropy (softening_file, positive where the measured entropy is lower),
+    # per data file, at the temperatures of NIST-JANAF from 100 to 1100K
+    # (per mol of atoms), and the entropies per mol of KF.
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1100 )
     return list( T ), S, [
         ( compare.cv_file( f, T ) / ( cp / 2 ) - 1,
-          ( compare.entropy_file( f, T ) - S / 2 ) / ( 3 * compare.R ),
+          compare.softening_file( f, T, S / 2 ),
           2 * compare.entropy_file( f, T ) ) for _, f in files() ]
 
 # The curves of the file of NCrystal 4.4.6, named by their source in the

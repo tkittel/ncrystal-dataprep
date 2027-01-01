@@ -827,12 +827,11 @@ def numbers():
         return ( compare.cv_file( f[k], [ T4[i] ] )[0] / ( cp4[i] / 2 ) - 1,
                  compare.entropy_file( f[k], [ T4[i] ] )[0] / ( S4[i] / 2 )
                  - 1 )
-    # Mean relative change of the phonon energies implied by the entropy
-    # (S changes by -3R dln(E)).
+    # Relative change of the phonon energies implied by the entropy.
     def soft( k, t ):
         i = int( np.argmin( np.abs( T4 - t ) ) )
-        return float( np.expm1( ( compare.entropy_file( f[k], [ T4[i] ] )[0]
-                                  - S4[i] / 2 ) / ( 3 * R ) ) )
+        return float( compare.softening_file( f[k], [ T4[i] ],
+                                              [ S4[i] / 2 ] )[0] )
     dev, _ = point_deviations()
     mm = { lbl.split( ',' )[0] : ( t, v ) for lbl, t, v in measured_msd() }
     return {

@@ -735,12 +735,9 @@ def numbers():
     def theta( k ):
         return ( 12 * np.pi**4 / 5 * 8.314462618
                  / compare.cv_file( f[k], [ 1.0 ] )[0] )**( 1 / 3 )
-    # Mean relative change of the phonon energies implied by the entropy
-    # (S changes by -3R dln(E)).
-    soft = { k : { t : float( np.expm1( (
-        compare.entropy_file( f[k], [ t ] )[0]
-        - Sj[int( np.argmin( np.abs( Tj - t ) ) )] / 2 )
-                                        / ( 3 * 8.314462618 ) ) )
+    # Relative change of the phonon energies implied by the entropy.
+    soft = { k : { t : float( compare.softening_file(
+        f[k], [ t ], [ Sj[int( np.argmin( np.abs( Tj - t ) ) )] / 2 ] )[0] )
                    for t in ( 100, 298.15, 1000 ) } for k in f }
     meas = { lbl.split( ' (' )[0].split( ',' )[0] : ( t, v )
              for lbl, t, v in measured_msd() }

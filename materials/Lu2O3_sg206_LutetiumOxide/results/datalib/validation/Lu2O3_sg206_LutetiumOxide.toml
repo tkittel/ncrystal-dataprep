@@ -31,7 +31,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Justice et al. 1969, from the measured heat capacity. At 298.15 K the harmonic entropy of Lu2O3_sg206_LutetiumOxide.ncmat is 109.68 J/(K mol), that of phonondb 108.23, measured 109.96. The measured entropy implies phonon energies 0.2% below those of Lu2O3_sg206_LutetiumOxide.ncmat and 1.4% below those of phonondb at 298.15 K, and 0.1% above and 0.7% below them at 100 K."
+comment = "Justice et al. 1969, from the measured heat capacity. At 298.15 K the harmonic entropy of Lu2O3_sg206_LutetiumOxide.ncmat is 109.68 J/(K mol), that of phonondb 108.23, measured 109.96. The measured entropy implies phonon energies 0.3% below those of Lu2O3_sg206_LutetiumOxide.ncmat and 1.7% below those of phonondb at 298.15 K, and 0.4% above and 1.9% below them at 100 K."
 xmin = 5
 xmax = 400
 

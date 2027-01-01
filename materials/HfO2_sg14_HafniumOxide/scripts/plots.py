@@ -508,7 +508,8 @@ def numbers():
     # of Zhou et al. at the temperatures of zhou_at, with their relative
     # uncertainties, the mean Cv/Cp-1 over the measured points in the
     # ranges of zhou_ranges (with the mean relative uncertainty), and S/S-1
-    # against Robie and Hemingway at 298.15 K.
+    # against Robie and Hemingway at 298.15 K, with the relative change of
+    # the phonon energies it implies.
     Tg, cpg, ug = zhou( 2 )
     Ts, Sg, usg = zhou( 4 )
     assert np.array_equal( Tg, Ts )
@@ -517,6 +518,10 @@ def numbers():
     ranges = compare.in_ranges( t, zhou_ranges )
     cs_at, cs_pts = cv_s( Tg[at] ), cv_s( t )
     cs_rh = cv_s( [ 298.15 ] )
+    Em, gm, _ = compare.mp_phonon_dos( mpid )
+    ds = { lbl : compare.softening_file( f, [ 298.15 ], [ S298 ] )[0]
+           for lbl, f in thermo_files() }
+    ds[MP] = compare.softening( Em, gm, [ 298.15 ], [ S298 ] )[0]
     out = {}
     for lbl, ( c, s ) in cs_at.items():
         r = cs_pts[lbl][0] / ( cp / 3 ) - 1
@@ -524,7 +529,7 @@ def numbers():
                      's' : s / ( Sg[at] / 3 ) - 1,
                      'raw' : [ r[x].mean() for x in ranges ],
                      'rh' : cs_rh[lbl][1][0] / S298 - 1,
-                     's298' : 3 * cs_rh[lbl][1][0] }
+                     's298' : 3 * cs_rh[lbl][1][0], 'ds298' : ds[lbl] }
     unc = { 'cv' : ug[at] / cpg[at], 's' : usg[at] / Sg[at],
             'raw' : [ ( u / cp )[x].mean() for x in ranges ] }
     return out, unc
@@ -592,7 +597,7 @@ def print_numbers():
             in zip( zhou_ranges, d['raw'], unc['raw'], strict = True ) ) )
         print( f'  S at 298.15K {d["s298"]:.2f} J/(K mol), against Robie and'
                f' Hemingway {spct( d["rh"] )}, phonon energies from their'
-               f' entropy {implied( d["s298"] / 3, S298 )} those of the'
+               f' entropy {implied( d["ds298"] )} those of the'
                ' curves' )
 
 # Files for ncrystal-datalib (the validation page of the data file).
@@ -631,10 +636,9 @@ def q( text ):
     # A text as a TOML string (on one line).
     return json.dumps( text, ensure_ascii = False )
 
-def implied( s, s0 ):
-    # How the phonon energies implied by the entropy s0 compare with those
-    # of a harmonic entropy s (both per mol of atoms).
-    d = ( s - s0 ) / ( 3 * compare.R )
+def implied( d ):
+    # How the phonon energies implied by an entropy compare with those of
+    # the curves, from their relative change d (compare.softening).
     return f'{pct( d )} {"above" if d > 0 else "below"}'
 
 def pathak_msd( key, e ):

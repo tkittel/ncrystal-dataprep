@@ -33,6 +33,7 @@ import json
 import textwrap
 
 import NCrystal as NC
+import numpy as np
 import uij_compare
 from phonons import cell, element, sites, spacegroup
 
@@ -221,9 +222,10 @@ def dynamics( comp ):
     curves = [ ( di.fraction, compare.full_curve( di.vdosOrigEgrid(),
                                                   di.vdosOrigDensity() ) )
                for di in info.dyninfos ]
-    s = sum( w * compare.entropy( *c, 298.15 ) for w, c in curves )
     c30 = sum( w * compare.cv( *c, 30.0 ) for w, c in curves )
-    d = ( s - S298 / 5 ) / ( 3 * compare.R )
+    E = np.unique( np.concatenate( [ c[0] for _, c in curves ] ) )
+    g = sum( w * np.interp( E, *c, right = 0.0 ) for w, c in curves )
+    d = compare.softening( E, g, [ 298.15 ], [ S298 / 5 ] )[0]
     return { ai.atomData.displayLabel() : f'{ai.msd:.4f}'
              for ai in info.atominfos } | { 'sd' : f'{d:.1%}', 'c30' :
              f'{c30 / ( sl_cp[0] * cal / 5 ) - 1:.0%}' }

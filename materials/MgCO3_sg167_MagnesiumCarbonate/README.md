@@ -225,8 +225,8 @@ Against Robie and Hemingway 1994 at 50K the proposed file is +2.8%. Below
 20K the measured Cp falls below the Debye heat capacity of the elastic
 constants (Debye temperature 744K: 0.189 against 0.169 J/(K mol MgCO3) at
 20K), so the 15 and 20K values are less reliable than the rest. With
-Robie and Hemingway 1995 the entropy implies phonon energies 1.5% and
-5.5% below those of the proposed curves at 600 and 1000K (thermal
+Robie and Hemingway 1995 the entropy implies phonon energies 1.8% and
+5.7% below those of the proposed curves at 600 and 1000K (thermal
 expansion, metastable above 680K).
 
 Cp - Cv = T V beta^2 K, with the volume expansion of the cells of
@@ -283,8 +283,8 @@ temperatures in one refinement (Aa^2, measured rise over calculated in brackets)
 
 Thermal expansion softens the phonons, so the measured rise should be
 somewhat larger than a harmonic one: the entropy implies phonon energies
-1.5% below the proposed curves at 600K and 5.5% at 1000K, which raises
-the msd by about 3% and 11%. The proposed curves and
+1.8% below the proposed curves at 600K and 5.7% at 1000K, which raises
+the msd by about 4% and 11%. The proposed curves and
 phonondb (ratios 1.03 to 1.14) fit this, the curves without the
 non-analytic term (1.15 to 1.22) are too stiff, and those of the file
 (0.86 to 1.04) too soft for C and O.

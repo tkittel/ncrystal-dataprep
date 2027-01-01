@@ -199,8 +199,8 @@ Heat capacity and entropy (per mol of atoms). Harmonic Cv against Cp:
 
 A harmonic Cv above the measured Cp (and an entropy above the measured
 one) means phonon energies a little too low: the entropy of NIST-JANAF
-implies energies 0.5%, 0.7% and 1.2% above those of the file at 100, 200
-and 298K (phonondb 0.7%, 1.3% and 2.1%). The file is closer on every
+implies energies 3.0%, 2.0% and 2.6% above those of the file at 100, 200
+and 298K (phonondb 4.1%, 3.7% and 4.5%). The file is closer on every
 point. Above 300K Cp of Bogdanovic et al. 1999 exceeds both (thermal
 expansion, anharmonicity).
 

@@ -118,7 +118,7 @@ the copper reference equation [3] (less the electronic part). The entropy
 measured at 298K [2] implies phonon energies within 0.1% of it. The force
 constants fitted in the same publication to the phonons measured at 49K give
 a heat capacity within 0.6% of the measured one from 30 to 100K, and 0.8 to
-2.7% below the reference equation from 2 to 25K, but phonon energies 1.1%
+2.7% below the reference equation from 2 to 25K, but phonon energies 1.2%
 too high at 298K by the entropy.
 
 The site is cubic (m-3m), so its displacements are isotropic (no uij).
@@ -188,7 +188,7 @@ References:
 quoted_n49 = { 'rms' : '1.2%', 'th0' : '345', 'th_ref' : '344.5',
                'c1630' : '1.7% below', 'c3060' : '0.4% above',
                'c60100' : '0.6% above', 'cref' : '0.8 to 2.7% below',
-               'msd' : '0.00668', 'dmsd' : '7.5%', 'ds298' : '1.1%' }
+               'msd' : '0.00668', 'dmsd' : '7.5%', 'ds298' : '1.2%' }
 
 def fill( text ):
     # Paragraphs refilled to 78 columns (80 in the data file).

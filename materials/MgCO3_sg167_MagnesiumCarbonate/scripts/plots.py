@@ -179,9 +179,9 @@ def plot_thermo():
     for lbl, f in files():
         print( f'  {lbl}: ' + ', '.join(
             f'{t:g}K {compare.cv_file( f, [ t ] )[0] * 5 / c - 1:+.2%} '
-            + pct( ( compare.entropy_file( f, [ t ] )[0] - s / 5 )
-                   / ( 3 * compare.R ) )
-            for t, c, s in zip( T5, cp5, S5, strict = True ) ) )
+            + pct( d ) for t, c, d in zip(
+                T5, cp5, compare.softening_file( f, T5, S5 / 5 ),
+                strict = True ) ) )
 
 def elastic():
     # Elastic constants (GPa) of Sanchez-Valle et al. 2011 and their
@@ -742,6 +742,7 @@ def numbers():
     T, cp, S = hemingway()
     T4, cp4, _ = robie1994()
     T5, _, S5 = robie1995()
+    ts, ss = np.concatenate( ( T5, T ) ), np.concatenate( ( S5, S ) )
     vel = velocity_table()
     b1, _, b2 = expansion()
     K = bulk_reuss()
@@ -761,10 +762,8 @@ def numbers():
                        for t, c in zip( T, cp, strict = True ) },
               'cv4' : { t : compare.cv_file( f, [ t ] )[0] * 5 / c - 1
                         for t, c in zip( T4, cp4, strict = True ) },
-              's' : { t : ( compare.entropy_file( f, [ t ] )[0] - s / 5 )
-                      / ( 3 * compare.R )
-                      for t, s in ( *zip( T5, S5, strict = True ),
-                                    *zip( T, S, strict = True ) ) },
+              's' : dict( zip( ts, compare.softening_file( f, ts, ss / 5 ),
+                               strict = True ) ),
               's298' : 5 * compare.entropy_file( f, [ room() ] )[0],
               'msd' : { t : review.msd_at( f, t ) for _, _, t in xray },
               'vel' : vel[k], 'dcv' : dcv,

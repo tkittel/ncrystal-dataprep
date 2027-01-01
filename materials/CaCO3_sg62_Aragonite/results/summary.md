@@ -8,7 +8,7 @@ and Heger (1986) better than those of phonondb (rms difference of uij/Ueq
 
 Mean squared displacements at 293K are 13 to 15% above the Ueq of four
 refinements for Ca, and -16 to +43% from them for C and O. The entropy of
-Robie and Hemingway (1995) implies phonon energies 2.3% above those of the
+Robie and Hemingway (1995) implies phonon energies 3.7% above those of the
 curves at 298.15K. Too many modes below 5meV: the heat capacity is 33%
 above that of Staveley and Linford (1969) at 30K, 8% at 70K (phonondb 40%
 and 8%). The old curves (phonondb 2018, OCLIMAX) give 63% at 30K and

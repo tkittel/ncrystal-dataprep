@@ -276,8 +276,8 @@ def spectrum_numbers():
             '; phonon energies of the model against the file from it:',
             ', '.join(
                 f'{t:g}K {x:+.2%}' for t, x in zip(
-                    ts, ( s0 - s1 ) / ( 3 * compare.R ), strict = True )
-                if t >= 50 ) )
+                    ts[3:], compare.softening( *c0, ts[3:], s1[3:] ),
+                    strict = True ) ) )
     th_ref = ( 12 * np.pi**4 * compare.R / ( 5e-3 * refeq[1] ) )**( 1 / 3 )
     print( f'Debye temperature at 0K of the reference equation {th_ref:.1f}K' )
     msd = NC.createInfo( f'{n49_file()};temp=293.15K' ).atominfos[0].msd
@@ -463,8 +463,8 @@ def numbers():
     # Stevens and Boerio-Goates in cp_ranges and over those of
     # Bissengaliyeva et al. and Dai et al. in low_range, and the entropy
     # against that of Stevens and Boerio-Goates less gamma T at s_at (S/S-1,
-    # and the change of the phonon energies it implies, positive where the
-    # measured entropy is lower), with the uncertainties.
+    # and the relative change of the phonon energies it implies (softening),
+    # positive where the measured entropy is lower), with the uncertainties.
     m = measured_cp()
     t, cp, u = m[STE]
     cvm, ucv = lattice_cv( t, cp, u )
@@ -488,7 +488,7 @@ def numbers():
             'low' : { k : ( cv_of( c, tk ) / cvk - 1 ).mean()
                       for k, ( tk, cvk, _ ) in low.items() },
             's' : sc / sm - 1,
-            'dlnE' : ( sc - sm ) / ( 3 * compare.R ) }
+            'dE' : compare.softening( *c, at, sm ) }
     unc = { 'ste' : [ ucv[x].mean() for x in ranges ],
             'low' : { k : uk.mean() for k, ( _, _, uk ) in low.items() },
             's' : np.interp( at, ts, us ) / sm }
@@ -534,11 +534,14 @@ def plot_calorimetry( plt ):
         for k, ( tk, sk ), mk in ( ( STE, ( ts, S ), 'o' ),
                                    ( BIS, ( tb, Sb ), 'x' ) ):
             tt, ss = tk[tk >= 20], sk[tk >= 20]
-            axs[2].plot( tt, 100 * ( s_of( c, tt ) - ss + gamma * tt )
-                         / ( 3 * compare.R ), mk, ms = 3, mfc = 'none',
-                         color = st['color'], label = f'{lbl}, {k}' )
+            axs[2].plot( tt, 100 * compare.softening( *c, tt, ss, gamma ),
+                         mk, ms = 3, mfc = 'none', color = st['color'],
+                         label = f'{lbl}, {k}' )
     sel = ts >= 20
-    du = 100 * us[sel] / ( 3 * compare.R )
+    du = 50 * ( compare.softening( *curves[0][1], ts[sel],
+                                   S[sel] - us[sel], gamma )
+                - compare.softening( *curves[0][1], ts[sel],
+                                     S[sel] + us[sel], gamma ) )
     axs[2].fill_between( ts[sel], -du, du, color = '0.85',
                          label = f'uncertainty of {STE} (95%)' )
     axs[0].set_ylim( 0, None )
@@ -658,8 +661,8 @@ def validation():
     t, cp, _ = measured_cp()[STE]
     cpcv = lambda x: nl_a * np.interp( x, t, cp ) * x # noqa: E731
     T, _, S = compare.janaf( janaf_table, tmax = 800 )
-    j600 = ( s_of( thermo_curves()[0][1], [ 600 ] )[0]
-             - S[T == 600][0] + gamma * 600 ) / ( 3 * compare.R )
+    j600 = compare.softening( *thermo_curves()[0][1], [ 600 ],
+                              S[T == 600], gamma )[0]
     cp_comment = (
         f'Adiabatic calorimetry of {STE} (99.999% Cu, from 16 K, with'
         ' uncertainties of 95% evaluated by NIST TRC,'
@@ -691,7 +694,7 @@ def validation():
         f' The 10 points of {STE} below 16 K are left out: they are 1 to 28%'
         ' above the reference equation, which the other sets follow within'
         ' 2%.' )
-    dl = lambda d: ', '.join( spct( d['dlnE'][sa[x]] ) # noqa: E731
+    dl = lambda d: ', '.join( spct( d['dE'][sa[x]] ) # noqa: E731
                               for x in ( 100, 200, 298.15 ) )
     s_comment = (
         f'Entropy of {BIS} (smoothed from their calorimetry, 5 to 320 K) and'
@@ -717,7 +720,7 @@ def validation():
         ' of the measured one from 30 to 100 K, its Debye temperature at 0'
         ' K 345 K (344.5 K from the copper reference equation, 340 K for'
         f' {fn}), but the measured entropy implies phonon energies'
-        f' {pct( n49["dlnE"][sa[298.15]] )} lower at 298 K, and its mean'
+        f' {pct( n49["dE"][sa[298.15]] )} lower at 298 K, and its mean'
         ' squared displacement at 293 K is 7.5% below the measured one.' )
     disp_comment = (
         'Measured by Nicklow et al. 1967 at 49 K (298 K from the changes'
@@ -1021,7 +1024,7 @@ def summary():
             for k, x in d['low'].items() ) )
         print( '  entropy S/S-1 and phonon energies from it: ' + ', '.join(
             f'{t:g}K {spct( s )} ({pct( e )}) {spct( x )}' for t, s, e, x
-            in zip( s_at, d['s'], unc['s'], d['dlnE'], strict = True ) ) )
+            in zip( s_at, d['s'], unc['s'], d['dE'], strict = True ) ) )
 
 def main():
     plt = plots.plt()

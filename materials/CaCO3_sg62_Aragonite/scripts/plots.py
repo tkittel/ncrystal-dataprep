@@ -364,11 +364,11 @@ def rel( x, y ):
     return f'{v:+d}%' if v else '0%'
 
 def thermo_numbers():
-    # Temperatures, and Cv/Cp-1, S/S(measured)-1 and the change of the
-    # phonon energies implied by the entropy (dlnE, positive where the
-    # measured entropy is lower) of the data file and of the phonondb
-    # variant, against Staveley and Linford 1969 (30 to 290 K) and Robie and
-    # Hemingway 1995 (298.15 to 1000 K), per mol of atoms.
+    # Temperatures, and Cv/Cp-1, S/S(measured)-1 and the relative change of
+    # the phonon energies implied by the entropy (softening_file, positive
+    # where the measured entropy is lower) of the data file and of the
+    # phonondb variant, against Staveley and Linford 1969 (30 to 290 K) and
+    # Robie and Hemingway 1995 (298.15 to 1000 K), per mol of atoms.
     T = np.array( produce.sl_T + produce.rh_T, dtype = float )
     cp = np.array( [ produce.cal * c for c in produce.sl_cp ]
                    + produce.rh_cp ) / 5
@@ -378,7 +378,7 @@ def thermo_numbers():
     for f in ( files()[2][1], files()[3][1] ):
         s = compare.entropy_file( f, T )
         out.append( ( compare.cv_file( f, T ) / cp - 1, s / S - 1,
-                      ( s - S ) / ( 3 * compare.R ) ) )
+                      compare.softening_file( f, T, S ) ) )
     return list( T ), out
 
 def uij_comment():

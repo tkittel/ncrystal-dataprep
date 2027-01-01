@@ -12,7 +12,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Cu2O_sg224_Cuprite_unscaled.ncmat"
 label = "Materials Project, not scaled"
-reason = "VDOS curves of the force constants of the Materials Project (mp-361) from which those of Cu2O_sg224_Cuprite.ncmat were made, without the scaling of the energies below 40 meV. Its mean squared displacements at 293 K, 0.0298 (Cu) and 0.0284 Aa^2 (O), are +57% and +51% from the Ueq measured by Kirfel and Eichhorn 1990 (Cu2O_sg224_Cuprite.ncmat: +19% and +16%), and the entropy of NIST-JANAF implies phonon energies 8.5% above its own at 298.15 K. The elastic constant C44 of the force constants, 2.7 GPa, is far below the 12.1 GPa measured by Hallberg and Hanson 1970 at 20 C: the transverse acoustic modes are too soft. Against the phonon energies measured by Beg and Shapiro 1976 at room temperature, its acoustic branches are 14.7% low on average (rms 1.36 meV, Cu2O_sg224_Cuprite.ncmat 0.73 meV) and the optic branches from Gamma25 and Gamma12' 17.5% low (Cu2O_sg224_Cuprite.ncmat: 5.7% low)."
+reason = "VDOS curves of the force constants of the Materials Project (mp-361) from which those of Cu2O_sg224_Cuprite.ncmat were made, without the scaling of the energies below 40 meV. Its mean squared displacements at 293 K, 0.0298 (Cu) and 0.0284 Aa^2 (O), are +57% and +51% from the Ueq measured by Kirfel and Eichhorn 1990 (Cu2O_sg224_Cuprite.ncmat: +19% and +16%), and the entropy of NIST-JANAF implies phonon energies 11.1% above its own at 298.15 K. The elastic constant C44 of the force constants, 2.7 GPa, is far below the 12.1 GPa measured by Hallberg and Hanson 1970 at 20 C: the transverse acoustic modes are too soft. Against the phonon energies measured by Beg and Shapiro 1976 at room temperature, its acoustic branches are 14.7% low on average (rms 1.36 meV, Cu2O_sg224_Cuprite.ncmat 0.73 meV) and the optic branches from Gamma25 and Gamma12' 17.5% low (Cu2O_sg224_Cuprite.ncmat: 5.7% low)."
 extra = true
 
 [[plot]]
@@ -37,7 +37,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table Cu-019 (Cu2O). The phonon energies of Cu2O_sg224_Cuprite.ncmat below 40 meV are scaled so that its entropy matches NIST-JANAF at 298.15 K. The entropy then implies phonon energies +1.1%, -1.2% and -5.4% from those of Cu2O_sg224_Cuprite.ncmat at 100, 500 and 1000 K, and +8.4%, +8.5% and +7.4% from those of the unscaled Materials Project curves at 100, 298.15 and 500 K."
+comment = "NIST-JANAF table Cu-019 (Cu2O). The phonon energies of Cu2O_sg224_Cuprite.ncmat below 40 meV are scaled so that its entropy matches NIST-JANAF at 298.15 K. The entropy then implies phonon energies +2.2%, -1.3% and -5.3% from those of Cu2O_sg224_Cuprite.ncmat at 100, 500 and 1000 K, and +17.2%, +11.1% and +8.5% from those of the unscaled Materials Project curves at 100, 298.15 and 500 K."
 xmin = 5
 xmax = 1500
 

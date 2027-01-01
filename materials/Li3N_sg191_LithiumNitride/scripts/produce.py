@@ -30,6 +30,7 @@
 import json
 
 import NCrystal as NC
+import numpy as np
 from phonons import cell, element, sites, spacegroup
 
 from ncdataprep import compare, matutils, phonons
@@ -144,11 +145,13 @@ def dynamics( comp ):
     # msd at 293K, and the change of phonon energies implied by the entropy
     # at 298.15K, of a composer with VDOS curves.
     info = comp.load( 'temp=293K;comp=bragg' ).info
-    s = sum( di.fraction * compare.entropy( *compare.full_curve(
-        di.vdosOrigEgrid(), di.vdosOrigDensity() ), 298.15 )
-             for di in info.dyninfos )
+    curves = [ ( di.fraction, compare.full_curve( di.vdosOrigEgrid(),
+                                                  di.vdosOrigDensity() ) )
+               for di in info.dyninfos ]
+    E = np.unique( np.concatenate( [ c[0] for _, c in curves ] ) )
+    g = sum( w * np.interp( E, *c, right = 0.0 ) for w, c in curves )
     _, _, S = compare.janaf( 'Li-034', 298.15, 298.15 )
-    d = ( s - S[0] / 4 ) / ( 3 * compare.R )
+    d = compare.softening( E, g, [ 298.15 ], S / 4 )[0]
     return { ai.atomData.displayLabel() : f'{ai.msd:.4f}'
              for ai in info.atominfos } | { 'sd' : f'{d:.1%}' }
 

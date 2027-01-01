@@ -188,7 +188,7 @@ alpha: the Materials Project phonons give beta a Cv 71%, 31%, 8.1% and
 ZrF4) above at 298.15K. So the calorimetry does not test the alpha curves
 directly. It tests the method: the Materials Project phonons of beta are
 32%, 17%, 9.7% and 5.5% above the measured Cp at 20, 30, 50 and 100K, and
-their entropy implies phonon energies 3.0% too low at 298.15K. If the
+their entropy implies phonon energies 3.8% too low at 298.15K. If the
 calculation of alpha errs alike, its lowest modes are too soft too, as
 the Zr msd suggests. The released curves are 51% above the Cp of beta at
 20K, although alpha has fewer low energy modes than beta in the

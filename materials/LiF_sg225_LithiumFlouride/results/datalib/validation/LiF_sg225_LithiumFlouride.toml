@@ -12,13 +12,13 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "LiF_sg225_LithiumFlouride_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-1138, with Born charges) from which the curves of LiF_sg225_LithiumFlouride.ncmat were made, at its relaxed cell, with a lattice parameter 0.8% smaller than measured. Its frequencies at the symmetry points measured by Dolling et al. 1968 are off by up to 5.1% (TA at L (+5.1%)). The entropy of NIST-JANAF implies phonon energies which differ from its own by -0.2% and -2.2% at 100 and 298.15 K (LiF_sg225_LithiumFlouride.ncmat: +0.7% and -0.4%). Its mean squared displacements at 293 K are -5% (Li) and -12% (F) from those of LiF_sg225_LithiumFlouride.ncmat."
+reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-1138, with Born charges) from which the curves of LiF_sg225_LithiumFlouride.ncmat were made, at its relaxed cell, with a lattice parameter 0.8% smaller than measured. Its frequencies at the symmetry points measured by Dolling et al. 1968 are off by up to 5.1% (TA at L (+5.1%)). The entropy of NIST-JANAF implies phonon energies which differ from its own by -1.0% and -2.7% at 100 and 298.15 K (LiF_sg225_LithiumFlouride.ncmat: +2.8% and -0.5%). Its mean squared displacements at 293 K are -5% (Li) and -12% (F) from those of LiF_sg225_LithiumFlouride.ncmat."
 extra = true
 
 [[datafile]]
 file = "LiF_sg225_LithiumFlouride_dolling.ncmat"
 label = "shell model II, Dolling et al. 1968"
-reason = "VDOS of the shell model II of Dolling et al. 1968 (Table III of the publication), fitted to their phonon dispersion of 7LiF measured by inelastic neutron scattering at 298 K, with the masses of natural Li and F. It gives the measured frequencies at the symmetry points within 1.7%, except TA at X (-4.0%), and the top of the LO branch, 19.59 THz, which the curves of LiF_sg225_LithiumFlouride.ncmat lack (they end at 76.5 meV, 18.50 THz). The entropy of NIST-JANAF implies phonon energies which differ from its own by +0.3% and -0.7% at 100 and 298.15 K (LiF_sg225_LithiumFlouride.ncmat: +0.7% and -0.4%). Its mean squared displacements at 293 K are -1% (Li) and -8% (F) from those of LiF_sg225_LithiumFlouride.ncmat."
+reason = "VDOS of the shell model II of Dolling et al. 1968 (Table III of the publication), fitted to their phonon dispersion of 7LiF measured by inelastic neutron scattering at 298 K, with the masses of natural Li and F. It gives the measured frequencies at the symmetry points within 1.7%, except TA at X (-4.0%), and the top of the LO branch, 19.59 THz, which the curves of LiF_sg225_LithiumFlouride.ncmat lack (they end at 76.5 meV, 18.50 THz). The entropy of NIST-JANAF implies phonon energies which differ from its own by +1.2% and -0.9% at 100 and 298.15 K (LiF_sg225_LithiumFlouride.ncmat: +2.8% and -0.5%). Its mean squared displacements at 293 K are -1% (Li) and -8% (F) from those of LiF_sg225_LithiumFlouride.ncmat."
 extra = true
 
 [[plot]]
@@ -38,7 +38,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table F-021 (melting point 1121.3 K). The entropy implies phonon energies which differ from those of LiF_sg225_LithiumFlouride.ncmat by +0.7%, -0.4% and -11.7% at 100, 298.15 and 1000 K, from those of phonondb by -0.2%, -2.2% and -13.7% and from those of the shell model of Dolling et al. by +0.3%, -0.7% and -12.1%, positive where the measured entropy is lower."
+comment = "NIST-JANAF table F-021 (melting point 1121.3 K). The entropy implies phonon energies which differ from those of LiF_sg225_LithiumFlouride.ncmat by +2.8%, -0.5% and -11.2% at 100, 298.15 and 1000 K, from those of phonondb by -1.0%, -2.7% and -13.1% and from those of the shell model of Dolling et al. by +1.2%, -0.9% and -11.6%, positive where the measured entropy is lower."
 xmin = 5
 xmax = 1100
 

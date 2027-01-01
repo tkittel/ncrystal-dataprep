@@ -73,8 +73,8 @@ Confirmed:
 | S(500K) - S(JANAF) [J/(K mol)] | +5.62 | +5.57 | -0.89 | (127.00) |
 
 All calculations (old file, phonondb at NIMS, Materials Project) have
-nearly the same entropy, 7 to 9% too low phonon energies (in the mean of
-ln E) from 100 to 500K, and msd far above the measured ones. Their high
+nearly the same entropy, 8 to 20% too low phonon energies from 100 to
+500K, and msd far above the measured ones. Their high
 energy (O) modes agree with each other.
 
 Phase range: NIST-JANAF has the melting point of Cu2O at 1516.7K, the
@@ -207,7 +207,7 @@ low at room temperature. Scaling only the energies below 20 meV (factor
 1.152,
 tapering linearly to 1 at 40 meV, in the sparsely populated region
 between the Cu and O bands) fits the entropy at 298.15K, and then also matches the
-entropy at 100 and 500K (within 1.2% in phonon energy) and the measured
+entropy at 100 and 500K (within 2.2% in phonon energy) and the measured
 msd within 19%. The result hardly depends on the taper: 15 to 30 meV and
 25 to 50 meV give the same msd within 2% (`taper_check` in
 `scripts/plots.py`).

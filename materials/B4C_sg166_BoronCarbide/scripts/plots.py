@@ -452,14 +452,14 @@ def q( text ):
 
 def thermo_numbers():
     # At the temperatures of NIST-JANAF (per mol of atoms): Cv/Cp-1 and the
-    # change of the phonon energies implied by the entropy (dlnE, positive
-    # where the measured entropy is lower) of the data file, and the largest
-    # difference in Cv/Cp of the three calculations (phonondb and the two
-    # of the Materials Project).
+    # relative change of the phonon energies implied by the entropy
+    # (softening_file, positive where the measured entropy is lower) of the
+    # data file, and the largest difference in Cv/Cp of the three
+    # calculations (phonondb and the two of the Materials Project).
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1500 )
     f = matutils.subdir( 'results' ) / fn
     c = compare.cv_file( f, T ) / ( cp / 5 ) - 1
-    s = ( compare.entropy_file( f, T ) - S / 5 ) / ( 3 * compare.R )
+    s = compare.softening_file( f, T, S / 5 )
     cm = []
     for key, _ in models:
         E, g = read_curves( key )

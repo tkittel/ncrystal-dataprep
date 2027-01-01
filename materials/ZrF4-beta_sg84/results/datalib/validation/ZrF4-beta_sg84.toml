@@ -33,7 +33,7 @@ note = "monoclinic beta-ZrF4"
 kind = "entropy"
 title = "entropy (of beta-ZrF4)"
 cfg = [""]
-comment = "Entropy of Westrum 1965 (Table II of the publication, up to 300 K) and of NIST-JANAF table F-144 (an evaluation, which follows Westrum 1965 below 300 K and drop calorimetry above), both of monoclinic beta-ZrF4. The Materials Project phonons give beta an entropy 3.1 J/(K mol ZrF4) above alpha at 298.15 K, and the same calculation for beta exceeds the measured entropy by 3.8 J/(K mol ZrF4) there. The entropy of beta implies phonon energies 0.6% above those of ZrF4-beta_sg84.ncmat at 298.15 K."
+comment = "Entropy of Westrum 1965 (Table II of the publication, up to 300 K) and of NIST-JANAF table F-144 (an evaluation, which follows Westrum 1965 below 300 K and drop calorimetry above), both of monoclinic beta-ZrF4. The Materials Project phonons give beta an entropy 3.1 J/(K mol ZrF4) above alpha at 298.15 K, and the same calculation for beta exceeds the measured entropy by 3.8 J/(K mol ZrF4) there. The entropy of beta implies phonon energies 0.7% above those of ZrF4-beta_sg84.ncmat at 298.15 K."
 xmin = 5
 xmax = 700
 

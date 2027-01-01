@@ -255,8 +255,7 @@ def spectrum_numbers():
         print( '  Cv/(Cp - gamma T) - 1:', ', '.join(
             f'{T[i]:g}K {compare.cv( *c, T[i] ) / cvm[i] - 1:+.1%}'
             for i in sel ) )
-        de = [ ( compare.entropy( *c, T[i] ) - sm[i] ) / ( 3 * compare.R )
-               for i in sel ]
+        de = compare.softening( *c, T[sel], sm[sel] )
         print( '  phonon energies from the entropy (positive: measured'
                ' higher):', ', '.join(
                    f'{T[i]:g}K {x:+.1%}' for i, x in zip( sel, de,

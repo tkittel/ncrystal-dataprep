@@ -410,7 +410,8 @@ def print_uij( pu, T ):
         print( f'{k}: Cv/Cp-1 (Osborne and Flotow) ' + ', '.join(
             f'{t:g}K {100 * x:+.1f}%' for t, x in zip( on['T'], on[k]['c'],
                                                        strict = True ) ) )
-        print( f'{k}: dlnE (entropy of Osborne and Flotow) ' + ', '.join(
+        print( f'{k}: phonon energies from the entropy of Osborne and Flotow '
+               + ', '.join(
             f'{t:g}K {100 * x:+.1f}%' for t, x in zip( on['Ts'], on[k]['s'],
                                                        strict = True ) ) )
 
@@ -548,13 +549,14 @@ def ueq( data ):
     return out
 
 def thermo_numbers():
-    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
-    # (dlnE, positive where the measured entropy is lower), per data file,
-    # at the temperatures of NIST-JANAF from 100 to 1000K (per mol of atoms).
+    # Cv/Cp-1 and the relative change of the phonon energies implied by the
+    # entropy (softening_file, positive where the measured entropy is lower),
+    # per data file, at the temperatures of NIST-JANAF from 100 to 1000K (per
+    # mol of atoms).
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1000 )
     return list( T ), [ ( compare.cv_file( f, T ) / ( cp / 4 ) - 1,
-                          ( compare.entropy_file( f, T ) - S / 4 )
-                          / ( 3 * compare.R ) ) for _, f in files()[1:] ]
+                          compare.softening_file( f, T, S / 4 ) )
+                        for _, f in files()[1:] ]
 
 # Directions of the dispersion plot: name, reduced wave vector at xi=1 (in
 # reciprocal lattice units) and the largest xi (the zone boundary).
@@ -623,11 +625,11 @@ def debye_t3( T, c ):
 
 def osborne_numbers():
     # Against Osborne and Flotow 1978, for the file and phonondb: Cv/Cp-1 at
-    # the measured temperatures (from 10 K), the change of the phonon
-    # energies implied by their smoothed entropy (dlnE, at the temperatures
-    # of their Table 2, meaningful well above the lowest phonon energies
-    # only) and the relative difference of the entropies (sr), and the
-    # apparent Debye temperatures (T^3 law) of the
+    # the measured temperatures (from 10 K), the relative change of the
+    # phonon energies implied by their smoothed entropy (softening_file, at
+    # the temperatures of their Table 2, meaningful well above the lowest
+    # phonon energies only) and the relative difference of the entropies
+    # (sr), and the apparent Debye temperatures (T^3 law) of the
     # curves and of the measurements from 11.82 to 13.75 K (where the
     # authors' T^3 law fits).
     T, cp, _ = osborne_cp()
@@ -640,7 +642,7 @@ def osborne_numbers():
         cv = compare.cv_file( f, T )
         sf = compare.entropy_file( f, Ts )
         out[k] = { 'c' : cv / ( cp / 4 ) - 1,
-                   's' : ( sf - S / 4 ) / ( 3 * compare.R ),
+                   's' : compare.softening_file( f, Ts, S / 4 ),
                    'sr' : sf / ( S / 4 ) - 1,
                    'theta' : debye_t3( T[low], cv[low] ).mean() }
     return out
@@ -667,7 +669,7 @@ def validation( ph_bands, v_pdb ):
         return ', '.join( f'{100 * on[k]["c"][near[t]]:+.0f}% at'
                           f' {To[near[t]]:g} K' for t in ts )
     def os_( k, ts, key = 's' ):
-        # dlnE (or sr) from the smoothed entropy at temperatures ts.
+        # Energy change (or sr) from the smoothed entropy at temperatures ts.
         Ts = list( on['Ts'] )
         return signed( on[k][key][Ts.index( t )] for t in ts )
     t293 = max( szq )

@@ -369,13 +369,14 @@ def signed( xs ):
     return ', '.join( t[:-1] ) + ' and ' + t[-1]
 
 def thermo_numbers():
-    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
-    # (dlnE, positive where the measured entropy is lower), per data file,
-    # at the temperatures of NIST-JANAF from 100 to 900K (per mol of atoms).
+    # Cv/Cp-1 and the relative change of the phonon energies implied by the
+    # entropy (softening_file, positive where the measured entropy is lower),
+    # per data file, at the temperatures of NIST-JANAF from 100 to 900K (per
+    # mol of atoms).
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 900 )
     return list( T ), [ ( compare.cv_file( f, T ) / ( cp / 2 ) - 1,
-                          ( compare.entropy_file( f, T ) - S / 2 )
-                          / ( 3 * compare.R ) ) for _, f in files()[1:] ]
+                          compare.softening_file( f, T, S / 2 ) )
+                        for _, f in files()[1:] ]
 
 # ---------------------------------------------------------------- dispersion
 

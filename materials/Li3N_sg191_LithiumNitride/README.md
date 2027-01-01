@@ -193,8 +193,8 @@ From 11.82 to 13.75K, where the authors fit their T^3 law, the measured
 Cp gives an apparent Debye temperature of 654K, the file 530K and
 phonondb 514K. The entropy of the file is 81% and 38% above their
 smoothed entropy (Table 2) at 20 and 50K (phonondb 93% and 26%). At 100
-and 298.15K theirs implies phonon energies 1.5% and 1.0% above those of
-the file (phonondb 0.6% and -1.0%), as NIST-JANAF does. So the low energy part of the VDOS has
+and 298.15K theirs implies phonon energies 7.1% and 1.5% above those of
+the file (phonondb 3.0% and -1.4%), as NIST-JANAF does. So the low energy part of the VDOS has
 too much weight in both calculations, as the soft B2g branch suggests
 (below).
 

@@ -542,13 +542,14 @@ def listed( xs ):
     return ', '.join( t[:-1] ) + ' and ' + t[-1]
 
 def thermo_numbers():
-    # Cv/Cp-1 and the change of the phonon energies implied by the entropy,
-    # of each candidate, at the temperatures of NIST-JANAF from 100 to
-    # 1000K (per mol of atoms): T, {short label: (dc, ds)}.
+    # Cv/Cp-1 and the relative change of the phonon energies implied by the
+    # entropy (softening_file), of each candidate, at the temperatures of
+    # NIST-JANAF from 100 to 1000K (per mol of atoms): T, {short label: (dc,
+    # ds)}.
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 1000 )
     return list( T ), { short( lbl ) : (
         compare.cv_file( f, T ) / ( cp / 2 ) - 1,
-        ( compare.entropy_file( f, T ) - S / 2 ) / ( 3 * compare.R ) )
+        compare.softening_file( f, T, S / 2 ) )
                         for lbl, f in vdos_files() }
 
 def ref( authors, title, publication, year, doi = None, url = None ):

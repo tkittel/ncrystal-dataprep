@@ -155,9 +155,10 @@ The 10K row is doubtful (see Sources).
 Neither curve agrees everywhere. From 160 to 300K the kept curve is 1.6
 to 2.4% below the measured Cp (slightly too stiff) and the Materials
 Project 1.1 to 2.6% above from 120K (too soft, which a harmonic Cv can not
-be). The entropy at 300K says the same with small numbers: mean phonon
-energies 0.15% too high (kept) and 0.19% too low (Materials Project)
-against NBS Monograph 21, 0.23% and 0.11% against DeSorbo.
+be). The entropy at 300K says the same with small numbers: phonon
+energies 0.59% too high (kept) and 0.74% too low (Materials Project)
+against NBS Monograph 21, 0.92% too high and 0.42% too low against
+DeSorbo.
 
 Below 70K the kept curve is 10 to 15% above the measured Cp at 15 to 60K,
 which a harmonic Cv can not be. Cv there comes from the modes below about
