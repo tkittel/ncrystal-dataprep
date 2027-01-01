@@ -77,12 +77,14 @@ def entropy( E, g, T ):
     return 3 * R * np.trapezoid( np.concatenate( ( [ 0.0 ], s ) ) * g, E )
 
 def softening( E, g, T, S, gamma = 0.0 ):
-    # Mean change of ln(E) of the phonons of a VDOS at temperatures T, from
-    # measured entropies S (J/(K mol atoms), electronic part gamma*T removed)
-    # against its harmonic entropy: S changes by -3R dln(E).
+    # Relative change of the phonon energies of a VDOS at temperatures T from
+    # measured entropies S (J/(K mol atoms), electronic part gamma*T removed):
+    # the factor 1 + f by which all its energies must be scaled for its
+    # harmonic entropy to equal S (scaling E by 1 + f is T divided by 1 + f).
     T = np.asarray( T, dtype = float )
     sm = np.asarray( S ) - gamma * T
-    return np.array( [ ( entropy( E, g, t ) - s ) / ( 3 * R )
+    return np.array( [ brentq( lambda f, t = t, s = s:
+                               entropy( E, g, t / ( 1 + f ) ) - s, -0.7, 2.0 )
                        for t, s in zip( T, sm, strict = True ) ] )
 
 def debye_from_entropy( T, S, gamma = 0.0 ):
