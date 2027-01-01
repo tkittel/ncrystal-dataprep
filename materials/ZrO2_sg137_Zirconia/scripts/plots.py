@@ -150,7 +150,9 @@ def boysen():
 def zr_uij_effect():
     # Largest change of the coherent elastic cross section at 293.15 K below
     # 6 Aa when the proposed file gets a uij of Zr of the mean shape of
-    # Boysen et al. 1991 (U33/U11), and that ratio.
+    # Boysen et al. 1991 (U33/U11), that ratio, and the changes of F^2 of
+    # single reflections: {dmin: largest |change|} and [(hkl, d, change)]
+    # of those with d > 0.55 Aa changed by more than 20%.
     k = float( np.mean( [ r[1][2] / r[1][0] for r in boysen()['Zr'] ] ) )
     text = out( fn ).read_text().replace(
         '\n  Zr 0 0 0\n', f'\n  Zr 0 0 0 uij 1 1 {k:.3f} 0 0 0\n' )
@@ -160,7 +162,16 @@ def zr_uij_effect():
     x0, x1 = ( NC.load( f'{f};temp=293.15K;comp=coh_elas' ).scatter.xsect(
         wl = wl ) for f in ( out( fn ), 'zr_uij.ncmat' ) )
     sel = x0 > 0
-    return float( np.abs( x1[sel] / x0[sel] - 1 ).max() ), k
+    f2 = [ { tuple( h.hkl_label ) : ( h.d, h.f2 ) for h in NC.createInfo(
+        f'{f};temp=293.15K' ).hklObjects() }
+           for f in ( out( fn ), 'zr_uij.ncmat' ) ]
+    ch = [ ( h, d, f2[1][h][1] / f - 1 ) for h, ( d, f ) in f2[0].items()
+           if h in f2[1] and f > 0 ]
+    dmax = { dmin : max( abs( c ) for _, d, c in ch if d > dmin )
+             for dmin in ( 1.0, 0.75 ) }
+    big = sorted( ( x for x in ch if x[1] > 0.55 and abs( x[2] ) > 0.2 ),
+                  key = lambda x : -x[1] )
+    return float( np.abs( x1[sel] / x0[sel] - 1 ).max() ), k, dmax, big
 
 def frey_ratios():
     # U33/U11 of Zr and U11 : U22 : U33 of O of the tetragonal phase in
@@ -640,7 +651,9 @@ def summary():
             E, g = compare.full_vdos( f, el )
             print( f'  {el}: mean energy {1e3 * np.trapezoid( E * g, E ):.2f}'
                    f' meV, top {1e3 * E[-1]:.2f} meV, share of the msd'
-                   f' below 11.5 meV {100 * low_share( f, el ):.1f}%' )
+                   f' below 11.5 meV {100 * low_share( f, el ):.1f}%, below'
+                   ' 20.3 meV (the lowest Eu mode measured)'
+                   f' {100 * low_share( f, el, 0.0203 ):.1f}%' )
         T = ( 20, 50, 100, 200, 298.15 )
         print( '  Cv [J/(K mol ZrO2)] at ' + ', '.join(
             f'{t:g}K {3 * c:.3f}' for t, c in zip(
@@ -683,8 +696,20 @@ def summary():
     for el, rows in frey_ratios().items():
         print( f'Frey et al. 1990, {el} ratios: ' + ', '.join(
             f'{t:g} K {":".join( f"{x:.2f}" for x in r )}' for t, r in rows ) )
+    ze = zr_uij_effect()
     print( 'largest change of the coherent elastic cross section with a uij'
-           ' of Zr (U33/U11 = {1:.3f}): {0:.4f}'.format( *zr_uij_effect() ) )
+           f' of Zr (U33/U11 = {ze[1]:.3f}): {ze[0]:.4f}, of F^2 of single'
+           ' reflections: ' + ', '.join(
+               f'd > {d:g} Aa {100 * c:.1f}%' for d, c in ze[2].items() )
+           + ', above 20% (d > 0.55 Aa): ' + ', '.join(
+               f'{h} d = {d:.3f} Aa {100 * c:+.0f}%' for h, d, c in ze[3] ) )
+    for k in calcs:
+        pm = ph_results()[k]['principal_msd']
+        print( f'phonopy {k}, O U11 : U22 : U33 (anisotropy): ' + ', '.join(
+            f'{t} K {o[0] / o[1]:.2f} : 1 : {o[2] / o[1]:.2f}'
+            f' ({matutils.anisotropy( o ):.2f})' for t, o in (
+                ( t, [ pm[t]['axes']['O'][f'O[{a}]']
+                       for a in ( '100', '010', '001' ) ] ) for t in pm ) ) )
     for k in calcs:
         pm = ph_results()[k]['principal_msd']['1473']['axes']
         print( f'phonopy {k} at 1473 K: ' + ', '.join(
@@ -950,7 +975,10 @@ def validation():
              for r in bo ]
     bo_a = [ matutils.anisotropy( r[1] ) for r in bo ]
     bz = [ r[1][2] / r[1][0] for r in boysen()['Zr'] ]
-    zr_eff = zr_uij_effect()[0]
+    zr_eff, _, zr_f2, _ = zr_uij_effect()
+    pm = pr['phonondb']['principal_msd']
+    r12 = { t : pm[t]['axes']['O']['O[100]'] / pm[t]['axes']['O']['O[010]']
+            for t in ( '20', '1473' ) }
     def ue( el, k ):
         return f'{iu[el][k]:.4f}({round( 1e4 * ie[el][k] ):.0f})'
     uij_comment = (
@@ -961,13 +989,15 @@ def validation():
         f' the plane of the two longer Zr-O bonds ({bonds[-1]:.2f} Aa),'
         ' smallest along b, in the plane of the two shorter ones'
         f' ({bonds[0]:.2f} Aa). NCrystal scales it to the msd of the phonon'
-        ' spectrum. The force constants of the Materials Project give'
+        ' spectrum, with this shape at all temperatures (the calculated'
+        f' U11/U22 is {r12["20"]:.2f} at 20 K and {r12["1473"]:.2f} at'
+        ' 1473 K). The force constants of the Materials Project give'
         f' principal displacements within {pct( mp_dev )}'
         ' of these. Zr has no uij: its largest and smallest msd differ by'
         f' {zr_an["phonondb"]:.1f}% (phonondb) and {zr_an["mp"]:.1f}%'
-        ' (Materials Project). The only measured anisotropic displacements'
-        ' found, from neutron powder diffraction of crystallites of about'
-        ' 16 nm at room temperature (Igawa et al. 1993), are largest along c'
+        ' (Materials Project). The only anisotropic displacements measured'
+        ' at room temperature, by neutron powder diffraction of crystallites'
+        ' of about 16 nm (Igawa et al. 1993), are largest along c'
         f' for O (U11, U22, U33 = {ue( "O", "U11" )}, {ue( "O", "U22" )},'
         f' {ue( "O", "U33" )} Aa^2) and for Zr (U11 = {ue( "Zr", "U11" )},'
         f' U33 = {ue( "Zr", "U33" )} Aa^2), and give O a U13 of'
@@ -981,7 +1011,9 @@ def validation():
         f' {u[0] / u[1]:.2f} : 1 : {u[2] / u[1]:.2f} at 293 K), and Zr'
         f' elongated along c, U33/U11 = {min( bz ):.2f} to'
         f' {max( bz ):.2f}. A uij of Zr with that shape changes the coherent'
-        f' elastic cross section at 293 K by at most {pct( zr_eff )}.' )
+        f' elastic cross section at 293 K by at most {pct( zr_eff )}, and'
+        ' F^2 of single reflections with d > 1 Aa by up to'
+        f' {pct( zr_f2[1.0] )}.' )
     def reason_vdos( name, k ):
         c = phonondb_cell() if name == 'phonondb' else mp_cell()
         what = ( 'the PBEsol phonon calculation of phonondb (mp-2574) in its'

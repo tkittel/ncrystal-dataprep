@@ -44,9 +44,13 @@ NCMAT v8
 # Phonopy for 293K, from the PBEsol phonon calculation of mp-2574 in the
 # later version of phonondb [2] (the force constants of the Materials
 # Project give the same shape within 2%). Only the shape is used, the
-# magnitude of the displacements follows from the VDOS curves. The site of Zr
-# is nearly isotropic (its largest and smallest msd differ by 0.1%), so
-# its uij are omitted.
+# magnitude of the displacements follows from the VDOS curves, at all
+# temperatures with the shape at 293K (calculated U11/U22 = 1.73 at 20K,
+# 1.99 at 293K, 2.18 at 1473K). The site of Zr is calculated nearly
+# isotropic (its largest and smallest msd differ by 0.1%), so its uij
+# are omitted. Neutron diffraction of the stable phase at 1190-1900K finds
+# Zr elongated along c by about 25% (U33/U11 = 1.20-1.28, Boysen, Frey and
+# Vogt, Acta Cryst. B47 (1991) 881, https://doi.org/10.1107/S010876819100856X).
 #
 @CELL
   lengths 3.5961 !! 5.177

@@ -90,9 +90,13 @@ The shape of the anisotropic displacements (uij) of O was calculated with
 Phonopy for 293K, from the PBEsol phonon calculation of mp-2574 in the
 later version of phonondb [2] (the force constants of the Materials
 Project give the same shape within 2%). Only the shape is used, the
-magnitude of the displacements follows from the VDOS curves. The site of Zr
-is nearly isotropic (its largest and smallest msd differ by {zr:.1f}%), so
-its uij are omitted.
+magnitude of the displacements follows from the VDOS curves, at all
+temperatures with the shape at 293K (calculated U11/U22 = {r20} at 20K,
+{r293} at 293K, {r1473} at 1473K). The site of Zr is calculated nearly
+isotropic (its largest and smallest msd differ by {zr:.1f}%), so its uij
+are omitted. Neutron diffraction of the stable phase at 1190-1900K finds
+Zr elongated along c by about 25% (U33/U11 = 1.20-1.28, Boysen, Frey and
+Vogt, Acta Cryst. B47 (1991) 881, https://doi.org/10.1107/S010876819100856X).
 """
 
 vdos_file = """
@@ -142,9 +146,16 @@ def zr_anisotropy():
     ax = phonon_results()['phonondb']['sites']['Zr']['axes']
     return 100 * matutils.anisotropy( [ a['U'] for a in ax ] )
 
+def o_shape( t ):
+    # U11/U22 of O from phonondb at temperature t (K, a key of phonons.json).
+    o = phonon_results()['phonondb']['principal_msd'][t]['axes']['O']
+    return f"{o['O[100]'] / o['O[010]']:.2f}"
+
 def text( vdos ):
     t = header.replace( '{url}', phonondb_url ).replace(
         '{zr:.1f}', f'{zr_anisotropy():.1f}' )
+    for k in ( '20', '293', '1473' ):
+        t = t.replace( '{r' + k + '}', o_shape( k ) )
     t = t.replace( 'VDOS\n', vdos.lstrip( '\n' ) )
     if vdos is not vdos_file:
         start = t.index( ' [3]:' )
