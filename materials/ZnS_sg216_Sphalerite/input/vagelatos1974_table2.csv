@@ -1,0 +1,116 @@
+# N. Vagelatos, D. Wehe and J. S. King, "Phonon dispersion and phonon
+# densities of states for ZnS and ZnTe", J. Chem. Phys. 60 (1974) 3613,
+# https://doi.org/10.1063/1.1681581, Table II (p. 3613): phonon frequencies
+# of ZnS measured by inelastic neutron scattering (triple axis, constant Q)
+# at room temperature, acoustic branches on a twin-free natural crystal,
+# optic ones on a twinned vapour grown crystal. Columns: direction of the
+# wave vector ([00z], [zzz] and [zz0], z for zeta), q/qmax as printed
+# (qmax: X=(0,0,1), L=(1/2,1/2,1/2) and (1,1,0) in units of 2pi/a, the last
+# equivalent to X, reached through K at q/qmax=0.75), branch as printed
+# (Sigma1A2 for the Greek Sigma with subscripts), frequency and its
+# statistical error (THz, empty where none is printed). The zone centre
+# rows are printed in each direction. All rows and digits as printed,
+# transcribed twice independently from the page image and compared (no
+# difference).
+direction,q_over_qmax,branch,nu_THz,err_THz
+[00z],0.0,TO,8.30,0.10
+[00z],0.0,LO,10.44,0.15
+[00z],0.2,TA,1.18,0.02
+[00z],0.2,LA,1.94,0.04
+[00z],0.2,TO,8.40,0.10
+[00z],0.2,LO,10.46,0.10
+[00z],0.3,TA,1.66,0.02
+[00z],0.3,LA,2.80,0.03
+[00z],0.4,TA,2.05,0.03
+[00z],0.4,LA,3.57,0.03
+[00z],0.4,TO,8.63,0.10
+[00z],0.4,LO,10.31,0.10
+[00z],0.5,TA,2.33,0.03
+[00z],0.5,LA,4.31,0.03
+[00z],0.6,TA,2.50,0.04
+[00z],0.6,LA,4.98,0.03
+[00z],0.6,TO,9.00,0.10
+[00z],0.6,LO,10.11,0.10
+[00z],0.7,TA,2.62,0.05
+[00z],0.7,LA,5.55,0.04
+[00z],0.8,TA,2.67,0.05
+[00z],0.8,LA,6.02,0.06
+[00z],0.8,TO,9.25,0.10
+[00z],0.8,LO,9.98,0.10
+[00z],0.9,TA,2.68,0.04
+[00z],0.9,LA,6.30,0.05
+[00z],1.0,TA,2.69,0.04
+[00z],1.0,LA,6.34,0.10
+[00z],1.0,TO,9.47,0.10
+[00z],1.0,LO,9.90,0.10
+[zzz],0.0,TO,8.30,0.10
+[zzz],0.0,LO,10.44,0.15
+[zzz],0.2,TA,0.80,0.02
+[zzz],0.2,LA,1.80,0.04
+[zzz],0.2,TO,8.36,0.10
+[zzz],0.2,LO,10.46,0.15
+[zzz],0.3,TA,1.16,0.02
+[zzz],0.3,LA,2.68,0.04
+[zzz],0.4,TA,1.45,0.02
+[zzz],0.4,LA,3.49,0.05
+[zzz],0.4,TO,8.50,0.10
+[zzz],0.4,LO,10.40,0.10
+[zzz],0.5,TA,1.68,0.03
+[zzz],0.5,LA,4.24,0.04
+[zzz],0.6,TA,1.85,0.04
+[zzz],0.6,LA,4.80,0.03
+[zzz],0.6,TO,8.58,0.10
+[zzz],0.6,LO,10.28,0.10
+[zzz],0.7,TA,1.97,0.04
+[zzz],0.7,LA,5.24,0.05
+[zzz],0.8,TA,2.08,0.05
+[zzz],0.8,LA,5.65,0.06
+[zzz],0.8,TO,8.63,0.10
+[zzz],0.8,LO,10.12,0.15
+[zzz],0.9,TA,2.10,0.04
+[zzz],0.9,LA,5.80,0.08
+[zzz],1.0,TA,2.10,0.04
+[zzz],1.0,LA,5.85,0.08
+[zzz],1.0,TO,8.67,0.10
+[zzz],1.0,LO,10.10,0.25
+[zz0],0.0,Sigma1O2,8.30,0.10
+[zz0],0.0,Sigma1O1,10.44,0.15
+[zz0],0.2,TA,1.16,
+[zz0],0.2,Sigma1A2,1.72,
+[zz0],0.2,Sigma1A1,2.85,0.04
+[zz0],0.2,Sigma1O2,8.49,0.10
+[zz0],0.2,Sigma1O1,10.41,0.15
+[zz0],0.3,TA,1.64,
+[zz0],0.3,Sigma1A2,2.34,
+[zz0],0.3,Sigma1A1,3.85,0.04
+[zz0],0.4,TA,2.05,
+[zz0],0.4,Sigma1A2,2.95,
+[zz0],0.4,Sigma1A1,4.61,0.04
+[zz0],0.4,Sigma1O2,9.03,0.10
+[zz0],0.4,Sigma1O1,10.30,0.15
+[zz0],0.5,TA,2.38,
+[zz0],0.5,Sigma1A2,3.30,0.04
+[zz0],0.5,Sigma1A1,5.15,0.06
+[zz0],0.6,TA,2.53,
+[zz0],0.6,Sigma1A2,3.56,0.06
+[zz0],0.6,Sigma1A1,5.50,0.06
+[zz0],0.6,Sigma1O2,9.22,0.10
+[zz0],0.6,Sigma1O1,10.06,0.20
+[zz0],0.65,Sigma1A1,5.55,0.06
+[zz0],0.7,TA,2.61,
+[zz0],0.7,Sigma1A2,3.60,0.06
+[zz0],0.7,Sigma1A1,5.67,0.08
+[zz0],0.75,Sigma1A1,5.83,0.07
+[zz0],0.8,TA,2.65,
+[zz0],0.8,Sigma1A2,3.35,0.05
+[zz0],0.8,Sigma1A1,5.92,0.07
+[zz0],0.8,Sigma1O2,9.05,0.15
+[zz0],0.8,Sigma1O1,9.90,0.10
+[zz0],0.9,TA,2.69,
+[zz0],0.9,Sigma1A2,2.90,0.04
+[zz0],0.9,Sigma1A1,6.24,0.08
+[zz0],1.0,TA,2.69,0.04
+[zz0],1.0,Sigma1A2,2.69,0.04
+[zz0],1.0,Sigma1A1,6.34,0.10
+[zz0],1.0,Sigma1O2,9.47,0.10
+[zz0],1.0,Sigma1O1,9.90,0.10

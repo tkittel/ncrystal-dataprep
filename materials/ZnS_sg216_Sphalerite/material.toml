@@ -1,5 +1,5 @@
 stdlib = [ "ZnS_sg216_Sphalerite.ncmat" ]
-slow = [ "fetch.py", "phonons.py" ]
+slow = [ "fetch.py", "phonons.py", "dft.py" ]
 quick = [ "produce.py", "plots.py" ]
 patchid = 21
 changelog = """ZnS_sg216_Sphalerite.ncmat: lattice parameter of pure synthetic \

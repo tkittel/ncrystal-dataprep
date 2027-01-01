@@ -23,17 +23,25 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared, VDOS
-# curves (of the file of NCrystal 4.4.6, phonondb and Materials Project), heat
-# capacity and entropy against Gurevich et al. (2016, 13 to 313 K) and Robie
-# and Hemingway (1995, 298.15 to 1300 K), and total cross sections of the file
-# of NCrystal 4.4.6, the same with the quick fix and the proposed file. Also
-# the files for ncrystal-datalib: validation plots and the data of Gurevich
-# et al. and of Robie and Hemingway.
+# curves (of the file of NCrystal 4.4.6, phonondb, the own DFPT and Materials
+# Project), heat capacity and entropy against Gurevich et al. (2016, 13 to
+# 313 K) and Robie and Hemingway (1995, 298.15 to 1300 K), the phonon
+# dispersion against Vagelatos et al. (1974), the displacements against Moss
+# et al. (1980, 285 to 1173 K) and Reid (1983, calculated), and total cross
+# sections of the file of NCrystal 4.4.6, the same with the quick fix, the
+# proposed file and the DFPT candidate. Also the files for ncrystal-datalib:
+# validation plots, the measured and calculated data, and the DFPT
+# candidate.
 
+import csv
+import functools
 import json
 
+import branches
 import NCrystal as NC
 import numpy as np
+from produce import fn_dfpt
+from scipy.interpolate import PchipInterpolator
 
 from ncdataprep import compare, matutils, plots
 
@@ -42,7 +50,11 @@ elements = ( 'Zn', 'S' )
 OLD = compare.old( 'Ramic (phonondb 2018, OCLIMAX), a=5.4145' )
 FIX = compare.candidate( 'VDOS of NCrystal 4.4.6, a=5.4093 (Skinner 1961)' )
 NEW = compare.proposed( 'phonondb mp-10695 (PBEsol), a=5.4093' )
+DFPT = compare.candidate( 'own DFPT (PBE) at a=5.4093' )
 GUR = 'Gurevich et al. 2016'
+VAG = 'Vagelatos, Wehe and King 1974'
+MOSS = 'Moss, McMullan and Koetzle 1980'
+REID = 'Reid 1983'
 # R. A. Robie and B. S. Hemingway, U.S. Geological Survey Bulletin 2131
 # (1995), p. 170, sphalerite: T (K), Cp and S (J/(K mol ZnS)).
 rh_T = ( 298.15, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300 )
@@ -71,12 +83,17 @@ bulk_cardona = 76.9e9
 def files():
     return ( ( OLD, matutils.subdir( 'input' ) / fn ),
              ( FIX, matutils.subdir( 'results' ) / fn ),
-             ( NEW, matutils.subdir( 'output' ) / fn ) )
+             ( NEW, matutils.subdir( 'output' ) / fn ),
+             ( DFPT, matutils.subdir( 'output' ) / fn_dfpt ) )
 
 def thermo_files():
     # The data files with different VDOS curves (the quick fix keeps those
     # of NCrystal 4.4.6).
-    return files()[0], files()[2]
+    return files()[0], files()[2], files()[3]
+
+# Source of the branches (scripts/branches.py) of the data files with
+# force constants.
+BRANCHES = { NEW : 'phonondb', DFPT : 'dfpt' }
 
 def gurevich( n ):
     # Data set n (1: measured Cp, 2: smoothed Cp, 3: smoothed entropy) of
@@ -94,8 +111,8 @@ def gurevich_s():
     sel = t >= gur_tmin_s
     return t[sel], S[sel], u[sel]
 
-def read_curves():
-    f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
+def read_curves( name = 'vdos_phonondb.txt' ):
+    f = matutils.subdir( 'output' ) / name
     keys = f.read_text().splitlines()[2].split()[3:]
     data = np.loadtxt( f )
     return data[:,0], dict( zip( keys, data[:,1:].T, strict = True ) )
@@ -125,6 +142,7 @@ def plot_structures( plt ):
 
 def plot_vdos( plt ):
     E, ph = read_curves()
+    Ed, dp = read_curves( 'vdos_dfpt.txt' )
     f = matutils.subdir( 'input' ) / fn
     Em, gm, am = compare.mp_phonon_dos( 10695 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.0 ), sharex = True,
@@ -133,11 +151,14 @@ def plot_vdos( plt ):
         Ef, gf = compare.full_vdos( f, el )
         ax.plot( 1e3 * Ef, gf / 1e3, label = OLD, **compare.style( OLD ) )
         ax.plot( 1e3 * E, ph[el] / 1e3, label = NEW, **compare.style( NEW ) )
+        ax.plot( 1e3 * Ed, dp[el] / 1e3, label = DFPT,
+                 **compare.style( DFPT ) )
         ax.set_ylabel( 'VDOS [1/meV]' )
         ax.set_title( el, loc = 'left' )
         ax.set_ylim( 0, None )
     lbl = compare.candidate( f'Materials Project mp-10695 (total, a={am:.3f})' )
-    axs[1].plot( 1e3 * Em, gm / 1e3, label = lbl, **compare.style( lbl ) )
+    axs[1].plot( 1e3 * Em, gm / 1e3, label = lbl,
+                 **compare.style( lbl, 1 ) )
     for ax in axs:
         ax.legend( frameon = False, fontsize = 8, loc = 'upper left' )
     axs[1].set_xlabel( 'Energy [meV]' )
@@ -165,7 +186,8 @@ def plot_gurevich( plt ):
                              layout = 'constrained' )
     Tc = np.linspace( 2, 120, 300 )
     for ( lbl, f ), st in zip( thermo_files(),
-                               compare.styles( [ OLD, NEW ] ), strict = True ):
+                               compare.styles( [ OLD, NEW, DFPT ] ),
+                               strict = True ):
         axs[0].plot( Tc, compare.cv_file( f, Tc ), label = f'Cv, {lbl}',
                      **st )
         axs[1].plot( T[sel], 100 * ( compare.cv_file( f, T[sel] )
@@ -200,12 +222,13 @@ def plot_gurevich( plt ):
 
 def plot_xs( plt ):
     # Total cross sections of the file of NCrystal 4.4.6, the same with the
-    # quick fix and the proposed file, at 293.15 and 77 K.
+    # quick fix, the proposed file and the DFPT candidate, at 293.15 and
+    # 77 K.
     wl = np.linspace( 0.3, 8.0, 800 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
                              layout = 'constrained' )
     for i, t in enumerate( ( '293.15K', '77K' ) ):
-        for ( lbl, f ), ls in zip( files(), ( '--', ':', '-' ),
+        for ( lbl, f ), ls in zip( files(), ( '--', ':', '-', '-.' ),
                                    strict = True ):
             for ax, cfg in zip( axs, ( '', ';bragg=0' ), strict = True ):
                 m = NC.load( f'{f};temp={t}{cfg}' )
@@ -221,6 +244,241 @@ def plot_xs( plt ):
         ax.set_ylim( 0, None )
         ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'xs.svg' )
+
+def table( name ):
+    # Rows (dicts) of a CSV table in input/ (comment lines skipped).
+    lines = ( matutils.subdir( 'input' ) / name ).read_text().splitlines()
+    return list( csv.DictReader( x for x in lines
+                                 if not x.startswith( '#' ) ) )
+
+def moss( refinement = 'OPP' ):
+    # Rows of Moss et al. (Tables I and III) of a refinement: T (K), and per
+    # element B (Aa^2) and its standard deviation, as arrays.
+    r = [ x for x in table( 'moss1980_tables1_3.csv' )
+          if x['refinement'] == refinement ]
+    col = lambda k: np.array( [ float( x[k] ) for x in r ] ) # noqa: E731
+    return col( 'T_K' ), { el : ( col( f'B_{el}_AA2' ),
+                                  col( f'B_{el}_err_AA2' ) )
+                           for el in elements }
+
+def moss_check():
+    # B against 8pi^2 kT/alpha of the same column of Table III (a check of
+    # the transcription and of the table), printed.
+    for x in table( 'moss1980_tables1_3.csv' ):
+        t = float( x['T_K'] )
+        d = [ 8 * np.pi**2 * 1.380649e-16 * t
+              / ( float( x[f'alpha_{el}'] ) * 1e-12 )
+              / float( x[f'B_{el}_AA2'] ) - 1 for el in elements ]
+        print( f'Moss et al. {x["refinement"]} {t:g}K: 8pi^2kT/alpha/B-1 Zn'
+               f' {spct( d[0] )}, S {spct( d[1] )}' )
+
+def moss_qs():
+    # msd (Aa^2) at 285 K of the quantum refinement (QS) of Moss et al.: that
+    # of the harmonic oscillator of their alpha (the printed B is 8pi^2
+    # kT/alpha), per element.
+    x = next( r for r in table( 'moss1980_tables1_3.csv' )
+              if r['refinement'] == 'QS' )
+    t, out = float( x['T_K'] ), {}
+    for el in elements:
+        k = float( x[f'alpha_{el}'] ) * 10.0 # N/m
+        m = NC.atomDB( el ).averageMassAMU() * 1.66053906660e-27
+        hw = 1.054571817e-34 * np.sqrt( k / m )
+        out[el] = 1e20 * hw / ( 2 * k ) / np.tanh( hw / ( 2 * 1.380649e-23
+                                                          * t ) )
+    return out
+
+def reid():
+    # T (K) and B (Aa^2) per element of the valence shell model VSM(Ia) of
+    # Reid (Fig. 9).
+    r = table( 'reid1983_fig9.csv' )
+    return np.array( [ float( x['T_K'] ) for x in r ] ), {
+        el : np.array( [ float( x[f'B_{el}_AA2'] ) for x in r ] )
+        for el in elements }
+
+def measured_entropy( T ):
+    # Measured entropy (J/(K mol atoms)) at T: the smoothed values of
+    # Gurevich et al. up to 298.15 K, above those of Robie and Hemingway
+    # (monotone cubic interpolation in ln T).
+    Tg, Sg, _ = gurevich( 3 )
+    rh = PchipInterpolator( np.log( rh_T ), rh_S )
+    T = np.asarray( T, dtype = float )
+    low = rh_T[0] >= T
+    return np.where( low, np.interp( T, Tg, Sg ),
+                     rh( np.log( np.maximum( T, rh_T[0] ) ) ) ) / 2
+
+def msd_of( f, T, s = None ):
+    # msd (Aa^2) per element of a data file at temperatures T, with all phonon
+    # energies scaled by s (one factor per temperature, default 1), as
+    # compare.scaled_msd for files with several elements.
+    info = NC.createInfo( str( f ) )
+    out = { el : [] for el in elements }
+    for t, x in zip( T, np.ones( len( T ) ) if s is None else s,
+                     strict = True ):
+        if s is None:
+            i = NC.createInfo( f'{f};temp={t}K' )
+            for a in i.atominfos:
+                out[a.atomData.displayLabel()].append( a.msd )
+            continue
+        c = NC.NCMATComposer( str( f ) )
+        for di in info.dyninfos:
+            e0, e1 = di.vdosOrigEgrid()
+            c.set_dyninfo_vdos( di.atomData.displayLabel(),
+                                ( x * e0, x * e1 ), di.vdosOrigDensity() )
+        i = NC.directMultiCreate( c.create_ncmat(), f'temp={t}K' ).info
+        for a in i.atominfos:
+            out[a.atomData.displayLabel()].append( a.msd )
+    return { el : np.array( v ) for el, v in out.items() }
+
+@functools.cache
+def msd_numbers():
+    # Per data file of thermo_files(), at the temperatures of Moss et al.:
+    # the relative change of the phonon energies implied by the measured
+    # entropy (measured_entropy, compare.softening_file), and per element
+    # msd/U-1 of the data file (harmonic) and with its energies so changed
+    # (quasi-harmonic), U = B/8pi^2.
+    T, B = moss()
+    out = {}
+    for lbl, f in thermo_files():
+        s = compare.softening_file( f, T, measured_entropy( T ) )
+        h, q = msd_of( f, T ), msd_of( f, T, 1 + s )
+        out[lbl] = { 'soft' : s, **{
+            el : ( h[el] * 8 * np.pi**2 / B[el][0] - 1,
+                   q[el] * 8 * np.pi**2 / B[el][0] - 1 ) for el in elements } }
+    return T, out
+
+def print_msd():
+    T, n = msd_numbers()
+    _, B = moss()
+    qs = moss_qs()
+    print( f'{MOSS}, U=B/8pi^2 [Aa^2]: ' + '; '.join(
+        f'{t:g}K ' + ' '.join( f'{el} {B[el][0][i] / ( 8 * np.pi**2 ):.5f}'
+                               for el in elements )
+        for i, t in enumerate( T ) ) )
+    r = { el : qs[el] * 8 * np.pi**2 / B[el][0][0] - 1 for el in elements }
+    print( '  QS refinement at 285 K, msd of its harmonic oscillators: '
+           + ', '.join( f'{el} {qs[el]:.5f} ({spct( r[el] )})'
+                        for el in elements ) )
+    for lbl, d in n.items():
+        print( f'{lbl}, msd/U-1 against {MOSS} (harmonic; with energies'
+               ' changed by the entropy):' )
+        for i, t in enumerate( T ):
+            print( f'  {t:g} K ({spct( d["soft"][i] )}): ' + ', '.join(
+                f'{el} {spct( d[el][0][i] )}; {spct( d[el][1][i] )}'
+                for el in elements ) )
+    Tr, Br = reid()
+    for lbl, f in thermo_files():
+        m = msd_of( f, [ 300.0 ] )
+        k = list( Tr ).index( 300.0 )
+        r = { el : m[el][0] * 8 * np.pi**2 / Br[el][k] - 1 for el in elements }
+        print( f'{lbl}: msd at 300 K against {REID} (VSM(Ia), calculated): '
+               + ', '.join( f'{el} {m[el][0]:.5f} ({spct( r[el] )})'
+                            for el in elements ) )
+
+def plot_msd( plt ):
+    # msd of the data files against T, with U = B/8pi^2 of Moss et al. and of
+    # Reid, and msd/U-1 at the temperatures of Moss et al., harmonic (full
+    # symbols) and with the phonon energies changed as the measured entropy
+    # implies (open symbols).
+    T, B = moss()
+    Tr, Br = reid()
+    _, n = msd_numbers()
+    Tc = np.linspace( 5, 1200, 60 )
+    fig, axs = plt.subplots( 2, 2, figsize = ( 8.0, 6.4 ), sharex = True,
+                             layout = 'constrained' )
+    lbls = [ lb for lb, _ in thermo_files() ]
+    for ( lbl, f ), st in zip( thermo_files(), compare.styles( lbls ),
+                               strict = True ):
+        m = msd_of( f, Tc )
+        for j, el in enumerate( elements ):
+            axs[0, j].plot( Tc, m[el], label = lbl, **st )
+            axs[1, j].plot( T, 100 * n[lbl][el][0], marker = 'o', ms = 3,
+                            label = f'{lbl}, harmonic', **st )
+            axs[1, j].plot( T, 100 * n[lbl][el][1], marker = 'o', ms = 4,
+                            mfc = 'none', ls = ':', color = st['color'],
+                            lw = 0.8, label = f'{lbl}, energies from the'
+                            ' entropy' )
+    meas = compare.measured( f'{MOSS} (neutron diffraction)' )
+    for j, el in enumerate( elements ):
+        u, e = ( x / ( 8 * np.pi**2 ) for x in B[el] )
+        axs[0, j].errorbar( T, u, e, fmt = 'o', ms = 3, label = meas,
+                            **compare.style( meas ) )
+        axs[0, j].plot( Tr, Br[el] / ( 8 * np.pi**2 ), 'k:', lw = 1,
+                        label = f'{REID}, VSM(Ia) (calculated)' )
+        axs[1, j].fill_between( T, -100 * e / u, 100 * e / u,
+                                color = '0.85',
+                                label = f'standard deviation of {MOSS}' )
+        axs[1, j].axhline( 0, color = 'k', lw = 0.5 )
+        axs[0, j].set_title( el, loc = 'left' )
+        axs[0, j].set_ylim( 0, None )
+        axs[1, j].set_xlabel( 'Temperature [K]' )
+        axs[1, j].set_xlim( 0, 1200 )
+    axs[0, 0].set_ylabel( 'msd [Aa^2]' )
+    axs[1, 0].set_ylabel( 'msd / U(measured) - 1 [%]' )
+    axs[0, 0].legend( frameon = False, fontsize = 6 )
+    axs[1, 1].legend( frameon = False, fontsize = 5 )
+    plots.save( fig, 'msd.svg' )
+
+def plot_dispersion( plt ):
+    # Branches of the force constants of the proposed file and of the DFPT
+    # candidate (scripts/branches.py) against the frequencies measured by
+    # Vagelatos et al. (Table II).
+    meas = branches.measured()
+    dirs = list( branches.DIRECTIONS )
+    fig, axs = plt.subplots(
+        1, 3, figsize = ( 9.6, 4.2 ), sharey = True, layout = 'constrained',
+        gridspec_kw = { 'width_ratios' : [ branches.DIRECTIONS[d][1]
+                                           * np.linalg.norm(
+                                               branches.DIRECTIONS[d][0] )
+                                           for d in dirs ] } )
+    for ( lbl, src ), st in zip( BRANCHES.items(),
+                                 compare.styles( list( BRANCHES ) ),
+                                 strict = True ):
+        for ax, d in zip( axs, dirs, strict = True ):
+            xi, b = branches.bands( src )[d]
+            for i, f in enumerate( b.values() ):
+                ax.plot( xi, f, label = lbl if i == 0 and d == dirs[0]
+                         else None, **st )
+    ml = compare.measured( f'{VAG} (room temperature)' )
+    for ax, d in zip( axs, dirs, strict = True ):
+        p = [ r for r in meas if r[0] in ( d, 'Gamma' ) ]
+        ax.errorbar( [ r[1] for r in p ], [ r[3] for r in p ],
+                     [ r[4] or 0.0 for r in p ], fmt = 'o', ms = 3,
+                     mfc = 'none', color = 'k', lw = 0.8,
+                     label = ml if d == dirs[0] else None )
+        ax.set_title( d, fontsize = 9 )
+        ax.set_xlim( 0, branches.DIRECTIONS[d][1] )
+        ax.set_xlabel( 'xi [r.l.u.]' )
+    axs[0].set_ylabel( 'Frequency [THz]' )
+    axs[0].set_ylim( 0, 11.5 )
+    fig.legend( loc = 'outside upper center', ncols = 3, frameon = False,
+                fontsize = 7 )
+    plots.save( fig, 'dispersion.svg' )
+
+ACOUSTIC = ( 'TA', 'LA', 'Sigma1A2', 'Sigma1A1' )
+
+def print_dispersion():
+    # Measured frequencies against the branches: per direction and branch,
+    # and over all and the acoustic ones, mean and rms of nu/nu_calc-1.
+    for lbl, src in BRANCHES.items():
+        print( f'{lbl}: {VAG} against the branches, nu/nu_calc-1 mean and'
+               ' rms:' )
+        for k, x in branches.deviations( src ).items():
+            v = np.asarray( x )
+            print( f'  {k[0]} {k[1]}: {len( v )} points, {spct( v.mean() )},'
+                   f' {pct( np.sqrt( ( v**2 ).mean() ) )}' )
+        for what, keys in ( ( 'all', None ), ( 'acoustic', [
+                k for k in branches.deviations( src ) if k[1] in ACOUSTIC ] ) ):
+            n, m, r, x = branches.summary( src, keys )
+            print( f'  {what}: {n} points, mean {spct( m )}, rms {pct( r )},'
+                   f' largest {spct( x )}' )
+        print( f'  largest second difference along a branch'
+               f' {branches.max_second_difference( src ):.4f} THz' )
+    d = json.loads( ( matutils.subdir( 'output' ) / 'dft.json' ).read_text() )
+    for k, c in d['checks'].items():
+        print( f'DFPT at {k} {c["q"]}: interpolated/direct-1 ' + ', '.join(
+            spct( i / x - 1 ) for i, x in zip( c['interpolated_thz'],
+                                              c['direct_thz'], strict = True )
+        ) )
 
 def pct( x ):
     # A relative difference as a percentage, without sign.
@@ -325,14 +583,102 @@ def validation():
         f' below those of {fn} at 800 K and'
         f' {pct( new["de"][r[1300]] )} at 1300 K.' )
     vdos_reason = (
-        'No measured phonon spectrum of ZnS is shown: that of Vagelatos,'
-        ' Wehe and King 1974 (inelastic neutron scattering) is not among the'
-        f' data used. The mean squared displacements at 293 K are'
-        f' {m["Zn"]:.4f} (Zn) and {m["S"]:.4f} Aa^2 (S), with no measured'
-        ' values among the data used.' )
+        'No measured phonon spectrum of ZnS was found: Vagelatos, Wehe and'
+        ' King 1974 show only the spectra of their fitted models. The'
+        ' measured phonon frequencies are in the plot of the phonon'
+        f' dispersion. The mean squared displacements at 293 K are'
+        f' {m["Zn"]:.4f} (Zn) and {m["S"]:.4f} Aa^2 (S), compared with'
+        f' measured ones in the plots of the displacements.' )
+    dev = { lbl : branches.summary( src ) for lbl, src in BRANCHES.items() }
+    Tm, mn = msd_numbers()
+    k = { t : j for j, t in enumerate( Tm ) }
+    dm = lambda lbl, el, t, j = 0: spct( mn[lbl][el][j][k[t]] ) # noqa: E731
+    dfpt = n[DFPT]
+    datafile_reason = (
+        'VDOS of the own DFPT calculation (Quantum ESPRESSO, PBE, SG15 ONCV'
+        ' pseudopotentials, 6x6x6 q-points, with Born charges for the LO-TO'
+        ' splitting) at the cell of the data file, where PBE leaves a'
+        ' pressure of 1.45 GPa. Its phonon frequencies are'
+        f' {pct( dev[DFPT][2] )} (rms) from those measured by {VAG},'
+        f' {spct( dev[DFPT][1] )} on average ({fn}:'
+        f' {pct( dev[NEW][2] )} and {spct( dev[NEW][1] )}). Its harmonic Cv'
+        f' is {cv3( dfpt )} above the Cp of {GUR} at 20, 50 and 100 K ({fn}:'
+        f' {cv3( new )}), its entropy at 300 K {spct( dfpt["s"][i[300]] )}'
+        f' from the measured one ({fn}: {spct( new["s"][i[300]] )}). Its msd'
+        f' at 285 K is {dm( DFPT, "Zn", 285 )} (Zn) and'
+        f' {dm( DFPT, "S", 285 )} (S) from that of {MOSS} ({fn}:'
+        f' {dm( NEW, "Zn", 285 )} and {dm( NEW, "S", 285 )}).' )
+    qs = moss_qs()
+    _, B = moss()
+    def msd_comment( el ):
+        # Comment of the plot of the displacements of el.
+        u0 = B[el][0][0] / ( 8 * np.pi**2 )
+        return (
+            f'Isotropic displacements of {el} in ZnS from single crystal'
+            f' neutron diffraction on natural sphalerite by {MOSS} (Table'
+            ' III, refinement with a one-particle potential, B = 8 pi^2 kT /'
+            ' alpha), from 285 to 1173 K. The harmonic msd of'
+            f' {fn} is {dm( NEW, el, 285 )} from them at 285 K and'
+            f' {dm( NEW, el, 1173 )} at 1173 K, that of the DFPT candidate'
+            f' {dm( DFPT, el, 285 )} and {dm( DFPT, el, 1173 )}. With its'
+            ' phonon energies changed as the measured entropy implies'
+            ' (thermal expansion, quasi-harmonic), that of'
+            f' {fn} is {dm( NEW, el, 285, 1 )} and'
+            f' {dm( NEW, el, 1173, 1 )} from them. The quantum form of the'
+            f' same refinement gives {qs[el]:.5f} Aa^2 at 285 K,'
+            f' {spct( qs[el] / u0 - 1 )} from the classical one. On request'
+            f' the harmonic values of the lattice dynamical model of {REID}'
+            ' (VSM(Ia), fitted to the phonon frequencies of Vagelatos et al.'
+            ' 1974), calculated, not measured.' )
+    disp_comment = (
+        f'Phonon frequencies of ZnS measured at room temperature by {VAG}'
+        ' (inelastic neutron scattering, Table II, with the branch labels as'
+        ' published), against the branches of the force constants behind the'
+        f' VDOS of {fn} (phonondb mp-10695, PBEsol, at its relaxed cell'
+        ' a = 5.3551 Aa) and, on request, of the DFPT candidate. Over the'
+        f' {dev[NEW][0]} measured frequencies they are'
+        f' {spct( dev[NEW][1] )} on average from those of {fn} (rms'
+        f' {pct( dev[NEW][2] )}, at most {spct( dev[NEW][3] )}, at small'
+        ' wave vectors along Gamma-L), and'
+        f' {spct( dev[DFPT][1] )} from those of the DFPT candidate (rms'
+        f' {pct( dev[DFPT][2] )}).' )
+    branch_reason = (
+        'Each mode is named by its polarisation, as in the publication: along'
+        ' (0,0,xi) and (xi,xi,xi) L along the line and T across it, along'
+        ' (xi,xi,0) TA and TO polarised along [1-10] (Sigma2) and the other'
+        ' modes (Sigma1) A2, A1, O2 and O1 in the order of frequency. Modes'
+        ' of one kind do not cross, so the order of frequency follows each'
+        ' branch.' )
+    line_reason = 'Branches computed at steps of 0.01 in xi, smooth'
+    msd_plots = ''.join( f"""
+[[plot]]
+kind = "msd"
+title = "displacements of {el}"
+cfg = [""]
+comment = {q( msd_comment( el ) )}
+xmin = 5
+xmax = 1200
+
+[[plot.data]]
+literature = "moss1980_zns_{el.lower()}"
+element = "{el}"
+
+[[plot.data]]
+literature = "reid1983_zns_{el.lower()}"
+element = "{el}"
+extra = true
+""" for el in elements )
     return f"""\
 # Validation of {fn} against the heat capacity and entropy
-# of Gurevich et al. 2016 and Robie and Hemingway 1995.
+# of Gurevich et al. 2016 and Robie and Hemingway 1995, the phonon
+# frequencies of Vagelatos et al. 1974 and the Debye-Waller factors of Moss
+# et al. 1980.
+
+[[datafile]]
+file = "{fn_dfpt}"
+label = "own DFPT (PBE)"
+reason = {q( datafile_reason )}
+extra = true
 
 [[plot]]
 kind = "heat_capacity"
@@ -370,6 +716,31 @@ literature = "robie1995_zns_entropy"
 divide_by = 2
 gamma = [0, 0]
 
+{msd_plots}
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
+comment = {q( disp_comment )}
+
+[[plot.data]]
+literature = "vagelatos1974_zns"
+
+[[plot.data]]
+literature = "togo_phonondb_mp10695_zns"
+line = true
+line_reason = {q( line_reason )}
+vdos_of_cfg = ""
+branch_reason = {q( branch_reason )}
+
+[[plot.data]]
+literature = "ncrystal_dataprep_dfpt_zns"
+line = true
+line_reason = {q( line_reason )}
+vdos_of_datafile = "{fn_dfpt}"
+branch_reason = {q( branch_reason )}
+extra = true
+
 [[plot]]
 kind = "vdos"
 title = "phonon spectra"
@@ -377,11 +748,127 @@ cfg = [""]
 no_data_reason = {q( vdos_reason )}
 """
 
+def bands_series( src ):
+    # Series of the branches of scripts/branches.py for ncrystal-datalib.
+    return [ { 'direction' : d, 'branch' : br, 'xi' : xi.tolist(),
+               'frequency_THz' : [ round( float( y ), 3 ) + 0.0 for y in f ] }
+             for d, ( xi, b ) in branches.bands( src ).items()
+             for br, f in b.items() ]
+
+def datalib_dynamics():
+    # Literature files of the phonon frequencies of Vagelatos et al., the
+    # Debye-Waller factors of Moss et al. and Reid, and the branches of
+    # phonondb and of the own DFPT, and the DFPT candidate.
+    compare.export_datafile( fn_dfpt )
+    along = (
+        ', along (0,0,xi) (Gamma-X), (xi,xi,0) (Gamma-K-X, K at xi = 0.75 and'
+        ' X at xi = 1) and (xi,xi,xi) (Gamma-L) in units of 2 pi/a of the'
+        ' cubic cell' )
+    ref = { 'authors' : [ 'N.Vagelatos', 'D.Wehe', 'J.S.King' ], 'title' :
+            'Phonon dispersion and phonon densities of states for ZnS and'
+            ' ZnTe', 'publication' : 'Journal of Chemical Physics 60 (1974)'
+            ' 3613-3618', 'year' : 1974, 'doi' : '10.1063/1.1681581' }
+    # One series per direction and branch, and apart the frequencies
+    # printed without error.
+    series = {}
+    for d, x, br, nu, err in branches.measured():
+        s = series.setdefault( ( d, br, err is None ), {
+            'direction' : d, 'branch' : br, 'xi' : [], 'frequency_THz' : [],
+            **( {} if err is None else { 'frequency_err_THz' : [] } ),
+            **( { 'method' : 'neutron' } if d == 'Gamma' else {} ) } )
+        s['xi'].append( x )
+        s['frequency_THz'].append( nu )
+        if err is not None:
+            s['frequency_err_THz'].append( err )
+    compare.export_literature(
+        'vagelatos1974_zns', ref, 'Phonon frequencies of ZnS (sphalerite) at'
+        ' room temperature measured by coherent inelastic neutron scattering'
+        ' (triple axis), the acoustic branches on a natural crystal, the'
+        ' optic ones on a vapour grown crystal, with the statistical errors'
+        ' printed, Table II of the publication' + along + ', xi from q/qmax'
+        ' of the table. Branch labels as published: L and T for the'
+        ' polarisation along or across the line, along (xi,xi,0) TA'
+        ' polarised along [1-10] and the other modes by the representation'
+        ' Sigma1 in order of frequency (A2, A1, O2, O1). The frequencies at'
+        ' the zone centre, printed for each direction, are given once'
+        ' (direction Gamma). Frequencies printed without error are in'
+        ' series of their own.', 'dispersion', list( series.values() ) )
+    ref = { 'authors' : [ 'B.Moss', 'R.K.McMullan', 'T.F.Koetzle' ],
+            'title' : 'Temperature dependence of thermal vibrations in cubic'
+            ' ZnS: A comparison of anharmonic models', 'publication' :
+            'Journal of Chemical Physics 73 (1980) 495-508', 'year' : 1980,
+            'doi' : '10.1063/1.439845' }
+    T, B = moss()
+    for el in elements:
+        compare.export_literature(
+            f'moss1980_zns_{el.lower()}', ref, f'Isotropic temperature factor'
+            f' B of {el} in ZnS (natural sphalerite) from 285 to 1173 K, from'
+            ' single crystal neutron diffraction (0.8218 Aa, corrected for'
+            ' absorption, extinction and thermal diffuse scattering),'
+            ' refinement with a one-particle potential (B = 8 pi^2 kT /'
+            ' alpha, Table III of the publication), with the standard'
+            ' deviations printed.', 'debye_waller_b',
+            [ { 'temperatures_K' : T, 'b_AA2' : B[el][0],
+                'b_err_AA2' : B[el][1] } ] )
+    ref = { 'authors' : [ 'J.S.Reid' ], 'title' : 'Debye-Waller factors of'
+            ' zinc-blende-structure materials - a lattice dynamical'
+            ' comparison', 'publication' : 'Acta Crystallographica A39 (1983)'
+            ' 1-13', 'year' : 1983, 'doi' : '10.1107/S010876738300001X' }
+    Tr, Br = reid()
+    for el in elements:
+        compare.export_literature(
+            f'reid1983_zns_{el.lower()}', ref, f'Debye-Waller factor B of'
+            f' {el} in ZnS calculated (harmonic, fixed cell) from the valence'
+            ' shell model VSM(Ia) fitted by Vagelatos, Wehe and King 1974 to'
+            ' their measured phonon frequencies, the table in Fig. 9 of the'
+            ' publication.', 'debye_waller_b',
+            [ { 'temperatures_K' : Tr, 'b_AA2' : Br[el] } ],
+            calculated = True )
+    named = (
+        ', xi in steps of 0.01 (1e-4 for xi = 0, with the LO-TO splitting),'
+        ' the modes named by their polarisation as in Table II of Vagelatos,'
+        ' Wehe and King 1974 (L along the line, T across it, along (xi,xi,0)'
+        ' TA and TO polarised along [1-10] and the other modes Sigma1A2,'
+        ' Sigma1A1, Sigma1O2 and Sigma1O1 in order of frequency), one series'
+        ' per branch (one of the two degenerate transverse branches along'
+        ' Gamma-X and Gamma-L).' )
+    togo = { 'authors' : [ 'A.Togo' ], 'title' : 'First-principles phonon'
+             ' calculations with phonopy and phono3py', 'publication' :
+             'Journal of the Physical Society of Japan 92 (2023) 012001',
+             'year' : 2023, 'doi' : '10.7566/JPSJ.92.012001' }
+    url = 'https://mdr.nims.go.jp/datasets/e55ae1b3-b556-49b8-a1bd-83a061435410'
+    compare.export_literature(
+        'togo_phonondb_mp10695_zns', togo, 'Phonon branches of ZnS'
+        ' calculated with phonopy from the force constants of phonondb (A.'
+        ' Togo, PBEsol, with the non-analytic term from Born charges), entry'
+        f' mp-10695, {url}, the same calculation as the phonon spectra of'
+        f' {fn}, at its relaxed cell (a = 5.3551 Aa)' + along + named,
+        'dispersion', bands_series( 'phonondb' ), terms = 'CC-BY-4.0',
+        stated_at = url, calculated = True )
+    own = { 'authors' : [ 'NCrystal developers' ], 'title' : 'DFPT'
+            f' calculation of ZnS, for {fn_dfpt}', 'publication' :
+            'ncrystal-dataprep (materials/ZnS_sg216_Sphalerite)', 'year' :
+            2027, 'url' : 'https://github.com/tkittel/ncrystal-dataprep/'
+            'blob/HEAD/materials/ZnS_sg216_Sphalerite/README.md'
+            '#own-calculation' }
+    compare.export_literature(
+        'ncrystal_dataprep_dfpt_zns', own, 'Phonon branches of ZnS'
+        ' calculated with phonopy from force constants of density functional'
+        ' perturbation theory (Quantum ESPRESSO, PBE, SG15 ONCV'
+        ' pseudopotentials, 80 Ry, 6x6x6 k-points and q-points, Born charges'
+        ' and dielectric tensor for the LO-TO splitting) at a = 5.4093 Aa,'
+        f' the calculation behind the VDOS of {fn_dfpt}' + along + named
+        + ' How it was done: the section Own calculation of the reference.',
+        'dispersion', bands_series( 'dfpt' ), calculated = True,
+        terms = 'Apache-2.0',
+        stated_at = 'https://github.com/tkittel/ncrystal-dataprep' )
+
 def datalib():
     # Files for ncrystal-datalib, for the proposed data file as final:
     # validation plots, the data of Gurevich et al. 2016 and of Robie and
     # Hemingway 1995.
     compare.export_validation( fn, validation() )
+    datalib_dynamics()
     ref = { 'authors' : [ 'V.M.Gurevich', 'V.O.Osadchii', 'V.B.Polyakov',
                           'K.S.Gavrichev', 'E.G.Osadchii' ], 'title' :
             'Heat capacity and thermodynamic functions of sphalerite:'
@@ -470,6 +957,11 @@ def main():
     plot_thermo()
     plot_gurevich( plt )
     cp_minus_cv()
+    plot_dispersion( plt )
+    print_dispersion()
+    moss_check()
+    plot_msd( plt )
+    print_msd()
     plot_xs( plt )
     datalib()
     summary()

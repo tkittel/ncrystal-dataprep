@@ -1,0 +1,20 @@
+{
+ "id": "moss1980_zns_zn",
+ "reference": {
+  "authors": ["B.Moss", "R.K.McMullan", "T.F.Koetzle"],
+  "title": "Temperature dependence of thermal vibrations in cubic ZnS: A comparison of anharmonic models",
+  "publication": "Journal of Chemical Physics 73 (1980) 495-508",
+  "year": 1980,
+  "doi": "10.1063/1.439845"
+ },
+ "origin": "Isotropic temperature factor B of Zn in ZnS (natural sphalerite) from 285 to 1173 K, from single crystal neutron diffraction (0.8218 Aa, corrected for absorption, extinction and thermal diffuse scattering), refinement with a one-particle potential (B = 8 pi^2 kT / alpha, Table III of the publication), with the standard deviations printed.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [285.0, 473.0, 676.0, 871.0, 1070.0, 1173.0],
+   "b_AA2": [0.842, 1.415, 2.099, 2.757, 3.539, 4.118],
+   "b_err_AA2": [0.006, 0.006, 0.017, 0.018, 0.032, 0.045]
+  }
+ ]
+}

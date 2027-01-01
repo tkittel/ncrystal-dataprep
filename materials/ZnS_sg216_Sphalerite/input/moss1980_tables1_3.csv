@@ -1,0 +1,23 @@
+# B. Moss, R. K. McMullan and T. F. Koetzle, "Temperature dependence of
+# thermal vibrations in cubic ZnS: A comparison of anharmonic models",
+# J. Chem. Phys. 73 (1980) 495, https://doi.org/10.1063/1.439845: single
+# crystal neutron diffraction (natural sphalerite, 0.8218 Aa, corrected for
+# absorption, extinction and thermal diffuse scattering). Lattice parameter
+# a0 from Table I (p. 498), and the one-particle potential (OPP)
+# refinements of Table III (p. 499): harmonic parameters alpha of Zn and S
+# (units 1e-12 erg/Aa^2) and B=8pi^2 kT/alpha of Zn and S (Aa^2). Rows:
+# refinement (OPP: the columns without a mark, QS: quantum form of Mair and
+# Wilkins, M: Matsubara's formalism), temperature and its estimated error
+# (K), a0, alpha and B with the standard deviations printed in parentheses
+# (a0 empty where it is not printed). All rows and digits as printed,
+# transcribed twice independently from the page images and compared (no
+# difference).
+refinement,T_K,T_err_K,a0_AA,a0_err_AA,alpha_Zn,alpha_Zn_err,alpha_S,alpha_S_err,B_Zn_AA2,B_Zn_err_AA2,B_S_AA2,B_S_err_AA2
+OPP,285,1,5.4107,0.0015,3.688,0.025,4.601,0.039,0.842,0.006,0.675,0.006
+QS,285,1,,,3.800,0.026,4.740,0.041,0.818,0.006,0.655,0.006
+M,285,1,,,3.692,0.025,4.604,0.039,0.842,0.006,0.675,0.006
+OPP,473,4,5.4200,0.0014,3.644,0.016,4.755,0.026,1.415,0.006,1.084,0.006
+OPP,676,5,5.4290,0.0016,3.510,0.028,4.658,0.045,2.099,0.017,1.582,0.015
+OPP,871,4,5.4394,0.0015,3.433,0.022,4.576,0.029,2.757,0.018,2.075,0.013
+OPP,1070,5,5.4491,0.0015,3.284,0.030,4.363,0.040,3.539,0.032,2.644,0.025
+OPP,1173,5,5.4586,0.0015,3.105,0.034,4.290,0.043,4.118,0.045,2.981,0.030

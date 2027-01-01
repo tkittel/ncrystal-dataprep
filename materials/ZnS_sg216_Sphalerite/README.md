@@ -16,8 +16,18 @@
   OCLIMAX). Against the adiabatic calorimetry of Gurevich et al. 2016,
   their harmonic Cv is 2.3% above the measured Cp at 50 K (NCrystal 4.4.6:
   5.6%, uncertainty 0.6%) and 5.7% at 20 K (17.5%, uncertainty 1.2%), and
-  their entropy at 300 K is 0.2% low (1.2% high, uncertainty 0.7%).
-  `results/` keeps the curves of NCrystal 4.4.6 until then.
+  their entropy at 300 K is 0.2% low (1.2% high, uncertainty 0.7%). The
+  phonon frequencies measured by Vagelatos, Wehe and King 1974 are +0.0%
+  from its branches on average (rms 2.4%). Its msd at 285 K is 3.6% (Zn)
+  and 6.4% (S) below that measured by Moss, McMullan and Koetzle 1980
+  (NCrystal 4.4.6: 5.2% and 1.2% above). No candidate passes all checks
+  (Choice). `results/` keeps the curves of NCrystal 4.4.6 until the
+  maintainer decides.
+- **Own calculation** (DFPT, PBE, at the measured cell,
+  `output/ZnS_sg216_Sphalerite_dfpt.ncmat`, a candidate): closest to the
+  measured msd at 285 K (+0.9% and -2.3%), but its phonons are 1.9% too
+  soft on average, its Cv 10.3% above the measured Cp at 20 K and its
+  entropy at 300 K 1.2% high.
 - No measured total cross sections of ZnS were found in EXFOR.
 
 ## Review of the existing file
@@ -48,6 +58,8 @@ file's 1293K is kept.
 ## Sources
 
 - COD 1100043, 1538617, 9000107 (CC0), mp-10695 (CC BY 4.0).
+- SG15 ONCV pseudopotentials of Zn and S (version 1.2, CC BY-SA 4.0),
+  `input/*.upf`, for the own calculation.
 - B. J. Skinner, Am. Mineral. 46 (1961) 1399 (read in the original).
 - phonondb mp-10695 (A. Togo, PBEsol, with Born charges, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/e55ae1b3-b556-49b8-a1bd-83a061435410
@@ -78,6 +90,32 @@ file's 1293K is kept.
   (IFI/Plenum, 1977): Table 337R (p. 1232), recommended linear expansion
   coefficient of hot-pressed polycrystalline ZnS (Irtran 2, within 5%)
   from 60 to 335K, for Cp - Cv.
+- N. Vagelatos, D. Wehe and J. S. King, J. Chem. Phys. 60 (1974) 3613,
+  https://doi.org/10.1063/1.1681581 (read in the original): phonon
+  frequencies of ZnS measured at room temperature by inelastic neutron
+  scattering (triple axis, the acoustic branches on a natural crystal, the
+  optic ones on a vapour grown crystal), Table II (p. 3613), transcribed
+  twice independently from the page image and compared (no difference)
+  into `input/vagelatos1974_table2.csv`. The publication shows no measured
+  phonon spectrum, only the spectra of its fitted models.
+- B. Moss, R. K. McMullan and T. F. Koetzle, J. Chem. Phys. 73 (1980) 495,
+  https://doi.org/10.1063/1.439845 (read in the original): single crystal
+  neutron diffraction on natural sphalerite (0.8218 Aa, corrected for
+  absorption, extinction and thermal diffuse scattering) from 285 to 1173
+  K. Lattice parameters of Table I (p. 498) and the harmonic parameters
+  alpha and B = 8 pi^2 kT / alpha of Zn and S of Table III (p. 499),
+  transcribed twice independently and compared (no difference) into
+  `input/moss1980_tables1_3.csv`. The refinement with a one-particle
+  potential (OPP) is used, the quantum form of Mair and Wilkins (QS) and
+  that of Matsubara (M) at 285 K as checks. Their Table XI quotes
+  Cooper, Rouse and Fuess 1973 (X-ray diffraction, 295 K): B 0.879(5)
+  (Zn) and 0.724(4) Aa^2 (S).
+- J. S. Reid, Acta Cryst. A39 (1983) 1,
+  https://doi.org/10.1107/S010876738300001X (read in the original): B of
+  Zn and S from 1 to 1000 K calculated from the valence shell model
+  VSM(Ia) that Vagelatos et al. fitted to their phonons, the table in Fig.
+  9 (p. 7), transcribed twice independently and compared (no difference)
+  into `input/reid1983_fig9.csv`. A calculation, used as a reference only.
 - EXFOR search (`ncdataprep exfor`): `'ZNS\b|ZN-S\b|ZINC.?SULF|SPHALER|
   BLENDE|WURTZ'` (10 subentries, none a total cross section of ZnS),
   `'30-ZN-CMP'` and `'16-S-CMP'` (none). No total cross section of ZnS.
@@ -94,62 +132,154 @@ Both sites are cubic (-43m): displacements are isotropic, no uij.
 
 The VDOS curves of NCrystal 4.4.6 (phonondb of 2018 and OCLIMAX, by K.
 Ramic) against phonondb entry mp-10695 as retrieved in 2026 (analysed
-with phonopy, `scripts/phonons.py`, no imaginary modes, proposed) and the
-total DOS of the Materials Project:
+with phonopy, `scripts/phonons.py`, no imaginary modes, proposed), the own
+DFPT calculation (below) and the total DOS of the Materials Project:
 
 ![VDOS](results/plots/vdos.svg)
 
-| | msd at 293.15K, NCrystal 4.4.6 | phonondb curve | phonopy | mean energy, NCrystal 4.4.6 | phonondb |
-| --- | --- | --- | --- | --- | --- |
-| Zn | 0.01153 | 0.01056 | 0.01031 Aa^2 | 18.60 | 18.84 meV |
-| S | 0.00887 | 0.00821 | 0.00798 Aa^2 | 34.09 | 34.46 meV |
+| | msd at 293.15K, Zn | S [Aa^2] | mean energy, Zn | S [meV] |
+| --- | --- | --- | --- | --- |
+| NCrystal 4.4.6 | 0.01153 | 0.00887 | 18.60 | 34.09 |
+| phonondb mp-10695 | 0.01056 | 0.00821 | 18.84 | 34.46 |
+| phonondb, phonopy (27^3 mesh) | 0.01031 | 0.00798 | | |
+| own DFPT | 0.01105 | 0.00857 | 18.42 | 33.68 |
+| own DFPT, phonopy (27^3 mesh, 293 K) | 0.01078 | 0.00831 | | |
 
-The phonopy column uses a 27^3 mesh and is 2 to 2.5% low: converged
-(meshes to 81^3, extrapolated) it is 0.01052 (Zn) and 0.00818 (S) Aa^2, so
+The phonopy values on a 27^3 mesh are 2 to 2.5% low: converged (meshes to
+81^3, extrapolated) phonondb gives 0.01052 (Zn) and 0.00818 (S) Aa^2, so
 the curves of NCrystal 4.4.6 are 9.7% and 8.5% above. They are about 1%
 softer overall, but much softer at low energies: their grid starts at 6.75
 meV, with E^2 below, and they move TA weight from 12 to 8-10 meV.
 
+### Own calculation
+
+`scripts/dft.py`: DFPT with Quantum ESPRESSO 7.6 (`ncdataprep.qe`), PBE,
+SG15 ONCV pseudopotentials (version 1.2, Zn with 3s, 3p and 3d semicore
+states, 20 electrons, S 6 electrons), 80 Ry, k-points 6x6x6 (unshifted),
+q-points 6x6x6 (16 irreducible), two atoms per primitive cell, at the
+measured cell a=5.4093 Aa, with the masses of NCrystal. ph.x gives the
+Born charges (Z* = +-2.052) and the dielectric tensor (epsilon_inf =
+6.402) for the LO-TO splitting, applied by phonopy. Force constants from
+q2r.x (acoustic sum rule `crystal`), phonons and VDOS curves per element
+with phonopy (`ncdataprep.phonons`, 109^3 mesh), no imaginary modes.
+Writes `output/dfpt_fc.tar.xz`, `output/vdos_dfpt.txt` and
+`output/dft.json`, versions in `output/versions_dft.json`.
+
+PBE favours a larger cell: the pressure at the measured cell is 1.448 GPa
+(14.48 kbar). The calculation is thus not at its own equilibrium, and the
+phonons belong to the measured cell.
+
+Interpolation check: direct DFPT runs halfway from Gamma to X
+(0,0,1/2) and to L (1/4,1/4,1/4), not on the q-grid, against the
+frequencies interpolated from the 6x6x6 grid (THz):
+
+| | TA | LA | TO | LO |
+| --- | --- | --- | --- | --- |
+| halfway to X, direct | 2.334 | 4.369 | 8.663 | 9.910 |
+| interpolated | 2.310 (-1.0%) | 4.258 (-2.5%) | 8.648 (-0.2%) | 9.943 (+0.3%) |
+| measured (Vagelatos et al.) | 2.33 | 4.31 | | |
+| halfway to L, direct | 1.786 | 4.181 | 8.364 | 9.961 |
+| interpolated | 1.708 (-4.4%) | 4.130 (-1.2%) | 8.341 (-0.3%) | 9.990 (+0.3%) |
+| measured (Vagelatos et al.) | 1.68 | 4.24 | | |
+
+The interpolation lowers the TA branch halfway to L by 4.4%. The direct
+value there is 6% above the measured one, the interpolated 1.6%: along
+Gamma-L the interpolated branch agrees with the measurement partly through
+this error, and the low energy part of the VDOS is somewhat too soft.
+Denser q-points (8x8x8, about 3 hours on four cores) would remove it.
+
+`output/ZnS_sg216_Sphalerite_dfpt.ncmat` (`scripts/produce.py`) holds
+these curves with the cell of the data file, as a candidate.
+
+### Phonon dispersion
+
+The branches of phonondb and of the own DFPT (`scripts/branches.py`,
+phonopy with the LO-TO splitting) against the frequencies measured at room
+temperature by Vagelatos et al. (Table II):
+
+![Phonon dispersion](results/plots/dispersion.svg)
+
+Branch matching: along [00xi] and [xixixi] the modes are named by their
+polarisation (the two modes with the largest displacement along the wave
+vector are LA and LO, the others TA and TO), along [xixi0] by the
+polarisation along [1-10] (Sigma2: TA and TO, the two modes with the
+largest displacement along it) or in the plane of [110] and [001]
+(Sigma1: A2, A1, O2 and O1 in the order of frequency), as Table II names
+them. Modes of one kind do not cross, so the order of frequency follows
+each branch. The zone centre values, printed for each direction, count
+once. nu/nu_calc-1, mean and rms per branch:
+
+| Direction | Branch | points | phonondb mean | rms | own DFPT mean | rms |
+| --- | --- | --- | --- | --- | --- | --- |
+| Gamma | TO | 1 | -1.2% | 1.2% | +2.0% | 2.0% |
+| Gamma | LO | 1 | +2.4% | 2.4% | +4.2% | 4.2% |
+| [00xi] | TA | 9 | +1.4% | 1.4% | +1.5% | 1.8% |
+| [00xi] | LA | 9 | +0.4% | 1.5% | +1.9% | 2.2% |
+| [00xi] | TO | 5 | -0.8% | 1.1% | +2.3% | 2.4% |
+| [00xi] | LO | 5 | +1.8% | 1.9% | +3.6% | 3.7% |
+| [xixixi] | TA | 9 | -2.4% | 3.9% | +0.6% | 1.7% |
+| [xixixi] | LA | 9 | +0.2% | 1.4% | +0.6% | 1.9% |
+| [xixixi] | TO | 5 | -1.7% | 1.7% | +1.9% | 2.0% |
+| [xixixi] | LO | 5 | +1.2% | 1.6% | +3.2% | 3.3% |
+| [xixi0] | TA (Sigma2) | 9 | -0.4% | 2.1% | +2.1% | 2.7% |
+| [xixi0] | Sigma1A2 | 9 | +1.3% | 4.1% | +2.6% | 3.0% |
+| [xixi0] | Sigma1A1 | 11 | -0.3% | 2.6% | +1.0% | 1.7% |
+| [xixi0] | Sigma1O2 | 5 | -0.8% | 1.2% | +1.9% | 2.2% |
+| [xixi0] | Sigma1O1 | 5 | +0.7% | 1.9% | +2.8% | 3.1% |
+| all | | 97 | +0.0% | 2.4% | +1.9% | 2.5% |
+| acoustic | | 65 | +0.0% | 2.7% | +1.5% | 2.2% |
+
+The largest deviation is -7.2% for phonondb (TA along [xixixi] at small
+wave vectors, where its branch is too stiff) and +6.2% for the own DFPT.
+phonondb fits the measured frequencies on average, the own DFPT is 1.9%
+too soft overall (PBE at a cell under 1.45 GPa). At the zone boundary the
+measured TA frequencies (X 2.69 THz, L 2.10 THz) are 1.1% above phonondb
+(2.661, 2.077 THz) and 1.1% and 0.8% above the own DFPT (2.660, 2.084
+THz).
+
 ### Heat capacity and entropy
 
-The measured Cp of Gurevich et al. 2016 against the harmonic Cv of both
+The measured Cp of Gurevich et al. 2016 against the harmonic Cv of the
 curves, Cv/Cp-1 with the uncertainty of the measurement, and the entropy
 against the smoothed entropy of the same publication (per mol of atoms):
 
 ![Gurevich et al. 2016](results/plots/gurevich.svg)
 
-| T [K] | Cv/Cp-1, phonondb | NCrystal 4.4.6 | uncertainty | S/S-1, phonondb | NCrystal 4.4.6 | uncertainty |
-| --- | --- | --- | --- | --- | --- | --- |
-| 20 | +5.7% | +17.5% | 1.2% | -0.8% | +15.7% | 4.1% |
-| 30 | +4.1% | +11.0% | 1.0% | +3.4% | +14.2% | 3.8% |
-| 50 | +2.3% | +5.6% | 0.6% | +3.1% | +9.5% | 1.3% |
-| 75 | +1.3% | +3.1% | 0.4% | +2.4% | +6.8% | 0.8% |
-| 100 | +0.4% | +1.5% | 0.9% | +1.8% | +5.2% | 1.8% |
-| 150 | -0.7% | -0.1% | 0.7% | +1.0% | +3.4% | 1.1% |
-| 200 | -1.3% | -1.0% | 0.6% | +0.5% | +2.4% | 0.9% |
-| 300 | -2.4% | -2.2% | 0.5% | -0.2% | +1.2% | 0.7% |
+| T [K] | Cv/Cp-1, phonondb | NCrystal 4.4.6 | own DFPT | uncertainty | S/S-1, phonondb | NCrystal 4.4.6 | own DFPT | uncertainty |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20 | +5.7% | +17.5% | +10.3% | 1.2% | -0.8% | +15.7% | +7.1% | 4.1% |
+| 30 | +4.1% | +11.0% | +6.3% | 1.0% | +3.4% | +14.2% | +7.7% | 3.8% |
+| 50 | +2.3% | +5.6% | +3.9% | 0.6% | +3.1% | +9.5% | +5.5% | 1.3% |
+| 75 | +1.3% | +3.1% | +3.3% | 0.4% | +2.4% | +6.8% | +4.6% | 0.8% |
+| 100 | +0.4% | +1.5% | +2.4% | 0.9% | +1.8% | +5.2% | +4.0% | 1.8% |
+| 150 | -0.7% | -0.1% | +0.7% | 0.7% | +1.0% | +3.4% | +3.0% | 1.1% |
+| 200 | -1.3% | -1.0% | -0.4% | 0.6% | +0.5% | +2.4% | +2.2% | 0.9% |
+| 300 | -2.4% | -2.2% | -1.9% | 0.5% | -0.2% | +1.2% | +1.2% | 0.7% |
 
 Against the smoothed values (data sets 2 and 3). The mean over the measured
 points: phonondb +4.4% from 19 to 30 K, +2.5% from 30 to 60 K, +0.5% from 60
-to 90 K, NCrystal 4.4.6 +14.0%, +6.4%, +2.4% (mean uncertainties 2.5%, 1.2%,
-0.7%). The three lowest measured points (13.23, 16.01 and 17.97 K) are left
-out: they are 48, 27 and 10% below the smoothed values of the same
-publication, which do not follow them.
+to 90 K, NCrystal 4.4.6 +14.0%, +6.4%, +2.4%, own DFPT +7.9%, +4.2%, +2.5%
+(mean uncertainties 2.5%, 1.2%, 0.7%). The three lowest measured points
+(13.23, 16.01 and 17.97 K) are left out: they are 48, 27 and 10% below the
+smoothed values of the same publication, which do not follow them.
 
 No Cp - Cv correction is applied: Cp - Cv = T V beta^2 K (expansion of
 Touloukian et al. 1977, bulk modulus 76.9 GPa quoted by Cardona et al.
-2010) is 0.02% of Cp at 100K, 0.1% at 150K and 0.5% at 300K, where both
-Cv are still 1.7 to 1.9% below Cp - (Cp - Cv). Cardona et al. 2010 see the
-thermal expansion term between their measured Cp and calculated Cv only
-above about 600 K. From about 150 K both Cv are below the measured Cp by
-more than they differ, as expected from thermal expansion and
-anharmonicity, and tell the curves apart no longer.
+2010) is 0.02% of Cp at 100K, 0.1% at 150K and 0.5% at 300K, where the Cv
+of phonondb and of NCrystal 4.4.6 are still 1.7 to 1.9% below Cp - (Cp -
+Cv), that of the own DFPT 1.4%. Cardona et al. 2010 see the thermal
+expansion term between their measured Cp and calculated Cv only above
+about 600 K. From about 150 K all Cv are below the measured Cp by more
+than they differ, as expected from thermal expansion and anharmonicity,
+and do not tell the curves apart.
 
-Both curves are too soft at low energies, the curves of NCrystal 4.4.6 three
-times as much. The remaining excess of phonondb (2 to 6% from 20 to 60 K)
-may come from its PBEsol cell (a=5.3551 Aa, 1% below the measured one): the
-TA modes of ZnS soften under compression (mode Grueneisen parameters -1.2
-at X and -1.5 at L, Cardona et al. 2010), by 3 to 4% for this volume.
+All curves are too soft at low energies, those of NCrystal 4.4.6 three
+times as much as phonondb, the own DFPT about twice as much. The own
+calculation at the measured cell thus does not remove the excess of
+phonondb (2 to 6% from 20 to 60 K): the TA modes of ZnS soften under
+compression (mode Grueneisen parameters -1.2 at X and -1.5 at L, Cardona
+et al. 2010), so the larger cell alone would stiffen them, but PBE and the
+interpolation error above soften them more.
 
 At higher temperatures, against Robie and Hemingway (lower panel: the change
 of all phonon energies which would match the measured entropy, positive when
@@ -158,33 +288,116 @@ the curves are too soft):
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
 At 298.15K the entropy of NCrystal 4.4.6 is 29.70 J/(K mol atoms), of
-phonondb 29.29 and of the Materials Project DOS 29.40, measured 29.35: the
-curves of NCrystal 4.4.6 are 1.6% too soft, phonondb 0.3% too stiff. At 500,
-800 and 1300 K the entropy implies phonon energies 1.7%, 4.2% and 8.4% below
-those of phonondb, and +0.1%, -2.5% and -6.8% from those of NCrystal 4.4.6:
-thermal expansion softens the phonons, which the softer curves match by
-accident, not by better low energy modes. Cv/Cp-1 at 298K is -0.017
-(NCrystal 4.4.6) and -0.019 (phonondb).
+phonondb 29.29, of the own DFPT 29.71 and of the Materials Project DOS
+29.40, measured 29.35: the curves of NCrystal 4.4.6 and of the own DFPT
+are 1.6% too soft, phonondb 0.3% too stiff. At 500, 800 and 1300 K the
+entropy implies phonon energies 1.7%, 4.2% and 8.4% below those of
+phonondb, and +0.1%, -2.5% and -6.8% from those of NCrystal 4.4.6 (own
+DFPT +0.2%, -2.3% and -6.6%): thermal expansion softens the phonons, which
+the softer curves match by accident, not by better low energy modes.
+Cv/Cp-1 at 298K is -0.017 (NCrystal 4.4.6), -0.019 (phonondb) and -0.014
+(own DFPT).
+
+### Displacements
+
+The msd of the curves against U = B/8pi^2 measured by Moss et al. 1980
+(OPP refinement, standard deviations 0.7% (Zn) and 0.9% (S) at 285 K),
+harmonic (full symbols) and with all phonon energies changed as the
+measured entropy implies (open symbols, quasi-harmonic:
+`compare.softening_file` with the entropy of Gurevich et al. to 298.15 K
+and of Robie and Hemingway above, the two-element form of
+`compare.scaled_msd` in `scripts/plots.py`), with B of the model VSM(Ia) of
+Reid 1983 (calculated):
+
+![Displacements](results/plots/msd.svg)
+
+Measured U [Aa^2]: Zn 0.01066, 0.01792, 0.02658, 0.03492, 0.04482 and
+0.05216, S 0.00855, 0.01373, 0.02004, 0.02628, 0.03349 and 0.03775 at 285,
+473, 676, 871, 1070 and 1173 K. msd/U-1, harmonic:
+
+| T [K] | phonondb Zn | S | NCrystal 4.4.6 Zn | S | own DFPT Zn | S |
+| --- | --- | --- | --- | --- | --- | --- |
+| 285 | -3.6% | -6.4% | +5.2% | +1.2% | +0.9% | -2.3% |
+| 473 | -6.0% | -6.5% | +2.7% | +1.3% | -1.6% | -2.3% |
+| 676 | -9.8% | -9.4% | -1.4% | -1.8% | -5.6% | -5.3% |
+| 871 | -11.7% | -11.3% | -3.4% | -3.8% | -7.5% | -7.3% |
+| 1070 | -15.5% | -14.7% | -7.7% | -7.5% | -11.5% | -10.8% |
+| 1173 | -20.5% | -17.1% | -13.0% | -10.1% | -16.7% | -13.3% |
+
+With the phonon energies changed as the entropy implies (the change in
+brackets: phonondb, NCrystal 4.4.6, own DFPT):
+
+| T [K] | change | phonondb Zn | S | NCrystal 4.4.6 Zn | S | own DFPT Zn | S |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 285 | -0.1%, +1.7%, +1.7% | -3.3% | -6.1% | +1.8% | -2.0% | -2.4% | -5.4% |
+| 473 | -1.4%, +0.3%, +0.5% | -3.3% | -3.8% | +2.0% | +0.7% | -2.5% | -3.2% |
+| 676 | -3.1%, -1.4%, -1.2% | -4.0% | -3.6% | +1.3% | +1.0% | -3.2% | -3.0% |
+| 871 | -4.8%, -3.1%, -3.0% | -2.6% | -2.2% | +2.9% | +2.4% | -1.8% | -1.6% |
+| 1070 | -6.5%, -4.9%, -4.7% | -3.4% | -2.4% | +2.0% | +2.2% | -2.6% | -1.9% |
+| 1173 | -7.4%, -5.7%, -5.6% | -7.3% | -3.5% | -2.1% | +1.2% | -6.6% | -2.9% |
+
+The harmonic msd falls behind the measured one with temperature, by
+17 to 20% at 1173 K for phonondb: thermal expansion softens the phonons.
+B of Table III is the harmonic part 8 pi^2 kT / alpha of the potential
+fitted at each temperature, without the anharmonic term of Eq. (10) of
+Moss et al. With the energies
+changed as the entropy implies, the deviations stay nearly constant up to
+1070 K, as expected, which shows that the entropy and the displacements
+measure the same softening. What remains is the shape of the curves: the
+msd of phonondb is 2 to 4% (Zn) and 2 to 6% (S) below the measured one at
+all temperatures, that of the own DFPT 2 to 3% and 2 to 5%, that of
+NCrystal 4.4.6 within -2 to +3%. The quantum form of the same refinement
+(QS) gives Zn 0.01057 and S 0.00874 Aa^2 at 285 K (-0.9% and +2.2% from
+OPP, the authors use it for their further analysis).
+
+Limits of the measurement: one natural crystal from Sonora (no chemical
+analysis given), and the ratio of the msd of Zn and S, 1.25 at 285 K, is below that
+of all three curve sets (1.29 to 1.30), so no single scaling fits both.
+Cooper, Rouse and Fuess 1973 (X-ray, quoted by Moss et al.) have B 4.4%
+(Zn) and 7.3% (S) above Moss et al., 1.0% and 4.0% after the change from
+285 to 295 K (3.4% and 3.2%, from the model of Reid). Both diffraction
+studies thus give larger msd than phonondb.
+
+Against the model VSM(Ia) of Reid (fitted to the phonons of Vagelatos et
+al.) at 300 K (B 0.8676 and 0.7477 Aa^2): phonondb -1.7% (Zn) and -11.5%
+(S), NCrystal 4.4.6 +7.3% and -4.3%, own DFPT +2.9% and -7.6%. The model
+is 1.9% below Moss et al. for Zn and 5.7% above for S at 285 K: the
+frequencies fitted by the model leave the displacements per element
+uncertain by several percent.
 
 ### Choice
 
-phonondb mp-10695 is proposed (`output/ZnS_sg216_Sphalerite.ncmat`): its
-heat capacity from 20 to 100 K and its entropy up to room temperature are
-much closer to the measurements, beyond their uncertainties, and the
-curves of NCrystal 4.4.6 are better only above 400 K, where neither
-harmonic curve holds. No measured displacements or phonon spectra are held
-to check the msd (phonondb 8 to 9% smaller). Neither candidate agrees with
-the measured heat capacity within its uncertainty from 20 to 60 K.
+No candidate passes all checks:
+
+| Check | phonondb | NCrystal 4.4.6 | own DFPT |
+| --- | --- | --- | --- |
+| phonons, mean and rms of nu/nu_calc-1 | +0.0%, 2.4% | | +1.9%, 2.5% |
+| Cv/Cp-1 at 20, 50, 100 K | +5.7%, +2.3%, +0.4% | +17.5%, +5.6%, +1.5% | +10.3%, +3.9%, +2.4% |
+| S/S-1 at 300 K (uncertainty 0.7%) | -0.2% | +1.2% | +1.2% |
+| msd/U-1 at 285 K, Zn and S | -3.6%, -6.4% | +5.2%, +1.2% | +0.9%, -2.3% |
+| the same, quasi-harmonic, 285 to 1070 K | -2 to -4%, -2 to -6% | -2 to +3% | -2 to -3%, -2 to -5% |
+
+phonondb stays proposed (`output/ZnS_sg216_Sphalerite.ncmat`): it
+agrees best with the calorimetry of pure synthetic ZnS (heat capacity from
+20 to 100 K, entropy at room temperature within its uncertainty) and with
+the measured phonon frequencies. Its msd at room temperature is 4 to 6%
+below the one measured on a natural crystal, well beyond the stated
+standard deviations but within the 4 to 7% by which the two diffraction
+studies differ. The own DFPT fits the measured msd at 285 K best, but its
+phonons are 1.9% too soft, its Cv 10% high at 20 K and its entropy 1.2%
+high at 300 K. The curves of NCrystal 4.4.6 fit the msd at high
+temperature best, but are three times as far off as phonondb in the heat
+capacity below 100 K. This is a decision for the maintainer (`open.json`):
 `results/ZnS_sg216_Sphalerite.ncmat` keeps the curves of NCrystal 4.4.6,
-with a header note that they are too soft, until the maintainer decides.
+with a header note that they are too soft, until then.
 
 ## Validation
 
-NCrystal 4.4.6, the same with the cell of Skinner 1961, and the proposed
-file, at 293.15 and 77K. The cell moves the Bragg edges. The curves of
-phonondb (smaller msd) lower the cross section without Bragg scattering
-by 5 to 7% at 1 to 2 Aa and that beyond the Bragg cut-off by 2.5% at 8 Aa
-(293.15K, 2.2% at 77K):
+NCrystal 4.4.6, the same with the cell of Skinner 1961, the proposed file
+and the DFPT candidate, at 293.15 and 77K. The cell moves the Bragg
+edges. The curves of phonondb (smaller msd) lower the cross section
+without Bragg scattering by 5 to 7% at 1 to 2 Aa and that beyond the
+Bragg cut-off by 2.5% at 8 Aa (293.15K, 2.2% at 77K):
 
 ![Cross sections](results/plots/xs.svg)
 
@@ -194,19 +407,29 @@ as final: plots of the heat capacity against the measured Cp of Gurevich
 et al. 2016 (19.6 to 313 K, with uncertainties) and Robie and Hemingway
 1995 (to 320 K: from about 150 K Cp - Cv and anharmonicity are larger than
 the differences between the candidates), of the entropy against Gurevich et
-al. (smoothed, from 14 K) and Robie and Hemingway (to 1300 K), and of the
-phonon spectra, and the summary of `results/summary.md`.
+al. (smoothed, from 14 K) and Robie and Hemingway (to 1300 K), of the
+displacements of Zn and S against Moss et al. 1980 (and, on request, the
+model of Reid 1983), of the phonon dispersion against Vagelatos et al.
+1974 with the branches of phonondb (and, on request, of the own DFPT), and
+of the phonon spectra (no measured one). The DFPT candidate
+(`ZnS_sg216_Sphalerite_dfpt.ncmat`) is an extra data file there, and the
+summary of `results/summary.md` heads the page.
 
 ## Open issues
 
-- Question in `open.json`: the curves of phonondb mp-10695 (proposed) or
-  those of NCrystal 4.4.6.
-- Measured displacements (Moss, McMullan and Koetzle 1980) and the
-  inelastic neutron scattering spectrum (Vagelatos, Wehe and King 1974)
-  are not held, so the msd of the curves is not checked.
-- Phonons at the measured cell (an own calculation, two atoms) could test
-  whether the remaining excess of the heat capacity of phonondb comes from
-  its PBEsol cell.
+- Question in `open.json`: the curves of phonondb mp-10695 (proposed),
+  those of NCrystal 4.4.6 or those of the own DFPT. No candidate passes
+  all checks.
+- The msd measured by Moss et al. 1980 (natural crystal) is 4 to 6% above
+  that of phonondb at 285 K, and the two diffraction studies differ by 4
+  to 7%. A measurement on pure ZnS would settle whether the calorimetry
+  or the diffraction is right about the low energy modes.
+- Own DFPT with q-points 8x8x8 (about 3 hours on four cores) would remove
+  the interpolation error of the TA branch halfway to L (-4.4%).
+- The Table III values of Moss et al. at 1070 K: B of S (2.644 Aa^2) is
+  1.1% below 8 pi^2 kT / alpha of the same column (2.673 Aa^2, 1.2 standard
+  deviations of B), all other entries agree within 0.4%. Probably a
+  misprint of B or alpha. The comparison uses B as printed.
 
 ## References
 
@@ -222,10 +445,16 @@ phonon spectra, and the summary of `results/summary.md`.
 - M. Cardona, R. K. Kremer, R. Lauck, G. Siegle, A. Munoz, A. H. Romero
   and A. Schindler, Phys. Rev. B 81 (2010) 075207,
   https://doi.org/10.1103/PhysRevB.81.075207, arXiv:0911.5022
-- S. C. Moss, R. K. McMullan and T. F. Koetzle, J. Chem. Phys. 73 (1980)
-  495, https://doi.org/10.1063/1.439845 (not read)
+- B. Moss, R. K. McMullan and T. F. Koetzle, J. Chem. Phys. 73 (1980)
+  495, https://doi.org/10.1063/1.439845
 - N. Vagelatos, D. Wehe and J. S. King, J. Chem. Phys. 60 (1974) 3613,
-  https://doi.org/10.1063/1.1681581 (not read)
+  https://doi.org/10.1063/1.1681581
+- J. S. Reid, Acta Cryst. A39 (1983) 1,
+  https://doi.org/10.1107/S010876738300001X
+- M. Schlipf and F. Gygi, Comput. Phys. Commun. 196 (2015) 36,
+  https://doi.org/10.1016/j.cpc.2015.05.011 (SG15)
+- P. Giannozzi et al., J. Phys.: Condens. Matter 21 (2009) 395502,
+  https://doi.org/10.1088/0953-8984/21/39/395502 (Quantum ESPRESSO)
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021
 - A. Togo, phonondb, mp-10695,

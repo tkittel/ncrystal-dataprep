@@ -28,7 +28,10 @@
 # of the file of NCrystal 4.4.6. Also output/ZnS_sg216_Sphalerite.ncmat, the
 # proposed data file, with the VDOS curves of the later phonondb entry
 # instead, which agree better with the heat capacity measured by Gurevich et
-# al. (2016).
+# al. (2016), and output/ZnS_sg216_Sphalerite_dfpt.ncmat, a candidate with
+# the VDOS curves of the own DFPT calculation (scripts/dft.py).
+
+import json
 
 import NCrystal as NC
 
@@ -113,6 +116,65 @@ References:
  [3]: {cp_ref}
 """ + tail
 
+# The candidate with the curves of the own DFPT calculation
+# (output/vdos_dfpt.txt of scripts/dft.py, at the cell of the data file).
+fn_dfpt = 'ZnS_sg216_Sphalerite_dfpt.ncmat'
+
+# Numbers quoted in its header (printed by scripts/plots.py): the measured
+# phonon frequencies against the branches (rms and mean of nu/nu_calc-1, %),
+# Cv/Cp-1 against Gurevich et al. at 20, 50 and 100K and S/S-1 at 300K (%),
+# and the msd at 285K against Moss et al. (%).
+quoted_dfpt = { 'rms' : '2.5', 'mean' : '1.9', 'c20' : '10', 'c50' : '3.9',
+                'c100' : '2.4', 's300' : '1.2', 'dzn' : '+0.9',
+                'ds' : '-2.3' }
+
+header_dfpt = head + f"""
+The VDOS curves were calculated for NCrystal by density functional
+perturbation theory (Quantum ESPRESSO {{qe}}, PBE, SG15 ONCV pseudopotentials,
+{{ecut:g}} Ry, {{k}} k-points and {{q}} q-points, with Born charges and
+dielectric tensor for the LO-TO splitting) at the cell of Skinner
+(a=5.4093Aa), and Phonopy[1]. PBE favours a larger cell: the pressure on
+this one is {{p:.2f}} GPa. The Fourier interpolation of the {{q}} q-points gives
+transverse acoustic frequencies {{igl:.1f}}% below a direct calculation
+halfway from Gamma to L ({{igx:.1f}}% halfway to X).
+
+The phonon frequencies measured at room temperature [2] are {{rms}}% (rms)
+from the branches of the calculation, {{mean}}% above them on average. The
+harmonic heat capacity is above the measured one [3] by {{c20}}% at 20K,
+{{c50}}% at 50K and {{c100}}% at 100K, and the entropy at 300K is {{s300}}%
+above the measured one (curves too soft). The mean squared displacements
+at 285K are {{dzn}}% (Zn) and {{ds}}% (S) from those measured by neutron
+diffraction [4].
+
+References:
+{phonopy_ref},
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
+ [2]: N. Vagelatos, D. Wehe and J. S. King, "Phonon dispersion and phonon
+      densities of states for ZnS and ZnTe", J. Chem. Phys. 60 (1974)
+      3613, https://doi.org/10.1063/1.1681581
+ [3]: {cp_ref}
+ [4]: B. Moss, R. K. McMullan and T. F. Koetzle, "Temperature dependence
+      of thermal vibrations in cubic ZnS: A comparison of anharmonic
+      models", J. Chem. Phys. 73 (1980) 495,
+      https://doi.org/10.1063/1.439845
+""" + tail
+
+def dfpt_header():
+    # header_dfpt with the settings, pressure and interpolation checks of
+    # output/dft.json.
+    d = json.loads( ( matutils.subdir( 'output' ) / 'dft.json'
+                      ).read_text() )
+    s, c = d['dft'], d['checks']
+    def ta( k ):
+        # Interpolated over direct frequency - 1 of the TA pair (%).
+        return 100 * ( 1 - c[k]['interpolated_thz'][0]
+                       / c[k]['direct_thz'][0] )
+    return header_dfpt.format(
+        qe = s['code'].split()[-1], ecut = s['ecutwfc_ry'],
+        k = 'x'.join( map( str, s['kgrid'] ) ),
+        q = 'x'.join( map( str, s['qgrid'] ) ), p = d['pressure_kbar'] / 10,
+        igl = ta( 'GL' ), igx = ta( 'GX' ), **quoted_dfpt )
+
 def composer( text ):
     comp = NC.NCMATComposer()
     comp.add_comments( [ '<<disableautotitle>>', '',
@@ -133,6 +195,11 @@ def main():
     for col, el in ( ( 1, 'S' ), ( 2, 'Zn' ) ):
         comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos( curves, col ) )
     matutils.write_ncmat( comp, fn, where = 'output' )
+    comp = composer( dfpt_header() )
+    curves = matutils.subdir( 'output' ) / 'vdos_dfpt.txt'
+    for col, el in ( ( 1, 'Zn' ), ( 2, 'S' ) ):
+        comp.set_dyninfo_vdos( el, *phonons.ncmat_vdos( curves, col ) )
+    matutils.write_ncmat( comp, fn_dfpt, where = 'output' )
 
 if __name__ == '__main__':
     main()

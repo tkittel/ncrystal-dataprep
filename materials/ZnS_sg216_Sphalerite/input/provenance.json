@@ -1,4 +1,12 @@
 {
+ "S_ONCV_PBE-1.2.upf": {
+  "doi": "10.1016/j.cpc.2015.05.011",
+  "licence_stated_at": "http://www.quantum-simulation.org/potentials/sg15_oncv/",
+  "origin": "SG15 ONCV pseudopotentials",
+  "retrieved": "2026-12-31",
+  "terms": "CC-BY-SA-4.0",
+  "url": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/S_ONCV_PBE-1.2.upf"
+ },
  "ZnS_sg216_Sphalerite.ncmat": {
   "licence_stated_at": "https://github.com/mctools/ncrystal",
   "origin": "NCrystal standard data library, before the changes made here",
@@ -6,9 +14,17 @@
   "terms": "Apache-2.0",
   "url": "https://github.com/mctools/ncrystal"
  },
+ "Zn_ONCV_PBE-1.2.upf": {
+  "doi": "10.1016/j.cpc.2015.05.011",
+  "licence_stated_at": "http://www.quantum-simulation.org/potentials/sg15_oncv/",
+  "origin": "SG15 ONCV pseudopotentials",
+  "retrieved": "2026-12-31",
+  "terms": "CC-BY-SA-4.0",
+  "url": "http://www.quantum-simulation.org/potentials/sg15_oncv/upf/Zn_ONCV_PBE-1.2.upf"
+ },
  "cod_1100043.cif": {
   "licence_stated_at": "https://www.crystallography.net/cod/",
-  "note": "Jumpertz 1955, a=5.4145(90), cited by the old file",
+  "note": "Jumpertz 1955, a=5.4145(90), cited by the file of NCrystal 4.4.6",
   "origin": "Crystallography Open Database entry 1100043",
   "retrieved": "2026-12-13",
   "terms": "CC0-1.0",
@@ -39,6 +55,14 @@
   "terms": "publication-values",
   "url": "https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json"
  },
+ "moss1980_tables1_3.csv": {
+  "doi": "10.1063/1.439845",
+  "note": "values transcribed from the tables",
+  "origin": "B. Moss, R. K. McMullan and T. F. Koetzle, J. Chem. Phys. 73 (1980) 495",
+  "retrieved": "2027-01-01",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1063/1.439845"
+ },
  "mp-10695.cif": {
   "licence_stated_at": "https://next-gen.materialsproject.org/about/terms",
   "note": "DFT",
@@ -61,5 +85,21 @@
   "retrieved": "2026-12-13",
   "terms": "CC-BY-4.0",
   "url": "https://mdr.nims.go.jp/datasets/e55ae1b3-b556-49b8-a1bd-83a061435410"
+ },
+ "reid1983_fig9.csv": {
+  "doi": "10.1107/S010876738300001X",
+  "note": "values transcribed from the table in the figure",
+  "origin": "J. S. Reid, Acta Cryst. A39 (1983) 1",
+  "retrieved": "2027-01-01",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1107/S010876738300001X"
+ },
+ "vagelatos1974_table2.csv": {
+  "doi": "10.1063/1.1681581",
+  "note": "values transcribed from the table",
+  "origin": "N. Vagelatos, D. Wehe and J. S. King, J. Chem. Phys. 60 (1974) 3613",
+  "retrieved": "2027-01-01",
+  "terms": "publication-values",
+  "url": "https://doi.org/10.1063/1.1681581"
  }
 }

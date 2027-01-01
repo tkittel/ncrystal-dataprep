@@ -6,7 +6,15 @@ Against the adiabatic calorimetry of Gurevich et al. (2016), their harmonic heat
 summary_ncrystal = "4.4.7"
 
 # Validation of ZnS_sg216_Sphalerite.ncmat against the heat capacity and entropy
-# of Gurevich et al. 2016 and Robie and Hemingway 1995.
+# of Gurevich et al. 2016 and Robie and Hemingway 1995, the phonon
+# frequencies of Vagelatos et al. 1974 and the Debye-Waller factors of Moss
+# et al. 1980.
+
+[[datafile]]
+file = "ZnS_sg216_Sphalerite_dfpt.ncmat"
+label = "own DFPT (PBE)"
+reason = "VDOS of the own DFPT calculation (Quantum ESPRESSO, PBE, SG15 ONCV pseudopotentials, 6x6x6 q-points, with Born charges for the LO-TO splitting) at the cell of the data file, where PBE leaves a pressure of 1.45 GPa. Its phonon frequencies are 2.5% (rms) from those measured by Vagelatos, Wehe and King 1974, +1.9% on average (ZnS_sg216_Sphalerite.ncmat: 2.4% and +0.0%). Its harmonic Cv is 10.3%, 3.9%, 2.4% above the Cp of Gurevich et al. 2016 at 20, 50 and 100 K (ZnS_sg216_Sphalerite.ncmat: 5.7%, 2.3%, 0.4%), its entropy at 300 K +1.2% from the measured one (ZnS_sg216_Sphalerite.ncmat: -0.2%). Its msd at 285 K is +0.9% (Zn) and -2.3% (S) from that of Moss, McMullan and Koetzle 1980 (ZnS_sg216_Sphalerite.ncmat: -3.6% and -6.4%)."
+extra = true
 
 [[plot]]
 kind = "heat_capacity"
@@ -44,8 +52,67 @@ literature = "robie1995_zns_entropy"
 divide_by = 2
 gamma = [0, 0]
 
+
+[[plot]]
+kind = "msd"
+title = "displacements of Zn"
+cfg = [""]
+comment = "Isotropic displacements of Zn in ZnS from single crystal neutron diffraction on natural sphalerite by Moss, McMullan and Koetzle 1980 (Table III, refinement with a one-particle potential, B = 8 pi^2 kT / alpha), from 285 to 1173 K. The harmonic msd of ZnS_sg216_Sphalerite.ncmat is -3.6% from them at 285 K and -20.5% at 1173 K, that of the DFPT candidate +0.9% and -16.7%. With its phonon energies changed as the measured entropy implies (thermal expansion, quasi-harmonic), that of ZnS_sg216_Sphalerite.ncmat is -3.3% and -7.3% from them. The quantum form of the same refinement gives 0.01057 Aa^2 at 285 K, -0.9% from the classical one. On request the harmonic values of the lattice dynamical model of Reid 1983 (VSM(Ia), fitted to the phonon frequencies of Vagelatos et al. 1974), calculated, not measured."
+xmin = 5
+xmax = 1200
+
+[[plot.data]]
+literature = "moss1980_zns_zn"
+element = "Zn"
+
+[[plot.data]]
+literature = "reid1983_zns_zn"
+element = "Zn"
+extra = true
+
+[[plot]]
+kind = "msd"
+title = "displacements of S"
+cfg = [""]
+comment = "Isotropic displacements of S in ZnS from single crystal neutron diffraction on natural sphalerite by Moss, McMullan and Koetzle 1980 (Table III, refinement with a one-particle potential, B = 8 pi^2 kT / alpha), from 285 to 1173 K. The harmonic msd of ZnS_sg216_Sphalerite.ncmat is -6.4% from them at 285 K and -17.1% at 1173 K, that of the DFPT candidate -2.3% and -13.3%. With its phonon energies changed as the measured entropy implies (thermal expansion, quasi-harmonic), that of ZnS_sg216_Sphalerite.ncmat is -6.1% and -3.5% from them. The quantum form of the same refinement gives 0.00874 Aa^2 at 285 K, +2.2% from the classical one. On request the harmonic values of the lattice dynamical model of Reid 1983 (VSM(Ia), fitted to the phonon frequencies of Vagelatos et al. 1974), calculated, not measured."
+xmin = 5
+xmax = 1200
+
+[[plot.data]]
+literature = "moss1980_zns_s"
+element = "S"
+
+[[plot.data]]
+literature = "reid1983_zns_s"
+element = "S"
+extra = true
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
+comment = "Phonon frequencies of ZnS measured at room temperature by Vagelatos, Wehe and King 1974 (inelastic neutron scattering, Table II, with the branch labels as published), against the branches of the force constants behind the VDOS of ZnS_sg216_Sphalerite.ncmat (phonondb mp-10695, PBEsol, at its relaxed cell a = 5.3551 Aa) and, on request, of the DFPT candidate. Over the 97 measured frequencies they are +0.0% on average from those of ZnS_sg216_Sphalerite.ncmat (rms 2.4%, at most -7.2%, at small wave vectors along Gamma-L), and +1.9% from those of the DFPT candidate (rms 2.5%)."
+
+[[plot.data]]
+literature = "vagelatos1974_zns"
+
+[[plot.data]]
+literature = "togo_phonondb_mp10695_zns"
+line = true
+line_reason = "Branches computed at steps of 0.01 in xi, smooth"
+vdos_of_cfg = ""
+branch_reason = "Each mode is named by its polarisation, as in the publication: along (0,0,xi) and (xi,xi,xi) L along the line and T across it, along (xi,xi,0) TA and TO polarised along [1-10] (Sigma2) and the other modes (Sigma1) A2, A1, O2 and O1 in the order of frequency. Modes of one kind do not cross, so the order of frequency follows each branch."
+
+[[plot.data]]
+literature = "ncrystal_dataprep_dfpt_zns"
+line = true
+line_reason = "Branches computed at steps of 0.01 in xi, smooth"
+vdos_of_datafile = "ZnS_sg216_Sphalerite_dfpt.ncmat"
+branch_reason = "Each mode is named by its polarisation, as in the publication: along (0,0,xi) and (xi,xi,xi) L along the line and T across it, along (xi,xi,0) TA and TO polarised along [1-10] (Sigma2) and the other modes (Sigma1) A2, A1, O2 and O1 in the order of frequency. Modes of one kind do not cross, so the order of frequency follows each branch."
+extra = true
+
 [[plot]]
 kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
-no_data_reason = "No measured phonon spectrum of ZnS is shown: that of Vagelatos, Wehe and King 1974 (inelastic neutron scattering) is not among the data used. The mean squared displacements at 293 K are 0.0106 (Zn) and 0.0082 Aa^2 (S), with no measured values among the data used."
+no_data_reason = "No measured phonon spectrum of ZnS was found: Vagelatos, Wehe and King 1974 show only the spectra of their fitted models. The measured phonon frequencies are in the plot of the phonon dispersion. The mean squared displacements at 293 K are 0.0106 (Zn) and 0.0082 Aa^2 (S), compared with measured ones in the plots of the displacements."
