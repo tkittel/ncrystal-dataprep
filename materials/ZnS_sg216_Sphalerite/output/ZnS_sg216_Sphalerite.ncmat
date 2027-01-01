@@ -24,9 +24,11 @@ NCMAT v8
 # The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
 # calculation of mp-10695 (with Born charges) in phonondb [2], made at its
 # relaxed cell (a=5.3551Aa). Their harmonic heat capacity is above the
-# measured one [3] by 6% at 20K, 2.3% at 50K and 0.4% at 100K (acoustic
-# phonons slightly too soft), and their entropy at 300K is 0.2% below the
-# measured one.
+# measured one [3] by 6% at 20K, 2.3% at 50K and 0.4% at 100K, and their
+# entropy at 300K is 0.2% below the measured one. The excess comes from
+# modes away from the zone centre: near it the acoustic branches are stiffer
+# than the measured elastic constants give (Debye temperature at 0K 362K
+# against 344K from the values of Berlincourt et al. quoted in [4]).
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
@@ -38,6 +40,9 @@ NCMAT v8
 #       of sphalerite: Implication to sulfide solid-state galvanic cell
 #       measurements", Thermochimica Acta 641 (2016) 14,
 #       https://doi.org/10.1016/j.tca.2016.08.006
+#  [4]: N. Vagelatos, D. Wehe and J. S. King, "Phonon dispersion and phonon
+#       densities of states for ZnS and ZnTe", J. Chem. Phys. 60 (1974)
+#       3613, https://doi.org/10.1063/1.1681581
 #
 # Both sites are cubic (-43m), so their displacements are isotropic (no
 # uij).

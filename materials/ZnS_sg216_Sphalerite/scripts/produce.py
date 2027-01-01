@@ -28,8 +28,9 @@
 # of the file of NCrystal 4.4.6. Also output/ZnS_sg216_Sphalerite.ncmat, the
 # proposed data file, with the VDOS curves of the later phonondb entry
 # instead, which agree better with the heat capacity measured by Gurevich et
-# al. (2016), and output/ZnS_sg216_Sphalerite_dfpt.ncmat, a candidate with
-# the VDOS curves of the own DFPT calculation (scripts/dft.py).
+# al. (2016), and output/ZnS_sg216_Sphalerite_dfpt.ncmat, with the VDOS
+# curves of the own DFPT calculation (scripts/dft.py), whose q-points are
+# not converged: it is kept for comparison, not as a candidate.
 
 import json
 
@@ -98,15 +99,23 @@ References:
  [4]: {cp_ref}
 """ + tail
 
+vagelatos_ref = """\
+N. Vagelatos, D. Wehe and J. S. King, "Phonon dispersion and phonon
+      densities of states for ZnS and ZnTe", J. Chem. Phys. 60 (1974)
+      3613, https://doi.org/10.1063/1.1681581"""
+
 # The proposed file, with the curves of phonondb (output/vdos_phonondb.txt
-# of scripts/phonons.py, at the cell of output/phonons.json):
+# of scripts/phonons.py, at the cell of output/phonons.json). Its numbers
+# are printed by scripts/plots.py.
 header_phonondb = head + f"""
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
 calculation of mp-10695 (with Born charges) in phonondb [2], made at its
 relaxed cell (a=5.3551Aa). Their harmonic heat capacity is above the
-measured one [3] by 6% at 20K, 2.3% at 50K and 0.4% at 100K (acoustic
-phonons slightly too soft), and their entropy at 300K is 0.2% below the
-measured one.
+measured one [3] by 6% at 20K, 2.3% at 50K and 0.4% at 100K, and their
+entropy at 300K is 0.2% below the measured one. The excess comes from
+modes away from the zone centre: near it the acoustic branches are stiffer
+than the measured elastic constants give (Debye temperature at 0K 362K
+against 344K from the values of Berlincourt et al. quoted in [4]).
 
 References:
 {phonopy_ref},
@@ -114,6 +123,7 @@ References:
  [2]: phonondb of A. Togo, ZnS (mp-10695):
     https://mdr.nims.go.jp/datasets/e55ae1b3-b556-49b8-a1bd-83a061435410
  [3]: {cp_ref}
+ [4]: {vagelatos_ref}
 """ + tail
 
 # The candidate with the curves of the own DFPT calculation
@@ -123,40 +133,59 @@ fn_dfpt = 'ZnS_sg216_Sphalerite_dfpt.ncmat'
 # Numbers quoted in its header (printed by scripts/plots.py): the measured
 # phonon frequencies against the branches (rms and mean of nu/nu_calc-1, %),
 # Cv/Cp-1 against Gurevich et al. at 20, 50 and 100K and S/S-1 at 300K (%),
-# and the msd at 285K against Moss et al. (%).
-quoted_dfpt = { 'rms' : '2.5', 'mean' : '1.9', 'c20' : '10', 'c50' : '3.9',
+# the msd at 285K against Moss et al. (%), and C44 of the acoustic slopes
+# against that of Berlincourt et al. (GPa). Those of the 3x3x3 subgrid of
+# the same run (force constants by q2r.x from its 4 irreducible dynamical
+# matrices, README): the interpolation error of the TA branch halfway to L,
+# Cv/Cp-1 at 20K, msd/U-1 at 285K (Zn and S alike) and C44.
+quoted_dfpt = { 'rms' : '2.5', 'mean' : '1.9', 'c20' : '11', 'c50' : '3.9',
                 'c100' : '2.4', 's300' : '1.2', 'dzn' : '+0.9',
-                'ds' : '-2.3' }
+                'ds' : '-2.3', 'c44' : '38.5', 'c44m' : '46.1',
+                'igl3' : '13.5', 'c20q3' : '25', 'msdq3' : '11',
+                'c44q3' : '31' }
 
 header_dfpt = head + f"""
 The VDOS curves were calculated for NCrystal by density functional
-perturbation theory (Quantum ESPRESSO {{qe}}, PBE, SG15 ONCV pseudopotentials,
-{{ecut:g}} Ry, {{k}} k-points and {{q}} q-points, with Born charges and
-dielectric tensor for the LO-TO splitting) at the cell of Skinner
-(a=5.4093Aa), and Phonopy[1]. PBE favours a larger cell: the pressure on
-this one is {{p:.2f}} GPa. The Fourier interpolation of the {{q}} q-points gives
-transverse acoustic frequencies {{igl:.1f}}% below a direct calculation
-halfway from Gamma to L ({{igx:.1f}}% halfway to X).
+perturbation theory (Quantum ESPRESSO[5] {{qe}}, PBE, SG15 ONCV
+pseudopotentials[6], {{ecut:g}} Ry, {{k}} k-points and {{q}} q-points, with
+Born charges and dielectric tensor for the LO-TO splitting) at the cell of
+Skinner (a=5.4093Aa), and Phonopy[1]. PBE favours a larger cell: the
+pressure on this one is {{p:.2f}} GPa.
+
+The {{q}} q-points are not converged, so the heat capacity at low
+temperatures and the mean squared displacements of these curves are no
+basis for judging them. Their Fourier interpolation gives transverse
+acoustic frequencies {{igl:.1f}}% below a direct calculation halfway
+from Gamma to L ({{igx:.1f}}% halfway to X), that of the 3x3x3 subgrid
+{{igl3}}%. From 3x3x3 to {{q}} q-points the harmonic heat capacity at 20K
+falls from {{c20q3}}% to {{c20}}% above the measured one [3], the mean
+squared displacements at 285K from {{msdq3}}% above those measured by
+neutron diffraction [4] to {{dzn}}% (Zn) and {{ds}}% (S), and C44 of the
+acoustic slopes rises from {{c44q3}} to {{c44}} GPa (measured {{c44m}}
+GPa, quoted in [2]).
 
 The phonon frequencies measured at room temperature [2] are {{rms}}% (rms)
 from the branches of the calculation, {{mean}}% above them on average. The
-harmonic heat capacity is above the measured one [3] by {{c20}}% at 20K,
-{{c50}}% at 50K and {{c100}}% at 100K, and the entropy at 300K is {{s300}}%
-above the measured one (curves too soft). The mean squared displacements
-at 285K are {{dzn}}% (Zn) and {{ds}}% (S) from those measured by neutron
-diffraction [4].
+harmonic heat capacity is above the measured one by {{c50}}% at 50K and
+{{c100}}% at 100K, and the entropy at 300K is {{s300}}% above the measured
+one.
 
 References:
 {phonopy_ref},
        https://doi.org/10.1016/j.scriptamat.2015.07.021
- [2]: N. Vagelatos, D. Wehe and J. S. King, "Phonon dispersion and phonon
-      densities of states for ZnS and ZnTe", J. Chem. Phys. 60 (1974)
-      3613, https://doi.org/10.1063/1.1681581
+ [2]: {vagelatos_ref}
  [3]: {cp_ref}
  [4]: B. Moss, R. K. McMullan and T. F. Koetzle, "Temperature dependence
       of thermal vibrations in cubic ZnS: A comparison of anharmonic
       models", J. Chem. Phys. 73 (1980) 495,
       https://doi.org/10.1063/1.439845
+ [5]: P. Giannozzi et al., "QUANTUM ESPRESSO: a modular and open-source
+      software project for quantum simulations of materials", J. Phys.:
+      Condens. Matter 21 (2009) 395502,
+      https://doi.org/10.1088/0953-8984/21/39/395502
+ [6]: M. Schlipf and F. Gygi, "Optimization algorithm for the generation of
+      ONCV pseudopotentials", Comput. Phys. Commun. 196 (2015) 36,
+      https://doi.org/10.1016/j.cpc.2015.05.011
 """ + tail
 
 def dfpt_header():

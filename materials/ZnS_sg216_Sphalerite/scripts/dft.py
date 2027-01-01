@@ -28,9 +28,9 @@
 # 25C, COD 9000107), with Born charges and dielectric tensor for the LO-TO
 # splitting (ph.x computes them at Gamma for insulators). phonondb mp-10695
 # is PBEsol at a=5.355Aa, 1% below the measured cell, and the TA modes of
-# ZnS soften under compression (negative mode Grueneisen parameters), so the
-# cell matters for the heat capacity from 20 to 60K. The folder has no
-# thermal expansion data, so only the cell at 25C. Settings:
+# ZnS soften under compression (negative mode Grueneisen parameters), so
+# this run uses the measured cell. The folder has no thermal expansion data,
+# so only the cell at 25C. Settings:
 # - 80 Ry: the SG15 potentials are optimised up to wave vectors of 8.6 (S)
 #   and 8.0 (Zn) 1/bohr, i.e. 75 and 64 Ry, and Zn needs 80 Ry for converged
 #   stress (docs/tools.md).
@@ -39,12 +39,8 @@
 # - q-points 6x6x6 (16 irreducible), which hold X and L, where the TA
 #   branches are flat. Direct DFPT runs halfway from Gamma to X and to L
 #   (not on the grid) check the Fourier interpolation of the TA branches.
-# On four cores about 1.5 hours, estimated from the run of
-# materials/Cs_sg229 (one atom, k-points 16x16x16, q-points 6x6x6, about 4
-# hours): ph.x uses 1359 k-points summed over the q-points here (direct
-# runs included), against 20263 there, but each costs about 5 times as
-# much (6 perturbations against 3, 13 occupied bands against about 5, about
-# as many plane waves). q-points 8x8x8 would take about 3 hours. Writes
+# On four cores the q-points 6x6x6 (16 irreducible) took about 20 hours,
+# and 8x8x8 has 29 irreducible points. Writes
 # output/dfpt_fc.tar.xz (force constants of q2r with and without the dipole
 # part, SCF input), output/vdos_dfpt.txt (VDOS per element, as
 # scripts/phonons.py writes for phonondb) and output/dft.json (settings,

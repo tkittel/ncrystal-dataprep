@@ -29,9 +29,10 @@
 # dispersion against Vagelatos et al. (1974), the displacements against Moss
 # et al. (1980, 285 to 1173 K) and Reid (1983, calculated), and total cross
 # sections of the file of NCrystal 4.4.6, the same with the quick fix, the
-# proposed file and the DFPT candidate. Also the files for ncrystal-datalib:
-# validation plots, the measured and calculated data, and the DFPT
-# candidate.
+# proposed file and the DFPT candidate (its q-points are not converged, so it
+# is shown in the README only). Elastic constants of the force constants
+# against the measured ones, printed. Also the files for ncrystal-datalib:
+# validation plots and the measured and calculated data.
 
 import csv
 import functools
@@ -50,7 +51,8 @@ elements = ( 'Zn', 'S' )
 OLD = compare.old( 'Ramic (phonondb 2018, OCLIMAX), a=5.4145' )
 FIX = compare.candidate( 'VDOS of NCrystal 4.4.6, a=5.4093 (Skinner 1961)' )
 NEW = compare.proposed( 'phonondb mp-10695 (PBEsol), a=5.4093' )
-DFPT = compare.candidate( 'own DFPT (PBE) at a=5.4093' )
+DFPT = compare.candidate( 'own DFPT (PBE, q-points 6x6x6 not converged)'
+                          ' at a=5.4093' )
 GUR = 'Gurevich et al. 2016'
 VAG = 'Vagelatos, Wehe and King 1974'
 MOSS = 'Moss, McMullan and Koetzle 1980'
@@ -79,6 +81,14 @@ alpha_tprc = ( ( 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280,
                ( 0.4, 0.8, 1.7, 2.6, 3.4, 4.1, 4.7, 5.2, 5.6, 6.0, 6.3, 6.6,
                  6.8, 6.9, 7.0, 7.1 ) )
 bulk_cardona = 76.9e9
+# Elastic constants C11, C12 and C44 (GPa, C44 at constant electric field) at
+# room temperature of Berlincourt, Jaffe and Shiozawa, Phys. Rev. 129 (1963)
+# 1009, as quoted in Table IV (p. 3615, "Observed") of Vagelatos et al.
+# (1974), and C44 at constant electric displacement there: their difference
+# is the measured piezoelectric stiffening of the TA mode along [110]
+# polarised along [001].
+cij_berlincourt = ( 104.5, 65.3, 46.13 )
+c44d_berlincourt = 46.43
 
 def files():
     return ( ( OLD, matutils.subdir( 'input' ) / fn ),
@@ -480,6 +490,83 @@ def print_dispersion():
                                               c['direct_thz'], strict = True )
         ) )
 
+def theta_sound( v, a ):
+    # Debye temperature at 0 K of sound velocities v (m/s, all branches over
+    # the sphere) of ZnS with lattice parameter a (Aa, 8 atoms per cell).
+    return compare.debye_from_sound( np.ravel( v ), 8 / ( a * 1e-10 )**3 )
+
+def theta_cij( c, rho, a ):
+    # Debye temperature at 0 K of cubic elastic constants c (C11, C12, C44 in
+    # GPa) at density rho (kg/m^3) and lattice parameter a (Aa).
+    e = compare.elastic_cubic( *( 1e9 * x for x in c ) )
+    d = compare.sphere_directions( 2000 )
+    return theta_sound( compare.christoffel( e, rho, d ), a )
+
+@functools.cache
+def elastic( src ):
+    # Elastic constants (GPa) of the force constants of src (BRANCHES) from
+    # the acoustic slopes at xi = 0.01 (units 2pi/a of the cubic cell): C11
+    # and C44 from LA and TA along [001], C11 - C12 from twice rho v^2 of the
+    # TA mode along [110] polarised along [1-10] (modes without a
+    # piezoelectric field). Also rho v^2 of the TA mode along [110] polarised
+    # along [001] (C44 plus the piezoelectric stiffening that the
+    # non-analytic term of the Born charges gives), and the Debye temperature
+    # at 0 K of the Cij (Christoffel) and of the slopes over the sphere.
+    ph = branches.phonopy_of( src )
+    A = ph.primitive.cell
+    a = ( 4 * abs( np.linalg.det( A ) ) )**( 1 / 3 )
+    rho = 4 * sum( ph.primitive.masses ) * 1.66053906660e-27 \
+        / ( a * 1e-10 )**3
+    xi = 0.01
+    def acoustic( dirs ):
+        # Sound velocities (m/s), rho v^2 (GPa) and polarisations (cartesian
+        # unit vectors, complex, per row) of the three acoustic modes along
+        # unit vectors dirs, ascending.
+        ph.run_qpoints( xi * np.asarray( dirs, float ) @ A.T / a,
+                        with_eigenvectors = True )
+        v = ph.qpoints.frequencies[:, :3] * 1e12 * a * 1e-10 / xi
+        ev = ph.qpoints.eigenvectors[:, :, :3]
+        pol = ev.reshape( len( v ), -1, 3, 3 ).sum( 1 ).transpose( 0, 2, 1 )
+        pol = pol / np.linalg.norm( pol, axis = 2 )[..., None]
+        return v, rho * v**2 / 1e9, pol
+    _, c100, _ = acoustic( [ ( 0, 0, 1 ) ] )
+    _, c110, p110 = acoustic( [ ( 0.5**0.5, 0.5**0.5, 0 ) ] )
+    c11, c44 = c100[0][2], c100[0][0]
+    c12 = c11 - 2 * c110[0][np.argmax( abs( p110[0] @ ( 1, -1, 0 ) ) )]
+    t001 = c110[0][np.argmax( abs( p110[0][:, 2] ) )]
+    v, _, _ = acoustic( compare.sphere_directions( 2000 ) )
+    return { 'cij' : ( c11, c12, c44 ), 't001' : t001,
+             'theta_cij' : theta_cij( ( c11, c12, c44 ), rho, a ),
+             'theta_slopes' : theta_sound( v, a ) }
+
+def theta_measured():
+    # Debye temperature at 0 K of the elastic constants of Berlincourt et
+    # al., at the density and cell of the data file.
+    info = NC.createInfo( str( matutils.subdir( 'results' ) / fn ) )
+    return theta_cij( cij_berlincourt, 1e3 * info.density,
+                      info.structure_info['a'] )
+
+def theta_file( f ):
+    # Debye temperature at 0 K of the curves of a data file (from Cv at 1 K,
+    # E^2 below the first point of the curves).
+    return compare.debye_from_t3( compare.cv_file( f, [ 1.0 ] )[0] )
+
+def print_elastic():
+    print( f'Berlincourt et al. 1963 (in Table IV of {VAG}): C11, C12, C44'
+           f' {", ".join( f"{x:g}" for x in cij_berlincourt )} GPa,'
+           f' C44(D)-C44(E) {c44d_berlincourt - cij_berlincourt[2]:.2f} GPa,'
+           f' theta0 {theta_measured():.0f} K' )
+    for lbl, src in BRANCHES.items():
+        e = elastic( src )
+        print( f'{lbl}: C11, C12, C44 '
+               f'{", ".join( f"{x:.1f}" for x in e["cij"] )} GPa, rho v^2 of'
+               f' TA [110] polarised along [001] {e["t001"]:.1f} GPa, theta0'
+               f' of the Cij {e["theta_cij"]:.0f} K, of the slopes'
+               f' {e["theta_slopes"]:.0f} K' )
+    for lbl, f in thermo_files():
+        print( f'{lbl}: theta0 of the curves (Cv at 1 K) {theta_file( f ):.0f}'
+               ' K' )
+
 def pct( x ):
     # A relative difference as a percentage, without sign.
     return f'{100 * abs( x ):.1f}%'
@@ -521,15 +608,24 @@ def numbers():
             'raw' : [ ( u / cp )[x].mean() for x in ranges ] }
     return out, unc
 
+CP_CV_AT = ( 100.0, 150.0, 200.0, 300.0 )
+
+def cp_minus_cv_of():
+    # Cp - Cv (J/(K mol atoms)) and the smoothed Cp of Gurevich et al. at the
+    # temperatures of CP_CV_AT.
+    Tg, cpg, _ = gurevich( 2 )
+    at = np.array( CP_CV_AT )
+    ta, al = ( np.asarray( x, dtype = float ) for x in alpha_tprc )
+    return ( compare.cp_minus_cv( files()[2][1], at,
+                                  3e-6 * np.interp( at, ta, al ),
+                                  bulk_cardona ),
+             np.interp( at, Tg, cpg ) / 2 )
+
 def cp_minus_cv():
     # Cp - Cv over the smoothed Cp of Gurevich et al., and Cv/(Cp - (Cp -
     # Cv)) - 1 of the curves, at 100, 150, 200 and 300K.
-    Tg, cpg, _ = gurevich( 2 )
-    at = np.array( [ 100.0, 150.0, 200.0, 300.0 ] )
-    c = np.interp( at, Tg, cpg ) / 2
-    ta, al = ( np.asarray( x, dtype = float ) for x in alpha_tprc )
-    d = compare.cp_minus_cv( files()[2][1], at,
-                             3e-6 * np.interp( at, ta, al ), bulk_cardona )
+    at = np.array( CP_CV_AT )
+    d, c = cp_minus_cv_of()
     print( 'Cp - Cv over Cp (Gurevich et al.) at', ', '.join(
         f'{t:g}K {x:.3f} J/(K mol atoms) {100 * x / y:.2f}%'
         for t, x, y in zip( at, d, c, strict = True ) ) )
@@ -550,21 +646,27 @@ def validation():
     m = msd_at( files()[2][1] )
     cv3 = lambda d: ', '.join( pct( d['cv'][i[t]] ) # noqa: E731
                                 for t in ( 20, 50, 100 ) )
+    ela = elastic( 'phonondb' )
+    d, c = cp_minus_cv_of()
     cp_comment = (
         f'{GUR} (adiabatic calorimetry, uncertainties of 95% evaluated by'
         f' NIST TRC) and Robie and Hemingway 1995 (an evaluation). The'
         f' harmonic Cv of {fn} (phonondb mp-10695) is above the measured Cp'
         f' by {cv3( new )} at 20, 50 and 100 K (uncertainties'
-        f' {", ".join( pct( unc["cv"][i[t]] ) for t in ( 20, 50, 100 ) )}):'
-        ' its acoustic phonons are slightly too soft (Cv can not exceed Cp,'
-        ' so the excess is a lower bound of the error). The curves made with'
-        ' OCLIMAX from the 2018 version of phonondb mp-10695 are softer,'
-        f' {cv3( old )} above. From about'
-        ' 150 K both lie below Cp by more than they differ (thermal'
-        f' expansion and anharmonicity: {spct( new["cv"][i[300]] )} and'
-        f' {spct( old["cv"][i[300]] )} at 300 K), so only below 150 K does'
-        ' the heat capacity tell them apart. The plot ends with the'
-        ' measurements, at 320 K.'
+        f' {", ".join( pct( unc["cv"][i[t]] ) for t in ( 20, 50, 100 ) )}),'
+        ' so it has too many modes at low energies (Cv can not exceed Cp, so'
+        ' the excess is a lower bound of the error). These are not the'
+        ' acoustic modes near the zone centre: the Debye temperature at 0 K'
+        f' of its elastic constants is {ela["theta_cij"]:.0f} K, against'
+        f' {theta_measured():.0f} K of those measured by Berlincourt, Jaffe'
+        ' and Shiozawa 1963. The curves made with OCLIMAX from the'
+        f' 2018 version of phonondb mp-10695 are softer, {cv3( old )} above.'
+        ' From about 150 K both lie below Cp by more than they differ'
+        f' ({spct( new["cv"][i[300]] )} and {spct( old["cv"][i[300]] )} at'
+        f' 300 K, where Cp - Cv from thermal expansion is only'
+        f' {pct( d[-1] / c[-1] )}: the rest is anharmonicity, or modes too'
+        ' stiff at high energies), so only below 150 K does the heat capacity'
+        ' tell them apart. The plot ends with the measurements, at 320 K.'
         ' The three points of Gurevich et al. below 19 K are left out: they'
         ' are 10 to 48% below the smoothed values of the publication, which'
         ' do not follow them.' )
@@ -589,25 +691,10 @@ def validation():
         f' dispersion. The mean squared displacements at 293 K are'
         f' {m["Zn"]:.4f} (Zn) and {m["S"]:.4f} Aa^2 (S), compared with'
         f' measured ones in the plots of the displacements.' )
-    dev = { lbl : branches.summary( src ) for lbl, src in BRANCHES.items() }
+    dev = branches.summary( 'phonondb' )
     Tm, mn = msd_numbers()
     k = { t : j for j, t in enumerate( Tm ) }
     dm = lambda lbl, el, t, j = 0: spct( mn[lbl][el][j][k[t]] ) # noqa: E731
-    dfpt = n[DFPT]
-    datafile_reason = (
-        'VDOS of the own DFPT calculation (Quantum ESPRESSO, PBE, SG15 ONCV'
-        ' pseudopotentials, 6x6x6 q-points, with Born charges for the LO-TO'
-        ' splitting) at the cell of the data file, where PBE leaves a'
-        ' pressure of 1.45 GPa. Its phonon frequencies are'
-        f' {pct( dev[DFPT][2] )} (rms) from those measured by {VAG},'
-        f' {spct( dev[DFPT][1] )} on average ({fn}:'
-        f' {pct( dev[NEW][2] )} and {spct( dev[NEW][1] )}). Its harmonic Cv'
-        f' is {cv3( dfpt )} above the Cp of {GUR} at 20, 50 and 100 K ({fn}:'
-        f' {cv3( new )}), its entropy at 300 K {spct( dfpt["s"][i[300]] )}'
-        f' from the measured one ({fn}: {spct( new["s"][i[300]] )}). Its msd'
-        f' at 285 K is {dm( DFPT, "Zn", 285 )} (Zn) and'
-        f' {dm( DFPT, "S", 285 )} (S) from that of {MOSS} ({fn}:'
-        f' {dm( NEW, "Zn", 285 )} and {dm( NEW, "S", 285 )}).' )
     qs = moss_qs()
     _, B = moss()
     def msd_comment( el ):
@@ -619,8 +706,7 @@ def validation():
             ' III, refinement with a one-particle potential, B = 8 pi^2 kT /'
             ' alpha), from 285 to 1173 K. The harmonic msd of'
             f' {fn} is {dm( NEW, el, 285 )} from them at 285 K and'
-            f' {dm( NEW, el, 1173 )} at 1173 K, that of the DFPT candidate'
-            f' {dm( DFPT, el, 285 )} and {dm( DFPT, el, 1173 )}. With its'
+            f' {dm( NEW, el, 1173 )} at 1173 K. With its'
             ' phonon energies changed as the measured entropy implies'
             ' (thermal expansion, quasi-harmonic), that of'
             f' {fn} is {dm( NEW, el, 285, 1 )} and'
@@ -635,13 +721,11 @@ def validation():
         ' (inelastic neutron scattering, Table II, with the branch labels as'
         ' published), against the branches of the force constants behind the'
         f' VDOS of {fn} (phonondb mp-10695, PBEsol, at its relaxed cell'
-        ' a = 5.3551 Aa) and, on request, of the DFPT candidate. Over the'
-        f' {dev[NEW][0]} measured frequencies they are'
-        f' {spct( dev[NEW][1] )} on average from those of {fn} (rms'
-        f' {pct( dev[NEW][2] )}, at most {spct( dev[NEW][3] )}, at small'
-        ' wave vectors along Gamma-L), and'
-        f' {spct( dev[DFPT][1] )} from those of the DFPT candidate (rms'
-        f' {pct( dev[DFPT][2] )}).' )
+        f' a = 5.3551 Aa). Over the {dev[0]} measured frequencies they are'
+        f' {spct( dev[1] )} on average from those of {fn} (rms'
+        f' {pct( dev[2] )}, at most {spct( dev[3] )}, at small wave vectors'
+        ' along Gamma-L, where its TA branch is stiffer than the measured'
+        ' one).' )
     branch_reason = (
         'Each mode is named by its polarisation, as in the publication: along'
         ' (0,0,xi) and (xi,xi,xi) L along the line and T across it, along'
@@ -673,12 +757,6 @@ extra = true
 # of Gurevich et al. 2016 and Robie and Hemingway 1995, the phonon
 # frequencies of Vagelatos et al. 1974 and the Debye-Waller factors of Moss
 # et al. 1980.
-
-[[datafile]]
-file = "{fn_dfpt}"
-label = "own DFPT (PBE)"
-reason = {q( datafile_reason )}
-extra = true
 
 [[plot]]
 kind = "heat_capacity"
@@ -733,14 +811,6 @@ line_reason = {q( line_reason )}
 vdos_of_cfg = ""
 branch_reason = {q( branch_reason )}
 
-[[plot.data]]
-literature = "ncrystal_dataprep_dfpt_zns"
-line = true
-line_reason = {q( line_reason )}
-vdos_of_datafile = "{fn_dfpt}"
-branch_reason = {q( branch_reason )}
-extra = true
-
 [[plot]]
 kind = "vdos"
 title = "phonon spectra"
@@ -758,8 +828,7 @@ def bands_series( src ):
 def datalib_dynamics():
     # Literature files of the phonon frequencies of Vagelatos et al., the
     # Debye-Waller factors of Moss et al. and Reid, and the branches of
-    # phonondb and of the own DFPT, and the DFPT candidate.
-    compare.export_datafile( fn_dfpt )
+    # phonondb.
     along = (
         ', along (0,0,xi) (Gamma-X), (xi,xi,0) (Gamma-K-X, K at xi = 0.75 and'
         ' X at xi = 1) and (xi,xi,xi) (Gamma-L) in units of 2 pi/a of the'
@@ -845,23 +914,6 @@ def datalib_dynamics():
         f' {fn}, at its relaxed cell (a = 5.3551 Aa)' + along + named,
         'dispersion', bands_series( 'phonondb' ), terms = 'CC-BY-4.0',
         stated_at = url, calculated = True )
-    own = { 'authors' : [ 'NCrystal developers' ], 'title' : 'DFPT'
-            f' calculation of ZnS, for {fn_dfpt}', 'publication' :
-            'ncrystal-dataprep (materials/ZnS_sg216_Sphalerite)', 'year' :
-            2027, 'url' : 'https://github.com/tkittel/ncrystal-dataprep/'
-            'blob/HEAD/materials/ZnS_sg216_Sphalerite/README.md'
-            '#own-calculation' }
-    compare.export_literature(
-        'ncrystal_dataprep_dfpt_zns', own, 'Phonon branches of ZnS'
-        ' calculated with phonopy from force constants of density functional'
-        ' perturbation theory (Quantum ESPRESSO, PBE, SG15 ONCV'
-        ' pseudopotentials, 80 Ry, 6x6x6 k-points and q-points, Born charges'
-        ' and dielectric tensor for the LO-TO splitting) at a = 5.4093 Aa,'
-        f' the calculation behind the VDOS of {fn_dfpt}' + along + named
-        + ' How it was done: the section Own calculation of the reference.',
-        'dispersion', bands_series( 'dfpt' ), calculated = True,
-        terms = 'Apache-2.0',
-        stated_at = 'https://github.com/tkittel/ncrystal-dataprep' )
 
 def datalib():
     # Files for ncrystal-datalib, for the proposed data file as final:
@@ -959,6 +1011,7 @@ def main():
     cp_minus_cv()
     plot_dispersion( plt )
     print_dispersion()
+    print_elastic()
     moss_check()
     plot_msd( plt )
     print_msd()

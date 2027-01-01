@@ -1332,7 +1332,7 @@ L 58.722232 100.30308
 " style="fill: none; stroke-dasharray: 6.4,1.6,1,1.6; stroke-dashoffset: 0; stroke: #1f77b4"/>
     </g>
     <g id="text_22">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="64.322232" y="102.75308" transform="rotate(-0 64.322232 102.75308)">alternative: own DFPT (PBE) at a=5.4093, 293.15K</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="64.322232" y="102.75308" transform="rotate(-0 64.322232 102.75308)">alternative: own DFPT (PBE, q-points 6x6x6 not converged) at a=5.4093, 293.15K</text>
     </g>
     <g id="line2d_28">
      <path d="M 44.722232 112.272807 
@@ -1368,7 +1368,7 @@ L 58.722232 148.181987
 " style="fill: none; stroke-dasharray: 6.4,1.6,1,1.6; stroke-dashoffset: 0; stroke: #ff7f0e"/>
     </g>
     <g id="text_26">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="64.322232" y="150.631987" transform="rotate(-0 64.322232 150.631987)">alternative: own DFPT (PBE) at a=5.4093, 77K</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="64.322232" y="150.631987" transform="rotate(-0 64.322232 150.631987)">alternative: own DFPT (PBE, q-points 6x6x6 not converged) at a=5.4093, 77K</text>
     </g>
    </g>
   </g>
@@ -1898,76 +1898,76 @@ L 455.016088 213.86274
    </g>
    <g id="legend_2">
     <g id="line2d_53">
-     <path d="M 178.541244 224.49399 
-L 185.541244 224.49399 
-L 192.541244 224.49399 
+     <path d="M 157.955776 224.49399 
+L 164.955776 224.49399 
+L 171.955776 224.49399 
 " style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1f77b4"/>
     </g>
     <g id="text_43">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="198.141244" y="226.94399" transform="rotate(-0 198.141244 226.94399)">NCrystal 4.4.6 stdlib: Ramic (phonondb 2018, OCLIMAX), a=5.4145, 293.15K</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="177.555776" y="226.94399" transform="rotate(-0 177.555776 226.94399)">NCrystal 4.4.6 stdlib: Ramic (phonondb 2018, OCLIMAX), a=5.4145, 293.15K</text>
     </g>
     <g id="line2d_54">
-     <path d="M 178.541244 236.463717 
-L 185.541244 236.463717 
-L 192.541244 236.463717 
+     <path d="M 157.955776 236.463717 
+L 164.955776 236.463717 
+L 171.955776 236.463717 
 " style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #1f77b4"/>
     </g>
     <g id="text_44">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="198.141244" y="238.913717" transform="rotate(-0 198.141244 238.913717)">alternative: VDOS of NCrystal 4.4.6, a=5.4093 (Skinner 1961), 293.15K</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="177.555776" y="238.913717" transform="rotate(-0 177.555776 238.913717)">alternative: VDOS of NCrystal 4.4.6, a=5.4093 (Skinner 1961), 293.15K</text>
     </g>
     <g id="line2d_55">
-     <path d="M 178.541244 248.433443 
-L 185.541244 248.433443 
-L 192.541244 248.433443 
+     <path d="M 157.955776 248.433443 
+L 164.955776 248.433443 
+L 171.955776 248.433443 
 " style="fill: none; stroke: #1f77b4; stroke-linecap: square"/>
     </g>
     <g id="text_45">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="198.141244" y="250.883443" transform="rotate(-0 198.141244 250.883443)">PROPOSED: phonondb mp-10695 (PBEsol), a=5.4093, 293.15K</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="177.555776" y="250.883443" transform="rotate(-0 177.555776 250.883443)">PROPOSED: phonondb mp-10695 (PBEsol), a=5.4093, 293.15K</text>
     </g>
     <g id="line2d_56">
-     <path d="M 178.541244 260.40317 
-L 185.541244 260.40317 
-L 192.541244 260.40317 
+     <path d="M 157.955776 260.40317 
+L 164.955776 260.40317 
+L 171.955776 260.40317 
 " style="fill: none; stroke-dasharray: 6.4,1.6,1,1.6; stroke-dashoffset: 0; stroke: #1f77b4"/>
     </g>
     <g id="text_46">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="198.141244" y="262.85317" transform="rotate(-0 198.141244 262.85317)">alternative: own DFPT (PBE) at a=5.4093, 293.15K</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="177.555776" y="262.85317" transform="rotate(-0 177.555776 262.85317)">alternative: own DFPT (PBE, q-points 6x6x6 not converged) at a=5.4093, 293.15K</text>
     </g>
     <g id="line2d_57">
-     <path d="M 178.541244 272.372896 
-L 185.541244 272.372896 
-L 192.541244 272.372896 
+     <path d="M 157.955776 272.372896 
+L 164.955776 272.372896 
+L 171.955776 272.372896 
 " style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #ff7f0e"/>
     </g>
     <g id="text_47">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="198.141244" y="274.822896" transform="rotate(-0 198.141244 274.822896)">NCrystal 4.4.6 stdlib: Ramic (phonondb 2018, OCLIMAX), a=5.4145, 77K</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="177.555776" y="274.822896" transform="rotate(-0 177.555776 274.822896)">NCrystal 4.4.6 stdlib: Ramic (phonondb 2018, OCLIMAX), a=5.4145, 77K</text>
     </g>
     <g id="line2d_58">
-     <path d="M 178.541244 284.342623 
-L 185.541244 284.342623 
-L 192.541244 284.342623 
+     <path d="M 157.955776 284.342623 
+L 164.955776 284.342623 
+L 171.955776 284.342623 
 " style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #ff7f0e"/>
     </g>
     <g id="text_48">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="198.141244" y="286.792623" transform="rotate(-0 198.141244 286.792623)">alternative: VDOS of NCrystal 4.4.6, a=5.4093 (Skinner 1961), 77K</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="177.555776" y="286.792623" transform="rotate(-0 177.555776 286.792623)">alternative: VDOS of NCrystal 4.4.6, a=5.4093 (Skinner 1961), 77K</text>
     </g>
     <g id="line2d_59">
-     <path d="M 178.541244 296.312349 
-L 185.541244 296.312349 
-L 192.541244 296.312349 
+     <path d="M 157.955776 296.312349 
+L 164.955776 296.312349 
+L 171.955776 296.312349 
 " style="fill: none; stroke: #ff7f0e; stroke-linecap: square"/>
     </g>
     <g id="text_49">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="198.141244" y="298.762349" transform="rotate(-0 198.141244 298.762349)">PROPOSED: phonondb mp-10695 (PBEsol), a=5.4093, 77K</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="177.555776" y="298.762349" transform="rotate(-0 177.555776 298.762349)">PROPOSED: phonondb mp-10695 (PBEsol), a=5.4093, 77K</text>
     </g>
     <g id="line2d_60">
-     <path d="M 178.541244 308.282076 
-L 185.541244 308.282076 
-L 192.541244 308.282076 
+     <path d="M 157.955776 308.282076 
+L 164.955776 308.282076 
+L 171.955776 308.282076 
 " style="fill: none; stroke-dasharray: 6.4,1.6,1,1.6; stroke-dashoffset: 0; stroke: #ff7f0e"/>
     </g>
     <g id="text_50">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="198.141244" y="310.732076" transform="rotate(-0 198.141244 310.732076)">alternative: own DFPT (PBE) at a=5.4093, 77K</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="177.555776" y="310.732076" transform="rotate(-0 177.555776 310.732076)">alternative: own DFPT (PBE, q-points 6x6x6 not converged) at a=5.4093, 77K</text>
     </g>
    </g>
   </g>

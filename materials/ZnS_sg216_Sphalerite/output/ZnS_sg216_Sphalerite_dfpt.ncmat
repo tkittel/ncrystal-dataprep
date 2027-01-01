@@ -22,21 +22,29 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-10695
 #
 # The VDOS curves were calculated for NCrystal by density functional
-# perturbation theory (Quantum ESPRESSO 7.6, PBE, SG15 ONCV pseudopotentials,
-# 80 Ry, 6x6x6 k-points and 6x6x6 q-points, with Born charges and
-# dielectric tensor for the LO-TO splitting) at the cell of Skinner
-# (a=5.4093Aa), and Phonopy[1]. PBE favours a larger cell: the pressure on
-# this one is 1.45 GPa. The Fourier interpolation of the 6x6x6 q-points gives
-# transverse acoustic frequencies 4.4% below a direct calculation
-# halfway from Gamma to L (1.0% halfway to X).
+# perturbation theory (Quantum ESPRESSO[5] 7.6, PBE, SG15 ONCV
+# pseudopotentials[6], 80 Ry, 6x6x6 k-points and 6x6x6 q-points, with
+# Born charges and dielectric tensor for the LO-TO splitting) at the cell of
+# Skinner (a=5.4093Aa), and Phonopy[1]. PBE favours a larger cell: the
+# pressure on this one is 1.45 GPa.
+#
+# The 6x6x6 q-points are not converged, so the heat capacity at low
+# temperatures and the mean squared displacements of these curves are no
+# basis for judging them. Their Fourier interpolation gives transverse
+# acoustic frequencies 4.4% below a direct calculation halfway
+# from Gamma to L (1.0% halfway to X), that of the 3x3x3 subgrid
+# 13.5%. From 3x3x3 to 6x6x6 q-points the harmonic heat capacity at 20K
+# falls from 25% to 11% above the measured one [3], the mean
+# squared displacements at 285K from 11% above those measured by
+# neutron diffraction [4] to +0.9% (Zn) and -2.3% (S), and C44 of the
+# acoustic slopes rises from 31 to 38.5 GPa (measured 46.1
+# GPa, quoted in [2]).
 #
 # The phonon frequencies measured at room temperature [2] are 2.5% (rms)
 # from the branches of the calculation, 1.9% above them on average. The
-# harmonic heat capacity is above the measured one [3] by 10% at 20K,
-# 3.9% at 50K and 2.4% at 100K, and the entropy at 300K is 1.2%
-# above the measured one (curves too soft). The mean squared displacements
-# at 285K are +0.9% (Zn) and -2.3% (S) from those measured by neutron
-# diffraction [4].
+# harmonic heat capacity is above the measured one by 3.9% at 50K and
+# 2.4% at 100K, and the entropy at 300K is 1.2% above the measured
+# one.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
@@ -53,6 +61,13 @@ NCMAT v8
 #       of thermal vibrations in cubic ZnS: A comparison of anharmonic
 #       models", J. Chem. Phys. 73 (1980) 495,
 #       https://doi.org/10.1063/1.439845
+#  [5]: P. Giannozzi et al., "QUANTUM ESPRESSO: a modular and open-source
+#       software project for quantum simulations of materials", J. Phys.:
+#       Condens. Matter 21 (2009) 395502,
+#       https://doi.org/10.1088/0953-8984/21/39/395502
+#  [6]: M. Schlipf and F. Gygi, "Optimization algorithm for the generation of
+#       ONCV pseudopotentials", Comput. Phys. Commun. 196 (2015) 36,
+#       https://doi.org/10.1016/j.cpc.2015.05.011
 #
 # Both sites are cubic (-43m), so their displacements are isotropic (no
 # uij).
