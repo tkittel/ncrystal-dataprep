@@ -22,10 +22,11 @@
 ################################################################################
 
 # Writes MgO_sg225_Periclase.ncmat: rock salt structure of Hazen (1976, COD
-# 9000490) and the VDOS curves of the earlier file. Also output/ with the
+# 9000490) and the VDOS curves of NCrystal 4.4.6. Also output/ with the
 # proposed dynamics (VDOS curves of the breathing shell model D of
 # Sangster et al. 1970, scripts/shellmodel.py) and, for comparisons only,
-# those of the Materials Project and of phonondb (scripts/phonons.py).
+# those of their shell model G and of the Materials Project and phonondb
+# (scripts/phonons.py).
 
 import csv
 import json
@@ -42,7 +43,8 @@ cell = { 'a' : 4.211, 'b' : 4.211, 'c' : 4.211, 'alpha' : 90, 'beta' : 90,
 sites = [ ( 'Mg', 0, 0, 0 ), ( 'O', 0.5, 0.5, 0.5 ) ]
 # Lowest energy (eV) of the curves of the shell model in the data file:
 # below, NCrystal extends them as E^2, as sound waves do (VDOS/E^2 of the
-# curves is constant within 2% from 3 to 9meV, noisier below).
+# curves of models D and G varies by at most 6% from 3 to 9meV, max over
+# min, and is noisier below).
 emin_shell = 0.003
 
 header = """
@@ -113,6 +115,27 @@ temperature ({theta:.0f}K) is below the 946K measured at 0K [BBM] (the
 ultrasonic elastic constants at room temperature [YON] give
 {theta_y:.0f}K). Their mean squared
 displacements at 293K are {mmg} (Mg) and {mo}Aa^2 (O).
+
+WRAP MEASURED
+"""
+
+dyn_shell_g = """\
+WRAP The VDOS curves were calculated for NCrystal on a 120x120x120 mesh from the
+breathing shell model G of Sangster et al. [SPS] (Table 3: rigid Mg, O with
+a shell that can also change its radius) at a=4.211Aa. All nine of its
+parameters are fitted to the phonons measured by inelastic neutron
+scattering at room temperature, none to the elastic and dielectric
+constants: its static and high frequency dielectric constants differ from
+the measured ones by {eps0:+.0%} and {epsi:+.0%} [SPS]. It gives the sound
+velocities of the elastic constants measured by ultrasound [YON] within
+{sound_y:.1%}, and the longitudinal optical frequencies measured by
+neutrons within {lo:.1f}THz. Below {emin:g}meV the curves follow the E^2
+law of sound waves. Their harmonic heat capacity differs from the measured
+one [BBM] by {c20:+.1%} at 20K, {c50:+.1%} at 50K and {c100:+.1%} at 100K,
+and from that of NIST-JANAF [JANAF] by {c298:+.1%} at 298.15K, and their
+entropy at 298.15K by {s298:+.1%}. Their Debye temperature at low
+temperatures is {theta:.0f}K (946K measured at 0K [BBM]). Their mean
+squared displacements at 293K are {mmg} (Mg) and {mo}Aa^2 (O).
 
 WRAP MEASURED
 """
@@ -291,6 +314,16 @@ def elastic_velocities( rho = None, c = None ):
           ( '[111]', '[1-10]' ) : ( c11 - c12 + c44 ) / 3 }
     return [ ( d, p, np.sqrt( x / rho ) / 1e3 ) for ( d, p ), x in v.items() ]
 
+def eps_deviations( source ):
+    # Static and high frequency dielectric constants of a model of Table 4
+    # of Sangster et al. over the measured ones - 1.
+    r = { x['source'] : x for x in csv.DictReader(
+        line for line in ( matutils.subdir( 'input' )
+                           / 'sangster1970_table4.csv' ).read_text()
+        .splitlines() if not line.startswith( '#' ) ) }
+    return { k : float( r[source][c] ) / float( r['Experiment'][c] ) - 1
+             for k, c in ( ( 'eps0', 'eps0' ), ( 'epsi', 'eps_inf' ) ) }
+
 def yoneda_c():
     # Adiabatic elastic constants C11, C12, C44 (GPa) of MgO at room
     # temperature measured by Yoneda 1990 (Table 4).
@@ -341,6 +374,14 @@ def main():
            sound = abs( sound_deviation( sound_d ) ),
            sound_y = abs( sound_deviation( sound_d, c = yoneda_c() ) ),
            theta_y = elastic_debye( yoneda_c() ) )
+    sound_g = json.loads( ( matutils.subdir( 'output' ) / 'shellmodel.json' )
+                          .read_text() )['models']['G']['sound']
+    write( curves( 'sangsterG', emin_shell ), dyn_shell_g,
+           fn.replace( '.ncmat', '_shellG.ncmat' ), 'output',
+           emin = 1e3 * emin_shell,
+           lo = np.abs( lo_deviations( 'G' ) ).max(),
+           sound_y = abs( sound_deviation( sound_g, c = yoneda_c() ) ),
+           **eps_deviations( 'Model G' ) )
     write( curves( 'mp' ), dyn_mp, fn.replace( '.ncmat', '_mp.ncmat' ),
            'output' )
     write( curves( 'phonondb' ), dyn_phonondb,

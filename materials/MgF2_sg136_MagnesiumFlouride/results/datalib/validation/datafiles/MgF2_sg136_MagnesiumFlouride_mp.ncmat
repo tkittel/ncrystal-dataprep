@@ -30,11 +30,10 @@ NCMAT v8
 # charges and dielectric tensor of the same calculation. These force constants
 # are unstable: the shear wave along [110] has imaginary frequencies near
 # Gamma (down to -1.5 THz), which are left out of the curves. Their harmonic
-# heat capacity differs from the measured one [3] by +3.5% at 60K and +2.9%
-# at 100K, and their entropy at 298K by +0.0%. The mean squared displacements
-# at 300K are 0.0066Aa^2 (Mg) and 0.0094Aa^2 (F), while neutron diffraction on
-# a single crystal gives 0.0047 (Mg) and 0.0079Aa^2 (F) [4], and older X-ray
-# refinements up to 0.008 (Mg) and 0.012Aa^2 (F).
+# heat capacity differs from the measured one [3] by +3.5% at 58K and +2.9%
+# at 104K, and their entropy gain from 51 to 298K by +0.6%. The mean squared
+# displacements at 300K are 0.0066Aa^2 (Mg) and 0.0094Aa^2 (F), while neutron
+# diffraction on a single crystal gives 0.0047 (Mg) and 0.0079Aa^2 (F) [4].
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
 # Phonopy [1] for 293K, from the PBEsol phonon calculation of mp-1249

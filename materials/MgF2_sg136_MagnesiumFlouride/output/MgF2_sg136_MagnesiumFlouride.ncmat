@@ -28,15 +28,15 @@ NCMAT v8
 # The VDOS curves were calculated for NCrystal with Phonopy [1] from
 # Density Functional Perturbation Theory (DFPT) as implemented in Quantum
 # ESPRESSO 7.6, with the LDA functional and norm-conserving pseudopotentials,
-# at the measured cell of this file (where the LDA gives a pressure of -26
-# kbar), with the position of F relaxed there (x=0.3032, cutoff 400 Ry) and
-# 150 Ry for the phonons, with a 3x3x5 k-point mesh, force constants from a
-# 2x2x3 q-point grid, and the non-analytic term from the calculated Born
+# at the measured cell (a=4.6213Aa, c=3.0519Aa, where the LDA gives a pressure
+# of -26 kbar), with the position of F relaxed there (x=0.3032, cutoff 400 Ry)
+# and 150 Ry for the phonons, with a 3x3x5 k-point mesh, force constants from
+# a 2x2x3 q-point grid, and the non-analytic term from the calculated Born
 # charges and dielectric tensor. Their harmonic heat capacity differs from the
-# measured one [2] by +4.4% at 60K and +3.3% at 100K, and their entropy at
-# 298K by +0.2%. The mean squared displacements at 300K are 0.0058Aa^2 (Mg)
-# and 0.0088Aa^2 (F), while neutron diffraction on a single crystal gives
-# 0.0047 (Mg) and 0.0079Aa^2 (F) [3].
+# measured one [2] by +4.4% at 58K and +3.3% at 104K, and their entropy gain
+# from 51 to 298K by +0.8%. The mean squared displacements at 300K are
+# 0.0058Aa^2 (Mg) and 0.0088Aa^2 (F), while neutron diffraction on a single
+# crystal gives 0.0047 (Mg) and 0.0079Aa^2 (F) [3].
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
 # Phonopy [1] for 293K, from the PBEsol phonon calculation of mp-1249

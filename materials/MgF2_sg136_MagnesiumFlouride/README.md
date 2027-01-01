@@ -16,7 +16,14 @@
   the VDOS against measurements.
 - **VDOS curves unchanged** in `results/` (phonondb 2018 and OCLIMAX).
   Too soft at low energies: Cv is 9 to 11% above the measured Cp of Todd
-  (1949) from 54 to 80K, and S(298K) 2.6% above it.
+  (1949) from 54 to 80K, and the entropy gain from 51 to 298K 2.8% above
+  the measured one.
+- **No candidate passes all checks**: every one has Cv above the measured
+  Cp somewhere from 54 to 95K, beyond its accuracy of 0.3%, none is within
+  0.3% of the measured entropy gain from 51 to 298K, and all give msd at
+  300K above the two refinements that agree with each other (neutron
+  1979, X-ray 1981). The proposal is the best compromise (see Choice), by
+  a small margin over the Materials Project.
 - **Proposed** (`output/MgF2_sg136_MagnesiumFlouride.ncmat`): the VDOS of
   our own DFPT (LDA, semicore Mg, with Born charges) at the measured cell,
   where the LDA gives -26 kbar (see Own calculation). Best against the
@@ -24,35 +31,39 @@
   +2.4%, 7.3%), sound velocities within -0.5 to +2.5% apart from the soft
   [110] shear wave (+8%, imaginary in the Materials Project), B1g at 2.64
   THz (measured 2.68 to 2.76) and the LO-TO splitting (highest LO 18.40
-  THz, infrared 18.51). Single crystal cross sections at 293K within 1% of
-  the Materials Project above 0.65 nm (0.45 to 2 nm: 1 to 5% above the monochromatic data,
-  2% above to 7% below the time of flight data), S(298K) +0.2%, msd at
-  300K Mg +23% and F +12% against neutron diffraction, Mg -2% and F +6%
-  against lattice dynamics fitted to the measured phonons. Against: Cv 3
-  to 5% above the measured Cp of Todd (1949) from 54 to 115K (Materials
-  Project 2 to 4%), so still too soft at low energies, and cross sections
-  at 373 and 523K 2 to 6% low above 1 nm, as for all candidates.
+  THz, infrared 18.51). msd at 300K Mg +23% and F +12% above the neutron
+  values (Materials Project +40% and +19%). Single crystal cross sections
+  at 293K within 1% of the Materials Project above 0.65 nm (0.45 to 2 nm:
+  1 to 5% above the monochromatic data, 2% above to 7% below the time of
+  flight data). Against: Cv 2.6 to 5.2% above the measured Cp from 54 to
+  115K (Materials Project 2.3 to 4.3%), so too soft at low energies, the
+  entropy gain from 51 to 298K 0.8% high (Materials Project 0.6%), thermal
+  neutrons at 293K (0.1 to 0.3 nm) 5 to 9% below the time of flight data
+  (Materials Project and 4.4.6 within 3%), and cross sections at 373 and
+  523K 2 to 6% low above 1 nm, as for all candidates.
 - **Materials Project** (mp-1249, pheasy, with Born charges,
   `output/MgF2_sg136_MagnesiumFlouride_mp.ncmat`, extra file): closest to
-  the heat capacity (+2 to +4% from 54 to 115K), with the LO-TO splitting
-  (highest LO 18.38 THz), but its force constants are unstable: the [110]
-  shear branch is imaginary along Gamma-M up to xi=0.22 (down to -1.48
-  THz), the dispersion rms is 7.3% and the msd at 300K are 7% (F) and 14%
-  (Mg) above those of the proposed file.
+  the heat capacity (+2.3 to +4.3% from 54 to 115K), the entropy gain
+  (+0.6%) and the thermal neutron cross section at 293K, with the LO-TO
+  splitting (highest LO 18.38 THz), but its force constants are unstable:
+  the [110] shear branch is imaginary along Gamma-M up to xi=0.22 (down to
+  -1.48 THz), the dispersion rms is 7.3% and the msd at 300K are 7% (F)
+  and 14% (Mg) above those of the proposed file.
 - **Own DFPT at the relaxed cell** (`output/..._dfpt.ncmat`, extra
   file): at the LDA volume, 2.5% below the measured one, the B1g mode is
-  20% low and the modes above 8 THz 1 to 7% high, so Cv is 2 to 3% below
-  Cp above 150K and S(298K) 2.2% low. The same calculation at the measured
-  cell fixes this.
+  20% low and the modes above 8 THz 1 to 7% high, so Cv is 2.4 to 3.2%
+  below Cp above 150K (more than Cp - Cv) while still up to 3.2% above it
+  from 54 to 95K, and the entropy gain from 51 to 298K is 1.7% low. Its
+  msd are the closest to the neutron values (Mg +19%, F +11%).
 - All candidates share one limitation: at 77K the measured cross section
   from 0.3 to 1.5 nm is 18 to 33% below them. The incoherent elastic
   scattering of Mg alone is larger than all the scattering measured, so the
   incoherent approximation for the coherent inelastic scattering cannot
   be the only cause (see Cross sections).
-- **New validation data**: Cp (Todd 1949), S(298K), msd and uij at 52 and
+- **Validation data**: Cp (Todd 1949), S(298K), msd and uij at 52 and
   300K (Vidal-Valat et al. 1979, Vidal et al. 1981, Baur 1976, Baur and
-  Khan 1971, msd also from the lattice dynamics of Galtier), single crystal
-  cross sections at 77 to 523K (Barker et al. 2008, digitised), zone
+  Khan 1971, msd also from the lattice dynamics of Galtier, as extra),
+  single crystal cross sections at 77 to 523K (Barker et al. 2008, digitised), zone
   centre frequencies, sound velocities (Almairac and Benoit 1974) and
   their measured dispersion (Fig. 4, digitised).
 
@@ -65,7 +76,7 @@ of MgF2:
 
 | Source | a [Aa] | c [Aa] | c/a | F x |
 | --- | --- | --- | --- | --- | --- |
-| COD 9007534 (old file) | 4.6213 | 3.0159 | 0.6526 | 0.3028 |
+| COD 9007534 (NCrystal 4.4.6) | 4.6213 | 3.0159 | 0.6526 | 0.3028 |
 | NBS Circular 539 vol. IV (1955), 27C | 4.623 | 3.052 | 0.6602 | |
 | COD 9007434 (Baur 1956) | 4.625 | 3.052 | 0.6599 | 0.303 |
 | COD 9009075 (Wyckoff 1963) | 4.623 | 3.052 | 0.6602 | 0.303 |
@@ -76,11 +87,13 @@ of MgF2:
 | mp-1249 (Materials Project) | 4.6152 | 3.0478 | 0.6604 | 0.3029 |
 | phonondb mp-1249 (PBEsol) | 4.6358 | 3.0647 | 0.6611 | 0.3033 |
 
-1. All other sources have c/a=0.656-0.661, the old file 0.653 (1.2% less).
+1. All other sources have c/a=0.656-0.661, the file of NCrystal 4.4.6
+   0.653 (1.2% less).
 2. The NBS powder pattern (Swanson, Fuyat and Ugrinic, read in the
-   original) has measured d(002)=1.526 and d(101)=2.545 Aa. The new cell
-   gives 1.526 and 2.547, the old one 1.508 and 2.526. NBS gives a density
-   of 3.172 g/cm3 from its cell (new file 3.175, old 3.212).
+   original) has measured d(002)=1.526 and d(101)=2.545 Aa. The corrected
+   cell gives 1.526 and 2.547, that of NCrystal 4.4.6 1.508 and 2.526. NBS
+   gives a density of 3.172 g/cm3 from its cell (corrected cell 3.175,
+   NCrystal 4.4.6 3.212).
 3. 3.0159 is a misprint in Table 1 of the paper, copied by COD: the c/a
    of that table (0.66040) and Table 5 of the paper (c=3.0519(1), V=65.18
    Aa^3) need c=3.0519, as does the later refinement of Baur (1976): a=
@@ -176,9 +189,10 @@ longer exists.
 ## Structure
 
 COD 9007534 with c=3.0519 Aa, F at (.3028,.3028,0) as in the CIF. The
-Bragg cross sections of the new file agree with those of the entries with
-c=3.052 (COD 9007434, 9009075, mean difference 0.96%, 1.0% for mp-1249),
-and the old file stands out at the reflections with l>0 (1.85%):
+Bragg cross sections with the corrected cell agree with those of the
+entries with c=3.052 (COD 9007434, 9009075, mean difference 0.96%, 1.0% for
+mp-1249), and the file of NCrystal 4.4.6 stands out at the reflections
+with l>0 (1.85%):
 
 ![Structures compared](results/plots/structures.svg)
 
@@ -274,11 +288,13 @@ thermodynamics and phonons. Ratios are measured over calculated.
 | 77K, time of flight, 0.1-0.2 / 0.2-0.3 nm | 1.303 / 1.072 | 1.361 / 1.115 | 1.311 / 1.053 | 1.430 / 1.155 | 1.419 / 1.157 |
 | 77K, time of flight, 0.3-0.45 / 0.45-0.65 / 0.65-0.9 / 0.9-1.5 nm | 0.685 / 0.673 / 0.743 / 0.816 | 0.698 / 0.679 / 0.748 / 0.820 | 0.679 / 0.676 / 0.748 / 0.823 | 0.709 / 0.685 / 0.753 / 0.825 | 0.708 / 0.685 / 0.753 / 0.825 |
 | Powder, 1.26 and 5.19 eV (Koester) | 1.001, 1.004 | 1.001, 1.004 | 1.001, 1.004 | 1.001, 1.004 | 1.001, 1.004 |
-| msd at 300K, Mg / F [Aa^2] (neutron 0.0047(3) / 0.0079(2), Galtier 0.0059 / 0.0083) | 0.0063 / 0.0096 | 0.0063 / 0.0091 | 0.0066 / 0.0094 | 0.0056 / 0.0088 | 0.0058 / 0.0088 |
-| msd at 52K, Mg / F [Aa^2] (neutron 0.0022(3) / 0.0037(2), Galtier 0.0027 / 0.0037) | 0.0027 / 0.0039 | 0.0027 / 0.0038 | 0.0028 / 0.0039 | 0.0025 / 0.0037 | 0.0026 / 0.0038 |
+| msd at 300K, Mg / F [Aa^2] (neutron 0.0047(3) / 0.0079(2), X-ray 1981 0.0049 / 0.0079, Baur 1976 0.0076 / 0.0103) | 0.0063 / 0.0096 | 0.0063 / 0.0091 | 0.0066 / 0.0094 | 0.0056 / 0.0088 | 0.0058 / 0.0088 |
+| msd at 300K over neutron - 1, Mg / F | +33 / +22% | +33 / +15% | +40 / +19% | +19 / +11% | +23 / +12% |
+| msd at 52K, Mg / F [Aa^2] (neutron 0.0022(3) / 0.0037(2)) | 0.0027 / 0.0039 | 0.0027 / 0.0038 | 0.0028 / 0.0039 | 0.0025 / 0.0037 | 0.0026 / 0.0038 |
 | Cv/Cp - 1 at 54 / 62 / 80 / 115K | +10.8 / +11.1 / +9.3 / +5.4% | +7.4 / +8.1 / +7.0 / +4.0% | +2.5 / +3.9 / +4.0 / +2.3% | +2.4 / +3.1 / +2.0 / -0.8% | +3.4 / +4.8 / +4.8 / +2.6% |
 | Cv/Cp - 1 at 156 / 206 / 256 / 296K | +2.5 / +0.9 / -0.6 / -0.9% | +1.6 / +0.3 / -1.0 / -1.3% | +0.5 / -0.4 / -1.5 / -1.6% | -2.4 / -2.6 / -3.2 / -3.0% | +0.7 / -0.3 / -1.4 / -1.6% |
-| S(298.16K), J/(K mol MgF2) (Todd 57.24(29)) | 58.70 (+2.6%) | 58.04 (+1.4%) | 57.26 (+0.0%) | 55.97 (-2.2%) | 57.33 (+0.2%) |
+| Entropy gain 51 to 298.16K, J/(K mol MgF2) (Todd, measured, 54.98) | 56.54 (+2.8%) | 55.99 (+1.8%) | 55.30 (+0.6%) | 54.06 (-1.7%) | 55.43 (+0.8%) |
+| S(298.16K), J/(K mol MgF2) (Todd 57.24(29), 2.26 of it extrapolated below 51K) | 58.70 (+2.6%) | 58.04 (+1.4%) | 57.26 (+0.0%) | 55.97 (-2.2%) | 57.33 (+0.2%) |
 | Sound velocities, 8 waves (ultrasonic) | not known | -0.7 to -4.2% | -0.7 to +3.6%, [100] longitudinal and [110] shear [1-10] imaginary | 0.0 to +6.3%, [110] shear [1-10] +6.3% | -0.5 to +2.5%, [110] shear [1-10] +8.3% |
 | Gamma, B1g / B1u / Eg (neutron 2.68 / 6.30 / 8.77 THz) | not known | 2.45 / 5.95 / 8.67 | 2.33 / 6.04 / 8.77 | 2.19 / 6.08 / 9.12 | 2.64 / 6.06 / 8.73 |
 | Dispersion, 126 points above 1 THz, mean / rms of f/f_calc-1 (nearest branch) | not known | +4.0 / 5.4% | +2.4 / 7.3% | +2.5 / 6.4% | +2.1 / 3.6% |
@@ -325,24 +341,53 @@ Notes on the comparison:
 - At 523K the measured Sigma/lambda is flat from 0.6 to 1.6 nm, while all
   curves fall with the wavelength: 13 to 17% above the data at 0.45-0.65
   nm, 4 to 8% below at 1.5-2 nm.
-- The msd measured by diffraction scatter far more than the candidates
-  differ: at 300K from 0.0047 (neutron, strong extinction) to 0.0082 Aa^2
-  (old X-ray film data) for Mg. The lattice dynamics of Galtier (1978,
-  fitted to the measured phonons) is closest to the own DFPT (measured
-  cell Mg -2%, F +6%, relaxed Mg -5%, F +5%), the Materials Project gives
-  12% (Mg) and 13% (F) more. For Bragg intensities the differences
-  between candidates are small: the powder Bragg cross section of the
-  Materials Project is within 0.2% of 4.4.6 from 0.6 to 6.5 Aa at 293K,
-  that of the own DFPT at the measured cell 0.4 to 0.7% above it from 3
-  to 6.5 Aa, 1 to 2% from 1.5 to 3 Aa and 2 to 8% from 0.6 to 1.5 Aa.
+- Displacements at 300K: the neutron refinement of Vidal-Valat et al.
+  (1979, model (1), corrected for strong extinction) and the X-ray one of
+  Vidal et al. (1981) agree (Mg 0.0047(3) and 0.0049, F 0.0079(2) and
+  0.0079 Aa^2), in shape too, and are below every candidate: Mg +19%
+  (own DFPT, relaxed) to +40% (Materials Project), F +11 to +22%. The
+  X-ray values are not independent of the neutron ones: their scale and
+  extinction were fitted with the neutron displacements fixed (Vidal et
+  al. 1981, p. 828). The other extinction models of the neutron study
+  give less (model (3) 6 to 14% for Mg, 5 to 8% for F), further from all
+  candidates. Baur (1976), whose refinement of the data of Niederauer and
+  Gottlicher (1970) was processed like his MnO2 data, with absorption and
+  extinction corrections (p. 2201), gives more (Mg 0.0076, F 0.0103), with
+  nearly spherical ellipsoids against the anisotropic ones of the two
+  others. Baur and Khan (1971, film data, no extinction correction) give
+  0.0082 and 0.0123: uncorrected extinction lowers refined displacements,
+  so it can not explain values that are high. All candidates lie between
+  these two groups. On the two refinements that agree, all candidates are
+  too soft at low energies, as their Cv above Cp from 54 to 115K also
+  shows, and the stiffer ones (own DFPT, either cell) come closest. The
+  lattice dynamics of Galtier (1978, in Table 9 of Vidal-Valat et al.)
+  gives Mg 0.0059, F 0.0083 Aa^2, that of the same group in Vidal et al.
+  (1981, Table 2) 0.0059 and 0.0066: shell models, not measurements, not
+  consistent for F, and not used for the choice. For Bragg intensities
+  the differences between candidates are small: the powder Bragg cross
+  section of the Materials Project is within 0.2% of 4.4.6 from 0.6 to
+  6.5 Aa at 293K, that of the own DFPT at the measured cell 0.4 to 0.7%
+  above it from 3 to 6.5 Aa, 0.7 to 2.4% from 1.5 to 3 Aa and 2.4 to 7.8%
+  from 0.6 to 1.5 Aa.
 - Heat capacity: Cv must stay below Cp, by about 1% at 300K (Cp-Cv) and less
-  below. 4.4.6 and phonondb are too soft below 150K. The Materials Project
-  is 2 to 4% above Cp from 54 to 115K, still too soft, but by much less. The
-  own DFPT at the measured cell is 3 to 5% above Cp from 54 to 115K and
-  as the Materials Project above 150K (+0.7 to -1.6%). At the relaxed
-  cell it is 2 to 3% above Cp from 54 to 80K and 2 to 3% below it above
-  150K (too stiff there). JANAF (from Todd below 298K) gives the same
+  below. No candidate does from 54 to 95K, beyond the accuracy of 0.3%.
+  Cv/Cp - 1 from 54 to 115K: 4.4.6 +5.4 to +11.3%, phonondb +4.0 to
+  +8.1%, own DFPT at the measured cell +2.6 to +5.2%, Materials Project
+  +2.3 to +4.3%, own DFPT at the relaxed cell -0.8 to +3.2%. Above 150K
+  the Materials Project and the own DFPT at the measured cell agree (+0.7
+  to -1.6%), the own DFPT at the relaxed cell is 2.4 to 3.2% below Cp
+  (too stiff there). JANAF (from Todd below 298K) gives the same
   (`thermo.svg`).
+- Entropy: S(298.16K) of Todd, 13.68(7) cal/(K mol), holds 0.54
+  extrapolated below 51K with Debye and Einstein functions (Table II).
+  The candidates put 0.456 to 0.515 there, although their Cv is above Cp
+  at 54K, so the extrapolation is probably too high. The measured gain
+  from 51.00 to 298.16K (13.14 cal/(K mol), Table II) is the better test:
+  4.4.6 +2.8%, phonondb +1.8%, own DFPT at the measured cell +0.8%,
+  Materials Project +0.6%, own DFPT at the relaxed cell -1.7%. A harmonic
+  gain should be a little below the measured one (by about 0.5% if Cp-Cv
+  is 1% at 300K and scales as T Cv^2), so none is within the 0.3%
+  accuracy of the data.
 - Sound velocities: phonondb is 1 to 4% soft in all eight waves, the
   Materials Project has imaginary frequencies for the soft shear wave
   along [110] (2.81 km/s, polarised along [1-10], set by C11-C12) and for
@@ -368,8 +413,9 @@ Notes on the comparison:
   cell (with the LDA at -26 kbar) B1g is at 2.64 THz, the modes above 8
   THz drop by 1 to 6% (Eg 8.73, B2g 15.02, highest LO 18.40 THz, against
   8.85, 15.45 and 18.51 measured), Cv above 150K is +0.7 to -1.6% of Cp
-  (Cp-Cv is about 1% at 300K), and S(298K) is +0.2%. Cv from 54 to 115K rises to 3
-  to 5% above Cp: the low modes are now slightly too soft.
+  (Cp-Cv is about 1% at 300K), and the entropy gain from 51 to 298K is
+  0.8% high. Cv from 54 to 115K is 2.6 to 5.2% above Cp: at the measured
+  cell the low modes are slightly too soft.
 
 ![Dispersion](results/plots/dispersion.svg)
 
@@ -396,41 +442,67 @@ the inelastic part changes by 1 to 3%:
 
 ### Choice
 
-No candidate is within the uncertainties everywhere. The own DFPT at the
-measured cell is proposed:
+No candidate passes all checks, so none agrees with the measurements
+within their uncertainties as docs/process.md asks for a proposal. All
+have Cv above the measured Cp somewhere from 54 to 95K beyond its
+accuracy of 0.3%, none is within 0.3% of the measured entropy gain from
+51 to 298K, and all give msd above the two refinements that agree
+(neutron 1979, X-ray 1981). The own DFPT at the measured cell is
+proposed as the best compromise. Each check, for every candidate:
 
-- Cross sections, what matters most for lenses, prisms and windows: at
-  293K the time of flight data are 3 to 8% above the monochromatic ones.
-  From 0.65 to 1.5 nm all candidates are between them or within 1% of
-  them, at 1.5 to 2 nm (monochromatic only) 2 to 6% above them. From 0.3
-  to 0.65 nm all are above both, the own DFPT by 1 to 5%, the Materials
-  Project by 3 to 6%, 4.4.6 by 5 to 8%. At 373K 4.4.6 is closest (within
-  5%), the others within 4 to 7%. At 77K and 523K all are off alike
-  (incoherent approximation, harmonic model). The proposed file and the
-  Materials Project are within 1% of each other above 0.65 nm (4% from
-  0.3 to 0.65 nm, 9% below), so the cross sections do not pick between
-  them. Bragg intensities differ by up to 8% from 0.6 to 1.5 Aa, the
-  Materials Project being within 0.2% of 4.4.6.
-- Displacements: both within the scatter of the measurements, the
-  proposed file close to the lattice dynamics of Galtier (Mg -2%, F +6%),
-  the Materials Project 12 and 13% above it.
-- Phonons: the own DFPT at the measured cell fits the measured dispersion
-  best (rms 3.6% against 5.4 to 7.3%), gets the B1g mode, the sound
-  velocities (the [110] shear wave 8% fast, imaginary in the Materials
-  Project) and the LO-TO splitting. The force constants of the Materials
-  Project are unstable.
-- Heat capacity, where the data are accurate (0.3%): none is within
-  that. Cv/Cp-1 from 54 to 115K: Materials Project +2.3 to +4.3%, own
-  DFPT at the measured cell +2.6 to +5.1%, phonondb +4.0 to +8.1%, 4.4.6
-  +5.4 to +11.1%. Above 150K the Materials Project and the proposed file
-  agree (+0.7 to -1.6%). S(298K), within 0.5%: proposed +0.2%, Materials
-  Project +0.0%. The Materials Project is better here by up to 1% from 54
-  to 115K, the one point against the proposed file.
+- Cross sections, what lenses, prisms and windows depend on. Cold
+  neutrons at 293K: the time of flight data are 3 to 8% above the
+  monochromatic ones. From 0.65 to 1.5 nm all candidates are between them
+  or within 1% of them, at 1.5 to 2 nm (monochromatic only) 2 to 6% above
+  them. From 0.3 to 0.65 nm all are above both, the own DFPT by 1 to 5%,
+  the Materials Project by 3 to 6%, 4.4.6 by 5 to 8%. The proposed file
+  and the Materials Project are within 1% of each other above 0.65 nm and
+  4% from 0.3 to 0.65 nm, so the cold neutrons do not pick between them.
+  Thermal neutrons at 293K (0.1 to 0.3 nm, time of flight only): 4.4.6
+  and the Materials Project within 3% of the data, phonondb 1 to 5%, the
+  proposed file 5 to 9% and the own DFPT at the relaxed cell 6 to 10%
+  below them. This favours the Materials Project and 4.4.6, unless the
+  data hold unresolved Bragg scattering, which would raise them (at 77K
+  they are 5 to 43% above all curves there). At 373K 4.4.6 is closest
+  (within 5%), the others within 4 to 7%. At 77K and 523K all are off
+  alike (incoherent approximation, harmonic model).
+- Bragg intensities (msd at 300K against the neutron values): own DFPT at
+  the relaxed cell Mg +19%, F +11%, proposed +23%, +12%, phonondb +33%,
+  +15%, 4.4.6 +33%, +22%, Materials Project +40%, +19%. Baur (1976) is
+  above all of them. The proposed file differs from 4.4.6 and the
+  Materials Project by up to 8% in the powder Bragg cross section (0.6 to
+  1.5 Aa).
+- Heat capacity (accuracy 0.3%), Cv/Cp - 1 from 54 to 115K: Materials
+  Project +2.3 to +4.3%, proposed +2.6 to +5.2%, phonondb +4.0 to +8.1%,
+  4.4.6 +5.4 to +11.3%, own DFPT at the relaxed cell -0.8 to +3.2% but
+  2.4 to 3.2% below Cp above 150K. Above 150K the Materials Project and
+  the proposed file agree (+0.7 to -1.6%).
+- Entropy gain from 51 to 298K (measured part of Todd's entropy):
+  Materials Project +0.6%, proposed +0.8%, phonondb +1.8%, 4.4.6 +2.8%,
+  own DFPT at the relaxed cell -1.7%.
+- Phonons: the proposed file fits the measured dispersion best (rms 3.6%
+  against 5.4 to 7.3%), gets the B1g mode, the sound velocities (the
+  [110] shear wave 8% fast, imaginary in the Materials Project) and the
+  LO-TO splitting. The force constants of the Materials Project are
+  unstable.
 - Shared by all: 18 to 33% too much at 77K from 0.3 to 1.5 nm (incoherent
   approximation, incoherent cross section of Mg or absorption), one uij
   shape at all temperatures, and no anharmonicity (523K).
 
-Splicing is not needed.
+The trade-off is with the Materials Project. It is better by up to 1% in
+the heat capacity from 54 to 115K, by 0.2% in the entropy gain, and for
+thermal neutrons at 293K (within 3% against 5 to 9% low). The proposed
+file is better in the msd (Mg 23% against 40%, F 12% against 19% above
+the neutron values), the dispersion and the stability of its force
+constants. The own DFPT at the relaxed cell has the closest msd and the
+lowest Cv at 54 to 95K, but is too stiff above 150K, has the B1g mode
+20% low and is 6 to 10% low for thermal neutrons. The cold neutron cross
+sections, first in weight, do not decide, so the choice rests on the msd
+and the phonons against the heat capacity, the entropy and the thermal
+neutrons: a close call for the maintainer.
+
+No spliced curves: every candidate has Cv at least 2.4% above Cp at 54K,
+so none can supply a low energy part that passes.
 
 ## Own calculation
 
@@ -517,11 +589,16 @@ the proposed file), with the Materials Project, phonondb and own DFPT
   water extra). No other MgF2 total cross sections are in EXFOR.
 - heat_capacity: Todd 1949, 54 to 296K. No measurement below 54K was
   found. NIST-JANAF is from Todd below 298K and is not shown.
-- entropy: Todd 1949, S(298.16K), one point.
+- entropy: Todd 1949, S(298.16K), one point. The comment gives the
+  measured gain from 51 to 298.16K of each data file, as the point holds
+  an extrapolation below 51K.
 - msd of Mg and of F: Vidal-Valat et al. 1979 (neutrons, 52 and 300K),
-  lattice dynamics of Galtier 1978 (from their Table 9), Vidal et al. 1981
-  and Baur 1976 (X-rays, 300K and room temperature), Baur and Khan 1971
-  (extra, no extinction correction).
+  Vidal et al. 1981 and Baur 1976 (X-rays, 300K and room temperature),
+  Baur and Khan 1971 (extra, no extinction correction), and the lattice
+  dynamics of Galtier 1978 (from their Table 9, extra: a model, not a
+  measurement, and the lattice dynamics of the same group in Vidal et al.
+  1981 gives 0.0066 against its 0.0083 Aa^2 for F). The comments give the value of the latter
+  and set out which refinements agree.
 - vdos: no measured phonon spectrum of MgF2 was found.
 - uij of Mg and of F (U11, U33, U12): Vidal-Valat et al. 1979 (neutrons,
   52 and 300K, model (1) of Tables 3 and 4), with Vidal et al. 1981 and
@@ -575,7 +652,7 @@ apart. Fig. 5 shows the same points.
 ## Upstream errors
 
 - Baur and Khan (1971), Table 1, and COD 9007534: c=3.0159 Aa for
-  c=3.0519 Aa (see the review above).
+  c=3.0519 Aa (see Review of the existing file).
 - Vidal-Valat et al. (1979), Table 3: U11 of F for model (2) at 300K is
   printed 0.074(3), for 0.0074 (as in Table 9). Kept as printed in
   `input/vidalvalat1979_tables3-4.csv`.
@@ -587,6 +664,11 @@ apart. Fig. 5 shows the same points.
 
 ## Open issues
 
+- No candidate passes the heat capacity and entropy tests (see Choice):
+  the choice of VDOS is left to the maintainer, with the trade-off.
+- The focus list of release 5.0.0 has this material as a quick fix (no
+  re-evaluation of the dynamics). `results/` holds that quick fix alone,
+  the VDOS proposal goes beyond it.
 - All candidates overestimate the 77K cross section of single crystals
   from 0.3 to 1.5 nm (measured 18 to 33% below them). The incoherent
   elastic scattering of Mg alone exceeds all the scattering measured, so

@@ -13,12 +13,22 @@
 - Header updated in the proposed file (and in
   `output/MgH2_sg136_MagnesiumHydride_nouij.ncmat`, the data lines of
   NCrystal 4.4.6 with the header alone, if the uij are not taken): phase
-  range 0 to 560K (was 600K), journal and DOI of Ellinger et al. 1955, a
+  range 0 to 560K (NCrystal 4.4.6: 600K), journal and DOI of Ellinger et al. 1955, a
   note on the H position, COD 2310994 as compatible, three typos in the
-  references, the old tool name dropped, checks of the VDOS.
+  references, the former tool name dropped, checks of the VDOS (heat
+  capacity and entropy against the measurements, and the total cross
+  sections, with the numbers of each file).
 - VDOS curves of Campi and Bernasconi kept: closer to the heat capacity,
   entropy, INS peak and total cross sections than those of phonondb, which
   are an extra data file of the page.
+- **No candidate passes the heat capacity and entropy tests.** The kept
+  VDOS has a harmonic Cv 1.0%, 1.2% and 0.6% above Cp of NIST-JANAF at
+  100, 200 and 298.15K, and S(298.15K) 32.00 J/(K mol), 2.9% above
+  NIST-JANAF (31.09(84)) and 4.4% above Bogdanovic et al. 1999 (30.64(5),
+  27 times its uncertainty): its phonon energies are 2 to 3% too low.
+  phonondb fails by more (+2.5%, +3.7%, +1.8%, S +5.1% and +6.6%). An own
+  calculation is still to be made, and the calorimetry behind the entropy
+  of Bogdanovic et al. (Wolf et al. 1998) is asked for (`open.json`).
 - H at x=0.306 kept: neutron data on MgD2 give 0.306, 0.3056(5) and
   0.3040(2), and the total cross sections can not tell 0.306 from 0.304.
 
@@ -39,7 +49,8 @@ Header:
    (the identifier is cond-mat/0012092) and "Q. J. Phys.: Condens.
    Matter" (J. Phys.: Condens. Matter): the same typos as in
    MgD2_sg136_MagnesiumDeuteride.ncmat.
-2. "Structure converted with ncrystal_onlinedb2ncmat": old tool name.
+2. "Structure converted with ncrystal_onlinedb2ncmat": a former name of
+   the tool.
 3. Title "MagnesiumHydride" without a space (already in
    `ncrystal/patches/080600-stdlib-titles.patch`).
 4. Phase range 0 to 600K. NIST-JANAF H-056 notes decomposition at 560K,
@@ -50,7 +61,7 @@ Header:
 5. The H position x=0.306 is not a measurement. Ellinger et al. 1955 had
    X-ray powder data, which can not locate H, and chose x for six equal
    Mg-H distances (1.9546 Aa twice, 1.9536 Aa four times with the file).
-   The header did not say so.
+   The header of NCrystal 4.4.6 does not say so.
 
 ## Sources
 
@@ -81,7 +92,12 @@ Searched and used:
   https://doi.org/10.1016/S0925-8388(98)00829-9: S(298K) = 30.64(5)
   J/(K mol) and Cp(T) = 2.8711 + 0.11061 T + 68611/T^2 J/(K mol) from 298
   to 373K, from the calorimetry of U. Wolf, K. Bohmhammel and G. Wolf,
-  Thermochim. Acta 310, 37 (1998) (used as quoted, not held).
+  Thermochim. Acta 310, 37 (1998) (used as quoted, not held). Their
+  reference 21 prints page 167. Crossref gives pages 37-42 for U. Wolf, K.
+  Bohmhammel, G. Wolf, "A simple adiabatic low-temperature calorimeter
+  based on a helium refrigerator system", Thermochim. Acta 310 (1998)
+  37, https://doi.org/10.1016/S0040-6031(97)00382-1 (closed access), asked
+  for in `open.json`.
 - NIST-JANAF H-056: Cp and S from 100 to 300K rest on the low temperature
   calorimetry of Sinke and Hildenbrand (25 to 300K, Dow Chemical,
   personal communication 1958). Above 300K the table is estimated (by
@@ -166,7 +182,10 @@ phonondb mp-23710 (PBEsol, Born charges, no imaginary modes) and the
 Materials Project force constants of mp-23710 (pheasy, with the Born
 charges and dielectric tensor of the same calculation, no imaginary
 modes, against 4 small imaginary modes without the Born charges, lowest
--0.23 THz). No own calculation was made.
+-0.23 THz). No own calculation is made: docs/process.md asks for one
+(the same 6-atom rutile cell takes about 2 hours on 4 cores for
+MgF2_sg136_MagnesiumFlouride), and it is still to be run, noted in
+`open.json`.
 
 | | msd H at 293K [Aa^2] | msd Mg | mean energy H [meV] | mean energy Mg |
 | --- | --- | --- | --- | --- |
@@ -200,9 +219,15 @@ Heat capacity and entropy (per mol of atoms). Harmonic Cv against Cp:
 A harmonic Cv above the measured Cp (and an entropy above the measured
 one) means phonon energies too low: the entropy of NIST-JANAF
 implies energies 3.0%, 2.0% and 2.6% above those of the file at 100, 200
-and 298K (phonondb 4.1%, 3.7% and 4.5%). The file is closer on every
-point. Above 300K Cp of Bogdanovic et al. 1999 exceeds both (thermal
-expansion, anharmonicity).
+and 298K (phonondb 4.1%, 3.7% and 4.5%). The file is closer than
+phonondb on every point, but neither passes: a harmonic Cv must not
+exceed Cp, and the entropy of the file is 4.4% (27 times the uncertainty)
+above that of Bogdanovic et al. and 2.9% above that of NIST-JANAF, within
+its uncertainty of 2.7% (phonondb 6.6% and 5.1%). NIST-JANAF rests below
+300K on unpublished data (Sinke and Hildenbrand 1958), so the low
+temperature Cp of Wolf et al. 1998 would be a second measurement. Above
+300K Cp of Bogdanovic et al. 1999 exceeds both (thermal expansion,
+anharmonicity).
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
@@ -210,7 +235,8 @@ msd: the only measured values are weak evidence. u_H^2 = 0.019 Aa^2 at 7K
 (a fitting parameter of Kolesnikov et al. 2011) is 7% below the file
 (0.0205) and 10% below phonondb (0.0211). Biso of Mg in MgD2 at 260K
 (Bortz et al. 1999, powder) gives 0.0071(6) Aa^2, against 0.0094 for the
-file at 260K: powder Biso are often low.
+file at 260K, 32% above (phonondb 0.0095): powder Biso are often low, but
+the difference also fits phonon energies too low.
 
 ![msd](results/plots/msd.svg)
 
@@ -249,6 +275,9 @@ curves and uij of phonondb).
 
 - Whether to add the uij, and if not, whether to update the header alone
   (`open.json`).
+- No VDOS candidate passes the heat capacity and entropy tests (see
+  Dynamics). An own calculation is to be made, and the calorimetry of Wolf
+  et al. 1998 is asked for.
 - MgD2_sg136_MagnesiumDeuteride.ncmat says 0 to 600K: by NIST-JANAF H-056
   MgH2 decomposes at 560K, and MgD2 should be close.
 - Measured spectra (Kolesnikov et al. 2011, Santisteban et al. 2000,

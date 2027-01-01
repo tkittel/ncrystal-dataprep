@@ -100,15 +100,19 @@ References:
 
 The VDOS curves agree with those of the PBEsol phonon calculation of
 mp-23710 in the phonondb of A. Togo: mean squared displacements at 293K
-within 3%. Their harmonic heat capacity is within 1.2% of NIST-JANAF from
-100 to 300K, and below 0.1 eV the total cross sections measured at 20 and
-293K by Granada et al. (J. Neutron Res. 23, 167 (2021)) are reproduced
-with an rms deviation of 2%.
+within 3%. Their harmonic heat capacity is 1.0 to 1.2% above Cp of
+NIST-JANAF from 100 to 200K (0.6% at 298K), which a harmonic heat capacity
+should not be, and their entropy at 298.15K is 2.9% above that of
+NIST-JANAF and 4.4% above that of Bogdanovic et al. (J. Alloys Compd. 282,
+84 (1999)): the phonon energies are 2 to 3% too low.
 """
 
 no_uij = """
 The displacements are isotropic, although both sites are strongly
-anisotropic in phonon calculations (phonondb, Materials Project).
+anisotropic in phonon calculations (phonondb, Materials Project). Below
+0.1 eV the total cross sections measured at 20 and 293K by Granada et al.
+(J. Neutron Res. 23, 167 (2021)) are reproduced with an rms deviation of
+2.7% and 2.1% (2.0% and 1.8% with the uij of phonondb).
 """
 
 with_uij = """
@@ -120,12 +124,25 @@ Only the shapes are used, the magnitudes of the displacements follow from
 the VDOS curves.
 """
 
+# The cross sections of the files with the uij of phonondb and the VDOS
+# curves of Campi and Bernasconi (at x=0.304 within 0.0002 of x=0.306):
+xs_uij = """
+Below 0.1 eV the total cross sections measured at 20 and 293K by Granada et
+al. (J. Neutron Res. 23, 167 (2021)) are reproduced with an rms deviation
+of 2.0% and 1.8% (2.7% and 2.1% with isotropic displacements).
+"""
+
 # The paragraphs on the VDOS curves of the variant with the curves of
 # phonondb (replacing those of Campi and Bernasconi and their references):
 vdos_phonondb = """
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-calculation of MgH2 (mp-23710, with Born charges) in the later version of
-phonondb [2], made at its relaxed cell (a={a:g}, c={c:g}Aa).
+calculation of MgH2 (mp-23710, with Born charges) in phonondb [2], made
+at its relaxed cell (a={a:g}, c={c:g}Aa). Their harmonic heat capacity is
+2.5% and 3.7% above Cp of NIST-JANAF at 100 and 200K, and their entropy at
+298.15K is 5.1% above that of NIST-JANAF and 6.6% above that of Bogdanovic
+et al. (J. Alloys Compd. 282, 84 (1999)). Below 0.1 eV the total cross
+sections measured at 20 and 293K by Granada et al. (J. Neutron Res. 23,
+167 (2021)) are reproduced with an rms deviation of 2.6% and 2.3%.
 
 References:
 
@@ -159,8 +176,9 @@ def main():
         inp / fn, head + no_uij ), fn_nouij, where = 'output' )
     old = review.old_curves( inp / fn )
     for x, f in ( ( x_h, fn ), ( 0.304, fn_x0304 ) ):
-        c = review.with_curves( review.composer( head + with_uij, cell, 136,
-                                                 sites( x ) ), old )
+        c = review.with_curves( review.composer( head + with_uij + xs_uij,
+                                                 cell, 136, sites( x ) ),
+                                old )
         matutils.write_ncmat( c, f, where = 'output' )
     curves = review.ncmat_curves( matutils.subdir( 'output' )
                                   / 'vdos_phonondb.txt', ( 'H', 'Mg' ) )

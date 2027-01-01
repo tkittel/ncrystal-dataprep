@@ -1,0 +1,119 @@
+NCMAT v8
+#
+# Magnesium oxide (MgO, periclase, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 3105K.
+#
+# Structure converted from:
+#
+#    "Effects of temperature and pressure on the cell dimension and X-ray
+#     temperature factors of periclase"
+#    Hazen, R. M. [American Mineralogist 61, 266-271, 1976]
+#    Crystallography Open Database entry 9000490 (AMCSD 0000501, T = 24C)
+#    https://www.crystallography.net/cod/9000490.html
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1011117.html
+#    https://www.crystallography.net/cod/9005513.html
+#    https://www.crystallography.net/cod/9007058.html
+#    https://www.crystallography.net/cod/9000493.html
+#    https://www.materialsproject.org/materials/mp-1265
+#
+# The VDOS curves were calculated for NCrystal on a 120x120x120 mesh from the
+# breathing shell model G of Sangster et al. [1] (Table 3: rigid Mg, O with a
+# shell that can also change its radius) at a=4.211Aa. All nine of its
+# parameters are fitted to the phonons measured by inelastic neutron
+# scattering at room temperature, none to the elastic and dielectric
+# constants: its static and high frequency dielectric constants differ from
+# the measured ones by -21% and -20% [1]. It gives the sound velocities of the
+# elastic constants measured by ultrasound [2] within 1.3%, and the
+# longitudinal optical frequencies measured by neutrons within 0.7THz. Below
+# 3meV the curves follow the E^2 law of sound waves. Their harmonic heat
+# capacity differs from the measured one [3] by +0.6% at 20K, +1.5% at 50K and
+# +1.2% at 100K, and from that of NIST-JANAF [4] by -1.3% at 298.15K, and
+# their entropy at 298.15K by -0.1%. Their Debye temperature at low
+# temperatures is 948K (946K measured at 0K [3]). Their mean squared
+# displacements at 293K are 0.0039 (Mg) and 0.0039Aa^2 (O).
+#
+# X-ray and electron diffraction on single crystals at room temperature give
+# mean squared displacements of 0.0039 (Mg) and 0.0043Aa^2 (O) [5], and other
+# high-order refinements agree within 0.0003Aa^2 [6].
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+# References:
+#  [1]: Sangster, M. J. L., Peckham, G. and Saunderson, D. H., "Lattice
+#       dynamics of magnesium oxide", J. Phys. C: Solid State Phys. 3 (1970)
+#       1026, https://doi.org/10.1088/0022-3719/3/5/017
+#  [2]: Yoneda, A., "Pressure derivatives of elastic constants of single crystal
+#       MgO and MgAl2O4", J. Phys. Earth 38 (1990) 19,
+#       https://doi.org/10.4294/jpe1952.38.19
+#  [3]: Barron, T. H. K., Berg, W. T. and Morrison, J. A., "On the heat capacity
+#       of crystalline magnesium oxide", Proc. R. Soc. A 250 (1959) 70,
+#       https://doi.org/10.1098/rspa.1959.0051
+#  [4]: NIST-JANAF Thermochemical Tables, table Mg-008 (magnesium oxide),
+#       https://doi.org/10.18434/T42S31
+#  [5]: Zuo, J. M., O'Keeffe, M., Rez, P. and Spence, J. C. H., "Charge
+#       density of MgO: implications of precise new measurements for theory",
+#       Phys. Rev. Lett. 78 (1997) 4777,
+#       https://doi.org/10.1103/PhysRevLett.78.4777
+#  [6]: Tsirelson, V. G., Avilov, A. S., Abramov, Yu. A., Belokoneva, E. L.,
+#       Kitaneh, R. and Feil, D., "X-ray and electron diffraction study of
+#       MgO", Acta Cryst. B 54 (1998) 8,
+#       https://doi.org/10.1107/S0108768197008963
+#
+@CELL
+  cubic 4.211
+@SPACEGROUP
+  225
+@ATOMSITES
+  Mg 0 0 0
+  O 1/2 1/2 1/2
+@DYNINFO
+  element Mg
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.003 0.0905
+  vdos_density .00086892 .0012021 .0015909 .0019887 .0024663 .0030004 .0036057
+     .0041544 .0049993 .0056075 .006477 .0074089 .0082247 .0093134 .010385 .011518
+     .012626 .014159 .015271 .016853 .018464 .01993 .021716 .023632 .025548
+     .027391 .029903 .031906 .034446 .036972 .039846 .042503 .045711 .04889
+     .052373 .056089 .059893 .064059 .068544 .073392 .078212 .0838 .089578 .09595
+     .10255 .11013 .11791 .12661 .13593 .14647 .15764 .17013 .18421 .19988 .2173
+     .23704 .25998 .28654 .31804 .35564 .40282 .46407 .55451 .70446 .84149 .93265
+     1 .84831 .67267 .58035 .52141 .4783 .44491 .4182 .39599 .37727 .36101 .34664
+     .33372 .32167 .30977 .29729 .28771 .28524 .30048 .32095 .32312 .31209 .28959
+     .27377 .26985 .27624 .29758 .33749 .38685 .4603 .5937 .76179 .67688 .45652
+     .44825 .46959 .43083 .38395 .31862 .19582 .10697 .084729 .08036 .078241
+     .077225 .0775 .079547 .085107 .096153 .10225 .093773 .079402 .070184 .063812
+     .058702 .054217 .050225 .046915 .044462 .042894 .042183 .042415 .04362
+     .045594 .047336 .048788 .050428 .052388 .054899 .058412 .062694 .066657
+     .06972 .069923 .068588 .067818 .067209 .066584 .065888 .065133 .064291
+     .063391 .062404 .061373 .06027 .059109 .057889 .056612 .055277 .053868
+     .052417 .050893 .049296 .047627 .045899 .04407 .042154 .040122 .037974 .03568
+     .033212 .030541 .02758 .024242 .020322 .015256 .0076179 .0011171 2.1222e-05 0
+@DYNINFO
+  element O
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.003 0.0905
+  vdos_density .00076651 .0010592 .0013994 .0017456 .002161 .0026202 .0031419
+     .0036088 .0043298 .0048398 .0055705 .0063462 .0070164 .0079113 .008773
+     .0096874 .010557 .011776 .012616 .013843 .015061 .016143 .017454 .018837
+     .020203 .021473 .023232 .024541 .026241 .027843 .029699 .031282 .033255
+     .035072 .037065 .039136 .041149 .043318 .045565 .047948 .050117 .052677 .0551
+     .057776 .060258 .063169 .065807 .068738 .071571 .074697 .077648 .080793
+     .083978 .087261 .090563 .093787 .097284 .10057 .10418 .10741 .11098 .11422
+     .11766 .12093 .12511 .13744 .14855 .12546 .10092 .087534 .07882 .072177
+     .067155 .063189 .059828 .057229 .0551 .053263 .051876 .05084 .05002 .049629
+     .059848 .18665 .50234 .73095 .76788 .76299 .75401 .78253 .81458 .84506 .88667
+     .93474 .94939 .95682 .98456 1 .8941 .78976 .8519 .91227 .90211 .8898 .84467
+     .70594 .55158 .46639 .45389 .45096 .45018 .45154 .45701 .47479 .51075 .50234
+     .41598 .29504 .18753 .13398 .144 .19793 .25967 .31633 .36772 .41403 .45604
+     .49453 .53068 .54474 .48066 .41462 .37632 .34506 .31262 .27394 .2456 .22919
+     .2163 .20516 .19531 .1863 .17818 .17079 .16403 .1578 .15201 .1466 .14152
+     .13671 .13216 .12778 .12356 .1195 .11553 .11165 .1078 .10401 .10021 .096405
+     .092556 .088628 .084603 .080442 .076104 .071512 .066628 .061352 .05553
+     .048925 .041129 .030989 .015522 .0022802 4.3337e-05 0

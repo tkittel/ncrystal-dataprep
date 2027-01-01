@@ -64,6 +64,10 @@ barker_N = 3 * 3.071
 vidal1981_u = { 'Mg' : ( 0.0054, 0.0039 ), 'F' : ( 0.0084, 0.0069 ) }
 vidal1981 = { el : ( 2 * u11 + u33 ) / 3
               for el, ( u11, u33 ) in vidal1981_u.items() }
+# Ueq (Aa^2) of the lattice dynamics in the same table (U11=U22, U33).
+vidal1981_ld = { el : ( 2 * u11 + u33 ) / 3 for el, ( u11, u33 ) in
+                 { 'Mg' : ( 0.0066, 0.0046 ), 'F' : ( 0.0065, 0.0068 ) }
+                 .items() }
 baur1976_beta = { 'Mg' : ( 71, 158 ), 'F' : ( 96, 215 ) }
 baur1976 = { el : ( 2e-4 * b11 * 4.6213**2 + 1e-4 * b33 * 3.0519**2 )
              / ( 6 * np.pi**2 ) for el, ( b11, b33 ) in baur1976_beta.items() }
@@ -145,6 +149,44 @@ def extinction_range( el ):
         res.append( ( min( r ), max( r ) ) )
     return res
 
+def ueq_extinction_range( el ):
+    # Lowest and highest Ubar/Ubar(model 1) - 1 of an element at 52 and
+    # 300K, for models (3) and (2) of Vidal-Valat et al. (1979, Table 9).
+    m1 = table9( 'Model (1)' )
+    res = []
+    for model in ( 'Model (3)', 'Model (2)' ):
+        r = [ u[el][0] / m1[t][el][0] - 1
+              for t, u in table9( model ).items() ]
+        res.append( ( min( r ), max( r ) ) )
+    return res
+
+def msd_comment( el ):
+    # Comment of the msd plot of an element.
+    ( lo3, hi3 ), ( lo2, hi2 ) = ueq_extinction_range( el )
+    vv = table9( 'Model (1)' )[300][el][0]
+    calc = { lbl : review.msd_at( f, 300 )[el] for lbl, f in
+             ( ( fn, out( fn ) ), ( 'Materials Project', out( fn_mp ) ),
+               ( 'phonondb', out( fn_pdb ) ) ) }
+    return ( 'Single crystal diffraction. The neutron values (Vidal-Valat et'
+             ' al.) are corrected for strong extinction: the other'
+             ' extinction models of the publication give'
+             f' {-100 * hi3:.0f} to {-100 * lo3:.0f}% or {-100 * hi2:.0f} to'
+             f' {-100 * lo2:.0f}% less. The X-ray values of Vidal et al.'
+             ' (1981) agree with them, but their scale and extinction were'
+             ' fitted with the neutron displacements fixed. Those of Baur'
+             ' (1976, a refinement of the data of Niederauer and Gottlicher'
+             ' 1970) are larger, with nearly spherical ellipsoids against the'
+             ' anisotropic ones of both others. Those of Baur and Khan (1971,'
+             ' extra) are not corrected for extinction (uncorrected'
+             ' extinction lowers refined displacements). At 300 K'
+             f' {fn} is {calc[fn] / vv - 1:.0%} above the neutron value, the'
+             f' Materials Project {calc["Materials Project"] / vv - 1:.0%}'
+             f' and phonondb {calc["phonondb"] / vv - 1:.0%}, all below'
+             ' Baur (1976). The lattice dynamics of'
+             ' Galtier (1978, extra) is a shell model, not a measurement: the'
+             ' one of Vidal et al. (1981, Table 2) gives'
+             f' {vidal1981_ld[el]:.4f} Å² at 300 K.' )
+
 def cod9007534_uij():
     # {element: uij} of COD 9007534 (Baur and Khan 1971), U12 of F for the
     # position of the CIF, (x,x,0).
@@ -203,7 +245,7 @@ def barker( fig ):
 
 def structures():
     s = review.structures( matutils.subdir( 'results' ) / fn, inp( fn ),
-                           'old file (COD 9007534, c=3.0159)',
+                           'NCrystal 4.4.6 (COD 9007534, c=3.0159)',
                            [ ( lbl, inp( f ), None ) for lbl, f in cifs ] )
     review.print_distances( s, ( ( 'Mg', 'F', 6 ), ) )
     review.plot_structures( s, 2, 'MgF2', wl = np.linspace( 0.5, 7.0, 651 ) )
@@ -318,14 +360,17 @@ def plot_thermo():
                         ( 100, 200, 298.15, 500, 1000, 1500 ) )
     S, dS = produce.todd_s298
     for lbl, f in dyn():
-        s = 3 * compare.entropy_file( f, [ 298.16 ] )[0]
+        s0, s = 3 * compare.entropy_file( f, [ 51.0, 298.16 ] )
         print( f'{lbl}: S(298.16K) {s:.2f} J/(K mol MgF2), Todd 1949 '
-               f'{S:.2f}({100 * dS:.0f}), {s / S - 1:+.1%}' )
+               f'{S:.2f}({100 * dS:.0f}), {s / S - 1:+.1%}; S(51K) {s0:.2f},'
+               f' gain from 51 to 298.16K {s - s0:.2f}, measured'
+               f' {produce.todd_ds:.2f},'
+               f' {( s - s0 ) / produce.todd_ds - 1:+.2%}' )
 
 def plot_msd():
     # msd of the candidates against the Ueq of single crystal diffraction,
     # and the lattice dynamics of Galtier (1978, in Table 9 of Vidal-Valat
-    # et al.).
+    # et al.) and of Vidal et al. (1981, Table 2).
     vv = table9( 'Model (1)' )
     meas = [ ( compare.measured( f'Vidal-Valat 1979, neutron, {t:g}K' ), t,
                { e : u[0] for e, u in v.items() } )
@@ -339,6 +384,7 @@ def plot_msd():
     calc = [ ( f'Galtier 1978, lattice dynamics, {t:g}K', t,
                { e : u[0] for e, u in v.items() } )
              for t, v in table9( 'Galtier (1978)' ).items() ]
+    calc.append( ( 'Vidal 1981, lattice dynamics, 300K', 300, vidal1981_ld ) )
     review.plot_msd( dyn(), elements, meas, calc, tmax = 600 )
     for lbl, t, u in meas + calc:
         print( f'{lbl}: ' + ', '.join(
@@ -573,7 +619,7 @@ def plot_dispersion():
                             for dn in directions ) )
 
 def summary():
-    review.summary( [ ( 'old file (NCrystal stdlib)', inp( fn ) ),
+    review.summary( [ ( 'NCrystal 4.4.6', inp( fn ) ),
                       *( ( lbl, f ) for lbl, f in dyn() ) ], elements )
     review.phonopy_summary( ( 'phonondb', 'mp' ) )
     for k in dfpt_keys():
@@ -607,6 +653,36 @@ vectors = ', '.join( f'"{d}" = {v}'
                      for d, v in sorted( sound_dirs.values() ) )
 uij_calc = { t : model_uij( t ) for t in ( 52, 300 ) }
 uij_vv = table34( 'Model (1)' )
+
+# Numbers for the comments and reasons of the validation file, per
+# candidate: Cv/Cp - 1 from 54 to 115K (Todd), entropy gain from 51 to
+# 298.16K over the measured one - 1, and measured / calculated - 1 of the
+# time of flight data at 293K from 0.1 to 0.3 nm (mean of the bins 0.1-0.2
+# and 0.2-0.3 nm). Also the msd at 300K of the Materials Project over that
+# of the proposed file - 1.
+cand = { 'new' : out( fn ), 'mp' : out( fn_mp ), 'pdb' : out( fn_pdb ),
+         'dfpt' : out( fn_dfpt ) }
+def cv_range( f ):
+    T, cp = todd()
+    k = ( T > 50 ) & ( T < 120 )
+    r = 100 * ( 3 * compare.cv_file( f, T[k] ) / cp[k] - 1 )
+    return f'{r.min():+.1f} to {r.max():+.1f}'
+def ds_rel( f ):
+    s0, s = 3 * compare.entropy_file( f, [ 51.0, 298.16 ] )
+    return f'{( s - s0 ) / produce.todd_ds - 1:+.1%}'
+def tof_range( f ):
+    w, sm = barker( 'fig2' )[293]
+    r = [ ( sm[k] / xs_per_m( f, 293, w[k] ) ).mean() - 1
+          for k in ( ( w >= lo ) & ( w < hi )
+                     for lo, hi in ( ( 0.1, 0.2 ), ( 0.2, 0.3 ) ) ) ]
+    return f'{100 * min( r ):+.1f} to {100 * max( r ):+.1f}%'
+cvr = { k : cv_range( f ) for k, f in cand.items() }
+dsr = { k : ds_rel( f ) for k, f in cand.items() }
+tof = { k : tof_range( f ) for k, f in cand.items() }
+msd_mp = review.msd_at( out( fn_mp ), 300 )
+msd_prop = review.msd_at( out( fn ), 300 )
+msdr = { el : f'{msd_mp[el] / msd_prop[el] - 1:.0%}' for el in elements }
+print( 'Validation numbers:', cvr, dsr, tof, msdr )
 
 def uij_comment( el ):
     # Comment of the uij plot of an element (U12 of curve and data checked
@@ -657,9 +733,14 @@ reason = "VDOS from the force constants of the Materials Project \
 (pheasy, mp-1249, with Born charges). These force constants are unstable: \
 the shear wave along [110] has imaginary frequencies near the zone centre \
 (down to -1.5 THz), left out of the spectrum. Its heat capacity is closer \
-to the measured one from 54 to 115K (2 to 4% above it, against 3 to 5%), \
-but it fits the measured dispersion less well (rms 7.3% against 3.6%) and \
-its displacements at 300K are 7 to 14% larger than those of {fn}."
+to the measured one from 54 to 115K (Cv/Cp-1 {cvr['mp']}%, against \
+{cvr['new']}%), its entropy gain from 51 to 298K too ({dsr['mp']}, \
+against {dsr['new']}), and so is its cross section for thermal neutrons \
+at 293K (time of flight data over the curve from 0.1 to 0.3 nm \
+{tof['mp']}, against {tof['new']}). But it fits the measured dispersion \
+less well (rms 7.3% against 3.6%), and its displacements at 300K are \
+{msdr['Mg']} (Mg) and {msdr['F']} (F) larger than those of {fn}, which \
+are already above the neutron values."
 extra = true
 
 [[datafile]]
@@ -668,8 +749,8 @@ label = "phonondb (PBEsol)"
 reason = "VDOS from the phonon calculation of phonondb (PBEsol, mp-1249, \
 with Born charges), for comparison: as the curves of NCrystal 4.4.6, which \
 come from an earlier version of the same calculation, its heat capacity is \
-7 to 8% above the measured one from 54 to 80K, as the calculated acoustic \
-and low optical phonons are 1 to 11% softer than measured."
+too high (Cv/Cp-1 {cvr['pdb']}% from 54 to 115K), as the calculated \
+acoustic and low optical phonons are 1 to 11% softer than measured."
 extra = true
 
 [[datafile]]
@@ -678,8 +759,10 @@ label = "DFPT (LDA), relaxed cell"
 reason = "VDOS from the same DFPT calculation as {fn}, but at the cell \
 relaxed with the LDA, with a volume 2.5% below the measured one: there \
 the soft B1g mode is 20% low and the modes above 8 THz are 1 to 7% high, \
-so the heat capacity is 2 to 3% below the measured one above 150K and \
-the entropy at 298K 2.2% low."
+so the heat capacity is 2 to 3% below the measured one above 150K (and \
+up to 3.2% above it from 54 to 95K) and the entropy gain from 51 to 298K \
+differs by {dsr['dfpt']}. Its displacements are the closest to the neutron \
+values."
 extra = true
 
 [[plot]]
@@ -694,8 +777,11 @@ curves (incoherent cross section 0.08(6) b) is already larger than all the \
 scattering measured, so the treatment of coherent inelastic scattering in the \
 incoherent approximation cannot explain the difference alone: a smaller \
 incoherent cross section of Mg or a smaller absorption (5% of it would be \
-enough at 1 nm) can. Below 0.2 nm the measurements include some Bragg \
-scattering of the crystals."
+enough at 1 nm) can. At 293K from 0.1 to 0.3 nm the measurements over \
+the curve are {tof['new']}, over those of the Materials Project \
+{tof['mp']}. Below 0.2 nm the measurements may include some Bragg \
+scattering of the crystals, which would raise them, so this range weighs \
+less than the cold one."
 xmin = 2e-4
 xmax = 0.1
 
@@ -747,7 +833,10 @@ kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
 comment = "A harmonic heat capacity (Cv) cannot exceed the measured Cp: \
-Cp-Cv is about 1% at 300K and less below."
+Cp-Cv is about 1% at 300K and less below. No data file stays below the \
+measured Cp (accuracy 0.3%) from 54 to 115K. Cv/Cp-1 there: \
+{cvr['new']}% ({fn}), {cvr['mp']}% (Materials Project), {cvr['pdb']}% \
+(phonondb), {cvr['dfpt']}% (DFPT at the relaxed cell)."
 xmin = 20
 xmax = 320
 
@@ -762,7 +851,13 @@ title = "entropy"
 cfg = [""]
 comment = "Entropy at 298.16K from the measured heat capacity of Todd \
 (54 to 296K), of which 0.54 cal/(K mol), or 4%, is extrapolated below \
-51K."
+51K. All data files put less below 51K (0.46 to 0.49 cal/(K mol)), \
+although their heat capacity is above the measured one at 54K, so the \
+extrapolation is probably too high. The measured part, the gain from 51 to \
+298.16K (13.14 cal/(K mol)), is a better test: {fn} gives \
+{dsr['new']}, the Materials Project {dsr['mp']}, phonondb {dsr['pdb']} \
+and the DFPT at the relaxed cell {dsr['dfpt']}. A harmonic gain should be \
+a little below the measured one (by about 0.5% if Cp-Cv is 1% at 300K)."
 xmin = 20
 xmax = 320
 
@@ -775,11 +870,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Mg"
 cfg = [""]
-comment = "Single crystal diffraction: neutrons (Vidal-Valat et al., \
-corrected for strong extinction, values 10% lower or 30 to 75% lower with \
-other extinction models) and X-rays (the older ones without correction for \
-extinction), and the lattice dynamics of Galtier (1978), fitted to the \
-measured phonons."
+comment = "{msd_comment( 'Mg' )}"
 xmin = 5
 xmax = 600
 
@@ -790,6 +881,7 @@ element = "Mg"
 [[plot.data]]
 literature = "galtier1978_mgf2_mg"
 element = "Mg"
+extra = true
 
 [[plot.data]]
 literature = "vidal1981_mgf2_mg"
@@ -808,11 +900,7 @@ extra = true
 kind = "msd"
 title = "displacements of F"
 cfg = [""]
-comment = "Single crystal diffraction: neutrons (Vidal-Valat et al., \
-corrected for strong extinction, values 10% lower or 20 to 40% lower with \
-other extinction models) and X-rays (the older ones without correction for \
-extinction), and the lattice dynamics of Galtier (1978), fitted to the \
-measured phonons."
+comment = "{msd_comment( 'F' )}"
 xmin = 5
 xmax = 600
 
@@ -823,6 +911,7 @@ element = "F"
 [[plot.data]]
 literature = "galtier1978_mgf2_f"
 element = "F"
+extra = true
 
 [[plot.data]]
 literature = "vidal1981_mgf2_f"
@@ -999,7 +1088,11 @@ def export_msd():
             f'Mean squared displacement (Ubar) of {el} in MgF2 at 52 and'
             ' 300 K from the lattice dynamics of M. Galtier (1978, a model'
             ' fitted to the measured phonons), as given in Table 9 of the'
-            ' publication.' + ( ' The printed 52 K values of Mg are not'
+            ' publication. A calculation, not a measurement: the lattice'
+            ' dynamics of the same group in J. P. Vidal et al., Acta Cryst.'
+            ' A37 (1981) 826, Table 2, gives'
+            f' {vidal1981_ld[el]:.4f} Aa^2 at 300 K.'
+            + ( ' The printed 52 K values of Mg are not'
                                 ' consistent with each other: their mean is'
                                 ' 0.0025, not 0.0027.' if el == 'Mg'
                                 else '' ),

@@ -32,10 +32,10 @@ NCMAT v8
 # room temperature, and 150 Ry for the phonons), with a 3x3x5 k-point mesh,
 # force constants from a 2x2x3 q-point grid, and the non-analytic term from
 # the calculated Born charges and dielectric tensor. Their harmonic heat
-# capacity differs from the measured one [2] by +3.1% at 60K and -0.1% at
-# 100K, and their entropy at 298K by -2.2%. The mean squared displacements at
-# 300K are 0.0056Aa^2 (Mg) and 0.0088Aa^2 (F), while neutron diffraction on a
-# single crystal gives 0.0047 (Mg) and 0.0079Aa^2 (F) [3].
+# capacity differs from the measured one [2] by +3.1% at 58K and -0.1% at
+# 104K, and their entropy gain from 51 to 298K by -1.7%. The mean squared
+# displacements at 300K are 0.0056Aa^2 (Mg) and 0.0088Aa^2 (F), while neutron
+# diffraction on a single crystal gives 0.0047 (Mg) and 0.0079Aa^2 (F) [3].
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
 # Phonopy [1] for 293K, from the PBEsol phonon calculation of mp-1249

@@ -25,8 +25,13 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-23710
 #
 # The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-# calculation of MgH2 (mp-23710, with Born charges) in the later version of
-# phonondb [2], made at its relaxed cell (a=4.46961, c=3.00622Aa).
+# calculation of MgH2 (mp-23710, with Born charges) in phonondb [2], made
+# at its relaxed cell (a=4.46961, c=3.00622Aa). Their harmonic heat capacity is
+# 2.5% and 3.7% above Cp of NIST-JANAF at 100 and 200K, and their entropy at
+# 298.15K is 5.1% above that of NIST-JANAF and 6.6% above that of Bogdanovic
+# et al. (J. Alloys Compd. 282, 84 (1999)). Below 0.1 eV the total cross
+# sections measured at 20 and 293K by Granada et al. (J. Neutron Res. 23,
+# 167 (2021)) are reproduced with an rms deviation of 2.6% and 2.3%.
 #
 # References:
 #

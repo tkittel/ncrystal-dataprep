@@ -24,7 +24,7 @@
 
 # Writes MgF2_sg136_MagnesiumFlouride.ncmat: structure of Baur and Khan
 # (1971, COD 9007534) with c=3.0519 instead of its 3.0159 (a misprint),
-# VDOS curves of the earlier file, and shapes of the displacements (uij)
+# VDOS curves of NCrystal 4.4.6, and shapes of the displacements (uij)
 # from phonondb (scripts/phonons.py). Also output/ with the proposed
 # dynamics (VDOS curves of the own DFPT at the measured cell,
 # scripts/dft_measured.py) and, for comparisons only, those of the
@@ -86,8 +86,8 @@ dyn_old = """\
 WRAP The VDOS curves were calculated using Phonopy [PHONOPY] input files from
 phonondb [PHONONDB2018] and OCLIMAX [OCLIMAX]
 software by Kemal Ramic from ESS Spallation Physics group. Their harmonic
-heat capacity is above the measured one [CP] by {c60:.0%} at 60K and
-{c100:.0%} at 100K. The mean squared displacements at 300K are {mmg}Aa^2
+heat capacity is above the measured one [CP] by {c60:.0%} at {t60:.0f}K and
+{c100:.0%} at {t100:.0f}K. The mean squared displacements at 300K are {mmg}Aa^2
 (Mg) and {mf}Aa^2 (F), while neutron diffraction on a single crystal
 gives 0.0047 (Mg) and 0.0079Aa^2 (F) [VV].
 """
@@ -95,11 +95,11 @@ gives 0.0047 (Mg) and 0.0079Aa^2 (F) [VV].
 dyn_phonondb = """\
 WRAP The VDOS curves were calculated with Phonopy [PHONOPY] from the PBEsol
 phonon calculation of mp-1249 in phonondb [PHONONDB] (a later version than
-that of the curves of NCrystal 4.4.6). Their harmonic heat capacity is above the
-measured one [CP] by {c60:.0%} at 60K and {c100:.0%} at 100K. The mean
-squared displacements at 300K are {mmg}Aa^2 (Mg) and {mf}Aa^2 (F), while
-neutron diffraction on a single crystal gives 0.0047 (Mg) and 0.0079Aa^2
-(F) [VV].
+that of the curves of NCrystal 4.4.6). Their harmonic heat capacity is above
+the measured one [CP] by {c60:.0%} at {t60:.0f}K and {c100:.0%} at
+{t100:.0f}K. The mean squared displacements at 300K are {mmg}Aa^2 (Mg) and
+{mf}Aa^2 (F), while neutron diffraction on a single crystal gives 0.0047
+(Mg) and 0.0079Aa^2 (F) [VV].
 """
 
 dyn_mp = """\
@@ -108,11 +108,11 @@ constants of mp-1249 of the Materials Project [MP] (pheasy), with the Born
 charges and dielectric tensor of the same calculation. These force constants
 are unstable: the shear wave along [110] has imaginary frequencies near Gamma
 (down to -1.5 THz), which are left out of the curves. Their harmonic heat
-capacity differs from the measured one [CP] by {c60:+.1%} at 60K and
-{c100:+.1%} at 100K, and their entropy at 298K by {s298:+.1%}. The mean
-squared displacements at 300K are {mmg}Aa^2 (Mg) and {mf}Aa^2 (F), while
-neutron diffraction on a single crystal gives 0.0047 (Mg) and 0.0079Aa^2 (F)
-[VV], and older X-ray refinements up to 0.008 (Mg) and 0.012Aa^2 (F).
+capacity differs from the measured one [CP] by {c60:+.1%} at {t60:.0f}K and
+{c100:+.1%} at {t100:.0f}K, and their entropy gain from 51 to 298K by
+{ds:+.1%}. The mean squared displacements at 300K are {mmg}Aa^2 (Mg) and
+{mf}Aa^2 (F), while neutron diffraction on a single crystal gives 0.0047 (Mg)
+and 0.0079Aa^2 (F) [VV].
 """
 
 dyn_dfpt = """\
@@ -124,25 +124,26 @@ measured one at room temperature, and {ecut_ph:g} Ry for the phonons), with
 a {k} k-point mesh, force constants from a {q} q-point grid, and the
 non-analytic term from the calculated Born charges and dielectric tensor.
 Their harmonic heat capacity differs from the measured one [CP] by
-{c60:+.1%} at 60K and {c100:+.1%} at 100K, and their entropy at 298K by
-{s298:+.1%}. The mean squared displacements at 300K are {mmg}Aa^2 (Mg) and
-{mf}Aa^2 (F), while neutron diffraction on a single crystal gives 0.0047
-(Mg) and 0.0079Aa^2 (F) [VV].
+{c60:+.1%} at {t60:.0f}K and {c100:+.1%} at {t100:.0f}K, and their entropy
+gain from 51 to 298K by {ds:+.1%}. The mean squared displacements at 300K are
+{mmg}Aa^2 (Mg) and {mf}Aa^2 (F), while neutron diffraction on a single
+crystal gives 0.0047 (Mg) and 0.0079Aa^2 (F) [VV].
 """
 
 dyn_dfpt_measured = """\
-WRAP The VDOS curves were calculated for NCrystal with Phonopy [PHONOPY] from
-Density Functional Perturbation Theory (DFPT) as implemented in Quantum
+WRAP The VDOS curves were calculated for NCrystal with Phonopy [PHONOPY]
+from Density Functional Perturbation Theory (DFPT) as implemented in Quantum
 ESPRESSO {qe}, with the LDA functional and norm-conserving pseudopotentials,
-at the measured cell of this file (where the LDA gives a pressure of
-{p:.0f} kbar), with the position of F relaxed there (x={x:.4f}, cutoff
+at the measured cell (a=4.6213Aa, c=3.0519Aa, where the LDA gives a pressure
+of {p:.0f} kbar), with the position of F relaxed there (x={x:.4f}, cutoff
 {ecut:g} Ry) and {ecut_ph:g} Ry for the phonons, with a {k} k-point mesh,
 force constants from a {q} q-point grid, and the non-analytic term from the
 calculated Born charges and dielectric tensor. Their harmonic heat capacity
-differs from the measured one [CP] by {c60:+.1%} at 60K and {c100:+.1%} at
-100K, and their entropy at 298K by {s298:+.1%}. The mean squared
-displacements at 300K are {mmg}Aa^2 (Mg) and {mf}Aa^2 (F), while neutron
-diffraction on a single crystal gives 0.0047 (Mg) and 0.0079Aa^2 (F) [VV].
+differs from the measured one [CP] by {c60:+.1%} at {t60:.0f}K and
+{c100:+.1%} at {t100:.0f}K, and their entropy gain from 51 to 298K by
+{ds:+.1%}. The mean squared displacements at 300K are {mmg}Aa^2 (Mg) and
+{mf}Aa^2 (F), while neutron diffraction on a single crystal gives 0.0047
+(Mg) and 0.0079Aa^2 (F) [VV].
 """
 
 references = {
@@ -184,8 +185,10 @@ def todd():
              4.184 * np.array( [ float( r['Cp_cal_per_deg_mol'] )
                                  for r in rows ] ) )
 
-# Entropy at 298.16K of Todd (1949), J/(K mol MgF2), and its error.
+# Entropy at 298.16K of Todd (1949), J/(K mol MgF2), and its error, and
+# its measured part, the gain from 51.00 to 298.16K (Table II).
 todd_s298 = ( 13.68 * 4.184, 0.07 * 4.184 )
+todd_ds = 13.14 * 4.184
 
 def text( dyn ):
     # Header with the dynamics text dyn, references numbered in the order
@@ -219,23 +222,23 @@ def curves( key ):
                                 / f'vdos_{key}.txt', fractions )
 
 def cv_excess( c, temps ):
-    # Harmonic Cv of curves c over the measured Cp (Todd) - 1, at the
-    # measured temperatures nearest to temps.
+    # (T, harmonic Cv of curves c over the measured Cp (Todd) - 1) at the
+    # measured temperatures T nearest to temps.
     T, cp = todd()
     out = []
     for t in temps:
         i = np.argmin( np.abs( T - t ) )
         cv = sum( fractions[el] * compare.cv( *compare.full_curve( *v ), T[i] )
                   for el, v in c.items() )
-        out.append( 3 * cv / cp[i] - 1 )
+        out.append( ( T[i], 3 * cv / cp[i] - 1 ) )
     return out
 
-def s_excess( c ):
-    # Harmonic entropy of curves c at 298.16K over that of Todd - 1.
-    s = sum( fractions[el] * compare.entropy( *compare.full_curve( *v ),
-                                               298.16 )
-             for el, v in c.items() )
-    return 3 * s / todd_s298[0] - 1
+def ds_excess( c ):
+    # Harmonic entropy gain of curves c from 51.00 to 298.16K over the
+    # measured one of Todd - 1.
+    s = [ sum( fractions[el] * compare.entropy( *compare.full_curve( *v ), t )
+               for el, v in c.items() ) for t in ( 51.0, 298.16 ) ]
+    return 3 * ( s[1] - s[0] ) / todd_ds - 1
 
 def wrapped( t ):
     # Paragraphs of t starting with WRAP refilled to 76 columns.
@@ -261,10 +264,10 @@ def dfpt_settings( tag = '' ):
 
 def write( c, dyn, filename, where, **kw ):
     m = review.msd( review.with_curves( composer( '' ), c ), 300 )
-    c60, c100 = cv_excess( c, ( 60, 100 ) )
+    ( t60, c60 ), ( t100, c100 ) = cv_excess( c, ( 60, 100 ) )
     comp = review.with_curves( composer( text( wrapped( dyn.format(
-        c60 = c60, c100 = c100, s298 = s_excess( c ), mmg = m['Mg'],
-        mf = m['F'], **kw ) ) ) ), c )
+        t60 = t60, c60 = c60, t100 = t100, c100 = c100, ds = ds_excess( c ),
+        mmg = m['Mg'], mf = m['F'], **kw ) ) ) ), c )
     matutils.write_ncmat( comp, filename, where = where )
 
 def main():

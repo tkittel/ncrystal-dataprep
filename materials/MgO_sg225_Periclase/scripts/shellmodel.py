@@ -27,10 +27,10 @@
 # against the temperature, frequencies at the wave vectors of their Table
 # 1 (LO), at Gamma, sound velocities and branches along [q00], [qq0] and
 # [qqq]. Model D, fitted to the elastic and dielectric constants and to
-# the neutron data, on a finer mesh. Meshes are centred at Gamma and
-# reduced by the cubic symmetry, which keeps the curves smooth at low
-# energies. Also a check of breathing.py against rocksalt.py for the
-# normal shell models A and B.
+# the neutron data, and model G, its closest rival, on a finer mesh.
+# Meshes are centred at Gamma and reduced by the cubic symmetry, which
+# keeps the curves smooth at low energies. Also a check of breathing.py
+# against rocksalt.py for the normal shell models A and B.
 
 import csv
 import json
@@ -215,7 +215,7 @@ def main():
     temps = ( 0.0, *range( 25, 1001, 25 ) )
     res = { 'a' : a, 'models' : {} }
     for key, p in models().items():
-        n = 120 if key == 'D' else 60
+        n = 120 if key in 'DG' else 60
         curves, msd = analyse( p, n, [ max( t, 0.01 ) for t in temps ] )
         phonons.write_curves( out / f'vdos_sangster{key}.txt',
                               { 'curves' : curves },

@@ -45,7 +45,9 @@ OLD = compare.old( 'phonondb 2018 and OCLIMAX' )
 NEW = compare.proposed( 'shell model D, Sangster et al. 1970' )
 MP = compare.candidate( 'Materials Project mp-1265 (pheasy, Born charges)' )
 PDB = compare.candidate( 'phonondb mp-1265 (PBEsol)' )
+SG = compare.candidate( 'shell model G, Sangster et al. 1970' )
 fn_mp = fn.replace( '.ncmat', '_mp.ncmat' )
+fn_g = fn.replace( '.ncmat', '_shellG.ncmat' )
 fn_pdb = fn.replace( '.ncmat', '_phonondb.ncmat' )
 phonondb_uuid = 'ff262e33-6acb-4d33-b084-7764a54eca35'
 janaf_table = 'Mg-008'
@@ -72,7 +74,10 @@ def out( f ):
 def dyn():
     # (label, file) of the VDOS candidates.
     return ( ( OLD, matutils.subdir( 'results' ) / fn ), ( NEW, out( fn ) ),
-             ( MP, out( fn_mp ) ), ( PDB, out( fn_pdb ) ) )
+             ( MP, out( fn_mp ) ), ( PDB, out( fn_pdb ) ), ( SG, out( fn_g ) ) )
+
+# Keys of the candidates of dyn(), in its order.
+dyn_keys = ( 'old', 'new', 'mp', 'pdb', 'g' )
 
 def rows( f ):
     # Rows (dicts) of a CSV file of input/ (comments left out).
@@ -137,8 +142,10 @@ def lo_points():
              for r in rows( 'sangster1970_table1.csv' ) ]
 
 def calc_bands():
-    # {key: bands} of shell model D, phonondb and the Materials Project.
-    res = { 'shellD' : shell()['D']['bands'] }
+    # {key: bands} of shell models D and G, phonondb and the Materials
+    # Project.
+    res = { 'shellD' : shell()['D']['bands'],
+            'shellG' : shell()['G']['bands'] }
     res.update( { k : phonopy( k )['bands'] for k in ( 'phonondb', 'mp' ) } )
     return res
 
@@ -413,8 +420,7 @@ def cold_ratios():
     # scattering at 77K, and the largest difference of the candidates to
     # the NCrystal 4.4.6 file there, at 77 and 293.15K.
     fit, _ = thiyagarajan( cold_wl )
-    files = dict( zip( ( 'old', 'new', 'mp', 'pdb' ), ( x for _, x in dyn() ),
-                       strict = True ) )
+    files = dict( zip( dyn_keys, ( x for _, x in dyn() ), strict = True ) )
     def xs( f, t ):
         return 2 * compare.total_xs( NC.load( f'{f};temp={t}K;bragg=0' ),
                                      10 * cold_wl )
@@ -425,6 +431,13 @@ def cold_ratios():
     res['abs'] = { k : np.min( 2 * NC.load( f'{f};temp=77K;bragg=0' )
                                .absorption.xsect( wl = 10 * cold_wl )
                                / xs( f, 77 ) ) for k, f in files.items() }
+    # Ratio of the cross sections at 293.15 and 77K (0.5nm), which cancels a
+    # constant excess such as absorption by impurities, and shell model G
+    # over D - 1 at 0.5 and 1nm at both temperatures.
+    res['ratio'] = { k : xs( f, 293.15 )[0] / xs( f, 77 )[0]
+                     for k, f in files.items() }
+    res['g_d'] = { t : ( xs( files['g'], t ) / xs( files['new'], t ) - 1 )[
+        [ 0, 3 ] ] for t in ( 77, 293.15 ) }
     return res
 
 def plot_cold():
@@ -455,22 +468,28 @@ def plot_cold():
     ax.legend( frameon = False, fontsize = 5, ncols = 2 )
     plots.save( fig, 'xs_cold.svg' )
     r = cold_ratios()
-    for k, lbl in zip( ( 'old', 'new', 'mp', 'pdb' ), lbls, strict = True ):
+    for k, lbl in zip( dyn_keys, lbls, strict = True ):
         print( f'Thiyagarajan fit / {lbl} (bragg=0, 77K) - 1: ' + ', '.join(
             f'{w:g}nm {x:+.1%}' for w, x in zip( cold_wl, r[k],
                                                   strict = True ) ) )
     print( 'largest difference of the candidates to NCrystal 4.4.6 at 0.5 to'
            ' 1.4nm (bragg=0): ' + ', '.join(
                f'{t:g}K {x:.1%}' for t, x in r['spread'].items() ) )
+    print( 'cross section at 293.15K over 77K (0.5nm, bragg=0): ' + ', '.join(
+        f'{lbl} {r["ratio"][k]:.3f}' for k, lbl in zip( dyn_keys, lbls,
+                                                         strict = True ) ) )
+    print( 'shell model G over D - 1 (bragg=0) at 0.5 and 1nm: ' + ', '.join(
+        f'{t:g}K ' + ' '.join( f'{x:+.2%}' for x in v )
+        for t, v in r['g_d'].items() ) )
 
 def plot_dispersion():
-    # Branches of shell model D, the Materials Project and phonondb against
-    # the LO frequencies of Table 1 of Sangster et al., with the sound
+    # Branches of shell models D and G, the Materials Project and phonondb
+    # against the LO frequencies of Table 1 of Sangster et al., with the sound
     # velocities of the measured elastic constants as lines from Gamma.
     # Printed: LO deviations of all models, sound velocities.
     plt = plots.plt()
     calc = calc_bands()
-    lbl = { 'shellD' : NEW, 'mp' : MP, 'phonondb' : PDB }
+    lbl = { 'shellD' : NEW, 'mp' : MP, 'phonondb' : PDB, 'shellG' : SG }
     sts = dict( zip( lbl.values(), compare.styles( list( lbl.values() ) ),
                      strict = True ) )
     fig, axs = plt.subplots( 1, 3, figsize = ( 9.6, 4.2 ), sharey = True,
@@ -532,7 +551,7 @@ def plot_dispersion():
     for i, ( d, p, v ) in enumerate( ev ):
         print( f'sound {d} {p}: elastic constants {v:.3f} km/s, ' + ', '.join(
             f'{k} {x[i][2] / v - 1:+.1%}' for k, x in sv.items()
-            if k in ( 'shellD', 'mp', 'phonondb' ) ) )
+            if k in ( 'shellD', 'shellG', 'mp', 'phonondb' ) ) )
     for k, x in sv.items():
         dv = [ x[i][2] / v - 1 for i, ( _, _, v ) in enumerate( ev ) ]
         dy = [ x[i][2] / v - 1 for i, ( _, _, v ) in enumerate( ey ) ]
@@ -735,9 +754,9 @@ def export_dispersion():
         'Sound velocities of MgO at room temperature (taken as 293 K) from'
         ' the adiabatic elastic constants measured by ultrasonic pulse echo'
         ' on a single crystal (Table 4 of the publication, C11 = {}, C12 = {},'
-        ' C44 = {} GPa, within 1 GPa of four earlier ultrasonic studies listed'
-        ' there), as v = sqrt(C/rho) with the density 3.585 g/cm^3 of a ='
-        ' 4.211 Aa (the sample: 3.584), along [100], [110] and [111], one'
+        ' C44 = {} GPa, within 1.2 GPa of four earlier ultrasonic studies'
+        ' listed there), as v = sqrt(C/rho) with the density 3.585 g/cm^3 of'
+        ' a = 4.211 Aa (the sample: 3.584), along [100], [110] and [111], one'
         ' series per wave, with the polarisation of the transverse waves (TA)'
         ' in its label.'.format( *c ),
         'sound_velocity', [ {
@@ -764,6 +783,16 @@ def export_dispersion():
         f' spectra of {fn}. At xi = 0 the limit along the direction (LO'
         ' split from TO)' + along, 'dispersion',
         bands_series( shell()['D']['bands'] ), calculated = True )
+    compare.export_literature(
+        'sangster1970_mgo_model_g', SANGSTER,
+        'Phonon branches of MgO calculated in ncrystal-dataprep'
+        ' (materials/MgO_sg225_Periclase, scripts/breathing.py) from the'
+        ' parameters of the breathing shell model G of Table 3 of the'
+        ' publication (all nine fitted to the phonons measured by neutrons)'
+        ' at a = 4.211 Aa, the calculation behind the phonon spectra of'
+        f' {fn_g}. At xi = 0 the limit along the direction (LO split from'
+        ' TO)' + along, 'dispersion',
+        bands_series( shell()['G']['bands'] ), calculated = True )
     for key, ident, reference, origin, terms, stated_at in (
             ( 'phonondb', 'togo_phonondb_mp1265_mgo', ref(
                 [ 'A.Togo' ], 'First-principles phonon calculations with'
@@ -848,6 +877,7 @@ def datalib():
     compare.export_validation( fn, validation() )
     compare.export_datafile( fn_mp )
     compare.export_datafile( fn_pdb )
+    compare.export_datafile( fn_g )
     export_janaf()
     export_barron()
     export_gmelin()
@@ -859,8 +889,7 @@ def datalib():
 def numbers():
     # Numbers of the comments of the validation plots.
     temps, cp, S = compare.janaf( janaf_table )
-    f = dict( zip( ( 'old', 'new', 'mp', 'pdb' ), ( x for _, x in dyn() ),
-                   strict = True ) )
+    f = dict( zip( dyn_keys, ( x for _, x in dyn() ), strict = True ) )
     def cvr( k, t ):
         return 2 * compare.cv_file( f[k], [ t ] )[0] / cp[temps == t][0] - 1
     def sr( k, t ):
@@ -899,9 +928,11 @@ def numbers():
                  f['new'], [ 2.0 ] )[0] )**( 1 / 3 ),
              's' : { k : ( sr( k, 100 ), sr( k, 298.15 ) ) for k in f },
              'msd' : msd, 'meas' : mean_meas, 'sound' : {
-                 k : svdev( k ) for k in ( 'shellD', 'mp', 'phonondb' ) },
-             'sound_y' : { k : svdev( k, ey )
-                           for k in ( 'shellD', 'mp', 'phonondb' ) },
+                 k : svdev( k ) for k in ( 'shellD', 'shellG', 'mp',
+                                           'phonondb' ) },
+             'sound_y' : { k : svdev( k, ey ) for k in
+                           ( 'shellD', 'shellG', 'mp', 'phonondb' ) },
+             'ratio_meas' : [ v['O'][0] / v['Mg'][0] for _, _, v in meas ],
              'c44' : { k : sv[k][1][2] / ev[1][2] - 1
                        for k in ( 'mp', 'phonondb' ) },
              'lo' : { k : np.abs( v ).max() for k, v in lo.items() },
@@ -940,6 +971,29 @@ neutrons ({fn}: {n['lo']['shellD']:.1f} THz)."
 extra = true
 
 [[datafile]]
+file = "{fn_g}"
+label = "shell model G (Sangster et al.)"
+reason = "VDOS of the breathing shell model G of Sangster et al. (1970), \
+all nine parameters fitted to the phonons measured by neutrons, none to the \
+elastic and dielectric constants (its dielectric constants are 20% low). \
+It is as good as {fn} or better on most tests: heat capacity \
+{b['g'][0]:+.1%}, {b['g'][1]:+.1%} and {b['g'][2]:+.1%} from the measured \
+one at 20, 50 and 100K ({fn}: {b['new'][0]:+.1%}, {b['new'][1]:+.1%}, \
+{b['new'][2]:+.1%}), entropy at 298.15K {n['s']['g'][1]:+.1%} \
+({n['s']['new'][1]:+.1%}), measured longitudinal optical modes within \
+{n['lo']['shellG']:.2f} THz ({n['lo']['shellD']:.2f} THz), and sound \
+velocities of the ultrasonic elastic constants within \
+{100 * abs( n['sound_y']['shellG'] ):.1f}% \
+({100 * abs( n['sound_y']['shellD'] ):.1f}%). But its displacement of O \
+at 293K is {dm( 'g', 'O' )} from the mean measured one ({fn}: \
+{dm( 'new', 'O' )}), and its ratio O/Mg {msd['g']['O'] / msd['g']['Mg']:.2f} \
+is below the 1.05 to 1.16 measured ({fn}: \
+{msd['new']['O'] / msd['new']['Mg']:.2f}). Below the Bragg cut-off its cross \
+section is {100 * n['cold']['g_d'][293.15][0]:+.1f}% from that of {fn} at \
+293K and {100 * n['cold']['g_d'][77][0]:+.1f}% at 77K."
+extra = true
+
+[[datafile]]
 file = "{fn_pdb}"
 label = "phonondb (PBEsol)"
 reason = "VDOS from the phonon calculation of phonondb (PBEsol, mp-1265, with \
@@ -972,9 +1026,14 @@ measured a single crystal filter at 77 and 300 K. Their data are not shown, \
 but the fit at 77 K that Barker et al. (2008) quote from them is \
 {100 * n['cold']['new'].min():.0f} to {100 * n['cold']['new'].max():.0f}% \
 above {fn} without Bragg scattering from 0.5 to 1.4 nm, and the excess grows \
-with the wavelength, like absorption. At 77 K all four curves are within \
-{n['cold']['spread'][77]:.0%} of each other there (at 293 K within \
-{n['cold']['spread'][293.15]:.0%}), so this fit does not tell them apart."
+with the wavelength, like absorption. At 77 K all curves are within \
+{100 * n['cold']['spread'][77]:.1f}% of each other there, so this fit does \
+not tell them apart. At 293 K they are within \
+{100 * n['cold']['spread'][293.15]:.1f}%, and the ratio of the cross \
+sections at 293 and 77 K at 0.5 nm, which cancels a constant excess such as \
+absorption by impurities, is {n['cold']['ratio']['new']:.2f} for {fn} and \
+{n['cold']['ratio']['old']:.2f} for NCrystal 4.4.6: the 300 K data of \
+Thiyagarajan et al. would test this."
 xmin = 1e-3
 xmax = 100
 
@@ -1000,10 +1059,14 @@ al. below 270K). {fn} is {b['new'][0]:+.1%} from the measurements at 20K, \
 harmonic Cv by about 1%. The curves describe the phonons at room \
 temperature: their Debye temperature ({n['theta']:.0f}K, that of the measured \
 elastic constants at room temperature) is below the 946K that Barron et al. \
-derive at 0K, so Cv is 4% high below 30K. The Materials Project gives \
-{b['mp'][0]:+.1%}, {b['mp'][1]:+.1%} and {b['mp'][2]:+.1%} at 20, 50 and \
-100K, phonondb {b['pdb'][0]:+.1%}, {b['pdb'][1]:+.1%} and \
-{b['pdb'][2]:+.1%}. They have shear waves \
+derive at 0K, so Cv is 4% high below 30K, where the elastic constants \
+at room temperature of Yoneda (1990) would give 2.6%. No data file \
+stays below the measured Cp (accuracy 0.2% above 20K) everywhere below \
+130K. Shell model G gives {b['g'][0]:+.1%}, {b['g'][1]:+.1%} and \
+{b['g'][2]:+.1%} at 20, 50 and 100K, the Materials Project \
+{b['mp'][0]:+.1%}, {b['mp'][1]:+.1%} and {b['mp'][2]:+.1%}, phonondb \
+{b['pdb'][0]:+.1%}, {b['pdb'][1]:+.1%} and {b['pdb'][2]:+.1%}. The last \
+two have shear waves \
 {100 * abs( n['c44']['mp'] ):.1f}% and \
 {100 * abs( n['c44']['phonondb'] ):.1f}% slower than those of the measured \
 elastic constants (see the phonon dispersion). The smoothed Cp of sintered \
@@ -1038,7 +1101,8 @@ comment = "Entropy of NIST-JANAF (from calorimetry). {fn} is \
 {n['s']['new'][0]:+.1%} from it at 100K and {n['s']['new'][1]:+.1%} at \
 298.15K, the Materials Project {n['s']['mp'][0]:+.1%} and \
 {n['s']['mp'][1]:+.1%}, phonondb {n['s']['pdb'][0]:+.1%} and \
-{n['s']['pdb'][1]:+.1%}. Above room temperature the harmonic entropy falls \
+{n['s']['pdb'][1]:+.1%}, shell model G {n['s']['g'][0]:+.1%} and \
+{n['s']['g'][1]:+.1%}. Above room temperature the harmonic entropy falls \
 below it, as the phonons soften with thermal expansion."
 xmin = 100
 xmax = 1500
@@ -1061,14 +1125,15 @@ without temperature and uncertainties (Boiocchi et al. \
 {cod['boiocchi2001']['Mg']:.4f}, Merli et al. {cod['merli2002']['Mg']:.4f} \
 Aa^2) are given as extra data. {fn} gives {m( 'new', 'Mg' )} Aa^2 at 293K \
 ({dm( 'new', 'Mg' )}), the Materials Project {m( 'mp', 'Mg' )} \
-({dm( 'mp', 'Mg' )}) and phonondb {m( 'pdb', 'Mg' )} ({dm( 'pdb', 'Mg' )}). \
+({dm( 'mp', 'Mg' )}), phonondb {m( 'pdb', 'Mg' )} ({dm( 'pdb', 'Mg' )}) \
+and shell model G {m( 'g', 'Mg' )} ({dm( 'g', 'Mg' )}). \
 Hazen (1976) also gives values at 77K, but that of Mg (0.0013 Aa^2) is below \
 the zero-point motion of all calculations ({n['zp']:.4f} Aa^2 or more), so \
 the values of Hazen are not shown. Butt et al. (1993) recommend \
 {bt['Mg'][0]:.5f}({1e5 * bt['Mg'][1]:.0f}) Aa^2, combined from ten studies of \
 1964 to 1988 (extra data), \
-{( bt['Mg'][0] / n['meas']['Mg'] - 1 ) * 100:+.0f}% from the mean above, \
-and with Mg above O, unlike the studies above. {fn} is \
+{( bt['Mg'][0] / n['meas']['Mg'] - 1 ) * 100:+.0f}% from the mean of the \
+four studies, and with Mg above O, unlike those four. {fn} is \
 {100 * ( n['msd']['new']['Mg'] / bt['Mg'][0] - 1 ):+.0f}% from it."
 xmin = 5
 xmax = 1000
@@ -1116,7 +1181,11 @@ Their mean is {n['meas']['O']:.4f} Aa^2 (Boiocchi et al. \
 {cod['boiocchi2001']['O']:.4f}, Merli et al. {cod['merli2002']['O']:.4f} \
 Aa^2, extra data). {fn} gives {m( 'new', 'O' )} Aa^2 at 293K \
 ({dm( 'new', 'O' )}), the Materials Project {m( 'mp', 'O' )} \
-({dm( 'mp', 'O' )}) and phonondb {m( 'pdb', 'O' )} ({dm( 'pdb', 'O' )}). \
+({dm( 'mp', 'O' )}), phonondb {m( 'pdb', 'O' )} ({dm( 'pdb', 'O' )}) \
+and shell model G {m( 'g', 'O' )} ({dm( 'g', 'O' )}). The measured ratio \
+O/Mg is {min( n['ratio_meas'] ):.2f} to {max( n['ratio_meas'] ):.2f}, \
+{fn} gives {msd['new']['O'] / msd['new']['Mg']:.2f}, shell model G \
+{msd['g']['O'] / msd['g']['Mg']:.2f}. \
 Butt et al. (1993) recommend {bt['O'][0]:.5f}({1e5 * bt['O'][1]:.0f}) Aa^2 \
 (extra data), {( bt['O'][0] / n['meas']['O'] - 1 ) * 100:+.0f}% from the \
 mean, {fn} {100 * ( n['msd']['new']['O'] / bt['O'][0] - 1 ):+.0f}% from it."
@@ -1180,8 +1249,8 @@ available. xi is along (xi,0,0), (xi,xi,0) and \
 (xi,xi,xi) in units of 2 pi/a. Lines from the zone centre: sound velocities \
 of the elastic constants of Table 4 of Sangster et al., to which shell model \
 D is fitted, and of the ultrasonic measurement of Yoneda (1990), whose C11 \
-and C12 are 3% and 8% higher (with four earlier ultrasonic studies within 1 \
-GPa). Against Sangster et al. shell model D gives the sound velocities \
+and C12 are 3% and 8% higher (with four earlier ultrasonic studies within \
+1.2 GPa). Against Sangster et al. shell model D gives the sound velocities \
 within {100 * abs( n['sound']['shellD'] ):.1f}%, the Materials Project within \
 {100 * abs( n['sound']['mp'] ):.1f}% and phonondb within \
 {100 * abs( n['sound']['phonondb'] ):.1f}%, against Yoneda within \
@@ -1190,7 +1259,11 @@ within {100 * abs( n['sound']['shellD'] ):.1f}%, the Materials Project within \
 {100 * abs( n['sound_y']['phonondb'] ):.1f}%. Shell model D gives the measured \
 LO frequencies within {n['lo']['shellD']:.1f} THz, phonondb within \
 {n['lo']['phonondb']:.1f} THz and the Materials Project within \
-{n['lo']['mp']:.1f} THz."
+{n['lo']['mp']:.1f} THz. The branches of shell model G (extra data) give \
+the LO frequencies within {n['lo']['shellG']:.2f} THz and the sound \
+velocities of Yoneda within {100 * abs( n['sound_y']['shellG'] ):.1f}% \
+({100 * abs( n['sound']['shellG'] ):.1f}% of those of Sangster et al., to \
+which it is not fitted)."
 
 [[plot.data]]
 literature = "sangster1970_mgo_lo"
@@ -1208,6 +1281,15 @@ line_reason = "Branches at steps of 0.01 in xi, followed through crossings by \
 eigenvector overlap: the largest second difference along a branch is \
 {d2['shellD']:.2f} THz, and the curves were checked by eye."
 vdos_of_cfg = ""
+
+[[plot.data]]
+literature = "sangster1970_mgo_model_g"
+line = true
+line_reason = "Branches at steps of 0.01 in xi, followed through crossings by \
+eigenvector overlap: the largest second difference along a branch is \
+{d2['shellG']:.2f} THz, and the curves were checked by eye."
+vdos_of_datafile = "{fn_g}"
+extra = true
 
 [[plot.data]]
 literature = "materialsproject_mp1265_mgo"

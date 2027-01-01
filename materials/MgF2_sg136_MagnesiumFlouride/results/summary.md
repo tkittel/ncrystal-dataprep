@@ -1,16 +1,16 @@
 Magnesium fluoride (MgF2, tetragonal, SG-136), stable up to its melting
-point at 1536K. The structure is the X-ray refinement of Baur and Khan
-(1971), with c=3.0519Aa (their Table 1 misprints it as 3.0159Aa). The
-anisotropic displacements have the shapes of the PBEsol phonons of
-phonondb (mp-1249), which agree with neutron diffraction at 300K. The VDOS
-curves come from our DFPT calculation (LDA) at the measured cell.
+point at 1536K. Structure of Baur and Khan (1971) with c=3.0519Aa (their
+Table 1 misprints 3.0159Aa), uij shapes of phonondb (mp-1249), as measured
+by neutrons at 300K. VDOS from our DFPT (LDA) at the measured cell, best
+for the measured dispersion (rms 3.6%, Materials Project 7.3%, phonondb
+5.4%).
 
-It fits the measured dispersion within 3.6% (rms), with the LO-TO
-splitting, and the entropy at 298K within 0.2%. Its heat capacity is 3 to
-5% above the measured one from 54 to 115K. At room temperature the single
-crystal cross section for cold neutrons is within 5% of the monochromatic
-data of Barker et al. (2008, read off figures) and up to 7% below their
-time of flight data. At 77K the measured cross
-section from 0.3 to 1.5nm is 18 to 32% below it, more than the incoherent
-approximation can explain: the incoherent cross section of Mg or the
-absorption may be too high.
+No calculation fits the heat capacity: Cv is 2.6 to 5.2% above the
+measured Cp from 54 to 115K (Materials Project, with unstable force
+constants, 2.3 to 4.3%, phonondb 4.0 to 8.1%). The msd at 300K are 12 to
+23% above neutron diffraction (Materials Project 19 to 40%). At 293K the
+single crystal cross section from 0.45 to 2nm is between 5% above the
+monochromatic and 7% below the time of flight data of Barker et al.
+(2008, read off figures), but 5 to 9% below the latter from 0.1 to 0.3nm,
+where the Materials Project fits. At 77K the data are 18 to 32% below it,
+more than the incoherent approximation explains.

@@ -50,13 +50,17 @@ NCMAT v8
 #
 # The VDOS curves agree with those of the PBEsol phonon calculation of
 # mp-23710 in the phonondb of A. Togo: mean squared displacements at 293K
-# within 3%. Their harmonic heat capacity is within 1.2% of NIST-JANAF from
-# 100 to 300K, and below 0.1 eV the total cross sections measured at 20 and
-# 293K by Granada et al. (J. Neutron Res. 23, 167 (2021)) are reproduced
-# with an rms deviation of 2%.
+# within 3%. Their harmonic heat capacity is 1.0 to 1.2% above Cp of
+# NIST-JANAF from 100 to 200K (0.6% at 298K), which a harmonic heat capacity
+# should not be, and their entropy at 298.15K is 2.9% above that of
+# NIST-JANAF and 4.4% above that of Bogdanovic et al. (J. Alloys Compd. 282,
+# 84 (1999)): the phonon energies are 2 to 3% too low.
 #
 # The displacements are isotropic, although both sites are strongly
-# anisotropic in phonon calculations (phonondb, Materials Project).
+# anisotropic in phonon calculations (phonondb, Materials Project). Below
+# 0.1 eV the total cross sections measured at 20 and 293K by Granada et al.
+# (J. Neutron Res. 23, 167 (2021)) are reproduced with an rms deviation of
+# 2.7% and 2.1% (2.0% and 1.8% with the uij of phonondb).
 #
 @CELL
   lengths 4.5168 !! 3.0205

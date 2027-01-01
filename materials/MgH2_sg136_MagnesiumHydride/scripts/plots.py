@@ -50,6 +50,8 @@ ALT_MP = compare.candidate( 'Materials Project mp-23710 (pheasy)' )
 # entropy S(298 K) = 30.64(5) J/(K mol), and Cp(T) = 2.8711 + 0.11061 T +
 # 68611 / T^2 J/(K mol) from 298 to 373 K.
 bogdanovic_s = ( 298.15, 30.64, 0.05 )
+# NIST-JANAF H-056: S(298.15 K) = 31.09(84) J/(K mol).
+janaf_s298 = ( 31.09, 0.84 )
 bogdanovic_t = ( 298.15, 310.0, 323.15, 335.0, 348.15, 360.0, 373.15 )
 
 def bogdanovic_cp( t ):
@@ -363,8 +365,9 @@ def validation():
         f' {pct( th[NEW]["cv"][298.15] )} from Cp of NIST-JANAF at 100, 200'
         f' and 298.15 K, that of phonondb {pct( th[ALT]["cv"][100.0] )},'
         f' {pct( th[ALT]["cv"][200.0] )} and {pct( th[ALT]["cv"][298.15] )}.'
-        ' A harmonic Cv should not exceed Cp, which points to phonon energies'
-        ' too low in both, more so in phonondb: by the entropy of NIST-JANAF'
+        ' A harmonic Cv should not exceed Cp, so neither data file passes this'
+        ' test. It points to phonon energies too low in both, more so in'
+        ' phonondb: by the entropy of NIST-JANAF'
         f' at 100 to 298.15 K by {rng( th[NEW]["s"] )} in {fn} and'
         f' {rng( th[ALT]["s"] )} in phonondb. At 298.15 K Cv is'
         f' {pct( th[NEW]["cvb"][298.15] )} ({fn}) and'
@@ -377,7 +380,14 @@ def validation():
         ' Bogdanovic et al. 1999, 30.64(5) J/(K mol) at 298.15 K, from the'
         ' calorimetry of Wolf et al. The harmonic entropy at 298.15 K is'
         f' {th[NEW]["s298"]:.2f} J/(K mol) for {fn} and'
-        f' {th[ALT]["s298"]:.2f} for phonondb (NIST-JANAF 31.09(84)). The'
+        f' {th[ALT]["s298"]:.2f} for phonondb, against 31.09(84) of NIST-JANAF'
+        f' ({fn} {pct( th[NEW]["s298"] / janaf_s298[0] - 1 )}, phonondb'
+        f' {pct( th[ALT]["s298"] / janaf_s298[0] - 1 )}) and 30.64(5) of'
+        f' Bogdanovic et al. ({pct( th[NEW]["s298"] / bogdanovic_s[1] - 1 )},'
+        f' {( th[NEW]["s298"] - bogdanovic_s[1] ) / bogdanovic_s[2]:.0f} times'
+        ' its uncertainty, and'
+        f' {pct( th[ALT]["s298"] / bogdanovic_s[1] - 1 )}),'
+        ' so neither passes this test either. The'
         ' entropy of NIST-JANAF implies phonon energies'
         f' {pct( th[NEW]["s"][100.0], False )},'
         f' {pct( th[NEW]["s"][200.0], False )} and'
