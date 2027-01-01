@@ -28,8 +28,11 @@
 # the displacements (uij) of Na, Si and O from phonondb (scripts/phonons.py),
 # VDOS curves of the file of NCrystal 4.4.6. Also, in output/, the proposed
 # data file Na4Si3Al3O12Cl_sg218_Sodalite.ncmat (same structure and uij,
-# VDOS curves of phonondb), and the file of results/ again as
-# Na4Si3Al3O12Cl_sg218_Sodalite_oclimax.ncmat, for the validation plots.
+# VDOS curves of phonondb), the file of results/ again as
+# Na4Si3Al3O12Cl_sg218_Sodalite_oclimax.ncmat, and a candidate with the VDOS
+# curves from the force constants of the Materials Project (same structure
+# and uij) as Na4Si3Al3O12Cl_sg218_Sodalite_mp.ncmat, for the validation
+# plots.
 
 import json
 
@@ -39,6 +42,7 @@ from ncdataprep import matutils, review
 
 fn = 'Na4Si3Al3O12Cl_sg218_Sodalite.ncmat'
 fn_oclimax = 'Na4Si3Al3O12Cl_sg218_Sodalite_oclimax.ncmat'
+fn_mp = 'Na4Si3Al3O12Cl_sg218_Sodalite_mp.ncmat'
 with_uij = ( 'Na', 'Si', 'O' )
 cell = { 'a' : a, 'b' : a, 'c' : a, 'alpha' : 90, 'beta' : 90,
          'gamma' : 90 }
@@ -77,8 +81,9 @@ References:
 {refs}"""
 
 # The paragraphs on the VDOS curves and uij, and the further references, of
-# the file in results/ (VDOS curves of NCrystal 4.4.6) and of the proposed
-# file (VDOS curves of phonondb):
+# the file in results/ (VDOS curves of NCrystal 4.4.6), of the proposed
+# file (VDOS curves of phonondb) and of the candidate of the Materials
+# Project:
 vdos_old = """
 The VDOS curves were calculated using Phonopy[2] input files from[3] and
 OCLIMAX[4] software by Kemal Ramic from ESS Spallation Physics group.
@@ -86,9 +91,11 @@ OCLIMAX[4] software by Kemal Ramic from ESS Spallation Physics group.
 These curves are softer than the phonondb calculation of mp-23145 [3]
 gives: their grid starts at 4.5meV, and NCrystal extends them as E^2 below.
 Their mean squared displacements at 293K are 1.20 to 1.38 times those of
-Phonopy on that calculation, and above the isotropic displacements of
-Antao et al. (room temperature) by 7% (Na), 56% (Al), 52% (Si), 20% (O)
-and 11% (Cl).
+Phonopy on that calculation. Against the single crystal neutron Ueq at
+295K [5] they are off by -6% (Na), +11% (Al), +13% (Si), +16% (O) and +8%
+(Cl), but from 500 to 700K they are 1.23 to 1.37 times the measured
+values of Al, Si and O. Their harmonic heat capacity is 23 to 38% above
+the measured one of natural sodalite [6] from 15 to 30K.
 
 The shapes of the anisotropic displacements (uij) of Na, Si and O were
 calculated with Phonopy [2] for 293K, from the PBEsol phonon calculation
@@ -109,17 +116,24 @@ refs_old = """\
       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
       Chemical Theory and Computation 16 (2020) 5212,
       https://doi.org/10.1021/acs.jctc.0c00569
-"""
+{measured}"""
 
 vdos_phonondb = """
 The VDOS curves and the shapes of the anisotropic displacements (uij) of
 Na, Si and O were calculated with Phonopy [2] for 293K, from the PBEsol
 phonon calculation of mp-23145 in phonondb [3] (at its relaxed cell
-a=8.899Aa). Only the shapes of the uij are used, the magnitudes of the
-displacements follow from the VDOS curves. The Cl site is cubic (23), and
-the displacements of Al are nearly isotropic (largest and smallest msd
-differ by 3%), so they have no uij. The isotropic displacements of Antao
-et al. (room temperature) agree with those of the VDOS curves within 25%.
+a=8.899Aa, force constants from a supercell of one cell of 46 atoms,
+without Born effective charges). Only the shapes of the uij are used, the
+magnitudes of the displacements follow from the VDOS curves. The Cl site
+is cubic (23), and the displacements of Al are nearly isotropic (largest
+and smallest msd differ by 3%), so they have no uij.
+
+The mean squared displacements at 295K are 7 to 20% below the single
+crystal neutron Ueq [4] (Na -20%, Al -13%, Si -14%, O -7%, Cl -12%), and
+within 3% of those of Al, Si and O from 500 to 700K. The harmonic heat
+capacity is above the measured Cp of natural sodalite [5] from 28 to 221K,
+by up to 3.7% at 74K, so these curves are somewhat too soft at the
+energies that count there.
 """
 
 refs_phonondb = """\
@@ -129,7 +143,56 @@ refs_phonondb = """\
  [3]: Kyoto University database of phonon calculations (phonondb), files
       for Na4Si3Al3O12Cl (mp-23145):
     https://mdr.nims.go.jp/datasets/c191b6f9-8353-48db-9ec5-ba9d31d89159
+{measured}"""
+
+vdos_mp = """
+The VDOS curves were calculated with Phonopy [2] from the force constants
+of the PBEsol phonon calculation of mp-23145 of the Materials Project [3]
+(VASP and pheasy, 2x2x2 supercell, with its Born effective charges, at its
+relaxed cell a=8.892Aa). The shapes of the anisotropic displacements (uij)
+of Na, Si and O were calculated with Phonopy for 293K from the phonondb
+calculation of mp-23145 [4]. Only the shapes of the uij are used, the
+magnitudes of the displacements follow from the VDOS curves. The Cl site is
+cubic (23), and the displacements of Al are nearly isotropic, so they have
+no uij.
+
+The mean squared displacements at 295K are off from the single crystal
+neutron Ueq [5] by -18% (Na), 0% (Al), -1% (Si), +1% (O) and -18% (Cl),
+but from 500 to 700K the measured values of Al, Si and O are 0.83 to 0.93
+times them. The harmonic heat capacity is above the measured Cp of natural
+sodalite [6] from 18 to 210K, by up to 3.4% at 74K. Much of the weight of
+these curves at low energies comes from the Born charges, with which the
+longitudinal acoustic branch along [100] lies below the transverse ones
+near Gamma.
 """
+
+refs_mp = """\
+ [2]: "First principles phonon calculations in materials science",
+       Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+       https://doi.org/10.1016/j.scriptamat.2015.07.021
+ [3]: Materials Project, phonons of mp-23145:
+    https://www.materialsproject.org/materials/mp-23145
+ [4]: Kyoto University database of phonon calculations (phonondb), files
+      for Na4Si3Al3O12Cl (mp-23145):
+    https://mdr.nims.go.jp/datasets/c191b6f9-8353-48db-9ec5-ba9d31d89159
+{measured}"""
+
+# References of the measurements quoted, numbered after the others.
+measured = """\
+ [{}]: McMullan, R. K., Ghose, S., Haga, N. and Schomaker, V., "Sodalite,
+      Na4Si3Al3O12Cl: structure and ionic mobility at high temperatures by
+      neutron diffraction", Acta Cryst. B 52 (1996) 616,
+      https://doi.org/10.1107/S0108768196004132
+ [{}]: Komada, N., Westrum, E. F., Hemingway, B. S., Zolotov, M. Yu.,
+      Semenov, Y. V., Khodakovsky, I. L. and Anovitz, L. M.,
+      "Thermodynamic properties of sodalite at temperatures from 15 K to
+      1000 K", J. Chem. Thermodyn. 27 (1995) 1119,
+      https://doi.org/10.1006/jcht.1995.0116
+"""
+
+def refs( text, first ):
+    return text.replace( '{measured}',
+                         measured.format( first, first + 1 ) )
 
 def uij( site ):
     return [ float( f'{u:.4g}' ) if abs( u ) > 1e-8 else 0.0
@@ -148,7 +211,7 @@ def composer( vdos, refs ):
     return review.composer( text, cell, 218, site_list() )
 
 def main():
-    old = review.with_curves( composer( vdos_old, refs_old ),
+    old = review.with_curves( composer( vdos_old, refs( refs_old, 5 ) ),
                               review.old_curves( matutils.subdir( 'input' )
                                                  / fn ) )
     matutils.write_ncmat( old, fn )
@@ -156,8 +219,13 @@ def main():
     curves = review.ncmat_curves( matutils.subdir( 'output' )
                                   / 'vdos_phonondb.txt', sites )
     matutils.write_ncmat( review.with_curves(
-        composer( vdos_phonondb, refs_phonondb ), curves ), fn,
+        composer( vdos_phonondb, refs( refs_phonondb, 4 ) ), curves ), fn,
                           where = 'output' )
+    curves = review.ncmat_curves( matutils.subdir( 'output' )
+                                  / 'vdos_mp.txt', sites )
+    matutils.write_ncmat( review.with_curves(
+        composer( vdos_mp, refs( refs_mp, 5 ) ), curves ), fn_mp,
+        where = 'output' )
 
 if __name__ == '__main__':
     main()

@@ -26,6 +26,11 @@ NCMAT v8
 # calculation of mp-682 (with Born charges, so with the LO-TO splitting) in
 # phonondb [2], made at its relaxed cell (a=4.6282Aa).
 #
+# Their mean squared displacements at 293K are within 2% of the X-ray values
+# of [3] and [4], but their acoustic modes are too soft: their heat capacity
+# is 12 to 17% above that measured from 2.3 to 20K [5], and their TA
+# frequency at X 4.5% below that measured at room temperature [6].
+#
 # References:
 #  [1]: "First principles phonon calculations in materials science",
 #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
@@ -33,6 +38,15 @@ NCMAT v8
 #  [2]: Kyoto University database of phonon calculations (phonondb), files
 #       for NaF (mp-682):
 #     https://mdr.nims.go.jp/datasets/5cd3f5f6-cf68-4b2e-a68c-260039764f96
+#  [3]: C. J. Howard and R. D. G. Jones, Acta Cryst. A33 (1977) 776,
+#       https://doi.org/10.1107/S0567739477001922
+#  [4]: V. C. Sharma, Acta Cryst. A30 (1974) 299,
+#       https://doi.org/10.1107/S0567739474000659, erratum Acta Cryst. A31
+#       (1975) 157, https://doi.org/10.1107/S0567739475000307
+#  [5]: J. A. Birch, J. G. Collins and G. K. White, Aust. J. Phys. 32 (1979)
+#       463, https://doi.org/10.1071/PH790463
+#  [6]: W. J. L. Buyers, "Lattice dynamics of sodium fluoride", Physical
+#       Review 153 (1967) 923, https://doi.org/10.1103/PhysRev.153.923
 #
 # Both sites are cubic (m-3m), so their displacements are isotropic (no
 # uij).

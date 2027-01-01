@@ -1,7 +1,7 @@
 summary = """
-Sodium bromide (rock salt structure), stable up to the melting point at 1020K. The lattice parameter is a=5.97324Aa at room temperature (Wyckoff 1963, as Deshpande 1961). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated from the rigid-shell model II of Reid et al. (1970), fitted to the phonon frequencies they measured at 295K (rms deviation 2.5%).
+Sodium bromide (rock salt structure), which melts at 1020K. The lattice parameter is a=5.97324Aa at room temperature (Wyckoff 1963, as Deshpande 1961). Both sites are cubic, so the displacements are isotropic. The VDOS curves were calculated from the rigid-shell model II of Reid et al. (1970), fitted to the phonon frequencies they measured at 295K (rms deviation 2.5%).
 
-Below 20K their heat capacity is 2 to 7% above that measured by Birch et al. (1979), at 100K their entropy +2.3% from NIST-JANAF, and at 297K their mean squared displacements are +11% (Na) and -5% (Br) from those of X-ray diffraction on a single crystal. phonondb mp-22916 (PBEsol) gives 11 to 27%, +2.9%, +17% and +1%, curves calculated with OCLIMAX from phonondb input files of 2018, which start at 4.25meV, 24 to 101%, +5.6%, +29% and +16%, and the Materials Project force constants 15 to 68%, +3.9%, +21% and +8%. No measured total cross section of NaBr below 40eV was found.
+Below 20K their heat capacity is 2 to 7% above that measured by Birch et al. (1979), beyond its scatter (as all others), at 100K their entropy +2.3% from NIST-JANAF, and at 297K their mean squared displacements are +11% (Na) and -5% (Br) from those of X-ray diffraction on a single crystal. phonondb mp-22916 (PBEsol) gives 11 to 27%, +2.9%, +17% and +1%, curves calculated with OCLIMAX from phonondb input files of 2018, which start at 4.25meV, 24 to 101%, +5.6%, +29% and +16%, and the Materials Project force constants 15 to 68%, +3.9%, +21% and +8%. No measured total cross section below 40eV was found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -26,7 +26,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity below 20 K"
 cfg = [""]
-comment = "Birch et al. 1979 (single crystal, pulse calorimetry, scatter below 1.5%), who derive a Debye temperature of 224.6 K at 0 K, as do the elastic constants measured at 4 K. The curves of NaBr_sg225_SodiumBromide.ncmat, which follow the E^2 law of sound waves below 2 meV, give 221 K at 0 K: their heat capacity is +6% from the measured one at 4 K and +4% at 18 K. phonondb (208 K) gives +27% and +14%. The VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic, without the LO-TO splitting) starts at 4.25 meV, below which NCrystal extends it as E^2 (179 K): +97% and +28%."
+comment = "Birch et al. 1979 (single crystal, pulse calorimetry, scatter below 1.5%), who derive a Debye temperature of 224.6 K at 0 K, as do the elastic constants measured at 4 K. The curves of NaBr_sg225_SodiumBromide.ncmat, which follow the E^2 law of sound waves below 2 meV, give 221 K at 0 K: their heat capacity is +6% from the measured one at 4 K and +4% at 18 K. phonondb (208 K) gives +27% and +14%. The VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic, without the LO-TO splitting) starts at 4.25 meV, below which NCrystal extends it as E^2 (179 K): +97% and +28%. The force constants of the Materials Project give +65% and +18%. So all four are above the measured Cp at every point, and none agrees with it within its scatter: NaBr_sg225_SodiumBromide.ncmat is +2% to +7% from it, more than 1.5% at all 47 points. Its shell model describes the phonons at 295 K, which are softer than those at low temperatures: C11 is 20% larger at 4 K than at 295 K (Table V of Reid et al. 1970), and the TO frequency 9% higher at 2 K than at 290 K (Lowndes and Martin 1969)."
 xmin = 1
 xmax = 25
 
@@ -70,7 +70,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Na"
 cfg = [""]
-comment = "X-ray diffraction on a single crystal at 297 K (COD 3500146, Chen 2025: Uiso 0.0228(14) Aa^2, not corrected for extinction) and on a powder at 295 K (Geeta Krishna et al. 1998: B = 1.55(15) Aa^2, corrected for thermal diffuse scattering). At 297 K NaBr_sg225_SodiumBromide.ncmat gives 0.0252 Aa^2 (+11% from the single crystal), phonondb 0.0267 (+17%), and the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic, without the LO-TO splitting) 0.0295 (+29%). Against the powder values they are +28%, +35% and +49%."
+comment = "X-ray diffraction on a single crystal at 297 K (COD 3500146, Chen 2025: Uiso 0.0228(14) Aa^2, not corrected for extinction) and on a powder at 295 K (Geeta Krishna et al. 1998: B = 1.55(15) Aa^2, corrected for thermal diffuse scattering). At 297 K NaBr_sg225_SodiumBromide.ncmat gives 0.0252 Aa^2 (+11% from the single crystal), phonondb 0.0267 (+17%), and the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic, without the LO-TO splitting) 0.0295 (+29%). Against the powder values they are +28%, +35% and +49%. No candidate agrees with the powder value within its uncertainty, and for Br the two measurements differ by more than theirs, so the displacements do not decide between the candidates."
 xmin = 5
 xmax = 1000
 
@@ -88,7 +88,7 @@ note = "powder"
 kind = "msd"
 title = "displacements of Br"
 cfg = [""]
-comment = "X-ray diffraction on a single crystal at 297 K (COD 3500146, Chen 2025: Uiso 0.0215(6) Aa^2, not corrected for extinction) and on a powder at 295 K (Geeta Krishna et al. 1998: B = 1.14(10) Aa^2, corrected for thermal diffuse scattering). At 297 K NaBr_sg225_SodiumBromide.ncmat gives 0.0205 Aa^2 (-5% from the single crystal), phonondb 0.0218 (+1%), and the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic, without the LO-TO splitting) 0.0250 (+16%). Against the powder values they are +41%, +50% and +72%. The powder value is 33% below that of the single crystal."
+comment = "X-ray diffraction on a single crystal at 297 K (COD 3500146, Chen 2025: Uiso 0.0215(6) Aa^2, not corrected for extinction) and on a powder at 295 K (Geeta Krishna et al. 1998: B = 1.14(10) Aa^2, corrected for thermal diffuse scattering). At 297 K NaBr_sg225_SodiumBromide.ncmat gives 0.0205 Aa^2 (-5% from the single crystal), phonondb 0.0218 (+1%), and the VDOS calculated with OCLIMAX from the phonondb input files of 2018 (by K. Ramic, without the LO-TO splitting) 0.0250 (+16%). Against the powder values they are +41%, +50% and +72%. The powder value is 33% below that of the single crystal. No candidate agrees with the powder value within its uncertainty, and for Br the two measurements differ by more than theirs, so the displacements do not decide between the candidates."
 xmin = 5
 xmax = 1000
 

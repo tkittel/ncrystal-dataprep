@@ -24,15 +24,17 @@
 
 
 # Plots for the README: Bragg cross sections of the structures compared and
-# with and without uij, VDOS curves (of NCrystal 4.4.6, of phonondb and of
-# the Materials Project), msd against the measured displacements (at room
-# temperature, and from 295 to 1255 K with their slopes), heat
-# capacity and entropy against those of Komada et al. 1995 and of
-# Schliesser et al. 2017, and total
-# cross sections of the file of NCrystal 4.4.6, that of results/ and the
-# proposed one. Also a check of the uij orientation with independent
-# structure factors, and the files for ncrystal-datalib (for the proposed
-# file): validation plots, the measured displacements and heat capacities.
+# with and without uij, VDOS curves (of NCrystal 4.4.6, of phonondb, from
+# the force constants of the Materials Project, and the total DOS of the
+# Materials Project), msd against the measured displacements (at room
+# temperature, and from 295 to 1255 K with their slopes), heat capacity and
+# entropy against those of Komada et al. 1995 and of Schliesser et al.
+# 2017, and total cross sections of the file of NCrystal 4.4.6, that of
+# results/, the proposed one and the candidate of the Materials Project.
+# Also a check of the uij orientation with independent structure factors,
+# the acoustic branches and low energy part of the candidates, and the
+# files for ncrystal-datalib (for the proposed file): validation plots,
+# the measured displacements and heat capacities.
 
 import csv
 import json
@@ -40,13 +42,15 @@ import json
 import NCrystal as NC
 import numpy as np
 from phonons import a
-from produce import fn, fn_oclimax, site_list
+from produce import fn, fn_mp, fn_oclimax, site_list
 
 from ncdataprep import compare, matutils, plots, review
 
 # Labels of the VDOS curves (see compare.old).
 OLD = compare.old( 'phonondb 2018 + OCLIMAX (Ramic)' )
 PROP = compare.proposed( 'phonondb mp-23145 (PBEsol, phonopy)' )
+MPFC = compare.candidate( 'Materials Project mp-23145 (pheasy, force'
+                          ' constants, phonopy)' )
 
 mpid = 23145
 uuid = 'c191b6f9-8353-48db-9ec5-ba9d31d89159'
@@ -313,18 +317,16 @@ def measured_cp():
     return T, cp, np.where( T < 10, 0.02, 0.01 ) * cp
 
 def thermo_curves():
-    # (label, Cv(T), S(T)) per mol of atoms of the VDOS candidates and of the
-    # total phonon DOS of the Materials Project.
+    # (label, Cv(T), S(T)) per mol of atoms of the VDOS candidates.
+    return [ ( lbl, lambda T, f = f: compare.cv_file( f, T ),
+               lambda T, f = f: compare.entropy_file( f, T ) )
+             for lbl, f in vdos_files() ]
+
+def mp_total_cv( T ):
+    # Cv per mol of atoms of the total phonon DOS of the Materials Project
+    # (its own, not from the force constants).
     Em, gm, _ = compare.mp_phonon_dos( mpid )
-    out = [ ( lbl, lambda T, f = f: compare.cv_file( f, T ),
-              lambda T, f = f: compare.entropy_file( f, T ) )
-            for lbl, f in vdos_files() ]
-    out.append( ( compare.candidate( f'Materials Project mp-{mpid} (pheasy,'
-                                     ' total only)' ),
-                  lambda T: np.array( [ compare.cv( Em, gm, t ) for t in T ] ),
-                  lambda T: np.array( [ compare.entropy( Em, gm, t )
-                                        for t in T ] ) ) )
-    return out
+    return np.array( [ compare.cv( Em, gm, t ) for t in T ] )
 
 def above( T, ratio, tmax = 60 ):
     # Range of temperatures (up to tmax) where a Cv/Cp-1 exceeds the
@@ -394,34 +396,45 @@ def plot_heatcapacity():
         print( f'{lbl}: S/S-1 ' + ', '.join(
             f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T13, ds, strict = True )
             if t in ( 5, 10, 20, 40, 60, 100, 200, 298.15 ) ) )
+    _, cp6, _ = measured_cp()
+    dm = mp_total_cv( T6 ) * NATOMS / cp6 - 1
+    a = above( T6, dm )
+    print( f'Total DOS of the Materials Project mp-{mpid}: Cv/Cp-1 '
+           + ', '.join( f'{t:g}K {100 * x:+.1f}%' for t, x in zip(
+               T6, dm, strict = True ) if t in ( 1.9248, 4.0263, 9.6652,
+                                                 20.267, 99.873 ) )
+           + ( f'; above the measured Cp from {a[0]:g} to {a[1]:g} K' if a
+               else '; nowhere above the measured Cp' ) )
 
 def files():
     # The file of NCrystal 4.4.6, that of results/ (representative sites, uij,
-    # VDOS curves of NCrystal 4.4.6) and the proposed one (VDOS curves of
-    # phonondb).
+    # VDOS curves of NCrystal 4.4.6), the proposed one (VDOS curves of
+    # phonondb) and the candidate with the VDOS curves from the force
+    # constants of the Materials Project.
     return ( ( 'NCrystal 4.4.6', matutils.subdir( 'input' ) / fn ),
              ( 'results/ (uij, VDOS of NCrystal 4.4.6)',
                matutils.subdir( 'results' ) / fn ),
              ( 'proposed (uij, VDOS of phonondb)',
-               matutils.subdir( 'output' ) / fn ) )
+               matutils.subdir( 'output' ) / fn ),
+             ( 'alternative (uij, VDOS of the Materials Project)',
+               matutils.subdir( 'output' ) / fn_mp ) )
 
 def vdos_files():
     # The VDOS candidates, with the structure and uij of results/.
     f = files()
-    return ( ( OLD, f[1][1] ), ( PROP, f[2][1] ) )
+    return ( ( OLD, f[1][1] ), ( PROP, f[2][1] ), ( MPFC, f[3][1] ) )
 
 def load( f, cfg = '' ):
     return NC.load( f'{f};temp=293.15K{cfg}' )
 
-def read_curves():
-    f = matutils.subdir( 'output' ) / 'vdos_phonondb.txt'
+def read_curves( name = 'vdos_phonondb.txt' ):
+    f = matutils.subdir( 'output' ) / name
     keys = f.read_text().splitlines()[2].split()[3:]
     data = np.loadtxt( f )
     return data[:,0], dict( zip( keys, data[:,1:].T, strict = True ) )
 
-def phonondb():
-    return json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
-                       .read_text() )
+def phonondb( name = 'phonons.json' ):
+    return json.loads( ( matutils.subdir( 'output' ) / name ).read_text() )
 
 def without_uij():
     res = NC.createInfo( str( matutils.subdir( 'results' ) / fn ) )
@@ -510,25 +523,29 @@ def check_uij():
 
 def plot_vdos( plt ):
     E, ph = read_curves()
+    E2, mp = read_curves( 'vdos_mp.txt' )
     f = matutils.subdir( 'input' ) / fn
     n = len( elements ) + 1
     fig, axs = plt.subplots( n, 1, figsize = ( 6.4, 2.2 * n ), sharex = True,
                              layout = 'constrained' )
     Em, gm, am = compare.mp_phonon_dos( mpid )
     alt = compare.candidate( f'Materials Project mp-{mpid} (pheasy, '
-                             f'a={am:.4f}Aa, total only)' )
-    so, sp, sa = compare.styles( [ OLD, PROP, alt ] )
-    tot_file, tot_ph = 0.0, 0.0
+                             f'a={am:.4f}Aa, its total DOS)' )
+    so, sp, sm, sa = compare.styles( [ OLD, PROP, MPFC, alt ] )
+    tot_file, tot_ph, tot_mp = 0.0, 0.0, 0.0
     for ax, e in zip( axs, elements, strict = False ):
         Ef, gf = compare.full_vdos( f, e )
         ax.plot( 1e3 * Ef, gf / 1e3, label = OLD, **so )
         ax.plot( 1e3 * E, ph[e] / 1e3, label = PROP, **sp )
+        ax.plot( 1e3 * E2, mp[e] / 1e3, label = MPFC, **sm )
         tot_file = tot_file + fractions[e] * np.interp( E, Ef, gf,
                                                         right = 0.0 )
         tot_ph = tot_ph + fractions[e] * ph[e]
+        tot_mp = tot_mp + fractions[e] * mp[e]
         ax.set_title( e, loc = 'left' )
     axs[-1].plot( 1e3 * E, tot_file / 1e3, label = OLD, **so )
     axs[-1].plot( 1e3 * E, tot_ph / 1e3, label = PROP, **sp )
+    axs[-1].plot( 1e3 * E2, tot_mp / 1e3, label = MPFC, **sm )
     axs[-1].plot( 1e3 * Em, gm / 1e3, label = alt, **sa )
     axs[-1].set_title( 'Total', loc = 'left' )
     for ax in axs:
@@ -557,8 +574,11 @@ def plot_msd():
           ( compare.measured( 'Hassan et al. 2004, COD 9003318 (Uiso)' ),
             refinements['cod_9003318.cif'], measured['COD 9003318'] ) ],
         [ ( 'phonondb (phonopy)', 293,
-            { e : v['msd'] for e, v in ph.items() } ) ], tmin = 10,
-        tmax = 1500 )
+            { e : v['msd'] for e, v in ph.items() } ),
+          ( 'Materials Project force constants (phonopy)', 293,
+            { e : v['msd'] for e, v in
+              phonondb( 'phonons_mp.json' )['elements'].items() } ) ],
+        tmin = 10, tmax = 1500 )
 
 def print_msd():
     # msd of the curves against the measured Ueq at room temperature.
@@ -706,10 +726,35 @@ def plot_msd_temperature():
     plots.save( fig, 'msd_temperature.svg' )
 
 def plot_xs():
-    # Total cross sections of the file of NCrystal 4.4.6, that of results/
-    # and the proposed one, at 293.15 and 77 K.
+    # Total cross sections of the file of NCrystal 4.4.6, that of results/,
+    # the proposed one and the candidate of the Materials Project, at 293.15
+    # and 77 K.
     review.plot_xs( [ ( lbl, f, ls ) for ( lbl, f ), ls in zip(
-        files(), ( '-', '--', ':' ), strict = True ) ], ( 293.15, 77 ) )
+        files(), ( '-', '--', ':', '-.' ), strict = True ) ], ( 293.15, 77 ) )
+
+def print_xs():
+    # Changes of the cross sections at 293.15 K against results/ (same
+    # structure and uij, VDOS curves of NCrystal 4.4.6) and against the
+    # proposed file: Bragg (mean |difference|, 0.5-7 Aa), total of the
+    # polycrystal (largest |difference|, 1-8 Aa) and without Bragg
+    # scattering (at 1 and 4 Aa), absorption included.
+    f = files()
+    wb, wt = np.linspace( 0.5, 7.0, 2601 ), np.linspace( 1.0, 8.0, 701 )
+    def xs( p ):
+        b = load( p, ';comp=bragg' ).scatter.xsect( wl = wb )
+        t = compare.total_xs( load( p ), wt )
+        n = compare.total_xs( load( p, ';bragg=0' ), np.array( [ 1.0, 4.0 ] ) )
+        return b, t, n
+    for ( rl, rf ), others in ( ( f[1], ( f[2], f[3] ) ),
+                                ( f[2], ( f[3], ) ) ):
+        b0, t0, n0 = xs( rf )
+        for lbl, p in others:
+            b, t, n = xs( p )
+            print( f'Cross sections at 293.15 K, {lbl} against {rl}: Bragg'
+                   f' {np.abs( b - b0 ).mean() / b0.mean():.1%} (0.5-7 Aa),'
+                   f' total at most {np.abs( t / t0 - 1 ).max():.1%} (1-8 Aa),'
+                   f' without Bragg {n[0] / n0[0] - 1:+.1%} at 1 Aa and'
+                   f' {n[1] / n0[1] - 1:+.1%} at 4 Aa' )
 
 def pct( x ):
     # A relative difference as a percentage, without sign.
@@ -751,11 +796,17 @@ def validation():
             'Ueq from single crystal neutron diffraction at 295 K, McMullan'
             f' et al. 1996 (Table 3): {mc[e][0]:.4f}({1e4 * mc[e][1]:.0f})'
             f' Aa^2, {fn} gives {at( 295 )[e]:.4f} Aa^2'
-            f' ({rel( at( 295 )[e], mc[e][0] )}). The same study from 500'
+            f' ({rel( at( 295 )[e], mc[e][0] )}), the VDOS curves from the'
+            ' force constants of the Materials Project'
+            f' {msd_at( files()[3][1], 295 )[e]:.4f} Aa^2'
+            f' ({rel( msd_at( files()[3][1], 295 )[e], mc[e][0] )}). The'
+            ' same study from 500'
             ' to 1200 K (crystal S1 to 700 K, S2 above): the Ueq rise by'
             f' {1e5 * b:.2f}e-5 Aa^2/K from {d["mc_T"][0]} to'
             f' {d["mc_T"][-1]} K{b7}, the msd of {fn} by {1e5 * c:.2f}e-5'
-            f' ({rel( b, c )} measured against calculated). Above 700 K the'
+            f' ({rel( b, c )} measured against calculated), those of the'
+            ' curves of the Materials Project by'
+            f' {1e5 * d["curves"][MPFC]["mc"][0]:.2f}e-5. Above 700 K the'
             f' measured over the calculated values are {ratios( e )}:'
             ' anharmonicity and thermal expansion, which the harmonic msd'
             ' leaves out, raise the measured values.'
@@ -854,16 +905,25 @@ def thermo_parts():
     return T6, T13, dev, cp_at, s_at
 
 def datafile_text():
-    # The [[datafile]] of the VDOS curves made with OCLIMAX.
+    # The [[datafile]] of the VDOS curves made with OCLIMAX and of those from
+    # the force constants of the Materials Project.
     _, _, dev, _, _ = thermo_parts()
     T6 = measured_cp()[0]
     a = above( T6, dev[OLD][0] )
-    antao = cif_uiso( 'cod_9013320.cif' )
-    T1, _, kdev = komada_numbers()
-    kr, kp = ( komada_ranges( T1, kdev[lbl][0] ) for lbl in ( OLD, PROP ) )
+    mc = { e : v[0] for e, v in mcmullan().items() }
+    T1, T5, kdev = komada_numbers()
+    kr, kp, km = ( komada_ranges( T1, kdev[lbl][0] )
+                   for lbl in ( OLD, PROP, MPFC ) )
+    sl = slope_numbers()
     def msd_rel( f ):
-        m = msd_at( f, 293 )
-        return ', '.join( f'{rel( m[e], antao[e] )} ({e})' for e in elements )
+        m = msd_at( f, 295 )
+        return ', '.join( f'{rel( m[e], mc[e] )} ({e})' for e in elements )
+    def s_at( lbl, t ):
+        return pc( kdev[lbl][2][np.isclose( T5, t )][0] )
+    def ratio700( lbl ):
+        r = [ x for e in ( 'Al', 'Si', 'O' ) for t, x, _ in sl[e]['ratio'][lbl]
+              if 500 <= t <= 700 ]
+        return f'{min( r ):.2f} to {max( r ):.2f}'
     reason = (
         'VDOS curves calculated by K. Ramic with OCLIMAX from the files of'
         ' the phonondb calculation of mp-23145 (PBEsol) of its version of'
@@ -872,18 +932,45 @@ def datafile_text():
         ' heat capacity is above the measured one of Schliesser et al. 2017'
         f' from {a[0]:.1f} to {a[1]:.0f} K, by up to {100 * a[2]:.0f}% at'
         f' {a[3]:.0f} K, which a harmonic heat capacity can not be (that of'
-        f' {fn} is below it at all temperatures). Their mean squared'
-        ' displacements at 293 K are off from the Ueq of Antao et al. 2008 by'
-        f' {msd_rel( matutils.subdir( "output" ) / fn_oclimax )} ({fn}:'
-        f' {msd_rel( files()[2][1] )}). Against the heat capacity of the'
-        ' natural anhydrous sample of Komada et al. 1995 their Cv is'
+        f' {fn} is below it at all temperatures). Against the heat capacity'
+        ' of the natural anhydrous sample of Komada et al. 1995 their Cv is'
         f' {pc( kr[0][2] )} on average from 15 to 30 K and {pc( kr[2][2] )}'
-        f' from 60 to 120 K ({fn}: {pc( kp[0][2] )} and {pc( kp[2][2] )}).' )
+        f' from 60 to 120 K ({fn}: {pc( kp[0][2] )} and {pc( kp[2][2] )}).'
+        ' Their mean squared displacements at 295 K are off from the single'
+        f' crystal neutron Ueq of McMullan et al. 1996 by'
+        f' {msd_rel( matutils.subdir( "output" ) / fn_oclimax )} ({fn}:'
+        f' {msd_rel( files()[2][1] )}), but from 500 to 700 K the measured'
+        f' Ueq of Al, Si and O are {ratio700( OLD )} times their msd'
+        f' ({fn}: {ratio700( PROP )}).' )
+    reason_mp = (
+        'VDOS curves calculated with phonopy from the force constants of the'
+        ' PBEsol phonon calculation of mp-23145 of the Materials Project'
+        ' (VASP and pheasy, 2x2x2 supercell), with its Born effective'
+        ' charges. Against the heat capacity of Komada et al. 1995 their Cv'
+        f' is {pc( km[0][2] )} on average from 15 to 30 K,'
+        f' {pc( km[1][2] )} from 30 to 60 K and {pc( km[2][2] )} from 60 to'
+        f' 120 K ({fn}: {pc( kp[0][2] )}, {pc( kp[1][2] )} and'
+        f' {pc( kp[2][2] )}), and the entropy at 20 K {s_at( MPFC, 20 )}'
+        f' ({fn}: {s_at( PROP, 20 )}): closer at the lowest temperatures, but'
+        ' both are above the measured Cp over much of the range. Their mean'
+        ' squared displacements at 295 K are off from the Ueq of McMullan et'
+        f' al. 1996 by {msd_rel( files()[3][1] )}, but from 500 to 700 K the'
+        f' measured Ueq of Al, Si and O are {ratio700( MPFC )} times their'
+        f' msd ({fn}: {ratio700( PROP )}). Their extra weight at low energies'
+        ' comes from the Born charges: with them the longitudinal acoustic'
+        ' branch along [100] lies below the transverse ones near Gamma, and'
+        ' without them the curves are close to those of phonondb.' )
     return f'''\
 [[datafile]]
 file = "{fn_oclimax}"
 label = "phonondb 2018 (PBEsol), OCLIMAX"
 reason = {q( reason )}
+extra = true
+
+[[datafile]]
+file = "{fn_mp}"
+label = "Materials Project mp-23145 (PBEsol, pheasy)"
+reason = {q( reason_mp )}
 extra = true
 '''
 
@@ -901,15 +988,27 @@ def komada_text():
         ' (Na7.99K0.01Al6.00Si5.96Fe0.04O23.98Cl1.96(SO4)0.02, M = 970.67'
         ' g/mol, with about 1e-3 by volume of NaCl(aq) fluid inclusions),'
         ' per atom (the values per formula divided by 46)' )
+    def top( lbl ):
+        d = dev[lbl][0]
+        i = np.argmax( d )
+        sel = d > 0
+        return ( f'above them at {sel.sum()} of {len( d )} points, from'
+                 f' {T1[sel].min():.0f} to {T1[sel].max():.0f} K, by up to'
+                 f' {pc( d[i] )} at {T1[i]:.0f} K' )
     cp_comment = (
         'Heat capacity Cp of ' + sample + ', measured by adiabatic'
         ' calorimetry from 15.8 to 345 K (Table 1), without the points from'
         f' {ANOMALY[0]} to {ANOMALY[1]} K, where the melting of the'
-        ' inclusions adds to them. The harmonic Cv of'
-        f' {fn} is on average {ranges( PROP )} from them. The VDOS curves'
+        ' inclusions adds to them. No uncertainty is stated. Cp - Cv, not'
+        ' subtracted, is positive, so a harmonic Cv above the measured Cp is'
+        f' wrong by at least the excess. The harmonic Cv of {fn} is on'
+        f' average {ranges( PROP )} from them, {top( PROP )}: somewhat too'
+        ' soft at the energies that count there. The VDOS curves'
         ' calculated with OCLIMAX from phonondb of 2018 (grid from 4.5 meV)'
-        f' are {ranges( OLD )}: far too much weight at low energies, as'
-        ' Cp - Cv, not subtracted, only makes them worse.' )
+        f' are {ranges( OLD )}: far too much weight at low energies. Those'
+        ' from the force constants of the Materials Project are'
+        f' {ranges( MPFC )}, {top( MPFC )}. So none of the three agrees with'
+        ' the measurement.' )
     s_comment = (
         'Entropy S(T) - S(0) of ' + sample + ', smoothed values with the'
         ' contribution of the inclusions subtracted (Table 5). The harmonic'
@@ -918,7 +1017,9 @@ def komada_text():
         f' and {s_at( PROP, 1000 )} at 1000 K. That of the VDOS curves'
         f' calculated with OCLIMAX is {s_at( OLD, 20 )} at 20 K,'
         f' {s_at( OLD, 50 )} at 50 K and {s_at( OLD, 298.15 )} at'
-        ' 298.15 K.' )
+        ' 298.15 K, that of the curves from the force constants of the'
+        f' Materials Project {s_at( MPFC, 20 )}, {s_at( MPFC, 50 )} and'
+        f' {s_at( MPFC, 298.15 )}.' )
     data = '''
 [[plot.data]]
 literature = "{}"
@@ -979,6 +1080,8 @@ def thermo_text():
     # The heat capacity and entropy plots.
     T6, T13, dev, cp_at, s_at = thermo_parts()
     a = above( T6, dev[OLD][0] )
+    assert above( T6, dev[PROP][0] ) is None
+    assert above( T6, dev[MPFC][0] ) is None
     t13 = schliesser( 13 )
     s298 = t13['S_J_per_K_mol'][np.isclose( T13, 298.15 )][0]
     b = above( T13, dev[OLD][1] )
@@ -999,7 +1102,10 @@ def thermo_text():
         ' The VDOS curves calculated with OCLIMAX from phonondb of 2018'
         f' (grid from 4.5 meV) give a Cv above them from {a[0]:.1f} to'
         f' {a[1]:.0f} K, by up to {100 * a[2]:.0f}% at {a[3]:.0f} K: too'
-        ' much weight at the lowest phonon energies. At low temperatures'
+        ' much weight at the lowest phonon energies. Those from the force'
+        ' constants of the Materials Project are below them at all'
+        f' temperatures ({cp_at( MPFC, 10 )} at 10 K, {cp_at( MPFC, 20 )} at'
+        ' 20 K), which the water allows. At low temperatures'
         ' Cp - Cv is negligible. Above about 40 K the water, thermal'
         ' expansion, anharmonicity and a broad transition of the sample'
         ' from 188 to 303 K (peak at 229 K, not characterised) add'
@@ -1082,6 +1188,7 @@ def datalib():
     # Schliesser et al. 2017.
     compare.export_validation( fn, validation() )
     compare.export_datafile( fn_oclimax )
+    compare.export_datafile( fn_mp )
     export_schliesser()
     export_komada()
     mref = { 'authors' : [ 'R.K.McMullan', 'S.Ghose', 'N.Haga',
@@ -1166,17 +1273,74 @@ def summary():
             E, g = compare.full_vdos( f, e )
             print( f'  {e}: mean energy {1e3 * np.trapezoid( E * g, E ):.2f}'
                    ' meV' )
-    d = phonondb()
-    print( f'phonondb: mesh {d["mesh"]}, {d["n_imaginary"]} imaginary '
-           f'frequencies (lowest {d["min_frequency_THz"]:.3f} THz)' )
-    for e, v in d['elements'].items():
-        print( f'phonondb (phonopy), {e}: msd at 293K {v["msd"]:.5f} Aa^2, '
-               f'mean energy {1e3 * v["mean_energy"]:.2f} meV' )
-    for lbl, s in d['sites'].items():
-        print( f'phonondb, {lbl}: uij anisotropy '
-               f'{matutils.anisotropy( [ v["U"] for v in s["axes"] ] ):.3f}'
-               ', msd per axis ' + ' '.join( f'{v["U"]:.5f}'
-                                             for v in s['axes'] ) )
+    for name, src in ( ( 'phonons.json', 'phonondb' ),
+                       ( 'phonons_mp.json', 'Materials Project' ) ):
+        d = phonondb( name )
+        print( f'{src}: a {d["a"]} Aa, mesh {d["mesh"]}, {d["n_imaginary"]}'
+               f' imaginary frequencies (lowest {d["min_frequency_THz"]:.3f}'
+               ' THz)' )
+        for e, v in d['elements'].items():
+            print( f'{src} (phonopy), {e}: msd at 293K {v["msd"]:.5f} Aa^2,'
+                   f' mean energy {1e3 * v["mean_energy"]:.2f} meV' )
+        for lbl, s in d['sites'].items():
+            u = s['uij']
+            print( f'{src}, {lbl}: uij anisotropy '
+                   f'{matutils.anisotropy( [ v["U"] for v in s["axes"] ] ):.3f}'
+                   ', msd per axis ' + ' '.join( f'{v["U"]:.5f}'
+                                                 for v in s['axes'] )
+                   + ', U12/U11 U13/U11 U23/U11 ' + ' '.join(
+                       f'{x / u[0]:.3f}' for x in u[3:] )
+                   + f', U22/U11 {u[1] / u[0]:.3f}' )
+    low_energy()
+
+def low_energy():
+    # Acoustic branches near Gamma of the force constants of the Materials
+    # Project, with and without its Born charges, and of phonondb (THz), and
+    # how well the VDOS curves follow E^2 below 2 meV (g/E^2 from 1 to 2 meV,
+    # lowest over highest) with the share of the classical msd (mean 1/E^2)
+    # below 2 meV.
+    from ncdataprep import phonons
+    inp = matutils.subdir( 'input' )
+    qs = ( ( 0.05, 0, 0 ), ( 0.02, 0.02, 0 ), ( 0.02, 0.02, 0.02 ) )
+    for lbl, ph in (
+            ( 'Materials Project, with Born charges', phonons.load_mp(
+                inp / 'mp-23145_force_constants.json.xz' ) ),
+            ( 'Materials Project, without Born charges', phonons.load_mp(
+                inp / 'mp-23145_force_constants.json.xz', nac = False ) ),
+            ( 'phonondb', phonons.load(
+                inp / 'phonondb_mp-23145_phonopy_params.yaml.xz' ) ) ):
+        ph.run_qpoints( [ [ 0, 0, 0 ], *qs ] )
+        fr = [ np.sort( x )[:3] for x in ph.qpoints.frequencies ]
+        # msd per element at 293 K on a mesh of 9x9x9 (Aa^2)
+        ph.run_mesh( [ 9, 9, 9 ], with_eigenvectors = True,
+                     is_mesh_symmetry = False, is_gamma_center = True )
+        ph.run_thermal_displacements( temperatures = [ 293.0 ],
+                                      freq_min = 0.05 )
+        u = ph.thermal_displacements.thermal_displacements[0].reshape(
+            -1, 3 ).sum( axis = 1 )
+        m = { e : np.mean( [ x for x, s in zip( u, ph.primitive.symbols,
+                                                  strict = True ) if s == e ] )
+              for e in elements }
+        print( f'{lbl}: acoustic at Gamma up to {np.abs( fr[0] ).max():.1e},'
+               + ', '.join( f' at q={q} ' + ' '.join( f'{x:.3f}' for x in r )
+                            for q, r in zip( qs, fr[1:], strict = True ) )
+               + ' THz; msd at 293 K (mesh 9x9x9) ' + ', '.join(
+                   f'{e} {v / 3:.5f}' for e, v in m.items() ) )
+    for name in ( 'vdos_phonondb.txt', 'vdos_mp.txt' ):
+        E, g = read_curves( name )
+        sel = ( E >= 0.001 ) & ( E <= 0.002 )
+        r = { e : g[e][sel] / E[sel]**2 for e in elements }
+        print( f'{name}: g/E^2 from 1 to 2 meV, lowest/highest ' + ', '.join(
+            f'{e} {v.min() / v.max():.2f}' for e, v in r.items() ) )
+    for lbl, f in vdos_files():
+        share = []
+        for e in elements:
+            E, g = compare.full_vdos( f, e )
+            w = np.where( E > 0, g / np.where( E > 0, E, 1 )**2, 0.0 )
+            x = np.trapezoid( w * ( E <= 0.002 ), E ) / np.trapezoid( w, E )
+            share.append( f'{e} {x:.1%}' )
+        print( f'{lbl}: share of the classical msd below 2 meV '
+               + ', '.join( share ) )
 
 def main():
     plt = plots.plt()
@@ -1191,6 +1355,7 @@ def main():
     plot_msd_temperature()
     print_slopes()
     plot_xs()
+    print_xs()
     datalib()
     summary()
 

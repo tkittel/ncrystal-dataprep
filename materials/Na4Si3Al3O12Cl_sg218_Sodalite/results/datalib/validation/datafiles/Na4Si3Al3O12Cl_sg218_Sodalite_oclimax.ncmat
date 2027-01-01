@@ -30,9 +30,11 @@ NCMAT v8
 # These curves are softer than the phonondb calculation of mp-23145 [3]
 # gives: their grid starts at 4.5meV, and NCrystal extends them as E^2 below.
 # Their mean squared displacements at 293K are 1.20 to 1.38 times those of
-# Phonopy on that calculation, and above the isotropic displacements of
-# Antao et al. (room temperature) by 7% (Na), 56% (Al), 52% (Si), 20% (O)
-# and 11% (Cl).
+# Phonopy on that calculation. Against the single crystal neutron Ueq at
+# 295K [5] they are off by -6% (Na), +11% (Al), +13% (Si), +16% (O) and +8%
+# (Cl), but from 500 to 700K they are 1.23 to 1.37 times the measured
+# values of Al, Si and O. Their harmonic heat capacity is 23 to 38% above
+# the measured one of natural sodalite [6] from 15 to 30K.
 #
 # The shapes of the anisotropic displacements (uij) of Na, Si and O were
 # calculated with Phonopy [2] for 293K, from the PBEsol phonon calculation
@@ -56,6 +58,15 @@ NCMAT v8
 #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 #       Chemical Theory and Computation 16 (2020) 5212,
 #       https://doi.org/10.1021/acs.jctc.0c00569
+#  [5]: McMullan, R. K., Ghose, S., Haga, N. and Schomaker, V., "Sodalite,
+#       Na4Si3Al3O12Cl: structure and ionic mobility at high temperatures by
+#       neutron diffraction", Acta Cryst. B 52 (1996) 616,
+#       https://doi.org/10.1107/S0108768196004132
+#  [6]: Komada, N., Westrum, E. F., Hemingway, B. S., Zolotov, M. Yu.,
+#       Semenov, Y. V., Khodakovsky, I. L. and Anovitz, L. M.,
+#       "Thermodynamic properties of sodalite at temperatures from 15 K to
+#       1000 K", J. Chem. Thermodyn. 27 (1995) 1119,
+#       https://doi.org/10.1006/jcht.1995.0116
 #
 @CELL
   cubic 8.880679

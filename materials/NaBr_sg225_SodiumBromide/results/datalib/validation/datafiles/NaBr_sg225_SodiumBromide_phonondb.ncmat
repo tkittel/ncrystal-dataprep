@@ -29,7 +29,10 @@ NCMAT v8
 # from the measured one at 4K and +14% at 18K. Their entropy is +2.9% from
 # that of NIST-JANAF [4] at 100K and -0.6% at 298.15K. Their mean squared
 # displacements at 297K are 0.0267 (Na) and 0.0218Aa^2 (Br), where X-ray
-# diffraction on a single crystal [5] gives 0.0228 and 0.0215Aa^2.
+# diffraction on a single crystal [5] gives 0.0228 and 0.0215Aa^2 (24
+# reflections, no extinction correction) and on a powder at 295K [6] 0.0196
+# and 0.0144Aa^2 (corrected for thermal diffuse scattering), so the measured
+# displacements do not decide between VDOS curves.
 #
 # Both sites are cubic (m-3m), so their displacements are isotropic (no
 # uij).
@@ -48,6 +51,9 @@ NCMAT v8
 #  [5]: Chen, Y.-C., personal communication to the Crystallography Open
 #       Database (2025), 297K,
 #       https://www.crystallography.net/cod/3500146.html
+#  [6]: Geeta Krishna, P., Subhadra, K. G. and Sirdeshmukh, D. B., "X-ray
+#       determination of Debye-Waller factors of NaBr and NaI", Acta Cryst. A54
+#       (1998) 253, https://doi.org/10.1107/S0108767397017388
 #
 @CELL
   cubic 5.97324

@@ -22,19 +22,35 @@
   digits (0.1334949716374269 to 0.13349497163743 eV), densities as they
   were.
 - **Proposed, not applied**: the VDOS curves of phonondb mp-23145 in the
-  NIMS repository (PBEsol, phonopy), in
+  NIMS repository (PBEsol, phonopy, force constants from one cell of 46
+  atoms, no Born charges), in
   `output/Na4Si3Al3O12Cl_sg218_Sodalite.ncmat` (same structure and uij).
   The curves of NCrystal 4.4.6 have too much weight at low energies, from
   their smearing and a grid starting at 4.5 meV: msd at 293K 18-32%
   larger. The heat capacity of an anhydrous natural sample (Komada et al.
-  1995) decides it: the harmonic Cv of the curves of NCrystal 4.4.6 is
-  +30% above the measured Cp from 15 to 30K and +11% from 60 to 120K,
-  that of the phonondb curves -2.3% and +3.0%, and the entropy at
-  298.15K +6.5% and +1.2%. The measured displacements (neutron and X-ray,
-  four room temperature refinements) lie on both sides of the two sets.
-  msd at 293K from 0.0194/0.0077/0.0073/0.0128/0.0275 to
+  1995) rules them out: their harmonic Cv is +30% above the measured Cp
+  from 15 to 30K and +11% from 60 to 120K, that of the phonondb curves
+  -2.3% and +3.0%, and the entropy at 298.15K +6.5% and +1.2%. **No
+  candidate passes the heat capacity check**: the harmonic Cv of the
+  phonondb curves is above the measured Cp at 61 of 123 points from 28 to
+  221K, by up to 3.7% at 74K. The single crystal neutron Ueq at 295K
+  (McMullan et al. 1996) lie 7 to 20% above the msd of the phonondb
+  curves and between those of the two sets for Al, Si and O, while from
+  500 to 700K the phonondb curves meet them within 3%. msd at 293K from
+  0.0194/0.0077/0.0073/0.0128/0.0275 to
   0.0165/0.0060/0.0055/0.0103/0.0226 Aa^2 (Na/Al/Si/O/Cl). A decision for
   the maintainer. The validation page is written for the proposed file.
+- **Alternative**: the VDOS curves from the force constants of the
+  Materials Project (mp-23145, pheasy, 2x2x2 supercell, with Born
+  charges), in `output/Na4Si3Al3O12Cl_sg218_Sodalite_mp.ncmat`. They are
+  closer to Komada et al. from 15 to 30K (Cv +1.0%, entropy at 20K -1.7%
+  against -12%) and to the neutron Ueq of Al, Si and O at 295K (within
+  1%), but rise too fast with temperature (the measured Ueq are 0.83 to
+  0.93 times their msd from 500 to 700K), are above the measured Cp at 64 of 123
+  points from 18 to 210K (up to 3.4%), and their extra low energy weight
+  comes from the Born charges, with which the longitudinal acoustic branch
+  along [100] lies below the transverse ones near Gamma. Not proposed (see
+  Dynamics).
 - **Displacements from 295 to 1255K** (neutron, McMullan et al. 1996, and
   synchrotron powder, Hassan et al. 2004): the proposed curves meet the
   Ueq of Al, Si and O within 3% from 500 to 700K, those of NCrystal 4.4.6
@@ -71,7 +87,11 @@ Confirmed:
 ## Sources
 
 - COD 9013320, 2101556, 1000028, 1011185, 9003318, 9003323 (CC0),
-  mp-23145 structure and phonon DOS (CC BY 4.0, Materials Project).
+  mp-23145 structure, phonon DOS, force constants and Born effective
+  charges of the pheasy calculation (CC BY 4.0, Materials Project), all
+  of the version of its phonon document of 2026-12-23 (field
+  last_updated). The total DOS of the version fetched on 2026-12-13 (201
+  points) differed from the curves of these force constants.
 - phonondb mp-23145 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/c191b6f9-8353-48db-9ec5-ba9d31d89159
 - J. Schliesser et al., J. Chem. Thermodyn. 114 (2017) 14: heat capacity
@@ -190,7 +210,13 @@ Al-O-Si plane, as expected for a bridging O. Na moves most along [111]
 (towards the Cl), Si least along x. The anisotropic U of COD 9013320
 (powder data) agree for Na and Si, but not for O (largest axis about 45
 degrees from the Al...Si direction, smallest msd 0.0014 Aa^2), so the
-phonondb shapes are used. The uij change Bragg cross sections by 0.7%:
+phonondb shapes are used. The single crystal neutron U of McMullan et al.
+1996 at 295K (Table 3, in the setting of the file) agree with these shapes
+and with those from the force constants of the Materials Project, which
+are a little closer: O U12/U11, U13/U11, U23/U11 0.45, 0.08, 0.00
+measured, 0.47, 0.12, 0.05 phonondb, 0.46, 0.07, 0.01 Materials Project;
+Na U12/U11 0.06, 0.09, 0.05, Si U22/U11 1.15, 1.13, 1.12. The uij change
+Bragg cross sections by 0.7%:
 
 ![uij compared](results/plots/uij.svg)
 
@@ -201,6 +227,37 @@ gives deviations of up to 9.4.
 
 ## Dynamics
 
+The phonondb entry on NIMS MDR has force constants from a supercell of one
+cell (46 atoms, a = 8.8985 Aa) without Born effective charges: they are cut
+within one cell, and the dispersion away from Gamma is interpolated from
+them. The Materials Project has a second PBEsol calculation of mp-23145
+(VASP, force constants fitted with pheasy on a 2x2x2 supercell, a = 8.8919
+Aa, with Born effective charges), whose curves are a third candidate
+(below). The acoustic sum rule holds in both (acoustic frequencies at
+Gamma below 1e-6 THz), and neither has imaginary modes.
+
+**Force constants of the Materials Project.** Their curves carry more
+weight at low energies than those of phonondb (msd at 293K 3 to 16%
+larger for Na, Al, Si and O, Cl 7% smaller), and this comes from the
+Born charges. With them the longitudinal acoustic branch along [100]
+lies below the transverse ones near Gamma (0.226 against 0.258 THz at
+q = (0.05,0,0)), and one branch along [110] is very soft (0.046 THz at
+q = (0.02,0.02,0), 0.131 without the charges), as the long range part
+added by phonopy does not match these force constants there. Without the
+Born charges the acoustic branches are ordered as usual (0.256, 0.256 and
+0.307 THz at q = (0.05,0,0)), and the msd at 293K (phonopy, 9x9x9 mesh)
+are Na 0.01594, Al 0.00587, Si 0.00545, O 0.01018, Cl 0.02013 Aa^2,
+within 3% of those of phonondb (Cl 10% smaller). So the better agreement
+of these curves with the neutron Ueq at 295K and with the heat capacity
+from 15 to 30K rests on acoustic modes that are likely an artefact. Their
+density also does not follow E^2 below 2 meV (g/E^2 from 1 to 2 meV
+varies by 22 to 25%, phonondb 5 to 6%), and the part below 2 meV holds
+up to 13% of the classical msd (Si, phonondb 6.5%). The total DOS of the
+Materials Project (its own, for the same calculation) gives the same
+harmonic Cv as these curves within 1% from 9 to 100K (at the points of
+Schliesser et al., below), and is shown only in the VDOS plot. Not
+proposed.
+
 The curves of NCrystal 4.4.6 (phonondb of 2018 with OCLIMAX, by K. Ramic)
 have the same peaks as those of the phonondb entry on NIMS MDR, but start
 at 4.5 meV with a smeared density, from which NCrystal extrapolates as E^2
@@ -208,13 +265,13 @@ down to 0. Below 5 meV this gives 2.6 times the msd contribution of the
 phonondb curves (O: 0.0018 against 0.0007 Aa^2), and more weight also up
 to 20 meV:
 
-| | msd at 293K, NCrystal 4.4.6 | proposed | phonopy | mean energy, NCrystal 4.4.6 | proposed |
-| --- | --- | --- | --- | --- | --- |
-| Na | 0.01940 | 0.01649 | 0.01622 Aa^2 | 20.66 | 21.40 meV |
-| Al | 0.00765 | 0.00596 | 0.00573 Aa^2 | 58.50 | 60.05 meV |
-| Si | 0.00731 | 0.00554 | 0.00531 Aa^2 | 70.74 | 72.60 meV |
-| O | 0.01277 | 0.01027 | 0.01002 Aa^2 | 59.78 | 61.55 meV |
-| Cl | 0.02750 | 0.02255 | 0.02224 Aa^2 | 13.98 | 14.78 meV |
+| | msd at 293K, NCrystal 4.4.6 | proposed | phonopy | Materials Project | its phonopy | mean energy, NCrystal 4.4.6 | proposed | Materials Project |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Na | 0.01940 | 0.01649 | 0.01622 | 0.01701 | 0.01669 Aa^2 | 20.66 | 21.40 | 21.66 meV |
+| Al | 0.00765 | 0.00596 | 0.00573 | 0.00687 | 0.00659 Aa^2 | 58.50 | 60.05 | 60.21 meV |
+| Si | 0.00731 | 0.00554 | 0.00531 | 0.00643 | 0.00616 Aa^2 | 70.74 | 72.60 | 72.77 meV |
+| O | 0.01277 | 0.01027 | 0.01002 | 0.01116 | 0.01088 Aa^2 | 59.78 | 61.55 | 61.76 meV |
+| Cl | 0.02750 | 0.02255 | 0.02224 | 0.02096 | 0.02064 Aa^2 | 13.98 | 14.78 | 15.00 meV |
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -223,24 +280,28 @@ Measured Uiso/Ueq at room temperature (Aa^2), single crystal neutron
 1984) and synchrotron powder (Antao et al. 2008, Hassan et al. 2004),
 against the msd of the curves at 295K (293K for the others, within 1%):
 
-| | McMullan 1996 | Hassan 1984 | Antao 2008 | Hassan 2004 | proposed | NCrystal 4.4.6 |
-| --- | --- | --- | --- | --- | --- | --- |
-| Na | 0.0208(6) | 0.0198 | 0.0181 | 0.0177 | 0.0166 | 0.0195 |
-| Al | 0.0069(4) | 0.0081 | 0.0049 | 0.0051 | 0.0060 | 0.0077 |
-| Si | 0.0065(3) | 0.0079 | 0.0048 | 0.0051 | 0.0056 | 0.0074 |
-| O | 0.0111(2) | 0.0122 | 0.0106 | 0.0024 | 0.0103 | 0.0128 |
-| Cl | 0.0257(5) | 0.0249 | 0.0247 | 0.0240 | 0.0227 | 0.0277 |
+| | McMullan 1996 | Hassan 1984 | Antao 2008 | Hassan 2004 | proposed | NCrystal 4.4.6 | Materials Project |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Na | 0.0208(6) | 0.0198 | 0.0181 | 0.0177 | 0.0166 | 0.0195 | 0.0171 |
+| Al | 0.0069(4) | 0.0081 | 0.0049 | 0.0051 | 0.0060 | 0.0077 | 0.0069 |
+| Si | 0.0065(3) | 0.0079 | 0.0048 | 0.0051 | 0.0056 | 0.0074 | 0.0065 |
+| O | 0.0111(2) | 0.0122 | 0.0106 | 0.0024 | 0.0103 | 0.0128 | 0.0112 |
+| Cl | 0.0257(5) | 0.0249 | 0.0247 | 0.0240 | 0.0227 | 0.0277 | 0.0211 |
 
 Against the neutron Ueq the proposed curves are -20% (Na), -13% (Al),
 -14% (Si), -7% (O) and -12% (Cl), those of NCrystal 4.4.6 -6%, +11%,
-+13%, +16% and +8%. Against Hassan and Grundy: -17%, -26%, -30%, -16%,
++13%, +16% and +8%, those of the Materials Project -18%, 0%, -1%, +1%
+and -18%. Against Hassan and Grundy: -17%, -26%, -30%, -16%,
 -9% and -2%, -6%, -7%, +5%, +10%. Against Antao et al.: -9%, +22%, +15%,
 -3%, -9% and +7%, +56%, +52%, +20%, +11%. The four refinements spread by
 up to 65% (Al), more than the two sets of curves differ, and the single
 crystal values lie between them or above both. Na and Cl carry some
 static disorder (McMullan et al.), so their Ueq bound the msd from above.
-(O of COD 9003318 is implausibly small.) The displacements do not decide
-between the curves, the heat capacity does (below). The phonondb curves
+(O of COD 9003318 is implausibly small.) The single crystal neutron
+refinement, the best of the four, lies above the proposed curves for
+every element. The displacements at room temperature alone do not decide
+between the curves: their rise with temperature and the heat capacity
+weigh more (below). The phonondb curves
 are proposed, in
 `output/Na4Si3Al3O12Cl_sg218_Sodalite.ncmat` (structure and uij of
 `results/`). `results/` keeps the curves of NCrystal 4.4.6, and its header
@@ -255,13 +316,13 @@ the measured Ueq (least-squares lines, standard errors in brackets) and
 of the harmonic msd of the curves at the same temperatures, 1e-5 Aa^2/K
 (`scripts/plots.py`):
 
-| | McMullan 1996, 295-700K (S1) | McMullan 1996, Table 7(b) | Hassan 2004, 301-649K | proposed | NCrystal 4.4.6 |
-| --- | --- | --- | --- | --- | --- |
-| Na | 6.33(15) | | 6.62(40) | 5.34 | 6.33 |
-| Al | 1.50(5) | 1.83 | | 1.81 | 2.39 |
-| Si | 1.36(4) | 1.80 | | 1.69 | 2.29 |
-| O | 2.86(4) | 3.73 | | 3.13 | 3.98 |
-| Cl | 7.27 (295-600K) | | 9.73(20) | 7.50 | 9.18 |
+| | McMullan 1996, 295-700K (S1) | McMullan 1996, Table 7(b) | Hassan 2004, 301-649K | proposed | NCrystal 4.4.6 | Materials Project |
+| --- | --- | --- | --- | --- | --- | --- |
+| Na | 6.33(15) | | 6.62(40) | 5.34 | 6.33 | 5.51 |
+| Al | 1.50(5) | 1.83 | | 1.81 | 2.39 | 2.12 |
+| Si | 1.36(4) | 1.80 | | 1.69 | 2.29 | 1.99 |
+| O | 2.86(4) | 3.73 | | 3.13 | 3.98 | 3.44 |
+| Cl | 7.27 (295-600K) | | 9.73(20) | 7.50 | 9.18 | 6.95 |
 
 Table 7(b) fits the principal values over all six temperatures (its Ueq
 slope: U1 + 2 U3 over 3 for Al and Si, the mean for O). Measured Ueq of
@@ -269,14 +330,15 @@ McMullan et al. over the msd of the curves:
 
 | T [K] | Na | Al | Si | O | Cl |
 | --- | --- | --- | --- | --- | --- |
-| 295 | 1.25 / 1.07 | 1.15 / 0.90 | 1.17 / 0.88 | 1.08 / 0.86 | 1.13 / 0.93 |
-| 500 | 1.24 / 1.05 | 1.01 / 0.78 | 1.03 / 0.77 | 1.02 / 0.81 | 1.06 / 0.87 |
-| 600 | 1.24 / 1.05 | 0.98 / 0.76 | 0.98 / 0.73 | 0.99 / 0.79 | 1.05 / 0.86 |
-| 700 | 1.21 / 1.02 | 0.98 / 0.75 | 0.97 / 0.73 | 0.99 / 0.78 | (1.30 / 1.06) |
-| 900 | 1.62 / 1.37 | 1.09 / 0.83 | 1.10 / 0.82 | 1.15 / 0.91 | 1.83 / 1.50 |
-| 1200 | (1.94 / 1.64) | 1.03 / 0.79 | 1.11 / 0.83 | 1.22 / 0.97 | 2.16 / 1.77 |
+| 295 | 1.25 / 1.07 / 1.22 | 1.15 / 0.90 / 1.00 | 1.17 / 0.88 / 1.01 | 1.08 / 0.86 / 0.99 | 1.13 / 0.93 / 1.22 |
+| 500 | 1.24 / 1.05 / 1.20 | 1.01 / 0.78 / 0.87 | 1.03 / 0.77 / 0.88 | 1.02 / 0.81 / 0.93 | 1.06 / 0.87 / 1.15 |
+| 600 | 1.24 / 1.05 / 1.20 | 0.98 / 0.76 / 0.85 | 0.98 / 0.73 / 0.84 | 0.99 / 0.79 / 0.91 | 1.05 / 0.86 / 1.13 |
+| 700 | 1.21 / 1.02 / 1.17 | 0.98 / 0.75 / 0.84 | 0.97 / 0.73 / 0.83 | 0.99 / 0.78 / 0.90 | (1.30 / 1.06 / 1.40) |
+| 900 | 1.62 / 1.37 / 1.57 | 1.09 / 0.83 / 0.93 | 1.10 / 0.82 / 0.94 | 1.15 / 0.91 / 1.05 | 1.83 / 1.50 / 1.97 |
+| 1200 | (1.94 / 1.64 / 1.88) | 1.03 / 0.79 / 0.88 | 1.11 / 0.83 / 0.95 | 1.22 / 0.97 / 1.12 | 2.16 / 1.77 / 2.33 |
 
-Proposed / NCrystal 4.4.6, in brackets the values left out (see Sources).
+Proposed / NCrystal 4.4.6 / Materials Project, in brackets the values
+left out (see Sources).
 
 ![msd from 295 to 1255K](results/plots/msd_temperature.svg)
 
@@ -288,7 +350,10 @@ Proposed / NCrystal 4.4.6, in brackets the values left out (see Sources).
   from 500 to 700K. The neutron Ueq at 295K lie 8 to 17% above the
   proposed curves, an offset that the slopes do not show (intercepts of
   the lines 0.0024 to 0.0026 Aa^2 against 0.0006 to 0.0011 of the
-  curves). The framework rise favours the proposed curves.
+  curves). The curves of the Materials Project meet the Ueq at 295K
+  within 1%, but rise 1.2 to 1.5 times as fast as them from 295 to
+  700K, and lie 8 to 20% above them from 500 to 700K. The framework rise
+  favours the proposed curves.
 - Na and Cl (refined with third and fourth order terms): their measured
   Ueq rise faster than the proposed curves (Na 1.19 and 1.24 times in the
   two studies, Cl 1.30 times in Hassan et al.), and match the slopes of
@@ -311,28 +376,32 @@ per atom (46 atoms per formula), at the points of Table 1 without those
 from 225 to 265K (inclusion anomaly), mean (range) per interval, and
 against the smoothed values of Table 5:
 
-| T [K] | NCrystal 4.4.6 | proposed | MP mp-23145 (total) |
+| T [K] | NCrystal 4.4.6 | proposed | Materials Project |
 | --- | --- | --- | --- |
-| 15-30 (13 points) | +30.2% (+23.1 to +38.2) | -2.3% (-6.8 to +0.4) | +3.5% (+1.3 to +6.6) |
-| 30-60 (13) | +18.3% (+15.0 to +23.1) | +2.2% (+1.2 to +3.4) | +0.9% (+0.4 to +1.9) |
-| 60-120 (23) | +11.0% (+7.5 to +14.0) | +3.0% (+2.3 to +3.7) | -0.1% (-0.9 to +0.6) |
-| 120-225 (23) | +4.4% (+2.3 to +7.3) | +1.1% (+0.1 to +2.5) | -1.7% (-2.4 to -0.8) |
-| 265-345 (51) | -0.7% (-2.0 to +0.4) | -2.1% (-3.2 to -1.3) | -3.4% (-4.2 to -2.9) |
-| 500 (Table 5) | -1.7% | -2.3% | -2.9% |
-| 1000 (Table 5) | -9.7% | -9.9% | -10.0% |
-| S at 20 (Table 5) | +36.0% | -11.6% | +15.1% |
-| S at 50 | +21.9% | +0.8% | +2.4% |
-| S at 298.15 | +6.5% | +1.2% | -1.2% |
+| 15-30 (13 points) | +30.2% (+23.1 to +38.2) | -2.3% (-6.8 to +0.4) | +1.0% (-0.8 to +2.2) |
+| 30-60 (13) | +18.3% (+15.0 to +23.1) | +2.2% (+1.2 to +3.4) | +2.8% (+2.5 to +3.3) |
+| 60-120 (23) | +11.0% (+7.5 to +14.0) | +3.0% (+2.3 to +3.7) | +2.7% (+1.9 to +3.4) |
+| 120-225 (23) | +4.4% (+2.3 to +7.3) | +1.1% (+0.1 to +2.5) | +0.7% (-0.2 to +2.1) |
+| 265-345 (51) | -0.7% (-2.0 to +0.4) | -2.1% (-3.2 to -1.3) | -2.3% (-3.4 to -1.5) |
+| 500 (Table 5) | -1.7% | -2.3% | -2.5% |
+| 1000 (Table 5) | -9.7% | -9.9% | -9.9% |
+| S at 20 (Table 5) | +36.0% | -11.6% | -1.7% |
+| S at 50 | +21.9% | +0.8% | +2.5% |
+| S at 298.15 | +6.5% | +1.2% | +1.0% |
 
 Debye temperatures from Cv at 15, 20, 25 and 30K: measured 388, 374,
 371, 378K, proposed 401, 377, 372, 376K, NCrystal 4.4.6 349, 340, 343,
-351K. Cp - Cv is not subtracted (no bulk modulus of sodalite among the
-sources), but it only lowers Cv/Cp - 1. So the curves of NCrystal 4.4.6
-have far too many low-energy modes (+30% in Cv at 15 to 30K), and the
-proposed curves follow the measurement within 3.7% from 20 to 345K,
-slightly soft from 40 to 120K and stiff below 20K. The total DOS of the
-Materials Project follows it best from 30 to 225K, but has spurious
-weight below 11K (Schliesser et al., below) and no partial densities.
+351K, Materials Project 391, 372, 369, 374K. Komada et al. state no
+uncertainty. Cp - Cv is not subtracted (no bulk modulus of sodalite among
+the sources), but it is positive, so a harmonic Cv above the measured Cp
+is wrong by at least the excess. So the curves of NCrystal 4.4.6 have far
+too many low-energy modes (+30% in Cv at 15 to 30K). **None of the three
+candidates passes this check.** The harmonic Cv of the proposed curves is
+above the measured Cp at 61 of 123 points, from 28 to 221K, by up to 3.7%
+at 74K: they are somewhat too soft at the energies that count there, and
+stiff below 20K. Those of the Materials Project are above it at 64 of 123
+points, from 18 to 210K, by up to 3.4% at 74K, and follow it better below
+30K.
 
 ![Heat capacity of an anhydrous sample](results/plots/heatcapacity_komada.svg)
 
@@ -363,26 +432,25 @@ would be 14% too high: still an upper bound.) Per formula
 Na8Al6Si6O24Cl2 its values are 17 to 24% above those of Komada et al.
 from 15 to 300K (outside the anomaly of each).
 
-| T [K] | NCrystal 4.4.6 | proposed | MP mp-23145 (total) |
+| T [K] | NCrystal 4.4.6 | proposed | Materials Project |
 | --- | --- | --- | --- |
-| 1.9 | -45% | -80% | +350% |
-| 4.0 | +1.7% | -63% | +156% |
-| 8.2 | +22% | -45% | +30% |
-| 9.7 | +22% | -39% | +12% |
-| 14.7 | +11% | -28% | -14% |
-| 20.3 | +5.9% | -22% | -17% |
+| 1.9 | -45% | -80% | -54% |
+| 4.0 | +1.7% | -63% | -17% |
+| 8.2 | +22% | -45% | -15% |
+| 9.7 | +22% | -39% | -18% |
+| 14.7 | +11% | -28% | -22% |
+| 20.3 | +5.9% | -22% | -19% |
 | 31.0 | +2.4% | -16% | -15% |
-| 99.9 | -8.2% | -13% | -16% |
-| 302.8 | -17.5% | -18.7% | -19.8% |
+| 99.9 | -8.2% | -13% | -14% |
+| 302.8 | -17.5% | -18.7% | -18.9% |
 
 Cv / Cp(measured) - 1 at measured points. The curves of NCrystal 4.4.6 are
 above the measured Cp beyond its uncertainty from 4.2 to 31K, by up to
 23.4% at 8.0K: they have too much weight at the lowest energies (the E^2
 extension below their grid start at 4.5 meV of a smeared density, as
-found from the msd). The total DOS of the Materials Project is above it
-below 11K (by 350% at 1.9K), so it has spurious weight at the lowest
-energies too. The proposed curves are below it at all temperatures. That
-the measured values lie 13-16% above them from 30 to 200K is no evidence
+found from the msd). The proposed curves and those of the Materials
+Project are below it at all temperatures. That the measured values lie
+13-16% above the proposed curves from 30 to 200K is no evidence
 against them: at 100K the difference, 55 J/(K mol) per formula unit, is
 7.5 J/(K mol) per H2O, less than the 3R (25 J/(K mol)) of the three
 translations of a molecule alone. (The Debye temperature of 493K that the
@@ -400,11 +468,14 @@ so the website plots end at 60K.
 ## Validation
 
 No NIST-JANAF table and no measured cross sections (EXFOR). Total cross
-sections of NCrystal 4.4.6, `results/` and the proposed file at 293.15
-and 77K: with the proposed curves the Bragg cross sections change by 3.4%
-on average (0.5-7 Aa, 293.15K), the total cross section of the powder by
-less than 0.5% (1-8 Aa), that without Bragg scattering by -6.7% at 1 Aa
-and -1.0% at 4 Aa:
+sections of NCrystal 4.4.6, `results/`, the proposed file and the
+candidate of the Materials Project at 293.15 and 77K: with the proposed
+curves the Bragg cross sections change by 3.4% on average (0.5-7 Aa,
+293.15K), the total cross section of the powder by at most 0.4% (1-8
+Aa), that without Bragg scattering by -6.7% at 1 Aa and -1.0% at 4 Aa.
+The curves of the Materials Project differ from the proposed ones by
+0.8% (Bragg), at most 0.1% (total) and +2.3% and +0.2% (without Bragg,
+at 1 and 4 Aa):
 
 ![Cross sections](results/plots/xs.svg)
 
@@ -424,8 +495,9 @@ all six temperatures (295 to 1200K, without U11(Cl) at 700K and Na at
 phonon spectra, and the summary of `results/summary.md`. The curves of
 NCrystal 4.4.6 (with the uij of `results/`, as
 `Na4Si3Al3O12Cl_sg218_Sodalite_oclimax.ncmat`, written by
-`scripts/produce.py` to `output/`) are an extra data file, with the
-reason saying where they fail. Of Hassan et al., O is left out (0.0024
+`scripts/produce.py` to `output/`) and the curves of the Materials
+Project (`output/Na4Si3Al3O12Cl_sg218_Sodalite_mp.ncmat`) are extra data
+files, with reasons saying where they do better and worse. Of Hassan et al., O is left out (0.0024
 Aa^2 at 301K, below the zero-point motion of O in the curves, 0.0036 Aa^2),
 and Al and Si too (the same value for both in each refinement, as if
 constrained to be equal).
@@ -433,9 +505,16 @@ constrained to be equal).
 ## Open issues
 
 - Proposed VDOS curves of phonondb, based on the heat capacity of the
-  anhydrous sample of Komada et al. 1995, which they follow within 3.7%
-  from 20 to 345K while those of NCrystal 4.4.6 are up to 38% above it:
-  a decision for the maintainer.
+  anhydrous sample of Komada et al. 1995 (those of NCrystal 4.4.6 are up
+  to 38% above it) and on the rise of the framework msd with temperature.
+  No candidate passes the heat capacity check: the proposed Cv is above
+  the measured Cp by up to 3.7%, that of the Materials Project by up to
+  3.4%. A decision for the maintainer.
+- The phonondb calculation uses a supercell of one cell without Born
+  charges, that of the Materials Project has Born charges that distort
+  its acoustic branches near Gamma. A calculation with a larger supercell
+  and consistent long range terms (e.g. own DFT) would be a further
+  candidate (a 2x2x2 supercell has 368 atoms).
 - The four room temperature refinements spread more than the curves
   differ. The rise of the msd from 295 to 700K (McMullan et al. 1996)
   favours the proposed curves for Al, Si and O. Na and Cl rise 1.2 to 1.3

@@ -25,6 +25,13 @@ NCMAT v8
 # The VDOS curves were calculated using Phonopy[1] input files from[2] and
 # OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group.
 #
+# These curves start at 13.5meV (NCrystal extends them as E^2 below) and end
+# at 43.2meV, without the LO branch, which measurements put at 52.3meV at the
+# zone centre [4]. Their heat capacity is 39 to 51% above that measured from
+# 2.3 to 20K [5], their mean squared displacements at 293K are 5 to 11% above
+# the X-ray values [6,7], and the entropy of NIST-JANAF [8] implies phonon
+# energies 2.5 to 5.3% above theirs from 100 to 298.15K.
+#
 # References:
 #  [1]: "First principles phonon calculations in materials science",
 #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
@@ -36,6 +43,17 @@ NCMAT v8
 #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 #       Chemical Theory and Computation 16 (2020) 5212,
 #       https://doi.org/10.1021/acs.jctc.0c00569
+#  [4]: W. J. L. Buyers, "Lattice dynamics of sodium fluoride", Physical
+#       Review 153 (1967) 923, https://doi.org/10.1103/PhysRev.153.923
+#  [5]: J. A. Birch, J. G. Collins and G. K. White, Aust. J. Phys. 32 (1979)
+#       463, https://doi.org/10.1071/PH790463
+#  [6]: C. J. Howard and R. D. G. Jones, Acta Cryst. A33 (1977) 776,
+#       https://doi.org/10.1107/S0567739477001922
+#  [7]: V. C. Sharma, Acta Cryst. A30 (1974) 299,
+#       https://doi.org/10.1107/S0567739474000659, erratum Acta Cryst. A31
+#       (1975) 157, https://doi.org/10.1107/S0567739475000307
+#  [8]: NIST-JANAF Thermochemical Tables, table F-033 (sodium fluoride),
+#       https://doi.org/10.18434/T42S31
 #
 # Both sites are cubic (m-3m), so their displacements are isotropic (no
 # uij).

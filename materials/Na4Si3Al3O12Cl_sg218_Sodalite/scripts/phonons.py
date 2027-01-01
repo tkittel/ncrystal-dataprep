@@ -23,10 +23,14 @@
 
 
 
-# Phonons of sodalite in phonondb (PBEsol, no Born charges): VDOS per
-# element and per principal axis of the displacements of each site, and the
-# displacements (uij) at 293K, for the uij of the data file. phonondb has
-# another origin than the setting used here (found by
+# Phonons of sodalite in phonondb (PBEsol, cell of 46 atoms as supercell,
+# no Born charges): VDOS per element and per principal axis of the
+# displacements of each site, and the displacements (uij) at 293K, for the
+# uij of the data file. Also the same from the force constants of the
+# Materials Project (mp-23145, VASP and pheasy, 2x2x2 supercell, with the
+# Born effective charges of the same calculation, applied by
+# phonons.load_mp), a VDOS candidate, in vdos_mp.txt and phonons_mp.json.
+# Both have another origin than the setting used here (found by
 # phonons.match_setting).
 
 import json
@@ -47,19 +51,24 @@ def main():
     for el in sites:
         c.set_dyninfo_debyetemp( el, 300 )
     info = NC.directMultiCreate( c.create_ncmat() ).info
-    ph = phonons.load( matutils.subdir( 'input' )
-                       / 'phonondb_mp-23145_phonopy_params.yaml.xz' )
-    rot, shift = phonons.match_setting( ph, info )
-    res = phonons.analyse( ph, temperature = 293.0, sites = sites,
-                           rotation = rot, shift = shift )
-    res['setting'] = { 'rotation' : rot.astype( int ).tolist(),
-                       'shift' : shift.round( 5 ).tolist() }
+    inp = matutils.subdir( 'input' )
     out = matutils.subdir( 'output', create = True )
-    phonons.write_curves( out / 'vdos_phonondb.txt', res,
-                          'Sodalite from phonondb mp-23145 (PBEsol)' )
-    del res['curves']
-    ( out / 'phonons.json' ).write_text( json.dumps( res, indent = 1 )
-                                         + '\n' )
+    for ph, key, title in (
+            ( phonons.load( inp / 'phonondb_mp-23145_phonopy_params.yaml.xz' ),
+              'phonondb', 'Sodalite from phonondb mp-23145 (PBEsol)' ),
+            ( phonons.load_mp( inp / 'mp-23145_force_constants.json.xz' ),
+              'mp', 'Sodalite from the force constants of mp-23145 '
+              '(Materials Project, pheasy)' ) ):
+        rot, shift = phonons.match_setting( ph, info )
+        res = phonons.analyse( ph, temperature = 293.0, sites = sites,
+                               rotation = rot, shift = shift )
+        res['setting'] = { 'rotation' : rot.astype( int ).tolist(),
+                           'shift' : shift.round( 5 ).tolist() }
+        res['a'] = round( float( ph.unitcell.cell[0][0] ), 5 )
+        phonons.write_curves( out / f'vdos_{key}.txt', res, title )
+        del res['curves']
+        name = 'phonons.json' if key == 'phonondb' else f'phonons_{key}.json'
+        ( out / name ).write_text( json.dumps( res, indent = 1 ) + '\n' )
     matutils.record_versions( out )
 
 if __name__ == '__main__':

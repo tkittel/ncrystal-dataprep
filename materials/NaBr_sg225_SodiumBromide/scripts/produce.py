@@ -93,7 +93,10 @@ Their entropy is
 {s100:+.1%} from that of NIST-JANAF [JANAF] at 100K and {s298:+.1%} at
 298.15K. Their mean squared displacements at 297K are {mna} (Na) and
 {mbr}Aa^2 (Br), where X-ray diffraction on a single crystal [CHEN] gives
-0.0228 and 0.0215Aa^2.
+0.0228 and 0.0215Aa^2 (24 reflections, no extinction correction) and on a
+powder at 295K [GSS] 0.0196 and 0.0144Aa^2 (corrected for thermal diffuse
+scattering), so the measured displacements do not decide between VDOS
+curves.
 """
 
 dyn_old = """\
@@ -162,6 +165,10 @@ Gruneisen parameters for NaF and NaBr below 25K", Aust. J. Phys. 32
 Chen, Y.-C., personal communication to the Crystallography Open
 Database (2025), 297K,
 https://www.crystallography.net/cod/3500146.html""",
+    'GSS' : """\
+Geeta Krishna, P., Subhadra, K. G. and Sirdeshmukh, D. B., "X-ray
+determination of Debye-Waller factors of NaBr and NaI", Acta Cryst. A54
+(1998) 253, https://doi.org/10.1107/S0108767397017388""",
     'JANAF' : """\
 NIST-JANAF Thermochemical Tables, table Br-027 (sodium bromide),
 https://doi.org/10.18434/T42S31""" }

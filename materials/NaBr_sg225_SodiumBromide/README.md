@@ -22,11 +22,16 @@
   `output/NaBr_sg225_SodiumBromide_reid.ncmat`). Against the heat
   capacity measured below 20 K (Birch et al. 1979) it is +2 to +7%, the
   file +24 to +101% (its curves start at 4.25 meV, Debye temperature at
-  0 K 179 K instead of the measured 224.6 K). At 297 K its msd is +11%
+  0 K 179 K instead of the measured 224.6 K). **No candidate passes this
+  check**: all are above the measured Cp at every point, the shell model
+  by more than the 1.5% scatter at all 47 points, as it describes the
+  phonons at 295 K (C11 is 20% larger at 4 K than at 295 K, the TO
+  frequency 9% higher at 2 K than at 290 K). At 297 K its msd is +11%
   (Na) and -5% (Br) from the single crystal X-ray values of COD 3500146
-  (file +29% and +16%), and the entropy of NIST-JANAF implies phonon
-  energies within 1.7% of its own from 100 to 298.15 K (file +4.0% at
-  100 K). The validation page is written for this proposed file as the
+  (file +29% and +16%), but +28% and +41% from the powder values of
+  Geeta Krishna et al. 1998, so the displacements do not decide. The
+  entropy of NIST-JANAF implies phonon energies within 2.1% of its own
+  from 100 to 298.15 K (+2.1% at 100 K, file +5.1%). The validation page is written for this proposed file as the
   data file.
 - Alternative: the VDOS of the phonondb entry mp-22916 (PBEsol,
   with Born charges, `output/NaBr_sg225_SodiumBromide_phonondb.ncmat`):
@@ -196,7 +201,13 @@ The elastic constants measured at 4 K (Reid et al., Table V) give 224.4 K,
 as Birch et al. find (224.6 K). The shell model, fitted at 295 K, gives
 221 K, as its elastic constants are those of the phonons measured at finite
 wave vectors, which Reid et al. find nearer to the zero-sound elastic
-constants than to the ultrasonic ones.
+constants than to the ultrasonic ones. All four candidates are above the
+measured Cp at every point, the shell model by +1.6 to +6.9% (more than
+the stated scatter of 1.5% at all 47 points), so none agrees with it. The
+shell model describes the phonons at 295 K, which are softer than at low
+temperatures: C11 is 20% larger at 4 K than at 295 K (Table V), and the
+TO frequency of Lowndes and Martin 1969 is 9% higher at 2 K than at
+290 K.
 
 Heat capacity and entropy against NIST-JANAF:
 
@@ -304,8 +315,9 @@ phonondb input files of 2018) by their source.
 
 ## Open issues
 
-See `open.json`: the choice of the VDOS (shell model II proposed), the
-header update, and the paper of Gardner and Taylor 1964.
+See `open.json`: the choice of the VDOS (shell model II proposed, no
+candidate within the scatter of the heat capacity below 20 K), the header
+update, and the paper of Gardner and Taylor 1964.
 
 ## References
 

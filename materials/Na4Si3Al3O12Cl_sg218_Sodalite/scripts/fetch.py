@@ -25,13 +25,16 @@
 
 # Fetches the input files: the data file as it was, CIF files of the
 # structures compared (with measured displacements), the phonons of
-# phonondb and of the Materials Project, and the heat capacity and entropy
-# of Schliesser et al. 2017, transcribed from its tables (the ThermoML
-# archive of NIST TRC has only its NaReO4 data). Also (MORE_TABLES) the heat
-# capacity of Komada et al. 1995, the Ueq of Hassan and Grundy 1984, the
-# neutron U of McMullan et al. 1996 from 295 to 1200 K and the Uiso of
-# Hassan et al. 2004 from 301 to 1255 K. NIST-JANAF has no table of
+# phonondb and of the Materials Project (DOS, force constants and Born
+# charges, needs MATERIALSPROJECT_USER_API_KEY), and the heat capacity and
+# entropy of Schliesser et al. 2017, transcribed from its tables (the
+# ThermoML archive of NIST TRC has only its NaReO4 data). Also (MORE_TABLES)
+# the heat capacity of Komada et al. 1995, the Ueq of Hassan and Grundy
+# 1984, the neutron U of McMullan et al. 1996 from 295 to 1200 K and the
+# Uiso of Hassan et al. 2004 from 301 to 1255 K. NIST-JANAF has no table of
 # sodalite, and EXFOR no measurements of it (see README.md).
+
+import os
 
 from ncdataprep import fetch
 
@@ -748,11 +751,20 @@ def main():
     fetch.cod_cif( p, 1011185, note = 'Pauling 1930' )
     fetch.cod_cif( p, 9003318, note = 'Hassan et al. 2004, at 301K' )
     fetch.cod_cif( p, 9003323, note = 'Hassan et al. 2004, at 543K' )
-    fetch.mp_cif( p, 23145, note = 'DFT' )
     fetch.phonondb( p, 23145, 'c191b6f9-8353-48db-9ec5-ba9d31d89159',
                     note = 'uij used' )
-    fetch.mp_phonon_dos( p, 23145, note = ( 'DFT (VASP, pheasy), at its '
-                                            'relaxed cell' ) )
+    mp = ( 'mp-23145.cif', 'mp-23145_phonon_dos.json',
+           'mp-23145_force_constants.json.xz', 'mp-23145_born.json' )
+    if os.environ.get( 'MATERIALSPROJECT_USER_API_KEY' ):
+        fetch.mp_cif( p, 23145, note = 'DFT' )
+        fetch.mp_phonon_dos( p, 23145, note = ( 'DFT (VASP, pheasy), at its '
+                                                'relaxed cell' ) )
+        fetch.mp_force_constants( p, 23145, note = 'VDOS candidate' )
+        fetch.mp_born( p, 23145 )
+    else:
+        for f in mp:
+            if f in p.old:
+                p.entries[f] = p.old[f]
     tables( p )
     more_tables( p )
     p.write()

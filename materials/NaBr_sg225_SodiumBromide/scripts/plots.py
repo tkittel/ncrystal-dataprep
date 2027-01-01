@@ -684,15 +684,16 @@ def write_summary( n ):
         return f'{100 * jn[k][100][1]:+.1f}%'
     def others( k ):
         return f'{rng( k )}, {s100( k )}, {dm( k, "Na" )} and {dm( k, "Br" )}'
-    pars = ( 'Sodium bromide (rock salt structure), stable up to the melting'
-             ' point at 1020K. The lattice parameter is a=5.97324Aa at room'
+    pars = ( 'Sodium bromide (rock salt structure), which melts at 1020K.'
+             ' The lattice parameter is a=5.97324Aa at room'
              ' temperature (Wyckoff 1963, as Deshpande 1961). Both sites are'
              ' cubic, so the displacements are isotropic. The VDOS curves'
              ' were calculated from the rigid-shell model II of Reid et al.'
              ' (1970), fitted to the phonon frequencies they measured at 295K'
              f' (rms deviation {100 * n["rms"]["reid"]:.1f}%).',
              f'Below 20K their heat capacity is {rng( "reid" )} above that'
-             ' measured by Birch et al. (1979), at 100K their entropy'
+             ' measured by Birch et al. (1979), beyond its scatter (as all'
+             ' others), at 100K their entropy'
              f' {s100( "reid" )} from NIST-JANAF, and at 297K their mean'
              f' squared displacements are {dm( "reid", "Na" )} (Na) and'
              f' {dm( "reid", "Br" )} (Br) from those of X-ray diffraction on'
@@ -700,8 +701,8 @@ def write_summary( n ):
              f' {others( "pdb" )}, curves calculated with OCLIMAX from'
              ' phonondb input files of 2018, which start at 4.25meV,'
              f' {others( "old" )}, and the Materials Project force constants'
-             f' {others( "mp" )}. No measured total cross section of NaBr'
-             ' below 40eV was found.' )
+             f' {others( "mp" )}. No measured total cross section below 40eV'
+             ' was found.' )
     txt = '\n\n'.join( textwrap.fill( x, 75 ) for x in pars ) + '\n'
     f = matutils.subdir( 'results' ) / 'summary.md'
     f.write_text( txt )
@@ -778,6 +779,10 @@ def validation():
         return b[k][int( np.argmin( np.abs( T - t ) ) )]
     def rng( k ):
         return f'{pct( b[k].min() )} to {pct( b[k].max() )}'
+    assert all( b[k].min() > 0 for k in b )
+    c11_ratio = table5( 'C11', 'T4K' ) / table5( 'C11' )
+    k = int( ( b['reid'] > 0.015 ).sum() )
+    n_above = f'all {k}' if k == len( T ) else f'{k} of {len( T )}'
     jn = n['janaf']
     s = n['soft']
     msd = n['msd']
@@ -806,7 +811,10 @@ Aa^2, corrected for thermal diffuse scattering). At 297 K {fn} gives \
 {m( 'reid', el )} Aa^2 ({dm( 'reid', el )} from the single crystal), \
 phonondb {m( 'pdb', el )} ({dm( 'pdb', el )}), and {OCLIMAX} \
 {m( 'old', el )} ({dm( 'old', el )}). Against the powder values they are \
-{dk( 'reid', el )}, {dk( 'pdb', el )} and {dk( 'old', el )}.{other}'''
+{dk( 'reid', el )}, {dk( 'pdb', el )} and {dk( 'old', el )}.{other} No \
+candidate agrees with the powder value within its uncertainty, and for Br \
+the two measurements differ by more than theirs, so the displacements do \
+not decide between the candidates.'''
     return f'''\
 # Validation of {fn} against the heat
 # capacity measured below 20 K, the heat capacity and entropy of
@@ -861,7 +869,16 @@ their heat capacity is {pct( at( 'reid', 4 ) )} from the measured one at \
 {pct( at( 'pdb', 18 ) )}. {OCLIMAX[0].upper()}{OCLIMAX[1:]} starts at \
 4.25 meV, below which NCrystal extends it as E^2 \
 ({n['theta']['old']:.0f} K): {pct( at( 'old', 4 ) )} and \
-{pct( at( 'old', 18 ) )}."
+{pct( at( 'old', 18 ) )}. The force constants of the Materials Project give \
+{pct( at( 'mp', 4 ) )} and {pct( at( 'mp', 18 ) )}. So all four are above \
+the measured Cp at every point, and none agrees with it within its \
+scatter: {fn} is {rng( 'reid' )} from it, more than 1.5% at \
+{n_above} points. Its shell model describes the phonons at 295 K, which are \
+softer than those at low temperatures: C11 is \
+{100 * ( c11_ratio - 1 ):.0f}% larger at 4 K than at 295 K (Table V of Reid \
+et al. 1970), and the TO frequency \
+{100 * ( lwm[2][0] / lwm[290][0] - 1 ):.0f}% higher at 2 K than at 290 K \
+(Lowndes and Martin 1969)."
 xmin = 1
 xmax = 25
 

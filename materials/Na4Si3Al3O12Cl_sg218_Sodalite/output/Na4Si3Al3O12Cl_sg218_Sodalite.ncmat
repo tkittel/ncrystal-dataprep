@@ -27,11 +27,18 @@ NCMAT v8
 # The VDOS curves and the shapes of the anisotropic displacements (uij) of
 # Na, Si and O were calculated with Phonopy [2] for 293K, from the PBEsol
 # phonon calculation of mp-23145 in phonondb [3] (at its relaxed cell
-# a=8.899Aa). Only the shapes of the uij are used, the magnitudes of the
-# displacements follow from the VDOS curves. The Cl site is cubic (23), and
-# the displacements of Al are nearly isotropic (largest and smallest msd
-# differ by 3%), so they have no uij. The isotropic displacements of Antao
-# et al. (room temperature) agree with those of the VDOS curves within 25%.
+# a=8.899Aa, force constants from a supercell of one cell of 46 atoms,
+# without Born effective charges). Only the shapes of the uij are used, the
+# magnitudes of the displacements follow from the VDOS curves. The Cl site
+# is cubic (23), and the displacements of Al are nearly isotropic (largest
+# and smallest msd differ by 3%), so they have no uij.
+#
+# The mean squared displacements at 295K are 7 to 20% below the single
+# crystal neutron Ueq [4] (Na -20%, Al -13%, Si -14%, O -7%, Cl -12%), and
+# within 3% of those of Al, Si and O from 500 to 700K. The harmonic heat
+# capacity is above the measured Cp of natural sodalite [5] from 28 to 221K,
+# by up to 3.7% at 74K, so these curves are somewhat too soft at the
+# energies that count there.
 #
 # References:
 #  [1]: Hassan, I., Antao, S. M. and Parise, J. B., "Sodalite:
@@ -44,6 +51,15 @@ NCMAT v8
 #  [3]: Kyoto University database of phonon calculations (phonondb), files
 #       for Na4Si3Al3O12Cl (mp-23145):
 #     https://mdr.nims.go.jp/datasets/c191b6f9-8353-48db-9ec5-ba9d31d89159
+#  [4]: McMullan, R. K., Ghose, S., Haga, N. and Schomaker, V., "Sodalite,
+#       Na4Si3Al3O12Cl: structure and ionic mobility at high temperatures by
+#       neutron diffraction", Acta Cryst. B 52 (1996) 616,
+#       https://doi.org/10.1107/S0108768196004132
+#  [5]: Komada, N., Westrum, E. F., Hemingway, B. S., Zolotov, M. Yu.,
+#       Semenov, Y. V., Khodakovsky, I. L. and Anovitz, L. M.,
+#       "Thermodynamic properties of sodalite at temperatures from 15 K to
+#       1000 K", J. Chem. Thermodyn. 27 (1995) 1119,
+#       https://doi.org/10.1006/jcht.1995.0116
 #
 @CELL
   cubic 8.880679

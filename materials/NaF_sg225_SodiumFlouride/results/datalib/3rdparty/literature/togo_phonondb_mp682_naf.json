@@ -7,7 +7,7 @@
   "year": 2023,
   "doi": "10.7566/JPSJ.92.012001"
  },
- "origin": "Phonon branches of NaF calculated with phonopy from the force constants of phonondb (A. Togo, PBEsol, with the non-analytic term from Born charges), entry mp-682, https://mdr.nims.go.jp/datasets/5cd3f5f6-cf68-4b2e-a68c-260039764f96, the same calculation as the phonon spectra of NaF_sg225_SodiumFlouride.ncmat, at its relaxed cell (a = 4.6282 Aa), along (xi,0,0) (Gamma-X), (xi,xi,0) (Gamma-K-X) and (xi,xi,xi) (Gamma-L) in units of 2 pi/a of the cubic cell, xi in steps of 0.01, one series per branch, followed through crossings by the overlap of the eigenvectors at neighbouring wave vectors. At xi = 0 the limit along the direction (LO split from TO).",
+ "origin": "Phonon branches of NaF calculated with phonopy from the force constants of phonondb (A. Togo, PBEsol, with the non-analytic term from Born charges), entry mp-682, https://mdr.nims.go.jp/datasets/5cd3f5f6-cf68-4b2e-a68c-260039764f96, the same calculation as the phonon spectra of NaF_sg225_SodiumFlouride_phonondb.ncmat, at its relaxed cell (a = 4.6282 Aa), along (xi,0,0) (Gamma-X), (xi,xi,0) (Gamma-K-X) and (xi,xi,xi) (Gamma-L) in units of 2 pi/a of the cubic cell, xi in steps of 0.01, one series per branch, followed through crossings by the overlap of the eigenvectors at neighbouring wave vectors. At xi = 0 the limit along the direction (LO split from TO).",
  "terms": "CC-BY-4.0",
  "licence_stated_at": "https://mdr.nims.go.jp/datasets/5cd3f5f6-cf68-4b2e-a68c-260039764f96",
  "quantity": "dispersion",

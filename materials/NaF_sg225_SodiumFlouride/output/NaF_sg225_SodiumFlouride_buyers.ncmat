@@ -26,11 +26,27 @@ NCMAT v8
 # there), fitted to the phonon dispersion of NaF measured by inelastic
 # neutron scattering at room temperature, at a=4.62Aa (with which the
 # model gives the model frequencies of Table V there), on a mesh of 40^3
-# wave vectors (Gaussian broadening of 0.3meV).
+# wave vectors (Gaussian broadening of 0.3meV). The curves thus describe the
+# phonons at room temperature.
+#
+# Their heat capacity agrees within 2.4% with that measured from 2.3 to 20K
+# [2] (scatter below 1.5%), and the entropy of NIST-JANAF [3] implies phonon
+# energies within 1.1% of theirs from 100 to 298.15K. Their mean squared
+# displacements at 293K are 5% below the X-ray value of [4] (0.01146Aa^2,
+# 95% limits 2.8%) and 4 to 6% below that of [5].
 #
 # References:
 #  [1]: W. J. L. Buyers, "Lattice dynamics of sodium fluoride", Physical
 #       Review 153 (1967) 923, https://doi.org/10.1103/PhysRev.153.923
+#  [2]: J. A. Birch, J. G. Collins and G. K. White, Aust. J. Phys. 32 (1979)
+#       463, https://doi.org/10.1071/PH790463
+#  [3]: NIST-JANAF Thermochemical Tables, table F-033 (sodium fluoride),
+#       https://doi.org/10.18434/T42S31
+#  [4]: C. J. Howard and R. D. G. Jones, Acta Cryst. A33 (1977) 776,
+#       https://doi.org/10.1107/S0567739477001922
+#  [5]: V. C. Sharma, Acta Cryst. A30 (1974) 299,
+#       https://doi.org/10.1107/S0567739474000659, erratum Acta Cryst. A31
+#       (1975) 157, https://doi.org/10.1107/S0567739475000307
 #
 # Both sites are cubic (m-3m), so their displacements are isotropic (no
 # uij).

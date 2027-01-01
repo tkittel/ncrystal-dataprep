@@ -1,0 +1,90 @@
+NCMAT v8
+#
+# Sodium fluoride (NaF, villiaumite, cubic, SG-225 / Fm-3m)
+#
+# Under usual conditions this phase exists from 0 to 1269K.
+#
+# Structure converted from:
+#
+#    "Thermal expansion of sodium fluoride and sodium bromide"
+#    Deshpande, V. T. [Acta Crystallographica 14, 1961]
+#    DOI: https://dx.doi.org/10.1107/S0365110X61002357
+#    Crystallography Open Database entry 9007457
+#    https://www.crystallography.net/cod/9007457.html
+#
+# That entry has a=4.634Aa at 29.6C, in agreement with NBS Circular 539,
+# vol. I (a=4.6342Aa at 25C) and Straumanis et al. (1939, a=4.6328Aa at
+# 25C). Crystallography Open Database entry 9008679 (Wyckoff 1963) has
+# a=4.62Aa, apparently a value in kX units (4.629Aa).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/1562978.html
+#    https://www.materialsproject.org/materials/mp-682
+#
+# The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
+# calculation of mp-682 (with Born charges, so with the LO-TO splitting) in
+# phonondb [2], made at its relaxed cell (a=4.6282Aa).
+#
+# Their mean squared displacements at 293K are within 2% of the X-ray values
+# of [3] and [4], but their acoustic modes are too soft: their heat capacity
+# is 12 to 17% above that measured from 2.3 to 20K [5], and their TA
+# frequency at X 4.5% below that measured at room temperature [6].
+#
+# References:
+#  [1]: "First principles phonon calculations in materials science",
+#        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015),
+#        https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: Kyoto University database of phonon calculations (phonondb), files
+#       for NaF (mp-682):
+#     https://mdr.nims.go.jp/datasets/5cd3f5f6-cf68-4b2e-a68c-260039764f96
+#  [3]: C. J. Howard and R. D. G. Jones, Acta Cryst. A33 (1977) 776,
+#       https://doi.org/10.1107/S0567739477001922
+#  [4]: V. C. Sharma, Acta Cryst. A30 (1974) 299,
+#       https://doi.org/10.1107/S0567739474000659, erratum Acta Cryst. A31
+#       (1975) 157, https://doi.org/10.1107/S0567739475000307
+#  [5]: J. A. Birch, J. G. Collins and G. K. White, Aust. J. Phys. 32 (1979)
+#       463, https://doi.org/10.1071/PH790463
+#  [6]: W. J. L. Buyers, "Lattice dynamics of sodium fluoride", Physical
+#       Review 153 (1967) 923, https://doi.org/10.1103/PhysRev.153.923
+#
+# Both sites are cubic (m-3m), so their displacements are isotropic (no
+# uij).
+#
+@CELL
+  cubic 4.634
+@SPACEGROUP
+  225
+@ATOMSITES
+  F 1/2 1/2 1/2
+  Na 0 0 0
+@DYNINFO
+  element F
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.051
+  vdos_density .0021749 .003374 .0048476 .0066076 .008642 .01094 .013528 .016404
+     .019609 .023089 .026872 .030982 .035448 .040268 .045443 .050985 .056948
+     .06337 .070292 .077712 .085684 .094274 .10357 .1137 .12476 .13698 .15051
+     .16588 .18387 .2062 .23903 .27896 .29039 .29419 .29708 .29853 .29827 .29525
+     .28789 .26885 .22629 .20029 .1886 .17704 .16562 .2699 .63501 .72288 .73063
+     .75072 .75913 .76149 .76228 .75243 .80536 .84712 .89414 1 .99317 .89414
+     .82243 .98529 .70003 .3705 .61952 .68387 .63515 .40334 .31363 .28093 .25978
+     .24113 .21382 .19333 .17875 .1668 .15669 .14775 .13974 .13226 .12539 .11883
+     .11256 .10647 .10054 .094668 .088823 .082952 .077003 .070909 .064631 .058064
+     .051103 .043525 .034936 .024022 .0080378 .00030549 0
+@DYNINFO
+  element Na
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.002 0.051
+  vdos_density .0024972 .0038787 .0055845 .0076283 .010001 .012697 .015741
+     .019183 .023009 .027208 .031805 .036862 .042403 .048466 .055038 .062169
+     .069934 .078432 .0877 .097813 .10886 .12097 .1343 .14921 .16573 .18437 .20562
+     .23021 .25941 .29606 .34986 .41657 .44614 .46838 .4931 .52193 .55684 .60293
+     .67598 .81054 .87675 .69537 .5592 .48043 .4203 .3747 .36874 .38527 .39607
+     .42229 .45633 .49211 .54404 .56318 .60554 .69102 .78569 .93714 1 .82321
+     .68307 .83427 .59535 .22972 .20127 .1548 .12409 .10815 .1035 .099267 .094645
+     .098795 .10292 .10335 .10222 .10035 .098 .095366 .092508 .089502 .086359
+     .083116 .079761 .07632 .072779 .069127 .065375 .061486 .057448 .053224
+     .048789 .04408 .038999 .033408 .02696 .018636 .0062616 .00023841 0
