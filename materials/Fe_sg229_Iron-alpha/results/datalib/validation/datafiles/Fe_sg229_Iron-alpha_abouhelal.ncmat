@@ -8,7 +8,9 @@ NCMAT v8
 # neutrons the magnetic Bragg scattering adds about 8% to the dominant (110)
 # peak [6], and the scattering by spin waves and, over the Curie point,
 # the paramagnetic scattering are missing: at 1100K the measured cross section
-# below the Bragg cut-off exceeds the calculated one by 19% [2].
+# below the Bragg cut-off exceeds the calculated one by 19% [2], largely for
+# this reason (the softening of the phonons measured at high temperatures,
+# see below, accounts for 3 to 5%).
 #
 # Can be used to model low-carbon steel, where it is the primary phase.
 #
@@ -39,13 +41,12 @@ NCMAT v8
 # temperature in [5]. The mean squared displacement at 293K is 0.00421Aa^2
 # (B=0.332Aa^2), 5.0% below the measured B=0.35(1)Aa^2 [3]. Its harmonic heat
 # capacity is 15 to 18% above the recommended Cp [4] less the electronic part
-# (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, far beyond the uncertainty of 1.5%
-# of Cp stated there (1.6 to 1.7% for its lattice part, with that of gamma), as
-# is that of the curve digitised from Figure 5 of Minkiewicz et al.
-# (Fe_sg229_Iron-alpha.ncmat): either the phonons are stiffer at low
-# temperatures, or the recommended Cp is too low there ([4] lists measurements
-# deviating from it by up to 30% below 80K). Its Debye temperature at 0K is 489K
-# (465(3)K [4]).
+# (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, beyond the uncertainty of 1.5% of
+# Cp stated there (1.6 to 1.7% for its lattice part, with that of gamma), as is
+# that of the curve digitised from Figure 5 of Minkiewicz et al. (Fe_sg229_Iron-
+# alpha.ncmat): either the phonons are stiffer at low temperatures, or the
+# recommended Cp is too low there ([4] lists measurements deviating from it by
+# up to 26% below 140K). Its Debye temperature at 0K is 489K (465(3)K [4]).
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #

@@ -30,16 +30,17 @@ NCMAT v8
 #    B. N. and Nicklow, R. M. [Physical Review B 27, 1983]
 #    DOI: https://dx.doi.org/10.1103/PhysRevB.27.3303
 #
-# They reproduce the 66 phonons measured there (Table I) within
-# 0.07THz rms. The curve starts at 0. That of Ca_sg225.ncmat, from a
-# figure of the same paper, starts at 7.3meV, and NCrystal extends it as
-# E^2 below, with more modes than the force constants give: the mean
-# squared displacement at 293K is 0.0240Aa^2 here, against 0.0254Aa^2.
-# The force constants fitted by Heiroth et al. (Phys. Rev. B 34 (1986)
-# 6681) to the phonons measured at 293K give the same within 0.5%. Up to
-# 500K the measured entropies [1] imply phonon energies within 3.2% of those
-# of the curve. At 716K they are about 8% lower (anharmonicity and thermal
-# expansion).
+# They reproduce the 66 phonons measured there (Table I) within 0.07THz
+# rms. The curve starts at 0.14meV, below which NCrystal extends it as
+# E^2, in agreement with the elastic limit of the force constants. The mean
+# squared displacement at 293K is 0.0240Aa^2. The force constants fitted by
+# Heiroth et al. (Phys. Rev. B 34 (1986) 6681) to phonons of a polycrystal
+# measured at 293K give the same within 0.3%, but 0.20THz
+# rms against the phonons of Table I. From 20 to 500K the measured entropies
+# [1] imply phonon energies within 4.6% of those of the curve (+1.9% at
+# 298K). At 716K they are about 8% lower (anharmonicity and thermal
+# expansion). Below 50K the heat capacity is too high (11% at 20K), as
+# the phonons stiffen on cooling.
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #

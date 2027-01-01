@@ -106,9 +106,10 @@ measured value was found. Phonons of the machine-learned potentials
 MACE-OMAT-0 and SevenNet-MF-ompa (OMat24 head) give 0.0044 to 0.0050Aa^2.
 In the cells they relax to, MACE-OMAT-0 is too stiff at low energies
 (elastic Debye temperature 494K, entropy at 298K 3% low), and
-SevenNet-MF-ompa, the closest to the dispersion of [3] (0.27THz), has
-transverse sound velocities 13 to 17% off those of [4]. In the measured
-cell both give Cv above Cp of NIST-JANAF at 100K.
+SevenNet-MF-ompa (OMat24 head), the closest to the dispersion of [3]
+(0.27THz), has transverse sound velocities 13 to 17% off those of [4] and
+Cv 2.9% above NIST-JANAF less gamma T at 100K. In the measured cell both
+give Cv above Cp of NIST-JANAF at 100K.
 
 The site (-6m2) allows different displacements in the basal plane and along
 c. No measured values were found. Phonons of machine-learned potentials

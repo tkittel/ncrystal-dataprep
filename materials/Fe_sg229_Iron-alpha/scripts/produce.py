@@ -118,7 +118,9 @@ at 1042K [1]. NCrystal does not model magnetic scattering: for unpolarised
 neutrons the magnetic Bragg scattering adds about 8% to the dominant (110)
 peak [{shull}], and the scattering by spin waves and, over the Curie point,
 the paramagnetic scattering are missing: at 1100K the measured cross section
-below the Bragg cut-off exceeds the calculated one by 19% [2].
+below the Bragg cut-off exceeds the calculated one by 19% [2], largely for
+this reason (the softening of the phonons measured at high temperatures,
+see below, accounts for 3 to 5%).
 
 Can be used to model low-carbon steel, where it is the primary phase.
 
@@ -173,9 +175,11 @@ The mean squared displacement of the curve at 293K, 0.00431Aa^2
 (B=0.340Aa^2), is 2.8% below the measured B=0.35(1)Aa^2 [3]. Its harmonic
 heat capacity is 14 to 18% above the recommended Cp [4] less the electronic
 part (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, 5% at 80K and 2.6% at 100K,
-far beyond the uncertainty of 1.5% of Cp stated there (1.6 to 1.7% for its
-lattice part, with that of gamma): the curve has too many
-phonons below about 20meV for low temperatures. The spectra of the force
+beyond the uncertainty of 1.5% of Cp stated there (1.6 to 1.7% for its
+lattice part, with that of gamma). This rests on a single evaluation, which
+lists measurements deviating from it by up to 26% below 140K, but if it
+holds, the curve has too many phonons below about 20meV for low
+temperatures. The spectra of the force
 constants fitted to the phonons measured at room temperature by Minkiewicz
 et al. (as quoted in [6]) and by Abou-Helal [7] give the same excess, within
 {dc_mink} and {dc_abou} at 40 to 60K, so it does not come from the
@@ -298,12 +302,12 @@ Its branches are within {rms}% (rms) of the phonon frequencies measured at
 room temperature in [5]. The mean squared displacement at 293K is
 {msd}Aa^2 (B={b}Aa^2), {dmsd} below the measured B=0.35(1)Aa^2 [3]. Its
 harmonic heat capacity is {c4060} above the recommended Cp [4] less the
-electronic part (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, far beyond the
+electronic part (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, beyond the
 uncertainty of 1.5% of Cp stated there (1.6 to 1.7% for its lattice part,
 with that of gamma), as is that of the curve digitised from
 Figure 5 of Minkiewicz et al. (Fe_sg229_Iron-alpha.ncmat): either the
 phonons are stiffer at low temperatures, or the recommended Cp is too low
-there ([4] lists measurements deviating from it by up to 30% below 80K). Its
+there ([4] lists measurements deviating from it by up to 26% below 140K). Its
 Debye temperature at 0K is {th0}K (465(3)K [4]).
 """
 
@@ -320,8 +324,10 @@ Debye temperature at 0K is {th0}K (465(3)K [4]).
 # et al., Cv/Cv-1 against Desai at 40 to 60K and the Debye temperature at 0K
 # (K).
 quoted_old = { 'dc_mink' : '0.6%', 'dc_abou' : '0.9%', 'th_mink' : '467',
-               'c_low' : '2 to 10%', 'c_rt' : '9 to 17%', 'soft' : '3 to 21%',
-               'dmsd773' : '19%', 'dmsd1000' : '34%' }
+               'c_low' : '2 to 10% with first and second neighbours (-0.4'
+               ' to +4.7% with four neighbour shells at 30K)',
+               'c_rt' : '9 to 17%', 'soft' : '2 to 19%',
+               'dmsd773' : '15%', 'dmsd1000' : '28%' }
 quoted = { 'minkiewicz' : { 'rms' : '2.2', 'msd' : '0.00429', 'b' : '0.339',
                             'dmsd' : '3.2%', 'c4060' : '14 to 19%',
                             'th0' : '467' },

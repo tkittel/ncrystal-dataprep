@@ -235,7 +235,8 @@ def cv_of( E, g, T ):
     return np.array( [ compare.cv( E, g, t ) for t in np.atleast_1d( T ) ] )
 
 # Mauger et al. 2014 measured a foil of 95% 57Fe: its phonon energies are
-# those of natural iron times m57 (same force constants).
+# those of natural iron times m57 (same force constants). A VDOS g of
+# natural iron becomes g / m57 on the energies E * m57 (normalised).
 m57 = np.sqrt( mass / ( 0.95 * NC.atomDB( 'Fe57' ).averageMassAMU()
                         + 0.05 * mass ) )
 
@@ -257,8 +258,9 @@ def mauger_numbers():
            ' energies implied (high temperature limit):' )
     for lbl, f in files():
         E, g = compare.full_vdos( f )
-        sc = np.array( [ compare.entropy( E * m57, g, t ) for t in tm ] )
-        d = compare.softening( E * m57, g, tm, sm )
+        sc = np.array( [ compare.entropy( E * m57, g / m57, t )
+                         for t in tm ] )
+        d = compare.softening( E * m57, g / m57, tm, sm )
         print( f'  {lbl}:', ', '.join( f'{t:g}K {100 * ( a / b - 1 ):+.1f}%'
                                       f' {100 * x:+.1f}%' for t, a, b, x in
                                       zip( tm, sc, sm, d, strict = True ) ) )
@@ -290,7 +292,7 @@ def mauger_numbers():
             x, g = np.concatenate( ( [ 0.0 ], x ) ), np.concatenate(
                 ( [ 0.0 ], g ) )
             r = cv_of( x, g, T ) / cvm - 1
-            s = compare.entropy( x * m57, g, tt ) / sm[i] - 1
+            s = compare.entropy( x * m57, g / m57, tt ) / sm[i] - 1
             a = np.concatenate( [
                 branches( produce.shells( key ), n, xm )[b] / THZ / y - 1
                 for ( n, b ), ( xm, y, _ ) in meas.items() ] )
@@ -314,6 +316,55 @@ def sound_theta0( shells ):
     hv = bvk.energies( shells, mass, 1e-4 * u ) / ( 2e-4 * np.pi )
     ed3 = 36 * np.pi**2 / ( hv**-3.0 ).sum( axis = 1 ).mean()
     return float( ed3**( 1 / 3 ) * 1e-3 / compare.KB )
+
+def softening_below_cutoff():
+    # Printed: the change of the total cross section below the Bragg
+    # cut-off at 1100K (4.6 to 12.4Aa, the range of Palevsky and Hughes)
+    # when the energies of the curve are scaled as the entropies of Mauger
+    # et al. imply there (interpolated to 1100K).
+    f = matutils.subdir( 'results' ) / fn
+    tm, sm = mauger_s()
+    E, g = compare.full_vdos( f )
+    d = compare.softening( E * m57, g / m57, tm, sm )
+    s = 1 + float( np.interp( 1100, tm, d ) )
+    info = NC.createInfo( str( f ) )
+    di = info.dyninfos[0]
+    ( e0, e1 ), dens = di.vdosOrigEgrid(), list( di.vdosOrigDensity() )
+    c = NC.NCMATComposer( str( f ) )
+    c.set_dyninfo_vdos( 'Fe', ( s * e0, s * e1 ), dens )
+    wl = np.array( [ 4.6, 5.0, 6.0, 8.0, 10.0, 12.4 ] )
+    def tot( m ):
+        return m.scatter.xsect( wl = wl ) + m.absorption.xsect( wl = wl )
+    r = tot( NC.directMultiCreate( c.create_ncmat(), 'temp=1100K' ) ) / tot(
+        NC.load( f'{f};temp=1100K' ) ) - 1
+    print( f'At 1100K, energies x{s:.3f} (Mauger et al.): total cross section'
+           ' at', ', '.join( f'{w:g}' for w in wl ), 'Aa', ' '.join(
+               f'{100 * x:+.1f}%' for x in r ) )
+
+# Elastic constants of iron at room temperature, best values of H. M.
+# Ledbetter and R. P. Reed, J. Phys. Chem. Ref. Data 2 (1973) 531, Table 5
+# (p. 564): c11, c12, c44 and their uncertainties (GPa).
+ledbetter = { 'c11' : ( 229, 9 ), 'c12' : ( 134, 9 ), 'c44' : ( 115, 3 ) }
+
+def elastic_constants():
+    # Printed: c11, c12, c44 and c' = (c11 - c12)/2 (GPa) of the force
+    # constant models at the cell of the file, from the slopes of the
+    # branches along [001] and [110], against Ledbetter and Reed.
+    rho = 2 * mass * bvk.AMU / ( produce.a * 1e-10 )**3
+    def c( sh, q, b ):
+        q = 1e-4 * np.asarray( q, dtype = float )
+        E = bvk.energies( sh, mass, [ q ] )[0][b] * bvk.MEV
+        k = 2 * np.pi * np.linalg.norm( q ) / ( produce.a * 1e-10 )
+        return rho * ( E / bvk.HBAR / k )**2 / 1e9
+    m = { k : v for k, ( v, _ ) in ledbetter.items() }
+    print( "Elastic constants (GPa), c11 c12 c44 c': Ledbetter and Reed"
+           f' {m["c11"]} {m["c12"]} {m["c44"]}'
+           f' {( m["c11"] - m["c12"] ) / 2:g}' )
+    for key in ( 'minkiewicz', 'abouhelal', produce.key_maug ):
+        sh = produce.shells( key )
+        c11, c44 = c( sh, ( 0, 0, 1 ), 2 ), c( sh, ( 0, 0, 1 ), 0 )
+        cp = c( sh, ( 1, 1, 0 ), 0 )
+        print( f'  {key}: {c11:.1f} {c11 - 2 * cp:.1f} {c44:.1f} {cp:.1f}' )
 
 # Phonon spectra of 57Fe of Mauger et al. 2014 (Fig. 1, digitised): the
 # resolution (2.3 meV FWHM, p. 2, taken as Gaussian) is not removed, and
@@ -552,8 +603,9 @@ def plot_thermo( plt ):
                      if lbl == lbl_old else None )
         tm, sm = mauger_s()
         k = tm <= 300
-        axs[2].plot( tm[k], 100 * compare.softening( E * m57, g, tm[k],
-                                                     sm[k] ), 'D', ms = 3,
+        axs[2].plot( tm[k], 100 * compare.softening( E * m57, g / m57,
+                                                     tm[k], sm[k] ), 'D',
+                     ms = 3,
                      mfc = 'none', color = st['color'], label = 'from Mauger'
                      ' et al. 2014 (57Fe, NRIXS)' if lbl == lbl_old else None )
     axs[0].plot( T, 1e3 * cvm / T**3, 'ko', ms = 3, label = compare.measured(
@@ -921,9 +973,10 @@ title = "below the Bragg cut-off, 100 to 1100 K"
 cfg = ["temp=100K", "temp=300K", "temp=1100K"]
 comment = "Palevsky and Hughes 1953 measured iron below the Bragg cut-off at \
 100, 300 and 1100 K. They agree with the curves within 1.4% at 100 and 300 \
-K. At 1100 K, over the Curie point (1042 K), they are 19% higher: the \
-paramagnetic scattering, and the scattering by spin waves at lower \
-temperatures, are not modelled."
+K. At 1100 K, over the Curie point (1042 K), they are 19% higher, largely \
+from the paramagnetic scattering, which is not modelled (nor the scattering \
+by spin waves at lower temperatures): the softening of the phonons measured \
+by Mauger et al. 2014 at that temperature would raise the curve by 3 to 5%."
 
 [[plot.data]]
 exfor = "11714004"
@@ -976,23 +1029,25 @@ cfg = [""]
 comment = "Recommended heat capacities of Desai 1986 (an evaluation of \
 calorimetry, 1 to 298 K, uncertainty 3% below 10 K and 1.5% above) and of \
 NIST-JANAF (from 100 K, on request), less the electronic part (gamma = \
-4.942(110) mJ/(K^2 mol), Desai 1986). The spin-wave heat capacity of iron \
-is not separated in these values (below 5 K Desai gives gamma T + beta T^3) \
-and is left in. Fe_sg229_Iron-alpha.ncmat is 14 to 18% above Cp - gamma T at \
-40 to 60 K, 5% at 80 K and 2.6% at 100 K, far beyond the uncertainty (1.7%). \
-A harmonic Cv can not exceed Cp, so the curve has too many phonons below \
-about 20 meV. Its Debye temperature at 0 K is 458 K, against 465(3) K of \
-Desai 1986. Below 15 K the uncertainty of gamma is too large to judge the \
-lattice part. At 298 K the curve is 4.2% below Cp - gamma T, where Cp - Cv \
-(1.7%, from the thermal expansion and bulk modulus) and the magnetic part \
-add to Cp. The spectra of the force constants fitted to the phonons \
-measured at room temperature by Minkiewicz et al. 1967 and by Abou-Helal \
-1967 (on request) give the same excess at 40 to 60 K, within 0.6 and 0.9%. \
-Force constants that Mauger et al. 2014 fitted to phonon spectra measured \
-at 30 to 130 K give 2 to 10% at 40 to 60 K, those at 298 to 300 K 9 to 17%: \
-the phonons of iron are stiffer at low temperatures, which explains part of \
-the excess only. The spectrum of the fit at 30 K (on request) is 2 to 6% \
-above at 40 to 60 K, but 10 to 13% below at 15 to 30 K."
+4.942(110) mJ/(K^2 mol), Desai 1986). The spin-wave heat capacity of iron is \
+not separated in these values (below 5 K Desai gives gamma T + beta T^3) and \
+is left in. Fe_sg229_Iron-alpha.ncmat is 14 to 18% above Cp - gamma T at 40 to \
+60 K, 5% at 80 K and 2.6% at 100 K, beyond the uncertainty of this single \
+evaluation (1.7%), which lists measurements deviating from it by up to 26% \
+below 140 K. A harmonic Cv can not exceed Cp, so if the evaluation holds, the \
+curve has too many phonons below about 20 meV. Its Debye temperature at 0 K is \
+458 K, against 465(3) K of Desai 1986. Below 15 K the uncertainty of gamma is \
+too large to judge the lattice part. At 298 K the curve is 4.2% below Cp - \
+gamma T, where Cp - Cv (1.7%, from the thermal expansion and bulk modulus) and \
+the magnetic part add to Cp. The spectra of the force constants fitted to the \
+phonons measured at room temperature by Minkiewicz et al. 1967 and by \
+Abou-Helal 1967 (on request) give the same excess at 40 to 60 K, within 0.6 \
+and 0.9%. Force constants that Mauger et al. 2014 fitted to phonon spectra \
+measured at 30 to 130 K give 2 to 10% at 40 to 60 K (-0.4 to +4.7% for their \
+fit with four neighbour shells at 30 K), those at 298 to 300 K 9 to 17%: the \
+phonons of iron are stiffer at low temperatures, which explains part of the \
+excess only. The spectrum of the fit at 30 K (on request) is 2 to 6% above at \
+40 to 60 K, but 10 to 13% below at 15 to 30 K."
 xmin = 1
 xmax = 300
 
@@ -1020,9 +1075,9 @@ K (uncertainty about 2%). The entropies of Desai 1986 imply phonon energies \
 K, those of NIST-JANAF 2.4% at 100 K, 1.4% at 200 K and equal at 298 K (the \
 magnetic part of the entropy is not separated). The phonon spectra of 57Fe \
 measured by Mauger et al. 2014 (not shown, another isotope) give entropies \
-6% (50 K) and 2% (130 K) lower than the curve with the mass of 57Fe, and \
-within 1.2% at 298 to 300 K. Their spectra from 510 to 1180 K imply phonon \
-energies 3 to 21% below those of the curve, which is harmonic."
+7% (50 K) and 3% (130 K) lower than the curve with the mass of 57Fe, and \
+within 0.5% at 298 to 300 K. Their spectra from 510 to 1180 K imply phonon \
+energies 2 to 19% below those of the curve, which is harmonic."
 xmin = 2
 xmax = 300
 
@@ -1325,6 +1380,8 @@ def main():
     plot_dispersion( plt )
     plot_nrixs( plt )
     mauger_numbers()
+    softening_below_cutoff()
+    elastic_constants()
     nrixs_numbers()
     exfor_ratios()
     summary()

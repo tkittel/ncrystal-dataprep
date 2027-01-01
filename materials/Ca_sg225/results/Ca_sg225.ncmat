@@ -31,11 +31,12 @@ NCMAT v8
 # The curve of the file starts at 7.3meV, below which NCrystal extends it as
 # E^2. The curve of that paper starts at 0, and its force constants give
 # fewer low energy modes than E^2 below 4meV, and a mean squared
-# displacement at 293K 6% smaller (0.0239 against 0.0254Aa^2). Up to 500K
-# the measured entropies [1] imply phonon energies within 4% of those of
-# the curve. At 716K they are about 8% lower (anharmonicity and thermal
-# expansion), and the mean squared displacement about 17% larger than from
-# this curve.
+# displacement at 293K 6% smaller (0.0240 against 0.0254Aa^2). From 20
+# to 500K the measured entropies [1] imply phonon energies within 5.5% of
+# those of the curve. At 716K they are about 8% lower (anharmonicity
+# and thermal expansion), and the mean squared displacement about 18%
+# larger than from the curve. Below 50K the heat capacity is too high
+# (16% at 20K).
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #

@@ -59,8 +59,8 @@ buyers_shift = [ -0.16, -0.19, -0.20, -0.23, -0.26, -0.26, -0.23, -0.24,
                  -0.20, -0.17, -0.27, -0.21, -0.19, -0.09, -0.01, -0.19,
                  -0.19, -0.18, -0.05, -0.06, -0.17 ]
 
-# Energy scale of the proposed curve: the mean of shift/nu above (-12.4%),
-# rounded.
+# Energy scale of the candidate curve: the unweighted mean of shift/nu above
+# (-12.4%, standard error 0.9%), rounded.
 scale = 0.88
 
 # R. A. Cowley, A. D. B. Woods and G. Dolling, Phys. Rev. 150 (1966) 487:
@@ -234,12 +234,15 @@ It agrees with the force constant model fitted to the phonons measured at
 at low temperatures. At room temperature the phonons are softer
 (anharmonicity and thermal expansion): their energies are about 10%
 lower by the entropies of [1], and 12% lower on average when measured at
-299K [3]. The Debye-Waller factor measured at 293K, B=13.2(3)Aa^2 [4],
-gives a mean squared displacement of 0.167(4)Aa^2, this curve 0.130Aa^2
-(22% less). With its energies scaled by 0.88, the curve would fit the
-entropy at 298K and give 0.168Aa^2, with Bragg cross sections 26% lower
-at 293K (1 and 2Aa wavelength), but would be too soft below 200K (Bragg
-cross sections 23% lower at 77K and 1Aa).
+299K [3]. The Debye-Waller factor measured at 293K [4] gives a mean squared
+displacement of 0.167(4)Aa^2 from the harmonic term of the fit
+(B=13.2(3)Aa^2), 0.177 and 0.189Aa^2 for the two crystals with the
+quartic term of the model judged best. This curve gives 0.130Aa^2 (22 to
+31% less). With its energies scaled by 0.88, the curve would give an
+entropy within 0.8% of [1] at 298K (phonon energies 2% too low) and
+0.168Aa^2, with Bragg cross sections 26% lower at 293K (1 and 2Aa
+wavelength), but would be too soft below 200K (Bragg cross sections 23%
+lower at 77K and 1Aa, heat capacity 29% too high at 10K).
 """
 
 vdos_new = """
@@ -252,12 +255,17 @@ The VDOS curve is that of:
 
 (which agrees with the force constant model fitted to the phonons
 measured at 9K by R. A. Cowley, A. D. B. Woods and G. Dolling, Phys. Rev.
-150 (1966) 487), with its energies scaled by {scale}, the mean ratio of the
-phonon energies measured at 299K and 9K [3]. The entropies of [1] imply
-phonon energies 2% higher than this curve at 298K and up to 12% higher at
-10 to 100K, where it is too soft. Its mean squared displacement at 293K,
-0.168Aa^2, agrees with the Debye-Waller factor measured at 293K,
-B=13.2(3)Aa^2 [4] (0.167(4)Aa^2).
+150 (1966) 487), with its energies scaled by {scale}, the unweighted mean
+ratio of the energies of 29 phonons measured at 299K and 9K [3] (their
+shifts range from 2 to 24%). The entropies of [1] imply phonon energies
+2% higher than this curve at 298K and 11 to 12% higher at 10 to 100K,
+where it is too soft: its heat capacity is about 30% too high below 20K
+(29% at 10K), and by the entropy its Bragg cross sections are 12 to 19%
+too low at 20 to 80K. Its mean squared displacement at 293K, 0.168Aa^2,
+agrees with the harmonic term of the Debye-Waller factor measured at
+293K, B=13.2(3)Aa^2 [4] (0.167(4)Aa^2), but is 5 and 11% below the 0.177
+and 0.189Aa^2 of the two crystals with the quartic term of the model
+judged best there.
 """
 
 vdos_cowley = """

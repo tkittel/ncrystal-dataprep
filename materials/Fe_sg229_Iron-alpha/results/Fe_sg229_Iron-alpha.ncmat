@@ -8,7 +8,9 @@ NCMAT v8
 # neutrons the magnetic Bragg scattering adds about 8% to the dominant (110)
 # peak [8], and the scattering by spin waves and, over the Curie point,
 # the paramagnetic scattering are missing: at 1100K the measured cross section
-# below the Bragg cut-off exceeds the calculated one by 19% [2].
+# below the Bragg cut-off exceeds the calculated one by 19% [2], largely for
+# this reason (the softening of the phonons measured at high temperatures,
+# see below, accounts for 3 to 5%).
 #
 # Can be used to model low-carbon steel, where it is the primary phase.
 #
@@ -54,25 +56,27 @@ NCMAT v8
 # The mean squared displacement of the curve at 293K, 0.00431Aa^2 (B=0.340Aa^2),
 # is 2.8% below the measured B=0.35(1)Aa^2 [3]. Its harmonic heat capacity is 14
 # to 18% above the recommended Cp [4] less the electronic part
-# (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, 5% at 80K and 2.6% at 100K, far
-# beyond the uncertainty of 1.5% of Cp stated there (1.6 to 1.7% for its lattice
-# part, with that of gamma): the curve has too many phonons below about 20meV
-# for low temperatures. The spectra of the force constants fitted to the phonons
-# measured at room temperature by Minkiewicz et al. (as quoted in [6]) and by
-# Abou-Helal [7] give the same excess, within 0.6% and 0.9% at 40 to 60K, so it
-# does not come from the digitisation. The force constants fitted to the phonon
-# spectra measured by nuclear resonant scattering at 30 to 130K [9] give an
-# excess of 2 to 10% at 40 to 60K, those at 298 to 300K of 9 to 17%: the phonons
-# are stiffer at low temperatures, which explains part of the excess only. Its
-# Debye temperature at 0K is 458K (465(3)K [4], and 467K from the force
-# constants of Minkiewicz et al.). The entropy [4] less the electronic part
-# implies phonon energies 3.8% higher than those of the curve at 100K, 2.4% at
-# 200K and 1.0% at 298K.
+# (gamma=4.942mJ/(K^2 mol) [4]) at 40 to 60K, 5% at 80K and 2.6% at 100K, beyond
+# the uncertainty of 1.5% of Cp stated there (1.6 to 1.7% for its lattice part,
+# with that of gamma). This rests on a single evaluation, which lists
+# measurements deviating from it by up to 26% below 140K, but if it holds, the
+# curve has too many phonons below about 20meV for low temperatures. The spectra
+# of the force constants fitted to the phonons measured at room temperature by
+# Minkiewicz et al. (as quoted in [6]) and by Abou-Helal [7] give the same
+# excess, within 0.6% and 0.9% at 40 to 60K, so it does not come from the
+# digitisation. The force constants fitted to the phonon spectra measured by
+# nuclear resonant scattering at 30 to 130K [9] give an excess of 2 to 10% with
+# first and second neighbours (-0.4 to +4.7% with four neighbour shells at 30K)
+# at 40 to 60K, those at 298 to 300K of 9 to 17%: the phonons are stiffer at low
+# temperatures, which explains part of the excess only. Its Debye temperature at
+# 0K is 458K (465(3)K [4], and 467K from the force constants of Minkiewicz et
+# al.). The entropy [4] less the electronic part implies phonon energies 3.8%
+# higher than those of the curve at 100K, 2.4% at 200K and 1.0% at 298K.
 #
 # The entropies of the phonon spectra measured from 510 to 1180K [9] imply
-# phonon energies 3 to 21% below those of the curve, which is harmonic: with its
-# energies so scaled, the mean squared displacement is 19% larger at 773K and
-# 34% at 1000K.
+# phonon energies 2 to 19% below those of the curve, which is harmonic: with its
+# energies so scaled, the mean squared displacement is 15% larger at 773K and
+# 28% at 1000K.
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #

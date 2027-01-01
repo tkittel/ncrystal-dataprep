@@ -25,7 +25,7 @@ and Skelton and Katz 1968 (300K) give:
   141% at 4K, Debye temperature at 0K 228K against 325.4(3.5)K, and 307K
   from the elastic constants at 300K), a fault of the E^2 extension below
   5.55 meV, stated in the header.
-  Scaling the curve by 0.978 (to match the entropy of NIST-JANAF at 298K)
+  Scaling the curve by 0.977 (to match the entropy of NIST-JANAF at 298K)
   puts its heat capacity 1 to 5% above the measured one at 30 to 100K and
   its msd rise 4% above the measured one: not proposed (section "Heat
   capacity").
@@ -152,11 +152,11 @@ Merisalo and Larsen 1977 at 295K, by another method (no X-ray form
 factors, corrected for thermal diffuse scattering), confirm the X-ray
 values (files at 295K):
 
-| Merisalo and Larsen | U11 | U33 [Aa^2] | msd | file | scaled x0.978 | own DFPT |
+| Merisalo and Larsen | U11 | U33 [Aa^2] | msd | file | scaled x0.977 | own DFPT |
 | --- | --- | --- | --- | --- | --- | --- |
-| harmonic | 0.0107(3) | 0.0273(5) | 0.01623 | -7.1% (U11 -5%, U33 -9%) | -3.0% (-1%, -5%) | +28.6% (-24%, +70%) |
-| anharmonic 1 | 0.0113(3) | 0.0260(5) | 0.01620 | -7.0% (-10%, -4%) | -2.8% (-6%, 0%) | +28.9% (-28%, +78%) |
-| anharmonic 2 | 0.0114(3) | 0.0257(5) | 0.01617 | -6.8% (-11%, -3%) | -2.6% (-7%, +1%) | +29.2% (-29%, +80%) |
+| harmonic | 0.0107(3) | 0.0273(5) | 0.01623 | -7.1% (U11 -5%, U33 -9%) | -2.8% (0%, -5%) | +28.6% (-24%, +70%) |
+| anharmonic 1 | 0.0113(3) | 0.0260(5) | 0.01620 | -7.0% (-10%, -4%) | -2.6% (-6%, 0%) | +28.9% (-28%, +78%) |
+| anharmonic 2 | 0.0114(3) | 0.0257(5) | 0.01617 | -6.8% (-11%, -3%) | -2.4% (-7%, +1%) | +29.2% (-29%, +80%) |
 
 The mean msd is the same in the three models (0.0162 Aa^2, within
 0.0005 Aa^2 of the X-ray values at 300K: 0.0161 of Skelton and Katz,
@@ -177,14 +177,14 @@ https://doi.org/10.1063/1.1731674, give gamma 1.56e-4 cal/(K^2 mol), 0.653
 mJ/(K^2 mol)).
 
 The file could be made to match the msd at 293K better by scaling its
-energies by about 0.978 (as the entropy of NIST-JANAF without its
+energies by about 0.977 (as the entropy of NIST-JANAF without its
 electronic part suggests, giving msd 0.0157 Aa^2 at 293K). The heat
 capacity and the rise of the measured msd speak against it (section
 "Heat capacity").
 
 The measured msd rises from 100 to 300K by 4.91e-5 Aa^2/K (Nuss et al.,
 first series, linear fit), the file by 4.86e-5 (ratio 0.99), the curve
-scaled by 0.978 by 5.09e-5 (1.04), own DFPT by 6.83e-5 (1.39). The
+scaled by 0.977 by 5.10e-5 (1.04), own DFPT by 6.83e-5 (1.39). The
 measured values less those of the file are 0.00101, 0.00082 and 0.00098
 Aa^2 at 100, 200 and 300K (0.0015 at 40K): a nearly constant offset, as
 from static disorder or a systematic error of the refinements, rather than
@@ -200,14 +200,14 @@ alpha_a + alpha_c from cubic fits of the cell of Nuss et al. (40 to 300K)
 and K_T = 60 GPa (Ledbetter 1977), is A Cp^2 T with A = 6.9e-6 mol/J (6.6
 to 7.1e-6 from 100 to 300K), used at all temperatures: 0.2% of Cp at 40K,
 0.6% at 60K, 1.3% at 100K, 3.3% at 200K and 5.3% at 300K. Above about
-100K it is larger than the differences between the curves (1.0% between
+100K it is larger than the differences between the curves (1.1% between
 the file and the scaled curve at 100K, 0.2% at 300K) and uncertain by
 about 12% of itself, so the heat capacity tests the curves only below.
 
 | T [K] | 1 to 4 | 6 to 10 | 15 to 25 | 30 to 60 | 70 to 140 | 160 to 300 |
 | --- | --- | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 (Landolt-Boernstein) | +83 to +132% | +32 to +136% | +8 to +23% | -1.5 to +0.7% | +0.1 to +1.6% | +0.4 to +0.8% |
-| scaled by 0.978 | +96 to +148% | +43 to +153% | +13 to +32% | +1.0 to +5.0% | +1.3 to +2.8% | +0.8 to +1.0% |
+| scaled by 0.977 | +97 to +149% | +44 to +154% | +13 to +32% | +1.1 to +5.2% | +1.3 to +2.8% | +0.8 to +1.1% |
 | own DFPT (unstable) | +719 to +926% | +143 to +670% | +7 to +44% | -1.0 to +0.2% | +0.8 to +2.1% | +0.6 to +0.9% |
 
 Against Cetas et al. 1969, less a1 T (643.3 microJ/(K^2 mol)), smallest
@@ -218,7 +218,7 @@ there):
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | measured | 325.4(3.5)K | | | | | | | |
 | NCrystal 4.4.6 | 228K | +160 to +186% | +120 to +160% | +61 to +120% | +30 to +61% | +18 to +30% | +11 to +18% | +6 to +11% |
-| scaled by 0.978 | 223K | +178 to +206% | +136 to +178% | +74 to +136% | +40 to +74% | +27 to +40% | +17 to +27% | +12 to +17% |
+| scaled by 0.977 | 223K | +179 to +207% | +136 to +179% | +75 to +136% | +41 to +75% | +27 to +41% | +18 to +27% | +12 to +18% |
 | own DFPT (unstable) | 139K | +1047 to +1180% | +712 to +1047% | +296 to +712% | +89 to +296% | +33 to +89% | +14 to +33% | +6 to +14% |
 
 Debye temperatures from Cv (K) at 1, 4, 10, 15, 20 and 25K: Cetas et al.
@@ -231,16 +231,16 @@ measurements, two figures up to 6K) differ from Cetas et al. by up to
 extension to be larger than NBS Monograph 21 gave: Cv 141% too high at
 4K (not 83 to 132% from 1 to 4K) and still 6 to 11% at 20 to 25K.
 
-Without Cp - Cv, the file is -1.9 to +0.4% from 30 to 100K and the
-scaled curve +0.4 to +2.8%. NIST-JANAF (from 100K) has a Cp 1.5% above NBS
+Without Cp - Cv, the file is -1.9 to +0.6% from 30 to 100K and the
+scaled curve +0.5 to +5.1%. NIST-JANAF (from 100K) has a Cp 1.5% above NBS
 Monograph 21 at 100K, 0.2% below at 200K. Against it, less gamma T and Cp
 - Cv, the file is 0.0% at 100K and the scaled curve +1.1%.
 
-| | NCrystal 4.4.6 | scaled by 0.978 | own DFPT | measured |
+| | NCrystal 4.4.6 | scaled by 0.977 | own DFPT | measured |
 | --- | --- | --- | --- | --- |
 | Debye temperature at 0K | 228K | 223K | 139K | 325.4(3.5)K (Cetas et al. 1969), 300K (NBS Monograph 21), 328K (elastic, Ledbetter 1977) |
-| phonon energies from S at 100, 200, 298K (NBS Monograph 21) | +1.1, 0.0, -1.4% | +3.4, +2.2, +0.8% | +2.5, +1.3, -0.1% | |
-| same (NIST-JANAF) | +0.7, -0.8, -2.3% | +2.9, +1.4, -0.1% | +2.1, +0.5, -1.0% | |
+| phonon energies from S at 100, 200, 298K (NBS Monograph 21) | +1.1, 0.0, -1.4% | +3.5, +2.3, +0.9% | +2.5, +1.3, -0.1% | |
+| same (NIST-JANAF) | +0.7, -0.8, -2.3% | +3.0, +1.5, 0.0% | +2.1, +0.5, -1.0% | |
 | msd rise 100 to 300K / measured | 0.99 | 1.04 | 1.39 | Nuss et al. 2010 |
 
 (Phonon energies from the entropy: the relative change of all phonon
@@ -252,7 +252,7 @@ The curve of the file fits the heat capacity from 30 to 140K and the
 entropy at 100 and 200K within about 1%. At room temperature the entropy
 implies phonons 1.4% (NBS Monograph 21) to 2.3% (NIST-JANAF) softer than
 the file: the two entropies differ by 0.5% at 298K (0.2 J/(K mol)), and
-their Cp by 1.5% at 100K. The curve scaled by 0.978 matches the entropy of
+their Cp by 1.5% at 100K. The curve scaled by 0.977 matches the entropy of
 NIST-JANAF at 298K only. Its heat capacity is 1 to 5% above the measured
 one at 30 to 100K (against NBS Monograph 21, 1.1% at 100K against
 NIST-JANAF), which a harmonic Cv can not be, and its msd rises 4% faster
@@ -405,7 +405,7 @@ rerunning DFPT.
 
 - The decision on the VDOS (question in `open.json`): keep the curve of
   NCrystal 4.4.6 (with the measured uij shape, unparked), or scale it.
-  The heat capacity and the msd rise speak against scaling by 0.978.
+  The heat capacity and the msd rise speak against scaling by 0.977.
 - The E^2 extension below 5.55 meV is too soft (heat capacity 6 to 186%
   above Cetas et al. 1969 at 1 to 25K). Stated in the header. A better low energy part
   needs measured dispersion or a stable calculation.

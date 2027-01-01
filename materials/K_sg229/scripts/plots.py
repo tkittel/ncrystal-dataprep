@@ -111,7 +111,8 @@ bulk_anderson = 2.963e9
 # N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
 # (1988) 396, Table 1: recommended B of K at 293K and its uncertainty
 # (Aa^2), the mean of Krishna Kumar and Viswamitra 1971 and Bednarz and
-# Field 1982 (the former spoilt by extinction by the latter, p. 9).
+# Field 1982 (by the latter, p. 9, the high alpha of the former probably
+# reflects inadequate extinction estimates).
 butt = ( 12, 2 )
 
 def bednarz():
@@ -317,7 +318,7 @@ def plot_msd( plt, cs ):
     ax.errorbar( [ 296 ], [ butt[0] / b ], [ butt[1] / b ], fmt = 'o',
                  ms = 4, mfc = 'none', color = 'grey', capsize = 3,
                  label = f'B={butt[0]:g}({butt[1]:g})Aa^2, Butt et al. 1988'
-                 ' (mean with an extinction-spoilt value)' )
+                 ' (mean with a value probably affected by extinction)' )
     print( f'Sears and Shelley: msd at 293K {sears_msd( 293 ):.4f}, Bednarz '
            f'and Field {bb[0] / b:.4f}({bb[1] / b:.4f}), Butt et al. '
            f'{butt[0] / b:.4f}({butt[1] / b:.4f}) Aa^2' )
@@ -544,6 +545,110 @@ def tradeoff():
                                            ref, strict = True ) )
                    for k in ( 'file', 'x0.88' ) ) )
 
+def bednarz_models():
+    # Printed: msd at 293K (u_rms^2/3, Aa^2) of the four models of Tables 2
+    # and 3 of Bednarz and Field (input/), crystals 1 and 2. Returns the
+    # msd of model 2 (judged best, with the quartic term gamma).
+    out = []
+    for t in ( 'table2', 'table3' ):
+        f = matutils.subdir( 'input' ) / f'bednarz1982_{t}.csv'
+        with f.open() as fh:
+            r = { x['quantity'] : x for x in csv.DictReader(
+                ln for ln in fh if not ln.startswith( '#' ) ) }
+        u = r['u_rms at 293 K (nm)']
+        m = [ 100 * float( u[f'model{i}'] )**2 / 3 for i in range( 1, 5 ) ]
+        # Model 2: kT/alpha_293 and the term in gamma of eq. 2,
+        # -20 (kT)^2 gamma / alpha^3 (Aa^2).
+        kt = compare.KB * 293
+        al, ga = ( float( r[k]['model2'] ) for k in (
+            'alpha_293 (eV nm^-2)', 'gamma (eV nm^-4)' ) )
+        print( f'Bednarz and Field, {t}: msd at 293K of models 1 to 4',
+               ' '.join( f'{v:.4f}' for v in m ), 'Aa^2; model 2: kT/alpha'
+               f' {100 * kt / al:.4f}, term in gamma'
+               f' {-2000 * kt**2 * ga / al**3:+.4f} Aa^2' )
+        out.append( m[1] )
+    return out
+
+def room_temperature_variants( m2 ):
+    # Printed: msd at 293.15K of the three curves from phonons at 9K with
+    # their energies scaled by 1, 0.898 and 0.88. For model A scaled by 0.88
+    # its Cv against the measured one at 10, 30 and 50K and the energies
+    # from the entropy at 298.15K. Bragg cross sections at 1 and 2Aa of the
+    # file and of x0.88 at 293.15K against the kept curve scaled to the msd
+    # of the harmonic B of Bednarz and Field and of their model 2 (m2).
+    out = matutils.subdir( 'output' )
+    for lbl, f in ( ( 'file', matutils.subdir( 'input' ) / fn ),
+                    ( 'model A', out / produce.fn_cowley ),
+                    ( 'Dolling and Meyer', out / produce.fn_dolling ) ):
+        print( f'{lbl}: msd at 293.15K with energies x1, x0.898, x0.88:',
+               ' '.join( f'{v:.4f}' for v in compare.scaled_msd(
+                   f, [ 293.15 ] * 3, [ 1.0, 0.898, produce.scale ] ) ),
+               'Aa^2' )
+    E, g = compare.full_vdos( out / produce.fn_cowley )
+    E, g = produce.scale * E, g / produce.scale
+    T = np.array( [ 10.0, 30.0, 50.0 ] )
+    ta = np.asarray( alcock_T, dtype = float )
+    cpl = np.interp( T, ta, np.asarray( alcock_cp ) - alcock['gamma'] * ta
+                     ) - cp_minus_cv( T )
+    d = compare.softening( E, g, [ 298.15 ], [ alcock_S[-1] ],
+                           alcock['gamma'] )[0]
+    print( f'model A x{produce.scale:g}: Cv/(Cp-gamma T-(Cp-Cv))-1 at 10, 30,'
+           ' 50K', ' '.join( f'{100 * ( compare.cv( E, g, t ) / c - 1 ):+.1f}%'
+                             for t, c in zip( T, cpl, strict = True ) ),
+           f'; energies from entropy at 298.15K {100 * d:+.1f}%' )
+    info = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
+    di = info.dyninfos[0]
+    ( e0, e1 ), dens = di.vdosOrigEgrid(), list( di.vdosOrigDensity() )
+    wl = np.array( [ 1.0, 2.0 ] )
+    def load( s ):
+        c = produce.composer( '' )
+        c.set_dyninfo_vdos( el, ( s * e0, s * e1 ), dens )
+        return NC.directMultiCreate( c.create_ncmat(),
+                                     'temp=293.15K;comp=bragg' )
+    def bragg( s ):
+        return load( s ).scatter.xsect( wl = wl )
+    bf, bs = bragg( 1.0 ), bragg( produce.scale )
+    for m in ( bednarz()[0] / ( 8 * np.pi**2 ), *m2 ):
+        lo, hi = 0.7, 1.0
+        for _ in range( 40 ):
+            s = 0.5 * ( lo + hi )
+            if load( s ).info.atominfos[0].msd > m:
+                lo = s
+            else:
+                hi = s
+        b = bragg( s )
+        print( f'  kept curve scaled to msd {m:.4f} Aa^2 (x{s:.4f}): Bragg'
+               ' at 1, 2Aa, file', ' '.join( f'{100 * ( x / y - 1 ):+.1f}%'
+                                        for x, y in zip( bf, b,
+                                                         strict = True ) ),
+               f', x{produce.scale:g}', ' '.join(
+                   f'{100 * ( x / y - 1 ):+.1f}%'
+                   for x, y in zip( bs, b, strict = True ) ) )
+
+def total_xs_change():
+    # Printed: largest change of the total cross section (scattering and
+    # absorption) of a polycrystal from the kept curve to x0.88, at 293.15
+    # and 77K, from 0.5 to 7.5Aa and beyond the last Bragg edge (7.535Aa),
+    # there also of the scattering cross section alone, and of both at 1
+    # and 2Aa.
+    fs = ( matutils.subdir( 'results' ) / fn,
+           matutils.subdir( 'output' ) / produce.fn_scaled )
+    w1, w2 = np.linspace( 0.5, 7.5, 7001 ), np.linspace( 7.6, 12.0, 221 )
+    for t in ( 293.15, 77 ):
+        ms = [ NC.load( f'{f};temp={t}K' ) for f in fs ]
+        def tot( m, w ):
+            return m.scatter.xsect( wl = w ) + m.absorption.xsect( wl = w )
+        d1 = tot( ms[1], w1 ) / tot( ms[0], w1 ) - 1
+        d2 = tot( ms[1], w2 ) / tot( ms[0], w2 ) - 1
+        ds = ms[1].scatter.xsect( wl = w2 ) / ms[0].scatter.xsect( wl = w2 ) - 1
+        i = np.argmax( abs( d1 ) )
+        print( f'T={t:g}K: total cross section, x{produce.scale:g} against the'
+               f' kept curve: largest {100 * d1[i]:+.2f}% at {w1[i]:.2f}Aa'
+               f' (0.5 to 7.5Aa), at 4.34Aa'
+               f' {100 * np.interp( 4.34, w1, d1 ):+.2f}%; from 7.6 to 12Aa'
+               f' {100 * d2.min():+.2f} to {100 * d2.max():+.2f}% (scattering'
+               f' alone {100 * ds.min():+.1f} to {100 * ds.max():+.1f}%)' )
+
 def plot_cv():
     _, dev = compare.plot_cv( ( ( 'file', files()[1][1] ), (
         f'candidate (energies x{produce.scale:g})', matutils.subdir(
@@ -637,8 +742,9 @@ reason = "The phonon spectrum of K_sg229.ncmat with all energies scaled by \
 0.88, the mean ratio of the phonon energies Buyers and Cowley 1969 measured at \
 299 K and 9 K: entropy within 0.8% of the evaluated one at 298 K \
 (K_sg229.ncmat 4.2% below), mean squared displacement at 293 K 0.168 Aa^2 \
-(K_sg229.ncmat 0.130 Aa^2, measured 0.167(4) Aa^2, Bednarz and Field 1982), \
-and Bragg cross sections 26% below those of K_sg229.ncmat at 1 and 2 Aa \
+(K_sg229.ncmat 0.130 Aa^2, measured by Bednarz and Field 1982 0.167(4) Aa^2 \
+from the harmonic term of their fit and 0.177 and 0.189 Aa^2 with its quartic \
+term), and Bragg cross sections 26% below those of K_sg229.ncmat at 1 and 2 Aa \
 wavelength at 293 K (23% and 14% at 77 K). But entropy 12% too high at 50 K \
 and heat capacity 29% too high at 10 K. Scaled to the evaluated entropy at \
 each temperature, the spectrum of K_sg229.ncmat suggests Bragg cross sections \
@@ -721,8 +827,9 @@ K_sg229.ncmat, from phonons measured at 9 K, is within 2.5% of the evaluated \
 entropy from 20 to 100 K, but 2.9% below at 200 K and 4.2% at 298 K: the \
 phonons of potassium soften on heating, by 10% in energy at 298 K by the \
 entropy, by 12% on average in the phonons Buyers and Cowley 1969 measured at \
-299 K. The spectrum scaled by 0.88 fits within 0.8% at 298 K but is too soft \
-below 200 K: 12% above at 50 K. Near 200 K both are 6 to 7% off in phonon \
+299 K. The entropy of the spectrum scaled by 0.88 is 0.8% above at 298 K \
+(phonon energies 2% too low) but 12% above at 50 K (energies 12% too low). \
+Near 200 K both are 6 to 7% off in phonon \
 energy by the entropy, in opposite directions."
 xmin = 5
 xmax = 300
@@ -738,12 +845,15 @@ title = "displacements"
 cfg = [""]
 comment = "Bednarz and Field 1982 measured B = 13.2(3) Aa^2 at 293 K by \
 single crystal X-ray diffraction, a mean squared displacement of 0.167(4) \
-Aa^2 (their anharmonic fits give 6 to 13% more). K_sg229.ncmat, from \
-phonons measured at 9 K, gives 0.130 Aa^2, 22% less, and so Bragg cross \
-sections about 26% too high at 1 and 2 Aa wavelength at 293 K. The spectrum \
-scaled by 0.88 gives 0.168 Aa^2. The value of 12(2) Aa^2 that Butt et al. \
-1988 recommend is a mean with an earlier X-ray study which Bednarz and \
-Field show to be spoilt by extinction. No measured value at lower \
+Aa^2 from the harmonic term of their fit. With the quartic term of the \
+model they judge best, their two crystals give 0.177 and 0.189 Aa^2 (fits \
+without it 0.166 to 0.169 Aa^2). K_sg229.ncmat, from phonons measured at 9 \
+K, gives 0.130 Aa^2, 22 to 31% less, and so Bragg cross sections 34 to 56% \
+too high at 1 and 2 Aa wavelength at 293 K. The spectrum scaled by 0.88 \
+gives 0.168 Aa^2 (Bragg cross sections 0 to 16% too high). The value of \
+12(2) Aa^2 that Butt et al. 1988 recommend is a mean with an earlier X-ray \
+study whose high force constant, by Bednarz and Field, probably reflects \
+inadequate extinction estimates. No measured value at lower \
 temperatures was found: there the entropy favours K_sg229.ncmat (at 80 K \
 its Bragg cross sections are 4% too high by the entropy, those of the \
 scaled spectrum 19% too low)."
@@ -981,6 +1091,8 @@ def main():
     low_temperature( cs )
     cv_ranges( cs )
     tradeoff()
+    room_temperature_variants( bednarz_models() )
+    total_xs_change()
     plot_cv()
     print_cp_minus_cv()
     plot_xs( plt )

@@ -31,15 +31,17 @@
 # of Alcock et al. 1993 (with the phonon energies they imply), msd against
 # Peng et al. 1996 and the model of Sears and Shelley 1991, and total cross
 # sections (old and new file, and against EXFOR). Also the files for
-# ncrystal-datalib: validation plots, the data of Alcock et al. 1993 and
-# NIST-JANAF, and the two candidates from force constants.
+# ncrystal-datalib: validation plots for the proposed output/Ca_sg225.ncmat
+# (VDOS from the force constants of Stassis et al. 1983), the data of
+# Alcock et al. 1993 and NIST-JANAF, and the candidate from the force
+# constants of Heiroth et al. 1986.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 import produce
-from produce import fn_heiroth, fn_stassis
+from produce import fn_heiroth
 
 from ncdataprep import bvk, compare, matutils, plots
 
@@ -53,35 +55,35 @@ exfor_rp = '23531002'
 # C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic properties of
 # the group IIA elements", J. Phys. Chem. Ref. Data 22 (1993) 1, Tables 4-9
 # and 4-10 (adopted Cp and S of alpha-Ca, J/(K mol), to the transition at
-# 716K) and section 4.7 (adopted electronic heat capacity coefficient).
+# 716K, in produce.alcock) and section 4.7 (adopted electronic heat
+# capacity coefficient).
 alcock = { 'doi' : '10.1063/1.555935',
            'url' : 'https://srd.nist.gov/jpcrdreprint/1.555935.pdf',
-           'table' : 'Tables 4-9 and 4-10', 'gamma' : 1.99e-3 }
-alcock_T = [ 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100,
-             120, 140, 160, 180, 200, 220, 240, 260, 280, 298.15, 300, 400,
-             500, 600, 700, 716 ]
-alcock_cp = [ 0.0256, 0.1948, 0.6483, 1.5920, 2.9408, 4.5790, 6.3840,
-              8.2314, 9.946, 11.227, 13.560, 15.982, 18.017, 19.327, 20.319,
-              21.746, 22.730, 23.448, 23.994, 24.420, 24.761, 25.045, 25.291,
-              25.518, 25.719, 25.80, 27.11, 28.73, 30.51, 32.40, 32.71 ]
-alcock_S = [ 0.0151, 0.0989, 0.2467, 0.5515, 1.0451, 1.7226, 2.5627,
-             3.5360, 4.6099, 5.7262, 7.9786, 10.251, 12.527, 14.729, 16.819,
-             20.659, 24.089, 27.174, 29.968, 32.519, 34.863, 37.030, 39.045,
-             40.928, 42.536, 42.70, 50.29, 56.51, 61.90, 66.75, 67.48 ]
+           'table' : 'Tables 4-9 and 4-10', 'gamma' : produce.gamma }
+alcock_T = [ int( t ) if t == int( t ) else float( t )
+             for t in produce.alcock['T_K'] ]
+alcock_cp = produce.alcock['cp_J_per_K_mol']
+alcock_S = produce.alcock['s_J_per_K_mol']
 
-# L.-M. Peng et al., Acta Cryst. A52 (1996) 456, Table 1: Debye-Waller
-# factors B (Aa^2) of fcc Ca, calculated from measured phonons.
-peng_T = [ 85, 90, 110, 120, 130, 140, 160, 170, 180, 190, 210, 220, 230,
-           240, 260, 270, 280 ]
-peng_B = [ 0.5805, 0.6146, 0.7511, 0.8194, 0.8876, 0.9558, 1.0922, 1.1603,
-           1.2285, 1.2966, 1.4328, 1.5008, 1.5688, 1.6368, 1.7728, 1.8407,
-           1.9086 ]
+# L.-M. Peng et al., Acta Cryst. A52 (1996) 456, Table 1
+# (input/peng1996_table1.csv): Debye-Waller factors B (Aa^2) of fcc Ca,
+# calculated from phonon densities of states based on measurements.
+peng = produce.table( 'peng1996_table1.csv' )
+peng_T = [ int( r['T_K'] ) for r in peng ]
+peng_B = [ float( r['B_Aa2'] ) for r in peng ]
 
 # B. T. Bernstein and J. F. Smith, Acta Cryst. 12 (1959) 419, Table 1:
 # linear thermal expansion of fcc Ca, mean of five reflections measured
 # from 26C to 164C (600) and up to 371C (511, 531), 22.3(2)e-6 per C.
 bs_alpha = 22.3e-6
 bs_tmin, bs_tmax = 298.15, 644.15
+
+# M. Heiroth et al., Phys. Rev. B 34 (1986) 6681, Table I, note b: the bulk
+# modulus B0 = 18.3 GPa (their ref. 13), from which they calculate c11.
+# Taken as the isothermal bulk modulus for Cp - Cv. The Born-von Karman fit
+# of Stassis et al. 1983 gives (c11 + 2 c12)/3 = 21.4 GPa, with c12 poorly
+# constrained by the phonons.
+bulk_heiroth = 18.3e9
 
 # Ranges (K) of the tables of Cv against Cp.
 ranges = ( ( 5, 20 ), ( 20, 50 ), ( 50, 100 ), ( 100, 200 ), ( 200, 298.15 ),
@@ -126,7 +128,7 @@ def vdos_curves():
     return ( ( compare.old( 'Stassis et al. 1983, from 7.3meV' ),
                compare.full_vdos( matutils.subdir( 'input' ) / fn ) ),
              ( lbl_stassis,
-               compare.full_vdos( matutils.subdir( 'output' ) / fn_stassis ) ),
+               compare.full_vdos( matutils.subdir( 'output' ) / fn ) ),
              ( lbl_heiroth, heiroth( 293 ) ),
              ( compare.candidate( 'force constants of Heiroth et al. 1986 '
                                   '(705K)' ), heiroth( 705 ) ),
@@ -150,16 +152,14 @@ def sears_msd( T ):
     J = 2 * 3.568 * y + 1 / ( 6 * y ) - 0.539 / ( 360 * y**3 )
     return 39.904 * J / ( produce.mass * 4.71 ) / ( 8 * np.pi**2 )
 
-def cp_minus_cv( T ):
+def cp_minus_cv( T, bulk = bulk_heiroth ):
     # Cp - Cv = T V beta^2 K (J/(K mol)) with the expansion of Bernstein and
-    # Smith 1959 (beta = 3 alpha) and the bulk modulus (c11 + 2 c12)/3 of
-    # the elastic constants of Stassis et al. 1983, from 298.15K (the
-    # expansion was measured from 299K). 0 below, where the expansion is
-    # smaller.
-    c11, c12, _ = produce.stassis_elastic()
+    # Smith 1959 (beta = 3 alpha) and the bulk modulus B0 quoted by Heiroth
+    # et al. 1986, from 298.15K (the expansion was measured from 299K). 0
+    # below, where the expansion is smaller.
     T = np.asarray( T, dtype = float )
     d = compare.cp_minus_cv( matutils.subdir( 'results' ) / fn, T,
-                             3 * bs_alpha, ( c11 + 2 * c12 ) / 3 )
+                             3 * bs_alpha, bulk )
     return np.where( bs_tmin <= T, d, 0.0 )
 
 def cv_ranges( cs ):
@@ -168,9 +168,17 @@ def cv_ranges( cs ):
     T = np.asarray( alcock_T, dtype = float )
     cpl = np.asarray( alcock_cp ) - alcock['gamma'] * T - cp_minus_cv( T )
     masks = compare.in_ranges( T, ranges )
-    print( 'Cp - Cv at 298.15, 500, 644.15 and 716K:', ' '.join(
-        f'{v:.3f}' for v in cp_minus_cv( [ 298.15, 500, bs_tmax, 716 ] ) ),
-        'J/(K mol) (from 298.15K, extrapolated above 644K)' )
+    c11, c12, _ = produce.stassis_elastic()
+    cpg = np.asarray( alcock_cp ) - alcock['gamma'] * T
+    for k, b in ( ( 'B0 of Heiroth et al.', bulk_heiroth ),
+                  ( '(c11 + 2 c12)/3 of Stassis et al.',
+                    ( c11 + 2 * c12 ) / 3 ) ):
+        d = cp_minus_cv( [ 298.15, 500, bs_tmax, 716 ], b )
+        print( f'Cp - Cv with K = {b / 1e9:.1f} GPa ({k}) at 298.15, 500,'
+               ' 644.15 and 716K:', ' '.join( f'{v:.3f}' for v in d ),
+               'J/(K mol) (extrapolated above 644K),'
+               f' {100 * d[0] / cpg[T == 298.15][0]:.1f}% of Cp - gamma T'
+               ' at 298.15K' )
     for lbl, ( E, g ) in cs:
         r = np.array( [ compare.cv( E, g, t ) for t in T ] ) / cpl - 1
         print( f'{lbl}: mean Cv/(Cp - gamma T - (Cp - Cv)) - 1:', ' '.join(
@@ -217,9 +225,9 @@ def elastic_numbers():
             print( '  ratio to Table II ' + ' '.join(
                 f'{x / y:.4f}' for x, y in zip( c, cp, strict = True ) ) )
     out = matutils.subdir( 'output' )
-    for lbl, f in ( ( fn, matutils.subdir( 'input' ) / fn ),
-                    ( fn_stassis, out / fn_stassis ),
-                    ( fn_heiroth, out / fn_heiroth ) ):
+    for lbl, f in ( ( f'input/{fn}', matutils.subdir( 'input' ) / fn ),
+                    ( f'output/{fn}', out / fn ),
+                    ( f'output/{fn_heiroth}', out / fn_heiroth ) ):
         info = NC.createInfo( str( f ) )
         e0 = info.dyninfos[0].vdosOrigEgrid()[0]
         print( f'{lbl}: curve from {1e3 * e0:.3f} meV, theta0 from the E^2'
@@ -360,8 +368,8 @@ def plot_msd( plt, cs, Ts, d ):
         print( f'{lbl}: msd at 85, 280, 293.15, 500, 705K', ' '.join(
             f'{msd_of( c, t ):.5f}' for t in ( 85, 280, 293.15, 500, 705 ) ),
             'Aa^2' )
-    est = compare.scaled_msd( matutils.subdir( 'output' ) / fn_stassis, Ts,
-                              np.exp( d ) )
+    est = compare.scaled_msd( matutils.subdir( 'output' ) / fn, Ts,
+                              1 + d )
     ax.plot( Ts, est, ':', color = 'C3', lw = 1, label = 'PROPOSED, scaled '
              'to the measured entropy at each temperature' )
     ts = np.array( [ 50, 100, 200, 300, 400, 500, 600, 700 ] )
@@ -391,7 +399,7 @@ def plot_cv():
     # JANAF up to the transition (the table goes on with the metastable
     # alpha phase).
     Tj, dev = compare.plot_cv( ( files()[1], ( 'proposed', matutils.subdir(
-        'output' ) / fn_stassis ) ), janaf_table, ttrans,
+        'output' ) / fn ) ), janaf_table, ttrans,
                                tmax = ttrans )
     for lbl, x in dev.items():
         print( f'{lbl}: Cv/Cp(JANAF)-1:', ' '.join(
@@ -480,24 +488,25 @@ def q( text ):
     return json.dumps( text, ensure_ascii = False )
 
 def candidates():
-    # (label, file) of the data file and of the two candidates in output/.
+    # (label, file) of the proposed data file (output/Ca_sg225.ncmat, the
+    # data file of the validation page) and of the other candidate in
+    # output/.
     out = matutils.subdir( 'output' )
-    return ( ( fn, matutils.subdir( 'results' ) / fn ),
-             ( 'force constants of Stassis et al. 1983', out / fn_stassis ),
+    return ( ( fn, out / fn ),
              ( 'force constants of Heiroth et al. 1986 (293 K)',
                out / fn_heiroth ) )
 
 def thermo_numbers():
-    # Per data file (as candidates): Cv/(Cp - gamma T) - 1 and the change of
-    # the phonon energies implied by the entropy (dlnE, positive where the
-    # measured entropy, less the electronic part, is lower), at the
-    # temperatures of Alcock et al. 1993.
+    # Per data file (as candidates): Cv/(Cp - gamma T) - 1 and the relative
+    # change of the phonon energies implied by the entropy less the
+    # electronic part (compare.softening_file: positive where the measured
+    # entropy is lower), at the temperatures of Alcock et al. 1993.
     T = np.asarray( alcock_T, dtype = float )
     cpl = np.asarray( alcock_cp ) - alcock['gamma'] * T
     sl = np.asarray( alcock_S ) - alcock['gamma'] * T
     return list( alcock_T ), [
         ( compare.cv_file( f, T ) / cpl - 1,
-          ( compare.entropy_file( f, T ) - sl ) / ( 3 * compare.R ) )
+          compare.softening_file( f, T, sl ) )
         for _, f in candidates() ]
 
 def chi2( src ):
@@ -510,9 +519,19 @@ def chi2( src ):
 def msd_at( f, t = 293.0 ):
     return NC.createInfo( f'{f};temp={t}K' ).atominfos[0].msd
 
+def lambda_w( src ):
+    # Frequency (THz) of the branch Lambda at W ([0,0.5,1]) of a model.
+    return float( produce.branches( src, '[0xi1]', [ 0.5 ] )['Lambda'][0] )
+
+def measured_at( direction, branch, xi ):
+    # (frequency, error) in THz of Table I of Stassis et al. 1983.
+    x, y, dy = produce.measured()[ ( direction, branch ) ]
+    k = int( np.argmin( abs( x - xi ) ) )
+    return y[k], dy[k]
+
 def validation():
     T, th = thermo_numbers()
-    ( c, s ), ( cs, ss ), ( ch, sh ) = th
+    ( cs, ss ), ( ch, sh ) = th
     dcv = float( cp_minus_cv( 298.15 ) )
     cpl = np.asarray( alcock_cp ) - alcock['gamma'] * np.asarray( T )
     at = { t : T.index( t ) for t in ( 10, 20, 50, 100, 200, 298.15, 400,
@@ -520,76 +539,74 @@ def validation():
     i100 = at[100]
     # The heat capacity plot ends where Cp - gamma T exceeds the harmonic Cv
     # of the data file by more than the data files differ (above 100 K).
-    spread = np.max( [ abs( c - cs ), abs( c - ch ), abs( cs - ch ) ],
-                     axis = 0 )
+    spread = abs( cs - ch )
     smax = max( spread[i100:] )
-    xmax = next( t for t, x in zip( T, c, strict = True )
+    xmax = next( t for t, x in zip( T, cs, strict = True )
                  if t >= 100 and -x > smax )
     m = [ msd_at( f ) for _, f in candidates() ]
     sj = compare.janaf( janaf_table, 298.15, 298.15 )[2][0]
     rel = lambda x, y: f'{100 * ( x / y - 1 ):+.1f}%' # noqa: E731
     lx = { k : produce.zone_boundary( k )[0, 2] for k in ( 'stassis', 293 ) }
-    reason_stassis = (
-        'VDOS calculated from the force constants that Stassis et al. 1983'
-        ' fitted to the phonons they measured at 295 K (reproduced within'
-        f' {produce.rms( "stassis" ):.2f} THz rms), from which the'
-        f' published curve of {fn} was made. It starts at 0, while the curve'
-        f' of {fn} starts at 7.3 meV and is extended below as E^2, with more'
-        f' low energy modes: mean squared displacement at 293 K {m[1]:.4f}'
-        f' Aa^2 ({fn}: {m[0]:.4f} Aa^2, {rel( m[1], m[0] )}). Heat capacity'
-        f' {spct( cs[at[10]] )} from the measured one at 10 K'
-        f' ({fn}: {spct( c[at[10]] )}). The entropy at 298.15 K implies'
-        f' phonon energies {pct( ss[at[298.15]] )} above its own'
-        f' ({fn}: {pct( s[at[298.15]] )}).' )
+    lw = { k : lambda_w( k ) for k in ( 'stassis', 293 ) }
+    lx_m, lx_e = measured_at( '[00xi]', 'L', 1.0 )
+    lw_m, lw_e = measured_at( '[0xi1]', 'Lambda', 0.5 )
+    cprime = { k : ( c[0] - c[1] ) / 2e9 for k, c in (
+        ( 'stassis', produce.stassis_elastic() ), ( 293, elastic( 293 ) ) ) }
     reason_heiroth = (
-        'VDOS calculated from the force constants that Heiroth et al. 1986'
-        ' fitted to the phonons they measured on polycrystalline fcc Ca at'
-        f' 293 K. Mean squared displacement at 293 K {m[2]:.4f} Aa^2'
-        f' ({rel( m[2], m[0] )} from {fn}). The entropy at 298.15 K implies'
-        f' phonon energies {pct( sh[at[298.15]] )}'
-        f' {"below" if sh[at[298.15]] < 0 else "above"} its own'
-        f' ({fn}: {pct( s[at[298.15]] )} above), but its longitudinal phonon'
-        f' at the zone boundary X ({lx[293]:.2f} THz) is above that of the'
-        f' force constants of Stassis et al. 1983 ({lx["stassis"]:.2f} THz),'
-        ' which were fitted to measurements on a single crystal (4.52 THz'
-        ' measured). Against the 66 phonons measured there it gives'
-        f' {produce.rms( 293 ):.2f} THz rms, those force constants'
-        f' {produce.rms( "stassis" ):.2f} THz.' )
+        'VDOS calculated from the three-neighbour force constants that'
+        ' Heiroth et al. 1986 fitted to the phonons they measured on'
+        ' polycrystalline fcc Ca at 293 K. Mean squared displacement at'
+        f' 293 K {m[1]:.4f} Aa^2 ({rel( m[1], m[0] )} from {fn}). It does'
+        ' better than the force constants of Stassis et al. 1983 behind'
+        f' {fn} in the shear constant c\' ({cprime[293]:.1f} GPa, the'
+        ' 3.4(3) GPa Heiroth et al. measured with data down to 0.2 THz,'
+        f' against {cprime["stassis"]:.2f} GPa of the fit of Stassis et'
+        ' al.), in the entropy at 298.15 K (phonon'
+        f' energies {spct( sh[at[298.15]] )} from its own, {fn}'
+        f' {spct( ss[at[298.15]] )}) and in the heat capacity from 20 to'
+        f' 100 K ({spct( ch[at[20]] )} and {spct( ch[at[50]] )} at 20 and'
+        f' 50 K, {fn} {spct( cs[at[20]] )} and {spct( cs[at[50]] )}). It'
+        ' does worse against the 66 phonons measured by Stassis et al. 1983'
+        f' on a single crystal: {produce.rms( 293 ):.2f} THz rms, against'
+        f' {produce.rms( "stassis" ):.2f} THz of the force constants fitted'
+        ' to these data, with the longitudinal phonon at X at'
+        f' {lx[293]:.2f} THz ({lx["stassis"]:.2f} THz, measured'
+        f' {lx_m:.2f}({round( 100 * lx_e )})) and Lambda at W at'
+        f' {lw[293]:.2f} THz ({lw["stassis"]:.2f} THz, measured'
+        f' {lw_m:.2f}({round( 100 * lw_e )})).' )
     cp_comment = (
         'The values adopted by Alcock et al. 1993 from the calorimetry of'
         ' calcium, less the electronic part gamma T (gamma = 1.99 mJ/(K^2'
         f' mol) from the same review). The harmonic Cv of {fn} is'
-        f' {spct( c[at[10]] )}, {spct( c[at[20]] )} and {spct( c[at[50]] )}'
-        ' from it at 10, 20 and 50 K, that of the force constants of'
-        f' Stassis et al. 1983 {spct( cs[at[10]] )}, {spct( cs[at[20]] )}'
-        f' and {spct( cs[at[50]] )}, and of those of Heiroth et al. 1986'
+        f' {spct( cs[at[10]] )}, {spct( cs[at[20]] )} and'
+        f' {spct( cs[at[50]] )} from it at 10, 20 and 50 K, that of the force'
+        ' constants of Heiroth et al. 1986'
         f' {spct( ch[at[10]] )}, {spct( ch[at[20]] )} and'
-        f' {spct( ch[at[50]] )}: all from phonons measured at room'
+        f' {spct( ch[at[50]] )}: both from phonons measured at room'
         ' temperature, they give too much heat capacity at low'
-        ' temperatures. From 100 K the three differ by at most'
-        f' {pct( smax )}, and from {xmax:g} K Cp exceeds the'
-        f' harmonic Cv by more than that ({pct( c[T.index( xmax )] )} at'
-        f' {xmax:g} K, {pct( c[at[298.15]] )} at 298.15 K, by thermal'
+        ' temperatures, where the phonons are stiffer. From 100 K the two'
+        f' differ by at most {pct( smax )}, and from {xmax:g} K Cp exceeds'
+        f' the harmonic Cv by more than that ({pct( cs[T.index( xmax )] )}'
+        f' at {xmax:g} K, {pct( cs[at[298.15]] )} at 298.15 K, by thermal'
         ' expansion and anharmonicity), so the plot ends there. At 298.15 K'
         f' Cp - Cv = T V beta^2 K is {dcv:.2f} J/(K mol) (expansion of'
-        ' Bernstein and Smith 1959, bulk modulus of the elastic constants'
-        f' of Stassis et al. 1983), {pct( dcv / cpl[at[298.15]] )} of Cp -'
-        ' gamma T. NIST-JANAF table Ca-002 is shown on request.' )
+        ' Bernstein and Smith 1959, bulk modulus 18.3 GPa quoted by Heiroth'
+        f' et al. 1986), {pct( dcv / cpl[at[298.15]] )} of Cp - gamma T:'
+        ' most of the difference. NIST-JANAF table Ca-002 is shown on'
+        ' request.' )
     s_comment = (
         'The values adopted by Alcock et al. 1993, less the electronic part.'
         ' The entropy implies phonon energies'
-        f' {spct( s[at[100]] )}, {spct( s[at[298.15]] )},'
-        f' {spct( s[at[500]] )} and {spct( s[at[716]] )} from those of {fn}'
-        ' at 100, 298.15, 500 and 716 K (where alpha-Ca turns into bcc'
-        ' beta-Ca): the phonons soften on heating. The force constants'
-        f' of Stassis et al. 1983 give {spct( ss[at[100]] )},'
-        f' {spct( ss[at[298.15]] )}, {spct( ss[at[500]] )} and'
-        f' {spct( ss[at[716]] )}, those of Heiroth et al. 1986'
-        f' {spct( sh[at[100]] )}, {spct( sh[at[298.15]] )},'
-        f' {spct( sh[at[500]] )} and {spct( sh[at[716]] )}. The uncertainty'
-        ' of the adopted entropy at 298.15 K, 0.3 J/(K mol), is 1.2% in'
-        ' phonon energy. NIST-JANAF table Ca-002, shown on request, has an'
-        f' entropy {pct( sj / alcock_S[at[298.15]] - 1 )} lower at 298.15 K'
+        f' {spct( ss[at[100]] )}, {spct( ss[at[298.15]] )},'
+        f' {spct( ss[at[500]] )} and {spct( ss[at[716]] )} from those of'
+        f' {fn} at 100, 298.15, 500 and 716 K (where alpha-Ca turns into'
+        ' bcc beta-Ca): the phonons soften on heating. The force constants'
+        f' of Heiroth et al. 1986 give {spct( sh[at[100]] )},'
+        f' {spct( sh[at[298.15]] )}, {spct( sh[at[500]] )} and'
+        f' {spct( sh[at[716]] )}. The uncertainty of the adopted entropy at'
+        ' 298.15 K, 0.3 J/(K mol), is 1.2% in phonon energy. NIST-JANAF'
+        ' table Ca-002, shown on request, has an entropy'
+        f' {pct( sj / alcock_S[at[298.15]] - 1 )} lower at 298.15 K'
         f' ({sj:.2f} against {alcock_S[at[298.15]]:.2f} J/(K mol)).' )
     r_ak, r_rp = exfor_ratios( exfor_ak ), exfor_ratios( exfor_rp )
     xs_comment = (
@@ -609,14 +626,17 @@ def validation():
         ' temperature (295 K), triple axis, against the branches of the'
         ' eight-neighbour force constants they fitted to these data'
         f' ({produce.rms( "stassis" ):.2f} THz rms, chi^2 per point'
-        f' {chi2( "stassis" ):.1f} with the printed errors): the source of'
-        f' the curve of {fn} (through a figure of the publication) and of'
-        f' {fn_stassis}. The three-neighbour force'
-        ' constants fitted by Heiroth et al. 1986 to spectra of a'
-        ' polycrystal at 293 K (on request) give'
-        f' {produce.rms( 293 ):.2f} THz rms (chi^2 per point'
-        f' {chi2( 293 ):.1f}), with the longitudinal phonon at X'
-        f' {lx[293]:.2f} THz against 4.52 THz measured.' )
+        f' {chi2( "stassis" ):.1f} with the printed errors), the source of'
+        f' the VDOS of {fn}. The three-neighbour force constants fitted by'
+        ' Heiroth et al. 1986 to spectra of a polycrystal at 293 K (on'
+        f' request) give {produce.rms( 293 ):.2f} THz rms (chi^2 per point'
+        f' {chi2( 293 ):.1f}), with the longitudinal phonon at X at'
+        f' {lx[293]:.2f} THz and Lambda at W at {lw[293]:.2f} THz, against'
+        f' {lx_m:.2f} and {lw_m:.2f} THz measured. They have the shear'
+        f' constant c\' that Heiroth et al. measured with data down to 0.2'
+        f' THz ({cprime[293]:.1f} GPa), which they consider more accurate'
+        f' than that of the fit of Stassis et al. ({cprime["stassis"]:.2f}'
+        ' GPa).' )
     line_reason = ( 'Each branch is computed from the force constants at'
                     ' steps of 0.01 in xi, smooth by construction.' )
     branch_reason = (
@@ -631,15 +651,9 @@ def validation():
     gamma = ( 'gamma = [1.99e-3, 1.99e-3]\n'
               f'gamma_reference = "{alcock["doi"]}"' )
     return f'''\
-# Validation of {fn} against measured total cross sections and the
-# evaluated heat capacities and entropies of Alcock et al. 1993 and
-# NIST-JANAF.
-
-[[datafile]]
-file = "{fn_stassis}"
-label = "force constants of Stassis et al. 1983"
-reason = {q( reason_stassis )}
-extra = true
+# Validation of {fn} against measured total cross sections and phonon
+# dispersion, and the evaluated heat capacities and entropies of Alcock et
+# al. 1993 and NIST-JANAF.
 
 [[datafile]]
 file = "{fn_heiroth}"
@@ -717,7 +731,7 @@ literature = "stassis1983_ca_fc"
 line = true
 line_reason = {q( line_reason )}
 branch_reason = {q( branch_reason )}
-vdos_of_datafile = "{fn_stassis}"
+vdos_of_datafile = "{fn}"
 
 [[plot.data]]
 literature = "heiroth1986_ca_293k"
@@ -736,12 +750,12 @@ def ref( authors, title, publication, year, doi, url = None ):
     return r
 
 def datalib():
-    # Files for ncrystal-datalib: validation plots, the data of Alcock et
-    # al. 1993 and of NIST-JANAF, and the data files of the candidates from
-    # force constants.
+    # Files for ncrystal-datalib: validation plots (for the proposed
+    # output/Ca_sg225.ncmat), the data of Alcock et al. 1993 and of
+    # NIST-JANAF, and the data file of the candidate from the force
+    # constants of Heiroth et al. 1986.
     compare.export_validation( fn, validation() )
-    for f in ( fn_stassis, fn_heiroth ):
-        compare.export_datafile( f )
+    compare.export_datafile( fn_heiroth )
     export_dispersion()
     aref = ref( [ 'C.B.Alcock', 'M.W.Chase', 'V.P.Itkin' ], 'Thermodynamic'
                 ' properties of the group IIA elements', 'Journal of Physical'
@@ -828,6 +842,33 @@ def export_dispersion():
             ' [0,xi,1], at steps of 0.01 in xi.', 'dispersion', series,
             calculated = True )
 
+def proposal_numbers():
+    # The proposed file against the file in results/ (the curve of
+    # NCrystal 4.4.6) and the candidate of Heiroth et al. 1986: msd, Bragg
+    # intensities at d = 1 and 2 Aa (Debye-Waller factor), largest change
+    # of the total cross section from 0.3 to 10 Aa, and the Debye
+    # temperatures from Cv.
+    out = matutils.subdir( 'output' )
+    prop, res = out / fn, matutils.subdir( 'results' ) / fn
+    wl = np.linspace( 0.3, 10.0, 3000 )
+    for t in ( 77, 293.15, 600 ):
+        m0, m1 = msd_at( res, t ), msd_at( prop, t )
+        r = ( compare.total_xs( NC.load( f'{prop};temp={t}K' ), wl )
+              / compare.total_xs( NC.load( f'{res};temp={t}K' ), wl ) - 1 )
+        dw = [ 100 * np.expm1( ( m0 - m1 ) * ( 2 * np.pi / d )**2 )
+               for d in ( 1, 2 ) ]
+        print( f'output/{fn} against results/{fn} at {t}K: msd'
+               f' {100 * ( m1 / m0 - 1 ):+.1f}%, Bragg at d = 1 and 2 Aa'
+               f' {dw[0]:+.1f}% {dw[1]:+.1f}%, total cross section'
+               f' {100 * r.min():+.2f} to {100 * r.max():+.2f}%' )
+    print( f'msd at 293K: output/{fn} {msd_at( prop ):.5f}, output/'
+           f'{fn_heiroth} {msd_at( out / fn_heiroth ):.5f} Aa^2' )
+    T = np.array( [ 10, 20, 25, 40, 100, 300 ] )
+    for lbl, f in ( ( f'results/{fn}', res ), *candidates() ):
+        print( f'{lbl}: Debye temperatures from Cv at', ' '.join(
+            f'{t}K {v:.1f}K' for t, v in zip( T, compare.debye_from_cv(
+                T, compare.cv_file( f, T ) ), strict = True ) ) )
+
 def summary():
     for lbl, f in files():
         for t in ( 293.15, 77 ):
@@ -855,6 +896,7 @@ def main():
     plot_cv()
     plot_xs( plt )
     plot_xs_exfor( plt )
+    proposal_numbers()
     datalib()
     summary()
 

@@ -33,12 +33,17 @@ NCMAT v8
 #
 # (which agrees with the force constant model fitted to the phonons
 # measured at 9K by R. A. Cowley, A. D. B. Woods and G. Dolling, Phys. Rev.
-# 150 (1966) 487), with its energies scaled by 0.88, the mean ratio of the
-# phonon energies measured at 299K and 9K [3]. The entropies of [1] imply
-# phonon energies 2% higher than this curve at 298K and up to 12% higher at
-# 10 to 100K, where it is too soft. Its mean squared displacement at 293K,
-# 0.168Aa^2, agrees with the Debye-Waller factor measured at 293K,
-# B=13.2(3)Aa^2 [4] (0.167(4)Aa^2).
+# 150 (1966) 487), with its energies scaled by 0.88, the unweighted mean
+# ratio of the energies of 29 phonons measured at 299K and 9K [3] (their
+# shifts range from 2 to 24%). The entropies of [1] imply phonon energies
+# 2% higher than this curve at 298K and 11 to 12% higher at 10 to 100K,
+# where it is too soft: its heat capacity is about 30% too high below 20K
+# (29% at 10K), and by the entropy its Bragg cross sections are 12 to 19%
+# too low at 20 to 80K. Its mean squared displacement at 293K, 0.168Aa^2,
+# agrees with the harmonic term of the Debye-Waller factor measured at
+# 293K, B=13.2(3)Aa^2 [4] (0.167(4)Aa^2), but is 5 and 11% below the 0.177
+# and 0.189Aa^2 of the two crystals with the quartic term of the model
+# judged best there.
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #

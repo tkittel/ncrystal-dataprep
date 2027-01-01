@@ -32,14 +32,15 @@
 - Phonon spectra of 57Fe measured by nuclear resonant inelastic X-ray
   scattering from 30 to 1180K (Mauger et al. 2014, entropies and force
   constants tabulated in the Supplemental Material): the force constants
-  fitted at 30 to 130K give 2 to 10% above Desai at 40 to 60K, those at 298
-  to 300K 9 to 17% (the curve 14 to 18%). So the phonons are stiffer at low
+  fitted at 30 to 130K give 2 to 10% above Desai at 40 to 60K with first
+  and second neighbours (Table II, -0.4 to +4.7% with four neighbour shells
+  at 30K, Table III), those at 298 to 300K 9 to 17% (the curve 14 to 18%). So the phonons are stiffer at low
   temperatures, which explains part of the excess only. A third candidate
   from the fit at 30K (`output/Fe_sg229_Iron-alpha_mauger30K.ncmat`, extra
   data file on the validation page) is 2 to 6% above at 40 to 60K but 10 to
   13% below at 15 to 30K, with a Debye temperature at 0K of 492K: not
-  proposed. Their entropies from 510 to 1180K imply phonon energies 3 to 21%
-  below those of the curve (msd 19% larger at 773K, 34% at 1000K), stated
+  proposed. Their entropies from 510 to 1180K imply phonon energies 2 to 19%
+  below those of the curve (msd 15% larger at 773K, 28% at 1000K), stated
   in the header.
 - The spectra themselves (Fig. 1 of Mauger et al. 2014, digitised, 57Fe):
   at 298 to 300K the curve, with the energies of 57Fe and broadened by the
@@ -157,7 +158,9 @@ ENDF/B-VIII without a reference, the "five decimals" comment.
   https://doi.org/10.1063/1.3253127 (reprint
   https://srd.nist.gov/jpcrdreprint/1.3253127.pdf), Table 14, p. 580 (best
   value of the isothermal bulk modulus at room temperature, 164.9(25) GPa):
-  Cp - Cv = T V beta^2 K_T.
+  Cp - Cv = T V beta^2 K_T. Also Table 5, p. 564: best values of the
+  elastic constants of iron at room temperature (c11 229(9), c12 134(9),
+  c44 115(3) GPa, typed into `scripts/plots.py`).
 - N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
   (1988) 396, https://doi.org/10.1107/S0108767387011929, and V. F. Sears
   and S. A. Shelley, Acta Cryst. A47 (1991) 441,
@@ -222,7 +225,13 @@ of the lattice part (2.8% at 20K, from that of gamma) hides it. Its T1 branch al
 the McMaster spectrometer. The force constants of Abou-Helal fit his own
 points better (1.6% rms) but give a Debye temperature at 0K of 489K (8
 standard deviations above Desai) and a msd at 293K 5.0% below the measured
-one (1.8 standard deviations). Both have the same excess in heat capacity
+one (1.8 standard deviations). Their elastic constants, from the slopes of
+the branches (`elastic_constants` in `scripts/plots.py`), explain the high
+Debye temperature: c12 116 GPa and c' = (c11 - c12)/2 57 GPa, against the
+best values 134(9) and 47.5 GPa of Ledbetter and Reed 1973 (Table 5, p.
+564: c11 229(9), c12 134(9), c44 115(3) GPa), and c44 124 GPa, so the
+slowest transverse waves, along [110], are 10% too fast. Those of
+Minkiewicz et al. give c11 230, c12 135, c44 120 and c' 48 GPa. Both have the same excess in heat capacity
 at 40 to 60K as the curve (see Validation).
 
 Decision: neither candidate agrees with the measurements better than the
@@ -245,21 +254,22 @@ entropy, negative: the measured ones are lower):
 
 | T [K] | 30 | 50 | 130 | 298 | 299 | 300 | 300 | 510 | 773 | 1000 | 1180 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NCrystal 4.4.6, S | +19.1% | +6.3% | +2.0% | -0.4% | -1.1% | -1.2% | -0.5% | -2.9% | -4.3% | -6.2% | -8.9% |
-| NCrystal 4.4.6, energies | +5.6% | +2.0% | +1.2% | -0.5% | -1.2% | -1.4% | -0.5% | -4.7% | -8.6% | -13.7% | -20.8% |
-| Minkiewicz et al., S | +17.1% | +6.3% | +2.2% | -0.2% | -0.9% | -1.1% | -0.3% | -2.8% | -4.2% | -6.1% | -8.8% |
-| Abou-Helal, S | +9.7% | +4.0% | +2.3% | -0.1% | -0.8% | -1.0% | -0.2% | -2.7% | -4.2% | -6.1% | -8.8% |
+| NCrystal 4.4.6, S | +20.2% | +7.3% | +2.9% | +0.5% | -0.1% | -0.3% | +0.5% | -2.0% | -3.4% | -5.3% | -8.0% |
+| NCrystal 4.4.6, energies | +5.9% | +2.3% | +1.8% | +0.6% | -0.2% | -0.4% | +0.5% | -3.3% | -6.8% | -11.8% | -18.9% |
+| Minkiewicz et al., S | +18.2% | +7.3% | +3.2% | +0.7% | +0.0% | -0.2% | +0.6% | -1.9% | -3.4% | -5.2% | -8.0% |
+| Abou-Helal, S | +10.7% | +4.9% | +3.3% | +0.8% | +0.1% | -0.1% | +0.7% | -1.8% | -3.3% | -5.2% | -7.9% |
 
 S at 30K is printed with two digits (0.020 k_B), and a temperature 20K off
 changes it by a factor of 3, so the rows at 30 and 50K weigh little. The
-curve has 2.0% too much entropy at 130K, and the entropy of Desai implies
+curve has 2.9% too much entropy at 130K, and the entropy of Desai implies
 3.8% higher phonon energies at 100K and 2.4% at 200K: both say the curve
-is too soft when cold. At 298 to 300K the four spectra are within 0.4 to
-1.2% of the
-curve (spread 1.4%). From 510K on the measured spectra soften far beyond
-the harmonic curve, most at and above the Curie point (1042K). With the
-energies of the curve scaled as the entropy implies (`compare.scaled_msd`)
-the msd is 10% larger at 510K, 19% at 773K, 34% at 1000K and 59% at 1180K.
+is too soft when cold. At 298 to 300K the four spectra are within 0.5% of
+the curve (-0.3 to +0.5%, phonon energies -0.4 to +0.6%, while the
+measured entropies spread by 1.4%). From 510K on the measured spectra
+soften far beyond the harmonic curve (phonon energies 2 to 19% lower),
+most at and above the Curie point (1042K). With the energies of the curve
+scaled as the entropy implies (`compare.scaled_msd`) the msd is 7% larger
+at 510K, 15% at 773K, 28% at 1000K and 52% at 1180K.
 The file is harmonic, so this is stated in its header.
 
 Fits of Table II (first and second neighbours) and Table III (first four
@@ -271,17 +281,17 @@ the 56 phonons of Abou-Helal (room temperature):
 
 | Table | T [K] | Cv/Cv-1, 40 to 60K | 20K | 100K | theta(0) | S/S-1 | msd 293K [Aa^2] | mean energy [meV] | branches rms (mean) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| II | 30 | +2.4 to +6.4% | -11.6% | -1.6% | 492K | +0.0% | 0.00396 | 28.05 | 4.3% (+3.9%) |
-| II | 50 | +6.7 to +10.0% | -7.0% | -0.4% | 484K | -2.9% | 0.00406 | 27.82 | 3.3% (+2.9%) |
-| II | 130 | +6.0 to +9.6% | -8.0% | -0.4% | 486K | -2.2% | 0.00404 | 27.82 | 3.4% (+2.9%) |
-| II | 298 | +9.1 to +12.4% | -5.3% | +0.7% | 481K | -1.7% | 0.00411 | 27.57 | 3.0% (+1.9%) |
-| II | 299 | +12.2 to +15.8% | -0.8% | +1.9% | 474K | -1.5% | 0.00421 | 27.32 | 2.3% (+0.9%) |
-| II | 300 | +11.0 to +14.2% | -3.4% | +1.4% | 478K | -2.1% | 0.00416 | 27.43 | 3.1% (+1.3%) |
-| II | 300 | +13.4 to +17.1% | +0.4% | +2.6% | 472K | -0.5% | 0.00424 | 27.18 | 1.8% (+0.5%) |
-| III | 30 | -0.4 to +4.7% | -18.3% | -1.8% | 511K | -6.6% | 0.00387 | 28.11 | 5.0% (+4.1%) |
-| III | 50 | +4.6 to +8.8% | -13.0% | -0.5% | 500K | -5.4% | 0.00398 | 27.83 | 3.7% (+3.2%) |
-| III | 130 | +7.0 to +10.3% | -5.5% | -0.1% | 478K | -1.8% | 0.00408 | 27.76 | 3.4% (+2.5%) |
-| III | 298 to 300 | +9.4 to +17.4% | -5.3 to +3.2% | +0.9 to +2.7% | 460 to 482K | -1.6 to -1.2% | 0.00412 to 0.00428 | 27.16 to 27.55 | 2.5 to 3.9% |
+| II | 30 | +2.4 to +6.4% | -11.6% | -1.6% | 492K | +0.9% | 0.00396 | 28.05 | 4.3% (+3.9%) |
+| II | 50 | +6.7 to +10.0% | -7.0% | -0.4% | 484K | -2.0% | 0.00406 | 27.82 | 3.3% (+2.9%) |
+| II | 130 | +6.0 to +9.6% | -8.0% | -0.4% | 486K | -1.3% | 0.00404 | 27.82 | 3.4% (+2.9%) |
+| II | 298 | +9.1 to +12.4% | -5.3% | +0.7% | 481K | -0.8% | 0.00411 | 27.57 | 3.0% (+1.9%) |
+| II | 299 | +12.2 to +15.8% | -0.8% | +1.9% | 474K | -0.6% | 0.00421 | 27.32 | 2.3% (+0.9%) |
+| II | 300 | +11.0 to +14.2% | -3.4% | +1.4% | 478K | -1.2% | 0.00416 | 27.43 | 3.1% (+1.3%) |
+| II | 300 | +13.4 to +17.1% | +0.4% | +2.6% | 472K | +0.4% | 0.00424 | 27.18 | 1.8% (+0.5%) |
+| III | 30 | -0.4 to +4.7% | -18.3% | -1.8% | 511K | -5.7% | 0.00387 | 28.11 | 5.0% (+4.1%) |
+| III | 50 | +4.6 to +8.8% | -13.0% | -0.5% | 500K | -4.5% | 0.00398 | 27.83 | 3.7% (+3.2%) |
+| III | 130 | +7.0 to +10.3% | -5.5% | -0.1% | 478K | -0.9% | 0.00408 | 27.76 | 3.4% (+2.5%) |
+| III | 298 to 300 | +9.4 to +17.4% | -5.3 to +3.2% | +0.9 to +2.7% | 460 to 482K | -0.7 to -0.3% | 0.00412 to 0.00428 | 27.16 to 27.55 | 2.5 to 3.9% |
 
 The four fits at room temperature scatter by 4 to 5% in Cv at 40 to 60K
 and by 22K in the Debye temperature at 0K, a guide to the uncertainty of
@@ -294,7 +304,7 @@ falls 5.5 to 18% below Desai at 20K and their Debye temperatures at
 0K (478 to 511K) are above 465(3)K. The low energies are the least
 reliable part of these fits (extrapolated below 4 meV), so they test the
 curve at 40 to 100K, not below. The fits do not reproduce the entropy of
-their own spectra exactly (0 to 6.6% low).
+their own spectra exactly (+0.9 to -5.7%).
 
 Candidate `output/Fe_sg229_Iron-alpha_mauger30K.ncmat` from the fit at 30K
 (Table II), on a 128^3 mesh: Debye temperature at 0K 492K (the elastic
@@ -396,7 +406,10 @@ Rainwater 1951: 1.045 and 1.048 in the Bragg region. Vinhas et al. 1967:
 1.013 below the cut-off, 1.03 to 1.07 in the Bragg region, 0.999 from 50
 to 145 meV. Santisteban et al. 2001: 1.013 from 5 meV to 0.3 eV. Palevsky
 and Hughes 1953 below the cut-off: 1.014 (100K), 0.993 (300K), 1.186
-(1100K, paramagnetic). Sato et al. 2023 (read off a figure) below the
+(1100K, paramagnetic: the phonon softening measured by Mauger et al.
+raises the calculated cross section there by 3 to 5%, so most but not
+all of the excess is magnetic, `softening_below_cutoff` in
+`scripts/plots.py`). Sato et al. 2023 (read off a figure) below the
 cut-off: 1.039 (293K), 1.048 (573K), 1.057 (673K), 1.054 (773K), 1.087
 (873K), 1.061 (923K), 1.079 (973K), 1.117 (1023K), 1.171 (1073K) and 1.143
 (1143K), in the Bragg region 0.92 to 0.94 at all temperatures.
@@ -436,10 +449,13 @@ extrapolation), 465(3)K from Desai: Cv 4.6% higher in the T^3 limit.
 
 Below 15K the lattice part is a small difference of Cp and gamma T, and
 the uncertainty of gamma (2.2%) makes it too uncertain to judge. From 20 to
-100K the curve is far above the measured Cp, up to 18% at 50K, ten times
-the uncertainty: a harmonic Cv can not exceed Cp, so this is a lower bound
-of the error. The curve has too many phonons below about 20 meV (Cv at 50K
-comes mostly from phonons below a few kT). Above 150K it falls below,
+100K the curve is above the recommended Cp, up to 18% at 50K, ten times
+its stated uncertainty: a harmonic Cv can not exceed Cp, so this is a lower
+bound of the error if the evaluation holds. It is a single evaluation,
+which lists measurements deviating from it by up to 26% below 140K (see
+below), and its Debye temperatures wiggle between 30 and 40K. On that
+basis the curve probably has too many phonons below about 20 meV (Cv at
+50K comes mostly from phonons below a few kT). Above 150K it falls below,
 where Cp - Cv, anharmonicity and the magnetic part add to Cp.
 
 The spectra of both sets of force constants have the same excess at 40 to
@@ -507,13 +523,14 @@ low temperature (none found).
   40 to 60K, as are those of the force constants of Minkiewicz et al. and
   of Abou-Helal (room temperature). The force constants that Mauger et al.
   2014 fitted to phonon spectra measured at 30 to 130K remove part of it
-  (2 to 10% left), and fail below 30K. Bendick and Pepperhoff 1982,
+  (2 to 10% left with first and second neighbours, -0.4 to +4.7% with
+  four neighbour shells at 30K), and fail below 30K. Bendick and Pepperhoff 1982,
   listed by Desai 1986 as deviating below 80K, has no measurements below
   320K (its low temperature values are a Debye model of 430K). Stated in
   the header, question in `open.json`.
-- The file is harmonic: the measured spectra soften by 3 to 21% from 510 to
+- The file is harmonic: the measured spectra soften by 2 to 19% from 510 to
   1180K (Mauger et al. 2014), so its msd is too small at high temperatures
-  (19% at 773K, 34% at 1000K). Stated in the header. A curve for high
+  (the softened curve gives 15% more at 773K, 28% at 1000K). Stated in the header. A curve for high
   temperatures would need temperature dependent VDOS, which NCMAT does not
   have.
 

@@ -27,13 +27,17 @@ Changes of `results/K_sg229.ncmat` against K_sg229.ncmat of NCrystal 4.4.6:
 
 Not changed: the VDOS curve (phonons at 9K). The evaluated entropies of
 Alcock et al. 1994 show that at room temperature the phonons are about 10%
-softer, and the msd at 293.15K (0.130 Aa^2) is 22% below the 0.167(4)
-Aa^2 measured by Bednarz and Field 1982 (B=13.2(3) Aa^2, 10 standard
-deviations). A curve with energies scaled by 0.88 gives 0.168 Aa^2 and is
-shown as the alternative on the validation page (by default), with the
-trade-off in numbers: it is better above about 200K, the kept curve below
-(see Dynamics). The choice is a decision for the maintainer
-(`open.json`).
+softer, and the msd at 293.15K (0.130 Aa^2) is 22 to 31% below the 0.167
+to 0.189 Aa^2 measured by Bednarz and Field 1982 (0.167(4) Aa^2 from the
+harmonic term of their fit, B=13.2(3) Aa^2, 0.177 and 0.189 Aa^2 with the
+quartic term of their best model). A curve with energies scaled by 0.88
+gives 0.168 Aa^2 and is shown as the alternative on the validation page
+(by default), with the trade-off in numbers: it is better above about
+200K, the kept curve below (see Dynamics). No candidate meets every check
+of the process: the curves from phonons at 9K are 16 to 31% low in msd at
+293K, and the scaled curves give a harmonic Cv above the measured one
+below 50K (up to +33%). The quick fix keeps the curve, and the choice of a
+room temperature curve is a decision for the maintainer (`open.json`).
 
 The curve of the file is the spectrum that Landolt-Boernstein (Table 5 K)
 calculated from the force constants of Dolling and Meyer 1977 (Table 3
@@ -151,7 +155,10 @@ compatible, with the cell at 78K stated in the header.
   The anharmonic effects", Phys. Rev. 180 (1969) 755,
   https://doi.org/10.1103/PhysRev.180.755: phonons measured at 9, 92,
   215 and 299K, as shifts from 9K (Table II, the 299K values typed into
-  `scripts/produce.py`). No VDOS or force constants above 9K.
+  `scripts/produce.py`). No VDOS or force constants above 9K. They write
+  that "typical phonon frequencies are reduced by 16% at room
+  temperature" and that the shifts "have at best been measured to an
+  accuracy of 20%" (p. 758).
 - B. Bednarz and D. W. Field, "An X-ray diffraction study of potassium",
   Acta Cryst. A38 (1982) 3, https://doi.org/10.1107/S0567739482000023:
   single crystal X-ray diffraction (Mo Ka) of two crystals of 99.97% K,
@@ -163,8 +170,14 @@ compatible, with the cell at 78K stated in the header.
   Aa^2. The u_rms of the abstract, 0.0741(12) nm, does not fit this B (it
   would give 14.5 Aa^2): it is the mean of the anharmonic model 2 values
   (0.0729 and 0.0753 nm, msd 0.177 and 0.189 Aa^2), while B and the X-ray
-  Debye temperature of 81(1)K follow the harmonic alpha. B is used here,
-  as NCrystal is harmonic. The results rest on an assumed Grueneisen
+  Debye temperature of 81(1)K follow the harmonic alpha. The fits without
+  a quartic term (models 1 and 3) give 0.166 to 0.169 Aa^2 (model 4, with
+  gamma refined, 0.166 and 0.175 Aa^2). That NCrystal is harmonic does not make B the value to
+  compare with: the Bragg intensities measured fix the displacements of
+  the atoms, which in model 2 include the quartic term (its term in gamma
+  in eq. 2 adds 0.014 and 0.020 Aa^2 to kT/alpha at 293K). So the measured
+  msd at 293K lies between 0.167 and 0.189 Aa^2, and the harmonic value
+  0.167(4) Aa^2 is its lower end. The results rest on an assumed Grueneisen
   parameter of 1.34 for the temperature dependence of alpha (refined
   values of 1.8 to 1.9 are judged unrealistic, but give alpha at 293K
   within 2% of the other models).
@@ -174,10 +187,11 @@ compatible, with the cell at 78K stated in the header.
   12(2) Aa^2, the mean of Bednarz and Field 1982 and of Krishna Kumar and
   Viswamitra (Phys. Lett. A 37 (1971) 143, not read: quoted by Bednarz
   and Field as alpha=20.9(4) eV/nm^2 at 293K, B about 9.5 Aa^2). Bednarz
-  and Field (p. 9) find that only two of the six reflections of Krishna
-  Kumar and Viswamitra are free from extinction, which explains their
-  high alpha. So the mean is not used, and is shown in the msd plot only
-  for reference.
+  and Field (p. 9) judge that only two of the six reflections of Krishna
+  Kumar and Viswamitra "could be considered to be reasonably free from
+  extinction", and that their high alpha "probably reflects inadequate
+  extinction estimates". So the mean is not used, and is shown in the msd
+  plot only for reference.
 - V. F. Sears and S. A. Shelley, "Debye-Waller factor for elemental
   crystals", Acta Cryst. A47 (1991) 441,
   https://doi.org/10.1107/S0108767391002970: model B fitted to the VDOS
@@ -410,7 +424,10 @@ measured Cv from 100K up (1 to 7% low): the phonons soften (below).
 At room temperature the phonons of K are softer (anharmonicity and
 thermal expansion). Buyers and Cowley 1969 measured 29 phonons at 299K:
 on average 12.4% below their energies at 9K (median 12.5%, from 1.9% for
-the lowest N phonon to 23.5%, most 8 to 20%).
+the lowest N phonon to 23.5%, most 8 to 20%). This is an unweighted mean
+of the phonons they chose to measure (10 of the 29 on the Delta5 branch),
+with a standard error of 0.9%. They write that typical frequencies are
+reduced by 16% (p. 758).
 
 The curves against the thermodynamic tables of Alcock et al. 1994 and
 Schouten and Swenson 1974: Cv against Cp minus the electronic part gamma T
@@ -441,7 +458,8 @@ of selected phonons), and 7-12% too soft from 10 to 200K.
 
 msd against the Debye-Waller factor measured by Bednarz and Field 1982
 (B=13.2(3) Aa^2 at 293K), the mean of Butt et al. 1988 (B=12(2) Aa^2,
-which includes a value spoilt by extinction, see Sources), and the model
+which includes a value probably affected by extinction, see Sources), and
+the model
 of Sears and Shelley 1991 (fitted to the 9K VDOS of Cowley et al., not
 independent of the curve of the file):
 
@@ -453,33 +471,48 @@ independent of the curve of the file):
 | x0.88 | 0.1676 |
 | x0.898 (entropy at 298.15K) | 0.1609 |
 | model A of Cowley et al. | 0.1398 |
+| model A, x0.898 / x0.88 | 0.1733 / 0.1805 |
 | force constants of Dolling and Meyer | 0.1353 |
+| Dolling and Meyer, x0.898 / x0.88 | 0.1678 / 0.1747 |
 | model of Sears and Shelley (293K) | 0.1349 |
-| measured, Bednarz and Field 1982 (B/8pi^2, harmonic) | 0.167(4) |
+| measured, Bednarz and Field 1982 (B/8pi^2, harmonic term) | 0.167(4) |
+| measured, Bednarz and Field 1982, fits without quartic term (models 1, 3) | 0.166 to 0.169 |
 | measured, Bednarz and Field 1982, anharmonic model 2 (crystals 1, 2) | 0.177, 0.189 |
 | mean of Butt et al. 1988 (not used) | 0.152(25) |
 
-At 293K the measurement decides: the kept curve is 22% below it (10
-standard deviations), model A of Cowley et al. 16%, the force constants
-of Dolling and Meyer 19%, the curve scaled to the entropy at 298.15K 4%
-(1.7 standard deviations), while the x0.88 curve agrees within 0.3%. The anharmonic fits of Bednarz and Field give
-larger values still. So at room temperature the phonons are softer by
-about the mean shift Buyers and Cowley measured at 299K (12%), and the
-kept curve gives Bragg cross sections about 26% too high there (the
-difference to the x0.88 curve, below). Against a softer curve: a single
-scaled curve is too soft at low temperatures (the kept one fits from 10
-to 100K), and the shape of the 299K spectrum is not known (the shifts vary
-from 2 to 24% between phonons). Bednarz and Field tabulate their results
-at 293K only. Re-evaluating the dynamics is outside a quick fix: the
-curve is kept (see Open issues).
+At 293K the measured msd lies between 0.167 (harmonic term) and 0.189
+Aa^2 (model 2 of crystal 2, see Sources). The kept curve is 22 to 31%
+below (10 standard deviations of the harmonic value), model A of Cowley
+et al. 16 to 26%, the force constants of Dolling and Meyer 19 to 28%. The
+scaled variants give 0.161 to 0.181 Aa^2 (`room_temperature_variants` in
+`scripts/plots.py`): the x0.88 curve agrees with the harmonic value within
+0.3% and is 5 and 11% below model 2, model A x0.88 (0.181 Aa^2) is
+closest to the 0.183 Aa^2 mean of model 2, and the curve scaled to the
+entropy at 298.15K is 4% below the harmonic value. So the measurement
+puts the room temperature phonons about 12 to 17% below those at 9K (the
+kept curve reaches 0.167 Aa^2 when scaled by 0.881, 0.189 Aa^2 by 0.829),
+but does not decide between these variants. Against the kept curve scaled
+to the measured msd, the kept curve gives Bragg cross sections at 1 and 2
+Aa wavelength 34% (0.167 Aa^2), 43 to 44% (0.177 Aa^2) and 55 to 56%
+(0.189 Aa^2) too high at 293.15K, the x0.88 curve 0%, 7% and 16% too
+high. Against a softer curve: a single scaled curve is too soft at low
+temperatures (the kept one fits from 10 to 100K), and the shape of the
+299K spectrum is not known (the shifts vary from 2 to 24% between
+phonons). Bednarz and Field tabulate their results at 293K only.
+Re-evaluating the dynamics is outside a quick fix: the curve is kept (see
+Open issues).
 
 Trade-off by temperature (`tradeoff` in `scripts/plots.py`): the kept
 curve scaled at each temperature to the entropy of Alcock et al. serves
 as an estimate of the phonons there, and the Bragg cross sections of the
-two curves at 1 and 2 Aa wavelength are compared with it. The total
-cross section of a polycrystal changes by at most 0.2% between the two
-curves (Bragg and inelastic scattering compensate), so the Bragg
-cross section is what matters.
+two curves at 1 and 2 Aa wavelength are compared with it. Between the two
+curves the total cross section of a polycrystal changes by up to 0.7%
+below the last Bragg edge (7.535 Aa) at 293.15K (0.6% at 4.34 Aa, 0.4% at
+77K), where Bragg and inelastic scattering largely compensate, and by 0.6
+to 0.8% beyond it, where absorption dominates and the scattering cross
+section changes by 8 to 9% (`total_xs_change` in `scripts/plots.py`). So
+the Bragg cross section of a single crystal or of a diffraction peak is
+what matters most.
 
 | T [K] | 20 | 80 | 150 | 200 | 250 | 298.15 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -493,8 +526,8 @@ cross section is what matters.
 The kept curve is better below about 200K, the x0.88 curve above, and
 NCrystal uses 293.15K by default. The estimate weighs the phonons by
 the entropy (mean ln E), the msd by 1/E^2, so it is rough: at 293K the
-measured msd (0.167(4) Aa^2) is 4% above that of the estimate and agrees
-with the x0.88 curve.
+measured msd (0.167 to 0.189 Aa^2) is 5 to 18% above that of the
+estimate.
 
 ## Validation
 
@@ -522,7 +555,7 @@ On the validation page (`results/datalib/`):
   calculated, no measured spectrum found), with the shift of the curve
   of the file in the comment.
 - the x0.88 curve as a data file shown by default, with the trade-off
-  in numbers in the summary, its reason and the comments.
+  in numbers in its reason and the comments.
 - the phonons measured at 9K by Cowley et al. 1966 (Table I, 121
   frequencies) with the branches of their force constants (model A),
   tied to `output/K_sg229_cowley.ncmat`, which is a data file shown on
@@ -564,15 +597,18 @@ same (same VDOS):
 
 - The VDOS curve is too stiff for room temperature (phonon energies 10%
   too high by the entropy, 12% by the phonons measured at 299K, msd at
-  293K 22% below that measured by Bednarz and Field 1982). Options:
+  293K 22 to 31% below that measured by Bednarz and Field 1982). Options:
   keep it (done, with a note in the header), the curve scaled by 0.88
   (`output/K_sg229_scaled.ncmat`), the curve scaled to the entropy at
-  298.15K (0.898), or own DFT at the room temperature cell (which would
-  miss the intrinsic anharmonicity). Proposed: keep it in this quick fix,
-  and settle the room temperature VDOS of K, Rb and Na together in a full
-  pass (question in `open.json`, with the trade-off by temperature). With
-  the measurement of Bednarz and Field, the x0.88 curve is recommended
-  for the default temperature (see the question).
+  298.15K (0.898), model A of Cowley et al. scaled by 0.88 (msd 0.181
+  Aa^2), or own DFT at the room temperature cell (which would miss the
+  intrinsic anharmonicity). No candidate meets every check: the scaled
+  curves give a harmonic Cv above the measured one below 50K (x0.88: 29%,
+  10% and 4% at 10, 30 and 50K), the curves from phonons at 9K miss the
+  msd at 293K. The quick fix keeps the curve, and the room temperature
+  VDOS of K, Rb and Na can be settled together in a full pass. The
+  trade-off by temperature, and the choice between the x0.88 curve and
+  keeping the curve, are in the question in `open.json`.
 - The curve of the file is Table 5 K of Landolt-Boernstein with its
   frequencies 0.0125 THz (half a step, 0.05 meV) too high, and starts at
   0.65 meV with its first points 20% or more below the table: mean

@@ -35,6 +35,16 @@ STASSIS = ( '10.1103/PhysRevB.27.3303',
             'C. Stassis, J. Zaretsky, D. K. Misemer, H. L. Skriver, B. N. '
             'Harmon and R. M. Nicklow, Phys. Rev. B 27 (1983) 3303' )
 
+ALCOCK = ( '10.1063/1.555935',
+           'C. B. Alcock, M. W. Chase and V. P. Itkin, J. Phys. Chem. Ref. '
+           'Data 22 (1993) 1' )
+HEIROTH = ( '10.1103/PhysRevB.34.6681',
+            'M. Heiroth, U. Buchenau, H. R. Schober and J. Evers, Phys. Rev. '
+            'B 34 (1986) 6681' )
+PENG = ( '10.1107/S010876739600089X',
+         'L.-M. Peng, G. Ren, S. L. Dudarev and M. J. Whelan, Acta Cryst. '
+         'A52 (1996) 456' )
+
 TABLES = {
     'stassis1983_table1.csv' : ( *STASSIS, '''\
 # Stassis, Zaretsky, Misemer, Skriver, Harmon and Nicklow, Phys. Rev. B 27
@@ -151,6 +161,84 @@ constant,value,err,units,unsure
 c11,0.27801,,1e12 dyn/cm^2,0
 c44,0.16304,,1e12 dyn/cm^2,0
 c12,0.18225,,1e12 dyn/cm^2,0
+''' ),
+    'alcock1993_tables4-9_4-10.csv' : ( *ALCOCK, '''\
+# C. B. Alcock, M. W. Chase and V. P. Itkin, J. Phys. Chem. Ref. Data 22
+# (1993) 1, p. 47: adopted Cp and entropy S (J/(K mol)) of alpha-Ca (fcc),
+# Table 4-9 from 5 to 298.15 K and Table 4-10 from 300 K to the transition
+# at 716 K (the row 716.00 (alpha)), digits as printed. Table 4-9 also
+# prints in parentheses 8.202 at 40 K, 18.034 at 80 K and 25.781 at
+# 298.15 K (Table 4-10: 25.78 and 42.54 at 298.15 K): the first values are
+# kept. Columns: T, Cp, S.
+T_K,cp_J_per_K_mol,s_J_per_K_mol
+5,0.0256,0.0151
+10,0.1948,0.0989
+15,0.6483,0.2467
+20,1.5920,0.5515
+25,2.9408,1.0451
+30,4.5790,1.7226
+35,6.3840,2.5627
+40,8.2314,3.5360
+45,9.946,4.6099
+50,11.227,5.7262
+60,13.560,7.9786
+70,15.982,10.251
+80,18.017,12.527
+90,19.327,14.729
+100,20.319,16.819
+120,21.746,20.659
+140,22.730,24.089
+160,23.448,27.174
+180,23.994,29.968
+200,24.420,32.519
+220,24.761,34.863
+240,25.045,37.030
+260,25.291,39.045
+280,25.518,40.928
+298.15,25.719,42.536
+300,25.80,42.70
+400,27.11,50.29
+500,28.73,56.51
+600,30.51,61.90
+700,32.40,66.75
+716,32.71,67.48
+''' ),
+    'heiroth1986_table2.csv' : ( *HEIROTH, '''\
+# M. Heiroth, U. Buchenau, H. R. Schober and J. Evers, Phys. Rev. B 34
+# (1986) 6681, Table II (p. 6683): axially symmetric force constants (N/m)
+# of three-neighbour Born-von Karman fits to the phonons of
+# polycrystalline fcc Ca measured at 100, 293, 680 and 705 K, digits as
+# printed. Columns: T and the constants 1xx 1zz 1xy 2xx 2yy 3xx 3yy 3yz
+# 3xz.
+T_K,1xx,1zz,1xy,2xx,2yy,3xx,3yy,3yz,3xz
+100,4.472,0.293,4.180,-1.000,-0.112,0.020,-0.042,0.021,0.041
+293,4.223,0.236,3.988,-0.902,-0.190,0.056,-0.028,0.028,0.056
+680,4.321,0.153,4.168,-0.472,-0.430,-0.040,-0.069,0.010,0.020
+705,4.267,0.064,4.202,-0.506,-0.464,-0.027,-0.051,0.008,0.016
+''' ),
+    'peng1996_table1.csv' : ( *PENG, '''\
+# L.-M. Peng, G. Ren, S. L. Dudarev and M. J. Whelan, Acta Cryst. A52
+# (1996) 456, Table 1 (p. 458), column Ca (F.c.c.): Debye-Waller factors B
+# (Aa^2) calculated from the phonon densities of states compiled by Sears
+# and Shelley 1991, digits as printed. Columns: T, B.
+T_K,B_Aa2
+85,0.5805
+90,0.6146
+110,0.7511
+120,0.8194
+130,0.8876
+140,0.9558
+160,1.0922
+170,1.1603
+180,1.2285
+190,1.2966
+210,1.4328
+220,1.5008
+230,1.5688
+240,1.6368
+260,1.7728
+270,1.8407
+280,1.9086
 ''' ),
 }
 

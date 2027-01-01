@@ -810,7 +810,7 @@ def texts():
             'and 28.66 J/(K mol) at 100, 200, 250 and 298 K (NIST-JANAF '
             'itself 30.07 at 298 K). Co_sg194.ncmat is 3.5%, 0.9%, 0.5% and '
             '0.1% above (28.68 at 298 K): as Cp exceeds the harmonic Cv, a '
-            'harmonic entropy above the measured one means a curve a few per '
+            'harmonic entropy above the evaluated one means a curve a few per '
             'cent too soft at low energies, though the electronic entropy '
             '(6.6% of the reference at 100 K) is uncertain too. MACE-OMAT-0 '
             'in its relaxed cell is 5.3% and 3.0% below at 100 and 298 K (too '

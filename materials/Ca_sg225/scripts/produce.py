@@ -25,10 +25,11 @@
 
 # Writes results/Ca_sg225.ncmat: the room temperature cell of Bernstein and
 # Smith (1959, COD 9011033), and the VDOS curve of the file in NCrystal
-# 4.4.6 (Stassis et al. 1983). Also two candidates in output/, shown on the
-# validation page: the VDOS from the force constants of Stassis et al.
-# (Ca_sg225_stassis_fc.ncmat, the proposed file) and from those fitted at
-# 293K by Heiroth et al. 1986 (Ca_sg225_heiroth_fc.ncmat).
+# 4.4.6 (Stassis et al. 1983). Also two candidates in output/: the VDOS from
+# the force constants of Stassis et al. (Ca_sg225.ncmat, the proposed file,
+# for which the validation page is written) and from those fitted at 293K
+# by Heiroth et al. 1986 (Ca_sg225_heiroth_fc.ncmat, an extra data file of
+# the validation page).
 
 import csv
 import functools
@@ -36,10 +37,9 @@ import functools
 import NCrystal as NC
 import numpy as np
 
-from ncdataprep import bvk, matutils
+from ncdataprep import bvk, compare, matutils
 
 fn = 'Ca_sg225.ncmat'
-fn_stassis = 'Ca_sg225_stassis_fc.ncmat'
 fn_heiroth = 'Ca_sg225_heiroth_fc.ncmat'
 a = 5.5884
 mass = 40.078
@@ -73,18 +73,45 @@ def stassis_elastic():
           if r['units'] != 'dyn/cm' }
     return c['c11'], c['c12'], c['c44']
 
-# M. Heiroth et al., Phys. Rev. B 34 (1986) 6681, Table II: axially
-# symmetric force constants (N/m) of three-neighbour fits to the phonons of
-# fcc Ca measured at 100, 293, 680 and 705K, in the order 1xx 1zz 1xy 2xx
-# 2yy 3xx 3yy 3yz 3xz.
-heiroth = { 100 : [ 4.472, 0.293, 4.180, -1.000, -0.112, 0.020, -0.042, 0.021,
-                    0.041 ],
-            293 : [ 4.223, 0.236, 3.988, -0.902, -0.190, 0.056, -0.028, 0.028,
-                    0.056 ],
-            680 : [ 4.321, 0.153, 4.168, -0.472, -0.430, -0.040, -0.069,
-                    0.010, 0.020 ],
-            705 : [ 4.267, 0.064, 4.202, -0.506, -0.464, -0.027, -0.051,
-                    0.008, 0.016 ] }
+# M. Heiroth et al., Phys. Rev. B 34 (1986) 6681, Table II
+# (input/heiroth1986_table2.csv): axially symmetric force constants (N/m) of
+# three-neighbour fits to the phonons of fcc Ca measured at 100, 293, 680
+# and 705K, in the order 1xx 1zz 1xy 2xx 2yy 3xx 3yy 3yz 3xz.
+heiroth = { int( r['T_K'] ) : [ float( v ) for k, v in r.items()
+                                if k != 'T_K' ]
+            for r in table( 'heiroth1986_table2.csv' ) }
+
+# C. B. Alcock, M. W. Chase and V. P. Itkin, J. Phys. Chem. Ref. Data 22
+# (1993) 1, Tables 4-9 and 4-10 (input/alcock1993_tables4-9_4-10.csv):
+# adopted Cp and S of alpha-Ca (J/(K mol)) to the transition at 716K, and
+# the adopted electronic heat capacity coefficient (section 4.7).
+alcock = { c : np.array( [ float( r[c] ) for r in
+                           table( 'alcock1993_tables4-9_4-10.csv' ) ] )
+           for c in ( 'T_K', 'cp_J_per_K_mol', 's_J_per_K_mol' ) }
+gamma = 1.99e-3
+
+def entropy_shifts( E, g ):
+    # Relative change of the phonon energies of a curve implied by the
+    # entropies of Alcock et al. 1993 less gamma T, at their temperatures:
+    # (T, change).
+    T = alcock['T_K']
+    return T, compare.softening( E, g, T, alcock['s_J_per_K_mol'], gamma )
+
+def entropy_text( E, g, tmax ):
+    # Largest change of the phonon energies (%, as above) from 20K to tmax,
+    # and the change at 298.15 and 716K.
+    T, d = entropy_shifts( E, g )
+    sel = ( T >= 20 ) & ( tmax >= T )
+    return ( f'{100 * abs( d[sel] ).max():.1f}',
+             f'{100 * d[T == 298.15][0]:.1f}',
+             f'{-100 * d[T == 716][0]:.0f}' )
+
+def cv_excess( E, g, t ):
+    # Cv/(Cp - gamma T) - 1 (%) of a curve at temperature t (a row of Alcock
+    # et al. 1993).
+    i = list( alcock['T_K'] ).index( t )
+    return 100 * ( compare.cv( E, g, t ) / ( alcock['cp_J_per_K_mol'][i]
+                                              - gamma * t ) - 1 )
 
 def shells( src ):
     # Shells of Stassis et al. ('stassis') or of Heiroth et al. at T (K).
@@ -208,11 +235,12 @@ The VDOS curve at 295K was taken from:
 The curve of the file starts at 7.3meV, below which NCrystal extends it as
 E^2. The curve of that paper starts at 0, and its force constants give
 fewer low energy modes than E^2 below 4meV, and a mean squared
-displacement at 293K 6% smaller (0.0239 against 0.0254Aa^2). Up to 500K
-the measured entropies [1] imply phonon energies within 4% of those of
-the curve. At 716K they are about 8% lower (anharmonicity and thermal
-expansion), and the mean squared displacement about 17% larger than from
-this curve.
+displacement at 293K {dmsd}% smaller ({msd_fc} against {msd}Aa^2). From 20
+to 500K the measured entropies [1] imply phonon energies within {ds}% of
+those of the curve. At 716K they are about {d716}% lower (anharmonicity
+and thermal expansion), and the mean squared displacement about {m716}%
+larger than from the curve. Below 50K the heat capacity is too high
+({cv20}% at 20K).
 """
 
 vdos_stassis = """
@@ -225,16 +253,17 @@ eight-neighbour Born-von Karman fit to the phonons measured at 295K
    B. N. and Nicklow, R. M. [Physical Review B 27, 1983]
    DOI: https://dx.doi.org/10.1103/PhysRevB.27.3303
 
-They reproduce the 66 phonons measured there (Table I) within
-{rms:.2f}THz rms. The curve starts at 0. That of Ca_sg225.ncmat, from a
-figure of the same paper, starts at 7.3meV, and NCrystal extends it as
-E^2 below, with more modes than the force constants give: the mean
-squared displacement at 293K is {msd}Aa^2 here, against {msd_file}Aa^2.
-The force constants fitted by Heiroth et al. (Phys. Rev. B 34 (1986)
-6681) to the phonons measured at 293K give the same within 0.5%. Up to
-500K the measured entropies [1] imply phonon energies within 3.2% of those
-of the curve. At 716K they are about 8% lower (anharmonicity and thermal
-expansion).
+They reproduce the 66 phonons measured there (Table I) within {rms:.2f}THz
+rms. The curve starts at {e0:.2f}meV, below which NCrystal extends it as
+E^2, in agreement with the elastic limit of the force constants. The mean
+squared displacement at 293K is {msd}Aa^2. The force constants fitted by
+Heiroth et al. (Phys. Rev. B 34 (1986) 6681) to phonons of a polycrystal
+measured at 293K give the same within {dmsd}%, but {rms_heiroth:.2f}THz
+rms against the phonons of Table I. From 20 to 500K the measured entropies
+[1] imply phonon energies within {ds}% of those of the curve ({d298}% at
+298K). At 716K they are about {d716}% lower (anharmonicity and thermal
+expansion). Below 50K the heat capacity is too high ({cv20}% at 20K), as
+the phonons stiffen on cooling.
 """
 
 vdos_heiroth = """
@@ -252,10 +281,10 @@ constants put the longitudinal phonon at the zone boundary X at
 {lx:.2f}THz, those fitted to the single crystal measurements of Stassis et
 al. (Phys. Rev. B 27 (1983) 3303) at {lx_stassis:.2f}THz (measured 4.52THz).
 Against the 66 phonons measured there they give {rms:.2f}THz rms, the
-force constants of Stassis et al. {rms_stassis:.2f}THz. Up to 400K the
-measured entropies [1] imply phonon energies within 2% of those of the
-curve. At 716K they are about 10% lower (anharmonicity and thermal
-expansion).
+force constants of Stassis et al. {rms_stassis:.2f}THz. From 20 to 400K
+the measured entropies [1] imply phonon energies within {ds}% of those of
+the curve ({d298}% at 298K). At 716K they are about {d716}% lower
+(anharmonicity and thermal expansion).
 """
 
 def composer( vdos ):
@@ -267,33 +296,60 @@ def composer( vdos ):
     comp.set_atomsites( [ ( 'Ca', 0, 0, 0 ) ] )
     return comp
 
+def msd_of( comp, t, s = 1.0 ):
+    # msd (Aa^2) of a composed data file at temperature t, with the phonon
+    # energies scaled by s (the msd at t/s, divided by s).
+    return comp.load( f'temp={t / s}K' ).info.atominfos[0].msd / s
+
 def main():
-    comp = composer( vdos_old )
     old = NC.createInfo( str( matutils.subdir( 'input' ) / fn ) )
     di = old.dyninfos[0]
-    comp.set_dyninfo_vdos( 'Ca', di.vdosOrigEgrid(), di.vdosOrigDensity() )
-    matutils.write_ncmat( comp, fn )
+    old_curve = ( di.vdosOrigEgrid(), di.vdosOrigDensity() )
     for src in ( 'stassis', *heiroth ):
         E, w = model( src )
         print( f'{src}: X, L at', ' '.join(
-            f'{v:.3f}' for v in zone_boundary( src ).ravel() ), 'THz,',
+            f'{v:.3f}' for v in zone_boundary( src ).ravel() ) + ' THz,',
             f'msd at 293.15K {bvk.msd( ( E, w ), mass, 293.15 ):.5f} Aa^2, '
             f'mean energy {np.average( E.mean( axis = 1 ), weights = w ):.3f}'
             ' meV' )
-    msd_file = NC.createInfo( f'{matutils.subdir( "results" ) / fn};'
-                              'temp=293K' ).atominfos[0].msd
+    curves = { src : bvk.curve( model( src ) ) for src in ( 'stassis', 293 ) }
+    msd, full = {}, {}
+    for k, c in ( ( 'old', old_curve ), *curves.items() ):
+        comp = composer( '' )
+        comp.set_dyninfo_vdos( 'Ca', *c )
+        msd[k] = msd_of( comp, 293 )
+        info = comp.load().info
+        di = info.dyninfos[0]
+        full[k] = compare.full_curve( di.vdosOrigEgrid(),
+                                      di.vdosOrigDensity() )
+    comp = composer( '' )
+    comp.set_dyninfo_vdos( 'Ca', *old_curve )
+    ds, _, d716 = entropy_text( *full['old'], 500 )
+    s716 = 1 - float( d716 ) / 100
+    m716 = 100 * ( msd_of( comp, 716, s716 ) / msd_of( comp, 716 ) - 1 )
+    comp = composer( vdos_old.format(
+        dmsd = f'{100 * ( 1 - msd["stassis"] / msd["old"] ):.0f}',
+        msd_fc = f'{msd["stassis"]:.4f}', msd = f'{msd["old"]:.4f}', ds = ds,
+        d716 = d716, m716 = f'{m716:.0f}',
+        cv20 = f'{cv_excess( *full["old"], 20 ):.0f}' ) )
+    comp.set_dyninfo_vdos( 'Ca', *old_curve )
+    matutils.write_ncmat( comp, fn )
     lx = { s : zone_boundary( s )[0, 2] for s in ( 'stassis', 293 ) }
-    for src, f, text in ( ( 'stassis', fn_stassis, vdos_stassis ),
-                          ( 293, fn_heiroth, vdos_heiroth ) ):
-        curve = bvk.curve( model( src ) )
-        c = composer( '' )
-        c.set_dyninfo_vdos( 'Ca', *curve )
-        msd = c.load( 'temp=293K' ).info.atominfos[0].msd
-        comp = composer( text.format(
-            msd = f'{msd:.4f}', msd_file = f'{msd_file:.4f}', lx = lx[src],
-            lx_stassis = lx['stassis'], rms = rms( src ),
-            rms_stassis = rms( 'stassis' ) ) )
-        comp.set_dyninfo_vdos( 'Ca', *curve )
+    ds, d298, d716 = entropy_text( *full['stassis'], 500 )
+    text = vdos_stassis.format(
+        rms = rms( 'stassis' ), e0 = 1e3 * curves['stassis'][0][0],
+        msd = f'{msd["stassis"]:.4f}',
+        dmsd = f'{100 * abs( msd[293] / msd["stassis"] - 1 ):.1f}',
+        rms_heiroth = rms( 293 ), ds = ds, d298 = f'{float( d298 ):+.1f}',
+        d716 = d716, cv20 = f'{cv_excess( *full["stassis"], 20 ):.0f}' )
+    ds, d298, d716 = entropy_text( *full[293], 400 )
+    text_h = vdos_heiroth.format(
+        msd = f'{msd[293]:.4f}', lx = lx[293], lx_stassis = lx['stassis'],
+        rms = rms( 293 ), rms_stassis = rms( 'stassis' ), ds = ds,
+        d298 = f'{float( d298 ):+.1f}', d716 = d716 )
+    for src, f, t in ( ( 'stassis', fn, text ), ( 293, fn_heiroth, text_h ) ):
+        comp = composer( t )
+        comp.set_dyninfo_vdos( 'Ca', *curves[src] )
         matutils.write_ncmat( comp, f, where = 'output' )
 
 if __name__ == '__main__':

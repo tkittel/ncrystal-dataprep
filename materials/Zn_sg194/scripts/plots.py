@@ -22,7 +22,7 @@
 ################################################################################
 
 
-# Plots for the README: VDOS curves (old file, the same scaled by 0.978, own
+# Plots for the README: VDOS curves (old file, the same scaled by 0.977, own
 # DFPT, also per principal axis of the displacements), msd, U11 and U33
 # against the measured values of Nuss et al. 2010, Skelton and Katz 1968
 # and Merisalo and Larsen 1977 (and the model of Sears and Shelley 1991),
@@ -51,7 +51,7 @@ OLD = compare.old( 'Landolt-Boernstein VDOS (kept), uij shape of '
 ALT1 = compare.candidate( 'own DFPT (PBE, unstable at qz=c*/2)' )
 # The VDOS of the file with its energies scaled by SCALE: the entropy of
 # NIST-JANAF at 298.15K, less gamma T, implies phonons 2.3% softer.
-SCALE = 0.978
+SCALE = 0.977
 ALT2 = compare.candidate( f'VDOS of NCrystal 4.4.6 scaled by {SCALE}' )
 # R. J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), Table 4
 # (input/corruccini1960_zinc.csv): smoothed Cp per gram (atomic weight
