@@ -92,7 +92,7 @@ materials/<name>/
 ```toml
 stdlib = [ "Al_sg225.ncmat" ]          # data files of the standard library in results/
 slow = [ "fetch.py", "phonons.py" ]   # write input/ and output/ (run in this order)
-quick = [ "produce.py" ]              # write results/ from input/ and output/ only
+quick = [ "produce.py" ]              # write results/ (and a proposed output/MAT.ncmat) from input/ and output/ only
 patchid = 1                           # for delivery (see docs/delivery.md), with:
 changelog = "..."
 nctest_reason = "..."                 # if the physics changes (for refnc4d4.py)
