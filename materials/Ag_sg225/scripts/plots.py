@@ -31,6 +31,7 @@
 # file) and data from publications.
 
 import csv
+import functools
 import itertools
 
 import NCrystal as NC
@@ -87,6 +88,23 @@ def bvk_label():
     return compare.proposed( 'Born-von Karman, 4 neighbours, Kamitakahara'
                              ' and Brockhouse 1969' )
 
+def theta0_first( c ):
+    # Debye temperature at 0K (K) of a curve from compare.full_curve: that
+    # of the E^2 law below its first point, as NCrystal extends it (as
+    # compare.theta0_e2 for a data file). The first 401 points of c are the
+    # E^2 part.
+    E, g = c
+    return ( 3 * E[401]**2 / g[401] )**( 1 / 3 ) / compare.KB
+
+@functools.cache
+def theta0_model( name ):
+    # The same of the curve of a model of model_shells (bvk.curve of a 128^3
+    # mesh, as for the data file, which has 192^3: they agree within 0.1K
+    # for the models of Dutton et al. and of Kamitakahara and Brockhouse).
+    E, g = bvk.curve( bvk.mesh_energies( model_shells()[name], mass, 'fcc',
+                                         128, 16, 4 ) )
+    return theta0_first( compare.full_curve( ( E[0], E[-1] ), g ) )
+
 def read_csv( name ):
     lines = [ ln for ln in ( matutils.subdir( 'input' ) / name ).read_text()
               .splitlines() if ln and not ln.startswith( '#' ) ]
@@ -124,6 +142,17 @@ def drexel_shells( col ):
                                zz = c['4ZZ'] ) )
     return out
 
+def model_shells():
+    # Force constant matrices of the models compared, by name.
+    out = { f'Drexel lmax={k}' : drexel_shells( f'lmax{k}' )
+            for k in range( 1, 5 ) }
+    out['Dutton et al. Table 5'] = produce.dutton_shells()
+    out['Dutton et al. Table 5, 7YZ 44/3'] = produce.dutton_shells( 44 / 3 )
+    out['Kamitakahara and Brockhouse'] = produce.kamitakahara_shells()
+    out['Kamitakahara and Brockhouse, 3YZ +0.005'] = (
+        produce.kamitakahara_shells( 0.005 ) )
+    return out
+
 def model_rms( shells ):
     # rms deviation (THz) from the phonons of Drexel (nearest branch), by
     # branch and in all.
@@ -148,21 +177,12 @@ def bvk_numbers():
     sel = [ furukawa_T.index( t ) for t in at ]
     print( 'Cv/(Cp-gamma T)-1 and S/S-1 at ' + ', '.join(
         f'{t:g}' for t in at ) + ' K' )
-    th = compare.theta0( *compare.full_vdos( stdlib() ) )
+    th = compare.theta0_e2( stdlib() )
     print( f'  {fn}: ' + ' '.join( f'{x:+.3f}' for x in (
         compare.cv_file( stdlib(), T ) / cp - 1 )[sel] ) + ' S ' + ' '.join(
             f'{x:+.3f}' for x in ( compare.entropy_file( stdlib(), T ) / S
                                    - 1 )[sel] ) + f', theta0 {th:.1f} K' )
-    models = [ ( f'Drexel lmax={k}', drexel_shells( f'lmax{k}' ) )
-               for k in range( 1, 5 ) ]
-    models.append( ( 'Dutton et al. Table 5', produce.dutton_shells() ) )
-    models.append( ( 'Dutton et al. Table 5, 7YZ 44/3',
-                     produce.dutton_shells( 44 / 3 ) ) )
-    models.append( ( 'Kamitakahara and Brockhouse',
-                     produce.kamitakahara_shells() ) )
-    models.append( ( 'Kamitakahara and Brockhouse, 3YZ +0.005',
-                     produce.kamitakahara_shells( 0.005 ) ) )
-    for name, sh in models:
+    for name, sh in model_shells().items():
         Ew = bvk.mesh_energies( sh, mass, 'fcc', 64, 8, 4 )
         x, gx = bvk.vdos( Ew, 0.05 )
         dc = np.array( [ compare.cv( x, gx, t ) for t in T ] ) / cp - 1
@@ -170,7 +190,7 @@ def bvk_numbers():
         br, tot = model_rms( sh )
         print( f'  {name}: ' + ' '.join( f'{v:+.3f}' for v in dc[sel] )
                + ' S ' + ' '.join( f'{v:+.3f}' for v in ds[sel] )
-               + f', theta0 {compare.theta0( x, gx ):.1f} K, msd at 293.15 K'
+               + f', theta0 {theta0_model( name ):.1f} K, msd at 293.15 K'
                f' {bvk.msd( Ew, mass, 293.15 ):.5f} Aa^2, phonons rms'
                f' {tot:.3f} THz (' + ', '.join(
                    f'{k} {v:.3f}' for k, v in br.items() ) + ')' )
@@ -219,17 +239,15 @@ def low_t_numbers():
     print( 'Cv/(Cp-gamma T)-1 against Martin 1966 at ' + ', '.join(
         f'{t:g}' for t in at ) + ' K: file ' + ' '.join(
             f'{v:+.3f}' for v in df[sel] ) )
-    models = ( ( 'Dutton et al. Table 5', produce.dutton_shells() ),
-               ( 'Kamitakahara and Brockhouse',
-                 produce.kamitakahara_shells() ),
-               ( 'Kamitakahara and Brockhouse, 3YZ +0.005',
-                 produce.kamitakahara_shells( 0.005 ) ) )
+    models = [ ( k, model_shells()[k] ) for k in (
+        'Dutton et al. Table 5', 'Kamitakahara and Brockhouse',
+        'Kamitakahara and Brockhouse, 3YZ +0.005' ) ]
     for name, sh in models:
         x, gx = bvk.vdos( bvk.mesh_energies( sh, mass, 'fcc', 64, 8, 4 ),
                           0.05 )
         dm = np.array( [ compare.cv( x, gx, t ) for t in T ] ) / cl - 1
         print( f'  {name}: ' + ' '.join( f'{v:+.3f}' for v in dm[sel] )
-               + f', theta0 {compare.theta0( x, gx ):.1f} K' )
+               + f', theta0 {theta0_model( name ):.1f} K' )
     fur = dict( zip( furukawa_T, furukawa_cp, strict = True ) )
     print( 'Cp of Martin over Furukawa et al. - 1 at ' + ', '.join(
         f'{t:g}K {cp[list( T ).index( t )] / fur[t] - 1:+.3f}'
@@ -258,11 +276,9 @@ def low_t_numbers():
         print( f'  elastic constants of the slopes: C11 {c11:.1f}, C12'
                f' {c11 - 2 * cp:.1f}, C44 {c44:.1f}, (C11-C12)/2 {cp:.2f} GPa' )
     print( f'Debye temperature at 0 K: calorimetric (Martin) {th[0]:g} K,'
-           f' file {compare.theta0( *compare.full_vdos( stdlib() ) ):.1f}'
-           f' K, proposed file {compare.theta0_e2( bvk_file() ):.1f} K (E^2'
-           f' law below its first point), '
-           f'{compare.theta0( *compare.full_vdos( bvk_file() ) ):.1f} K'
-           ' (curve as extended)' )
+           f' file {compare.theta0_e2( stdlib() ):.1f} K, proposed file'
+           f' {compare.theta0_e2( bvk_file() ):.1f} K (E^2 law below the'
+           ' first point)' )
     # Share of the msd at 293.15 K of the modes below 6 meV in the model of
     # Kamitakahara and Brockhouse, and the msd with their energies 5% lower.
     E, w = produce.bvk_model()

@@ -98,7 +98,7 @@ at (1/4,1/4,1/4) and on 24d at (x,0,1/4), O on 48e) were reviewed
 together, with one method: measured room temperature cell, positions of a
 good refinement or else those of the Materials Project (DFT) scaled to
 that cell, uij shapes from phonondb and VDOS kept where phonondb agrees.
-Distances from `scripts/plots.py` (Aa):
+Distances from `scripts/plots.py` of each folder (Aa):
 
 | Oxide (new files) | a | source of a / positions | Ln(8b)-O | Ln(24d)-O | mean Ln(24d)-O |
 | --- | --- | --- | --- | --- | --- |
@@ -122,35 +122,34 @@ Checks of the method and the series:
   reproduce the refined distances of Ho2O3, Y2O3 and of Lu2O3 (Zeler et
   al.: 2.2392 and 2.1954, 2.2277, 2.2945) within 0.006 Aa, and those of
   Dy2O3 (Maslen et al. 1996) within 0.012 Aa.
-- uij from phonondb have the same shapes for all five (anisotropy, as in
-  `matutils.anisotropy`: 8b 0.39-0.42, 24d 0.096-0.108, O 0.31-0.32, all
-  above the threshold of 0.05), and their orientation is checked with
-  independent structure factors (below).
+- uij from phonondb have anisotropy (as in `matutils.anisotropy`) 0.42
+  on 8b, 0.096 on 24d and 0.31 on O, all above the threshold of 0.05.
+  The folders of the other four oxides compare their shapes. Their
+  orientation is checked with independent structure factors (below).
 - Maslen et al. 1996 (Acta Cryst. B 52, 414, Table 2) refined anisotropic
   uij of Y2O3, Dy2O3 and Ho2O3 at 293K (synchrotron X-ray, single
-  crystals). All their off-diagonal terms have the signs of phonondb, and
-  8b is elongated along [111] in both, more so in the measurement (U12/U11
-  0.17-0.21 against 0.13-0.14). Used instead of those of phonondb, they
-  change Bragg cross sections by 0.02-0.04% on average.
-- Their Ueq (8b and 24d weighted 1:3) are below the msd of the files at
-  293K for the cations: Y 0.00282, Dy 0.00315, Ho 0.00322 Aa^2, the files
-  19%, 22% and 13% above, phonondb 30%, 12% and 8% above. For O (0.00483,
-  0.00510, 0.00543 Aa^2) the files are +18%, +4% and -5%, phonondb +10%, +2%
-  and -6%. These X-ray Ueq come from a refinement with a goodness of fit of
-  7.5-9.2 and small, strongly absorbing crystals, so they may well be low
-  for the cations.
-- The phonondb calculations (PBEsol, no Born charges) have cells 1.2-1.5%
-  below the measured ones (Y2O3 0.6%). Their mean phonon energies of Ln
-  (18.1-18.3 meV) and O (50-53 meV) are within 2% of the VDOS curves of
-  the Dy, Ho, Lu and Tm files (from the 2018 version of phonondb). Their
-  msd at 293K are lower: 7-13% (Ln) and 3-5% (O) as given by phonopy,
-  4-10% (Ln) with the phonondb curves in NCrystal (`output/`), mostly from
-  the low-energy part. For Dy2O3 the heat capacity favours the curves of
-  the file: against the lattice part of Cp that Justice et al. 1969
-  estimate (see Validation), the file is 5.9% low at 25K and within 2.4%
-  from 50 to 350K, phonondb 13.5% low at 25K. The folders of Lu2O3 (no
-  crystal-field levels, against its measured Cp), Tm2O3 and Ho2O3 make
-  the same comparison for those files.
+  crystals). For Dy2O3 all their off-diagonal terms have the signs of
+  phonondb, and 8b is elongated along [111] in both, more so in the
+  measurement (U12/U11 0.21 against 0.14). Used instead of those of
+  phonondb, they change Bragg cross sections by 0.04% on average.
+- Their Ueq (8b and 24d weighted 1:3) of Dy is 0.00315 Aa^2: the msd at
+  293K of the file is 22% above it, that of phonondb 12%. For O (0.00510
+  Aa^2) the file is 4% above, phonondb 2%. These X-ray Ueq come from a
+  refinement with a goodness of fit of 7.5-9.2 (the three oxides) and
+  small, strongly absorbing crystals, so they may well be low for the
+  cations. The folders of Y2O3 and Ho2O3 make the same comparison.
+- The phonondb calculation (PBEsol, no Born charges) has a cell 1.2%
+  below the measured one (10.5424 against 10.6706 Aa). Its mean phonon
+  energies of Dy (18.12 meV) and O (50.30 meV) are 1.6% and 0.5% above
+  those of the VDOS curves of the file (from the 2018 version of
+  phonondb). Its msd at 293K are lower: 10% (Dy) and 3% (O) as given by
+  phonopy, 8% (Dy) and 2% (O) with the phonondb curves in NCrystal
+  (`output/`). The heat capacity favours the curves of the file: against
+  the lattice part of Cp that Justice et al. 1969 estimate (see
+  Validation), the file is 5.9% low at 25K and within 2.4% from 50 to
+  350K, phonondb 13.5% low at 25K. The folders of Ho2O3, Lu2O3 (no
+  crystal-field levels, against its measured Cp) and Tm2O3 make the same
+  comparisons for those files.
 
 ![Structures compared](results/plots/structures.svg)
 

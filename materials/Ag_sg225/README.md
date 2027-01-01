@@ -107,7 +107,7 @@ Brockhouse 1969, although no candidate passes all checks:
   constraint [3] under Table 4, 3(7YZ) = 7XY, gives 44/3 with 7XY = 44
   (Pt, Pd and Cu meet it within 1 dyn/cm, and the other constraints hold
   for Ag). With 44/3 the rms is 0.147 THz as printed, Cv rises from +1.1%
-  to +2.8% at 5 K (Debye temperature 223.5 K against 225.2 K) and the
+  to +2.8% at 5 K (Debye temperature 223.4 K against 225.7 K) and the
   msd by 0.3%. Used as printed.
 - W. A. Kamitakahara and B. N. Brockhouse, Phys. Lett. A 29 (1969) 639,
   https://doi.org/10.1016/0375-9601(69)91142-6: phonons at 296 K (figure
@@ -170,7 +170,11 @@ below.
 The models of Drexel 1972 (Table 2), of Table 5 of Dutton et al. 1972
 and of Kamitakahara and Brockhouse 1969 are computed with
 `ncdataprep.bvk` (64^3 mesh), the last also as the proposed data file
-`output/Ag_sg225.ncmat` (192^3 mesh).
+`output/Ag_sg225.ncmat` (192^3 mesh). Debye temperatures at 0 K are
+those of the E^2 law below the first point of the curve, of the data
+files and of curves of the models on a 128^3 mesh (192^3 gives the same
+within 0.1 K for the models of Dutton et al. and of Kamitakahara and
+Brockhouse).
 Against the 51 phonons of Drexel (nearest branch), Furukawa et al. less
 gamma T, and Butt et al. (msd 0.0100(3) Aa^2 at 293 K):
 
@@ -187,7 +191,7 @@ gamma T, and Butt et al. (msd 0.0100(3) Aa^2 at 293 K):
 | S/S-1, 20 K | +33% | +44% | +52% | +72% | -10% | +6.7% | +6.8% |
 | 100 K | +10.5% | +12% | +12% | +11% | -0.1% | +2.2% | +2.6% |
 | 298.15 K | +4.0% | +4.6% | +4.7% | +3.9% | -1.0% | 0.0% | +0.2% |
-| Debye temperature at 0 K [K] | 146.2 | 204.0 | 197.8 | 137.6 | 251.5 | 225.2 | 224.8 |
+| Debye temperature at 0 K [K] | 143.8 | 204.9 | 198.6 | 135.0 | 251.9 | 225.7 | 225.7 |
 | msd at 293.15 K [Aa^2] | 0.01089 | 0.01073 | 0.01104 | 0.01304 | 0.00818 | 0.00895 | 0.00898 |
 
 The model of Kamitakahara and Brockhouse is a fit to their own 68
@@ -198,7 +202,7 @@ candidate in `output/`. With 3YZ = +0.005 instead of -0.005 the rms is
 the same and Cv changes little from 20 K (+8.5% against +8.0% at 20 K,
 +6.4% against +6.3% at 30 K, the same from 50 K), but it rises at 10 K
 and below (+6.8% against +4.5% at 10 K, +5.2% against +1.6% at 5 K,
-Debye temperature 222.0 K against 224.8 K and the measured 226.6 K): the
+Debye temperature 222.9 K against 225.7 K and the measured 226.6 K): the
 negative sign, as read, agrees better.
 
 The models of Drexel, with the constants rounded to 0.1 N/m as printed,
@@ -235,9 +239,9 @@ Cv/(Cp-gamma T)-1:
 
 Debye temperatures at 0 K: calorimetric 226.6 K (Martin), 227.0 K from
 the elastic constants at 0 K (215.2 K at 300 K, sound velocities averaged
-over 20000 directions, density of the file's cell), file 146.2 K, model
-of Table 5 225.2 K (225.9 K from its slopes at q = 0.005), model of
-Kamitakahara and Brockhouse 224.8 K (225.7 K from its slopes). Sound
+over 20000 directions, density of the file's cell), file 143.8 K, model
+of Table 5 225.7 K (225.9 K from its slopes at q = 0.005), model of
+Kamitakahara and Brockhouse 225.7 K (225.7 K from its slopes). Sound
 velocities along [001], transverse and longitudinal, in m/s:
 
 | | T [001] | L [001] | T1 [110] | L [110] | T [111] | L [111] |
@@ -261,7 +265,7 @@ first point) with the calorimetric 226.6 K is in part by chance. Modes
 below 6 meV give 27.6% of its msd at 293.15 K: with their energies 5%
 lower (about the 4 to 6% of the transverse sound velocities) the msd
 would be 3.0% higher. The excess of Cv of 4 to 8% from 10 to 30 K comes
-from softer phonons away from the zone centre. The file is 36% low in
+from softer phonons away from the zone centre. The file is 37% low in
 Debye temperature: its excess of Cv starts in the elastic limit.
 
 ## Validation
