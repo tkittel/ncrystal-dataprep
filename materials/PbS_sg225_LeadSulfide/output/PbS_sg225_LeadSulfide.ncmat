@@ -31,13 +31,16 @@ NCMAT v8
 #
 # The VDOS curves were calculated from a shell model of the form of [1], with
 # both ions polarisable and nearest neighbour, Pb-Pb and S-S short range
-# forces, fitted to the phonon frequencies of PbS measured at 296K by
+# forces, fitted for PbS_sg225_LeadSulfide.ncmat (not one of the published
+# models of [2]) to the phonon frequencies of PbS measured at 296K by
 # inelastic neutron scattering [2] (rms deviation 6.8%) and to the
-# elastic constants used there, at a=5.9362Aa, on a mesh of 36^3 wave
-# vectors (Gaussian broadening of 0.3meV). Their mean squared displacements
-# at 293K, 0.0158Aa^2 (Pb) and 0.0139Aa^2 (S), compare with the
-# Debye-Waller factors measured by single crystal X-ray diffraction at 298K
-# [3], B=1.29(2)Aa^2 (Pb) and 1.23(4)Aa^2 (S), 0.0163Aa^2 and 0.0156Aa^2.
+# elastic constants and the high frequency dielectric constant used there,
+# at a=5.9362Aa, on a mesh of 36^3 wave vectors (Gaussian broadening of
+# 0.3meV), with the E^2 law of sound waves below 1meV. Their mean
+# squared displacements at 293K, 0.0156Aa^2 (Pb) and 0.0139Aa^2
+# (S), compare with the Debye-Waller factors measured by single crystal
+# X-ray diffraction at 298K [3], B=1.29(2)Aa^2 (Pb) and 1.23(4)Aa^2 (S),
+# 0.0163Aa^2 and 0.0156Aa^2.
 #
 # References:
 #  [1]: R. A. Cowley, W. Cochran, B. N. Brockhouse and A. D. B. Woods,
@@ -66,22 +69,22 @@ NCMAT v8
   element Pb
   fraction 1/2
   type vdos
-  vdos_egrid 0.002 0.03
-  vdos_density .013642 .025777 .046442 .082835 .15739 .31939 .51765 .82075 1
-     .54753 .12037 .066513 .10614 .17461 .26418 .28408 .28381 .24636 .13297
-     .054074 .011334 .0050326 .0052526 .0054047 .0059995 .0054047 .0057116
-     .0058908 .0055703 .0062303 .0058827 .0065263 .0066295 .0070695 .00761
-     .0082618 .0085443 .0056681 .0012705 .00036149 .00039625 .00048153 .00058148
-     .00070994 .00086746 .0010185 .0011141 .0012406 .0014883 .001984 .0031206
-     .0056871 .0095492 .0083379 .0013821 2.2618e-05 0
+  vdos_egrid 0.001 0.03
+  vdos_density .0027045 .0065888 .013642 .025777 .046442 .082835 .15739 .31939
+     .51765 .82075 1 .54753 .12037 .066513 .10614 .17461 .26418 .28408 .28381
+     .24636 .13297 .054074 .011334 .0050326 .0052526 .0054047 .0059995 .0054047
+     .0057116 .0058908 .0055703 .0062303 .0058827 .0065263 .0066295 .0070695
+     .00761 .0082618 .0085443 .0056681 .0012705 .00036149 .00039625 .00048153
+     .00058148 .00070994 .00086746 .0010185 .0011141 .0012406 .0014883 .001984
+     .0031206 .0056871 .0095492 .0083379 .0013821 2.2618e-05 0
 @DYNINFO
   element S
   fraction 1/2
   type vdos
-  vdos_egrid 0.002 0.03
-  vdos_density .0036383 .0056254 .0080444 .011117 .016211 .02639 .030695 .026175
-     .018438 .011963 .0072063 .0090258 .017128 .032622 .053252 .059885 .070544
-     .083596 .14119 .2649 .37579 .45738 .43481 .36125 .34635 .30673 .33309 .32199
-     .33145 .36239 .36461 .41325 .4462 .50673 .59556 .73997 1 .94986 .2543 .038668
-     .03894 .049613 .064377 .086748 .12557 .19885 .26655 .31175 .37299 .46046
-     .57156 .67794 .72636 .4692 .064033 .00089183 0
+  vdos_egrid 0.001 0.03
+  vdos_density .00095989 .0020695 .0036383 .0056254 .0080444 .011117 .016211
+     .02639 .030695 .026175 .018438 .011963 .0072063 .0090258 .017128 .032622
+     .053252 .059885 .070544 .083596 .14119 .2649 .37579 .45738 .43481 .36125
+     .34635 .30673 .33309 .32199 .33145 .36239 .36461 .41325 .4462 .50673 .59556
+     .73997 1 .94986 .2543 .038668 .03894 .049613 .064377 .086748 .12557 .19885
+     .26655 .31175 .37299 .46046 .57156 .67794 .72636 .4692 .064033 .00089183 0

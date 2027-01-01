@@ -14,32 +14,36 @@
   (I, 4.9 sigma) above the X-ray values of Geeta Krishna et al. 1998, and
   the msd of I is on average 23% above the 129I Moessbauer values of
   Kemerink et al. 1986 from 30 to 225 K. With the curves proposed below, Bragg
-  intensities at d = 0.8 to 1 Aa are 33 to 80% higher at 293 K. Total
+  intensities at d = 0.8 to 1 Aa are 34 to 82% higher at 293 K. Total
   cross sections of the polycrystal change by at most 0.5% (absorption
-  dominates), without Bragg scattering by up to 3.7% (near 1.5 Aa).
+  dominates), without Bragg scattering by up to 3.8% (near 1.5 Aa).
 - The phonondb calculation itself (PBEsol, with Born charges) is too soft
   in its TA modes: C44 is 19% below the measured value and the TA mode at
   X 13% below the frequency of Woods et al. 1963, so its Cv is still 29 to 33%
   above the measured one at 3 to 10 K.
-- **Proposed, not applied**, an empirical correction (the shell model
-  below, the only lattice dynamical candidate, misses the heat capacity
-  at 10 K by 8%): the
-  phonondb curves with the LO-TO splitting and their energies below 7 meV
-  scaled up by 8.4%, tapering to no change at 10 meV, fitted to the Cv of
-  Berg and Morrison from 3 to 30 K (`output/NaI_sg225_SodiumIodide.ncmat`,
-  the same as `output/NaI_sg225_SodiumIodide_scaled.ncmat`): Cv within 2.6%
-  from 3 to 270 K, msd at 295 K +0.1 and +0.6 sigma from Geeta Krishna et
-  al., msd of I on average 6.7% below Kemerink et al. from 30 to 225 K
-  (phonondb 6.9% above, both within the scatter of the points, but the
-  harmonic scaled curves lack the softening by thermal expansion, about 4%
-  in phonon energy at 298 K by the entropy). Plus header fixes (title, melting
+- No candidate agrees with all the measurements. **Proposed, not
+  applied**, an empirical correction (the shell model below, the only
+  lattice dynamical candidate, misses the heat capacity at 10 K by 8%):
+  the phonondb curves with the LO-TO splitting and their energies below
+  6 meV scaled up by 9.1%, tapering to no change at 10 meV, fitted to the
+  Cv of Berg and Morrison from 3 to 30 K
+  (`output/NaI_sg225_SodiumIodide.ncmat`, the same as
+  `output/NaI_sg225_SodiumIodide_scaled.ncmat`): Cv within 1.1% from 3 to
+  270 K (within the limits of error from 3 to 25 K except at 20 K, -0.7%
+  against 0.5%, and above the measured Cp by up to 0.5% at 30 to 50 K,
+  where the limits of error are 0.2%), msd at
+  295 K +0.1 and +0.6 sigma from Geeta Krishna et al., msd of I on average
+  7.2% below Kemerink et al. from 30 to 225 K (phonondb 6.9% above, both
+  within the scatter of the points, but the harmonic scaled curves lack
+  the softening by thermal expansion, about 4% in phonon energy at 298 K
+  by the entropy). Plus header fixes (title, melting
   point, dead phonondb address, OCLIMAX reference, DOIs, tool name, I at
   1/2,1/2,1/2). Alternatives: the phonondb curves unscaled
   (`output/NaI_sg225_SodiumIodide_phonondb.ncmat`), and the shell model VI
   of Cowley et al. 1963, fitted to the measured dispersion and
   recalculated (`output/NaI_sg225_SodiumIodide_cowley.ncmat`): the
   frequencies of Woods et al. within 1.9% rms, msd of I on average 1.7%
-  below Kemerink et al. (chi2 per point 2.9, scaled curves 10.6), msd at
+  below Kemerink et al. (chi2 per point 2.9, scaled curves 11.8), msd at
   295 K -0.7 and +1.4 sigma from Geeta Krishna et al., but Cv +2.6 to
   +8.0% from Berg and Morrison from 3 to 20 K (limits of error 0.5 to 2%).
 - No measured total cross sections of NaI exist in EXFOR. The I and Na
@@ -196,10 +200,11 @@ phonondb curves and scales their energies below e1 by s, tapering
 linearly to no change at 10 meV (below the LA mode at L, 9.6 meV, which
 phonondb gives within 1.3%). `scripts/phonons.py` fits s to the Cv of
 Berg and Morrison (Cp minus their Cp - Cv) from 3 to 30 K, weighted by
-their limits of error, for e1 of 4 to 8 meV: e1 = 7 meV and s = 1.084 fit
-best, within 1% from 3 to 30 K (e1 = 4 meV leaves Cv 5% low at 3 and 5 K).
-The scaled curves raise the second peak of I (LA modes, 8.6 meV in
-phonondb) by about 4%, in line with the LA mode at X, 9.9% above phonondb.
+their limits of error, for e1 of 4 to 8 meV: e1 = 6 meV and s = 1.091 fit
+best, within 0.7% from 3 to 30 K (e1 = 4 meV leaves Cv 5 to 6% low at 3
+and 5 K, e1 = 8 meV 3.7% high at 5 K). The scaled curves raise the second
+peak of I (LA modes, 8.6 meV in phonondb) by about 3%, the LA mode at X
+is 9.9% above phonondb.
 
 Measured displacements: Geeta Krishna et al. 1998 (X-ray powder, Cu Ka,
 295(3) K, corrected for thermal diffuse scattering, which raised B by
@@ -214,7 +219,7 @@ msd = -ln(f)/k^2 with k = 14.073/Aa. At 295 K:
 | Geeta Krishna et al. 1998 | 0.0333(32) | 0.0229(19) |
 | file | 0.04058 (+2.3 sigma) | 0.03224 (+4.9 sigma) |
 | phonondb | 0.03629 (+0.9 sigma) | 0.02787 (+2.6 sigma) |
-| scaled phonondb | 0.03362 (+0.1 sigma) | 0.02413 (+0.6 sigma) |
+| scaled phonondb | 0.03350 (+0.1 sigma) | 0.02399 (+0.6 sigma) |
 | shell model VI | 0.03124 (-0.7 sigma) | 0.02550 (+1.4 sigma) |
 
 The uncertainties of Kemerink et al. away from 4.2 K are relative to the
@@ -226,10 +231,10 @@ below the one at 30 K (0.481(13)) and far below 4.2 K: kept as printed,
 but left out of the averages. The points scatter by more than their
 uncertainties (92 K and 105 K: msd 0.00833 and 0.01019 Aa^2). From 30 to
 225 K the msd of I is on average +22.8% from the measured one for the file
-(chi2 per point 79), +6.9% for phonondb (7.9), -6.7% for the scaled
-curves (10.6) and -1.7% for the shell model VI (2.9). At 4.2 K (msd
+(chi2 per point 79), +6.9% for phonondb (7.9), -7.2% for the scaled
+curves (11.8) and -1.7% for the shell model VI (2.9). At 4.2 K (msd
 0.00258(34) Aa^2) the file is 9.7% above, phonondb 4.5% above, the
-scaled curves 2.4% below, the shell model 1.2% above:
+scaled curves 2.5% below, the shell model 1.2% above:
 
 ![msd](results/plots/msd.svg)
 
@@ -243,13 +248,22 @@ Moessbauer values extrapolated to 295 K differ by about 2 sigma). So the
 msd do not separate phonondb from the scaled curves, the heat capacity
 below 30 K does, by far. The shell model VI of Cowley et al. 1963 is the
 only candidate from a lattice dynamical model fitted to the measured
-dispersion. It is closest to the Moessbauer values and to the dispersion,
-but its Cv is 4.6% and 8.0% above the measured one at 5 and 10 K (limits
-of error 2% and 0.5%), where the scaled curves are fitted. So no single
-candidate agrees with all the measurements, and the scaled curves stay
-the proposal. The curves of the file are kept. Proposed, not applied: the
-scaled phonondb curves (`output/NaI_sg225_SodiumIodide.ncmat`), an
-empirical correction, with the shell model as the alternative.
+dispersion. It is closest to the Moessbauer values (-1.7%, chi2 per
+point 2.9, against -7.2% and 11.8 for the scaled curves), to the
+dispersion and to the entropy at 298.15 K (which implies phonon energies
+3.3% below its own, 4.0% for the scaled curves), but its Cv is above
+the measured Cp from 3 to 50 K beyond the limits of error, by up to 8.0%
+at 10 K (limit of error 0.5%). The scaled curves are within the limits
+of error from 3 to 25 K, the range they are fitted to, except at 20 K
+(-0.7%, limit of error 0.5%), but their Cv is
+also above the measured Cp at 30 to 50 K, by 0.3 to 0.5% (limit of error
+0.2%, all four candidates are above it at 40 and 50 K). So no candidate
+agrees with all the measurements: the scaled curves fit the heat
+capacity, the shell model the msd of I near room temperature, where the
+file is mostly used. The curves of the file are kept. Proposed, not
+applied: the scaled phonondb curves
+(`output/NaI_sg225_SodiumIodide.ncmat`), an empirical correction, with
+the shell model as the alternative.
 
 ## Validation
 
@@ -259,28 +273,33 @@ Debye temperatures, and Cv/Cv(measured) - 1:
 
 ![Heat capacity, low temperatures](results/plots/thermo_low.svg)
 
-| T [K] | 3 | 5 | 10 | 20 | 30 | 100 | 270 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| file | +112% | +95% | +54% | +16% | +8.1% | +1.2% | +0.2% |
-| phonondb | +29% | +33% | +30% | +11% | +5.8% | +0.9% | +0.2% |
-| scaled phonondb | +1.6% | +2.6% | +1.4% | -0.8% | +0.4% | +0.5% | +0.1% |
-| shell model VI | +2.6% | +4.6% | +8.0% | +3.8% | +2.2% | +0.3% | +0.1% |
+| T [K] | 3 | 5 | 10 | 20 | 30 | 50 | 100 | 270 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| file | +112% | +95% | +54% | +16% | +8.1% | +3.7% | +1.2% | +0.2% |
+| phonondb | +29% | +33% | +30% | +11% | +5.8% | +2.7% | +0.9% | +0.2% |
+| scaled phonondb | -0.6% | +0.2% | -0.1% | -0.7% | +0.6% | +1.1% | +0.5% | +0.1% |
+| shell model VI | +2.6% | +4.6% | +8.0% | +3.8% | +2.2% | +1.0% | +0.3% | +0.1% |
 
-The Cv of the shell model gives a Debye temperature of 161.9 K at 2 K
-(scaled curves 162.4 K, phonondb 149.9 K, file 125.8 K, measured 163(1)
-K as T -> 0). At 100 K Cowley et al. give 5.0665 cal/(g atom K) for their
+Beyond the limits of error (2% at 3 K, 0.5% from 10 to 20 K, 0.2%
+above), the harmonic Cv is above the measured Cp from 3 to 80 K for the
+file (by up to 112%), from 3 to 60 K for phonondb (up to 32.8%), from 30
+to 50 K for the scaled curves (up to 0.5%) and from 3 to 50 K for the
+shell model (up to 8.0%). The Cv of the shell model gives a Debye
+temperature of 161.9 K at 2 K (scaled curves 163.6 K, phonondb 149.9 K,
+file 125.8 K, measured 163(1) K as T -> 0). At 100 K Cowley et al. give
+5.0665 cal/(g atom K) for their
 model VI against 5.0465 measured (+0.4%, Table VI), the recalculated
 model +0.3% (Cv of Berg and Morrison).
 
 Against NIST-JANAF (Cp and S per mol of atoms): Cv is 0.7 to 1.5% below
 Cp at 100 K for all four, 6.2 to 6.3% at 298.15 K (thermal expansion).
 The entropy implies phonon energies higher than those of the curves by
-6.1%, 3.8% and 1.5% at 100, 200 and 298.15 K (file), 3.7%, 1.5% and -0.7%
-(phonondb), -0.2%, -2.0% and -4.0% (scaled phonondb) and +0.8%, -1.2%
+6.1%, 3.8% and 1.5% at 100, 200 and 298.15 K (file), 3.7%, 1.5% and -0.6%
+(phonondb), -0.1%, -1.9% and -4.0% (scaled phonondb) and +0.8%, -1.2%
 and -3.3% (shell model VI). At 298.15 K the
 harmonic entropy of the file exceeds the measured one, which includes the
 softening by thermal expansion: the file is too soft. The scaled curves
-fit the entropy at 100 K within 0.2% and fall below it at higher
+fit the entropy at 100 K within 0.1% and fall below it at higher
 temperatures as the expansion softens the crystal (Cp - Cv of Berg and
 Morrison):
 
@@ -288,12 +307,12 @@ Morrison):
 
 No measured total cross sections of NaI (see Sources). The files at
 293.15 and 77 K: the total cross sections of the polycrystal differ by at
-most 0.5%, without Bragg scattering the scaled phonondb curves are up to
-3.7% (293.15 K, near 1.5 Aa) and 4.6% (77 K, near 0.85 Aa) below the
+most 0.6%, without Bragg scattering the scaled phonondb curves are up to
+3.8% (293.15 K, near 1.5 Aa) and 4.7% (77 K, near 0.85 Aa) below the
 file, the phonondb curves 1.9% and 2.4%, the shell model 3.5% and 4.3%.
 The
 Bragg intensities (F^2 with the Debye-Waller factors) of the scaled
-phonondb curves are 33 to 80% above those of the file at d = 0.79 to 1.02
+phonondb curves are 34 to 82% above those of the file at d = 0.79 to 1.02
 Aa at 293.15 K (8 to 18% at 77 K), those of the phonondb curves 18 to 32%
 (4 to 8%), those of the shell model 12 to 63% (2 to 14%):
 

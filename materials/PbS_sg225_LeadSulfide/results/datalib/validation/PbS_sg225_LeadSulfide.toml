@@ -1,7 +1,7 @@
 summary = """
 Lead sulfide (galena, rock salt structure), stable up to the melting point at 1386.5K. The lattice parameter is that of the NBS powder pattern, a=5.9362Aa at 26C. Both sites are cubic (isotropic displacements). The VDOS curves come from a shell model fitted to the phonon frequencies of PbS measured at 296K by inelastic neutron scattering (Elcombe 1967, rms deviation 6.8%).
 
-Their mean squared displacements at 120 to 298K are 2 to 7% (Pb) and 9 to 14% (S) below the Debye-Waller factors measured by single crystal X-ray diffraction (Noda et al. 1987). The harmonic heat capacity is 1% below the calorimetry of Eastman and Rodebush (1918) from 64 to 283K, and within 2% of NIST-JANAF from 100 to 298K. Two DFT phonon calculations (phonondb and Materials Project) have imaginary modes, and give displacements 15 to 21% below the measured ones for Pb or S. No measured total cross sections were found.
+Their mean squared displacements at 120 to 298K are 3 to 8% (Pb) and 9 to 14% (S) below the Debye-Waller factors measured by single crystal X-ray diffraction (Noda et al. 1987). The harmonic heat capacity is 1% below the calorimetry of Eastman and Rodebush (1918) from 64 to 283K (rejected by NIST-JANAF above 200K), and within 2% of NIST-JANAF from 100 to 298K. Two DFT phonon calculations (phonondb and Materials Project) have imaginary modes, and give displacements 15 to 21% below the measured ones for Pb or S. No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -25,9 +25,9 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Calorimetry of Eastman and Rodebush 1918 (natural galena, 64 to 283 K, error thought not to exceed 1%) and NIST-JANAF table Pb-008 (from 100 K). The harmonic Cv of the shell model is -0.9% (below 100 K) and -1.0% (above 100 K) from the Cp of Eastman and Rodebush, and +0.2%, -1.7% and -2.0% from NIST-JANAF at 100, 200 and 298.15 K. Above 100 K Cp exceeds the harmonic Cv more and more (thermal expansion and anharmonicity, Cp - Cv alone is about 0.4% at room temperature)."
+comment = "Calorimetry of Eastman and Rodebush 1918 (natural galena, 64 to 283 K, error thought not to exceed 1%) and NIST-JANAF table Pb-008 (from 100 K), whose Cp below 300 K rests on Parkinson and Quarrington 1954 and Anderson 1932 and which rejected the values of Eastman and Rodebush above 200 K as high. The harmonic Cv of the shell model is -0.9% (below 100 K) and -1.0% (above 100 K) from the Cp of Eastman and Rodebush, and +0.2%, -1.7% and -2.0% from NIST-JANAF at 100, 200 and 298.15 K. The plot ends at 150 K, where Cp - Cv (T V beta^2 K, with the expansion of the cells of Noda et al. 1987 and the elastic constants used by Elcombe 1967) becomes larger than the differences between the candidates: 1.7 to 2.4% of Cv, the candidates differ by 1.4% (at 298.15 K 3.2 to 4.3% of Cv, the candidates differ by 0.4%)."
 xmin = 5
-xmax = 1300
+xmax = 150
 
 [[plot.data]]
 literature = "eastman1918_pbs"
@@ -43,7 +43,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table Pb-008 (melting point 1386.5 K). The entropy implies phonon energies which differ from those of the shell model by +4.2%, +3.0% and +2.1% at 100, 200 and 298.15 K, positive where the curves have the lower phonon energies. The entropy at 100 K depends on the heat capacity below 100 K, where NIST-JANAF rests on calorimetry from 20 K."
+comment = "NIST-JANAF table Pb-008 (melting point 1386.5 K). The entropy implies phonon energies which differ from those of the shell model by +4.1%, +3.0% and +2.1% at 100, 200 and 298.15 K, positive where the curves have the lower phonon energies. The entropy at 100 K depends on the heat capacity below 100 K, where NIST-JANAF rests on calorimetry from 20 K."
 xmin = 5
 xmax = 1300
 
@@ -56,7 +56,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Pb"
 cfg = [""]
-comment = "Debye-Waller factors of Pb in PbS from single crystal X-ray diffraction at 120 to 298 K (Noda et al. 1987, Mo Kalpha, corrected for absorption and thermal diffuse scattering), at 293 K with Ag Kalpha (Noda et al. 1983, B = 1.283(3) Aa^2) and from neutron powder diffraction at room temperature (Noda et al. 1987, B = 1.1(1) Aa^2), and on request the recommended value of Butt et al. 1993 (X-ray powder). The mean squared displacements of the shell model are -6.6% to -1.6% from Noda et al. 1987."
+comment = "Debye-Waller factors of Pb in PbS from single crystal X-ray diffraction at 120 to 298 K (Noda et al. 1987, Mo Kalpha, corrected for absorption and thermal diffuse scattering), at 293 K with Ag Kalpha (Noda et al. 1983, B = 1.283(3) Aa^2) and from neutron powder diffraction at room temperature (Noda et al. 1987, B = 1.1(1) Aa^2), and on request the recommended value of Butt et al. 1993 (X-ray powder). The mean squared displacements of the shell model are -7.7% to -2.7% from Noda et al. 1987."
 xmin = 5
 xmax = 600
 
@@ -81,7 +81,7 @@ extra = true
 kind = "msd"
 title = "displacements of S"
 cfg = [""]
-comment = "Debye-Waller factors of S in PbS from single crystal X-ray diffraction at 120 to 298 K (Noda et al. 1987, Mo Kalpha, corrected for absorption and thermal diffuse scattering), at 293 K with Ag Kalpha (Noda et al. 1983, B = 1.247(11) Aa^2) and from neutron powder diffraction at room temperature (Noda et al. 1987, B = 1.0(3) Aa^2), and on request the recommended value of Butt et al. 1993 (X-ray powder). The mean squared displacements of the shell model are -14.3% to -8.9% from Noda et al. 1987."
+comment = "Debye-Waller factors of S in PbS from single crystal X-ray diffraction at 120 to 298 K (Noda et al. 1987, Mo Kalpha, corrected for absorption and thermal diffuse scattering), at 293 K with Ag Kalpha (Noda et al. 1983, B = 1.247(11) Aa^2) and from neutron powder diffraction at room temperature (Noda et al. 1987, B = 1.0(3) Aa^2), and on request the recommended value of Butt et al. 1993 (X-ray powder). The mean squared displacements of the shell model are -14.1% to -8.7% from Noda et al. 1987."
 xmin = 5
 xmax = 600
 

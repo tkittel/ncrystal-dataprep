@@ -12,19 +12,22 @@
   of all modes. Their msd are 8 to 12% (Pb) and 5 to 11% (S) below the
   Debye-Waller factors of Noda et al. 1987 (X-ray single crystal, 120 to
   298K). Their harmonic Cv is 1.6% below the calorimetry of Eastman and
-  Rodebush 1918 (64 to 283K) on average (2.3% below 100K), and within
-  2.1% of NIST-JANAF from 100 to 298.15K. Given the instability, they are
+  Rodebush 1918 (64 to 283K) on average (2.3% below 100K), which
+  NIST-JANAF rejected above 200K as high, and within 2.1% of NIST-JANAF
+  from 100 to 298.15K. Given the instability, they are
   surprisingly close to the measurements.
 - **Proposed, not applied** (`output/PbS_sg225_LeadSulfide.ncmat`, own
   calculation): the curves of a shell model fitted to the phonon
   frequencies measured at 296K (Elcombe 1967, 58 values, rms deviation
-  6.8%). msd 2 to 7% (Pb) and 9 to 14% (S) below Noda et al. 1987, Cv 0.9
-  to 1.0% below Eastman and Rodebush, within 2.0% of NIST-JANAF from 100
-  to 298.15K, and the lowest Debye temperature from Cv (132K near 12K)
-  close to the 135K that Cardona et al. 2007 give from calorimetry down to
-  2K. Pb dominates the Bragg intensities (b^2 eleven times that of S), so
-  the better Pb displacements matter most: Bragg intensities below d=1 Aa
-  4.2 to 5.4% lower than the file at 293.15K. But the NIST-JANAF entropy at
+  6.8%). msd 3 to 8% (Pb) and 9 to 14% (S) below Noda et al. 1987, Cv 0.9
+  to 1.0% below Eastman and Rodebush (weak evidence, see Validation),
+  within 2.0% of NIST-JANAF from 100 to 298.15K, and the lowest Debye
+  temperature from Cv (132K near 12K) close to the 135K that Cardona et
+  al. 2007 give from calorimetry down to 2K. Pb dominates the Bragg
+  intensities (b^2 eleven times that of S), so the better Pb displacements
+  matter most: at 293.15K the F^2 of the reflections at d = 0.50 to 1.05
+  Aa are 1.7 to 7.0% (all indices even) and 5.2 to 19.8% (all odd) lower
+  than with the file. But the NIST-JANAF entropy at
   100K is 4% (1.6 J/(K mol)) below that of the shell model and matches the
   file, which the available low temperature data can not settle (see Open
   issues). Plus header fixes (title, melting point, dead phonondb address,
@@ -126,12 +129,14 @@ proposed file):
   283K, error thought not to exceed 1% (`input/eastman1918_table6.csv`, per
   mol of PbS, which the magnitude shows although the tables are headed
   atomic heat capacities, converted with their 1 J = 0.2391 cal).
+  NIST-JANAF (Pb-008) considered these values but rejected them above
+  200K as high.
 - M. Cardona et al. 2007 (arXiv 0705.1804, Phys. Rev. B 76, 075211): Cp
   of PbS from 1.8 to 270K, in figures only. Its text gives the Debye
   temperature from Cv: 210K for T to 0, a minimum of 135K at about 20K,
-  about 230K above 230K, Cp-Cv=0.18 J/(K mol) at 280K, and their data
-  agree with Parkinson and Quarrington within error bars. Used only as
-  these numbers.
+  about 230K above 230K, Cp-Cv=0.18 J/(K mol) at 280K (too small, see
+  Validation), and their data agree with Parkinson and Quarrington within
+  error bars. Used only as these numbers.
 - A. H. Romero et al. 2008 (arXiv 0808.3152, Phys. Rev. B 78, 224302):
   lattice properties of PbS, PbSe and PbTe, measured data in figures
   only, not used.
@@ -176,11 +181,27 @@ calculation.
 | | msd at 293K, Pb | S [Aa^2] | mean energy, Pb | S [meV] | weight below 5 meV, Pb |
 | --- | --- | --- | --- | --- | --- |
 | file (NCrystal 4.4.6) | 0.01480 | 0.01447 | 7.54 | 19.83 | 0.128 |
-| shell model (proposed) | 0.01576 | 0.01391 | 7.09 | 19.66 | 0.169 |
+| shell model (proposed) | 0.01558 | 0.01394 | 7.09 | 19.66 | 0.168 |
 | phonondb with NAC | 0.01359 | 0.01515 | 7.73 | 20.13 | 0.083 |
 | Materials Project | 0.01467 | 0.01277 | 7.59 | 21.05 | 0.107 |
 
 ![VDOS](results/plots/vdos.svg)
+
+Grid start: NCrystal extends a VDOS below its first point as E^2. The
+shell model curves are converged in the mesh from 1 meV (36^3 and 72^3
+give the same g/E^2 within 0.2%), while below it the Gaussian broadening
+of 0.3 meV raises g/E^2 (Pb: 1.15e6 at 0.5 meV against 1.00e6 at 1 meV,
+in 1/eV^3 for the curve normalised to 1). Above 1 meV g/E^2 of Pb rises
+quickly (by 26% from 1 to 2 meV, 52% to 2.5 meV), as the TA branches
+soften, and at 1 meV it is still 27% above the Debye limit of the
+elastic constants of the model (Debye temperature for T -> 0 218 K, g/E^2
+of Pb 7.87e5). The curves start at 1 meV: 3.3% of the 1/E^2 weight of Pb
+(and of S) lies below it, against 8.2% (Pb) and 6.2% (S) for a start at
+2 meV, which gives a Pb msd at 293K 1.2% higher (0.01576 Aa^2, S 0.01390)
+and a Debye temperature from Cv at 2K of 189 K instead of 201 K. If g/E^2
+fell to the Debye limit below 1 meV, the Pb msd would be at most about
+0.7% lower. The DFT curves (phonopy meshes) are noisy below 2 meV, where they
+start.
 
 ### Phonon dispersion
 
@@ -224,7 +245,7 @@ Measured Debye-Waller factors as msd B/(8 pi^2) against the candidates:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Noda et al. 1987, B [Aa^2] | 0.54(2) | 0.69(2) | 0.88(2) | 1.08(2) | 1.29(2) | 0.58(4) | 0.71(4) | 0.89(5) | 1.04(5) | 1.23(4) |
 | file | -9.5% | -12.3% | -9.0% | -7.6% | -8.0% | -8.3% | -11.1% | -9.5% | -5.3% | -5.7% |
-| shell model | -3.7% | -6.6% | -3.0% | -1.6% | -1.9% | -11.4% | -14.3% | -12.9% | -8.9% | -9.3% |
+| shell model | -4.8% | -7.7% | -4.2% | -2.7% | -3.1% | -11.2% | -14.1% | -12.7% | -8.7% | -9.1% |
 | phonondb | -16.7% | -19.4% | -16.4% | -15.1% | -15.5% | -4.5% | -7.3% | -5.4% | -0.9% | -1.2% |
 | Materials Project | -10.3% | -13.0% | -9.8% | -8.4% | -8.8% | -17.8% | -20.8% | -19.8% | -16.3% | -16.8% |
 
@@ -232,9 +253,9 @@ At room temperature (293K) against the other measurements:
 
 | | B_Pb | B_S [Aa^2] | file Pb, S | shell model Pb, S | phonondb Pb, S | Materials Project Pb, S |
 | --- | --- | --- | --- | --- | --- | --- |
-| Noda et al. 1983 (X-ray, Ag Kalpha) | 1.283(3) | 1.247(11) | -9.0%, -8.4% | -3.0%, -12.0% | -16.4%, -4.1% | -9.8%, -19.2% |
-| Noda et al. 1987 (neutron powder) | 1.1(1) | 1.0(3) | +6.1%, +14.2% | +13.1%, +9.7% | -2.5%, +19.5% | +5.2%, +0.8% |
-| Butt et al. 1993 (recommended, X-ray powder) | 1.36(10) | 0.78(3) | -14.1%, +46.4% | -8.5%, +40.7% | -21.2%, +53.3% | -14.9%, +29.2% |
+| Noda et al. 1983 (X-ray, Ag Kalpha) | 1.283(3) | 1.247(11) | -9.0%, -8.4% | -4.2%, -11.8% | -16.4%, -4.1% | -9.8%, -19.2% |
+| Noda et al. 1987 (neutron powder) | 1.1(1) | 1.0(3) | +6.1%, +14.2% | +11.7%, +10.0% | -2.5%, +19.5% | +5.2%, +0.8% |
+| Butt et al. 1993 (recommended, X-ray powder) | 1.36(10) | 0.78(3) | -14.1%, +46.4% | -9.6%, +41.1% | -21.2%, +53.3% | -14.9%, +29.2% |
 
 The X-ray single crystal data (corrected for thermal diffuse scattering)
 are the most precise. The two X-ray studies differ by 0.5% for Pb and
@@ -242,11 +263,18 @@ are the most precise. The two X-ray studies differ by 0.5% for Pb and
 (S) lower, with uncertainties of 9% and 30%. The S value of Butt et al.
 1993 is far below all others. No candidate fits both elements: the shell
 model is best for Pb, phonondb for S, the file is in between. As Pb has
-eleven times the b^2 of S, the Bragg intensities follow Pb: proposed
-against the file at 0.6, 0.8, 1, 1.5, 2 and 4 Aa -5.4%, -5.0%, -4.2%,
--2.5%, -1.7% and -0.4% at 293.15K, -3.4%, -2.3%, -1.6%, -0.8%, -0.5% and
--0.1% at 77K (phonondb +7.8% to +0.6% at 293.15K, Materials Project +2.0%
-to +0.3%). Total cross sections differ by at most 0.90% (0.3 to 10 Aa) at
+eleven times the b^2 of S, the Bragg intensities follow Pb. Per
+reflection, at d = 0.50 to 1.05 Aa and 293.15K, F^2 of the proposed file
+is 1.7% (440) to 7.0% (10 6 2) below that of the file for the
+reflections with all indices even (Pb and S in phase) and 5.2% (531) to
+19.8% (973) below for those with all odd (in opposite phase), at 77K
+0.5 to 2.0% and 1.4 to 5.2% (phonondb +2.8 to +13.1% and +8.2 to +36.0%
+at 293.15K, Materials Project +1.8 to +8.5% and -2.2 to -9.6%). The
+Bragg cross sections of the polycrystal at wavelengths of 0.6, 0.8, 1,
+1.5, 2 and 4 Aa are -4.3%, -4.0%, -3.4%, -2.0%, -1.3% and -0.4% from the
+file at 293.15K, -2.8%, -1.9%, -1.3%, -0.6%, -0.4% and -0.1% at 77K
+(phonondb +7.8% to +0.6% at 293.15K, Materials Project +2.0% to +0.3%).
+Total cross sections differ by at most 0.81% (0.3 to 10 Aa) at
 293.15K.
 
 ### Decision
@@ -255,8 +283,9 @@ The curves of the file are kept. Proposed, not applied: the shell model
 curves, which rest on the measured phonon frequencies of the crystal at
 room temperature instead of unstable DFT force constants, and which are
 closer to the measured Pb displacements (which set the Bragg intensities),
-to the calorimetry of Eastman and Rodebush and to the lowest Debye
-temperature of Cardona et al. They are further from the measured S
+to the calorimetry of Eastman and Rodebush (weak evidence, see
+Validation) and to the lowest Debye temperature of Cardona et al. They
+are further from the measured S
 displacements and from the NIST-JANAF entropy below 300K (see
 `open.json`).
 
@@ -269,16 +298,27 @@ and the change of the phonon energies implied by the JANAF entropy
 | | Cv/Cp-1, 100K | 200K | 298.15K | 400K | entropy, 100K | 200K | 298.15K | 400K |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | file | -0.6% | -1.9% | -2.1% | -2.8% | -0.1% | -0.8% | -1.6% | -2.3% |
-| shell model | +0.2% | -1.7% | -2.0% | -2.8% | +4.2% | +3.0% | +2.1% | +1.4% |
+| shell model | +0.2% | -1.7% | -2.0% | -2.8% | +4.1% | +3.0% | +2.1% | +1.4% |
 | phonondb | -1.2% | -2.1% | -2.2% | -2.9% | -2.2% | -2.8% | -3.6% | -4.2% |
 | Materials Project | -2.6% | -2.5% | -2.4% | -3.0% | -3.6% | -4.4% | -5.2% | -5.8% |
 
-Cp-Cv is about 0.4% at room temperature (Cardona et al.), so the
-remaining deficit of 1.6% at 298.15K is anharmonic. The entropies at
-298.15K are 91.34 (JANAF), 90.56 (file), 92.36 (shell model), 89.58
-(phonondb) and 88.76 J/(K mol) (Materials Project). From 100 to 298.15K
-JANAF gains 50.05 J/(K mol), the file 49.32 and the shell model 49.45:
-the difference between file and shell model lies below 100K.
+Cp - Cv = T V beta^2 K_T, with the linear expansion of the cells of Noda
+et al. 1987 (1.69e-5/K fitted from 120 to 298K, 1.98e-5/K from 120 to
+250K, as the cell at 298K lies below the trend) and the bulk modulus of
+the elastic constants used by Elcombe, (C11 + 2 C12)/3 = 63 GPa, is 1.3
+to 1.8% of Cv at 100K, 1.7 to 2.4% at 150K and 3.2 to 4.3% at 298.15K.
+So the deficit of the harmonic Cv against the Cp of NIST-JANAF, 2.0 to
+2.4% at 298.15K, is within Cp - Cv. Cardona et al. give Cp - Cv = 0.18
+J/(K mol) at about 280K (arXiv 0705.1804, p. 2), which is what their equation (1)
+gives with the linear instead of the volume expansion coefficient (the
+volume coefficient gives 1.4 to 2.0 J/(K mol)). From about 150K Cp - Cv
+is larger than the differences between the candidates (1.4% at 150K,
+0.4% at 298.15K), so the heat capacity plot of the validation page ends
+at 150K. The entropies at 298.15K are 91.34 (JANAF), 90.56 (file), 92.35
+(shell model), 89.58 (phonondb) and 88.77 J/(K mol) (Materials Project).
+From 100 to 298.15K JANAF gains 50.05 J/(K mol), the file 49.33 and the
+shell model 49.44: the difference between file and shell model lies
+below 100K.
 
 ![Heat capacity](results/plots/thermo.svg)
 
@@ -291,14 +331,19 @@ Eastman and Rodebush (circles) and NIST-JANAF (squares):
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cardona et al. 2007 (text) | | | 210 (T to 0) | | minimum 135 (about 20K) | | about 230 |
 | file | -2.3% | -1.3% | 169 | 141 | 148 | 196 | 231 |
-| shell model | -0.9% | -1.0% | 189 | 134 | 142 | 191 | 229 |
+| shell model | -0.9% | -1.0% | 201 | 134 | 142 | 191 | 229 |
 | phonondb | -3.1% | -1.7% | 179 | 147 | 152 | 198 | 235 |
 | Materials Project | -4.9% | -2.4% | 166 | 143 | 150 | 203 | 242 |
 
 The shell model is closest to Eastman and Rodebush below 100K and to the
 low temperature Debye temperatures that Cardona et al. give (their T to 0
-value includes calculations). The Cp of Eastman and Rodebush scatters by
-about 1% point to point. At 100K it is 0.9% above NIST-JANAF.
+value includes calculations, the elastic constants of the shell model
+give 218 K). This is weak evidence: the Cp of Eastman and Rodebush
+scatters by about 1% point to point, about their stated error and the
+difference between file and shell model below 100K (1.4 points), at 100K
+it is 0.9% above NIST-JANAF, and NIST-JANAF, whose Cp below 300K rests on
+Parkinson and Quarrington 1954 and Anderson 1932, rejected it above 200K
+as high (table Pb-008, text).
 
 No measured total cross sections of PbS (see Sources). File and proposed
 file at 293.15 and 77K:
@@ -318,7 +363,8 @@ NCrystal element data.
 
 Delivered to ncrystal-datalib (`results/datalib/`, written by
 `scripts/plots.py`): plots of the heat capacity against Eastman and
-Rodebush 1918 and NIST-JANAF, of the entropy against NIST-JANAF, of the
+Rodebush 1918 and NIST-JANAF up to 150K, of the entropy against
+NIST-JANAF, of the
 msd of Pb and of S against Noda et al. 1987, Noda et al. 1983 and the
 neutron powder values (Butt et al. 1993 on request), of the phonon
 dispersion (Elcombe 1967 against the shell model, phonondb and the
@@ -365,7 +411,7 @@ forces was not tried separately. The VDOS per element and the msd come
 from a 36^3 shifted mesh with a Gaussian broadening of 0.3 meV
 (`output/vdos_shellmodel.txt`, `output/shellmodel.json`), and
 `scripts/produce.py` writes `output/PbS_sg225_LeadSulfide.ncmat` from
-them. The fit takes a few seconds, the whole script about a minute on one
+them, with the curves from 1 meV (see Candidates). The fit takes a few seconds, the whole script about a minute on one
 core.
 
 The same script recalculates Elcombe's models I to III from her Table 2
@@ -397,16 +443,16 @@ recalculated, its VDOS is in a figure only.
   (proposed): a choice for the maintainer, the default (keep) was taken
   (see `open.json`). If taken, the validation page is written for it.
 - The heat capacity below 100K: NIST-JANAF (entropy 41.30 J/(K mol) at
-  100K) matches the file (41.24), the shell model gives 42.92. Cardona et
+  100K) matches the file (41.24), the shell model gives 42.91. Cardona et
   al. give a lowest Debye temperature of 135K (shell model 132K, file
   139K, phonondb 144K, Materials Project 141K, all near 12K), with their
   data only in figures. The table of Parkinson and Quarrington 1954
   (paper wanted, see `open.json`) would settle it.
 - mp-21276 is a distorted cell in the Materials Project: for
   UPSTREAM_ERRORS.md.
-- The free carriers of natural galena (1e17 to 1e19 per cm^3) lower the
-  LO frequency near the zone centre (Elcombe), which a VDOS can not
-  follow. It matters little for the VDOS.
+- The free carriers of natural galena ((1 to 2) x 1e19 per cm^3 in the
+  crystal of Elcombe) lower the LO frequency near the zone centre, which
+  a VDOS can not follow. It matters little for the VDOS.
 
 ## References
 

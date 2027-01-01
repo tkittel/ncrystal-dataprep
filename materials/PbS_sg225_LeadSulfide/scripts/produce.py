@@ -48,6 +48,13 @@ a = 5.9362
 elements = ( 'Pb', 'S' )
 phonondb_url = ( 'https://mdr.nims.go.jp/datasets/6c97c259-6390-4865-a396-'
                  'bdeca24bee2e' )
+# Grid start of the VDOS curves (eV). Those of the shell model start at 1meV:
+# there they are converged in the mesh (36^3 and 72^3 agree), below it the
+# Gaussian broadening (0.3meV) raises g/E^2. From 1 to 2meV g/E^2 of Pb
+# rises by 26% (the TA branches soften quickly), so a start at 2meV would
+# put 8% of the 1/E^2 weight of Pb on the E^2 law below it, 1meV 3%. The
+# DFT curves (phonopy meshes) are noisy below 2meV, where they start.
+EMIN = { 'shellmodel' : 0.001, 'phonondb' : 0.002, 'mp' : 0.002 }
 
 header = """
 Lead sulfide (PbS, galena, cubic, SG-225 / Fm-3m)
@@ -87,13 +94,16 @@ uij).
 vdos_shellmodel = """
 The VDOS curves were calculated from a shell model of the form of [1], with
 both ions polarisable and nearest neighbour, Pb-Pb and S-S short range
-forces, fitted to the phonon frequencies of PbS measured at 296K by
+forces, fitted for PbS_sg225_LeadSulfide.ncmat (not one of the published
+models of [2]) to the phonon frequencies of PbS measured at 296K by
 inelastic neutron scattering [2] (rms deviation {rms:.1f}%) and to the
-elastic constants used there, at a={a_model}Aa, on a mesh of {n}^3 wave
-vectors (Gaussian broadening of 0.3meV). Their mean squared displacements
-at 293K, {msd_pb:.4f}Aa^2 (Pb) and {msd_s:.4f}Aa^2 (S), compare with the
-Debye-Waller factors measured by single crystal X-ray diffraction at 298K
-[3], B=1.29(2)Aa^2 (Pb) and 1.23(4)Aa^2 (S), 0.0163Aa^2 and 0.0156Aa^2.
+elastic constants and the high frequency dielectric constant used there,
+at a={a_model}Aa, on a mesh of {n}^3 wave vectors (Gaussian broadening of
+0.3meV), with the E^2 law of sound waves below {emin:.0f}meV. Their mean
+squared displacements at 293K, {msd_pb:.4f}Aa^2 (Pb) and {msd_s:.4f}Aa^2
+(S), compare with the Debye-Waller factors measured by single crystal
+X-ray diffraction at 298K [3], B=1.29(2)Aa^2 (Pb) and 1.23(4)Aa^2 (S),
+0.0163Aa^2 and 0.0156Aa^2.
 
 References:
  [1]: R. A. Cowley, W. Cochran, B. N. Brockhouse and A. D. B. Woods,
@@ -166,7 +176,8 @@ def curves( key ):
     # (egrid, density)}.
     f = matutils.subdir( 'output' ) / f'vdos_{key}.txt'
     keys = f.read_text().splitlines()[2].split()[3:]
-    return { el : phonons.ncmat_vdos( f, keys.index( el ) + 1 )
+    return { el : phonons.ncmat_vdos( f, keys.index( el ) + 1,
+                                      emin = EMIN[key] )
              for el in elements }
 
 def msd_293( cv ):
@@ -202,7 +213,7 @@ def main():
     n = json.loads( ( out / 'shellmodel.json' ).read_text() )['mesh']
     write( fn, vdos_shellmodel, 'shellmodel',
            rms = 100 * sm['fit']['rms_deviation'], a_model = sm['model']['a'],
-           n = n )
+           n = n, emin = 1e3 * EMIN['shellmodel'] )
     write( fn_phonondb, vdos_phonondb, 'phonondb', a_pdb = cell_phonondb(),
            url = phonondb_url, imag = imaginary( 'phonondb' ) )
     ph = json.loads( ( out / 'phonons.json' ).read_text() )['mp']

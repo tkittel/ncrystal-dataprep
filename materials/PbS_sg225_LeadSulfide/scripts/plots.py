@@ -216,6 +216,38 @@ def debye_cv( cvm, t ):
     return brentq( lambda th: compare.cv( *compare.debye_vdos( th ), t )
                    - cvm, 10, 3000 )
 
+# COD entries of Noda et al. 1987 (cells at 120 to 298K), and the upper end
+# (K) of the heat capacity plot of the validation page: from there on Cp - Cv
+# (cp_minus_cv) is larger than the differences between the candidates.
+NODA_COD = ( 9013400, 9013401, 5000087, 9013402, 9013403 )
+CP_XMAX = 150
+
+def expansion():
+    # Linear expansion coefficients (1/K) of the cells of Noda et al. 1987
+    # (straight lines in T): over all five and over 120 to 250K, as the cell
+    # at 298K lies below the trend of the others.
+    rows = []
+    for n in NODA_COD:
+        cif = ( matutils.subdir( 'input' ) / f'cod_{n}.cif' ).read_text()
+        v = { t.split()[0] : t.split()[1] for t in cif.splitlines()
+              if t.startswith( ( '_cell_length_a', '_diffrn_ambient_temp' ) ) }
+        rows.append( ( float( v['_diffrn_ambient_temperature'] ),
+                       float( v['_cell_length_a'].split( '(' )[0] ) ) )
+    T, a = np.array( sorted( rows ) ).T
+    out = []
+    for sel in ( T > 0, T <= 250 ):
+        k, c = np.polyfit( T[sel], a[sel], 1 )
+        out.append( k / ( c + k * 293.0 ) )
+    return out
+
+def cp_minus_cv( T ):
+    # Cp - Cv = T V beta^2 K (J/(K mol atoms)) at temperatures T, for both
+    # expansion coefficients of expansion() (beta = 3 alpha), with the bulk
+    # modulus (C11 + 2 C12)/3 of the elastic constants used by Elcombe 1967.
+    K = 1e10 * ( sm.ELASTIC['C11'][0] + 2 * sm.ELASTIC['C12'][0] ) / 3
+    return [ compare.cp_minus_cv( stdlib(), T, 3 * al, K )
+             for al in expansion() ]
+
 def eastman_numbers():
     # Cv of the candidates against Cp of Eastman and Rodebush (per mol of
     # atoms): T, Cp, {short label: Cv}.
@@ -263,6 +295,18 @@ def plot_heatcapacity():
     axs[1].set_xlabel( 'Temperature [K]' )
     axs[1].set_ylabel( 'Cv / Cp(measured) - 1 [%]\n(o Eastman, s JANAF)' )
     plots.save( fig, 'heatcapacity_low.svg' )
+    al = expansion()
+    Tx = np.array( [ 100.0, CP_XMAX, 200.0, 298.15 ] )
+    cvx = np.array( [ compare.cv_file( f, Tx ) for f in files().values() ] )
+    dc = cp_minus_cv( Tx )
+    print( 'Linear expansion of the cells of Noda et al. 1987: '
+           f'{al[0]:.3g}/K (120 to 298 K), {al[1]:.3g}/K (120 to 250 K)' )
+    for i, t in enumerate( Tx ):
+        print( f'At {t:g} K: Cp - Cv {dc[0][i]:.3f} to {dc[1][i]:.3f}'
+               f' J/(K mol atoms) ({100 * dc[0][i] / cvx[0,i]:.1f} to'
+               f' {100 * dc[1][i] / cvx[0,i]:.1f}% of Cv of the file), the'
+               ' candidates differ by'
+               f' {100 * ( cvx[:,i].max() / cvx[:,i].min() - 1 ):.1f}%' )
     lo = T < 100
     for k, c in calc.items():
         d = c / cp - 1
@@ -445,6 +489,29 @@ def plot_xs():
             print( f'total at {t:g}K: {k}/NCrystal 4.4.6 - 1 at most '
                    f'{100 * np.abs( a / b - 1 ).max():.2f}% (0.3 to 10 Aa)' )
 
+def bragg_reflections( dmin = 0.5, dmax = 1.1 ):
+    # F^2 (with the Debye-Waller factors) per reflection of the candidates
+    # against the file, at 293.15 and 77K, for d from dmin to dmax (Aa): the
+    # smallest and largest change, for the reflections with all indices even
+    # (Pb and S in phase) and all odd (in opposite phase).
+    for t in ( 293.15, 77 ):
+        ref = { tuple( h[:3] ) : ( h[4], h[5] ) for h in
+                NC.createInfo( f'{stdlib()};temp={t}K' ).hklList() }
+        for f, k in ( ( output( fn ), 'proposed' ),
+                      ( output( fn_phonondb ), 'phonondb' ),
+                      ( output( fn_mp ), 'mp' ) ):
+            r = [ ( tuple( h[:3] ), h[4], h[5] / ref[tuple( h[:3] )][1] - 1 )
+                  for h in NC.createInfo( f'{f};temp={t}K' ).hklList()
+                  if dmin <= h[4] < dmax ]
+            for name, odd in ( ( 'even', 0 ), ( 'odd', 1 ) ):
+                g = sorted( ( x for x in r if x[0][0] % 2 == odd ),
+                            key = lambda x: x[2] )
+                print( f'Bragg F^2 at {t:g}K, {k}/NCrystal 4.4.6 - 1, all'
+                       f' {name}, d {min( x[1] for x in g ):.2f} to'
+                       f' {max( x[1] for x in g ):.2f} Aa: ' + ', '.join(
+                           f'{100 * x[2]:+.1f}% ({" ".join( map( str, x[0] ) )}'
+                           f' d={x[1]:.3f})' for x in ( g[0], g[-1] ) ) )
+
 def plot_elements():
     # Cross sections of free Pb and S atoms (NCrystal element data, as a free
     # gas at 293K) against EXFOR.
@@ -564,15 +631,26 @@ def validation( dev ):
         'VDOS from phonopy on the force constants of the Materials Project'
         ' for mp-21276 (pheasy, without LO-TO splitting), whose relaxed cell'
         ' is slightly distorted from rock salt.' ) )
+    Tx = [ CP_XMAX, 298.15 ]
+    cvx = np.array( [ compare.cv_file( f, Tx ) for f in files().values() ] )
+    dcx = [ x / cvx[0] for x in cp_minus_cv( Tx ) ]
+    def cpcv( i ):
+        return ( f'{100 * dcx[0][i]:.1f} to {100 * dcx[1][i]:.1f}% of Cv,'
+                 ' the candidates differ by'
+                 f' {100 * ( cvx[:,i].max() / cvx[:,i].min() - 1 ):.1f}%' )
     cp_comment = (
         'Calorimetry of Eastman and Rodebush 1918 (natural galena, 64 to'
         ' 283 K, error thought not to exceed 1%) and NIST-JANAF table'
-        ' Pb-008 (from 100 K). The harmonic Cv of the shell model is'
-        f' {east( "shell" )} from the Cp of Eastman and Rodebush,'
-        f' and {cvj( "shell" )} from NIST-JANAF at 100, 200 and 298.15 K.'
-        ' Above 100 K Cp exceeds the harmonic Cv more and more (thermal'
-        ' expansion and anharmonicity, Cp - Cv alone is about 0.4% at'
-        ' room temperature).' )
+        ' Pb-008 (from 100 K), whose Cp below 300 K rests on Parkinson and'
+        ' Quarrington 1954 and Anderson 1932 and which rejected the values'
+        ' of Eastman and Rodebush above 200 K as high. The'
+        f' harmonic Cv of the shell model is {east( "shell" )} from the Cp'
+        f' of Eastman and Rodebush, and {cvj( "shell" )} from NIST-JANAF at'
+        f' 100, 200 and 298.15 K. The plot ends at {CP_XMAX} K, where Cp -'
+        ' Cv (T V beta^2 K, with the expansion of the cells of Noda et al.'
+        ' 1987 and the elastic constants used by Elcombe 1967) becomes'
+        f' larger than the differences between the candidates: {cpcv( 0 )}'
+        f' (at 298.15 K {cpcv( 1 )}).' )
     s_comment = (
         'NIST-JANAF table Pb-008 (melting point 1386.5 K). The entropy'
         ' implies phonon energies which differ from those of the shell model'
@@ -665,7 +743,7 @@ title = "heat capacity"
 cfg = [""]
 comment = {q( cp_comment )}
 xmin = 5
-xmax = 1300
+xmax = {CP_XMAX}
 
 [[plot.data]]
 literature = "eastman1918_pbs"
@@ -836,7 +914,7 @@ def datalib( b, dev ):
     compare.export_literature(
         'elcombe1967_pbs', elcombe_ref,
         'Phonon frequencies of a natural single crystal of PbS (galena,'
-        ' about 1e19 free carriers per cm^3) at 296 K measured by coherent'
+        ' (1 to 2) x 1e19 free carriers per cm^3) at 296 K measured by coherent'
         ' inelastic neutron scattering (triple-axis, Chalk River), with'
         ' their uncertainties, Table 1 of the publication, along [00z]'
         ' (Gamma-X), [zz0] (Gamma-K-X) and [zzz] (Gamma-L), xi the'
@@ -907,7 +985,8 @@ def datalib( b, dev ):
         ' Elcombe 1967 (Table 1, with the longitudinal optic values'
         ' estimated without free carriers, rms deviation'
         f' {100 * fit["fit"]["rms_deviation"]:.1f}%) and to the elastic'
-        f' constants used there, at a = {fit["model"]["a"]} Aa, the model'
+        ' constants and the high frequency dielectric constant used there,'
+        f' at a = {fit["model"]["a"]} Aa, the model'
         f' behind the VDOS of {fn}' + along + ' How it was done: the section'
         ' Own calculation of the reference.', 'dispersion',
         bands_series( b['shell'] ), calculated = True, terms = 'Apache-2.0',
@@ -923,6 +1002,7 @@ def main():
     plot_dispersion( b )
     dev, _ = dispersion_numbers()
     plot_xs()
+    bragg_reflections()
     plot_elements()
     datalib( b, dev )
     review.summary( [ ( 'NCrystal 4.4.6', stdlib() ),

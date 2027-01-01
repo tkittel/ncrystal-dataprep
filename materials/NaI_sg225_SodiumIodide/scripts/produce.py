@@ -29,8 +29,8 @@
 # to docs/ncmat_style.md: NaI_sg225_SodiumIodide_phonondb.ncmat with the
 # VDOS curves of phonondb mp-23268 (with the LO-TO splitting from its Born
 # charges), and NaI_sg225_SodiumIodide_scaled.ncmat with the same curves,
-# their energies below 4meV scaled up to fit the measured heat capacity
-# below 20K (scripts/phonons.py), NaI_sg225_SodiumIodide_cowley.ncmat with
+# their lowest energies scaled up to fit the heat capacity measured from 3
+# to 30K (scripts/phonons.py), NaI_sg225_SodiumIodide_cowley.ncmat with
 # the VDOS curves of the shell model VI of Cowley et al. 1963
 # (scripts/shellmodel.py), and the proposed data file
 # NaI_sg225_SodiumIodide.ncmat (the scaled curves, see README.md).

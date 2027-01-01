@@ -98,6 +98,11 @@ def berg():
                                for x in r ] ),
              CAL * np.array( [ float( x['CpmCv_NaI'] or 0 ) for x in r ] ) )
 
+def berg_limits( T ):
+    # Limits of error of Berg and Morrison 1957 (p. 474): 2% at 3K, 0.5% from
+    # 10 to 20K, 0.2% above 20K, interpolated in between.
+    return np.interp( T, [ 3, 10, 20, 25 ], [ 0.02, 0.005, 0.005, 0.002 ] )
+
 def kemerink():
     # Temperatures (K), recoilless fractions f of 129I in NaI and their
     # uncertainties relative to the value at 4.2K, Kemerink et al. 1986,
@@ -613,7 +618,7 @@ def validation( b ):
     labels = [ ls, lp, lc ]
     fs = dict( files() )
     names = { ls : fn, lp : 'phonondb', lc : 'the shell model' }
-    ib = { t : Tb.index( t ) for t in ( 3, 5, 10, 20, 100, 270 ) }
+    ib = { t : Tb.index( t ) for t in ( 3, 5, 10, 20, 50, 100, 270 ) }
     ij = { t : T.index( t ) for t in ( 100, 200, 298.15, 500, 900 ) }
     s = scaling()
     msd = { lbl : msd_at( fs[lbl], 295 ) for lbl in labels }
@@ -625,10 +630,18 @@ def validation( b ):
     el = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
                      .read_text() )['elastic']
     c = claytor()
-    t5 = ( 3, 10, 20, 100, 270 )
+    t5 = ( 3, 5, 10, 20, 50, 100, 270 )
     def bt( lbl ):
         return signed( th[lbl]['berg'][ib[t]] for t in t5 )
     _, cpb, dcb = berg()
+    Ta = np.array( Tb )
+    def above( lbl ):
+        # Where the harmonic Cv is above the measured Cp by more than the
+        # limits of error (from 3K, the value at 2.5K being extrapolated).
+        r = ( 1 + th[lbl]['berg'] ) * ( cpb - dcb ) / cpb - 1
+        m = ( Ta >= 3 ) & ( r > berg_limits( Ta ) )
+        return ( f'from {Ta[m].min():g} to {Ta[m].max():g} K (by up to'
+                 f' {pct( r[m].max() )})' )
     th0, eth0 = c['theta0_specific_heat']
     d2 = { lbl : debye_t( cv_mol( fs[lbl], [ 2.0 ] ), [ 2.0 ] )[0]
            for lbl in labels }
@@ -647,11 +660,14 @@ def validation( b ):
         f' exceeds the harmonic Cv by {pct( dcb[ib[100]] / cpb[ib[100]] )}'
         f' at 100 K and {pct( dcb[ib[270]] / cpb[ib[270]] )} at'
         ' 270 K (thermal expansion, Cp - Cv of the publication). '
-        + scaled_txt + ' Against their Cv (Cp minus Cp - Cv) at 3, 10, 20,'
-        f' 100 and 270 K, the harmonic Cv of {fn} is {bt( ls )}, that of the'
-        f' unscaled phonondb curves {bt( lp )}, that of the shell model VI'
-        ' of Cowley et al. 1963 (fitted to the dispersion, not to the heat'
-        f' capacity) {bt( lc )}. Claytor and Marshall 1960 give a Debye'
+        + scaled_txt + ' Against their Cv (Cp minus Cp - Cv) at 3, 5, 10,'
+        f' 20, 50, 100 and 270 K, the harmonic Cv of {fn} is {bt( ls )}, that'
+        f' of the unscaled phonondb curves {bt( lp )}, that of the shell'
+        ' model VI of Cowley et al. 1963 (fitted to the dispersion, not to'
+        f' the heat capacity) {bt( lc )}. Beyond the limits of error, the'
+        f' harmonic Cv is above the measured Cp for {fn} {above( ls )}, for'
+        f' the unscaled phonondb curves {above( lp )} and for the shell model'
+        f' {above( lc )}. Claytor and Marshall 1960 give a Debye'
         f' temperature for T -> 0 of {th0:.0f}({eth0:.0f}) K from Cp from'
         f' 2.4 to 8 K, the Cv of {fn} gives {d2[ls]:.0f} K at 2 K, phonondb'
         f' {d2[lp]:.0f} K, the shell model {d2[lc]:.0f} K.' )
@@ -905,8 +921,7 @@ def datalib():
         calculated = True )
     Tb, cpb, _ = berg()
     sel = Tb >= 3
-    acc = np.interp( Tb[sel], [ 3, 10, 20, 25 ], [ 0.02, 0.005, 0.005,
-                                                   0.002 ] )
+    acc = berg_limits( Tb[sel] )
     compare.export_literature(
         'berg1957_nai', ref(
             [ 'W.T.Berg', 'J.A.Morrison' ], 'The thermal properties of alkali'
