@@ -50,6 +50,10 @@ B2MSD = 1 / ( 8 * np.pi**2 )
 CAL = 4.184 # J per thermochemical calorie
 INVCM = 0.0299792458 # THz per cm^-1
 TROOM = 293.0 # room temperature of the Debye-Waller factor
+# Lattice parameter (Aa) at 25C, NBS Circular 539 vol. 7 (Swanson, Gilfrich
+# and Cook 1957), p. 57, for Cp - Cv with that of the shell model at 100K
+# (Cowley and Okazaki 1967, p. 51).
+A298 = 3.9850
 
 def table( name ):
     # Rows (dicts of text) of a csv file in input/, comments left out.
@@ -251,6 +255,60 @@ def plot_msd():
           ( 'phonondb, scaled to the entropy at 298 K', TROOM,
             room['phonondb'][1] ) ], tmax = 700 )
 
+def bulk_modulus():
+    # Bulk modulus (Pa) of the shell model, (C11 + 2 C12)/3 from the sound
+    # velocities at a wave vector of 0.005 (2pi/a): LA and TA along [100]
+    # (C11, C44), LA along [110] ((C11 + C12 + 2 C44)/2).
+    p = sm.model14()
+    a = 1e-10 * p['a']
+    rho = ( p['m1'] + p['m2'] ) * 1.66053906660e-27 / a**3
+    h = 0.005
+    def c( q ):
+        f = np.sort( np.abs( sm.modes( p, [ q ] )[0][0] ) )[:3]
+        return rho * ( 1e12 * f * a / np.linalg.norm( q ) )**2
+    c100, c110 = c( [ h, 0, 0 ] ), c( [ h, h, 0 ] )
+    c11, c44 = c100[2], c100[0]
+    c12 = 2 * c110[2] - c11 - 2 * c44
+    print( f'Shell model elastic constants C11 {c11 / 1e9:.1f}, C12'
+           f' {c12 / 1e9:.1f}, C44 {c44 / 1e9:.1f} GPa' )
+    return ( c11 + 2 * c12 ) / 3
+
+@functools.cache
+def cp_minus_cv():
+    # Cp - Cv (J/(K mol atoms)) at the temperatures of Takahashi and Westrum,
+    # T V beta^2 K: K of the shell model (bulk_modulus), beta = 3 alpha with
+    # the mean linear expansion from 100K (sm.A100) to 298.15K (A298),
+    # scaled with the Cv of the shell model (Grueneisen: alpha proportional
+    # to Cv), its mean over 100 to 298.15K giving that mean. Returns T, Cp
+    # - Cv and the parts (mean alpha, K).
+    T, _, _ = takahashi()
+    al = np.log( A298 / sm.A100 ) / ( 298.15 - 100 )
+    cvm = compare.cv_file( proposed(), np.linspace( 100, 298.15, 200 ) ).mean()
+    k = bulk_modulus()
+    return T, compare.cp_minus_cv( proposed(), T, 3 * al * compare.cv_file(
+        proposed(), T ) / cvm, k ), al, k
+
+def cp_xmax():
+    # First temperature of Takahashi and Westrum at which Cp - Cv exceeds the
+    # spread of Cv of the candidates of the validation page (shell model,
+    # phonondb, Materials Project), printed with Cp - Cv.
+    T, d, al, k = cp_minus_cv()
+    _, cp, _ = takahashi()
+    cv = { short( lbl ) : compare.cv_file( f, T ) for lbl, f in vdos_files() }
+    spread = np.ptp( [ cv[x] for x in ( 'shell', 'phonondb', 'mp' ) ],
+                     axis = 0 )
+    i = next( i for i in range( len( T ) ) if d[i] > spread[i] )
+    print( f'Cp - Cv: mean alpha 100 to 298 K {al:.3g} 1/K, bulk modulus'
+           f' {k / 1e9:.1f} GPa; ' + ', '.join(
+               f'{t:g} K {d[j]:.3f} J/(K mol atoms) ({d[j] / ( cp[j] / 2 ):.1%}'
+               f' of Cp, spread {spread[j] / ( cp[j] / 2 ):.1%}, shell model'
+               f' {cv["shell"][j] / ( cp[j] / 2 - d[j] ) - 1:+.1%},'
+               f' phonondb {cv["phonondb"][j] / ( cp[j] / 2 - d[j] ) - 1:+.1%}'
+               ' from Cp - (Cp - Cv))'
+               for j, t in enumerate( T ) if t in ( 20, 50, 60, 100, 298.15 ) )
+           + f'. Exceeds the spread from {T[i]:g} K' )
+    return T[i]
+
 def debye_cv( cvm, t ):
     # Debye temperature of the Debye model with the heat capacity cvm (J/(K
     # mol atoms)) at temperature t.
@@ -268,7 +326,8 @@ def cp_numbers( tmax = 100 ):
 
 def plot_cp_low():
     # Debye temperatures from Cv (of the curves) and from Cp (measured), and
-    # Cv of the curves against the measured Cp, up to 100K.
+    # Cv of the curves against the measured Cp, up to 100K, with the
+    # estimated -(Cp - Cv)/Cp (where an exact harmonic Cv would lie).
     plt = plots.plt()
     T, cp, calc = cp_numbers()
     Tc = np.geomspace( 4, 100, 60 )
@@ -286,6 +345,11 @@ def plot_cp_low():
         'Takahashi and Westrum 1965, Cp' ) )
     axs[1].errorbar( T, 0 * T, yerr = 100 * takahashi_err( T ), fmt = 'none',
                      color = 'k', lw = 0.8, capsize = 2 )
+    tc, dc, _, _ = cp_minus_cv()
+    k = np.isin( tc, T )
+    axs[1].plot( tc[k], -100 * dc[k] / cp, 'k:', lw = 1,
+                 label = '-(Cp - Cv)/Cp, estimated' )
+    axs[1].legend( frameon = False, fontsize = 7 )
     axs[0].set_ylabel( 'Debye temperature\nfrom Cv or Cp [K]' )
     axs[1].set_ylabel( 'Cv / Cp(measured) - 1 [%]' )
     axs[1].axhline( 0, color = 'k', lw = 0.5 )
@@ -628,8 +692,22 @@ def validation( dev, sel, shifts, room ):
                        for t in ( 5, 10, 20, 50, 100 ) )
     def ent( k, ts = ( 50, 100, 200, 298.15 ) ):
         return listed( pc( th[k][1][at[t]] ) for t in ts )
+    est = { e : np.mean( [ v[1][e] for v in room.values() ] )
+            for e in elements }
     def rel( k, e ):
-        return pc( msd[k][e] / room['shell'][1][e] - 1 )
+        return pc( msd[k][e] / est[e] - 1 )
+    xmax = cp_xmax()
+    tc, dc, _, kb = cp_minus_cv()
+    _, cpc, _ = takahashi()
+    def cpcv( t ):
+        i = list( tc ).index( t )
+        return pc( dc[i] / ( cpc[i] / 2 ) ).lstrip( '+' )
+    def vs_cv( k ):
+        # Cv/(Cp - (Cp - Cv)) - 1 of candidate k from 20 to 100 K (range).
+        m = ( tc >= 20 ) & ( tc <= 100 )
+        f = { short( lbl ) : g for lbl, g in vdos_files() }[k]
+        d = compare.cv_file( f, tc[m] ) / ( cpc[m] / 2 - dc[m] ) - 1
+        return f'{pc( d.min() )} to {pc( d.max() )}'
     reason = {
         'phonondb' : (
             'VDOS calculated with phonopy from the PBEsol phonon calculation'
@@ -665,8 +743,16 @@ def validation( dev, sel, shifts, room ):
         ' from a shell model fitted to the phonon frequencies measured at'
         ' 100 K, and those of phonondb (PBEsol) are'
         f' {-100 * np.mean( dev["phonondb"] ):.1f}% softer on average, which'
-        ' raises Cv at low temperatures. Above 100 K Cp exceeds the harmonic'
-        ' Cv more and more (thermal expansion and anharmonicity).' )
+        ' raises Cv at low temperatures. Cp - Cv = T V beta^2 K, estimated'
+        ' from the mean linear expansion from 100 to 298 K (lattice'
+        ' parameters 3.948 Aa of Cowley and Okazaki 1967 and 3.9850 Aa of NBS'
+        ' Circular 539 vol. 7), scaled with Cv, and the bulk modulus of the'
+        f' shell model ({kb / 1e9:.0f} GPa), is {cpcv( 20 )}, {cpcv( 50 )} and'
+        f' {cpcv( 100 )} of Cp at 20, 50 and 100 K. Against Cp minus that,'
+        f' Cv of {fn} is {vs_cv( "shell" )} from 20 to 100 K, that of'
+        f' phonondb {vs_cv( "phonondb" )}. From {xmax:g} K Cp - Cv'
+        ' exceeds the spread of Cv of the three curves, so the plot ends'
+        ' there.' )
     s_comment = (
         'Entropy from the calorimetry of Takahashi and Westrum 1965. It'
         ' implies phonon energies which differ from those of'
@@ -687,11 +773,13 @@ def validation( dev, sel, shifts, room ):
             f' {xb["shell"]:.2f} Aa^2 in a fit of the X-ray intensities to'
             f' 2 theta = 140 degrees (Cu K-alpha), those of phonondb'
             f' {xb["phonondb"]:.2f} Aa^2. X-ray values of strongly absorbing'
-            ' powders tend to be low (surface roughness). With its phonon'
-            ' energies scaled to the measured entropy at 298.15 K the shell'
-            f' model has {room["shell"][1][el]:.4f} Aa^2 for {el} at'
-            f' {TROOM:g} K. The curves of {fn} differ from that by'
-            f' {rel( "shell", el )}, those of phonondb by'
+            ' powders tend to be low (surface roughness). With their phonon'
+            ' energies scaled to the measured entropy at 298.15 K (by'
+            f' {pc( room["shell"][0] )} and {pc( room["phonondb"][0] )}) the'
+            f' shell model and phonondb give {room["shell"][1][el]:.4f} and'
+            f' {room["phonondb"][1][el]:.4f} Aa^2 for {el} at {TROOM:g} K,'
+            f' mean {est[el]:.4f} Aa^2. The curves of {fn} differ from that'
+            f' mean by {rel( "shell", el )}, those of phonondb by'
             f' {rel( "phonondb", el )}.' )
     def msd_plot( el ):
         return f"""[[plot]]
@@ -762,7 +850,7 @@ title = "heat capacity"
 cfg = [""]
 comment = {q( cp_comment )}
 xmin = 4
-xmax = 120
+xmax = {xmax:g}
 
 [[plot.data]]
 literature = "takahashi1965_tlbr"

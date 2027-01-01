@@ -189,6 +189,78 @@ def levy1983():
     return { 'U' : B2U * produce.value( r['B_M'] ),
              'F' : B2U * produce.value( r['B_F'] ) }
 
+# Overall B (Aa^2, with esd) of the neutron powder refinements of Taylor and
+# Wilson 1975 at 293 and 193K (Table II, p. 380, where the unit is printed
+# as Aa), and the scattering lengths (fm) used there (p. 380).
+TW1975 = { 293 : ( 3.2, 0.2 ), 193 : ( 1.9, 0.1 ) }
+B_TW = { 'U' : 8.5, 'F' : 5.5 }
+
+def taylor1975():
+    # The overall B of Taylor and Wilson 1975 as Ueq, against msd of the
+    # curves and Ueq of Levy et al. 1976 averaged over a molecule with the
+    # weights b^2 of its atoms (as a common B fitted to neutron intensities
+    # roughly is): {T: (Ueq, esd, {label: msd})} and the Levy 1976 mean.
+    w = { 'U' : B_TW['U']**2, 'F' : 6 * B_TW['F']**2 }
+    def mean( u ):
+        return sum( w[e] * u[e] for e in w ) / sum( w.values() )
+    out = {}
+    for t, ( b, eb ) in TW1975.items():
+        out[t] = ( B2U * b, B2U * eb, { lbl : mean( review.msd_at( f, t ) )
+                                        for lbl, f in dyn() } )
+        print( f'Taylor and Wilson 1975, {t}K: B {b}({round( 10 * eb )}) as'
+               f' Ueq {out[t][0]:.4f}({round( 1e4 * out[t][1] )}), curves'
+               ' (b^2-weighted): ' + ', '.join(
+                   f'{lbl} {v:.4f} ({pct( v / out[t][0] - 1 )})'
+                   for lbl, v in out[t][2].items() ) )
+    levy = mean( produce.ueq_levy1976() )
+    r = out[193][0] / out[293][0]
+    er = r * math.hypot( TW1975[193][1] / TW1975[193][0],
+                         TW1975[293][1] / TW1975[293][0] )
+    print( f'Levy 1976 (b^2-weighted): {levy:.4f},'
+           f' Taylor and Wilson 293K {pct( out[293][0] / levy - 1 )} from it.'
+           f' 193K/293K: measured {r:.3f}({round( 1e3 * er )}), curves '
+           + ', '.join( f'{lbl} {out[193][2][lbl] / out[293][2][lbl]:.3f}'
+                        for lbl in out[293][2] ) )
+    return out, levy
+
+def e2_share( cut = None, T = 293.15 ):
+    # {label: {element: (e0, share)}}: share of the msd at T (weight
+    # coth(E/2kT)/E) from below e0 (the start of the grid, where NCrystal
+    # extends the curves as E^2, or cut).
+    out = {}
+    for lbl, f in dyn():
+        info = NC.createInfo( str( f ) )
+        out[lbl] = {}
+        for di in info.dyninfos:
+            e = di.atomData.displayLabel()
+            e0 = cut or di.vdosOrigEgrid()[0]
+            E, g = compare.full_vdos( f, e )
+            w = E > 0
+            m = np.zeros_like( E )
+            m[w] = g[w] / E[w] / np.tanh( E[w] / ( 2 * compare.KB * T ) )
+            lo = np.less_equal( E, e0 )
+            out[lbl][e] = ( e0, float( np.trapezoid( m[lo], E[lo] )
+                                       / np.trapezoid( m, E ) ) )
+        print( f'{lbl}: share of the msd at {T:g}K below ' + ', '.join(
+            f'{1e3 * e0:.1f} meV {e} {r:.1%}'
+            for e, ( e0, r ) in out[lbl].items() ) )
+    return out
+
+def e2_law():
+    # The phonopy curves of the later phonondb entry below 3 meV against an
+    # E^2 law through their value at 3 meV: {element: [(E, ratio)]} at 1.5,
+    # 2 and 2.5 meV (below 1.5 meV the broadening of 0.08 THz dominates).
+    E, g = review.read_curves( matutils.subdir( 'output' )
+                               / 'vdos_phonondb.txt' )
+    def at( e, x ):
+        return float( np.interp( x, E, g[e] ) ) / x**2
+    out = { e : [ ( x, at( e, x ) / at( e, 0.003 ) )
+                  for x in ( 0.0015, 0.002, 0.0025 ) ] for e in elements }
+    for e, v in out.items():
+        print( f'{e}: phonondb VDOS / E^2 law through 3 meV: ' + ', '.join(
+            f'{1e3 * x:g} meV {r:.2f}' for x, r in v ) )
+    return out
+
 def measured():
     out = [ ( compare.measured( 'Levy 1976, single crystal, 293K (Ueq)' ),
               293, produce.ueq_levy1976() ),
@@ -515,6 +587,9 @@ def validation():
         ' data file, below about 100 K it shows the stiffer lattice modes'
         ' of the colder crystal.' )
     ee = ueq_err()
+    tail = e2_share()
+    tail3 = e2_share( 0.003 )
+    tw, _ = taylor1975()
     def msd_comment( e ):
         return (
             f'Ueq of {e} from the anisotropic displacements measured by'
@@ -523,10 +598,26 @@ def validation():
             f' Aa^2. {fn} gives {m[PROP][293][e]:.4f} Aa^2 at 293 K'
             f' ({pct( m[PROP][293][e] / ueq[e] - 1 )}), the calculation of'
             f' phonondb {m[ALT][293][e]:.4f} Aa^2'
-            f' ({pct( m[ALT][293][e] / ueq[e] - 1 )}). On request: the'
+            f' ({pct( m[ALT][293][e] / ueq[e] - 1 )}). NCrystal extends the'
+            f' curves below the start of their grid as E^2: below'
+            f' {1e3 * tail[PROP][e][0]:.1f} meV this part gives'
+            f' {tail[PROP][e][1]:.0%} of the msd of {e} at 293 K for {fn},'
+            f' below {1e3 * tail[ALT][e][0]:.1f} meV'
+            f' {tail[ALT][e][1]:.0%} for phonondb ({tail3[ALT][e][1]:.0%}'
+            f' below 3 meV). Above {1e3 * tail[PROP][e][0]:.1f} meV the'
+            ' curves of'
+            f' {fn} give {( 1 - tail[PROP][e][1] ) * m[PROP][293][e]:.4f}'
+            ' Aa^2,'
+            f' {( 1 - tail[PROP][e][1] ) * m[PROP][293][e] / ueq[e]:.0%} of'
+            ' the Ueq, so their agreement with it depends on the assumed'
+            ' part, which no measurement here tests. On request: the'
             ' isotropic B of a neutron powder profile refinement at 77 K'
             f' (Levy et al. 1983), {l83[e]:.4f} Aa^2 as Ueq, against'
-            f' {m[PROP][77][e]:.4f} Aa^2 from {fn}.' )
+            f' {m[PROP][77][e]:.4f} Aa^2 from {fn}. Not shown: the overall'
+            ' B of the neutron powder refinements of Taylor and Wilson 1975,'
+            f' {tw[293][0]:.4f} and {tw[193][0]:.4f} Aa^2 as Ueq at 293 and'
+            ' 193 K, one B for all atoms, from a data set with preferred'
+            ' orientation at 293 K.' )
     def uij_comment( lbl ):
         e = produce.labels[lbl]
         r = sh[lbl]['rms']
@@ -798,6 +889,7 @@ def main():
     uij_shapes()
     uij_checks()
     same_curves()
+    e2_law()
     vdos()
     thermo()
     review.plot_msd( list( dyn() ), elements, measured(), phonopy_msd(),

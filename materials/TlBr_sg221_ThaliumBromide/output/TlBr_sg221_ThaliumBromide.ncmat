@@ -20,13 +20,16 @@ NCMAT v8
 # The VDOS curves were calculated from the shell model "model 14" of [1]
 # (parameters as published, fitted to the phonon frequencies of TlBr
 # measured at 100K by inelastic neutron scattering [1]), on a mesh of 100^3
-# wave vectors (Gaussian broadening of 0.1meV). Their heat capacity agrees
-# with the calorimetry of [2] within 3% from 10 to 100K, and their
-# entropy within 2% from 20 to 200K. The phonon frequencies fall by a
-# few per cent from 100 to 295K [1]: at room temperature the measured
-# entropy [2] implies phonon energies 2.5% below those of the curves,
-# and displacements about 5% above their mean squared displacements at
-# 293K, 0.0370Aa^2 (Tl) and 0.0250Aa^2 (Br).
+# wave vectors (Gaussian broadening of 0.1meV). Their heat capacity is
+# within 3% of the calorimetry of [2] from 10 to 100K (but up to
+# 2.7% above it from 10 to 25K, where the measurement is good to 0.5%),
+# and their entropy within 2% from 20 to 200K. The phonon frequencies
+# fall by a few per cent from 100 to 295K [1]: at room temperature the
+# measured entropy [2] implies phonon energies 2.5% below those of the
+# curves and 1.5% above those of phonondb mp-22875 (PBEsol). Their
+# mean squared displacements at 293K, 0.0370Aa^2 (Tl) and 0.0250Aa^2
+# (Br), are 6% and 4% below the mean of the two with their
+# energies scaled so.
 #
 # References:
 #  [1]: E. R. Cowley and A. Okazaki, "The lattice dynamics of thallous

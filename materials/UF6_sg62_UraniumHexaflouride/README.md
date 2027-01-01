@@ -25,10 +25,15 @@ validation page (`results/datalib/`) is written for that candidate.
   made at a cell 3.8% larger in volume than measured at 293K. Even so the
   curves give msd at 293K of 0.0373 (U) and 0.0577 Aa^2 (F), +6% and +7%
   from the Ueq of Levy 1976, and a harmonic entropy 1.3% above the
-  measured one at 298.16K (Brickwedde et al. 1948). The phonondb entry
-  retrieved 2026-12-29 (same method, processed with phonopy here) is worse: msd +51% and
-  +41%, entropy +5.1%. No published force constants or measured phonon
-  spectra of UF6 were found. So the curves of the file are kept.
+  measured one at 298.16K (Brickwedde et al. 1948). But the curves start
+  at 3.0 meV, and the E^2 extension of NCrystal below that gives 67% (U)
+  and 34% (F) of these msd: the calculated curves above 3.0 meV give only
+  36% (U) and 71% (F) of the Ueq. So the agreement rests on an assumed
+  part of the curves, which no measurement here tests, more than on the
+  calculation. The phonondb entry retrieved 2026-12-29 (same method,
+  processed with phonopy here) is worse: msd +51% and +41%, entropy
+  +5.1%. No published force constants or measured phonon spectra of UF6
+  were found. So the curves of the file are kept.
 - **Low temperatures**: no candidate fits. The crystal contracts by 7% in
   volume from 293 to 77K and its lattice modes stiffen: the harmonic Cv of
   the file exceeds the measured Cp below 100K (+31% at 20K, +8% at 50K),
@@ -107,7 +112,9 @@ At 293.15K, all with the dynamics of the file:
   0.094) and the text on p. 221.
 - J. C. Taylor, P. W. Wilson, J. Solid State Chem. 14, 378 (1975),
   https://doi.org/10.1016/0022-4596(75)90059-6, COD 1522029: neutron
-  powder diffraction at 293 and 193K.
+  powder diffraction at 293 and 193K, cells in Table I (p. 379),
+  positions and one overall B in Table II (p. 380, the unit of B printed
+  as Aa instead of Aa^2).
 - J. H. Levy, J. C. Taylor, A. B. Waugh, J. Fluorine Chem. 23, 29 (1983),
   https://doi.org/10.1016/S0022-1139(00)81276-2, COD 1008211: neutron
   powder diffraction at 77K (profile refinement with a correction for
@@ -209,6 +216,8 @@ Candidates, all against the measurements:
 | S/S_meas-1, 200K | +5.0% | +9.9% |
 | S/S_meas-1, 298.16K | +1.3% | +5.1% |
 | Raman active lattice modes, zone centre [cm^-1] (77K: 28.4-103.2) | (same calculation) | 20.6-79.0 |
+| grid starts at [meV] | 3.0 | 2.0 |
+| msd at 293K from the E^2 extension below it, U and F | 67%, 34% | 50%, 34% |
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -224,10 +233,31 @@ Candidates, all against the measurements:
   entry retrieved 2026-12-29 (phonopy, 80x80x80 mesh, imaginary modes left out) agree
   for F (largest difference of the cumulative curves above 5 meV: 0.032).
   For U they differ more (0.177), in the lowest peak (about 4 meV), which
-  is broader in the file. The file starts its grid at 3.0 meV. So the file
-  comes from the same calculation, and its treatment of the soft and
-  imaginary modes (by OCLIMAX, at an earlier version of the entry) made it
-  stiffer.
+  is broader in the file. So the file comes from the same calculation,
+  and its treatment of the soft and imaginary modes (by OCLIMAX, at an
+  earlier version of the entry) made it stiffer.
+- **Below the grid**: the file starts its grid at 3.0 meV, where the U
+  curve is at 71% of its lowest peak (about 3.5 meV). NCrystal extends it
+  as E^2 down to 0, which puts 16.8% of the U modes (1.1% of the F modes)
+  below 3.0 meV, and these carry 67% of the msd of U and 34% of that of F
+  at 293K (msd weighs modes as coth(E/2kT)/E). Without them the curves
+  give U 0.0125 and F 0.0380 Aa^2, 36% and 71% of the Ueq of Levy 1976.
+  With them the msd are 6% and 7% above the Ueq: the agreement holds if
+  the assumed part is about right (it would be exact with that part 9%
+  smaller for U and 20% smaller for F), and it is no test of the
+  calculated curves. The E^2 law is not checked by any measurement here
+  (the lowest Raman line, 28.4 cm^-1 or 3.5 meV at 77K, is above the
+  grid start). In the phonopy curve of the same calculation (phonondb
+  entry retrieved 2026-12-29, imaginary modes left out), the density at
+  1.5, 2 and 2.5 meV is 1.28, 1.15 and 1.15 times (U) and 1.35, 1.21 and
+  1.17 times (F) an E^2 law through its value at 3 meV, so the extension
+  does not overstate what the calculation has there. The same tail gives
+  35% of the Cv of U at 20K, part of the excess of Cv over Cp at low
+  temperatures. The grid of the data file made from phonondb starts at
+  2.0 meV (below that the broadening of the curve, 0.08 THz or 0.33 meV,
+  and the imaginary modes left out distort it): its E^2 extension gives
+  50% (U) and 34% (F) of its msd at 293K (74% and 49% below 3 meV). That
+  file is far from the Ueq either way.
 - **phonopy msd** of phonondb at 293K: U 0.0620, F 0.0866 Aa^2 with all
   modes above 0.05 THz, U 0.0429, F 0.0677 with modes above 0.2 THz. The
   data file made from its VDOS gives U 0.0529, F 0.0760. All far above
@@ -253,6 +283,17 @@ Candidates, all against the measurements:
   0.0171 Aa^2 at 77K from the file). Isotropic B of powder refinements
   often take up absorption and other systematic errors, so they are shown
   on request only.
+- **Taylor and Wilson 1975**: neutron powder profile refinements with one
+  overall B for all atoms, 3.2(2) Aa^2 at 293K and 1.9(1) Aa^2 at 193K
+  (Table II, p. 380), as Ueq 0.0405(25) and 0.0241(13) Aa^2. Averaged
+  over a molecule with the weights b^2 of the atoms (scattering lengths
+  8.5 and 5.5 fm as used there), the Ueq of Levy 1976 give 0.0485 Aa^2 at
+  293K, 16% above the powder value, and the file 0.0519 and 0.0346 Aa^2
+  at 293 and 193K (+28% and +44% from the powder values). The ratio of
+  the two temperatures, 0.594(49) measured, is 0.667 for the file. One B
+  for all atoms, and at 293K a data set with preferred orientation that
+  the authors rate below their 193K one, so they are not shown on the
+  validation page.
 - **Raman**: 7 of the 12 Raman active lattice modes are seen at 77K, from
   28.4 to 103.2 cm^-1 (mean 64.8). The 12 of phonondb lie from 20.6 to
   79.0 cm^-1 (mean 45.9), 23-28% lower at the ends, partly from the cell
@@ -279,7 +320,7 @@ Delivered to ncrystal-datalib (`results/datalib/`, written by
 - heat capacity (to 125K) and entropy (to 337K) against Brickwedde et al.
   1948,
 - msd of U and F against the Ueq of Levy 1976 (293K), with the B of Levy
-  1983 (77K) on request,
+  1983 (77K) on request, and the share of the msd from below the grid,
 - uij of each of the five sites against Levy 1976 (293K),
 - phonon spectra (no measured spectrum, reason given),
 - lattice modes along Gamma-X, Gamma-Y and Gamma-Z: the Raman lines of
@@ -294,7 +335,9 @@ Delivered to ncrystal-datalib (`results/datalib/`, written by
   `open.json`.
 - New dynamics would need a stable calculation of the molecular crystal
   at the measured cell (with dispersion corrections), or INS data to
-  validate one. Not possible here (no DFT).
+  validate one. Not possible here (no DFT). Such a calculation should
+  give the curves down to about 1 meV, as the modes below 3 meV carry
+  most of the msd of U.
 
 ## References
 

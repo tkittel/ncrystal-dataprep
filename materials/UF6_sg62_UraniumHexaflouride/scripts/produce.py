@@ -146,7 +146,10 @@ phonon calculation behind them is unstable (it has imaginary modes) and
 was made at a cell {vol} larger in volume than measured at 293K. At 293K
 their mean squared displacements, {mu}Aa^2 (U) and {mf}Aa^2 (F), are
 {du} and {df} from the Ueq measured [4], and their harmonic entropy is
-{ds} from the measured one [5]. On cooling the crystal contracts (its
+{ds} from the measured one [5]. Below {e0}meV NCrystal extends the curves
+as E^2, and this part gives {tu} (U) and {tf} (F) of the msd at 293K: the
+curves above give {au} and {af} of the Ueq, so the agreement depends on an
+assumed part of the curves. On cooling the crystal contracts (its
 volume is 7% smaller at 77K [6]) and its lattice modes stiffen: below
 {tx}K the harmonic heat capacity of the curves exceeds the measured one
 [5], by {c20} at 20K and {c50} at 50K.
@@ -184,8 +187,10 @@ symmetrising the force constants and leaving out the imaginary modes
 ({nim} on a mesh of {mesh}, the lowest at {fmin}THz). At 293K their mean
 squared displacements, {mu}Aa^2 (U) and {mf}Aa^2 (F), are {du} and {df}
 from the Ueq measured [4], and their harmonic entropy is {ds} from the
-measured one [5]. Below {tx}K their harmonic heat capacity exceeds the
-measured one [5], by {c20} at 20K and {c50} at 50K.
+measured one [5]. Below {e0}meV NCrystal extends the curves as E^2, and
+this part gives {tu} (U) and {tf} (F) of the msd at 293K. Below {tx}K
+their harmonic heat capacity exceeds the measured one [5], by {c20} at 20K
+and {c50} at 50K.
 """
 
 def sgn( x, digits = 0 ):
@@ -202,6 +207,16 @@ def composer( text, curves, with_uij = True ):
 def phonondb_curves():
     return review.ncmat_curves( matutils.subdir( 'output' )
                                 / 'vdos_phonondb.txt', fractions )
+
+def tail( c, t = 293.15 ):
+    # Share of the msd at t (weight coth(E/2kT)/E) from the E^2 extension of
+    # a curve (egrid, density) below its first point.
+    E, g = compare.full_curve( *c )
+    w = E > 0
+    m = np.zeros_like( E )
+    m[w] = g[w] / E[w] / np.tanh( E[w] / ( 2 * compare.KB * t ) )
+    lo = np.less_equal( E, c[0][0] )
+    return float( np.trapezoid( m[lo], E[lo] ) / np.trapezoid( m, E ) )
 
 def numbers( curves ):
     # Numbers of the header for VDOS curves: msd at 293K against the Ueq of
@@ -221,7 +236,12 @@ def numbers( curves ):
     at = { t : cv( t ) / cp[ list( T ).index( t ) ] - 1 for t in ( 20, 50 ) }
     v0 = cell['a'] * cell['b'] * cell['c']
     vol = review.phonopy_results()['phonopy_volume'] / v0 - 1
+    tl = { e : tail( c ) for e, c in curves.items() }
+    above = { e : ( 1 - tl[e] ) * float( msd[e] ) / ueq[e] for e in tl }
     return { 'mu' : msd['U'], 'mf' : msd['F'],
+             'e0' : f'{1e3 * curves["U"][0][0]:.1f}',
+             'tu' : f'{tl["U"]:.0%}', 'tf' : f'{tl["F"]:.0%}',
+             'au' : f'{above["U"]:.0%}', 'af' : f'{above["F"]:.0%}',
              'du' : sgn( float( msd['U'] ) / ueq['U'] - 1 ),
              'df' : sgn( float( msd['F'] ) / ueq['F'] - 1 ),
              'ds' : sgn( ds, 1 ), 'tx' : f'{max( over ):g}' if over else '0',

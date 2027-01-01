@@ -1,7 +1,7 @@
 summary = """
-Uranium hexafluoride (UF6, orthorhombic), a molecular crystal of UF6 octahedra, stable up to 329.6K, where it sublimes at 1 atm. The structure, and the shapes of the anisotropic displacements, are those measured by single crystal neutron diffraction at 293K (Levy et al. 1976). The VDOS curves come from a PBEsol phonon calculation of phonondb (mp-2275), made at a cell 3.8% larger in volume than measured and with imaginary modes, processed with OCLIMAX.
+Uranium hexafluoride (orthorhombic), a molecular crystal of UF6 octahedra, stable up to 329.6K, where it sublimes at 1 atm. The structure and the shapes of the anisotropic displacements are those measured by single crystal neutron diffraction at 293K (Levy et al. 1976). The VDOS curves come from a PBEsol phonon calculation of phonondb (mp-2275) at a cell 3.8% larger than measured, with imaginary modes, processed with OCLIMAX.
 
-At 293K the mean squared displacements of the curves are 6% (U) and 7% (F) above the measured Ueq, and their harmonic entropy is 1.3% above the measured one at 298K. On cooling the crystal contracts (by 7% in volume at 77K) and its lattice modes stiffen: below 100K the harmonic heat capacity exceeds the measured one (by 31% at 20K), so the curves are too soft for the cold crystal. The phonondb entry as retrieved in 2026 gives displacements 51% (U) and 41% (F) above the measured ones. No measured cross sections of UF6 were found.
+At 293K the mean squared displacements of the curves are 6% (U) and 7% (F) above the measured Ueq, but 67% and 34% of them come from below 3meV, where NCrystal extends the curves as E^2. Their harmonic entropy is 1.3% above the measured one at 298K. The crystal contracts on cooling (7% in volume at 77K) and its lattice modes stiffen: below 100K the harmonic heat capacity exceeds the measured one (by 31% at 20K). The phonondb entry in the NIMS Materials Data Repository gives displacements 51% (U) and 41% (F) too large. No measured cross sections of UF6 exist.
 """
 summary_ncrystal = "4.4.7"
 
@@ -46,7 +46,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of U"
 cfg = [""]
-comment = "Ueq of U from the anisotropic displacements measured by single crystal neutron diffraction at 293 K (Levy et al. 1976, corrected for extinction): 0.0351(7) Aa^2. UF6_sg62_UraniumHexaflouride.ncmat gives 0.0373 Aa^2 at 293 K (+6%), the calculation of phonondb 0.0529 Aa^2 (+51%). On request: the isotropic B of a neutron powder profile refinement at 77 K (Levy et al. 1983), 0.0194 Aa^2 as Ueq, against 0.0100 Aa^2 from UF6_sg62_UraniumHexaflouride.ncmat."
+comment = "Ueq of U from the anisotropic displacements measured by single crystal neutron diffraction at 293 K (Levy et al. 1976, corrected for extinction): 0.0351(7) Aa^2. UF6_sg62_UraniumHexaflouride.ncmat gives 0.0373 Aa^2 at 293 K (+6%), the calculation of phonondb 0.0529 Aa^2 (+51%). NCrystal extends the curves below the start of their grid as E^2: below 3.0 meV this part gives 67% of the msd of U at 293 K for UF6_sg62_UraniumHexaflouride.ncmat, below 2.0 meV 50% for phonondb (74% below 3 meV). Above 3.0 meV the curves of UF6_sg62_UraniumHexaflouride.ncmat give 0.0125 Aa^2, 36% of the Ueq, so their agreement with it depends on the assumed part, which no measurement here tests. On request: the isotropic B of a neutron powder profile refinement at 77 K (Levy et al. 1983), 0.0194 Aa^2 as Ueq, against 0.0100 Aa^2 from UF6_sg62_UraniumHexaflouride.ncmat. Not shown: the overall B of the neutron powder refinements of Taylor and Wilson 1975, 0.0405 and 0.0241 Aa^2 as Ueq at 293 and 193 K, one B for all atoms, from a data set with preferred orientation at 293 K."
 xmin = 5
 xmax = 330
 
@@ -64,7 +64,7 @@ extra = true
 kind = "msd"
 title = "displacements of F"
 cfg = [""]
-comment = "Ueq of F from the anisotropic displacements measured by single crystal neutron diffraction at 293 K (Levy et al. 1976, corrected for extinction): 0.0538(6) Aa^2. UF6_sg62_UraniumHexaflouride.ncmat gives 0.0577 Aa^2 at 293 K (+7%), the calculation of phonondb 0.0760 Aa^2 (+41%). On request: the isotropic B of a neutron powder profile refinement at 77 K (Levy et al. 1983), 0.0256 Aa^2 as Ueq, against 0.0171 Aa^2 from UF6_sg62_UraniumHexaflouride.ncmat."
+comment = "Ueq of F from the anisotropic displacements measured by single crystal neutron diffraction at 293 K (Levy et al. 1976, corrected for extinction): 0.0538(6) Aa^2. UF6_sg62_UraniumHexaflouride.ncmat gives 0.0577 Aa^2 at 293 K (+7%), the calculation of phonondb 0.0760 Aa^2 (+41%). NCrystal extends the curves below the start of their grid as E^2: below 3.0 meV this part gives 34% of the msd of F at 293 K for UF6_sg62_UraniumHexaflouride.ncmat, below 2.0 meV 34% for phonondb (49% below 3 meV). Above 3.0 meV the curves of UF6_sg62_UraniumHexaflouride.ncmat give 0.0380 Aa^2, 71% of the Ueq, so their agreement with it depends on the assumed part, which no measurement here tests. On request: the isotropic B of a neutron powder profile refinement at 77 K (Levy et al. 1983), 0.0256 Aa^2 as Ueq, against 0.0171 Aa^2 from UF6_sg62_UraniumHexaflouride.ncmat. Not shown: the overall B of the neutron powder refinements of Taylor and Wilson 1975, 0.0405 and 0.0241 Aa^2 as Ueq at 293 and 193 K, one B for all atoms, from a data set with preferred orientation at 293 K."
 xmin = 5
 xmax = 330
 

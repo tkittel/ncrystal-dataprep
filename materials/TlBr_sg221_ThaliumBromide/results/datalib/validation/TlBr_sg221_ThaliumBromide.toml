@@ -1,7 +1,7 @@
 summary = """
 Thallium bromide (caesium chloride structure), stable up to the melting point at 733K. The lattice parameter is a=3.98Aa (Wyckoff 1963). The VDOS curves come from the shell model "model 14" of Cowley and Okazaki (1967), fitted to the phonon frequencies they measured at 100K by inelastic neutron scattering (rms deviation 3.4% over 126 modes).
 
-The heat capacity is within 3% of the calorimetry of Takahashi and Westrum (1965) from 10 to 100K, where phonondb (PBEsol) is up to 15% too high and the Materials Project, 7% too soft in its phonons, up to 22%. The phonons soften by a few per cent from 100 to 295K: the measured entropy at room temperature implies phonon energies 2.5% lower, and displacements about 5% larger, than those of the curves (0.0370Aa^2 for Tl and 0.0250Aa^2 for Br at 293K). The one measured Debye-Waller factor (X-ray powder) is lower still. No measured total cross sections were found.
+The heat capacity is within 3% of the calorimetry of Takahashi and Westrum (1965) from 10 to 100K, where phonondb (PBEsol) is up to 15% too high and the Materials Project up to 22%. The phonons soften by a few per cent from 100 to 295K: the measured entropy at room temperature implies phonon energies 2.5% below those of the curves and 1.5% above those of phonondb. Against the mean of the two scaled so, the displacements of the curves at 293K (0.0370Aa^2 for Tl, 0.0250Aa^2 for Br) are 6% and 4% low, those of phonondb 5% and 2% high. The one measured Debye-Waller factor (X-ray powder) is lower than all. No measured total cross sections were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -25,9 +25,9 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Calorimetry of Takahashi and Westrum 1965 (adiabatic, probable error 3% at 5 K, 0.5% at 10 K, under 0.1% above 20 K). Cv of the curves against the measured Cp at 5, 10, 20, 50 and 100 K: -6.2%, +2.0%, +2.6%, +0.3% and -1.0% (TlBr_sg221_ThaliumBromide.ncmat), +19.8%, +15.1%, +7.9%, +1.5% and -0.7% (phonondb) and +35.8%, +22.4%, +12.1%, +2.7% and -0.4% (Materials Project). The curves of TlBr_sg221_ThaliumBromide.ncmat come from a shell model fitted to the phonon frequencies measured at 100 K, and those of phonondb (PBEsol) are 3.9% softer on average, which raises Cv at low temperatures. Above 100 K Cp exceeds the harmonic Cv more and more (thermal expansion and anharmonicity)."
+comment = "Calorimetry of Takahashi and Westrum 1965 (adiabatic, probable error 3% at 5 K, 0.5% at 10 K, under 0.1% above 20 K). Cv of the curves against the measured Cp at 5, 10, 20, 50 and 100 K: -6.2%, +2.0%, +2.6%, +0.3% and -1.0% (TlBr_sg221_ThaliumBromide.ncmat), +19.8%, +15.1%, +7.9%, +1.5% and -0.7% (phonondb) and +35.8%, +22.4%, +12.1%, +2.7% and -0.4% (Materials Project). The curves of TlBr_sg221_ThaliumBromide.ncmat come from a shell model fitted to the phonon frequencies measured at 100 K, and those of phonondb (PBEsol) are 3.9% softer on average, which raises Cv at low temperatures. Cp - Cv = T V beta^2 K, estimated from the mean linear expansion from 100 to 298 K (lattice parameters 3.948 Aa of Cowley and Okazaki 1967 and 3.9850 Aa of NBS Circular 539 vol. 7), scaled with Cv, and the bulk modulus of the shell model (25 GPa), is 0.3%, 1.6% and 3.7% of Cp at 20, 50 and 100 K. Against Cp minus that, Cv of TlBr_sg221_ThaliumBromide.ncmat is +1.8% to +2.9% from 20 to 100 K, that of phonondb +2.8% to +8.3%. From 60 K Cp - Cv exceeds the spread of Cv of the three curves, so the plot ends there."
 xmin = 4
-xmax = 120
+xmax = 60
 
 [[plot.data]]
 literature = "takahashi1965_tlbr"
@@ -51,7 +51,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Tl"
 cfg = [""]
-comment = "Debye-Waller factor of TlBr at room temperature, shown at 293 K, from X-ray powder diffraction (Subhadra and Sirdeshmukh 1978, B = 2.718 +- 0.09 Aa^2, one B for Tl and Br, corrected for thermal diffuse scattering). The B of the curves of TlBr_sg221_ThaliumBromide.ncmat at 293 K give a common B of 3.07 Aa^2 in a fit of the X-ray intensities to 2 theta = 140 degrees (Cu K-alpha), those of phonondb 3.48 Aa^2. X-ray values of strongly absorbing powders tend to be low (surface roughness). With its phonon energies scaled to the measured entropy at 298.15 K the shell model has 0.0390 Aa^2 for Tl at 293 K. The curves of TlBr_sg221_ThaliumBromide.ncmat differ from that by -4.9%, those of phonondb by +6.2%."
+comment = "Debye-Waller factor of TlBr at room temperature, shown at 293 K, from X-ray powder diffraction (Subhadra and Sirdeshmukh 1978, B = 2.718 +- 0.09 Aa^2, one B for Tl and Br, corrected for thermal diffuse scattering). The B of the curves of TlBr_sg221_ThaliumBromide.ncmat at 293 K give a common B of 3.07 Aa^2 in a fit of the X-ray intensities to 2 theta = 140 degrees (Cu K-alpha), those of phonondb 3.48 Aa^2. X-ray values of strongly absorbing powders tend to be low (surface roughness). With their phonon energies scaled to the measured entropy at 298.15 K (by -2.5% and +1.5%) the shell model and phonondb give 0.0390 and 0.0402 Aa^2 for Tl at 293 K, mean 0.0396 Aa^2. The curves of TlBr_sg221_ThaliumBromide.ncmat differ from that mean by -6.4%, those of phonondb by +4.6%."
 xmin = 5
 xmax = 700
 
@@ -64,7 +64,7 @@ note = "one B for Tl and Br"
 kind = "msd"
 title = "displacements of Br"
 cfg = [""]
-comment = "Debye-Waller factor of TlBr at room temperature, shown at 293 K, from X-ray powder diffraction (Subhadra and Sirdeshmukh 1978, B = 2.718 +- 0.09 Aa^2, one B for Tl and Br, corrected for thermal diffuse scattering). The B of the curves of TlBr_sg221_ThaliumBromide.ncmat at 293 K give a common B of 3.07 Aa^2 in a fit of the X-ray intensities to 2 theta = 140 degrees (Cu K-alpha), those of phonondb 3.48 Aa^2. X-ray values of strongly absorbing powders tend to be low (surface roughness). With its phonon energies scaled to the measured entropy at 298.15 K the shell model has 0.0262 Aa^2 for Br at 293 K. The curves of TlBr_sg221_ThaliumBromide.ncmat differ from that by -4.9%, those of phonondb by +0.6%."
+comment = "Debye-Waller factor of TlBr at room temperature, shown at 293 K, from X-ray powder diffraction (Subhadra and Sirdeshmukh 1978, B = 2.718 +- 0.09 Aa^2, one B for Tl and Br, corrected for thermal diffuse scattering). The B of the curves of TlBr_sg221_ThaliumBromide.ncmat at 293 K give a common B of 3.07 Aa^2 in a fit of the X-ray intensities to 2 theta = 140 degrees (Cu K-alpha), those of phonondb 3.48 Aa^2. X-ray values of strongly absorbing powders tend to be low (surface roughness). With their phonon energies scaled to the measured entropy at 298.15 K (by -2.5% and +1.5%) the shell model and phonondb give 0.0262 and 0.0256 Aa^2 for Br at 293 K, mean 0.0259 Aa^2. The curves of TlBr_sg221_ThaliumBromide.ncmat differ from that mean by -3.8%, those of phonondb by +1.8%."
 xmin = 5
 xmax = 700
 

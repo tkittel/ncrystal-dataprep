@@ -30,8 +30,10 @@ NCMAT v8
 # (268 on a mesh of 9x9x15, the lowest at -0.31THz). At 293K their mean
 # squared displacements, 0.0529Aa^2 (U) and 0.0760Aa^2 (F), are +51% and +41%
 # from the Ueq measured [4], and their harmonic entropy is +5.1% from the
-# measured one [5]. Below 115K their harmonic heat capacity exceeds the
-# measured one [5], by +50% at 20K and +13% at 50K.
+# measured one [5]. Below 2.0meV NCrystal extends the curves as E^2, and
+# this part gives 50% (U) and 34% (F) of the msd at 293K. Below 115K
+# their harmonic heat capacity exceeds the measured one [5], by +50% at 20K
+# and +13% at 50K.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",

@@ -77,13 +77,16 @@ vdos_shellmodel = """\
 The VDOS curves were calculated from the shell model "model 14" of [1]
 (parameters as published, fitted to the phonon frequencies of TlBr
 measured at 100K by inelastic neutron scattering [1]), on a mesh of {n}^3
-wave vectors (Gaussian broadening of 0.1meV). Their heat capacity agrees
-with the calorimetry of [2] within {cv:.0f}% from 10 to 100K, and their
-entropy within {ent:.0f}% from 20 to 200K. The phonon frequencies fall by a
-few per cent from 100 to 295K [1]: at room temperature the measured
-entropy [2] implies phonon energies {soft:.1f}% below those of the curves,
-and displacements about {up:.0f}% above their mean squared displacements at
-293K, {msd_tl:.4f}Aa^2 (Tl) and {msd_br:.4f}Aa^2 (Br).
+wave vectors (Gaussian broadening of 0.1meV). Their heat capacity is
+within {cv:.0f}% of the calorimetry of [2] from 10 to 100K (but up to
+{lo_hi:.1f}% above it from 10 to 25K, where the measurement is good to 0.5%),
+and their entropy within {ent:.0f}% from 20 to 200K. The phonon frequencies
+fall by a few per cent from 100 to 295K [1]: at room temperature the
+measured entropy [2] implies phonon energies {soft:.1f}% below those of the
+curves and {soft_pdb:.1f}% above those of phonondb mp-22875 (PBEsol). Their
+mean squared displacements at 293K, {msd_tl:.4f}Aa^2 (Tl) and {msd_br:.4f}Aa^2
+(Br), are {d_tl:.0f}% and {d_br:.0f}% below the mean of the two with their
+energies scaled so.
 
 References:
  [1]: E. R. Cowley and A. Okazaki, "The lattice dynamics of thallous
@@ -178,13 +181,15 @@ def temporary( key, scale = 1.0 ):
     f.write_text( c.create_ncmat() )
     return f
 
-def cv_agreement( key ):
-    # Largest |Cv/Cp(measured)-1| from 10 to 100K against Takahashi and
-    # Westrum 1965 (Cp-Cv is small there).
-    T, cp, _ = takahashi()
+def cv_agreement( key, tmin = 10, tmax = 100, signed = False ):
+    # Largest |Cv/Cp(measured)-1| (signed: largest Cv/Cp(measured)-1) from
+    # tmin to tmax against Takahashi and Westrum 1965 (against Cp: Cp-Cv,
+    # estimated in plots.py, rises to about 4% of Cp at 100K).
+    T, cp, _ = takahashi( tmin, tmax )
     f = temporary( key )
     try:
-        return float( np.abs( compare.cv_file( f, T ) / cp - 1 ).max() )
+        d = compare.cv_file( f, T ) / cp - 1
+        return float( d.max() if signed else np.abs( d ).max() )
     finally:
         f.unlink()
 
@@ -224,13 +229,17 @@ def main():
     ph = json.loads( ( out / 'phonons.json' ).read_text() )
     sm = json.loads( ( out / 'shellmodel.json' ).read_text() )
     room = room_msd( 'shellmodel' )
+    room_pdb = room_msd( 'phonondb' )
     m0 = msd_293( 'shellmodel' )
-    up = np.mean( [ room[1][e] / m0[e] - 1 for e in m0 ] )
+    d = { e : 100 * ( 1 - 2 * m0[e] / ( room[1][e] + room_pdb[1][e] ) )
+          for e in m0 }
     variants = (
         ( fn, 'shellmodel', vdos_shellmodel,
           { 'n' : sm['mesh'], 'cv' : 100 * cv_agreement( 'shellmodel' ),
+            'lo_hi' : 100 * cv_agreement( 'shellmodel', 10, 25, True ),
             'ent' : 100 * entropy_agreement( 'shellmodel' ),
-            'soft' : -100 * room[0], 'up' : 100 * up } ),
+            'soft' : -100 * room[0], 'soft_pdb' : 100 * room_pdb[0],
+            'd_tl' : d['Tl'], 'd_br' : d['Br'] } ),
         ( fn_phonondb, 'phonondb', vdos_phonondb,
           { 'a_pdb' : ph['cell_a'], 'url' : phonondb_url } ),
         ( fn_mp, 'mp', vdos_mp,

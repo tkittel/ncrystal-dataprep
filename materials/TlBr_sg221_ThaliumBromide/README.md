@@ -9,9 +9,11 @@
   Ramic) are the phonondb force constants without the LO-TO splitting,
   with excess weight below 1 meV. Their harmonic Cv is 35%, 19%, 10% and
   2% above the Cp measured by Takahashi and Westrum 1965 at 5, 10, 20 and
-  50K, and their msd at 293K (Tl 0.0466, Br 0.0309 Aa^2) are 18 to 20%
+  50K, and their msd at 293K (Tl 0.0466, Br 0.0309 Aa^2) are 18% and 19%
   above the room temperature msd that the measured entropy implies (Tl
-  about 0.039, Br about 0.026 Aa^2). Bragg intensities below d=1 Aa are
+  0.0396, Br 0.0259 Aa^2: the mean of the shell model and phonondb, each
+  with its phonon energies scaled to the entropy at 298.15K). Bragg
+  intensities below d=1 Aa are
   20 to 27% lower than with the proposed curves at 293K. Total cross
   sections change by under 0.8%.
 - **Proposed, not applied** (`output/TlBr_sg221_ThaliumBromide.ncmat`):
@@ -21,17 +23,18 @@
   of the calorimetry from 10 to 100K (+2.0% to +2.7% from 10 to 20K,
   above the 0.1 to 0.5% accuracy of the measurement), and its entropy
   within 2% from 20 to 200K. The phonons soften by a few per cent from
-  100 to 295K, so its msd at 293K (Tl 0.0370, Br 0.0250 Aa^2) are about
-  5% below the entropy-implied values. Plus header fixes (title, melting
+  100 to 295K, so its msd at 293K (Tl 0.0370, Br 0.0250 Aa^2) are 6% and
+  4% below the entropy-implied values. Plus header fixes (title, melting
   point, dead phonondb address, OCLIMAX authors, DOIs, COD 9008793, tool
   name, line length).
 - **Alternatives** (output/, extra data files on the validation page):
-  phonondb mp-22875 with the LO-TO splitting (msd at 293K Tl +6%, Br +1%
-  from the entropy-implied values, but Cv 15% too high at 10K, frequencies
+  phonondb mp-22875 with the LO-TO splitting (msd at 293K Tl +5%, Br +2%
+  from the entropy-implied values, so closer than the shell model at room
+  temperature, but Cv 15% too high at 10K, frequencies
   3.9% below the 100K measurements, TO(Gamma) and the M point 15 to 18%
   low) and the Materials Project phonons of mp-22875 with its Born
   charges (worse than phonondb in every check: frequencies 7.0% low, Cv
-  22% too high at 10K, msd Tl +13%, Br +5%).
+  22% too high at 10K, msd Tl +11%, Br +7%).
 - None of the candidates agrees with every measurement within its
   uncertainty. The only measured displacement (X-ray powder, Subhadra and
   Sirdeshmukh 1978, B=2.718+-0.09 Aa^2 for both elements) is below all of
@@ -200,15 +203,19 @@ evidence. Where most phonons are excited (above the Debye temperature of
 about 100 K), the measured entropy gives the mean softening of the
 phonons: at 298.15K it implies phonon energies 2.5% below the shell model
 and 1.5% above phonondb. Scaled by these factors, the shell model gives at
-293K Tl 0.0390, Br 0.0262 Aa^2, phonondb Tl 0.0402, Br 0.0256 Aa^2. Against
-the scaled shell model the curves differ by:
+293K Tl 0.0390, Br 0.0262 Aa^2, phonondb Tl 0.0402, Br 0.0256 Aa^2. The
+two are weighed evenly: against their mean (Tl 0.0396, Br 0.0259 Aa^2),
+and against each, the curves differ by:
 
-| | Tl | Br |
-| --- | --- | --- |
-| file | +19.7% | +17.7% |
-| shell model | -4.9% | -4.9% |
-| phonondb | +6.2% | +0.6% |
-| Materials Project | +12.8% | +5.3% |
+| | Tl, mean | Br, mean | Tl, scaled shell model | Br | Tl, scaled phonondb | Br |
+| --- | --- | --- | --- | --- | --- | --- |
+| file | +17.9% | +19.1% | +19.7% | +17.7% | +16.1% | +20.5% |
+| shell model | -6.4% | -3.8% | -4.9% | -4.9% | -7.8% | -2.6% |
+| phonondb | +4.6% | +1.8% | +6.2% | +0.6% | +3.0% | +3.0% |
+| Materials Project | +11.1% | +6.6% | +12.8% | +5.3% | +9.4% | +7.8% |
+
+At room temperature, where TlBr is mostly used and the msd weighs most,
+phonondb is closer to these values than the shell model.
 
 ![msd](results/plots/msd.svg)
 
@@ -221,24 +228,25 @@ sections differ by at most 0.78% (proposed) and 0.47% (phonondb) at
 
 ### Decision
 
-The curves of the file are kept (it is wrong by 18 to 20% in msd at room
+The curves of the file are kept (it is wrong by 18 to 19% in msd at room
 temperature and by 10 to 35% in Cv below 20K, but replacing curves is the
 maintainer's decision). Proposed, not applied: the shell model, which
 matches the dispersion measured at 100K, the calorimetry from 10 to 100K
 within 3% and the entropy within 2% up to 200K. At room temperature its
-msd are about 5% low (from the entropy), while those of phonondb are 1 to
-6% high, and the one measured B is lower than both. With no precise room
-temperature displacement measured, the shell model is as good as phonondb
-at room temperature and much better below 100K. phonondb is the
-alternative if the maintainer prefers the room temperature entropy (see
-`open.json`).
+msd are 6% (Tl) and 4% (Br) below the entropy-implied values, those of
+phonondb 5% and 2% above, so phonondb is somewhat closer there, and the
+one measured B is lower than both. The proposal rests on the low
+temperature data (Cv from 5 to 50K, the dispersion at 100K), where the
+shell model is much better. phonondb is the alternative if the room
+temperature msd should weigh more (see `open.json`). The shell model with
+its energies scaled by -2.5% (to the entropy at 298.15K) would give Tl
+0.0390 and Br 0.0262 Aa^2, but Cv +8.0%, +6.0% and +1.3% at 10, 20 and
+50K (unscaled +2.0%, +2.6%, +0.3%): a hand adjustment, not proposed.
 
 ## Validation
 
 Heat capacity: Cv per mol of atoms against Cp of Takahashi and Westrum
-(divided by 2). Cp-Cv is not known (no thermal expansion and bulk modulus
-at hand), and the candidates differ by under 1% at 100K, so the low
-temperature plot stops there:
+(divided by 2):
 
 | | 20K | 50K | 100K | 200K | 298.15K |
 | --- | --- | --- | --- | --- | --- |
@@ -276,7 +284,25 @@ temperatures from Cv:
 The accuracy of the measurements is 3% at 5K, 0.5% at 10K and under 0.1%
 above 20K. The shell model, fitted only to the frequencies, comes within
 3% from 10 to 100K, but is 2.0 to 2.7% above the measured Cp from 10 to
-25K (outside the accuracy) and 6.2% below at 5K:
+25K (outside the accuracy) and 6.2% below at 5K.
+
+Cp - Cv = T V beta^2 K_T is estimated from the mean linear expansion
+from 100 to 298.15K, 4.71e-5 /K, from the lattice parameters 3.948 Aa at
+100K (as taken by Cowley and Okazaki 1967, p. 51) and 3.9850 Aa at 25C
+(NBS Circular 539 vol. 7, p. 57), scaled with Cv (Grueneisen), and the
+bulk modulus of the shell model, 25.1 GPa (C11 47.2, C12 14.0, C44 9.4
+GPa from its sound velocities, at the 100K cell). It is 0.3%, 1.6%, 3.7%
+and 11.1% of Cp at 20, 50, 100 and 298.15K (2.9 J/(K mol atoms) at
+298.15K). Both inputs are rough (the 100K cell is not a measurement of
+Cowley and Okazaki, the model bulk modulus is for 100K), so the estimate
+is good to perhaps a third. Against Cp minus this estimate, the Cv of the
+shell model is 1.8 to 2.9% high from 20 to 100K, that of phonondb 2.8 to
+8.3%, so the -1.0% of the shell model against Cp at 100K hides a
+softness of about 3%. From 60K the estimate exceeds the spread of Cv of
+the shell model, phonondb and the Materials Project (2.0% against 1.7%
+of Cp), so the heat capacity plot of the validation page ends at 60K.
+The dotted line in the lower panel is -(Cp - Cv)/Cp, where an exact
+harmonic Cv would lie:
 
 ![Heat capacity below room temperature](results/plots/heatcapacity_low.svg)
 
@@ -301,7 +327,7 @@ energy, probably the tail of the Br-79 resonance at 35.8 eV).
 
 Delivered to ncrystal-datalib (`results/datalib/`, written by
 `scripts/plots.py`): plots of the heat capacity against Takahashi and
-Westrum from 4 to 120K, of the entropy from 10 to 400K, of the msd of Tl
+Westrum from 4 to 60K, of the entropy from 10 to 400K, of the msd of Tl
 and of Br against Subhadra and Sirdeshmukh, of the phonon dispersion
 (Cowley and Okazaki at 100 and 295K and the infrared TO frequencies of
 Lowndes and Martin against the shell model and phonondb, phonondb without
@@ -353,8 +379,9 @@ about 2.5 CPU minutes on one core.
   417, https://doi.org/10.1088/0022-3719/4/4/003), the thermal expansion
   of Redmond and Yates 1972 (J. Phys. C 5, 1589) and the elastic constants
   of Morse and Lawson 1967 (J. Phys. Chem. Solids 28, 939,
-  https://doi.org/10.1016/0022-3697(67)90209-0), which would give
-  Cp-Cv. None would change the decision. Pandey et al. 2020 (Phys. Rev.
+  https://doi.org/10.1016/0022-3697(67)90209-0), which would give a
+  measured Cp-Cv in place of the estimate. None would change the ranking
+  below 50K, where Cp-Cv is under 1.6% of Cp. Pandey et al. 2020 (Phys. Rev.
   Materials 4, 045403) compare DFT phonons with Cowley and Okazaki in
   figures only.
 
@@ -376,6 +403,9 @@ about 2.5 CPU minutes on one core.
   https://doi.org/10.1007/BF02879547
 - R. P. Lowndes and D. H. Martin, Proc. R. Soc. Lond. A 308, 473 (1969),
   https://doi.org/10.1098/rspa.1969.0021
+- H. E. Swanson, N. T. Gilfrich and M. I. Cook, Standard X-ray diffraction
+  powder patterns, NBS Circular 539 vol. 7 (1957), p. 57,
+  https://doi.org/10.6028/NBS.CIRC.539v7
 - K. Knopf and W. Waschkowski, Z. Phys. A 352, 449 (1995) (EXFOR 22782026)
 - L. Koester, K. Knopf and W. Waschkowski, Z. Phys. A 301, 215 (1981)
   (EXFOR 21842019)

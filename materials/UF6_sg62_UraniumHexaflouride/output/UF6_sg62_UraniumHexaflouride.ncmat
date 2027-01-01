@@ -29,7 +29,10 @@ NCMAT v8
 # was made at a cell 3.8% larger in volume than measured at 293K. At 293K
 # their mean squared displacements, 0.0373Aa^2 (U) and 0.0577Aa^2 (F), are
 # +6% and +7% from the Ueq measured [4], and their harmonic entropy is
-# +1.3% from the measured one [5]. On cooling the crystal contracts (its
+# +1.3% from the measured one [5]. Below 3.0meV NCrystal extends the curves
+# as E^2, and this part gives 67% (U) and 34% (F) of the msd at 293K: the
+# curves above give 36% and 71% of the Ueq, so the agreement depends on an
+# assumed part of the curves. On cooling the crystal contracts (its
 # volume is 7% smaller at 77K [6]) and its lattice modes stiffen: below
 # 100K the harmonic heat capacity of the curves exceeds the measured one
 # [5], by +31% at 20K and +8% at 50K.
