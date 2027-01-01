@@ -52,8 +52,9 @@ from the phonondb input files of mp-16969 (2018), grid 4.5 to 131 meV.
   only once uij are added (they belong to the sites as listed).
 - No uij, although all 8 sites are strongly anisotropic in the neutron
   refinement, in the X-ray refinement of Cong et al. 2009 and in phonondb
-  (largest over smallest principal value minus 1: 1.1 to 3.6 neutron,
-  0.4 to 2.9 phonondb, above `matutils.ANISO_THRESHOLD` = 0.05).
+  (`matutils.anisotropy`, (largest - smallest principal value)/mean: 0.68
+  to 1.35 neutron, 0.30 to 1.27 phonondb, far above
+  `matutils.ANISO_THRESHOLD` = 0.05).
 - VDOS curves: too much weight at low energy (see Dynamics). msd at
   293.15K Lu 0.00621, Si 0.00545, O 0.00976 Aa^2, against 0.00481, 0.00423
   and 0.00774 for phonopy on the same force constants, and Ueq 0.00525,
@@ -84,7 +85,8 @@ file unchanged (no `patchid`).
   doi:10.1107/S0021889809004269, COD 2300211 (read): single crystal Mo Ka
   at 293K, setting I2/a, crystal 0.14 x 0.12 x 0.05 mm, mu 47.9/mm
   (transmission 0.06 to 0.21, numerical absorption correction), R 0.030,
-  goodness of fit 1.17. Also the melting point (2323K), a DSC heat
+  goodness of fit 1.17. Also the melting point (2323K, their Table 3, a
+  compiled value without its source), a DSC heat
   capacity from 293.15 to 673.15K (fit of their Eq. 16 and three values in
   the text, `input/cong2009_cp.json`), and the cell (Table 1) and the
   thermal expansion of the same crystal from 303 to 768 K (fits of Table 4
@@ -165,18 +167,19 @@ with the off-diagonal uij of O negated, so the check is sensitive to their
 orientation.
 
 **uij**: shapes of phonondb at 293K. Against the neutron refinement, per
-site (Ueq, and largest over smallest principal value minus 1):
+site (Ueq, and `matutils.anisotropy`, (largest - smallest principal
+value)/mean):
 
 | Site | Ueq neutron | anisotropy neutron | Ueq phonondb | anisotropy phonondb | angle of largest axes |
 | --- | --- | --- | --- | --- | --- |
-| Lu1 | 0.00526 | 1.09 | 0.00464 | 1.59 | 45 |
-| Lu2 | 0.00522 | 1.32 | 0.00487 | 1.41 | 28 |
-| Si | 0.00420 | 2.96 | 0.00420 | 0.36 | 55 |
-| O1 | 0.00933 | 2.92 | 0.00960 | 2.87 | 12 |
-| O2 | 0.00751 | 1.57 | 0.00728 | 2.22 | 15 |
-| O3 | 0.00784 | 3.63 | 0.00762 | 2.13 | 11 |
-| O4 | 0.00816 | 1.73 | 0.00821 | 2.07 | 23 |
-| O5 | 0.00629 | 1.40 | 0.00578 | 1.55 | 61 |
+| Lu1 | 0.00526 | 0.68 | 0.00464 | 0.89 | 45 |
+| Lu2 | 0.00522 | 0.82 | 0.00487 | 0.86 | 28 |
+| Si | 0.00420 | 1.11 | 0.00420 | 0.30 | 55 |
+| O1 | 0.00933 | 1.35 | 0.00960 | 1.27 | 12 |
+| O2 | 0.00751 | 0.88 | 0.00728 | 1.13 | 15 |
+| O3 | 0.00784 | 1.34 | 0.00762 | 1.07 | 11 |
+| O4 | 0.00816 | 0.96 | 0.00821 | 1.07 | 23 |
+| O5 | 0.00629 | 0.80 | 0.00578 | 0.80 | 61 |
 
 The O tensors agree in orientation (largest axes within 11 to 23 degrees
 for O1 to O4). For Lu the diagonal components differ by +55% and +67%
@@ -201,7 +204,10 @@ Candidates (same PBEsol force constants of phonondb mp-16969):
    of the force constants.
 
 No published force constants of Lu2SiO5 other than these were found, and
-the Materials Project has none for mp-16969.
+the Materials Project has none for mp-16969. No cross-check with an
+independent code (e.g. Euphonic) was made: the mode sums of phonopy itself
+(msd above) confirm the curves, and OCLIMAX, the other code, is the one
+whose curves are in question.
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -230,7 +236,7 @@ isotropic solid has v_t = 3082 m/s, v_l = 5338 m/s and a Debye mean of
 3421 m/s (their DFT elastic constants give 3334 m/s), so g/E^2 = 5.7e4 per
 eV^3 with the atom density of the file (black line). The proposed curves
 are 1.75 times this level, NCrystal 4.4.6 3.86 times: the phonondb
-velocities near q=0.03/Aa are about 18% too low (2784 against 3421 m/s),
+velocities near q=0.03/Aa are about 19% too low (2784 against 3421 m/s),
 the OCLIMAX extension needs velocities 36% too low. The estimate is approximate: the 2% porosity
 of the sample lowers E by a few percent (raising the level), and the Debye
 mean of a single crystal averaged over directions is somewhat below that
@@ -286,17 +292,43 @@ Cv per mol of Lu2SiO5:
 
 Against the fit of Cong et al. both Cv are above the measured Cp at
 293.15K (NCrystal 4.4.6 +6.2%, proposed +5.1%) and 373.15K (+3.0, +2.3%),
-which a harmonic Cv can not be, and 1.2 and 1.4% below at 673.15K (against
+and 1.2 and 1.4% below at 673.15K (against
 the values of the text: +5.3 and +4.2% at 293.15K). Cp - Cv = T V beta^2
 K_T, with the volume expansion of the same crystal (Cong et al., Table 4)
 and K_T = 114.7 GPa from the Young's modulus of Tian et al. 2015 and
 their DFT Poisson ratio (0.25), is 0.26, 0.71 and 1.60 J/(K mol) at 293,
 473 and 673 K (0.2 to 0.9%). With it, (Cv + (Cp - Cv))/Cp - 1 is +6.4,
 +2.0 and -0.3% at 293, 473 and 673 K for NCrystal 4.4.6, +5.3, +1.5 and
--0.6% for the proposed curves. The DSC is thus low by
-at least 5% near room temperature, and the candidates differ by only 1%
-there: it does not decide. Below 100K, where the candidates differ by 5 to
-76%, no measurement was found.
+-0.6% for the proposed curves. So no candidate agrees with the DSC near
+room temperature: a harmonic Cv can not exceed the true Cp, and either the
+curves or the DSC are wrong there.
+
+Independent evidence points mostly to the DSC. The Neumann-Kopp sum of the
+measured heat capacities of Lu2O3 (Justice et al. 1969, Table II, 24.32
+cal/(K mol)) and quartz (NIST-JANAF O-037, 44.59 J/(K mol)) is 146.3 J/(K
+mol) at 298.15 K, an estimate with errors typically within 3% (Tian et al.
+2015, p. 1929). The DSC fit (137.8) is 5.8% below it, Cv plus Cp - Cv
+of the proposed curves (144.7) 1.1% below and of NCrystal 4.4.6 (146.2)
+0.1% below. Cong et al. (p. 291) also find their own empirical estimate
+(153 J/(K mol), from atomic values) "slightly higher than the measured
+value". Evidence the other way: for isostructural Y2SiO5 the phonopy
+curves of phonondb are 1.5% above the measured heat capacity at 250 K
+(Serrano et al. 2026, traced from a figure, see Y2SiO5_sg15_YSO), so the
+curves here may be 1 to 2% high. The PBEsol cell of phonondb is 3.2%
+smaller than the measured one (795.69 against 821.74 Aa^3), which stiffens
+the phonons: at the measured volume Cv would be higher, not lower, so it
+does not explain the gap. Against the Neumann-Kopp sum the DSC is 5.8%
+low, against the proposed curves 4.8% low, or about 3% with curves 1.5%
+high: the DSC is probably 3 to 6% low near room temperature. The
+candidates differ by only 1% there, so it does not decide between them.
+
+The Neumann-Kopp sum also gives estimates (not measurements) where the
+candidates differ more: at 100 K 59.9 J/(K mol) (NCrystal 4.4.6 +11.7%,
+proposed +6.7%), at 200 K 114.9 (+2.2%, +0.3%), and an entropy at
+298.15 K of 151.4 J/(K mol) (164.4, +8.6%, and 157.1, +3.7%). Both sets of
+curves are high there, NCrystal 4.4.6 more, as expected from too much
+weight at low energy (see above). Below 100K, where the candidates differ
+by 5 to 76%, no measurement was found.
 
 **Choice**: the proposed curves agree with the neutron Ueq within their
 esds, the curves of NCrystal 4.4.6 do not (by 1.8 to 3.2 esd), and their

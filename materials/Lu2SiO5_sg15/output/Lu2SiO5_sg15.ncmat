@@ -40,9 +40,10 @@ NCMAT v8
 #
 # NCrystal models absorption as 1/v, which fails for Lu above about 0.02eV:
 # the resonance of Lu-176 at 0.14eV raises the measured total cross section
-# of Lu from about 80 barn at 0.03eV to 355 barn at 0.144eV, where the 1/v
-# absorption is 31 barn. The measured total cross section of Lu metal is 7
-# to 10% below the 1/v absorption from 0.5 to 3meV.
+# of Lu from about 80 barn at 0.03eV to 320 to 356 barn at 0.144eV (three
+# measurements), where the 1/v absorption is 31 barn. The measured total
+# cross section of Lu metal is 7 to 10% below the 1/v absorption from 0.5 to
+# 3meV.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",

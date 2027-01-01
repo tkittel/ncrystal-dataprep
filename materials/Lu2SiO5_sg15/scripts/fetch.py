@@ -109,6 +109,9 @@ CONG = ( '10.1107/S0021889809004269',
          ' (2009) 284' )
 DAVI = ( '10.1109/TNS.2012.2185512',
          'F. Davi and D. Rinaldi, IEEE Trans. Nucl. Sci. 59 (2012) 2106' )
+JUSTICE = ( '10.1021/j100722a010',
+            'B. H. Justice, E. F. Westrum Jr., E. Chang and R. Radebaugh,'
+            ' J. Phys. Chem. 73 (1969) 333' )
 
 TABLES = {
     'cong2009_table1.csv' : ( *CONG, '''\
@@ -183,6 +186,17 @@ Young modulus E,1.81e5,5.95e3,0
 ''' ),
 }
 
+TABLES['justice1969_table2.csv'] = ( *JUSTICE, '''\
+# B. H. Justice et al., J. Phys. Chem. 73 (1969) 333, Table II (p. 336),
+# Lu2O3 rows used only: Cp and S (cal/(K mol), smoothed from adiabatic
+# calorimetry) of Lu2O3, for a Neumann-Kopp estimate of Lu2SiO5 with
+# quartz (NIST-JANAF O-037).
+T (K),Cp (cal/(K mol)),S (cal/(K mol)),unsure
+100,10.569,7.054,0
+200,19.65,17.452,0
+298.15,24.32,26.281,0
+''' )
+
 def tables( p ):
     # Tables of publications, transcribed as printed (see the headers).
     for fn, ( doi, origin, text ) in TABLES.items():
@@ -209,6 +223,8 @@ def main():
                           'with the O subtracted' ) )
     fetch.exfor( p, [ '21498012' ], note = ( 'total cross section of Lu '
                                              'at cold neutron energies' ) )
+    fetch.janaf( p, 'O-037', note = ( 'Cp and S of quartz, for a '
+                                      'Neumann-Kopp estimate of Lu2SiO5' ) )
     text_values( p )
     tables( p )
     p.write()

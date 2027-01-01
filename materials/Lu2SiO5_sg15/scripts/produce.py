@@ -110,8 +110,8 @@ VDOSNUMBERS
 absorption = """
 NCrystal models absorption as 1/v, which fails for Lu above about 0.02eV:
 the resonance of Lu-176 at 0.14eV raises the measured total cross section
-of Lu from about 80 barn at 0.03eV to 355 barn at 0.144eV, where the 1/v
-absorption is 31 barn. COLDNUMBERS
+of Lu from about 80 barn at 0.03eV to 320 to 356 barn at 0.144eV (three
+measurements), where the 1/v absorption is 31 barn. COLDNUMBERS
 """
 
 def _pcts( d, sign = True ):

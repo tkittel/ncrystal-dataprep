@@ -177,15 +177,15 @@ def check_uij():
                ' d>0.8Aa)' )
 
 def uij_table():
-    # Ueq and anisotropy (largest/smallest principal value - 1) of the uij
-    # of the neutron refinement and of phonondb, per site.
+    # Ueq and anisotropy (matutils.anisotropy: (largest - smallest principal
+    # value)/mean) of the uij of the neutron refinement and of phonondb, per
+    # site.
     ph = phonondb()['sites']
     for lbl, ( _, _, u ) in cif_sites().items():
         un = u
         up = ph[lbl]['uij']
         def an( v ):
-            w = np.linalg.eigvalsh( _cart( v ) )
-            return w.max() / w.min() - 1
+            return matutils.anisotropy( np.linalg.eigvalsh( _cart( v ) ) )
         print( f'{lbl}: Ueq neutron {review.ueq( _cellt(), un ):.5f} '
                f'(anisotropy {an( un ):.2f}), phonondb '
                f'{review.ueq( _cellt(), up ):.5f} (anisotropy {an( up ):.2f})'
@@ -392,6 +392,20 @@ def cp_minus_cv( T ):
     vmol = V * 1e-27 / 8 * 6.02214076e23
     return T * vmol * beta**2 * K, beta, K
 
+def neumann_kopp():
+    # {T: Cp} (J/(K mol Lu2SiO5)) at 100, 200 and 298.15K and S at 298.15K
+    # of the Neumann-Kopp sum of measured Lu2O3 (Justice et al. 1969, Table
+    # II) and quartz (NIST-JANAF O-037): an estimate, not a measurement
+    # (typically within 3%, Tian et al. 2015, p. 1929).
+    cal = 4.184
+    lu = { float( r['T (K)'] ) : ( cal * float( r['Cp (cal/(K mol))'] ),
+                                   cal * float( r['S (cal/(K mol))'] ) )
+           for r in read_table( 'justice1969_table2.csv' ) }
+    T, cp, S = compare.janaf( 'O-037', tmin = 100, tmax = 298.15 )
+    q = { t : ( c, s ) for t, c, s in zip( T, cp, S, strict = True ) }
+    return ( { t : lu[t][0] + q[t][0] for t in lu },
+             lu[298.15][1] + q[298.15][1] )
+
 def plot_cp( plt ):
     # Cv of the two sets of VDOS curves per mol of Lu2SiO5, at low
     # temperatures (no measurements found) and against the Cp of Cong et
@@ -435,6 +449,25 @@ def plot_cp( plt ):
     a, b = out[OLD], out[NEW]
     print( 'Cv of NCrystal 4.4.6 / proposed - 1: ' + ', '.join(
         f'{t}K {a[t] / b[t] - 1:+.3f}' for t in a ) )
+    nk, nks = neumann_kopp()
+    d298 = cp_minus_cv( [ 298.15 ] )[0][0]
+    print( 'Neumann-Kopp (Lu2O3 of Justice et al. 1969 + quartz of NIST-JANAF)'
+           ': Cp ' + ', '.join( f'{t:g}K {v:.2f}' for t, v in nk.items() )
+           + f', S(298.15K) {nks:.2f} J/(K mol); Cong fit at 298.15K'
+           f' {float( cong_cp( 298.15 ) ):.2f}'
+           f' ({cong_cp( 298.15 ) / nk[298.15] - 1:+.3f}), Cp - Cv at'
+           f' 298.15K {d298:.2f}' )
+    for lbl, f in dyn():
+        cv = 8 * compare.cv_file( f, list( nk ) )
+        s = 8 * compare.entropy_file( f, [ 298.15 ] )[0]
+        print( f'{lbl}: against Neumann-Kopp, Cv/Cp-1 ' + ', '.join(
+            f'{t:g}K {v / c - 1:+.3f}' for ( t, c ), v in zip(
+                nk.items(), cv, strict = True ) )
+            + ', (Cv + Cp-Cv)/Cp-1 at 298.15K'
+            f' {( cv[-1] + d298 ) / nk[298.15] - 1:+.3f} (Cv + Cp-Cv'
+            f' {cv[-1] + d298:.2f}), S(298.15K) {s:.2f}'
+            f' ({s / nks - 1:+.3f}); Cong fit / (Cv + Cp-Cv) - 1'
+            f' {cong_cp( 298.15 ) / ( cv[-1] + d298 ) - 1:+.3f}' )
     axs[1].plot( Tm, cong_cp( Tm ), 'k-', lw = 1, label = compare.measured(
         'Cong 2009 (DSC, fit Eq. 16)' ) )
     axs[1].plot( c['points_K'], c['points_cp_J_per_K_mol'], 'ko', ms = 3,
@@ -673,17 +706,35 @@ def validation( msd, uij, bragg_uij ):
         ' Aa^2) are likely too small, as its goodness of fit is 2.91. The '
         'Bragg cross sections with the measured uij instead differ by '
         f'{bragg_uij:.2%} on average (0.5 to 7 Aa).' )
+    nk, _ = neumann_kopp()
+    d298 = cp_minus_cv( [ 298.15 ] )[0][0]
+    c298 = 8 * compare.cv_file( matutils.subdir( 'output' ) / fn,
+                                [ 298.15 ] )[0] + d298
     cp_comment = (
         'Differential scanning calorimetry of a single crystal (Cong et al. '
         '2009), as the fit of the publication. The harmonic Cv of '
         f'Lu2SiO5_sg15.ncmat is {pct( dc[0] )} above it at 293 K and '
-        f'{pct( dc[1] )} at 373 K, which a measured Cp can not be, and '
-        f'{pct( dc[2] )} below at 673 K. Cp - Cv, from the expansion of the'
-        ' same crystal and the bulk modulus of a measured Young modulus, is'
-        f' {100 * dcv[0] / cong_cp( 293.15 ):.1f}% of Cp at 293 K and'
-        f' {100 * dcv[1] / cong_cp( 673.15 ):.1f}% at 673 K. The calorimetry is'
-        ' low by at least 5% near room temperature. No heat capacity of'
-        ' Lu2SiO5 below room temperature was found.' )
+        f'{pct( dc[1] )} at 373 K, and {pct( dc[2] )} below at 673 K. Cp -'
+        ' Cv, from the expansion of the same crystal and the bulk modulus of'
+        f' a measured Young modulus, is {100 * dcv[0] / cong_cp( 293.15 ):.1f}%'
+        f' of Cp at 293 K and {100 * dcv[1] / cong_cp( 673.15 ):.1f}% at'
+        ' 673 K. A harmonic Cv can not exceed the true Cp, so the phonon'
+        ' spectrum or the calorimetry is wrong near room temperature. The'
+        ' Neumann-Kopp sum of the measured heat capacities of Lu2O3 (Justice'
+        ' et al. 1969) and quartz (NIST-JANAF), an estimate typically within'
+        f' 3%, is {nk[298.15]:.1f} J/(K mol) at 298.15 K, while the fit gives'
+        f' {float( cong_cp( 298.15 ) ):.1f}'
+        f' ({100 * ( cong_cp( 298.15 ) / nk[298.15] - 1 ):+.1f}%) and Cv plus'
+        f' Cp - Cv of Lu2SiO5_sg15.ncmat {c298:.1f}'
+        f' ({100 * ( c298 / nk[298.15] - 1 ):+.1f}%). The calorimetry is thus'
+        ' probably'
+        ' a few percent low near room temperature (by'
+        f' {100 * ( 1 - cong_cp( 298.15 ) / nk[298.15] ):.1f}% against the'
+        ' Neumann-Kopp sum, by'
+        f' {100 * ( 1 - cong_cp( 298.15 ) / c298 ):.1f}% against'
+        ' Lu2SiO5_sg15.ncmat, whose curves may be 1 to 2% high, as phonopy'
+        ' curves of phonondb are for isostructural Y2SiO5 at 250 K). No heat'
+        ' capacity of Lu2SiO5 below room temperature was found.' )
     return f"""\
 [[plot]]
 kind = "msd"
@@ -770,6 +821,9 @@ def write_summary( msd ):
     m = { e : msd[e]['files'][NEW] / msd[e]['neutron'][0] - 1
           for e in elements }
     xr = [ msd[e]['xray'][0] / msd[e]['neutron'][0] - 1 for e in elements ]
+    cvdsc = 8 * compare.cv_file( matutils.subdir( 'output' ) / fn,
+                                 [ 293.15 ] )[0] / cong_cp( 293.15 ) - 1
+    nkdsc = 1 - cong_cp( 298.15 ) / neumann_kopp()[0][298.15]
     paras = (
         'Lutetium oxyorthosilicate (LSO), the monoclinic form grown as '
         'scintillator crystals, stable up to its melting point at 2323K. The '
@@ -781,9 +835,13 @@ def write_summary( msd ):
         f' (Lu), {pct( m["Si"] )} (Si) and {pct( m["O"] )} (O) of the Ueq '
         'of the neutron refinement, while the X-ray refinement of Cong et '
         f'al. (2009) gives {pct( min( xr ) )} to {pct( max( xr ) )} larger '
-        'values. No heat capacity below room temperature was found. The 1/v '
+        'values. At 293K the harmonic heat capacity is'
+        f' {100 * cvdsc:.0f}% above the only measured one (calorimetry of'
+        f' Cong et al.), which is also {100 * nkdsc:.0f}% below the sum of'
+        ' the measured heat capacities of Lu2O3 and quartz.'
+        ' No heat capacity below room temperature was found. The 1/v '
         'absorption misses the resonance of Lu-176 at 0.14eV, where the '
-        'measured total cross section of Lu is 355 barn.' )
+        'measured total cross section of Lu is 320 to 356 barn.' )
     text = '\n\n'.join( textwrap.fill( p, 76 ) for p in paras ) + '\n'
     f = matutils.subdir( 'results' ) / 'summary.md'
     f.write_text( text )

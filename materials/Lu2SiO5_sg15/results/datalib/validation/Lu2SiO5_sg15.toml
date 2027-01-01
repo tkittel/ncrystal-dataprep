@@ -1,7 +1,7 @@
 summary = """
 Lutetium oxyorthosilicate (LSO), the monoclinic form grown as scintillator crystals, stable up to its melting point at 2323K. The structure is the single crystal neutron refinement of Gustafsson et al. (2001) at 293K. The VDOS curves and the shapes of the anisotropic displacements come from the PBEsol phonons of phonondb (mp-16969), calculated with phonopy.
 
-At 293K the mean squared displacements are within 8% (Lu), 1% (Si) and 1% (O) of the Ueq of the neutron refinement, while the X-ray refinement of Cong et al. (2009) gives 26% to 43% larger values. No heat capacity below room temperature was found. The 1/v absorption misses the resonance of Lu-176 at 0.14eV, where the measured total cross section of Lu is 355 barn.
+At 293K the mean squared displacements are within 8% (Lu), 1% (Si) and 1% (O) of the Ueq of the neutron refinement, while the X-ray refinement of Cong et al. (2009) gives 26% to 43% larger values. At 293K the harmonic heat capacity is 5% above the only measured one (calorimetry of Cong et al.), which is also 6% below the sum of the measured heat capacities of Lu2O3 and quartz. No heat capacity below room temperature was found. The 1/v absorption misses the resonance of Lu-176 at 0.14eV, where the measured total cross section of Lu is 320 to 356 barn.
 """
 summary_ncrystal = "4.4.7"
 
@@ -68,7 +68,7 @@ note = "site Lu2"
 kind = "heat_capacity"
 title = "heat capacity from 293 to 673 K"
 cfg = [""]
-comment = "Differential scanning calorimetry of a single crystal (Cong et al. 2009), as the fit of the publication. The harmonic Cv of Lu2SiO5_sg15.ncmat is 5% above it at 293 K and 2% at 373 K, which a measured Cp can not be, and 1% below at 673 K. Cp - Cv, from the expansion of the same crystal and the bulk modulus of a measured Young modulus, is 0.2% of Cp at 293 K and 0.9% at 673 K. The calorimetry is low by at least 5% near room temperature. No heat capacity of Lu2SiO5 below room temperature was found."
+comment = "Differential scanning calorimetry of a single crystal (Cong et al. 2009), as the fit of the publication. The harmonic Cv of Lu2SiO5_sg15.ncmat is 5% above it at 293 K and 2% at 373 K, and 1% below at 673 K. Cp - Cv, from the expansion of the same crystal and the bulk modulus of a measured Young modulus, is 0.2% of Cp at 293 K and 0.9% at 673 K. A harmonic Cv can not exceed the true Cp, so the phonon spectrum or the calorimetry is wrong near room temperature. The Neumann-Kopp sum of the measured heat capacities of Lu2O3 (Justice et al. 1969) and quartz (NIST-JANAF), an estimate typically within 3%, is 146.3 J/(K mol) at 298.15 K, while the fit gives 137.8 (-5.8%) and Cv plus Cp - Cv of Lu2SiO5_sg15.ncmat 144.7 (-1.1%). The calorimetry is thus probably a few percent low near room temperature (by 5.8% against the Neumann-Kopp sum, by 4.8% against Lu2SiO5_sg15.ncmat, whose curves may be 1 to 2% high, as phonopy curves of phonondb are for isostructural Y2SiO5 at 250 K). No heat capacity of Lu2SiO5 below room temperature was found."
 xmin = 280
 xmax = 700
 
