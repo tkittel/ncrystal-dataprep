@@ -564,7 +564,7 @@ def thermo_numbers( f ):
     cvj, _ = lattice( Tj, cpj )
     return { 'rows' : rows, 's' : sc / sm - 1, 'su' : su / sm,
              'dlnE' : compare.softening( E, g, at, sm ),
-             'theta0' : compare.theta0( E, g ), 'T' : T, 'r' : r, 'u' : u,
+             'theta0' : compare.theta0_e2( f ), 'T' : T, 'r' : r, 'u' : u,
              'janaf' : ( Tj, cv_of( E, g, Tj ) / cvj - 1,
                          compare.softening( E, g, Tj, Sj, gamma ) ) }
 
@@ -637,7 +637,8 @@ def plot_thermo( plt ):
            f'({theta0[1]:g})K' )
     for lbl, n in nums.items():
         print( f'{lbl}:' )
-        print( f'Debye temperature at 0K {n["theta0"]:.1f}K' )
+        print( f'Debye temperature at 0K (E^2 law at the first point)'
+               f' {n["theta0"]:.1f}K' )
         print( f'| T [K] | Cv / Cv({desai_src}) - 1 | range | uncertainty |'
                ' Cp - Cv |' )
         for lo, hi, m, a, b, e0, e1, c in n['rows']:
@@ -898,7 +899,7 @@ temperature (as quoted by Dornes et al. 2019), from which the curve of \
 Fe_sg229_Iron-alpha.ncmat was digitised. It confirms the curve: heat \
 capacity within 0.6% at 40 to 60 K and within 1% from 30 to 298 K, mean \
 squared displacement at 293 K 0.5% smaller. Its Debye temperature at 0 K is \
-462 K (465(3) K of Desai 1986, 458 K of the curve, extended as E^2 below \
+466 K (465(3) K of Desai 1986, 458 K of the curve, extended as E^2 below \
 10.4 meV), but its heat capacity is as far above the measured one at 40 to \
 60 K (14 to 19%)."
 extra = true
@@ -910,7 +911,7 @@ reason = "Phonon spectrum of the fifth neighbour force constants that \
 Abou-Helal 1967 fitted to the phonons he measured at room temperature \
 (within 1.6% rms of them, those of Minkiewicz et al. 2.2%): heat capacity \
 as far above the measured one at 40 to 60 K (15 to 18%), a Debye \
-temperature at 0 K of 484 K (465(3) K of Desai 1986), and a mean squared \
+temperature at 0 K of 489 K (465(3) K of Desai 1986), and a mean squared \
 displacement at 293 K 2.3% smaller than that of Fe_sg229_Iron-alpha.ncmat, \
 5.0% below the measured B of Butt et al. 1988."
 extra = true

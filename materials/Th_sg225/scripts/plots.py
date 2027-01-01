@@ -165,7 +165,8 @@ def thermo():
         E, g = compare.full_vdos( f )
         r = compare.cv_file( f, T ) / cm - 1
         d = compare.softening( E, g, skoch_ST, sm, gamma )
-        print( f'{lbl}: theta0 {compare.theta0( E, g ):.1f}K' )
+        print( f'{lbl}: theta0 (E^2 law at the first point)'
+               f' {compare.theta0_e2( f ):.1f}K' )
         print( '  Cv/(Cv-gamma T)(measured)-1 ' + ', '.join(
             f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, r, strict = True )
             if t in ( 20, 30, 50, 100, 200, 298.16 ) ) )
@@ -175,7 +176,7 @@ def thermo():
         print( '  phonon energies from entropy ' + ', '.join(
             f'{t:g}K {100 * x:+.1f}%'
             for t, x in zip( skoch_ST, d, strict = True ) ) )
-        out[lbl] = ( compare.theta0( E, g ), [ r[k].mean() for k in masks ],
+        out[lbl] = ( compare.theta0_e2( f ), [ r[k].mean() for k in masks ],
                      dict( zip( skoch_ST, d, strict = True ) ) )
     S = np.interp( skoch_T, skoch_ST, skoch_S )
     compare.plot_thermo( files(), skoch_T, cm, cal * S - gamma * T,

@@ -195,9 +195,11 @@ phonons at 296 K, while the paper of Dutton et al. does not say where
 its constants of Ag come from. The two agree within 0.7% in Cv from 10
 to 298 K, 0.4% in entropy and 0.3% in msd, so the documented one is the
 candidate in `output/`. With 3YZ = +0.005 instead of -0.005 the rms is
-the same and Cv is unchanged from 20 K, but it rises below 10 K (+5.2%
-at 5 K, Debye temperature 222.0 K against 224.8 K and the measured 226.6
-K): the negative sign, as read, agrees better.
+the same and Cv changes little from 20 K (+8.5% against +8.0% at 20 K,
++6.4% against +6.3% at 30 K, the same from 50 K), but it rises at 10 K
+and below (+6.8% against +4.5% at 10 K, +5.2% against +1.6% at 5 K,
+Debye temperature 222.0 K against 224.8 K and the measured 226.6 K): the
+negative sign, as read, agrees better.
 
 The models of Drexel, with the constants rounded to 0.1 N/m as printed,
 are poor at low energies: with 1 to 3 shells the transverse branches are

@@ -145,14 +145,12 @@ Checks of the method and the series:
   the Dy, Ho, Lu and Tm files (from the 2018 version of phonondb). Their
   msd at 293K are lower: 7-13% (Ln) and 3-5% (O) as given by phonopy,
   4-10% (Ln) with the phonondb curves in NCrystal (`output/`), mostly from
-  the low-energy part. The heat capacity of Lu2O3 (no crystal-field levels,
-  Justice et al. 1969) favours the curves of the files: Cv within 2.1% of
-  the measured Cp from 25 to 350K (-4.7% at 20K), phonondb -19% at 20K and
-  -6.5% at 30K, and S(298.15K) 109.68 J/(K mol) from the file, 108.23 from
-  phonondb, 109.96 measured. So do the lattice parts of Cp that Justice et
-  al. derive for Dy2O3 and Tm2O3 (and Ho2O3 between Dy2O3 and Er2O3):
-  files -8 to -4% at 25K and within 2.4% from 50 to 350K, phonondb 13-14%
-  low at 25K.
+  the low-energy part. For Dy2O3 the heat capacity favours the curves of
+  the file: against the lattice part of Cp that Justice et al. 1969
+  estimate (see Validation), the file is 5.9% low at 25K and within 2.4%
+  from 50 to 350K, phonondb 13.5% low at 25K. The folders of Lu2O3 (no
+  crystal-field levels, against its measured Cp), Tm2O3 and Ho2O3 make
+  the same comparison for those files.
 
 ![Structures compared](results/plots/structures.svg)
 
@@ -204,8 +202,8 @@ Cp 116.27 against Cv 102.32. Justice et al. 1969 (Table IV) estimate the
 lattice part of Cp of Dy2O3, interpolated in Z between the measured Cp of
 Gd2O3 and Lu2O3 (no crystal-field levels). Cv of the file against it:
 -5.9% at 25K, +0.9% at 50K, -0.4% at 100K, -2.1% at 300K (Cp-Cv is about
-1% there). phonondb: -13.5%, -2.1%, -1.5%, -2.3%. Lu2O3, measured, agrees
-within 2.1% from 25 to 350K and 0.3% in S(298.15K).
+1% there). phonondb: -13.5%, -2.1%, -1.5%, -2.3%. The file of Lu2O3 is
+compared with its measured Cp in its own folder.
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
@@ -236,8 +234,7 @@ without uncertainties), and of the phonon spectra, with the phonondb
 variant (`output/Dy2O3_sg206_DysprosiumOxide_phonondb.ncmat`) as an extra
 data file, and the summary of `results/summary.md`. No entropy plot: the
 measured entropy includes the crystal-field part. Below 25K both
-candidates fall far below the lattice part (-51% and -63% at 10K), as do
-those of Lu2O3 against its measured Cp.
+candidates fall far below the lattice part (-51% and -63% at 10K).
 
 ## Open issues
 

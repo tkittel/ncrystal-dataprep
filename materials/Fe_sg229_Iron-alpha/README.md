@@ -210,7 +210,7 @@ branches against the measured phonons, branch by branch:
 | mean energy (meV) | 27.19 | 27.14 | 27.07 |
 | msd at 293K (Aa^2) | 0.00431 | 0.00429 | 0.00421 |
 | msd against Butt et al. 1988 | -2.8% | -3.2% | -5.0% |
-| Debye temperature at 0K | 458.1K | 461.9K | 483.6K |
+| Debye temperature at 0K (E^2 law at the first point) | 458.1K | 466.1K | 489.2K |
 | Cv against Desai, 40 to 60K | +13.7 to +17.9% | +14.3 to +18.5% | +14.6 to +18.3% |
 | Cv against Desai, 20K | +6.1% | +3.7% | -4.3% |
 
@@ -219,11 +219,11 @@ curve of NCrystal 4.4.6, which was digitised from it (heat capacity within
 0.6% at 40 to 60K and within 1% from 30 to 298K, msd at 293K 0.5% less): it
 confirms the digitisation. It differs only below the grid of the curve,
 where NCrystal extends the curve as E^2: its Debye temperature at 0K is
-461.9K against 458.1K, closer to 465(3)K of Desai, but that only changes
+466.1K against 458.1K, within the 465(3)K of Desai, but that only changes
 the heat capacity below about 20K (by 2.2% at 20K), where the uncertainty
 of the lattice part (2.8% at 20K, from that of gamma) hides it. Its T1 branch along [xx0] is 4.9% (rms) below the points measured with
 the McMaster spectrometer. The force constants of Abou-Helal fit his own
-points better (1.6% rms) but give a Debye temperature at 0K of 484K (6
+points better (1.6% rms) but give a Debye temperature at 0K of 489K (8
 standard deviations above Desai) and a msd at 293K 5.0% below the measured
 one (1.8 standard deviations). Their elastic constants, from the slopes of
 the branches (`elastic_constants` in `scripts/plots.py`), explain the high

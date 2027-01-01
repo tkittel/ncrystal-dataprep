@@ -102,6 +102,14 @@ Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), less gamma T below
 293K is {msd:.5f}Aa^2 (B={b:.3f}Aa^2).
 """
 
+def theta0_first( c ):
+    # Debye temperature at 0K (K) of a curve from compare.full_curve: that
+    # of the E^2 law below its first point, as NCrystal extends it (as
+    # compare.theta0_e2 for a data file). The first 401 points of c are the
+    # E^2 part.
+    E, g = c
+    return ( 3 * E[401]**2 / g[401] )**( 1 / 3 ) / compare.KB
+
 def bvk_curve():
     # The VDOS curve of output/vdos_stassis1979.txt (scripts/bvkmodel.py).
     return np.loadtxt( matutils.subdir( 'output' ) / 'vdos_stassis1979.txt',
@@ -118,9 +126,13 @@ def bvk_file( E, g ):
         c.set_atomsites( [ ( 'Ti', 1 / 3, 2 / 3, 1 / 4 ) ] )
         c.set_dyninfo_vdos( 'Ti', ( E[0], E[-1] ), g )
         return c
-    msd = NC.directMultiCreate( comp( 'x' ).create_ncmat(), 'temp=293K'
-                                ).info.atominfos[0].msd
-    th = compare.theta0( *compare.full_curve( ( E[0], E[-1] ), g ) )
+    # msd and Debye temperature at 0K of the curve as the file holds it.
+    info = NC.directMultiCreate( comp( 'x' ).create_ncmat(), 'temp=293K'
+                                 ).info
+    msd = info.atominfos[0].msd
+    di = info.dyninfos[0]
+    th = theta0_first( compare.full_curve( di.vdosOrigEgrid(),
+                                           di.vdosOrigDensity() ) )
     return comp( header_bvk.format( msd = msd, b = 8 * np.pi**2 * msd,
                                     theta0 = th ) )
 

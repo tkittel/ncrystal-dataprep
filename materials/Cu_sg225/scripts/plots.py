@@ -123,6 +123,12 @@ def n298_curve():
     E, g = bvk.curve( produce.model( 298, 128 ) )
     return compare.full_curve( ( E[0], E[-1] ), g )
 
+def theta0_first( c ):
+    # Debye temperature at 0K of a curve from compare.full_curve: that of the
+    # E^2 law below its first point (the first 401 points are the E^2 part).
+    E, g = c
+    return ( 3 * E[401]**2 / g[401] )**( 1 / 3 ) / compare.KB
+
 THZ = 4.135667696 # meV per THz
 CAL = 4.184 # J per cal
 
@@ -265,12 +271,16 @@ def spectrum_numbers():
     curves = ( ( label(), compare.full_vdos( data_file() ) ),
                ( lbl_n49, compare.full_vdos( n49_file() ) ),
                ( lbl_n298, n298_curve() ) )
+    # Debye temperature at 0K of the E^2 law below the first point of each
+    # curve (as compare.theta0_e2 for a data file).
+    e0 = ( compare.theta0_e2( data_file() ), compare.theta0_e2( n49_file() ),
+           theta0_first( n298_curve() ) )
     mean = {}
-    for lbl, c in curves:
+    for ( lbl, c ), th in zip( curves, e0, strict = True ):
         E, g = c
         mean[lbl] = np.trapezoid( E * g, E )
-        print( f'{lbl}: Debye temperature at 0K {compare.theta0( E, g ):.1f}K,'
-               f' mean energy {1e3 * mean[lbl]:.2f} meV' )
+        print( f'{lbl}: Debye temperature at 0K (E^2 law at the first point)'
+               f' {th:.1f}K, mean energy {1e3 * mean[lbl]:.2f} meV' )
     c0 = curves[0][1]
     for lbl, c in curves[1:]:
         ts = ( 10, 20, 30, 50, 100, 200, 298.15 )
@@ -728,7 +738,8 @@ def validation():
         f' {fn} (fitted at 298 K). Its heat capacity is within'
         f' {pct( n49_max )}'
         ' of the measured one from 30 to 100 K, its Debye temperature at 0'
-        ' K 342 K (344.5 K from the copper reference equation, 340 K for'
+        f' K {compare.theta0_e2( n49_file() ):.0f} K (344.5 K from the copper'
+        ' reference equation, 340 K for'
         f' {fn}), but the measured entropy implies phonon energies'
         f' {pct( n49["dE"][sa[298.15]] )} lower at 298 K, and its mean'
         ' squared displacement at 293 K is 7.5% below the measured one.' )

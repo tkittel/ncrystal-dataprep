@@ -186,7 +186,7 @@ References:
 # capacity against Stevens and Boerio-Goates by range and against the
 # reference equation, its msd at 293K, and the phonon energies implied by
 # the measured entropy at 298K.
-quoted_n49 = { 'rms' : '1.2%', 'th0' : '342', 'th_ref' : '344.5',
+quoted_n49 = { 'rms' : '1.2%', 'th0' : '346', 'th_ref' : '344.5',
                'c1630' : '1.6% below', 'c3060' : '0.5% above',
                'c60100' : '0.6% above', 'cref' : '0.6 to 2.7% below',
                'cref2' : '0.5% above',

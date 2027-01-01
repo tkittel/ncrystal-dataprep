@@ -9,7 +9,7 @@ displacement rises faster than any harmonic curve (this one 32% below
 it at 863K, read off a figure).
 
 The 80K force constants of Gilat and Nicklow and a DFPT calculation (PBE)
-fit the heat capacity from 2 to 100K within 4 and 6.5%, but give a
+fit the heat capacity from 2 to 100K within 5 and 7%, but give a
 displacement 7% low at 293K and an entropy 2.5% low at 300K. Those Kresch
 et al. 2008 fitted to a phonon spectrum measured at 300K give a
 displacement 1.6% low but miss the dispersion by 3.1% rms. A DFT curve

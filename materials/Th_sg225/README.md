@@ -28,7 +28,7 @@ Not changed in `results/`: the VDOS curve, too soft by 5 to 6% in energy
 at 50 to 100K (see Dynamics). Proposed in `output/Th_sg225.ncmat`: the
 VDOS of the seventh neighbour Born-von Karman model of Reese et al. 1973
 (Table III), which reproduces their 89 measured frequencies within 3.3%
-(rms), has a Debye temperature at 0K of 157K (file 139K, calorimetry
+(rms), has a Debye temperature at 0K of 158K (file 139K, calorimetry
 163.3K), and gives an msd at 293K of 0.0092 Aa^2 (file 0.0103), Bragg
 cross sections at 293K 12%, 9% and 7% higher at 0.5, 0.8 and 1 Aa.
 
@@ -149,7 +149,7 @@ energies 4.9 to 6.0% too low at 50 to 100K for the file).
 | NCrystal 4.4.6 | +10.3% | +7.5% | +7.2% | +6.6% | +5.7% | +4.8% | +3.9% |
 | proposed | +5.6% | +4.8% | +4.8% | +4.3% | +3.5% | +2.6% | +1.8% |
 
-Debye temperature at 0K: file 138.7K, proposed 157.0K, calorimetry
+Debye temperature at 0K: file 138.7K, proposed 157.6K, calorimetry
 163.3K (Gordon et al., as quoted). Cp - Cv of Skochdopole is 0.4% at
 100K and 1.4% at 298K, more than the difference of the two curves above
 100K, so the comparison rests on 20 to 100K (and the entropy). Both

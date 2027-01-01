@@ -323,17 +323,17 @@ Debye temperature at 0K is {th0}K (465(3)K [4]).
 # Abou-Helal (%), the msd and B at 293K (Aa^2), the msd against that of Butt
 # et al., Cv/Cv-1 against Desai at 40 to 60K and the Debye temperature at 0K
 # (K).
-quoted_old = { 'dc_mink' : '0.6%', 'dc_abou' : '0.9%', 'th_mink' : '462',
+quoted_old = { 'dc_mink' : '0.6%', 'dc_abou' : '0.9%', 'th_mink' : '466',
                'c_low' : '2 to 10% with first and second neighbours (-0.4'
                ' to +4.7% with four neighbour shells at 30K)',
                'c_rt' : '9 to 17%', 'soft' : '2 to 19%',
                'dmsd773' : '15%', 'dmsd1000' : '28%' }
 quoted = { 'minkiewicz' : { 'rms' : '2.2', 'msd' : '0.00429', 'b' : '0.339',
                             'dmsd' : '3.2%', 'c4060' : '14 to 19%',
-                            'th0' : '462' },
+                            'th0' : '466' },
            'abouhelal' : { 'rms' : '1.6', 'msd' : '0.00421', 'b' : '0.332',
                            'dmsd' : '5.0%', 'c4060' : '15 to 18%',
-                           'th0' : '484' },
+                           'th0' : '489' },
            key_maug : { 'rms' : '4.3', 'mean' : '3.9% higher',
                         'msd' : '0.00396', 'dmsd' : '10.6%',
                         'c4060' : '2 to 6%', 'c20' : '12% below it',

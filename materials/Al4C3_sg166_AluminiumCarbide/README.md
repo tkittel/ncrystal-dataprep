@@ -232,9 +232,10 @@ calculation. More free Al than assumed would lower Cp further. So phonondb
 is also a little too soft at low energies. The Materials Project force
 constants (other supercell and fit, with their Born charges) are closer,
 but still above Cp: by 5.0% at 30 K, 5.7% at 50 K and 3.5% at 100 K.
-Without their Born charges they gave 12.5%, 10.2% and 4.1%: phonopy adds
-the dipole-dipole term of the Born charges over the whole Brillouin zone,
-and for Al4C3 it also stiffens the low energy modes. Both supercells span
+The phonondb force constants without their Born charges give 20.4%,
+12.2% and 4.2% (phonopy mesh sums, 9.4%, 7.3% and 3.7% with them):
+phonopy adds the dipole-dipole term of the Born charges over the whole
+Brillouin zone, and for Al4C3 it also stiffens the low energy modes. Both supercells span
 only two lattice parameters in the basal plane (6.7 Aa), which may limit
 the low energy modes.
 

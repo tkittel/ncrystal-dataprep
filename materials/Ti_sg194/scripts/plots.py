@@ -38,7 +38,7 @@ import json
 import bvkmodel
 import NCrystal as NC
 import numpy as np
-from produce import fn, fn_bvk
+from produce import fn, fn_bvk, theta0_first
 
 from ncdataprep import bvk, compare, matutils, phonons, plots
 
@@ -194,7 +194,7 @@ def m21_numbers( cs ):
         r = cv / cl - 1
         rr = [ r[m].mean() for m in compare.in_ranges( T, m21_ranges ) ]
         rs = np.array( [ compare.entropy( *c, t ) for t in at ] ) / sm( at ) - 1
-        print( f'| {lbl} | {compare.theta0( *c ):.0f} | ' + ' | '.join(
+        print( f'| {lbl} | {theta0_first( c ):.0f} | ' + ' | '.join(
             f'{100 * x:+.1f}%' for x in ( *rr, *rs ) ) + ' |' )
         print( f'{lbl}: Cv/(Cp-gamma T)-1 at', ' '.join(
             f'{t:g}K {100 * x:+.1f}%' for t, x in zip( T, r, strict = True ) ),

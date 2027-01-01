@@ -329,6 +329,10 @@ def plot_thermo( plt ):
         axs[1].plot( Tr[sel], r, marker = 'o', ms = 3, **st )
         print( f'{lbl}: Cv / {ref_cp[2]} - 1 at ' + ', '.join(
             f'{t:g}K {v:+.1%}' for t, v in zip( Tr[sel], r, strict = True ) ) )
+        rl = thermo( f, Tr[~sel] )[0] / cr[~sel] - 1
+        print( '  below 20K (not plotted): ' + ', '.join(
+            f'{t:g}K {v:+.0%}'
+            for t, v in zip( Tr[~sel], rl, strict = True ) ) )
     axs[0].plot( Tk, c0 + c1 * Tk - c2 / Tk**2, 'k--', lw = 1,
                  label = compare.measured( f'Cp, Konings et al. 2014{cf}' ) )
     for Tj, cj, lbl, mk in justice_cp:

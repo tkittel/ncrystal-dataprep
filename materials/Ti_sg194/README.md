@@ -87,8 +87,8 @@ and entropy against Corruccini and Gniewek 1960, Cp less gamma T (gamma =
 hold it). Rows below 6K are left out: they are the formula of Table 3,
 and the lattice is less than a fifth of Cp there (the Debye temperature at
 0K stands for them). Cv: mean of Cv/(Cp - gamma T) - 1 over the rows in
-each range. theta0: Debye temperature at 0K, from Cv/T^3 at 1K (E^2 below
-the grid, as in NCrystal):
+each range. theta0: Debye temperature at 0K, that of the E^2 law below the
+first point of the curve (as NCrystal extends it):
 
 | VDOS | theta0 | Cv 6-15K | 15-30K | 30-60K | 60-100K | 100-200K | 200-300K | S 20K | S 50K | S 100K | S 298K |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -168,7 +168,7 @@ above:
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | measured | 420K | | | | | | | | | | | |
 | file (Fig. 5 digitised) | 445K | -13.1% | -6.2% | +4.8% | +2.8% | +0.6% | -2.1% | -12.3% | -14.7% | +3.6% | +2.9% | +0.3% |
-| Table II, calculated | 403K | +8.7% | +5.1% | +10.2% | +4.8% | +1.3% | -1.9% | +10.3% | -0.6% | +9.6% | +5.8% | +1.4% |
+| Table II, calculated | 407K | +8.7% | +5.1% | +10.2% | +4.8% | +1.3% | -1.9% | +10.3% | -0.6% | +9.6% | +5.8% | +1.4% |
 
 Debye temperatures from Cv of the calculated curve: 411K at 6K, 402K at
 15K, 362K at 25K, 344K at 40 and 50K, 351K at 100K (measured 426, 394,

@@ -346,8 +346,9 @@ Bragg), `xs_exfor.svg` (measured over the proposal), `xs_cold.svg`
   to 8% above from 5 to 25 meV, 9 to 13% below from 33 to 84 meV).
   Zhitarev et al. 1981 (0.19 to 0.48 meV, 295K) 4 to 16% above the
   proposal, 2 to 14% above the curve scaled to Butt et al. Harvey et al.
-  1977 (orientation not given) are 12 to 28% above all candidates below
-  0.1 eV (medians), with Bragg peaks.
+  1977 (orientation not given) are 12 to 28% above the four curves of the
+  validation page below 0.1 eV (medians, 30% above the Gilat 1965 force
+  constants), with Bragg peaks.
 - Palevsky et al. 1955 (EXFOR 11782007, unpublished, cold
   neutrons at 109, 296 and 573K) is not used: at 296K it gives 1.98 b at
   0.18 meV and 1.72 b at 0.22 meV, no more than the absorption cross

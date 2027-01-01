@@ -208,7 +208,7 @@ Candidates (`scripts/phonons.py`, phonopy, no imaginary modes in any):
 | data file (NCrystal 4.4.6) | 0.00352, 0.00374 | 51.92, 74.86 | +13.7, +4.6, +1.9% | 21.40 |
 | phonondb, with Born charges (proposed) | 0.00327, 0.00359 | 52.75, 75.58 | +7.9, +2.7, +1.0% | 20.80 |
 | Materials Project (pheasy, with Born charges) | 0.00331, 0.00364 | 52.81, 75.55 | +8.1, +2.7, +0.9% | 20.82 |
-| phonondb without Born charges | 0.00319, 0.00351 | | +7.2% at 100 K | 20.74 |
+| phonondb without Born charges (phonopy mesh sums) | 0.00319, 0.00351 | | +7.2, +2.7, +1.0% | 20.74 |
 | measured | 0.00380(15), 0.00447(19) (Schulz 1977) | | (NIST-JANAF) | 20.14(21) JANAF, 20.10 Demidenko, 20.89 Sedmidubsky |
 
 phonopy msd of phonondb on meshes of 15x15x9, 23x23x15 and 31x31x19
@@ -284,9 +284,9 @@ average to 2% below the single crystal ones.
 
 Without Born charges the longitudinal acoustic branch along c is far too
 steep (+17.9%) and the LO-TO splitting measured by Raman is missing, so
-its closer mean velocity is not a better result. The Born charges of the
-Materials Project lower its longitudinal acoustic branch along c from
-11.70 to 9.61 km/s, 12.1% below C33, which makes it the softest candidate.
+its closer mean velocity is not a better result. With its Born charges
+the longitudinal acoustic branch of the Materials Project along c is at
+9.61 km/s, 12.1% below C33, which makes it the softest candidate.
 phonondb gets both longitudinal velocities within 2.6%, while its
 transverse acoustic ones are 5 to 7% low and its E2(low) mode (the
 transverse acoustic branch folded back at A) 6.5% low: its low energy

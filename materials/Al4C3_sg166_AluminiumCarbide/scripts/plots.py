@@ -321,6 +321,7 @@ def summary():
             print( f'  {el}: mean energy {1e3 * np.trapezoid( E * gg, E ):.2f}'
                    f' meV, top {1e3 * E[-1]:.2f} meV, weight below 20 meV'
                    f' {np.trapezoid( gg[lo], E[lo] ):.4f}' )
+    Ts, cps, _ = furukawa_smoothed()
     for k, v in ph.items():
         c = v['msd_meshes']
         print( f'phonopy {k} (extrapolated): ' + ', '.join(
@@ -329,6 +330,11 @@ def summary():
         print( '  uij at 293K: ' + ', '.join(
             f'{s} U11 {x["uij"][0]:.5f} U33 {x["uij"][2]:.5f} anisotropy'
             f' {x["anisotropy"]:.3f}' for s, x in v['sites'].items() ) )
+        th = v['thermal']
+        r = [ np.interp( t, th['temperatures'], th['cv'] )
+              / cps[list( Ts ).index( t )] - 1 for t in ( 30, 50, 100 ) ]
+        print( '  Cv/Cp-1 (phonopy mesh sum, Furukawa et al. smoothed) at 30,'
+               ' 50 and 100K: ' + ', '.join( f'{100 * x:+.1f}%' for x in r ) )
     for el, ( u, e ) in g.items():
         print( f'Gesing and Jeitschko 1995 {el}: Ueq {u:.5f} +- {e:.5f}' )
     _, rows = gesing()

@@ -165,7 +165,8 @@ file = "Al_sg225_dfpt.ncmat"
 label = "DFPT (Quantum ESPRESSO, PBE)"
 reason = "Phonons calculated for NCrystal with DFPT in Quantum ESPRESSO \
 7.6 (PBE functional, SG15 norm-conserving pseudopotential): heat capacity \
-within 6.5% of the measured one from 2 to 100K, but the mean squared \
+4% above to 5% below the measured one from 2 to 100K (7% below Morishita \
+et al. 2011 at 18K), but the mean squared \
 displacement at 293K is 7% low and the entropy at 300K 2.4% low. Its \
 branches are 2.1% below the dispersion measured at 300K (mean, 3.6% rms) \
 and close to that measured at 80K: the phonons at low temperatures."
@@ -254,7 +255,8 @@ capacity of Al_sg225.ncmat, made for room temperature, is 16 to 19% above \
 the measured one below 21 K, 11% at 30 K, 7% at 50 K and 1% at 100 K. That \
 of Gilat and Nicklow 1966, 80K is within 2% below 21 K and 1 to 4% low \
 from 20 to 100 K, that of Kresch et al. 2008, 300K 3 to 7% high below \
-21 K and 8 to 11% at 30 to 50 K, and DFPT within 6.5% from 2 to 100 K. \
+21 K and 8 to 11% at 30 to 50 K, and DFPT 4% high to 5% low from 2 to \
+100 K. \
 Measured Cp is above Cv by 2.4% at 200 K and 4.1% at 300 K (thermal \
 expansion, Giauque and Meads 1941), so the plot stops at room \
 temperature. The relaxation calorimetry of Dickson et al. 2019 (on \

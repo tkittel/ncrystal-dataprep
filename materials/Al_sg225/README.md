@@ -73,7 +73,7 @@
 Corrections to the previous version of this README:
 
 - "Both give the same heat capacities": not below 20K (file 0.70, DFPT
-  1.05 of the measured value at 2.77K).
+  1.04 of the measured value at 2.77K).
 - "The entropies of Kresch et al. imply energies 5.4% below the file at
   300K": their measured phonon entropy at 300K (3.462 kB/atom) is 0.09
   kB/atom above NIST-JANAF minus the electronic part gamma T (3.370).

@@ -162,7 +162,7 @@ than the file):
 
 | | file | model 298K | model 49K (candidate) |
 | --- | --- | --- | --- |
-| Debye temperature at 0K | 339.6K | 330.1K | 342.4K |
+| Debye temperature at 0K (E^2 law at the first point) | 339.6K | 332.8K | 346.3K |
 | mean energy (meV) | 20.17 | 20.22 | 20.38 |
 | S/S-1 of the file at 10K | | -4.2% | +5.4% |
 | at 30K | | -0.5% | +4.8% |
@@ -175,7 +175,7 @@ than the file):
 The digitised curve is the spectrum of the 298K model within 0.3% in
 entropy from 30 to 298K. Below 5.8 meV, the start of the digitised curve,
 NCrystal extends it as E^2, with fewer modes at the lowest energies than
-the model: its Debye temperature at 0K is 9.5K higher. The 49K model has a Debye temperature at 0K of 342K,
+the model: its Debye temperature at 0K is 6.8K higher. The 49K model has a Debye temperature at 0K of 346K,
 against 344.5K from the copper reference equation (A3 = 0.047548 mJ/(K^4
 mol), White and Collocott 1984).
 

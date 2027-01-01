@@ -470,6 +470,7 @@ def summary():
                es['debye_mean'][0], 1e3 * es['debye_mean'][1],
                *es['debye_temperature'] ) )
     ram = raman()
+    jT, jcp, _ = janaf_range( 100, 300 )
     for k in ( 'phonondb', 'phonondb_without_nac', 'mp' ):
         v = ph( k )
         c_ = v['msd_meshes']
@@ -490,6 +491,13 @@ def summary():
         print( '  uij at 293K: ' + ', '.join(
             f'{st} U11 {x["uij"][0]:.5f} U33 {x["uij"][2]:.5f} anisotropy'
             f' {x["anisotropy"]:.3f}' for st, x in v['sites'].items() ) )
+        th = v['thermal']
+        r = [ np.interp( t, th['temperatures'], th['cv'] )
+              / jcp[list( jT ).index( t )] - 1 for t in ( 100, 200, 298.15 ) ]
+        print( '  phonopy mesh sums: Cv/Cp(JANAF)-1 at 100, 200 and 298.15K '
+               + ', '.join( f'{100 * x:+.1f}%' for x in r ) + ', S(298.15K)'
+               f' {np.interp( 298.15, th["temperatures"], th["entropy"] ):.2f}'
+               ' J/(K mol AlN)' )
         g = v['gamma']
         print( '  Gamma (meV): ' + ', '.join(
             f'{lbl} {MEV_PER_THZ * f:.2f}' for lbl, f in g['modes'] )
