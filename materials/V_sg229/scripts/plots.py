@@ -502,30 +502,37 @@ comment = "Vanadium scatters almost only incoherently: absorption and \
 incoherent elastic scattering make up most of its cross section below 0.1 \
 eV (5.1 and 4.3 barn at 1.8 Aa wavelength), Bragg scattering only 0.01 barn. \
 At 1 Aa inelastic scattering is 1.8 barn of the total 7.7 barn. Vertebnyi et \
-al. 1973 agree within 0.4% from 7 to 100 meV and are 2% lower from 0.1 to 10 \
-eV. Schmunk et al. 1960 are 1.1 to 1.6% higher from 2 meV to 0.3 eV, \
-Egelstaff 1953 3 to 6% higher from 1 to 72 meV. Dilg and Mannhart 1974 (8 to \
-470 micro-eV) agree within 0.2%, Polo and Robson 1983 (0.1 to 1.3 micro-eV) \
-within 1.1%: they test absorption and incoherent scattering, not the \
-phonons. On request: Palevsky 1953 (1% lower from 0.9 to 36 meV), Brockhouse \
-1953 and Bendt 1953 (3% higher), Ceulemans and Poortmans 1970 (1% lower) and \
-Koester et al. 1993 (2% lower from 1.3 to 19 eV)."
+al. 1973 (metal, 99.8%) agree within 0.4% from 7 to 100 meV and are 2% lower \
+from 0.1 to 10 eV, as are Koester et al. 1993 (metal, 99.97%) from 1.3 to 19 \
+eV, where the cross section no longer depends on the phonons. Schmunk et al. \
+1960 are 1.1 to 1.6% higher from 2 meV to 0.3 eV. Dilg and Mannhart 1974 (8 \
+to 470 micro-eV) agree within 0.2%, Polo and Robson 1983 (0.1 to 1.3 \
+micro-eV) within 1.1%: they test absorption and incoherent scattering, not \
+the phonons. On request: Egelstaff 1953 (powder of 92% vanadium with 1.9% \
+iron, 3 to 6% higher from 1 to 72 meV), Palevsky 1953 (1% lower from 0.9 to \
+36 meV), Brockhouse 1953 and Bendt 1953 (3% higher) and Ceulemans and \
+Poortmans 1970 (1% lower)."
 xmin = 5e-8
 
 [[plot.data]]
 exfor = "40294002"
 
 [[plot.data]]
-exfor = "11634003"
+exfor = "22241012"
 
 [[plot.data]]
-exfor = "21278002"
+exfor = "11634003"
 
 [[plot.data]]
 exfor = "20965003"
 
 [[plot.data]]
 exfor = "12840002"
+
+[[plot.data]]
+exfor = "21278002"
+note = "powder, 92% V"
+extra = true
 
 [[plot.data]]
 exfor = "11663002"
@@ -541,10 +548,6 @@ extra = true
 
 [[plot.data]]
 exfor = "20369004"
-extra = true
-
-[[plot.data]]
-exfor = "22241012"
 extra = true
 
 [[plot]]

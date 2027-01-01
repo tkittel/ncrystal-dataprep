@@ -92,10 +92,16 @@ s_at = ( 50, 100, 200, 298.15, 390 )
 
 # EXFOR subentries shown on the validation page (and in xs_exfor.svg), then
 # those shown on request.
-exfor_shown = [ '30362002', '11795002', '31579004', '20965004', '22505002' ]
-exfor_extra = [ '22505003', '41323004', '30776010', '11791002', '13733008' ]
-# Single crystals, compared without Bragg scattering.
-exfor_single = [ '13733006', '13733007' ]
+# Havens et al. 1948 (11795002) is on request: read from a curve, over the
+# range of Kropff et al. 1977, whose values come from the authors.
+exfor_shown = [ '30362002', '31579004', '20965004', '22505002' ]
+exfor_extra = [ '11795002', '22505003', '41323004', '30776010', '11791002',
+                '13733008' ]
+# Single crystals, compared without Bragg scattering. 13733007 is read from a
+# figure of the same measurement as 13733006 (within 1% of it), so on
+# request.
+exfor_single = [ '13733006' ]
+exfor_single_extra = [ '13733007' ]
 
 def data_file():
     return matutils.subdir( 'results' ) / fn
@@ -601,7 +607,7 @@ def plot_xs_exfor( plt ):
     axs[1].set_xlim( Em[0], Em[-1] )
     plots.save( fig, 'xs_exfor.svg' )
     m0 = NC.load( f'{data_file()};temp=293.15K;bragg=0' )
-    for s in exfor_single:
+    for s in exfor_single + exfor_single_extra:
         en, y = compare.exfor( s )[:2]
         r = y / ( m0.scatter.xsect( ekin = en ) + m0.absorption.xsect(
             ekin = en ) )
@@ -619,15 +625,17 @@ kind = "total_xs"
 title = "polycrystals"
 cfg = [""]
 extra_cfg = ["temp=77K"]
-comment = "Kropff et al. 1977, Havens et al. 1948 and Skoy et al. 2002 lie \
-between 5% below and 3% above Cu_sg225.ncmat from 0.02 to 10 eV. Below the \
-Bragg cut-off (4.7 meV) the very cold neutron data of Dilg and Mannhart 1974 \
-and of Knorr 1966 at 300 K are within 2%. Shown on request: Knorr 1966 at 77 \
-K (2% below the curve at 77 K), Zhitarev et al. 1981, Seppi et al. 1958, the \
-fine powder of Adib et al. 1979, and the powder of Harvey et al. 1982, 9% \
-above from 0.1 to 10 eV (where the cross section hardly depends on the \
-phonons), likely a normalisation offset, and more at lower energies (11% from \
-0.02 to 0.1 eV, 1.7 times below the Bragg cut-off)."
+comment = "From 0.02 to 10 eV Kropff et al. 1977 are 0 to 9% below \
+Cu_sg225.ncmat (median 3.4%), and from 0.15 to 8 eV Skoy et al. 2002 from 8% \
+below to 7% above (median 0.9% above). Below the Bragg cut-off (4.7 meV) the \
+very cold neutron data of Dilg and Mannhart 1974 and of Knorr 1966 at 300 K \
+are within 2%. Shown on request: Havens et al. 1948 (read from a curve, \
+median 1.6% below from 0.02 to 10 eV, over the range of Kropff et al.), \
+Knorr 1966 at 77 K (2% below the curve at 77 K), Zhitarev et al. 1981, Seppi \
+et al. 1958, the fine powder of Adib et al. 1979, and the powder of Harvey \
+et al. 1982, 9% above from 0.1 to 10 eV (where the cross section hardly \
+depends on the phonons), likely a normalisation offset, and more at lower \
+energies (11% from 0.02 to 0.1 eV, 1.7 times below the Bragg cut-off)."
 xmin = 5e-6
 xmax = 10
 
@@ -643,12 +651,14 @@ without Bragg diffraction (bragg=0). The data are within 1% of it at 3 to 10 \
 meV, 4% above at 1 to 2 eV and 4 to 17% above in between, with peaks where \
 the crystal reflects. Their powder (on request in the plot of polycrystals) \
 is 9% above from 0.1 to 10 eV, which suggests a normalisation offset of the \
-same kind."
+same kind. On request: the same measurement from 10 to 50 meV, read from a \
+figure of the publication."
 xmin = 3e-3
 xmax = 2
 
-""" + ''.join( f'[[plot.data]]\nexfor = "{s}"\nnote = "single crystal"\n\n'
-               for s in exfor_single )
+""" + ''.join( f'[[plot.data]]\nexfor = "{s}"\nnote = "single crystal"\n'
+               + ( 'extra = true\n' if s in exfor_single_extra else '' )
+               + '\n' for s in exfor_single + exfor_single_extra )
 
 def validation():
     n, unc = numbers()

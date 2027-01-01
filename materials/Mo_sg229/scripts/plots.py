@@ -412,14 +412,17 @@ cfg = [""]
 comment = "Bragg scattering makes up most of the cross section of molybdenum \
 below 0.1 eV (4.9 of 7.7 barn at 1.8 Aa wavelength), absorption most of the \
 rest. At 1 Aa inelastic scattering is 0.98 barn of the total 6.9 barn. \
-Kropff Moreno et al. 1978 are 2 to 3% lower than the curve from 5 meV to 10 \
-eV, Levin et al. 1951 agree within 0.3% from 0.1 to 1 eV, Meaze et al. 2007 \
-are 6% lower at 16 to 100 meV and 2% higher from 1 to 10 eV, Wang et al. \
-2008 are 4 to 10% lower. Egelstaff and Taylor 1950 are 3% higher in the \
-Bragg region and 13 to 14% higher from 0.1 to 8 eV. Over 10 eV the \
-resonances of the isotopes are not modelled. Shown on request: Egelstaff \
-1953 (1.2 to 5.7 meV) and Salama and Mazher 1984 (metal sheets, 8 to 14% \
-lower than the curve from 5 meV to 2 eV)."
+Kropff Moreno et al. 1978, on lathe shavings made to remove the texture of \
+the rolled sheet, are 2 to 3% lower than the curve from 5 meV to 10 eV and \
+4% higher below the Bragg cut-off (4.1 meV). Levin et al. 1951 agree within \
+0.3% from 0.1 to 1 eV, Meaze et al. 2007 are 6% lower at 16 to 100 meV and \
+2% higher from 1 to 10 eV, Wang et al. 2008 are 4 to 10% lower. Over 10 eV \
+the resonances of the isotopes are not modelled. Shown on request: Egelstaff \
+1953 (1.2 to 5.7 meV, as Kropff Moreno et al. there), Egelstaff and Taylor \
+1950 (rolled sheet, read from a figure: 3% higher than the curve in the \
+Bragg region and 13 to 14% higher from 0.1 to 8 eV, above all other sets) \
+and Salama and Mazher 1984 (metal sheets, 8 to 14% lower than the curve from \
+5 meV to 2 eV)."
 
 [[plot.data]]
 exfor = "30413002"
@@ -434,10 +437,12 @@ exfor = "31594002"
 exfor = "31603002"
 
 [[plot.data]]
-exfor = "21376005"
+exfor = "21278015"
+extra = true
 
 [[plot.data]]
-exfor = "21278015"
+exfor = "21376005"
+note = "read from a figure"
 extra = true
 
 [[plot.data]]
@@ -540,9 +545,6 @@ Featherston and Neighbours 1963 at 300 K ({f11:.0f}, {f12:.0f} and {f44:.0f} \
 GPa): its transverse sound velocity of c44 is 5% low, that of (c11 - c12)/2 \
 7% high. xi is along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units \
 of the cubic cell (H at xi=1, N at 0.5, P at 0.5)."
-max_shown = 21
-max_shown_reason = "The seven measured branches, the seven sound velocities \
-and the seven branches of the model."
 
 [[plot.data]]
 literature = "powell1977_mo"

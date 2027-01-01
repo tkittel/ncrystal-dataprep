@@ -148,8 +148,9 @@ publications cited in the header and validation. For Cp - Cv:
 ## Validation data (`results/datalib/`)
 
 - Total cross sections: Koester and Knopf 1979 (21660014, within 0.3% at
-  1.26 and 5.19 eV), Rainwater et al. 1948 (11145004), Rayburn and Wollan
-  1965 (11026008), Singh et al. 1974 (10500008, on request). Palevsky 1955
+  1.26 and 5.19 eV), Rainwater et al. 1948 (11145004, read from a curve
+  in BNL-325), Rayburn and Wollan 1965 (11026008), Singh et al. 1974
+  (10500008, on request, 5 to 9% above at 4 to 37 eV). Palevsky 1955
   (11782003) below the Bragg cut-off at 298K (+0.7% median), 101K (+11%)
   and 781K (+6.5%) on request (`plots/xs_cold.svg`). Steyerl (20582002,
   ultracold neutrons) not shown.

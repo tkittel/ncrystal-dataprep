@@ -74,9 +74,12 @@ arb_S = [ 0.0217, 0.148, 0.494, 1.138, 2.06, 3.197, 4.478, 5.847, 7.260,
 
 # EXFOR subentries shown on the validation page (and in xs_exfor.svg), then
 # those shown on request.
-exfor_shown = [ '20823002', '11211004', '30166002', '21017014', '30165002' ]
-exfor_extra = [ '21178004', '40109005', '11762005', '11198003', '20105007',
-                '21323002', '30164002', '30232002', '12029005', '12241002' ]
+# Herdade et al. 1967 (30166002) is on request: it says the same as Carter
+# et al. 1953 and Fulfaro and Stasiulevicius 1968 over its range.
+exfor_shown = [ '20823002', '11211004', '21017014', '30165002' ]
+exfor_extra = [ '30166002', '21178004', '40109005', '11762005', '11198003',
+                '20105007', '21323002', '30164002', '30232002', '12029005',
+                '12241002' ]
 
 def data_file():
     return matutils.subdir( 'results' ) / fn
@@ -417,10 +420,12 @@ comment = "Absorption is 90 to 100% of the total cross section of gold below \
 2200 m/s, as 1/v): the precise measurement of Dilg et al. 1973 is 0.9% below \
 Au_sg225.ncmat (98.68(12) b at 2200 m/s derived there), the other sets 0 to \
 2% below. From about 0.3 eV the measurements rise above the curve, by 6 to \
-18% up to 1 eV and by factors 1.3 to 2 at 1 to 3 eV: NCrystal takes the \
+33% up to 1 eV and by factors 1.3 to 3.4 at 1 to 3 eV: NCrystal takes the \
 absorption as 1/v and misses the resonance of Au-197 at 4.9 eV. Shown on \
-request: further sets below 0.1 eV, 0 to 4% below the curve, and those of \
-Landon and Sailor 1954 and Wood et al. 1955 in the resonance region."
+request: further sets below 0.1 eV, 0 to 4% below the curve (among them \
+Herdade et al. 1967, 1 to 2% below from 1.7 to 91 meV like Carter et al. \
+1953), and those of Landon and Sailor 1954 and Wood et al. 1955 in the \
+resonance region."
 xmin = 1e-6
 xmax = 10
 

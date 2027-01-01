@@ -105,8 +105,8 @@ twice, no Materials Project entry, VDOS reference to the volume only.
 - EXFOR search (`ncdataprep exfor '42-MO-0' --emax 10`, EXFOR of
   2026-09-08): 31 subentries. Used: 30413002 (Kropff Moreno et al. 1978),
   11915002 (Levin et al. 1951), 31594002 (Meaze et al. 2007), 31603002
-  (Wang et al. 2008), 21376005 (Egelstaff and Taylor 1950), and on request
-  21278015 (Egelstaff 1953) and 30795002 (Salama and Mazher 1984). Not
+  (Wang et al. 2008), and on request 21278015 (Egelstaff 1953), 21376005
+  (Egelstaff and Taylor 1950) and 30795002 (Salama and Mazher 1984). Not
   used: raw transmissions from 1 eV (Leinweber et al. 2010, Mucciola et
   al. 2022), resonance data from 4 eV (Bollinger 1962, Hodgson 1952,
   Pevzner 1963, Grigoriev 2008), single points and derived values.
@@ -183,12 +183,19 @@ curve (Desai 1987), speak against such a softening, so the curve is kept.
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
 Total cross sections (median ratio data/file): Kropff Moreno et al. 1978
-0.973 (5-100 meV), 0.983 (0.1-1 eV), 0.970 (1-10 eV), 1.03 below the
-cut-off. Levin et al. 1951: 1.003 (0.1-1 eV). Meaze et al. 2007: 0.940,
-0.965, 1.020. Wang et al. 2008: 0.955, 0.941, 0.901. Egelstaff and Taylor
-1950: 1.031, 1.141, 1.134. Egelstaff 1953: 1.03 below 5.7 meV. Salama and
-Mazher 1984: 0.861, 0.919, 0.916. Over 10 eV the resonances are not in the
-file.
+0.973 (5-100 meV), 0.983 (0.1-1 eV), 0.970 (1-10 eV), 1.04 below the
+cut-off (4.1 meV). Levin et al. 1951: 1.003 (0.1-1 eV). Meaze et al. 2007:
+0.940, 0.965, 1.020. Wang et al. 2008: 0.955, 0.941, 0.901. Egelstaff and
+Taylor 1950: 1.031, 1.141, 1.134. Egelstaff 1953: 1.04 below the cut-off.
+Salama and Mazher 1984: 0.861, 0.919, 0.916. Over 10 eV the resonances are
+not in the file. Shown by default: Kropff Moreno et al. (lathe shavings
+made to remove the texture of the rolled sheet, 1.6 meV to 10 eV, the
+best test), Levin et al., Meaze et al. and Wang et al. On request:
+Egelstaff 1953 (1.2 to 5.7 meV, where Kropff Moreno et al. say the same
+with denser points), Egelstaff and Taylor 1950 (rolled sheet, read from a
+figure without uncertainties, 13 to 14% above the curve from 0.1 to 8 eV,
+where all other sets are within 10% below to 2% above it), Salama and
+Mazher 1984 (metal sheets).
 
 Heat capacity and entropy: the curve against Desai 1987 (Table 9) less
 gamma T (1.85(2) mJ/(K^2 mol), Desai 1987) and Cp - Cv (T V beta^2 K_T,
@@ -238,7 +245,7 @@ curve lies between them, and agrees from 20K on. The elastic constants
 over the T^3 law of 430K. Below 20K the comparison does not decide.
 
 Delivered to ncrystal-datalib (`results/datalib/`): total cross sections
-(5 sets shown, 2 on request), heat capacity and entropy (Desai 1987 from
+(4 sets shown, 3 on request), heat capacity and entropy (Desai 1987 from
 0.4K, NIST-JANAF from 100K on request), msd (Butt et al., Sears and
 Shelley), the measured dispersion (Powell et al. 1977, Table 8) with the
 branches of their model and the sound velocities of Featherston and

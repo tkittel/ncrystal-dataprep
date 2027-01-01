@@ -67,13 +67,15 @@ checked:
   the value is compared in `scripts/plots.py` directly).
 - EXFOR (`ncdataprep exfor '32-GE-0\(' --emax 10`, EXFOR of 2026-09-08, 18
   subentries): single crystals of Suetomi et al. 1985 (22036002), Grabcev
-  et al. 1979 (30528006), Maayouf et al. 1983 (30668003), Fulfaro et al.
-  1971 (30231002) and Zhitarev et al. 1981 (41323006, 13 to 21 Aa),
-  polycrystals of Suetomi et al. (22036003 powders, 22036004 rod), Maayouf
-  et al. (30668002) and Salama et al. 1983 (30905002). Left out: Palmer
-  1953, Wu 1947 and Harvey 1980 (resonance region above 2 eV, where
-  phonons do not matter), Dunning 1935 and Vertebnyj 1987 (one point
-  each), the derived Maxwellian values of Salama et al.
+  et al. 1979 (30528006), Maayouf et al. 1983 (30668003), Fulfaro 1971
+  (30231002) and Zhitarev et al. 1981 (41323006, 13 to 21 Aa),
+  polycrystals of Suetomi et al. (22036004), Maayouf et al. (30668002)
+  and Salama 1983 (30905002). Left out: Palmer 1953, Wu 1947 and Harvey
+  1980 (resonance region above 2 eV, where phonons do not matter), Dunning
+  1935 and Vertebnyj 1987 (one point each), the derived Maxwellian values
+  of Salama 1983, and 22036003, which EXFOR marks as superseded by
+  22036004 (the same data, with every value above 10 b ten times too
+  small).
 
 ## Structure
 
@@ -132,14 +134,18 @@ On the validation page (`results/datalib/`):
 - total cross sections of single crystals against the file without Bragg
   scattering: from 5 meV to 1 eV, Suetomi et al. 1985 1.004 on average
   (10 to 90% of the points from 0.93 to 1.06), Grabcev et al. 1.050,
-  Maayouf et al. 1.078, Fulfaro et al. 1.073. Zhitarev et al. (13 to 21
-  Aa, where absorption dominates) on request.
-- polycrystals: the rod of Suetomi et al. 0.894 on average (texture or
-  extinction in large grains, Bragg edges at the right energies), Maayouf
-  et al. 1.146 (and twice the curve below 4 meV, near the Bragg cut-off at
-  1.92 meV). The
-  powders of Suetomi et al. (0.70, from 0.09 to 0.95) and of Salama et al.
-  (0.75) are erratic: on request.
+  Maayouf et al. 1.078. Zhitarev et al. (13 to 21 Aa, below the Bragg
+  cut-off, where absorption dominates) 1.007. Fulfaro 1971 (1.073) on
+  request: measured along the (111) direction only, with points up to 33%
+  high where Bragg reflections remove neutrons, and otherwise as Maayouf
+  et al.
+- polycrystals: Suetomi et al. (EXFOR 22036004) 0.894 on average
+  (extinction in large grains, Bragg edges at the right energies: EXFOR
+  describes a rod and powders of three grain sizes without saying which
+  sample the data are of, and their calculation fits best with 74 micron
+  grains), Maayouf et al. 1.146 (and twice the curve below 4 meV, near the
+  Bragg cut-off at 1.92 meV). On request: the powder of Salama 1983 (0.75,
+  from 0.25 to 0.95 below 0.1 eV).
 - msd: Butt et al. 1988 at 293K. Heat capacity: Flubacher et al. 1959,
   Table 2, 2.5 to 300K. Entropy: Flubacher et al. 1959 at 298.15K.
 - the Materials Project VDOS as an extra data file, with its reason.

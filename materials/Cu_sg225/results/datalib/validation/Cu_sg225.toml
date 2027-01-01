@@ -1,7 +1,7 @@
 summary = """
 Copper in its fcc structure (Wyckoff 1963, COD 9008468, a=3.61496Aa), stable up to 1358K. The cubic site has isotropic displacements. The VDOS was digitised from Nicklow et al. (1967): a calculation from force constants fitted to phonons measured at 298K. Its mean squared displacement at 293K, 0.0069Aa^2, is 5% below the 0.0072(1)Aa^2 of Butt et al. (1988). Against the calorimetry of Stevens and Boerio-Goates (2004), less the electronic part, its heat capacity is 3 to 4% high from 2 to 60K (phonons 1% too soft when cold), and the entropy implies phonon energies within 1.3% from 50 to 390K. The force constants that Nicklow et al. fitted at 49K give the heat capacity within 0.6% from 30 to 100K, but phonons 1.2% too stiff at 298K.
 
-Total cross sections of polycrystals lie between 5% below and 3% above the curve from 0.02 to 10eV, and within 2% below the Bragg cut-off (4.7meV), at 300 and 77K.
+Total cross sections of polycrystals (Kropff et al. 1977, Skoy et al. 2002) lie within 9% of the curve from 0.02 to 10eV (medians 3.4% below and 0.9% above), and very cold neutron data within 2% below the Bragg cut-off (4.7meV), at 300 and 77K.
 """
 summary_ncrystal = "4.4.7"
 
@@ -19,15 +19,12 @@ kind = "total_xs"
 title = "polycrystals"
 cfg = [""]
 extra_cfg = ["temp=77K"]
-comment = "Kropff et al. 1977, Havens et al. 1948 and Skoy et al. 2002 lie between 5% below and 3% above Cu_sg225.ncmat from 0.02 to 10 eV. Below the Bragg cut-off (4.7 meV) the very cold neutron data of Dilg and Mannhart 1974 and of Knorr 1966 at 300 K are within 2%. Shown on request: Knorr 1966 at 77 K (2% below the curve at 77 K), Zhitarev et al. 1981, Seppi et al. 1958, the fine powder of Adib et al. 1979, and the powder of Harvey et al. 1982, 9% above from 0.1 to 10 eV (where the cross section hardly depends on the phonons), likely a normalisation offset, and more at lower energies (11% from 0.02 to 0.1 eV, 1.7 times below the Bragg cut-off)."
+comment = "From 0.02 to 10 eV Kropff et al. 1977 are 0 to 9% below Cu_sg225.ncmat (median 3.4%), and from 0.15 to 8 eV Skoy et al. 2002 from 8% below to 7% above (median 0.9% above). Below the Bragg cut-off (4.7 meV) the very cold neutron data of Dilg and Mannhart 1974 and of Knorr 1966 at 300 K are within 2%. Shown on request: Havens et al. 1948 (read from a curve, median 1.6% below from 0.02 to 10 eV, over the range of Kropff et al.), Knorr 1966 at 77 K (2% below the curve at 77 K), Zhitarev et al. 1981, Seppi et al. 1958, the fine powder of Adib et al. 1979, and the powder of Harvey et al. 1982, 9% above from 0.1 to 10 eV (where the cross section hardly depends on the phonons), likely a normalisation offset, and more at lower energies (11% from 0.02 to 0.1 eV, 1.7 times below the Bragg cut-off)."
 xmin = 5e-6
 xmax = 10
 
 [[plot.data]]
 exfor = "30362002"
-
-[[plot.data]]
-exfor = "11795002"
 
 [[plot.data]]
 exfor = "31579004"
@@ -37,6 +34,10 @@ exfor = "20965004"
 
 [[plot.data]]
 exfor = "22505002"
+
+[[plot.data]]
+exfor = "11795002"
+extra = true
 
 [[plot.data]]
 exfor = "22505003"
@@ -62,7 +63,7 @@ extra = true
 kind = "total_xs"
 title = "single crystals"
 cfg = ["bragg=0"]
-comment = "Single crystals of Harvey et al. 1982, compared with a curve without Bragg diffraction (bragg=0). The data are within 1% of it at 3 to 10 meV, 4% above at 1 to 2 eV and 4 to 17% above in between, with peaks where the crystal reflects. Their powder (on request in the plot of polycrystals) is 9% above from 0.1 to 10 eV, which suggests a normalisation offset of the same kind."
+comment = "Single crystals of Harvey et al. 1982, compared with a curve without Bragg diffraction (bragg=0). The data are within 1% of it at 3 to 10 meV, 4% above at 1 to 2 eV and 4 to 17% above in between, with peaks where the crystal reflects. Their powder (on request in the plot of polycrystals) is 9% above from 0.1 to 10 eV, which suggests a normalisation offset of the same kind. On request: the same measurement from 10 to 50 meV, read from a figure of the publication."
 xmin = 3e-3
 xmax = 2
 
@@ -73,6 +74,7 @@ note = "single crystal"
 [[plot.data]]
 exfor = "13733007"
 note = "single crystal"
+extra = true
 
 [[plot]]
 kind = "heat_capacity"

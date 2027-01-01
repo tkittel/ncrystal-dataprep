@@ -14,7 +14,7 @@ kind = "total_xs"
 title = "thermal and epithermal neutrons"
 cfg = [""]
 extra_cfg = ["bragg=0"]
-comment = "Koester and Knopf 1979 measured 3.421(40) and 3.417(40) barn at 1.26 and 5.19 eV, within 0.3% of Mg_sg194.ncmat. Rainwater et al. 1948 agree within 1% from 0.1 to 10 eV (median) and are 5% below from 0.02 to 0.1 eV, Rayburn and Wollan 1965 are 2.3% below at 1.44 eV. Singh et al. 1974 (shown on request) are 5 to 8% above at 4 to 14 eV, above all others."
+comment = "Koester and Knopf 1979 measured 3.421(40) and 3.417(40) barn at 1.26 and 5.19 eV, within 0.3% of Mg_sg194.ncmat. Rainwater et al. 1948 (read from a curve in BNL-325) agree within 1% from 0.1 to 10 eV (median) and are 5% below from 0.02 to 0.1 eV, Rayburn and Wollan 1965 are 2.3% below at 1.44 eV. Singh et al. 1974 (shown on request) are 5 to 9% above at 4 to 37 eV, above all others."
 xmin = 1e-3
 xmax = 70
 
@@ -36,7 +36,7 @@ kind = "total_xs"
 title = "below the Bragg cut-off"
 cfg = ["temp=298K"]
 extra_cfg = ["temp=101K", "temp=781K"]
-comment = "Below the last Bragg edge (2.65 meV) only absorption and inelastic scattering remain, so the cross section there tests the phonon spectrum. Palevsky 1955 (shown at 298 K, and on request at 101 and 781 K): at 298 K within 3% of Mg_sg194.ncmat but for the first point (+11%), at 101 K 4 to 20% above, at 781 K 4 to 12% above. The capture cross section of Mg in NCrystal (0.063 barn at 25.3 meV) is 5% below the value recommended by Mughabghab 2006 (0.0666(11) barn), which explains part of the excess at 101 K."
+comment = "Below the last Bragg edge (2.65 meV) only absorption and inelastic scattering remain, so the cross section there tests the phonon spectrum. Palevsky 1955 (shown at 298 K, and on request at 101 and 781 K): at 298 K 3% below to 4% above Mg_sg194.ncmat but for the first point (+11%), at 101 K 4 to 20% above, at 781 K 4 to 12% above. The capture cross section of Mg in NCrystal (0.063 barn at 25.3 meV) is 5% below the value recommended by Mughabghab 2006 (0.0666(11) barn), which explains part of the excess at 101 K."
 xmin = 3e-4
 xmax = 3e-3
 

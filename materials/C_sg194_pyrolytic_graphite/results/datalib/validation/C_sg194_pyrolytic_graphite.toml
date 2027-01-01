@@ -32,7 +32,7 @@ xmin = 3e-4
 xmax = 3e-3
 ymin = 0.2
 ymax = 10
-comment = "Measured minus calculated is about 0.2 to 0.5 barn at all temperatures, so the rise with temperature (inelastic scattering) is described, and the excess is not: small angle scattering from pores and coherent inelastic effects are candidates. Above 1.6 meV the measurement already shows the first Bragg edge, smeared by its resolution."
+comment = "Measured minus calculated is 0.1 to 0.7 barn at all four temperatures (medians 0.25 to 0.47 barn), so the rise with temperature (inelastic scattering) is described, and the excess is not: small angle scattering from pores and coherent inelastic effects are candidates. Above 1.6 meV the measurement already shows the first Bragg edge, smeared by its resolution."
 
 [[plot.data]]
 exfor = "11782002"
@@ -44,13 +44,14 @@ title = "polycrystalline graphites at room temperature"
 cfg = [""]
 xmin = 1e-4
 ymin = 0.1
-comment = "Below the Bragg cut-off (1.8 meV) the samples differ by more than a factor 10, from small angle scattering on their pores and grains: only the shape of the edges and the cross section above 10 meV test the data file."
+comment = "Below the Bragg cut-off (1.8 meV) small angle scattering on pores and grains adds 1 to 17 b to the 0.3 b of the curve, depending on the sample: only the shape of the edges and the cross section above 10 meV test the data file. Neill 1965 and Walton et al. 1960 are 6 and 4% above the curve from 2 to 30 meV (medians). The nuclear graphite IG-43 of Robledo et al. 2020 has small angle scattering up to 10 meV, and is within 1% of the curve from 30 meV to 10 eV (median). On request: Harvey et al. 1982, whose small angle scattering reaches 30 meV, the two other graphites of Robledo et al., within 0.3% of IG-43 above 30 meV (median), and Havens 1952 (0.06 to 9 eV)."
 
 [[plot.data]]
 exfor = "14181002"
 
 [[plot.data]]
 exfor = "13733003"
+extra = true
 
 [[plot.data]]
 exfor = "11359002"
@@ -62,7 +63,6 @@ extra = true
 [[plot.data]]
 exfor = "23721003"
 note = "nuclear graphite IG-43"
-extra = true
 
 [[plot.data]]
 exfor = "23721004"
@@ -80,7 +80,7 @@ title = "pyrolytic and oriented samples"
 cfg = ["", "bragg=0"]
 xmin = 1e-4
 ymin = 0.1
-comment = "Pyrolytic graphite is a single crystal for c and a powder in the basal plane: compare with bragg=0 where no 00l reflection is met, and note that NCrystal's single crystal model (with lcaxis) is not used here."
+comment = "Pyrolytic graphite has its c axes aligned and its basal planes at random about them. With the beam along c, each reflection is met at one wavelength only and shows as a peak, the 00l reflections in backscattering (004 at 3.36 Aa). From 6.0 to 7.0 meV, below the first peak, Harvey and Smith 1977 measured 0.38 b on average (0.14 b uncertainty per point), close to the 0.30 b of the curve without Bragg diffraction (bragg=0) and far below the 4 b of a powder. NCrystal's single crystal model (lcaxis) is not used in this plot. On request: Egelstaff 1957, an oriented sample that scatters as a powder (2.5% below the powder curve above 5 meV, median), and Steyerl and Truestedt 1974, with two points in the plot range."
 
 [[plot.data]]
 exfor = "13761003"

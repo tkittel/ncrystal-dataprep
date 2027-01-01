@@ -454,9 +454,14 @@ extra = true
 kind = "total_xs"
 title = "powders"
 cfg = [""]
-comment = "Powders (Adib et al. 1976 in a perspex container, 13% above the \
-curves everywhere), the Christiansen filter values of Koester et al. 1979, \
-and early data read from curves of BNL-325."
+comment = "The powder of Adib et al. 1976 (in a perspex container) is 68 to \
+70% above the curves at 2.5 to 6 meV, 18% above at 6 to 12 meV and 12 to 15% \
+above from 12 meV to 5.7 eV. The transmission values of Koester et al. 1979 \
+(sample form not given) are within 1.3% of the curves at 0.51 meV, 1.26 and \
+5.19 eV. The early data read from curves of BNL-325 (samples not \
+described) are 13 to 14% above the curves below the Bragg cut-off (2.1 meV, \
+Rustad 1956) and 9% above from 12 meV to 1 eV (Rainwater et al. 1948). No \
+reliable powder data test the Bragg scattering of the file."
 
 [[plot.data]]
 exfor = "30469002"
@@ -464,7 +469,6 @@ note = "powder"
 
 [[plot.data]]
 exfor = "20857018"
-note = "powder"
 
 [[plot.data]]
 exfor = "11595002"
@@ -479,7 +483,7 @@ cfg = [""]
 comment = "Above 1 eV the cross section no longer depends on the phonons: the \
 curves tend to the free atom cross section from the bound coherent scattering \
 length of silicon. The high resolution measurement of Larson et al. 1976 is \
-3% above them at 5 to 200 eV, that of Alexandrov et al. 2003 1%."
+3% above them at 5 to 200 eV, that of Alexandrov et al. 2003 within 2%."
 xmin = 1
 xmax = 200
 

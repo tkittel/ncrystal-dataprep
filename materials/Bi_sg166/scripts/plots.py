@@ -653,25 +653,18 @@ cfg = ["", "temp=100K"]
 extra_cfg = ["temp=500K"]
 comment = "Below the Bragg cut-off at 7.9 Aa only inelastic scattering and \
 absorption remain. Bi scatters almost only coherently, but NCrystal treats \
-inelastic scattering in the incoherent approximation, and there it gives \
-2.0 times the inelastic part (total minus absorption) measured by Hughes \
-and Palevsky 1953 at 300 K from 9.2 to 21.8 Aa (0.76 to 1.40 b against \
-0.54 to 0.98 b), 1.6 times at 100 K and 1.8 times at 500 K. All the VDOS \
-curves compared (the curve of Keinert et al. 1992 alone, a Debye model, \
-the force constants of Smith 1967) give ratios within 10% of each other at \
-300 K (13% at 100 K), so the excess comes from the approximation, not \
-from the VDOS. The sample of Hughes and \
-Palevsky did not scatter as a powder: at the edge of the 012 reflection \
-(6.6 Aa), where the curve of a polycrystal rises by 7.4 b, their cross \
-section rises by only 0.15 b at 300 K (0.35 b at 100 K), so it was a \
-single crystal or a few large grains. Their values from 4.5 to 6.4 Aa \
-(1.0 to 2.1 b) are therefore far below the curves (5 to 9.5 b), and from \
-6.6 to 7.9 Aa, where only the weak 003 and 101 reflections add to the \
-curves, 9 to 25% below them. Below the cut-off the grain size makes no \
-difference in NCrystal, and single crystals show the same excess there \
-(Rustad et al. 1965, plot of single crystals). Egelstaff 1953 measured \
-powder, shot and cast blocks, which scatter as polycrystals (cast samples \
-can add small angle scattering)."
+inelastic scattering in the incoherent approximation, and there it gives 2.0 \
+times the inelastic part measured by Hughes and Palevsky 1953 from 9.2 to \
+21.8 Aa at 300 K, 1.6 times at 100 K and 1.8 times at 500 K (on request). \
+The other VDOS curves compared give the same within 13%. The sample of \
+Hughes and Palevsky did not scatter as a powder (at the 012 edge at 6.6 Aa \
+their cross section rises by 0.15 b, the curve by 7.4 b), so from 4.7 to 7.9 \
+Aa it lies 11 to 87% below the curve. Egelstaff 1953 measured powder, shot \
+and cast blocks. From 3.9 to 6.4 Aa the powder is 0 to 19% below the curve \
+and the shot 9 to 41%, and from 3.8 to 1.3 Aa the shot is within 8% (2.4% \
+below 2.5 Aa). The cast blocks (on request), mostly below the cut-off, are 3 \
+to 34% above the curve there and 1.3 to 1.5 times the values of Hughes and \
+Palevsky: cast samples can add small angle scattering."
 xmin = 1e-4
 xmax = 0.1
 
@@ -689,7 +682,6 @@ note = "powder"
 [[plot.data]]
 exfor = "21278023"
 note = "shot"
-extra = true
 
 [[plot.data]]
 exfor = "21278022"
@@ -737,8 +729,13 @@ read). NCrystal takes the free cross section from the coherent scattering \
 length of Bi, measured at zero momentum transfer where it includes the \
 neutron-electron scattering, which the free cross section at these energies \
 lacks (Koester et al. derive the neutron-electron scattering length from this \
-difference, Koester et al. 1995). Above 100 eV resonances of Bi change the \
-cross section."
+difference, Koester et al. 1995). Mayer et al. 1987 and Alexandrov et al. \
+2003 lie 1 to 5% above the curve (2.5 and 2.2% on average). On request: \
+Wang et al. 2015 and Xue et al. 2023, with about the same median but from \
+7% below to 9% above the curve (Wang et al.), 15% below to 13% above (Xue \
+et al., 20 mm) and 42% below to 35% above (6 mm), and Havens et al. 1948, \
+1 to 4% below the curve (read off a graph). \
+Above 100 eV resonances of Bi change the cross section."
 xmin = 0.05
 xmax = 200
 
@@ -753,6 +750,7 @@ exfor = "41382009"
 
 [[plot.data]]
 exfor = "32848002"
+extra = true
 
 [[plot.data]]
 exfor = "11795004"

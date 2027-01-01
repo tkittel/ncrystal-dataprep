@@ -28,8 +28,8 @@
   by 3% below the Bragg cut-off at 293K, where the measured samples differ
   among themselves by a factor of 2 (small angle scattering, impurities).
   Above 0.1 eV the file agrees within 0.3% with Harvey et al. 1982 and
-  Koester 1973 (scattering length of NCrystal's element data confirmed),
-  and lies from 8% below (Kanda et al. 1980, 300K) to 4% above the other
+  Koester and Waschkowski 1973 (scattering length of NCrystal's element
+  data confirmed), and lies from 8% below (Kanda et al. 1980, 300K) to 4% above the other
   sets.
 
 ## Review of the existing file
@@ -283,15 +283,15 @@ Bragg cut-off, by 0.02 to 0.03):
 | EXFOR | data | below 5.2 meV | 5.2 meV to 0.1 eV | above 0.1 eV |
 |---|---|---|---|---|
 | 13733002 | Harvey et al. 1982, sintered, 293K | -0.640 | +0.036 (rms 0.115) | +0.003 (rms 0.007) |
-| 40207005 | Gerasimov 1972, hot pressed, 60 um | -0.927 | +0.080 (rms 0.180) | +0.015 |
-| 40207004 | Gerasimov 1972, 200-300 um | -0.758 | +0.100 (rms 0.212) | +0.028 |
-| 40207002 | Gerasimov 1972, 600 um, normal to axis | -0.085 | +0.166 (rms 0.443) | +0.040 |
-| 40207003 | Gerasimov 1972, 600 um, along axis | -0.478 | +0.229 (rms 0.596) | +0.029 |
+| 40207005 | Gerasimov et al. 1972, hot pressed, 60 um | -0.927 | +0.080 (rms 0.180) | +0.015 |
+| 40207004 | Gerasimov et al. 1972, 200-300 um | -0.758 | +0.100 (rms 0.212) | +0.028 |
+| 40207002 | Gerasimov et al. 1972, 600 um, normal to axis | -0.085 | +0.166 (rms 0.443) | +0.040 |
+| 40207003 | Gerasimov et al. 1972, 600 um, along axis | -0.478 | +0.229 (rms 0.596) | +0.029 |
 | 32767002 | Liu et al. 2017 | -0.537 | +0.060 (rms 0.181) | +0.037 |
 | 30776002 | Adib et al. 1979, powder | -0.849 | +0.025 | +0.030 |
 | 11204003 | Palevsky and Smith 1952, 300K | +0.061 | | |
 | 11258002 | Rainwater and Havens 1944, 4.15 g/cm2 | | +0.146 | +0.020 |
-| 22620002 | Koester 1973, 1.25 and 5.2 eV | | | +0.003 |
+| 22620002 | Koester and Waschkowski 1973, 1.25 and 5.2 eV | | | +0.003 |
 | 11204005 | Palevsky and Smith 1952, 100K | -0.336 | | |
 | 11204004 | Palevsky and Smith 1952, 440K | +0.126 | | |
 | 21657002-5 | Kanda et al. 1980, 300, 573, 773, 973K | -0.085, -0.117, -0.091, -0.049 | +0.014, +0.097, +0.106, +0.136 | -0.080, -0.035, -0.005, +0.023 |

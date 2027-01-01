@@ -327,31 +327,38 @@ Plots in `results/plots/`: `xs.svg` (candidates, polycrystal and without
 Bragg), `xs_exfor.svg` (measured over the proposal), `xs_cold.svg`
 (below the Bragg cut-off), `structures.svg`, `vdos.svg`.
 
-- Polycrystals: thick samples of cast lead have large grains (extinction):
-  below 0.1 eV Havens 1947 and 1952 are 44% below the proposal (median),
-  Kanda et al. 1976 27%, Muhrer et al. 2007 2% from 5 to 30 meV. From 30
-  to 100 meV Muhrer et al. are 2% above all candidates alike. Above 0.1
-  eV Muhrer et al., Xue et al., Waschkowski and Koester and Wood are 2 to
-  3% above, Havens 1952 2% below, Kanda et al. 6 to 11% below (not a
-  matter of the phonons, see triage).
+- Polycrystals: samples of cast lead have large grains (extinction,
+  which depends on the grain size, not the thickness): below 0.1 eV
+  Havens 1947 and 1952 are 44% below the proposal (median), Kanda et al.
+  1976 27%, Muhrer et al. 2007 2% from 5 to 30 meV. From 30 to 100 meV
+  Muhrer et al. are 2% above all candidates alike. Above 0.1 eV Muhrer
+  et al., Xue et al., Waschkowski and Koester and Wood are 2 to 3%
+  above, Havens 1952 2% below, Kanda et al. 6 to 11% below (not a matter
+  of the phonons, see triage).
 - Single crystals against bragg=0: Grabcev et al. 1979 at 297K on average
   1% below the proposal, 8% above NCrystal 4.4.6, 8% below the curve
   scaled to Butt et al. (8 to 11% below the proposal from 2 to 4 meV, 0
   to 8% above from 5 to 25 meV, 9 to 13% below from 33 to 84 meV).
   Zhitarev et al. 1981 (0.19 to 0.48 meV, 295K) 4 to 16% above the
   proposal, 2 to 14% above the curve scaled to Butt et al. Harvey et al.
-  1977 (orientation not given) are 12 to 30% above all candidates below
+  1977 (orientation not given) are 12 to 28% above all candidates below
   0.1 eV (medians), with Bragg peaks.
 - Palevsky et al. 1955 (EXFOR 11782007, unpublished, cold
   neutrons at 109, 296 and 573K) is not used: at 296K it gives 1.98 b at
   0.18 meV and 1.72 b at 0.22 meV, no more than the absorption cross
   section of Pb alone (2.0 and 1.8 b), and no Bragg edge at 2.5 meV.
-- Muhrer et al. below the Bragg cut-off (3.8 and 7.6 cm blocks) are 10 to
-  27% below the proposal, not used for the choice (thick samples).
+- Muhrer et al. below the Bragg cut-off (3.8 and 7.6 cm blocks), where
+  extinction plays no part, are 12 to 26% below the proposal from 1 to
+  2.5 meV (up to 29% at 0.5 to 1 meV, 16 to 20% at 0.3 to 0.5 meV, where
+  Zhitarev et al. are 6 to 10% above), not used for the choice. So
+  extinction explains only part of their 20% deficit at 2.5 to 5 meV.
 
 ncrystal-datalib: `results/datalib/` (validation/Pb_sg225.toml, eight
 literature sets, three data files) with plots of total cross sections
-(polycrystals, single crystals), heat capacity (up to 100K, where Cp -
+(polycrystals, single crystals: shown on request only are the samples
+with strong extinction, Havens 1947 and 1952 and Kanda et al. 1976, and
+Wood 1956, which repeats Muhrer et al., and Harvey et al. 1977, with the
+Bragg peaks of a crystal of unknown orientation), heat capacity (up to 100K, where Cp -
 Cv becomes larger than the differences between the curves), entropy,
 msd, VDOS (no data) and dispersion. Website texts name the curve of
 NCrystal 4.4.6 by its source ("Gilat 1965, digitised"), and the Bragg

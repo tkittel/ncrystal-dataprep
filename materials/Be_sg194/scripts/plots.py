@@ -591,15 +591,17 @@ def exfor_points( sub ):
 # EXFOR data sets of the validation plots (and those left out), with notes
 # from their sample descriptions.
 exfor_room = { '13733002' : 'Harvey et al. 1982, sintered',
-               '40207005' : 'Gerasimov 1972, hot pressed, 60 um grains',
+               '40207005' : 'Gerasimov et al. 1972, hot pressed, 60 um grains',
                '32767002' : 'Liu et al. 2017',
                '11204003' : 'Palevsky and Smith 1952',
                '11258002' : 'Rainwater and Havens 1944, 4.15 g/cm2',
-               '22620002' : 'Koester 1973' }
+               '22620002' : 'Koester and Waschkowski 1973' }
 exfor_room_extra = {
-    '40207004' : 'Gerasimov 1972, hot pressed, 200-300 um grains',
-    '40207002' : 'Gerasimov 1972, pressed, 600 um grains, cut normal to axis',
-    '40207003' : 'Gerasimov 1972, pressed, 600 um grains, cut along axis',
+    '40207004' : 'Gerasimov et al. 1972, hot pressed, 200-300 um grains',
+    '40207002' : 'Gerasimov et al. 1972, pressed, 600 um grains, cut normal'
+                 ' to axis',
+    '40207003' : 'Gerasimov et al. 1972, pressed, 600 um grains, cut along'
+                 ' axis',
     '30776002' : 'Adib et al. 1979, powder' }
 exfor_temps = { '11204005' : 'Palevsky and Smith 1952',
                 '21657002' : 'Kanda et al. 1980',
@@ -760,10 +762,14 @@ def validation():
     # The validation file of ncrystal-datalib (numbers from the printouts
     # of this script).
     gt = gamma_toml()
+    # On request: Liu et al. 2017 (the same texture effects as Harvey et al.
+    # 1982 and Gerasimov et al. 1972, noisier and 3.6% low above 0.1 eV), and
+    # at 100 to 440 K Kanda et al. 1980 at 300 K (Palevsky and Smith 1952
+    # give all three temperatures).
     room = exfor_toml( [ *exfor_room, *exfor_room_extra ],
-                       ( '11258002', *exfor_room_extra ) )
-    cold = exfor_toml( [ '11204005', '21657002', '11204004', '30776014' ],
-                       ( '30776014', ) )
+                       ( '32767002', '11258002', *exfor_room_extra ) )
+    cold = exfor_toml( [ '11204005', '11204003', '11204004', '21657002',
+                         '30776014' ], ( '21657002', '30776014' ) )
     hot = exfor_toml( [ '21657003', '21657004', '21657005' ] )
     return f"""\
 # Validation of {fn} against measured total cross sections, the heat
@@ -793,23 +799,26 @@ cfg = [""]
 extra_cfg = ["bragg=0", "temp=20K"]
 comment = "Above 0.1 eV the cross section is that of the free atoms with \
 their thermal motion, and the measurements of Harvey et al. 1982 agree \
-within 0.3% (median, rms 0.7%), those of Koester 1973 at 1.25 and 5.2 eV \
-within 0.3%: a test of the scattering length of Be. Between the Bragg \
-cut-off at 5.2 meV (3.96 Aa) and 0.1 eV the measured values scatter by 12 \
-to 18% (rms) around the curve, from texture and extinction in the pressed \
-and sintered samples, and the coarse grained samples of Gerasimov 1972 (on \
-request) by 21 to 60%. Below the cut-off only absorption, incoherent and \
-inelastic scattering remain in the model: there the samples of Harvey et \
-al. 1982, Gerasimov 1972 (60 um grains) and Adib et al. 1979 (powder, on \
-request) have 1.9 to 2.5 times the calculated cross section, from small angle \
-scattering by pores and grain boundaries and from impurities, which a data \
-file of the pure crystal does not contain. Palevsky and Smith 1952 at \
-300 K are 6% below the curve there. The phonon spectrum of the Materials \
-Project (on request) gives 3% less below the cut-off at 293 K. Not shown: \
-Harvey et al. 1982 (EXFOR 13874002, a thin sample, 48% above the curve \
-above 0.1 eV), Rainwater and Havens 1944 (EXFOR 11258003 and 11258004, \
-thick samples, 23 and 46% below their thin sample), Duggal 1962 (EXFOR \
-31178002, imperfect single crystals behind a monochromator)."
+within 0.3% (median, rms 0.7%), those of Koester and Waschkowski 1973 at \
+1.25 and 5.2 eV within 0.3%: a test of the scattering length of Be. Between \
+the Bragg cut-off at 5.2 meV (3.96 Aa) and 0.1 eV the measured values \
+scatter by 12 to 18% (rms) around the curve, from texture and extinction in \
+the pressed and sintered samples, and the coarse grained samples of \
+Gerasimov et al. 1972 (on request) by 21 to 60%. Below the cut-off only \
+absorption, incoherent and inelastic scattering remain in the model: there \
+the samples of Harvey et al. 1982, Gerasimov et al. 1972 (60 um grains) and \
+Adib et al. 1979 (powder, on request) have 1.9 to 2.5 times the calculated \
+cross section, from small angle scattering by pores and grain boundaries and \
+from impurities, which a data file of the pure crystal does not contain. \
+Palevsky and Smith 1952 at 300 K are 1% below the curve there (median), 6% \
+below that of 300 K. On request: Liu et al. 2017, with the same texture \
+effects, more scatter and 3.6% below the curve above 0.1 eV. The phonon \
+spectrum of the Materials Project (on request) gives 3% less below the \
+cut-off at 293 K. Not shown: Harvey et al. 1982 (EXFOR 13874002, a thin \
+sample, 48% above the curve above 0.1 eV), Rainwater and Havens 1944 (EXFOR \
+11258003 and 11258004, thick samples, 23 and 46% below their thin sample), \
+Duggal 1962 (EXFOR 31178002, imperfect single crystals behind a \
+monochromator)."
 xmin = 1e-4
 xmax = 10
 
@@ -821,11 +830,12 @@ cfg = ["temp=100K", "temp=300K", "temp=440K"]
 comment = "Below the Bragg cut-off (5.2 meV) the cross section of Be is \
 mostly inelastic scattering, which rises steeply with temperature: at 2 meV \
 0.017 barn at 100 K and 0.52 barn at 293 K, against 0.027 barn of \
-absorption. Palevsky and Smith 1952 are 40% above the curve at 100 K, 6% \
-below at 300 K and 12% below at 440 K. Kanda et al. 1980 at 300 K (5 cm \
-thick sample) are 9% above. At 100 K impurities and small angle \
-scattering, independent of temperature, add most to the measured values. \
-Adib et al. 1979 (powder, 103 K, on request) are up to 8 times higher."
+absorption. Palevsky and Smith 1952 measured at 100, 300 and 440 K: 40% \
+above the curve at 100 K, 6% below at 300 K and 12% below at 440 K. Kanda et \
+al. 1980 at 300 K (5 cm thick sample, on request) are 9% above. At 100 K \
+impurities and small angle scattering, independent of temperature, add most \
+to the measured values. Adib et al. 1979 (powder, 103 K, on request) are 4 \
+to 14 times higher below the cut-off (median 8)."
 xmin = 5e-4
 xmax = 0.03
 
@@ -950,9 +960,10 @@ of the same degeneracy at each point, mp-87 is 4.5% higher on average: 1.4 \
 to 7.3% at Gamma, M, A, L and H, and from 3.2% lower to 13.0% higher at K. \
 From 80 to 300 K the measured frequencies fall by 0.06 to 0.13 THz (Gamma5+ \
 13.64(3) THz at 300 K). The force constants behind the phonon spectrum of \
-{fn} are not published, so it has no branches here. xi is along (xi,0,0), \
-(xi,xi,0) and (0,0,xi) from Gamma and along (xi,0,1/2) and (xi,xi,1/2) from \
-A, in reciprocal lattice units (M, K, A, L and H at the ends)."
+{fn} are not published, so it has no branches in this plot. xi is along \
+(xi,0,0), (xi,xi,0) and (0,0,xi) from Gamma and along (xi,0,1/2) and \
+(xi,xi,1/2) from A, in reciprocal lattice units (M, K, A, L and H at the \
+ends)."
 
 [[plot.data]]
 literature = "stedman1976_be"

@@ -293,9 +293,9 @@ Boerio-Goates are within 0.4% of NIST-JANAF in Cp and 0.2% in entropy from
 `results/plots/xs_exfor.svg`, `msd.svg`, `thermo.svg`, `calorimetry.svg`,
 `vdos.svg`, `dispersion.svg`. On the
 validation page: total cross sections of polycrystals (Kropff et al. 1977,
-Havens et al. 1948, Skoy et al. 2002, Dilg and Mannhart 1974, Knorr 1966
-by default, five more and the 77K curve on request), single crystals of
-Harvey et al. 1982 against bragg=0, heat capacity from 2 to 150K against
+Skoy et al. 2002, Dilg and Mannhart 1974, Knorr 1966 by default, six more
+and the 77K curve on request), single crystals of Harvey et al. 1982
+against bragg=0 (EXFOR 13733006, its digitised figure 13733007 on request), heat capacity from 2 to 150K against
 Stevens and Boerio-Goates 2004 (from 16K) and Bissengaliyeva et al. 2011
 (Dai et al. 2016 on request), entropy against Bissengaliyeva et al. (5 to
 320K) and NIST-JANAF (to 800K), msd against Butt et al. 1988, phonon

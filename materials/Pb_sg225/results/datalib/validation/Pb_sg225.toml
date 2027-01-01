@@ -30,7 +30,7 @@ extra = true
 kind = "total_xs"
 title = "polycrystals"
 cfg = [""]
-comment = "Thick samples of cast lead have large grains, which weakens Bragg scattering (extinction): below 0.1 eV, Havens 1947 and 1952 are 44% below Pb_sg225.ncmat (median), Kanda et al. 1976 (block and pellets) 27%, and Muhrer et al. 2007 (blocks of 3.8 and 7.6 cm) 2% from 5 to 30 meV. The total cross section of a polycrystal hardly depends on the phonons: Bragg and inelastic scattering change in opposite ways (all the curves within 0.1% of each other against Muhrer et al. from 30 to 100 meV). Above 0.1 eV most measurements are 2 to 3% above Pb_sg225.ncmat, Havens 1952 2% below and Kanda et al. 6 to 11% below."
+comment = "Muhrer et al. 2007 (cast blocks of 3.8 and 7.6 cm) are 12 to 26% below Pb_sg225.ncmat from 1 to 2.5 meV, below the Bragg cut-off, where extinction plays no part, 20% below from 2.5 to 5 meV and 2% below from 5 to 30 meV (medians). Above the cut-off the large grains of cast lead weaken Bragg scattering (extinction, not in the data file), which explains only part of the deficit. At 0.3 to 0.5 meV Muhrer et al. are 16 to 20% below the curve, the single crystal of Zhitarev et al. 1981 (plot of single crystals) 6 to 10% above it. The total cross section of a polycrystal hardly depends on the phonons: Bragg and inelastic scattering change in opposite ways (all the curves within 0.1% of each other against Muhrer et al. from 30 to 100 meV). Above 0.1 eV Muhrer et al., Xue et al. 2024 and Waschkowski and Koester 1976 (liquid) are 2 to 3% above Pb_sg225.ncmat. On request, samples with stronger extinction, which depends on the grain size: below 0.1 eV Havens 1947 and 1952 (both read from figures) are 44% below Pb_sg225.ncmat (median), Kanda et al. 1976 (block and pellets) 27%. Above 0.1 eV Havens 1952 is 2% below, Kanda et al. 6 to 11% below, and Wood 1956 2.5% above."
 xmin = 1e-3
 xmax = 100
 
@@ -43,24 +43,26 @@ exfor = "32912002"
 
 [[plot.data]]
 exfor = "20603006"
+note = "liquid"
 
 [[plot.data]]
 exfor = "11361009"
-note = "thick sample"
+note = "read from a BNL-325 curve"
+extra = true
 
 [[plot.data]]
 exfor = "14692003"
-note = "thick sample"
+note = "disk"
 extra = true
 
 [[plot.data]]
 exfor = "20756002"
-note = "thick sample (block)"
+note = "block"
 extra = true
 
 [[plot.data]]
 exfor = "20756006"
-note = "thick sample (pellets)"
+note = "pellets"
 extra = true
 
 
@@ -72,7 +74,7 @@ extra = true
 kind = "total_xs"
 title = "single crystals"
 cfg = ["bragg=0"]
-comment = "Single crystals away from Bragg peaks test the inelastic scattering and so the phonons, within the limits of the incoherent approximation (lead scatters almost only coherently). Below the Bragg cut-off (2.5 meV) Zhitarev et al. 1981 are 4 to 16% above Pb_sg225.ncmat (2 to 14% above the curve scaled to Butt et al.). From 2 to 4 meV Grabcev et al. 1979 are 8 to 11% below Pb_sg225.ncmat, from 5 to 25 meV 0 to 8% above (28% at 19.8 meV, a Bragg peak of the crystal), and from 33 to 84 meV 9 to 13% below: on average 1% below Pb_sg225.ncmat, 8% below the curve scaled to Butt et al. and 8% above the digitised curve of Gilat 1965. Harvey et al. 1977 (orientation not given) are above all curves."
+comment = "Single crystals away from Bragg peaks test the inelastic scattering and so the phonons, within the limits of the incoherent approximation (lead scatters almost only coherently). Below the Bragg cut-off (2.5 meV) Zhitarev et al. 1981 are 4 to 16% above Pb_sg225.ncmat (2 to 14% above the curve scaled to Butt et al.). From 2 to 4 meV Grabcev et al. 1979 are 8 to 11% below Pb_sg225.ncmat, from 5 to 25 meV 0 to 8% above (28% at 19.8 meV, a Bragg peak of the crystal), and from 33 to 84 meV 9 to 13% below: on average 1% below Pb_sg225.ncmat, 8% below the curve scaled to Butt et al. and 8% above the digitised curve of Gilat 1965. On request: Harvey et al. 1977 (a crystal 8 cm thick, orientation not given), with the Bragg peaks of the crystal, 12 to 28% above all curves below 0.1 eV (medians)."
 xmin = 1e-4
 xmax = 1
 
@@ -87,6 +89,7 @@ note = "single crystal, 295 K"
 [[plot.data]]
 exfor = "13761010"
 note = "single crystal, orientation not given"
+extra = true
 
 [[plot]]
 kind = "heat_capacity"

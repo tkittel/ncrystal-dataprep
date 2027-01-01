@@ -74,8 +74,8 @@ deviations).
 The site is cubic (m-3m), so its displacements are isotropic (no uij).
 
 Absorption is taken as 1/v, which misses the resonance of Au-197 at 4.9eV:
-measured total cross sections are 6 to 18% higher at 0.3 to 1eV, and 1.3
-to 2 times higher at 1 to 3eV.
+measured total cross sections are 6 to 33% higher at 0.3 to 1eV, and 1.3
+to 3.4 times higher at 1 to 3eV.
 
 References:
  [1]: J. W. Arblaster, "Thermodynamic Properties of Gold", J. Phase

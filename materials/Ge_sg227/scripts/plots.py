@@ -69,12 +69,11 @@ flubacher_dcv = [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.001, 0.001, 0.003,
 SINGLE = ( ( '22036002', 'Suetomi et al. 1985' ),
            ( '30528006', 'Grabcev et al. 1979' ),
            ( '30668003', 'Maayouf et al. 1983' ),
-           ( '30231002', 'Fulfaro et al. 1971' ),
+           ( '30231002', 'Fulfaro 1971' ),
            ( '41323006', 'Zhitarev et al. 1981' ) )
-POLY = ( ( '22036004', 'Suetomi et al. 1985, rod' ),
-         ( '22036003', 'Suetomi et al. 1985, powders' ),
+POLY = ( ( '22036004', 'Suetomi et al. 1985' ),
          ( '30668002', 'Maayouf et al. 1983' ),
-         ( '30905002', 'Salama et al. 1983, powder' ) )
+         ( '30905002', 'Salama 1983, powder' ) )
 
 def files():
     inp, out = matutils.subdir( 'input' ), matutils.subdir( 'output' )
@@ -251,9 +250,12 @@ extra_cfg = [""]
 comment = "Single crystals at room temperature, against Ge_sg227.ncmat \
 without Bragg scattering (as for a crystal off its Bragg reflections). From \
 5 meV to 1 eV Suetomi et al. 1985 agree on average (mean ratio 1.004, 80% of \
-the points within 0.93 to 1.06), the other three sets are 5 to 8% above. At \
-the longest wavelengths (Zhitarev et al. 1981, 13 to 21 Aa) absorption \
-dominates."
+the points within 0.93 to 1.06), Grabcev et al. 1979 and Maayouf et al. 1983 \
+are 5 to 8% above. Zhitarev et al. 1981 (13 to 21 Aa, below the Bragg \
+cut-off, where absorption dominates) are 0.7% above on average (-2.5 to \
++4.9%). Fulfaro 1971 (on request), measured along the (111) direction only, \
+scatter by up to 33% where Bragg reflections of the crystal remove neutrons, \
+and are 7% above on average, as Maayouf et al. 1983."
 xmin = 1e-4
 xmax = 2
 
@@ -270,12 +272,12 @@ exfor = "30668003"
 note = "single crystal"
 
 [[plot.data]]
-exfor = "30231002"
+exfor = "41323006"
 note = "single crystal"
 
 [[plot.data]]
-exfor = "41323006"
-note = "single crystal"
+exfor = "30231002"
+note = "single crystal, (111) direction"
 extra = true
 
 [[plot]]
@@ -283,27 +285,22 @@ kind = "total_xs"
 title = "polycrystals"
 cfg = [""]
 extra_cfg = ["temp=77K"]
-comment = "Polycrystalline rods and powders at room temperature. The rod of \
-Suetomi et al. 1985 is 11% below Ge_sg227.ncmat on average from 5 meV to \
-1 eV (5 to 17%), with the Bragg edges at the right energies: a rod of large \
-grains can show texture and extinction. Maayouf et al. 1983 are 15% above, \
-and twice the curve below 4 meV, near the Bragg cut-off (1.92 meV). The \
-powders of Suetomi et al. 1985 and of Salama et al. 1983 are erratic, from \
-0.1 to 1.0 of the curve, and shown on request only."
+comment = "Polycrystals at room temperature. Suetomi et al. 1985 (EXFOR \
+describes a rod and powders of three grain sizes up to 3 mm, with the best \
+fit of their calculation for 74 micron grains) are 11% below Ge_sg227.ncmat \
+on average from 5 meV to 1 eV (5 to 17%), with the Bragg edges at the right \
+energies: large grains can show extinction. Maayouf et al. 1983 are 15% \
+above, and twice the curve below 4 meV, near the Bragg cut-off (1.92 meV). \
+On request: the powder of Salama 1983, from 0.25 to 0.95 of the curve below \
+0.1 eV."
 xmin = 1e-3
 xmax = 2
 
 [[plot.data]]
 exfor = "22036004"
-note = "rod"
 
 [[plot.data]]
 exfor = "30668002"
-
-[[plot.data]]
-exfor = "22036003"
-note = "powders"
-extra = true
 
 [[plot.data]]
 exfor = "30905002"

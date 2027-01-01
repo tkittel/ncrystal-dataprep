@@ -598,8 +598,9 @@ ENDF/B-VIII.0 curve is the existing stdlib file, shown in the builds for
 the review. Against the plots of ncrystal-datalib for the file of NCrystal
 4.4.6:
 
-- Plot 1 (polycrystalline, `xmin` 1e-7): kept 14181002, 13733003,
-  23721003 to 005 (on request), 11361002 (on request). Added 11359002
+- Plot 1 (polycrystalline, `xmin` 1e-7): kept 14181002, 13733003 (on
+  request), 23721003, 23721004 and 005 (on request), 11361002 (on
+  request). Added 11359002
   (Walton, from plot 3, which applied temperatures to it although
   EXFOR gives none). 21016002 (pyrolytic) moved to the pyrolytic plot.
 - Plot 2 (13761003, pyrolytic): with `bragg=0`, plus 21149003 and

@@ -20,37 +20,42 @@ kind = "total_xs"
 title = "thermal neutrons"
 cfg = [""]
 extra_cfg = ["temp=78K", "temp=425K"]
-comment = "Bragg scattering makes up most of the cross section of niobium below 0.1 eV (4.5 of 6.5 barn at 1.8 Aa wavelength). At 1 Aa inelastic scattering is 2.3 barn of the total 6.7 barn. Wang et al. 2011 agree within 0.4% from 0.1 to 30 eV and are 2.7% lower at 55 to 100 meV. Wu et al. 1947 agree within 1% from 0.5 to 30 eV in one set, and are 3 to 8% lower from 8 meV to 1 eV in the other. Serpa 1970 agrees within 0.6% from 0.1 to 1 eV and is 2.9% higher from 1 to 2.2 eV, 21% lower in the Bragg region. Endo et al. 2022 (10 mm sample) agree within 1% from 10 to 100 meV and are 5 to 8% higher from 0.1 to 30 eV, as is their 3 mm sample (on request). Adib et al. 1981 (on request, the only data at other temperatures) are 42 to 50% higher below the Bragg cut-off (3.8 meV) at 78, 293 and 425 K alike, and 8% lower from 0.1 to 2 eV at 293 K."
+comment = "Bragg scattering makes up most of the cross section of niobium below 0.1 eV (4.5 of 6.5 barn at 1.8 Aa wavelength). At 1 Aa inelastic scattering is 2.3 barn of the total 6.7 barn. Wang et al. 2011 agree within 0.4% from 0.1 to 30 eV and are 2.7% lower at 55 to 100 meV. At 10 to 20 meV the metal samples are well below the curve (Serpa 1970 by 27%, Wu et al. 1947 by 19%, the 10 mm plate of Endo et al. 2022 by 16%), the powder of Adib et al. 1981 only by 3%. There the 3 mm plate of Endo et al. (on request) is 10% above their 10 mm plate, so the deficit depends on the sample: likely extinction in the metal plates, which the data file does not model. Serpa 1970 agrees within 0.3% below the Bragg cut-off (3.8 meV), is 50% lower just above it and 11% lower at 50 to 100 meV, within 0.6% from 0.1 to 1 eV and 2.9% higher from 1 to 2.2 eV. Wu et al. 1947 (broad resolution, read from a figure) are 3% lower from 20 meV to 1 eV. Endo et al. (10 mm plate) are 4 to 6% higher from 20 to 100 meV and 6 to 8% higher from 0.1 to 30 eV. Adib et al. 1981 (powder) are 50% higher below the Bragg cut-off at 293 K, 49 and 54% at 78 and 425 K (on request), within 1% at 3.8 to 5 meV and 6 to 9% lower from 20 meV to 2 eV. Also on request: Wu et al. 1947 at good resolution above 0.5 eV (same sample, within 1% up to 30 eV, as Wang et al. 2011)."
 
 [[plot.data]]
 exfor = "31668002"
 
 [[plot.data]]
-exfor = "11751021"
+exfor = "10404006"
 
 [[plot.data]]
 exfor = "11751005"
 
 [[plot.data]]
-exfor = "10404006"
-
-[[plot.data]]
 exfor = "23605003"
+note = "10 mm plate"
 
 [[plot.data]]
 exfor = "23605002"
+note = "3 mm plate"
+extra = true
+
+[[plot.data]]
+exfor = "11751021"
 extra = true
 
 [[plot.data]]
 exfor = "30591002"
-extra = true
+note = "powder"
 
 [[plot.data]]
 exfor = "30591004"
+note = "powder"
 extra = true
 
 [[plot.data]]
 exfor = "30591003"
+note = "powder"
 extra = true
 
 [[plot]]

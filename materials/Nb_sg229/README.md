@@ -80,9 +80,12 @@ note on the softness of the VDOS.
 - NIST-JANAF Nb-002 (fetched, superseded by Arblaster 2017 below 298K).
 - EXFOR search (`ncdataprep exfor '41-NB-93' --emax 10`, EXFOR of
   2026-09-08): 32 subentries. Used: 31668002 (Wang et al. 2011), 11751005
-  and 11751021 (Wu et al. 1947), 10404006 (Serpa 1970), 23605003 (Endo et
-  al. 2022, 10 mm), and on request 23605002 (Endo et al., 3 mm) and
-  30591002-4 (Adib et al. 1981, 293, 425 and 78K). Not used: the 94Nb sets of Serpa (10404002-5),
+  (Wu et al. 1947), 10404006 (Serpa 1970), 23605003 (Endo et al. 2022, 10
+  mm), 30591002 (Adib et al. 1981, 293K), and on request 23605002 (Endo et
+  al., 3 mm), 11751021 (Wu et al. 1947, good resolution) and 30591003-4
+  (Adib et al., 425 and 78K). EXFOR 23605002 and 23605003 give the wrong
+  thickness in STATUS (see UPSTREAM_ERRORS.md), the data follow SAMPLE.
+  Not used: the 94Nb sets of Serpa (10404002-5),
   transmissions and resonance data from 1.3 eV (Pilcher 1955, Drindak 2006,
   Meaze 2011), resonance parameters and single points.
 
@@ -137,14 +140,32 @@ measured B, not to phonons too soft.
 Total cross sections (median ratio data/file): Wang et al. 2011: 0.973
 (55-100 meV), 0.996 (0.1-1 eV), 1.000 (1-10 eV), 0.994 (10-30 eV). Wu et
 al. 1947: 1.003, 1.001, 1.011 (11751021) and 0.924, 0.968, 0.989
-(11751005). Serpa 1970: 0.999 below the cut-off, 0.786 in the Bragg
-region, 1.006 (0.1-1 eV), 1.029 (1-2.2 eV). Endo et al. 2022: 0.992 (10
-mm) and 1.060 (3 mm) at 10-100 meV, 1.04 to 1.08 from 0.1 to 30 eV. Adib
-et al. 1981: 1.43 (293K), 1.50 (425K) and 1.42 (78K) below 5 meV, 0.917
-from 0.1 to 2 eV. Their excess below the cut-off does not change with
-temperature and their level from 0.1 to 2 eV is 8% below the other sets,
-so all three are shown on request only, as the only data on the
-temperature dependence.
+(11751005). Serpa 1970: 1.003 below the cut-off (3.76 meV), 0.492 at
+3.8-5 meV, 0.786 in the Bragg region, 1.006 (0.1-1 eV), 1.029 (1-2.2
+eV). Endo et al. 2022: 0.992 (10 mm) and 1.060 (3 mm) at 10-100 meV
+(0.84 and 0.93 at 10-20 meV, 1.04 to 1.06 and 1.09 to 1.10 at 20-100
+meV), 1.04 to 1.08 from 0.1 to 30 eV. Adib et al. 1981 (powder): 1.50
+(293K), 1.54 (425K) and 1.49 (78K) below the cut-off, 1.01 at 3.8-5 meV
+(293K), 0.971 at 10-20 meV, 0.917 from 0.1 to 2 eV. Their excess below
+the cut-off does not change with temperature and their level from 0.1 to
+2 eV is 8% below the other sets.
+
+At 10 to 20 meV all metal samples are well below the file (Serpa 0.735,
+Wu et al. 11751005 0.813, Endo et al. 0.841 for 10 mm and 0.926 for 3
+mm), the powder of Adib et al. is not (0.971). The two plates of Endo et
+al. differ by 10% there, so the deficit depends on the sample, likely
+extinction in the plates, and does not show that the Bragg part of the
+file is too high.
+
+Shown by default: Wang et al. 2011 (99.99%, 15 mm, with an uncertainty
+budget), Serpa 1970 (below the cut-off and the Bragg region, where it is
+50% low just above the cut-off), Wu et al. 1947 (11751005, from 8 meV),
+Endo et al. 2022 (10 mm plate) and Adib et al. 1981 at 293K (the only
+powder, the test of the Bragg region free of the deficit of the metal
+plates). On request: the 3 mm plate of Endo et al., Wu et al. 1947 at good
+resolution (11751021: the same sample as 11751005, from 0.54 eV, where
+Wang et al. say the same with stated uncertainties), and Adib et al. at
+78 and 425K with their curves.
 
 Delivered to ncrystal-datalib (`results/datalib/`): total cross sections
 (5 sets shown, 4 on request), heat capacity and entropy (Arblaster 2017,

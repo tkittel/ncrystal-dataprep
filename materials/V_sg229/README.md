@@ -93,12 +93,13 @@ stated).
   tantalum), where the text gives Ref. 22.
 - EXFOR search (`ncdataprep exfor '23-V-0' --emax 10` and `'23-V-51'`,
   EXFOR of 2026-09-08): 16 and 12 subentries. Used: 40294002 (Vertebnyi
-  et al. 1973), 11634003 (Schmunk et al. 1960), 21278002 (Egelstaff 1953),
-  20965003 (Dilg and Mannhart 1974), 12840002 (Polo and Robson 1983), and
-  on request 11663002 (Palevsky 1953), 11653002 (Brockhouse 1953),
-  11652002 (Bendt 1953), 20369004 (Ceulemans and Poortmans 1970),
-  22241012 (Koester et al. 1993). Not used: single points (thermal values,
-  1.44 and 2 eV), resonance parameters and empty subentries.
+  et al. 1973), 22241012 (Koester et al. 1993), 11634003 (Schmunk et al.
+  1960), 20965003 (Dilg and Mannhart 1974), 12840002 (Polo and Robson
+  1983), and on request 21278002 (Egelstaff 1953, a powder of 92% V with
+  1.9% Fe and 0.4% Si), 11663002 (Palevsky 1953), 11653002 (Brockhouse
+  1953), 11652002 (Bendt 1953), 20369004 (Ceulemans and Poortmans 1970).
+  Not used: single points (thermal values, 1.44 and 2 eV), resonance
+  parameters and empty subentries.
 
 ## Structure
 
@@ -198,7 +199,9 @@ Ceulemans and Poortmans 1970: 0.991, 0.992. Koester et al. 1993: 0.983
 al. against 4.90 b in NCrystal), element data rather than the file.
 
 Delivered to ncrystal-datalib (`results/datalib/`): total cross sections
-(5 sets shown, 5 on request, from 0.1 micro-eV), heat capacity and
+from 0.1 micro-eV (5 sets shown, 5 on request: Egelstaff 1953, an impure
+powder 3 to 6% high, and four older sets that repeat those shown within
+3%), heat capacity and
 entropy (Arblaster 2017, with gamma), msd (Butt et al., Sears and
 Shelley), phonon dispersion (Bosak et al. 2008, digitised, data only).
 Missing: a measured phonon spectrum as data (the curve is digitised

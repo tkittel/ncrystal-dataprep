@@ -145,8 +145,8 @@ written, the choice is asked in `open.json`.
 `results/plots/xs_exfor.svg`, `msd.svg`, `thermo.svg`, `vdos.svg`,
 `dispersion.svg`. On the
 validation page: total cross sections (Dilg et al. 1973, Carter et al.
-1953, Herdade et al. 1967, Steyerl and Vonach 1972, Fulfaro and
-Stasiulevicius 1968 by default, nine more on request), Cp and entropy of
+1953, Steyerl and Vonach 1972, Fulfaro and Stasiulevicius 1968 by
+default, eleven more on request), Cp and entropy of
 Arblaster 2016, msd against Butt et al. 1988, phonon dispersion of Lynn et
 al. 1973 with the branches of M1 (that of the file) and M2 (on request).
 Absorption dominates below 0.1eV, so EXFOR does not test the VDOS. No

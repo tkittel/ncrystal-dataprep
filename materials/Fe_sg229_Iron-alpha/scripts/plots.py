@@ -937,24 +937,28 @@ cfg = [""]
 comment = "Coherent elastic (Bragg) scattering makes up most of the cross \
 section of iron below 0.1 eV (10.3 of 14.1 barn at 1.8 Aa wavelength). Below \
 the Bragg cut-off at 4.06 Aa (5.0 meV) absorption, inelastic and incoherent \
-scattering remain. Harvey et al. 1982 agree within 1.4% from 0.1 to 1 eV and \
-are 2.2% higher from 1 to 5.7 eV. In the Bragg region their median is 8% \
-lower than the curve, that of Havens and Rainwater 1951 4.5% higher, that of \
-Vinhas et al. 1967 (powder of 1 micron grains) 3 to 7% higher, and that of \
-Santisteban et al. 2001 1.3% higher: the heights of the Bragg edges depend on \
-texture and extinction in the samples. Vinhas et al. agree within 0.1% from \
-50 to 145 meV and are 1.3% higher below the cut-off. Palevsky and Hughes \
-1953 (300 K) agree within 0.7% below the cut-off. Magnetic Bragg \
-scattering (about 8% of the (110) peak) is not modelled."
+scattering remain. Harvey et al. 1982 (a solid piece) are 1.4% higher from \
+0.1 to 1 eV and 2.2% higher from 1 to 5.7 eV (medians). In the Bragg region \
+their median is 8% lower than the curve, that of Vinhas et al. 1967 (powder \
+of 1 micron grains) 3 to 7% higher, and that of Santisteban et al. 2001 \
+(powder) 1.3% higher: the heights of the Bragg edges depend on texture and \
+extinction in the samples. Vinhas et al. agree within 0.1% from 50 to 145 \
+meV and are 1.3% higher below the cut-off. Magnetic Bragg scattering (about \
+8% of the (110) peak) is not modelled. On request: Havens and Rainwater 1951 \
+(read from a figure, 4.5% higher in the Bragg region), and Palevsky and \
+Hughes 1953 at 300 K (within 0.7% below the cut-off, shown in the plot below \
+the Bragg cut-off)."
 
 [[plot.data]]
 exfor = "13733005"
 
 [[plot.data]]
 exfor = "11714003"
+extra = true
 
 [[plot.data]]
 exfor = "11732014"
+extra = true
 
 [[plot.data]]
 exfor = "11732016"
@@ -969,14 +973,16 @@ literature = "santisteban2001_fe"
 
 [[plot]]
 kind = "total_xs"
-title = "below the Bragg cut-off, 100 to 1100 K"
-cfg = ["temp=100K", "temp=300K", "temp=1100K"]
+title = "below the Bragg cut-off, 100 and 300 K"
+cfg = ["temp=100K", "temp=300K"]
+extra_cfg = ["temp=1100K"]
 comment = "Palevsky and Hughes 1953 measured iron below the Bragg cut-off at \
-100, 300 and 1100 K. They agree with the curves within 1.4% at 100 and 300 \
-K. At 1100 K, over the Curie point (1042 K), they are 19% higher, largely \
-from the paramagnetic scattering, which is not modelled (nor the scattering \
-by spin waves at lower temperatures): the softening of the phonons measured \
-by Mauger et al. 2014 at that temperature would raise the curve by 3 to 5%."
+100, 300 and 1100 K. At 100 and 300 K they are 1.4% above and 0.7% below the \
+curves (medians). At 1100 K, above the Curie point (1042 K), they lie about \
+19% above the curve (11 to 23%), largely from the paramagnetic scattering, \
+which is not modelled (nor the scattering by spin waves at lower \
+temperatures): shown on request. The softening of the phonons measured by \
+Mauger et al. 2014 at 1100 K would raise the curve by 3 to 5%."
 
 [[plot.data]]
 exfor = "11714004"
@@ -986,36 +992,38 @@ exfor = "11714003"
 
 [[plot.data]]
 exfor = "11714002"
+extra = true
 
 [[plot]]
 kind = "total_xs"
-title = "293 to 1143 K"
-cfg = ["temp=293K", "temp=773K", "temp=1143K"]
-extra_cfg = ["temp=573K", "temp=673K", "temp=873K", "temp=923K", "temp=973K",
-             "temp=1023K", "temp=1073K"]
+title = "293 to 973 K"
+cfg = ["temp=293K", "temp=773K", "temp=973K"]
+extra_cfg = ["temp=573K", "temp=673K", "temp=873K", "temp=923K", "temp=1023K",
+             "temp=1073K", "temp=1143K"]
 comment = "Sato et al. 2023 measured iron powder from 293 to 1143 K by \
-wavelength-resolved transmission. Below the Bragg cut-off they are 4% higher \
-than the curve at 293 K, and 12 to 17% higher from 1023 to 1143 K, as the \
-magnetic scattering, which is not modelled, grows towards and beyond the \
-Curie point (1042 K). In the Bragg region they are 6 to 8% lower at all \
-temperatures."
+wavelength-resolved transmission. Below the Bragg cut-off they are 4 to 9% \
+higher than the curves from 293 to 973 K, and 12% at 1023 K, as the magnetic \
+scattering, which is not modelled, grows towards the Curie point (1042 K). \
+Above it, at 1073 and 1143 K, they lie 17 and 14% above the curves: shown on \
+request, with the other temperatures. In the Bragg region they are 6 to 8% \
+lower at all temperatures (medians)."
 xmin = 0.002
 xmax = 0.1
 
 [[plot.data]]
 literature = "sato2023_fe"
-extra_temperatures = [573, 673, 873, 923, 973, 1023, 1073]
+extra_temperatures = [573, 673, 873, 923, 1023, 1073, 1143]
 
 [[plot]]
 kind = "total_xs"
 title = "resonances, 174 eV to 335 keV"
 cfg = [""]
-comment = "Above about 100 eV the resonances of iron shape the cross section. \
-NCrystal does not model them: it gives the scattering of the free atoms and \
-an absorption proportional to 1/v, 11.2 barn here. Havens and Rainwater 1951 \
-measured 17 energies from 174 eV to 335 keV: within 2% of that at 174 and \
-225 eV, up to 24% higher at 260 to 430 eV, and 16 to 61% lower from 0.5 to \
-335 keV."
+comment = "Above about 100 eV the resonances of iron shape the cross \
+section. NCrystal does not model them: it gives the scattering of the free \
+atoms and an absorption proportional to 1/v, together 11.2 barn over the \
+plot range. Havens and Rainwater 1951 measured 17 energies from 174 eV to \
+335 keV: within 2% of that at 174 and 225 eV, 17% lower at 197 eV, 5 to 24% \
+higher at 260 to 430 eV, and 16 to 61% lower from 0.5 to 335 keV."
 xmin = 100
 xmax = 5e5
 
