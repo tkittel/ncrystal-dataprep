@@ -1,0 +1,96 @@
+NCMAT v8
+#
+# Potassium (K, bcc, cubic, SG-229 / Im-3m)
+#
+# Under usual conditions this phase exists from 0 to 337K.
+#
+# Structure converted from:
+#
+#    "Compression and polymorphism of potassium to 400 kbar"
+#    Liu, L. [Journal of Physics and Chemistry of Solids 47, 1986]
+#    DOI: https://dx.doi.org/10.1016/0022-3697(86)90073-9
+#    Crystallography Open Database entry 9011970
+#    https://www.crystallography.net/cod/9011970.html
+#
+# That entry has a=5.328Aa at zero pressure: the cell of the molar volume
+# of K at 297K used in that paper, 45.557cm3/mol (M. S. Anderson and C. A.
+# Swenson, Phys. Rev. B 28 (1983) 5395, from the thermal expansion of [2]).
+# [2] gives a=5.3269Aa at 293.15K. NCrystal does not model thermal
+# expansion: from 78 to 298K a grows by 1.50% [2] (at 78K a=5.247Aa,
+# Barrett 1956, entry 9011007 below).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9011007.html
+#    https://www.materialsproject.org/materials/mp-58
+#
+# The VDOS curve is calculated from the force constants of model A (axially
+# symmetric, five neighbour shells) of:
+#
+#    R. A. Cowley, A. D. B. Woods and G. Dolling, "Crystal dynamics of
+#    potassium. I. Pseudopotential analysis of phonon dispersion curves at
+#    0 K", Phys. Rev. 150 (1966) 487 (Table II)
+#    DOI: https://doi.org/10.1103/PhysRev.150.487
+#
+# fitted there to the phonons measured by neutron scattering at 9K (Table
+# I), which it reproduces with an rms deviation of 0.029THz. The curve is
+# a histogram of the phonon energies on a mesh of 192^3 wave vectors. Its
+# Debye temperature at 0K is 90.6K (91.0K from the sound velocities
+# of the model). At room temperature the phonons are softer (anharmonicity
+# and thermal expansion): their energies are about 10% lower by the
+# entropies of [1], and 12% lower on average when measured at 299K [3]. The
+# Debye-Waller factor measured at 293K, B=13.2(3)Aa^2 [4], gives a mean
+# squared displacement of 0.167(4)Aa^2, the curve gives 0.140Aa^2.
+#
+# The site is cubic (m-3m), so its displacements are isotropic (no uij).
+#
+# References:
+#  [1]: C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic
+#       properties of the group IA elements", J. Phys. Chem. Ref. Data 23
+#       (1994) 385, https://doi.org/10.1063/1.555945
+#  [2]: D. R. Schouten and C. A. Swenson, "Linear-thermal-expansion
+#       measurements on potassium metal from 2 to 320 K", Phys. Rev. B 10
+#       (1974) 2175, https://doi.org/10.1103/PhysRevB.10.2175
+#  [3]: W. J. L. Buyers and R. A. Cowley, "Crystal dynamics of potassium.
+#       II. The anharmonic effects", Phys. Rev. 180 (1969) 755,
+#       https://doi.org/10.1103/PhysRev.180.755
+#  [4]: B. Bednarz and D. W. Field, "An X-ray diffraction study of
+#       potassium", Acta Cryst. A38 (1982) 3,
+#       https://doi.org/10.1107/S0567739482000023
+#
+@CELL
+  cubic 5.328
+@SPACEGROUP
+  229
+@ATOMSITES
+  K 0 0 0
+@DYNINFO
+  element K
+  fraction 1
+  type vdos
+  vdos_egrid 7.5012281431792e-05 0.01002664161805
+  vdos_density .03611009 .0989128 .1910568 .3167505 .4756113 .6571918 .8826812
+     1.1366 1.4286 1.739435 2.094444 2.496069 2.899666 3.381075 3.866958 4.425766
+     4.977806 5.616928 6.24522 6.975339 7.791097 8.526719 9.409341 10.27036
+     11.35246 12.25606 13.36253 14.58509 15.80371 17.04761 18.47527 19.89342
+     21.72612 23.17914 25.15525 27.16976 29.47854 31.42743 34.43381 37.46073
+     41.02274 44.95885 52.05471 58.42541 59.94881 61.03744 62.99895 64.2475
+     65.97519 67.55458 68.68948 70.6416 71.95225 73.90075 75.29539 77.39213
+     79.21997 80.49842 82.34657 84.06458 86.62224 87.93595 90.25105 92.27045
+     94.36551 96.47747 98.36841 101.4535 103.3647 106.1907 108.2259 110.8304
+     114.3051 116.5976 120.0191 123.4637 126.1071 129.8736 133.623 137.7581
+     142.2667 146.6791 142.1167 127.6982 119.9229 115.1637 112.1465 109.1315
+     106.1112 104.8661 103.1387 101.2108 100.5677 99.96558 98.42468 97.79106
+     97.52681 97.43055 96.87989 96.42726 96.80014 96.58074 97.22089 97.27004
+     97.31295 98.16331 98.69499 99.47893 99.93518 101.1789 102.662 103.4081
+     105.0028 106.3037 108.4306 110.2753 112.4955 115.3046 118.7347 121.5662
+     126.462 130.4702 139.421 153.6456 158.6023 156.8106 155.0791 152.8536
+     151.9266 149.8799 149.1726 147.2825 146.0639 145.3405 143.8286 143.139
+     141.3871 140.9727 139.2664 138.8532 137.326 136.5281 135.2034 134.7211
+     133.4034 131.4882 130.3036 128.3542 125.9055 124.7138 123.103 121.5343
+     120.6662 120.0325 119.2583 118.402 118.2877 117.8172 117.6373 118.0206
+     117.9283 118.6337 118.967 119.4982 121.004 121.5267 123.7822 125.6421
+     127.9391 130.1428 133.6941 137.6456 142.4146 148.6867 155.811 165.1964
+     178.8894 203.5293 218.0237 226.0069 234.3592 255.6644 293.1995 315.5406
+     324.9976 262.1342 227.2246 204.6933 186.3245 170.4919 156.1764 142.8205
+     129.6493 116.9941 103.9415 89.85014 75.07979 57.12822 30.96462 0

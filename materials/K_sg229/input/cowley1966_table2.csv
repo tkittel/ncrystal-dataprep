@@ -1,0 +1,14 @@
+# Cowley, Woods and Dolling, Phys. Rev. 150 (1966) 487, Table II (p. 490):
+# force constants of model A (axially symmetric, five neighbour shells,
+# fitted to the phonons of Table I and the measured elastic constants), in
+# dyn/cm: radial and tangential, and the Born-von Karman constants
+# alpha_i and beta_i derived from them. Neighbours 1 to 5 at (1,1,1),
+# (2,0,0), (2,2,0), (3,1,1) and (2,2,2) in units of a/2. beta_4 is printed
+# -4, while the radial and tangential values give -3.4 (rounding, kept as
+# printed). Columns: neighbour, radial, tangential, alpha, beta, unsure.
+neighbor_i,radial_dyn_per_cm,tangential_dyn_per_cm,alpha_dyn_per_cm,beta_dyn_per_cm,unsure
+1,2576,-109,786,895,0
+2,432,29,432,29,0
+3,-95,12,-41,12,0
+4,3,-4,2,-4,0
+5,15,2,6,4,0

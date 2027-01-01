@@ -43,6 +43,12 @@ el = 'K'
 janaf_table = 'K-002'
 tmelt = 336.6
 exfor_joki = '11443003'
+lbl_cowley = 'force constants at 9K of Cowley et al. 1966 (model A)'
+
+# Molar volume of K at 9K, 43.213 cm^3/mol (D. R. Schouten and C. A.
+# Swenson, Phys. Rev. B 10 (1974) 2175, Table I), and its cubic cell
+# a = (2 V / N_A)^(1/3) (Aa), for the elastic constants of model A.
+a_9k = ( 2 * 43.213e-6 / 6.02214076e23 )**( 1 / 3 ) * 1e10
 
 # C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic properties of
 # the group IA elements", J. Phys. Chem. Ref. Data 23 (1994) 385, Table 4.5
@@ -126,15 +132,14 @@ def vdos_curves():
     s_ent = float( np.exp( compare.softening( *old, [ 298.15 ],
                                               [ alcock_S[-1] ],
                                               alcock['gamma'] )[0] ) )
-    cow = bvk.vdos( produce.cowley_model(), 0.05 )
+    cow = compare.full_vdos( matutils.subdir( 'output' ) / produce.fn_cowley )
     return ( ( compare.old( 'Landolt-Boernstein, kept' ), old ),
              ( compare.candidate( f'kept curve, energies x{produce.scale:g} '
                                   '(phonons measured at 299K)' ), new ),
              ( compare.candidate( f'kept curve, energies x{s_ent:.3f} '
                                   '(entropy at 298.15K)' ),
                ( old[0] * s_ent, old[1] / s_ent ) ),
-             ( compare.candidate( 'force constants at 9K of Cowley et al. '
-                                  '1966 (model A)' ), cow ) )
+             ( compare.candidate( lbl_cowley ), cow ) )
 
 def msd_of( c, T ):
     # msd (Aa^2) of a VDOS curve (E in eV from 0, g normalised) at
@@ -231,6 +236,145 @@ def plot_msd( plt, cs ):
     ax.legend( frameon = False, fontsize = 7 )
     plots.save( fig, 'msd.svg' )
 
+# Branches of model A drawn along the paths of Table I of Cowley et al.
+# (names as in ncrystal-datalib, the largest xi): label (as printed for the
+# measured ones, else by polarisation), polarisation (as in
+# produce.table1_polarisations) and range of xi.
+paths = {
+    'Gamma-H' : ( '[00zeta]', 1.0, (
+        ( 'Delta1', ( 0, 0, 1 ), 0.0, 1.0 ),
+        ( 'Delta5', ( 1, 0, 0 ), 0.0, 1.0 ) ) ),
+    'Gamma-P-H' : ( '[zetazetazeta]', 1.0, (
+        ( 'Lambda1', ( 1, 1, 1 ), 0.0, 0.5 ),
+        ( 'F1', ( 1, 1, 1 ), 0.5, 1.0 ),
+        ( 'Lambda3_F3', ( 1, -1, 0 ), 0.0, 1.0 ) ) ),
+    'Gamma-N' : ( '[zetazeta0]', 0.5, (
+        ( 'Sigma1', ( 1, 1, 0 ), 0.0, 0.5 ),
+        ( 'Sigma3', ( 0, 0, 1 ), 0.0, 0.5 ),
+        ( 'Sigma along [1,-1,0] (not measured)', ( 1, -1, 0 ), 0.0, 0.5 ) ) ),
+    'N-P' : ( '[1/2 1/2 zeta]', 0.5, (
+        ( 'D1', 0, 0.0, 0.5 ), ( 'D3', 1, 0.0, 0.5 ),
+        ( 'D4', ( 1, -1, 0 ), 0.0, 0.5 ) ) ),
+    'H-N' : ( '[zetazeta1]', 0.5, (
+        ( 'G1', 0, 0.0, 0.5 ), ( 'G3', 1, 0.0, 0.5 ),
+        ( 'G along [1,-1,0] (not measured)', ( 1, -1, 0 ), 0.0, 0.5 ) ) ) }
+
+paths_of = { d : name for name, ( d, _, _ ) in paths.items() }
+
+def model_branches( step ):
+    # Branches of model A along the paths: {path: [(label, xi, meV)]}, xi
+    # at multiples of step.
+    sh = produce.cowley_shells()
+    out = {}
+    for name, ( d, _, brs ) in paths.items():
+        out[name] = []
+        for lbl, pol, x0, x1 in brs:
+            xi = np.round( np.arange( round( x0 / step ), round( x1 / step )
+                                      + 1 ) * step, 6 )
+            out[name].append( ( lbl, xi, produce.branch_energies(
+                sh, d, xi, pol ) ) )
+    return out
+
+def plot_dispersion( plt ):
+    # Model A against Table I of Cowley et al. Printed: calculated minus
+    # measured frequencies by branch (rms in THz and relative, mean, chi^2
+    # per point with the printed errors, largest).
+    meas = produce.table1()
+    br = model_branches( 0.005 )
+    fig, axs = plt.subplots( 1, 5, figsize = ( 7.6, 3.8 ), sharey = True,
+                             layout = 'constrained', width_ratios = [
+                                 p[1] for p in paths.values() ] )
+    for ax, ( name, ( d, xmax, _ ) ) in zip( axs, paths.items(),
+                                            strict = True ):
+        for lbl, xi, e in br[name]:
+            ax.plot( xi, e / produce.THZ, '--', lw = 1, color = 'C0',
+                     label = lbl_cowley if name == 'Gamma-H'
+                     and lbl == 'Delta1' else None )
+        first = True
+        for ( dd, _ ), ( x, y, dy ) in meas.items():
+            if dd == d:
+                ax.errorbar( x, y, dy, fmt = 'o', ms = 2.5, color = 'k',
+                             mfc = 'none', mew = 0.7, elinewidth = 0.6,
+                             label = compare.measured(
+                                 'Cowley et al. 1966, 9K' )
+                             if first and name == 'Gamma-H' else None )
+                first = False
+        ax.set_title( name, loc = 'left', fontsize = 8 )
+        ax.set_xlim( 0, xmax )
+        ax.set_xlabel( 'xi', fontsize = 8 )
+    axs[0].set_ylabel( 'Phonon frequency [THz]' )
+    axs[0].set_ylim( 0, 2.6 )
+    fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower '
+                'center', ncols = 2, frameon = False, fontsize = 7 )
+    plots.save( fig, 'dispersion.svg' )
+    res = produce.dispersion_residuals( produce.cowley_shells() )
+    print( f'{lbl_cowley}, calculated - measured (Table I):' )
+    for ( d, b ), r in res.items():
+        x, y, dy = meas[d, b]
+        i = np.argmax( abs( r ) )
+        print( f'  {d} {b}: {len( r )} points, rms'
+               f' {np.sqrt( ( r**2 ).mean() ):.3f} THz'
+               f' ({100 * np.sqrt( ( ( r / y )**2 ).mean() ):.1f}%), mean'
+               f' {r.mean():+.3f} THz, chi2/n {( ( r / dy )**2 ).mean():.2f},'
+               f' largest {r[i]:+.3f} THz at xi={x[i]:g}' )
+    r = np.concatenate( list( res.values() ) )
+    y = np.concatenate( [ v[1] for v in meas.values() ] )
+    dy = np.concatenate( [ v[2] for v in meas.values() ] )
+    print( f'  all: {len( r )} points, rms {np.sqrt( ( r**2 ).mean() ):.3f} THz'
+           f' ({100 * np.sqrt( ( ( r / y )**2 ).mean() ):.1f}%), chi2/n'
+           f' {( ( r / dy )**2 ).mean():.2f}' )
+
+def low_temperature( cs ):
+    # Printed: Debye temperatures at 0K of the curves, from the E^2 law at
+    # the first point of the curve of the data file and from Cv/T^3 at 1K
+    # (E^2 below the first point), and of model A from its sound velocities
+    # (the elastic limit), with its elastic constants at the cell of 9K.
+    out = matutils.subdir( 'output' )
+    for lbl, f in ( ( 'NCrystal 4.4.6', matutils.subdir( 'input' ) / fn ),
+                    ( f'x{produce.scale:g}', out / produce.fn_scaled ),
+                    ( lbl_cowley, out / produce.fn_cowley ) ):
+        print( f'{lbl}: Debye temperature at 0K from the E^2 law at the'
+               f' first point {compare.theta0_e2( f ):.1f}K, from Cv/T^3 at'
+               f' 1K {compare.theta0( *compare.full_vdos( f ) ):.1f}K' )
+    sh = produce.cowley_shells()
+    rho = 2 * produce.mass * bvk.AMU / ( a_9k * 1e-10 )**3
+    def c( q, b ):
+        q = 1e-4 * np.asarray( q, dtype = float )
+        E = bvk.energies( sh, produce.mass, [ q ] )[0][b] * bvk.MEV
+        k = 2 * np.pi * np.linalg.norm( q ) / ( a_9k * 1e-10 )
+        return rho * ( E / bvk.HBAR / k )**2 / 1e9
+    c11, c44, cp = c( ( 0, 0, 1 ), 2 ), c( ( 0, 0, 1 ), 0 ), c( ( 1, 1, 0 ), 0 )
+    print( f'{lbl_cowley}: Debye temperature at 0K from the sound velocities'
+           f' {produce.sound_theta0( sh ):.1f}K; at a={a_9k:.4f}Aa c11'
+           f' {c11:.3f}, c44 {c44:.3f}, c\' {cp:.3f}, c12 {c11 - 2 * cp:.3f}'
+           ' GPa' )
+    T = np.asarray( alcock_T[:3], dtype = float )
+    cpl = np.asarray( alcock_cp[:3] ) - alcock['gamma'] * T
+    print( 'Alcock et al., Cp - gamma T at 5, 10, 15K as Debye temperatures:',
+           ' '.join( f'{v:.1f}' for v in compare.debye_from_cv( T, cpl ) ),
+           'K' )
+    for lbl, ( E, g ) in cs:
+        print( f'  {lbl}: Debye temperatures of Cv at 5, 10, 15K', ' '.join(
+            f'{v:.1f}' for v in compare.debye_from_cv(
+                T, [ compare.cv( E, g, t ) for t in T ] ) ), 'K' )
+
+def cv_ranges( cs ):
+    # Printed: mean of Cv/(Cp - gamma T) - 1 against Alcock et al. by range
+    # of temperature, and at 298.15K also with Cp - Cv subtracted.
+    T = np.asarray( alcock_T, dtype = float )
+    cpl = np.asarray( alcock_cp ) - alcock['gamma'] * T
+    ranges = ( ( 5, 10 ), ( 10, 20 ), ( 20, 50 ), ( 50, 100 ), ( 100, 200 ),
+               ( 200, 298.15 ) )
+    masks = compare.in_ranges( T, ranges )
+    d = cp_minus_cv()
+    for lbl, ( E, g ) in cs:
+        r = np.array( [ compare.cv( E, g, t ) for t in T ] ) / cpl - 1
+        r298 = compare.cv( E, g, 298.15 ) / ( cpl[-1] - d ) - 1
+        print( f'{lbl}: mean Cv/(Cp-gamma T)-1', ', '.join(
+            f'{a:g}-{b:g}K {100 * r[m].mean():+.1f}%'
+            for ( a, b ), m in zip( ranges, masks, strict = True ) ),
+            f'; at 298.15K less Cp-Cv {100 * r298:+.1f}%' )
+
 def tradeoff():
     # Printed: msd, and Bragg cross sections at 1 and 2Aa, of the file and
     # of the candidate x0.88 against the kept curve with its energies
@@ -280,6 +424,7 @@ def cp_minus_cv():
     d = T * V * ( 3 * a )**2 * bulk_anderson
     print( f'Cp - Cv at {T}K: {d:.2f} J/(K mol), {100 * d / alcock_cp[-1]:.1f}%'
            ' of the Cp of Alcock et al.' )
+    return d
 
 def plot_xs( plt ):
     # Total cross sections of the old and new file, at 293.15 and 77 K.
@@ -350,6 +495,19 @@ at 1 Aa wavelength 5% above this spectrum at 298 K and 24% above at 80 K. The \
 shifts of the measured phonons range from 2 to 24%, so the shape of the \
 spectrum at room temperature is not known."
 
+[[datafile]]
+file = "K_sg229_cowley.ncmat"
+label = "force constants of Cowley et al. 1966"
+extra = true
+reason = "The phonon spectrum of the force constants (model A) that Cowley et \
+al. 1966 fitted to the phonons they measured at 9 K, which they reproduce \
+with an rms deviation of {rms:.3f} THz ({n} phonons). Debye temperature at 0 \
+K {th_cow:.1f} K (K_sg229.ncmat {th_file:.1f} K, whose curve starts at \
+0.65 meV), so closer to the measured heat capacity below 10 K. Like \
+K_sg229.ncmat it describes the phonons at 9 K: mean squared displacement at \
+293 K {msd_cow:.3f} Aa^2 (K_sg229.ncmat 0.130 Aa^2, measured 0.167(4) Aa^2, \
+Bednarz and Field 1982)."
+
 [[plot]]
 kind = "total_xs"
 title = "thermal and epithermal neutrons"
@@ -381,7 +539,11 @@ potassium, less the electronic part. K_sg229.ncmat is within 3.2% from 10 to \
 expansion and anharmonicity (Cp - Cv is 2.3 J/(K mol) at 298 K, 8% of Cp, from \
 the expansion of Schouten and Swenson 1974 and the bulk modulus of Anderson \
 and Swenson 1983), so the heat capacity can not test the phonon spectra near \
-room temperature: the entropy plot does."
+room temperature: the entropy plot does. Below 10 K the curve of \
+K_sg229.ncmat, which starts at 0.65 meV, has too few phonons of low energy: \
+Debye temperature at 0 K {th_file:.1f} K, against {th_cow:.1f} K for the \
+force constants of Cowley et al. 1966 (on request), which are 1.5% below at \
+5 K and within 0.7% from 10 to 30 K."
 xmin = 2
 xmax = 300
 
@@ -433,6 +595,35 @@ literature = "bednarz1982_k"
 element = "K"
 
 [[plot]]
+kind = "dispersion"
+title = "phonon dispersion at 9 K"
+directions = ["Gamma-H", "Gamma-P-H", "Gamma-N", "N-P", "H-N"]
+comment = "Phonons measured on single crystals at 9 K by Cowley et al. 1966, \
+against the branches of the force constants they fitted to them (model A, \
+rms deviation {rms:.3f} THz, largest for the longitudinal branch along \
+[0,0,xi] at small xi, where the fit also had to match the measured elastic \
+constants). xi as printed, in reciprocal units of the cubic cell: along \
+[0,0,xi] (H at 1), [xi,xi,xi] (P at 0.5, H at 1), [xi,xi,0] (N at 0.5), \
+[1/2,1/2,xi] from N (P at 0.5) and [xi,xi,1] from H (N at 0.5). Buyers and \
+Cowley 1969 measured 29 phonons at 299 K, on average 12% below those at 9 K, \
+but give no force constants for them."
+
+[[plot.data]]
+literature = "cowley1966_k"
+
+[[plot.data]]
+literature = "cowley1966_k_model_a"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of \
+0.01 in xi, smooth by construction."
+branch_reason = "Branches are named as the measured ones in Table I of the \
+publication, by their polarisation: pure by symmetry (checked as \
+eigenvectors of the dynamical matrix), or the lower (D1, G1) and upper (D3, \
+G3) of the two modes polarised in the plane of [1,1,0] and [0,0,1]. The \
+branches not measured are named by their polarisation."
+vdos_of_datafile = "K_sg229_cowley.ncmat"
+
+[[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
@@ -453,8 +644,45 @@ def ref( authors, title, publication, year, doi = None, url = None ):
 def datalib():
     # Files for ncrystal-datalib: validation plots, data from publications
     # and the data file of the scaled candidate.
-    compare.export_validation( fn, validation.lstrip( '\n' ) )
+    out = matutils.subdir( 'output' )
+    sh = produce.cowley_shells()
+    fc = out / produce.fn_cowley
+    compare.export_validation( fn, validation.lstrip( '\n' ).format(
+        rms = produce.dispersion_rms( sh ), n = sum(
+            len( v[0] ) for v in produce.table1().values() ),
+        th_cow = compare.theta0( *compare.full_vdos( fc ) ),
+        th_file = compare.theta0( *compare.full_vdos(
+            matutils.subdir( 'input' ) / fn ) ),
+        msd_cow = NC.createInfo( f'{fc};temp=293.15K' ).atominfos[0].msd ) )
     compare.export_datafile( produce.fn_scaled )
+    compare.export_datafile( produce.fn_cowley )
+    cref = ref( [ 'R.A.Cowley', 'A.D.B.Woods', 'G.Dolling' ], 'Crystal'
+                ' dynamics of potassium. I. Pseudopotential analysis of phonon'
+                ' dispersion curves at 0 K', 'Physical Review 150 (1966)'
+                ' 487-496', 1966, '10.1103/PhysRev.150.487' )
+    compare.export_literature(
+        'cowley1966_k', cref, 'Phonon frequencies of potassium single'
+        ' crystals at 9 K, measured by inelastic neutron scattering'
+        ' (triple-axis spectrometer, constant Q), from Table I of the'
+        ' publication, with its branch labels (Lambda3_F3 is one column, F1'
+        ' continues Lambda1 beyond the P point). xi is the reduced wave'
+        ' vector zeta of the table in units of 2pi/a (the caption says'
+        ' a/2pi).', 'dispersion',
+        [ { 'temperature_K' : 9.0, 'direction' : paths_of[d], 'branch' : b,
+            'xi' : x, 'frequency_THz' : y, 'frequency_err_THz' : dy }
+          for ( d, b ), ( x, y, dy ) in produce.table1().items() ] )
+    compare.export_literature(
+        'cowley1966_k_model_a', cref, 'Phonon branches of potassium'
+        ' calculated from the force constants of model A of the publication'
+        ' (axially symmetric, five neighbour shells, Table II, fitted to the'
+        ' phonons measured at 9 K and the measured elastic constants), along'
+        ' the paths of the measurements, at steps of 0.01 in xi.',
+        'dispersion',
+        [ { 'temperature_K' : 9.0, 'direction' : name, 'branch' : lbl,
+            'xi' : [ float( v ) for v in xi ],
+            'energy_meV' : [ float( f'{v:.4g}' ) for v in e ] }
+          for name, brs in model_branches( 0.01 ).items()
+          for lbl, xi, e in brs ], calculated = True )
     aref = ref( [ 'C.B.Alcock', 'M.W.Chase', 'V.P.Itkin' ], 'Thermodynamic'
                 ' properties of the group IA elements', 'Journal of Physical'
                 ' and Chemical Reference Data 23 (1994) 385', 1994,
@@ -510,6 +738,9 @@ def main():
     plot_vdos( plt, cs )
     plot_thermo( plt, cs )
     plot_msd( plt, cs )
+    plot_dispersion( plt )
+    low_temperature( cs )
+    cv_ranges( cs )
     tradeoff()
     plot_cv()
     cp_minus_cv()

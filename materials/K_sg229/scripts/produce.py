@@ -24,20 +24,25 @@
 
 # Writes results/K_sg229.ncmat: the room temperature cell of Liu (1986,
 # COD 9011970) instead of the 78K one, and the VDOS curve of the file in
-# NCrystal 4.4.6 (Landolt-Boernstein). Also a candidate in output/ (not
+# NCrystal 4.4.6 (Landolt-Boernstein). Also candidates in output/ (not
 # proposed, shown on the validation page): that curve with its energies
 # scaled by the mean shift of the phonons measured at 299K by Buyers and
-# Cowley (1969).
+# Cowley (1969), and the curve of the force constants fitted by Cowley et
+# al. (1966) to the phonons measured at 9K.
+
+import csv
 
 import NCrystal as NC
 import numpy as np
 
-from ncdataprep import bvk, matutils
+from ncdataprep import bvk, compare, matutils
 
 fn = 'K_sg229.ncmat'
 fn_scaled = 'K_sg229_scaled.ncmat'
+fn_cowley = 'K_sg229_cowley.ncmat'
 a = 5.328
 mass = 39.098
+THZ = 4.135667696 # meV per THz
 
 # W. J. L. Buyers and R. A. Cowley, Phys. Rev. 180 (1969) 755, Table II:
 # phonon frequencies nu at 9K (THz) and their shifts at 299K (THz), for the
@@ -56,21 +61,101 @@ buyers_shift = [ -0.16, -0.19, -0.20, -0.23, -0.26, -0.26, -0.23, -0.24,
 # rounded.
 scale = 0.88
 
-# R. A. Cowley, A. D. B. Woods and G. Dolling, Phys. Rev. 150 (1966) 487,
-# Table II: model A, axially symmetric force constants (radial, tangential,
-# dyn/cm) of five neighbour shells, fitted to the phonons at 9K.
-cowley = [ ( ( 1, 1, 1 ), 2576, -109 ), ( ( 2, 0, 0 ), 432, 29 ),
-           ( ( 2, 2, 0 ), -95, 12 ), ( ( 3, 1, 1 ), 3, -4 ),
-           ( ( 2, 2, 2 ), 15, 2 ) ]
+# R. A. Cowley, A. D. B. Woods and G. Dolling, Phys. Rev. 150 (1966) 487:
+# model A, axially symmetric force constants of five neighbour shells
+# (radial and tangential, dyn/cm, Table II in input/), fitted to the phonons
+# measured at 9K (Table I).
+cowley_neighbours = ( ( 1, 1, 1 ), ( 2, 0, 0 ), ( 2, 2, 0 ), ( 3, 1, 1 ),
+                      ( 2, 2, 2 ) )
 
-def cowley_model():
-    # Mesh energies and weights of model A.
-    sh = [ bvk.axial( r, 1e-3 * f, 1e-3 * t ) for r, f, t in cowley ]
-    q = np.array( [ [ 1, 0, 0 ], [ 0.5, 0.5, 0 ], [ 0.5, 0.5, 0.5 ] ] )
-    print( 'Cowley et al. model A: H, N, P at', ' '.join(
-        f'{v:.3f}' for v in bvk.energies( sh, mass, q ).ravel()
-        / 4.135667696 ), 'THz' )
-    return bvk.mesh_energies( sh, mass, 'bcc', 64, 8, 4 )
+def cowley_shells():
+    # Shells (N/m) of model A.
+    f = matutils.subdir( 'input' ) / 'cowley1966_table2.csv'
+    with f.open() as fh:
+        rows = list( csv.DictReader( ln for ln in fh
+                                     if not ln.startswith( '#' ) ) )
+    assert [ int( r['neighbor_i'] ) for r in rows ] == [ 1, 2, 3, 4, 5 ]
+    return [ bvk.axial( n, 1e-3 * float( r['radial_dyn_per_cm'] ),
+                        1e-3 * float( r['tangential_dyn_per_cm'] ) )
+             for n, r in zip( cowley_neighbours, rows, strict = True ) ]
+
+def cowley_model( n = 192 ):
+    # Mesh energies and weights of model A on an n^3 mesh.
+    return bvk.mesh_energies( cowley_shells(), mass, 'bcc', n, n // 8, 4 )
+
+# Table I of Cowley et al. (input/): the wave vectors of each direction as
+# printed (units 2pi/a, xi the printed zeta), the path of ncrystal-datalib
+# it lies on, and the polarisation of each branch: a vector (a mode pure by
+# symmetry, checked) or the lower (0) or upper (1) of the two modes
+# polarised in the plane of [1,1,0] and [0,0,1] (along (1/2,1/2,zeta) and
+# (zeta,zeta,1), where [1,-1,0] is the third polarisation).
+table1_directions = {
+    '[00zeta]' : ( 'Gamma-H', lambda x: ( 0 * x, 0 * x, x ) ),
+    '[zetazetazeta]' : ( 'Gamma-P-H', lambda x: ( x, x, x ) ),
+    '[zetazeta0]' : ( 'Gamma-N', lambda x: ( x, x, 0 * x ) ),
+    '[1/2 1/2 zeta]' : ( 'N-P', lambda x: ( 0 * x + 0.5, 0 * x + 0.5, x ) ),
+    '[zetazeta1]' : ( 'H-N', lambda x: ( x, x, 0 * x + 1 ) ) }
+table1_polarisations = {
+    'Delta1' : ( 0, 0, 1 ), 'Delta5' : ( 1, 0, 0 ), 'Lambda1' : ( 1, 1, 1 ),
+    'F1' : ( 1, 1, 1 ), 'Lambda3_F3' : ( 1, -1, 0 ), 'Sigma1' : ( 1, 1, 0 ),
+    'Sigma3' : ( 0, 0, 1 ), 'D1' : 0, 'D3' : 1, 'D4' : ( 1, -1, 0 ),
+    'G1' : 0, 'G3' : 1 }
+
+def branch_energies( shells, direction, xi, pol ):
+    # Energies (meV) of the branch with polarisation pol (as in
+    # table1_polarisations) at xi along a direction of Table I.
+    q = np.stack( table1_directions[direction][1]( np.asarray(
+        xi, dtype = float ) ), axis = -1 )
+    rs, phis = bvk.neighbours( shells )
+    w = 1.0 - np.cos( np.pi * q @ rs.T )
+    D = np.einsum( 'qn,nij->qij', w, phis ) / ( mass * bvk.AMU )
+    tol = 1e-9 * np.abs( D ).max()
+    def pure( p ):
+        e = np.asarray( p, dtype = float ) / np.linalg.norm( p )
+        De = D @ e
+        lam = De @ e
+        assert np.allclose( De, np.outer( lam, e ), atol = tol )
+        return lam
+    if isinstance( pol, int ):
+        pure( ( 1, -1, 0 ) )
+        B = np.array( [ [ 1, 1, 0 ], [ 0, 0, 2**0.5 ] ] ) / 2**0.5
+        lam = np.linalg.eigvalsh( B @ D @ B.T )[:, pol]
+    else:
+        lam = pure( pol )
+    return bvk.HBAR * np.sqrt( np.clip( lam, 0.0, None ) ) / bvk.MEV
+
+def table1():
+    # Measured phonons of Table I: {(direction, branch): (xi, nu, error)}
+    # (THz), in the order of the table.
+    f = matutils.subdir( 'input' ) / 'cowley1966_table1.csv'
+    out = {}
+    with f.open() as fh:
+        for r in csv.DictReader( ln for ln in fh if not ln.startswith( '#' ) ):
+            out.setdefault( ( r['direction'], r['branch'] ), [] ).append(
+                [ float( r[k] ) for k in ( 'xi', 'nu_1e12cps',
+                                           'err_1e12cps' ) ] )
+    return { k : tuple( np.array( v ).T ) for k, v in out.items() }
+
+def dispersion_residuals( shells ):
+    # Calculated minus measured frequencies (THz) of Table I, by branch.
+    return { ( d, b ) : branch_energies( shells, d, x, table1_polarisations[b] )
+             / THZ - y for ( d, b ), ( x, y, _ ) in table1().items() }
+
+def dispersion_rms( shells ):
+    # rms of the residuals over all phonons of Table I (THz).
+    r = np.concatenate( list( dispersion_residuals( shells ).values() ) )
+    return float( np.sqrt( ( r**2 ).mean() ) )
+
+def sound_theta0( shells ):
+    # Debye temperature at 0K (K) of the sound velocities of a model (those
+    # of all branches at |q| = 1e-4 (2pi/a) in 20000 random directions). It
+    # does not depend on the cell: the velocities scale as a, the number
+    # density as a^-3.
+    u = compare.random_directions( 20000, seed = 2 )
+    a = 1.0
+    hv = bvk.energies( shells, mass, 1e-4 * u ) / ( 2e-4 * np.pi / a )
+    ed3 = 18 * np.pi**2 / ( a**3 / 2 * ( hv**-3.0 ).sum( axis = 1 ).mean() )
+    return float( ed3**( 1 / 3 ) * 1e-3 / compare.KB )
 
 header = """
 Potassium (K, bcc, cubic, SG-229 / Im-3m)
@@ -156,6 +241,26 @@ phonon energies 2% higher than this curve at 298K and up to 10% higher at
 B=13.2(3)Aa^2 [4] (0.167(4)Aa^2).
 """
 
+vdos_cowley = """
+The VDOS curve is calculated from the force constants of model A (axially
+symmetric, five neighbour shells) of:
+
+   R. A. Cowley, A. D. B. Woods and G. Dolling, "Crystal dynamics of
+   potassium. I. Pseudopotential analysis of phonon dispersion curves at
+   0 K", Phys. Rev. 150 (1966) 487 (Table II)
+   DOI: https://doi.org/10.1103/PhysRev.150.487
+
+fitted there to the phonons measured by neutron scattering at 9K (Table
+I), which it reproduces with an rms deviation of {rms:.3f}THz. The curve is
+a histogram of the phonon energies on a mesh of 192^3 wave vectors. Its
+Debye temperature at 0K is {th0:.1f}K ({the:.1f}K from the sound velocities
+of the model). At room temperature the phonons are softer (anharmonicity
+and thermal expansion): their energies are about 10% lower by the
+entropies of [1], and 12% lower on average when measured at 299K [3]. The
+Debye-Waller factor measured at 293K, B=13.2(3)Aa^2 [4], gives a mean
+squared displacement of 0.167(4)Aa^2, the curve gives {msd:.3f}Aa^2.
+"""
+
 def composer( vdos ):
     comp = NC.NCMATComposer()
     h = header.format( vdos = vdos.strip( '\n' ) )
@@ -180,6 +285,23 @@ def main():
     comp.set_dyninfo_vdos( 'K', ( scale * e0, scale * e1 ),
                            di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn_scaled, where = 'output' )
+    q = np.array( [ [ 1, 0, 0 ], [ 0.5, 0.5, 0 ], [ 0.5, 0.5, 0.5 ] ] )
+    print( 'Cowley et al. model A: H, N, P at', ' '.join(
+        f'{v:.3f}' for v in bvk.energies( cowley_shells(), mass, q ).ravel()
+        / THZ ), 'THz' )
+    E, g = bvk.curve( cowley_model() )
+    def cowley_composer( msd ):
+        sh = cowley_shells()
+        comp = composer( vdos_cowley.format(
+            rms = dispersion_rms( sh ), th0 = compare.theta0(
+                *compare.full_curve( ( E[0], E[-1] ), g ) ),
+            the = sound_theta0( sh ), msd = msd ) )
+        comp.set_dyninfo_vdos( 'K', ( E[0], E[-1] ), g )
+        return comp
+    msd = NC.directMultiCreate( cowley_composer( 0 ).create_ncmat(),
+                                'temp=293.15K' ).info.atominfos[0].msd
+    matutils.write_ncmat( cowley_composer( msd ), fn_cowley,
+                          where = 'output' )
 
 if __name__ == '__main__':
     main()

@@ -33,6 +33,10 @@ from ncdataprep import fetch
 BEDNARZ = ( '10.1107/S0567739482000023',
             'B. Bednarz and D. W. Field, Acta Cryst. A38 (1982) 3' )
 
+COWLEY = ( '10.1103/PhysRev.150.487',
+           'R. A. Cowley, A. D. B. Woods and G. Dolling, Phys. Rev. 150 '
+           '(1966) 487' )
+
 TABLES = {
     'bednarz1982_table2.csv' : ( *BEDNARZ, '''\
 # Bednarz and Field, Acta Cryst. A38 (1982) 3, Table 2 (p. 7): parameters
@@ -82,6 +86,157 @@ alpha at 293 K (average),15.1,0.3,eV nm^-2,3,0
 u_rms at 293 K,0.0741,0.0012,nm,3,0
 B (harmonic),0.132,0.003,nm^2,9,0
 Debye temperature (X-ray),81,1,K,9,0
+''' ),
+    'cowley1966_table1.csv' : ( *COWLEY, '''\
+# Cowley, Woods and Dolling, Phys. Rev. 150 (1966) 487, Table I (p. 488):
+# phonon frequencies of potassium measured by inelastic neutron scattering
+# at 9K, in 10^12 cps (THz), with errors. The caption gives the reduced
+# wave vector zeta "in units of (a/2pi)": read as 2pi/a (a the cubic
+# cell), as in Fig. 1. q = (0,0,zeta), (zeta,zeta,zeta), (1/2,1/2,zeta),
+# (zeta,zeta,0) or (zeta,zeta,1) in units of 2pi/a (column xi). Branch
+# labels as printed (Lambda3_F3 is one column, F1 continues Lambda1 beyond
+# zeta = 0.5). Digits printed as subscript 5 are written as a third
+# decimal (0.02 with subscript 5 as 0.025). Entries printed as ... are
+# left out. Columns: direction, xi, branch, frequency and error, unsure (0:
+# read without doubt).
+direction,xi,branch,nu_1e12cps,err_1e12cps,unsure
+[00zeta],0.15,Delta1,0.66,0.04,0
+[00zeta],0.20,Delta1,0.89,0.025,0
+[00zeta],0.25,Delta1,1.08,0.05,0
+[00zeta],0.30,Delta1,1.21,0.03,0
+[00zeta],0.35,Delta1,1.35,0.04,0
+[00zeta],0.40,Delta1,1.53,0.03,0
+[00zeta],0.45,Delta1,1.63,0.03,0
+[00zeta],0.50,Delta1,1.74,0.035,0
+[00zeta],0.55,Delta1,1.81,0.04,0
+[00zeta],0.60,Delta1,1.89,0.03,0
+[00zeta],0.65,Delta1,1.96,0.06,0
+[00zeta],0.70,Delta1,1.965,0.04,0
+[00zeta],0.75,Delta1,2.085,0.03,0
+[00zeta],0.80,Delta1,2.11,0.025,0
+[00zeta],0.85,Delta1,2.15,0.03,0
+[00zeta],0.90,Delta1,2.19,0.025,0
+[00zeta],0.95,Delta1,2.21,0.025,0
+[00zeta],1.00,Delta1,2.21,0.02,0
+[00zeta],0.15,Delta5,0.52,0.03,0
+[00zeta],0.20,Delta5,0.68,0.025,0
+[00zeta],0.25,Delta5,0.82,0.03,0
+[00zeta],0.30,Delta5,0.99,0.02,0
+[00zeta],0.35,Delta5,1.15,0.03,0
+[00zeta],0.40,Delta5,1.28,0.025,0
+[00zeta],0.45,Delta5,1.44,0.03,0
+[00zeta],0.50,Delta5,1.57,0.02,0
+[00zeta],0.55,Delta5,1.69,0.02,0
+[00zeta],0.60,Delta5,1.79,0.025,0
+[00zeta],0.65,Delta5,1.89,0.02,0
+[00zeta],0.70,Delta5,1.99,0.02,0
+[00zeta],0.75,Delta5,2.07,0.03,0
+[00zeta],0.80,Delta5,2.11,0.025,0
+[00zeta],0.85,Delta5,2.19,0.04,0
+[00zeta],0.90,Delta5,2.20,0.03,0
+[00zeta],0.95,Delta5,2.21,0.04,0
+[zetazetazeta],0.20,Lambda3_F3,0.77,0.05,0
+[zetazetazeta],0.25,Lambda3_F3,1.00,0.06,0
+[zetazetazeta],0.30,Lambda3_F3,1.20,0.06,0
+[zetazetazeta],0.40,Lambda3_F3,1.53,0.05,0
+[zetazetazeta],0.45,Lambda3_F3,1.68,0.04,0
+[zetazetazeta],0.50,Lambda3_F3,1.785,0.02,0
+[zetazetazeta],0.55,Lambda3_F3,1.91,0.04,0
+[zetazetazeta],0.60,Lambda3_F3,2.00,0.04,0
+[zetazetazeta],0.65,Lambda3_F3,2.05,0.06,0
+[zetazetazeta],0.70,Lambda3_F3,2.09,0.03,0
+[zetazetazeta],0.75,Lambda3_F3,2.12,0.04,0
+[zetazetazeta],0.80,Lambda3_F3,2.16,0.03,0
+[zetazetazeta],0.85,Lambda3_F3,2.19,0.03,0
+[zetazetazeta],0.90,Lambda3_F3,2.18,0.025,0
+[zetazetazeta],0.95,Lambda3_F3,2.22,0.03,0
+[1/2 1/2 zeta],0.10,D1,1.52,0.04,0
+[1/2 1/2 zeta],0.20,D1,1.62,0.04,0
+[1/2 1/2 zeta],0.30,D1,1.69,0.04,0
+[1/2 1/2 zeta],0.40,D1,1.72,0.04,0
+[1/2 1/2 zeta],0.10,D3,2.35,0.06,0
+[1/2 1/2 zeta],0.20,D3,2.30,0.035,0
+[1/2 1/2 zeta],0.30,D3,2.20,0.05,0
+[1/2 1/2 zeta],0.40,D3,2.01,0.04,0
+[1/2 1/2 zeta],0.10,D4,0.70,0.03,0
+[1/2 1/2 zeta],0.20,D4,0.97,0.03,0
+[1/2 1/2 zeta],0.30,D4,1.27,0.03,0
+[1/2 1/2 zeta],0.40,D4,1.55,0.04,0
+[zetazeta0],0.10,Sigma1,0.74,0.02,0
+[zetazeta0],0.15,Sigma1,1.08,0.03,0
+[zetazeta0],0.20,Sigma1,1.41,0.02,0
+[zetazeta0],0.25,Sigma1,1.69,0.05,0
+[zetazeta0],0.30,Sigma1,1.94,0.03,0
+[zetazeta0],0.35,Sigma1,2.08,0.05,0
+[zetazeta0],0.40,Sigma1,2.25,0.035,0
+[zetazeta0],0.45,Sigma1,2.33,0.06,0
+[zetazeta0],0.50,Sigma1,2.40,0.04,0
+[zetazeta0],0.15,Sigma3,0.67,0.03,0
+[zetazeta0],0.20,Sigma3,0.93,0.03,0
+[zetazeta0],0.25,Sigma3,1.11,0.03,0
+[zetazeta0],0.30,Sigma3,1.23,0.03,0
+[zetazeta0],0.35,Sigma3,1.36,0.03,0
+[zetazeta0],0.40,Sigma3,1.44,0.025,0
+[zetazeta0],0.45,Sigma3,1.49,0.05,0
+[zetazeta0],0.50,Sigma3,1.50,0.025,0
+[zetazetazeta],0.05,Lambda1,0.53,0.03,0
+[zetazetazeta],0.10,Lambda1,0.95,0.02,0
+[zetazetazeta],0.15,Lambda1,1.34,0.04,0
+[zetazetazeta],0.20,Lambda1,1.695,0.02,0
+[zetazetazeta],0.25,Lambda1,1.95,0.04,0
+[zetazetazeta],0.30,Lambda1,2.10,0.025,0
+[zetazetazeta],0.35,Lambda1,2.19,0.05,0
+[zetazetazeta],0.40,Lambda1,2.15,0.025,0
+[zetazetazeta],0.45,Lambda1,2.03,0.06,0
+[zetazeta1],0.05,G1,2.22,0.05,0
+[zetazeta1],0.10,G1,2.14,0.04,0
+[zetazeta1],0.15,G1,2.01,0.06,0
+[zetazeta1],0.20,G1,1.78,0.03,0
+[zetazeta1],0.25,G1,1.55,0.04,0
+[zetazeta1],0.30,G1,1.31,0.04,0
+[zetazeta1],0.35,G1,1.07,0.04,0
+[zetazeta1],0.40,G1,0.81,0.03,0
+[zetazeta1],0.45,G1,0.61,0.03,0
+[zetazeta1],0.50,G1,0.53,0.02,0
+[zetazeta1],0.05,G3,2.18,0.05,0
+[zetazeta1],0.10,G3,2.13,0.04,0
+[zetazeta1],0.15,G3,2.10,0.035,0
+[zetazeta1],0.20,G3,2.02,0.035,0
+[zetazeta1],0.25,G3,1.895,0.03,0
+[zetazeta1],0.30,G3,1.78,0.025,0
+[zetazeta1],0.35,G3,1.70,0.04,0
+[zetazeta1],0.40,G3,1.57,0.03,0
+[zetazeta1],0.45,G3,1.53,0.04,0
+[zetazetazeta],0.55,F1,1.55,0.04,0
+[zetazetazeta],0.58,F1,1.38,0.05,0
+[zetazetazeta],0.60,F1,1.24,0.03,0
+[zetazetazeta],0.62,F1,1.17,0.03,0
+[zetazetazeta],0.65,F1,1.04,0.025,0
+[zetazetazeta],0.68,F1,1.005,0.025,0
+[zetazetazeta],0.70,F1,1.02,0.03,0
+[zetazetazeta],0.72,F1,1.06,0.03,0
+[zetazetazeta],0.75,F1,1.20,0.03,0
+[zetazetazeta],0.78,F1,1.36,0.03,0
+[zetazetazeta],0.80,F1,1.47,0.02,0
+[zetazetazeta],0.85,F1,1.77,0.03,0
+[zetazetazeta],0.90,F1,1.99,0.03,0
+[zetazetazeta],0.95,F1,2.19,0.04,0
+''' ),
+    'cowley1966_table2.csv' : ( *COWLEY, '''\
+# Cowley, Woods and Dolling, Phys. Rev. 150 (1966) 487, Table II (p. 490):
+# force constants of model A (axially symmetric, five neighbour shells,
+# fitted to the phonons of Table I and the measured elastic constants), in
+# dyn/cm: radial and tangential, and the Born-von Karman constants
+# alpha_i and beta_i derived from them. Neighbours 1 to 5 at (1,1,1),
+# (2,0,0), (2,2,0), (3,1,1) and (2,2,2) in units of a/2. beta_4 is printed
+# -4, while the radial and tangential values give -3.4 (rounding, kept as
+# printed). Columns: neighbour, radial, tangential, alpha, beta, unsure.
+neighbor_i,radial_dyn_per_cm,tangential_dyn_per_cm,alpha_dyn_per_cm,beta_dyn_per_cm,unsure
+1,2576,-109,786,895,0
+2,432,29,432,29,0
+3,-95,12,-41,12,0
+4,3,-4,2,-4,0
+5,15,2,6,4,0
 ''' ),
 }
 
