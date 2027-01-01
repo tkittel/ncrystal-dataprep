@@ -95,7 +95,7 @@ pheasy, DFT) and the measurements:
 | msd at 293.15K | 0.00692 Aa^2 (-4.1%) | 0.00840 Aa^2 (+16.4%) | 0.00722(13) Aa^2 (Butt et al.) |
 | msd at 20K | 0.00165 Aa^2 | 0.00180 Aa^2 | |
 | S at 298.15K | 30.83 J/(K mol) | 32.36 J/(K mol) | 31.10(6) J/(K mol) (Flubacher et al.) |
-| phonon energies from S | +1.1% | -5.1% | |
+| phonon energies from S | +1.2% | -5.7% | |
 
 ![msd](results/plots/msd.svg)
 
@@ -114,7 +114,7 @@ Heat capacity against Table 2 of Flubacher et al., as Cv/(Cp - (Cp - Cv))
 | Materials Project mp-32 | +0.818 | +0.786 | +0.681 | +0.380 | +0.100 | +0.043 | +0.006 | -0.008 |
 
 The kept curve is within 1.3% from 15 to 240K and 1.4 to 1.6% below from
-260 to 300K, consistent with the entropy (phonon energies 1.1% too high at
+260 to 300K, consistent with the entropy (phonon energies 1.2% too high at
 298K, as expected of a spectrum measured at 80K: Flubacher et al. find
 the apparent Debye temperature falling with temperature above about a
 third of the Debye temperature, an anharmonic effect). At 2.5 to 10K it is 20 to 4% above (stated

@@ -126,7 +126,7 @@ extra = true
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy of NIST-JANAF (S(298.15 K) = 9.44 J/(K mol)) implies phonon energies 0.1% lower than those of the curve at 100 K, 1.0% at 298.15 K, 2.6% at 500 K and 7.5% at 1000 K: a slight stiffness at room temperature, and the softening of the phonons on heating. The Materials Project (on request) is 2.1% too stiff at 298.15 K."
+comment = "The entropy of NIST-JANAF (S(298.15 K) = 9.44 J/(K mol)) implies phonon energies 1.2% lower than those of the curve at 100 K, 1.5% at 298.15 K, 3.1% at 500 K and 7.5% at 1000 K: a slight stiffness at room temperature, and the softening of the phonons on heating. The Materials Project (on request) is 3.3% too stiff at 298.15 K."
 xmin = 100
 xmax = 1500
 
@@ -139,7 +139,7 @@ gamma_reference = "10.1063/1.555935"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Ueq at 295 K from neutron diffraction on a single crystal (Larsen, Lehmann and Merisalo 1980: 0.00578(2) Aa^2) and from X-ray diffraction (Larsen and Hansen 1984: 0.00594(2) Aa^2), both corrected for thermal diffuse scattering. The curve is 5.2% below the neutron value and 7.7% below the X-ray value, the Materials Project (on request) 6.9% and 9.4%. With its phonon energies lowered by the 1.0% that the entropy of NIST-JANAF implies at 298.15 K the curve would be 1.5% higher."
+comment = "Ueq at 295 K from neutron diffraction on a single crystal (Larsen, Lehmann and Merisalo 1980: 0.00578(2) Aa^2) and from X-ray diffraction (Larsen and Hansen 1984: 0.00594(2) Aa^2), both corrected for thermal diffuse scattering. The curve is 5.2% below the neutron value and 7.7% below the X-ray value, the Materials Project (on request) 6.9% and 9.4%. With its phonon energies lowered by the 1.5% that the entropy of NIST-JANAF implies at 298.15 K the curve would be 2.4% higher."
 xmin = 2
 xmax = 1500
 

@@ -71,8 +71,8 @@ The curve is probably a few % too soft. Its mean squared displacement at
 Cp [1] within 0.3% from 50 to 120K, so it exceeds the lattice part by 4.7 to
 7.8% from 50 to 298K once the electronic part (gamma=7.81 mJ/(K^2 mol) at low
 temperatures [1]) is removed. The measured entropy [1] less the electronic
-part then implies phonon energies 2% higher than those of the curve at 100K
-and 7% at 298K (the latter would lower the msd at 293K by 13%). How much
+part then implies phonon energies 3% higher than those of the curve at 100K
+and 8% at 298K (the latter would lower the msd at 293K by 13%). How much
 depends on the electronic heat capacity over 50K, which is expected to be
 lower than gamma T as the electron-phonon enhancement of gamma fades on
 heating. Phonons 3.6% stiffer, which match the measured B, would raise the

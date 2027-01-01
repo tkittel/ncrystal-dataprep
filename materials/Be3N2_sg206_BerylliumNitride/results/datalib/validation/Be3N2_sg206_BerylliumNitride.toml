@@ -43,7 +43,7 @@ extra = true
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropy from the heat capacity measured by Furukawa and Reilly (extrapolated below 20 K with a Debye function), with S(298.15 K) = 34.42(30) J/(K mol). The harmonic entropy of Be3N2_sg206_BerylliumNitride.ncmat is -15.6%, -4.9% and -3.2% from it at 100, 200 and 298.15 K, that of phonondb -22.1%, -7.5% and -4.8%, that of the Materials Project -12.9%, -5.1% and -3.6%. At 298.15 K this means phonon energies about 0.9% too high on average for Be3N2_sg206_BerylliumNitride.ncmat. Justice (extra, another sample) gives 34.18(42) J/(K mol) at 298.15 K, against which the harmonic entropy is -2.5% for Be3N2_sg206_BerylliumNitride.ncmat, -4.1% for phonondb and -2.9% for the Materials Project."
+comment = "Entropy from the heat capacity measured by Furukawa and Reilly (extrapolated below 20 K with a Debye function), with S(298.15 K) = 34.42(30) J/(K mol). The harmonic entropy of Be3N2_sg206_BerylliumNitride.ncmat is -15.6%, -4.9% and -3.2% from it at 100, 200 and 298.15 K, that of phonondb -22.1%, -7.5% and -4.8%, that of the Materials Project -12.9%, -5.1% and -3.6%. At 298.15 K this means phonon energies about 1.7% too high on average for Be3N2_sg206_BerylliumNitride.ncmat. Justice (extra, another sample) gives 34.18(42) J/(K mol) at 298.15 K, against which the harmonic entropy is -2.5% for Be3N2_sg206_BerylliumNitride.ncmat, -4.1% for phonondb and -2.9% for the Materials Project."
 xmin = 10
 xmax = 315
 

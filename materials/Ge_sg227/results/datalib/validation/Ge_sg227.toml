@@ -1,7 +1,7 @@
 summary = """
 Germanium with the cell of Wyckoff (1963, a=5.65735Aa), within 0.01% of precision measurements at 298K. The site is cubic, so displacements are isotropic.
 
-The VDOS was measured by neutron spectrometry at 80K (Nelin and Nilsson 1972). Its mean squared displacement at 293K, 0.00692Aa^2, is 4% below the 0.00722(13)Aa^2 recommended by Butt et al. (1988), and its entropy at 298K implies phonon energies 1.1% above those of the heat capacity of Flubacher et al. (1959). The phonons of the Materials Project (mp-32) lost: they give 0.00840Aa^2 (16% too high) and phonon energies 5% too low. Total cross sections of single crystals are 0 to 8% above. Above 1eV the scattering is 1.9% below the measured free atom value, about half of it from neutron-electron scattering, which NCrystal leaves out.
+The VDOS was measured by neutron spectrometry at 80K (Nelin and Nilsson 1972). Its mean squared displacement at 293K, 0.00692Aa^2, is 4% below the 0.00722(13)Aa^2 recommended by Butt et al. (1988), and its entropy at 298K implies phonon energies 1.2% above those of the heat capacity of Flubacher et al. (1959). The phonons of the Materials Project (mp-32) lost: they give 0.00840Aa^2 (16% too high) and phonon energies 5% too low. Total cross sections of single crystals are 0 to 8% above. Above 1eV the scattering is 1.9% below the measured free atom value, about half of it from neutron-electron scattering, which NCrystal leaves out.
 """
 summary_ncrystal = "4.4.7"
 
@@ -11,7 +11,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Ge_sg227_mp.ncmat"
 label = "Materials Project mp-32"
-reason = "The phonon spectrum of the Materials Project (mp-32, pheasy, DFT at a cell 0.3% larger than measured): softer than Ge_sg227.ncmat, with 22% of the modes below 10 meV (12%), a mean squared displacement at 293 K of 0.00840 Aa^2, 16% above the measured 0.00722(13) Aa^2 (Ge_sg227.ncmat 0.00692 Aa^2, 4% below), and an entropy at 298 K which implies phonon energies 5% too low (Ge_sg227.ncmat 1% too high). Its heat capacity is 38% above the measured one at 20 K and 10% at 50 K (Ge_sg227.ncmat 1.2% and 0.2%)."
+reason = "The phonon spectrum of the Materials Project (mp-32, pheasy, DFT at a cell 0.3% larger than measured): softer than Ge_sg227.ncmat, with 22% of the modes below 10 meV (12%), a mean squared displacement at 293 K of 0.00840 Aa^2, 16% above the measured 0.00722(13) Aa^2 (Ge_sg227.ncmat 0.00692 Aa^2, 4% below), and an entropy at 298 K which implies phonon energies 6% too low (Ge_sg227.ncmat 1% too high). Its heat capacity is 38% above the measured one at 20 K and 10% at 50 K (Ge_sg227.ncmat 1.2% and 0.2%)."
 extra = true
 
 [[plot]]
@@ -86,7 +86,7 @@ element = "Ge"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Flubacher et al. 1959, smoothed values of their calorimetry (stated accuracy 2% at the lowest temperatures, 0.2% above 20 K). Against Cv = Cp - (Cp - Cv), with Cp - Cv as given in the publication (0.3 to 0.4% of Cp from 240 to 300 K), the harmonic heat capacity of Ge_sg227.ncmat is within 1.3% from 15 to 240 K and 1.4 to 1.6% below from 260 to 300 K, consistent with its phonon energies 1.1% too high from the entropy. At 2.5, 5 and 10 K it is 20, 14 and 4% above: there the heat capacity comes from the modes below about 2 meV, under the first point of the curve (3.8 meV), below which NCrystal extends it as E^2. The Materials Project spectrum is far too soft at low temperatures: 38% above at 20 K, 10% at 50 K and 4% at 100 K."
+comment = "Flubacher et al. 1959, smoothed values of their calorimetry (stated accuracy 2% at the lowest temperatures, 0.2% above 20 K). Against Cv = Cp - (Cp - Cv), with Cp - Cv as given in the publication (0.3 to 0.4% of Cp from 240 to 300 K), the harmonic heat capacity of Ge_sg227.ncmat is within 1.3% from 15 to 240 K and 1.4 to 1.6% below from 260 to 300 K, consistent with its phonon energies 1.2% too high from the entropy. At 2.5, 5 and 10 K it is 20, 14 and 4% above: there the heat capacity comes from the modes below about 2 meV, under the first point of the curve (3.8 meV), below which NCrystal extends it as E^2. The Materials Project spectrum is far too soft at low temperatures: 38% above at 20 K, 10% at 50 K and 4% at 100 K."
 xmin = 2
 xmax = 300
 
@@ -98,7 +98,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy at 298 K from the heat capacity measured by Flubacher et al. 1959 from 2 to 300 K: Ge_sg227.ncmat is 0.9% below it, which corresponds to phonon energies 1.1% too high on average at room temperature."
+comment = "The entropy at 298 K from the heat capacity measured by Flubacher et al. 1959 from 2 to 300 K: Ge_sg227.ncmat is 0.9% below it, which corresponds to phonon energies 1.2% too high on average at room temperature."
 xmin = 5
 xmax = 300
 

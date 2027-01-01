@@ -400,8 +400,8 @@ def tradeoff():
                                      f'temp={t}K;comp=bragg' )
     for t in ( 20, 80, 150, 200, 240, 298.15 ):
         S = np.interp( t, Ts, Ss )
-        se = float( np.exp( compare.softening( *prop, [ t ], [ S ],
-                                               alcock['gamma'] )[0] ) )
+        se = float( 1 + compare.softening( *prop, [ t ], [ S ],
+                                           alcock['gamma'] )[0] )
         ref = scaled( se, t )
         rx = ref.scatter.xsect( wl = wl )
         out = [ f'T={t:g}K: energies from entropy x{se:.3f}, msd'
@@ -606,11 +606,11 @@ energies scaled by 0.906 to fit the entropy at 298.15 K: msd at 293 K \
 0.226 Aa^2, 15% below Cs_sg229.ncmat (Bragg cross sections at 1 Aa 22% \
 higher), as the curve lacks the soft modes of the measured dispersion \
 (11.9% rms from the frequencies measured by Mizuki and Stassis 1986 at 280 \
-K, 4.9% too high on average). Phonon energies 5 to 10% below those the \
+K, 4.9% too high on average). Phonon energies 6 to 12% below those the \
 entropy implies from 10 to 200 K.' ),
     'nucker100' : ( 'force constants of Nuecker and Buchenau, 100K', \
 'Force constants that Nuecker and Buchenau 1985 fitted to time-of-flight \
-spectra of polycrystals at 100 K: phonon energies within 4% of those the \
+spectra of polycrystals at 100 K: phonon energies within 6% of those the \
 entropy implies up to 200 K, heat capacity 10% above the measured one at \
 5 K and 6% at 10 K (Cs_sg229.ncmat 45% and 19%). But 7% too stiff at 298 \
 K, with a msd at 293 K of 0.222 Aa^2, 17% below Cs_sg229.ncmat (Bragg \
@@ -618,8 +618,8 @@ cross sections at 1 Aa 25% higher). The msd of Peng et al. 1996 rests on \
 this spectrum.' ),
     'dfpt' : ( 'DFPT unscaled', 'The own DFPT phonons (PBE) at a=6.160 Aa, \
 unscaled: heat capacity within 3.7% of the measured one from 5 to 100 K, \
-phonon energies within 1.2% of those the entropy implies up to 100 K. But \
-10% too stiff at 298 K, 19.8% rms from the frequencies measured at 280 K, \
+phonon energies within 2.3% of those the entropy implies up to 100 K. But \
+9% too stiff at 298 K, 19.8% rms from the frequencies measured at 280 K, \
 and msd at 293 K 0.186 Aa^2, 30% below Cs_sg229.ncmat.' ),
     'nucker290' : ( 'force constants of Nuecker and Buchenau, 290K', \
 'Force constants that Nuecker and Buchenau 1985 fitted to time-of-flight \
@@ -630,17 +630,17 @@ Cs_sg229.ncmat, phonon energies 2.1% above those the entropy implies at \
 (40.0(10) K from the heat capacity).' ),
     'dfpt_5K' : ( 'DFPT at the cell at 5K', 'The same calculation at the \
 measured cell at 5 K (a=6.045 Aa), where PBE gives 0.11 GPa: phonon \
-energies 4% above those the entropy implies at 20 K and 17% at 298 K, \
+energies 5% above those the entropy implies at 20 K and 15% at 298 K, \
 27.0% rms from the frequencies measured at 280 K, msd at 293 K 0.163 \
 Aa^2.' ),
     'sevennet' : ( 'SevenNet-omat', 'Harmonic phonons of the \
 machine-learned potential SevenNet-omat (7net-mf-ompa) at a=6.160 Aa: \
-phonon energies 10% above those the entropy implies at 20 K and 24% at 298 \
+phonon energies 12% above those the entropy implies at 20 K and 21% at 298 \
 K, 36.6% rms from the frequencies measured at 280 K, msd at 293 K 0.154 \
 Aa^2.' ),
     'mace' : ( 'MACE-MPA-0', 'Harmonic phonons of the machine-learned \
 potential MACE-MPA-0 at a=6.045 Aa (it has imaginary modes at 6.160 Aa): \
-phonon energies 6.5% above those the entropy implies at 20 K and 20% at \
+phonon energies 8.2% above those the entropy implies at 20 K and 18% at \
 298 K, 30.1% rms from the frequencies measured at 280 K, msd at 293 K \
 0.200 Aa^2.' ) }
 EXTRA = ( 'nucker290', 'dfpt_5K', 'sevennet', 'mace' )
@@ -664,14 +664,14 @@ stiffen on cooling, so Cs_sg229.ncmat, from phonons measured at 280 K, is \
 (20% at 298 K for all spectra, Cs melts at 301.6 K), so the heat capacity \
 can not test the spectra there: the entropy plot does.',
     'S_COMMENT' : 'The entropy at a temperature tests the phonon energies \
-there. At 298.15 K it implies energies 3.6% above those of \
+there. At 298.15 K it implies energies 3.7% above those of \
 Cs_sg229.ncmat (2.1% below those of the force constants of Nuecker and \
 Buchenau 1985 at 290 K). The phonons of caesium stiffen on cooling: from \
-10 to 200 K the entropy implies energies 8 to 14% above those of the file. \
-The force constants of Nuecker and Buchenau at 100 K fit within 4% up to \
+10 to 200 K the entropy implies energies 10 to 19% above those of the file. \
+The force constants of Nuecker and Buchenau at 100 K fit within 6% up to \
 200 K but are 7% too stiff at 298 K, the unscaled DFPT curve fits within \
-1.2% up to 100 K but is 10% too stiff at 298 K. The DFPT curve scaled to \
-the entropy at 298 K is 5 to 10% too soft from 10 to 200 K.',
+2.3% up to 100 K but is 9% too stiff at 298 K. The DFPT curve scaled to \
+the entropy at 298 K is 6 to 12% too soft from 10 to 200 K.',
     'MSD_COMMENT' : 'No measured Debye-Waller factor of caesium was found. \
 Cs_sg229.ncmat gives 0.266 Aa^2 at 293 K, within 2% of the force \
 constants of Nuecker and Buchenau 1985 at 290 K (0.272 Aa^2), from \

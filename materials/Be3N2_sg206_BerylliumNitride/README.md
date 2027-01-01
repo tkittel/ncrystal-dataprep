@@ -285,7 +285,7 @@ it is an upper estimate if the intrinsic anharmonicity raises Cp. It adds
 
 **Near room temperature.** All candidates are stiffer than both calorimetries
 say. At 298.15 K the entropy of Furukawa and Reilly means phonon energies on
-average 0.9% (file), 1.3% (phonondb) and 1.0% (Materials Project) too high.
+average 1.7% (file), 2.5% (phonondb) and 1.9% (Materials Project) too high.
 From 150 K up the file is closest, by 0.4 to 0.8 points in Cv and 0.4 points
 in S, against both. Less the estimate of Cp - Cv, the file is within the
 uncertainty of Justice from 250 to 310 K (-0.6% at 298.15 K) and 0.8 points

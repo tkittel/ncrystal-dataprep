@@ -180,7 +180,7 @@ beta_1 = -1110 and beta_5 = -450 were confirmed.
 
 Pb is strongly anharmonic: its phonons soften by 2.6% from 80 to 300K
 (Stedman et al., measured shifts), and the entropy of NIST-JANAF implies
-3.4% at 298K, 5.6% at 400K and 10.3% at 600K against the fit at 80K (with
+3.4% at 298K, 5.5% at 400K and 9.8% at 600K against the fit at 80K (with
 the electronic entropy of Table III of Stedman et al., 0.50 J/(K mol) at
 298K). With gamma T (gamma 3.0e-3 J/(K^2 mol), the low temperature value,
 Ce of Table III at 10K) the electronic entropy would be 0.89 J/(K mol) and

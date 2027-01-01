@@ -165,15 +165,9 @@ def with_curves( comp ):
     return comp
 
 def softening( f ):
-    # Mean change of ln(E) of the phonons of a data file implied by the
-    # measured entropies, at thermo_T (see compare.softening).
-    info = NC.createInfo( str( f ) )
-    cur = [ ( d.fraction, compare.full_vdos( f, d.atomData.displayLabel() ) )
-            for d in info.dyninfos ]
-    return np.array( [ ( sum( w * compare.entropy( E, g, t )
-                              for w, ( E, g ) in cur ) - s / 5 )
-                       / ( 3 * compare.R )
-                       for t, s in zip( thermo_T, thermo_S, strict = True ) ] )
+    # Relative change of the phonon energies of a data file implied by the
+    # measured entropies, at thermo_T (see compare.softening_file).
+    return compare.softening_file( f, thermo_T, np.asarray( thermo_S ) / 5 )
 
 def entropy_dev( f ):
     # Largest |softening| of a data file from 50 to 1400K.

@@ -497,7 +497,8 @@ def validation():
         ' 100 K all calculations are too stiff: the Debye temperature of'
         ' the measured heat capacity is about 1210 to 1240 K from 40 to'
         ' 60 K, that of the curves 1290 to 1500 K.' )
-    soft = ( S[i[298.15]] - s[PROP][i[298.15]] ) / ( 15 * compare.R )
+    soft = -compare.softening_file( prop_file(), [ 298.15 ],
+                                    [ S[i[298.15]] / 5 ] )[0]
     s_comment = (
         'Entropy from the heat capacity measured by Furukawa and Reilly'
         ' (extrapolated below 20 K with a Debye function), with'

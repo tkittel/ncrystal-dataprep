@@ -30,6 +30,7 @@
 # of phonondb and the Materials Project, for comparisons only.
 
 from phonons import cell, sites, spacegroup, temperature
+from scipy.optimize import brentq
 
 from ncdataprep import matutils, review
 
@@ -133,10 +134,13 @@ def old():
 
 def softening( c, temps ):
     # Phonon energies implied by the NIST-JANAF entropy at temps, relative to
-    # those of the curves c (the one of largest magnitude).
-    return max( ( ( review.entropy( c, fractions, t )
-                    - review.janaf_entropy( 'O-037', 3, t ) ) / 8.314462618
-                  / 3 for t in temps ), key = abs )
+    # those of the curves c (as compare.softening, the one of largest
+    # magnitude).
+    def one( t ):
+        s = review.janaf_entropy( 'O-037', 3, t )
+        return brentq( lambda f: review.entropy( c, fractions, t / ( 1 + f ) )
+                       - s, -0.7, 2.0 )
+    return max( ( one( t ) for t in temps ), key = abs )
 
 def text( dyn, ref2 ):
     return header.replace( 'COMPATIBLE', '\n'.join(

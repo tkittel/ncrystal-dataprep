@@ -224,12 +224,12 @@ def cand_file( key ):
                                                      f'_{key}.ncmat' )
 
 def thermo_numbers( f ):
-    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
-    # (dlnE) of a data file, at the temperatures of NIST-JANAF from 100 to
-    # 700 K.
+    # Cv/Cp-1 and the relative change of the phonon energies implied by the
+    # entropy (compare.softening_file) of a data file, at the temperatures of
+    # NIST-JANAF from 100 to 700 K.
     T, cp, S = compare.janaf( 'Ca-020', tmin = 100, tmax = 700 )
     return list( T ), compare.cv_file( f, T ) / ( cp / 5 ) - 1, \
-        ( compare.entropy_file( f, T ) - S / 5 ) / ( 3 * compare.R )
+        compare.softening_file( f, T, S / 5 )
 
 def validation():
     f = matutils.subdir( 'results' ) / fn

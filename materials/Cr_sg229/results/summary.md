@@ -5,7 +5,7 @@ calculated from force constants fitted to the phonons measured by Shaw and
 Muhlestein 1971 (recomputed from their force constants, it agrees within
 0.5% above 2.5THz). Its msd at 293K matches the measured B=0.26(1)Aa^2 within
 2.3%, and the evaluated entropy (Arblaster 2025) implies phonon energies
-within 1.2% from 50 to 298K.
+within 2.0% from 50 to 298K.
 
 Below the Neel point at 311.5K chromium is antiferromagnetic: magnetic
 scattering is not modelled. Absorption and incoherent scattering make up

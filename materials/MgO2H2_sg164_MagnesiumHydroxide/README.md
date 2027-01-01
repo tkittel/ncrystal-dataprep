@@ -24,7 +24,7 @@
   Aa^2. Their dynamic part at 298K (Mg 0.0057, O 0.0062) agrees with the
   powder Uiso of Catti (0.0055, 0.0053). The curves give 1.7x that, and
   2.2-3.0x the dynamic part of H. The JANAF entropy implies phonon
-  energies 2.4-4.8% higher (100-500K).
+  energies 4.6-14% higher (100-500K).
 - **Rise from 313 to 553K** (Xu et al. 2013, neutron powder diffraction
   on Mg(OD)2): the Uiso grow by 2.6 (Mg), 2.9 (O) and 8.5-9.3 (D)
   1e-5 Aa^2/K. The classical rise does not depend on the mass, so D tests
@@ -33,7 +33,7 @@
   with room for the anharmonic part of the measured rise.
 - **Nothing proposed**: the phonondb calculations (P-3m1 and C2) are
   unstable. With the imaginary modes left out they are better than the old
-  curves for Mg and O (entropy within 1.8%, msd 1.35x the dynamic part
+  curves for Mg and O (entropy within 2.4%, msd 1.35x the dynamic part
   instead of 1.7x), but not for H (in data files, msd 0.064-0.066 at 298K
   and its rise from 70K as for the old curves), which dominates the
   scattering. So `output/MgO2H2_sg164_MagnesiumHydroxide_phonondb.ncmat`

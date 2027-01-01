@@ -133,7 +133,7 @@ Against Arblaster 2025 with gamma T removed (gamma 1.42 mJ/(K^2 mol)): Cv
 of the file +6.8% (30K), +5.4% (50K), +6.1% (60K), +3.5% (100K), +0.7%
 (150K), -0.8% (200K), -4.1% (298K), and -17% at 10K (Debye region, the
 measured low-temperature Debye temperature is 600 K). The entropy implies
-phonon energies within 1.2% of the curve from 50 to 298K (Debye
+phonon energies within 2.0% of the curve from 50 to 298K (Debye
 temperatures from S - gamma T: 534K at 50K, 497K at 100K, 475K at 298K).
 The harmonic Cv exceeds even the total Cp from 50 to 135K (most, 3.7%, at
 70K): the phonons are a few % stiffer there than at 300K.

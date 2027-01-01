@@ -70,7 +70,7 @@ gamma_reference = "10.1007/s11669-017-0557-4"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy at a temperature tests the phonon energies there. The selected entropies of Arblaster 2017 imply phonon energies 1.1 to 2.3% lower than those of Nb_sg229.ncmat from 40 to 298 K without subtracting the electronic part, and 2.0% (100 K) to 7.1% (298 K) higher with gamma T subtracted."
+comment = "The entropy at a temperature tests the phonon energies there. The selected entropies of Arblaster 2017 imply phonon energies 1.4 to 5.1% lower than those of Nb_sg229.ncmat from 40 to 298 K without subtracting the electronic part, and 3.0% (100 K) to 7.7% (298 K) higher with gamma T subtracted."
 xmin = 20
 xmax = 300
 

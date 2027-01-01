@@ -60,7 +60,7 @@ gamma_reference = "10.1063/1.555794"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropies integrated from the heat capacities of Desai 1987 (28.581 J/(K mol) at 298.15 K, 28.592(80) printed there) and of NIST-JANAF (on request), less the electronic part. The entropy at a temperature tests the phonon energies there. The entropy of Mo_sg229.ncmat is within 1% of that of Desai 1987 from 50 to 298 K (uncertainty 1.6%), and both imply phonon energies within 0.3% of those of the curve from 20 to 298 K. At 20 K it is 9% higher, from the disagreement of the values of Desai below 20 K."
+comment = "Entropies integrated from the heat capacities of Desai 1987 (28.581 J/(K mol) at 298.15 K, 28.592(80) printed there) and of NIST-JANAF (on request), less the electronic part. The entropy at a temperature tests the phonon energies there. The entropy of Mo_sg229.ncmat is within 1% of that of Desai 1987 from 50 to 298 K (uncertainty 1.6%), and both imply phonon energies within 0.3% of those of the curve from 50 to 298 K (Desai 1987 2.9% at 20 K). At 20 K it is 9% higher, from the disagreement of the values of Desai below 20 K."
 xmin = 2
 xmax = 300
 

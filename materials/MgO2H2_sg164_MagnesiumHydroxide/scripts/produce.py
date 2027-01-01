@@ -27,6 +27,8 @@
 # replacement is proposed). Also data files with the phonondb curves,
 # candidates shown on the validation page.
 
+from scipy.optimize import brentq
+
 from ncdataprep import matutils, review
 
 fn = 'MgO2H2_sg164_MagnesiumHydroxide.ncmat'
@@ -148,9 +150,10 @@ def old():
 
 def softening( c, t = 298.15 ):
     # Phonon energies implied by the NIST-JANAF entropy at t, relative to
-    # those of the curves c (mean change of ln E).
-    return ( review.entropy( c, fractions, t )
-             - review.janaf_entropy( 'H-057', 5, t ) ) / 8.314462618 / 3
+    # those of the curves c (as compare.softening).
+    s = review.janaf_entropy( 'H-057', 5, t )
+    return brentq( lambda f: review.entropy( c, fractions, t / ( 1 + f ) )
+                   - s, -0.7, 2.0 )
 
 def tdec():
     return review.decomposition_temperature( 'H-057', ( 'Mg-008', 'H-064' ) )

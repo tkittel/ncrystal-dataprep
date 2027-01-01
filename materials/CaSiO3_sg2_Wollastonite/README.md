@@ -9,7 +9,7 @@
   measured one at room temperature, a heat capacity 24% too high, and a
   msd of Ca 44% below the one measured in wollastonite-2M. The new curves
   reproduce the measured entropy (Krupka et al. 1985, Robie and Hemingway
-  1995) to within 2.3% in phonon energy from 50 to 1400K, Cv within 1% of
+  1995) to within 5.0% in phonon energy from 50 to 1400K, Cv within 1% of
   Cp from 250 to 380K, and the measured displacements of Ca and O within
   2% (Si 10.5% below) of wollastonite-2M, and all three within 4% of the
   isotropic B of a crystal of wollastonite-1A (Ohashi and Finger 1978).
@@ -46,7 +46,7 @@ number). There, 539K is fitted to the Cp of Krupka et al. 1985 below about
 15K (caption of Figure 1, but Table 1 lists 528K): it describes only the
 lowest acoustic modes. A Debye model of 539K ends at 46 meV, while the
 phonons of wollastonite reach 135 meV (Si-O stretching), and it gives the
-heavy Ca the smallest msd. It matches the entropy only from 50 to 100K.
+heavy Ca the smallest msd. It matches the entropy only near 100K.
 
 ## Sources
 
@@ -172,19 +172,19 @@ and the Debye model of the old file:
 ![VDOS](results/plots/vdos.svg)
 
 Cv against the measured Cp, and the change of the phonon energies implied
-by the measured entropy at each temperature (as S changes by -3R per unit
-change of the mean ln(E)):
+by the measured entropy at each temperature (the factor by which all
+phonon energies must be scaled for the harmonic entropy to match):
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
 | | 50K | 100K | 200K | 298.15K | 500K | 1000K | 1400K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | new file, Cv/Cp-1 | +0.082 | +0.044 | +0.015 | -0.002 | -0.018 | -0.044 | -0.066 |
-| new file, energies from entropy | +0.4% | +1.0% | +1.8% | +1.9% | +1.4% | -0.5% | -2.3% |
+| new file, energies from entropy | +5.0% | +3.8% | +3.4% | +2.8% | +1.7% | -0.5% | -2.4% |
 | old file, Cv/Cp-1 | -0.213 | +0.249 | +0.343 | +0.236 | +0.096 | -0.012 | -0.049 |
-| old file, energies from entropy | -0.8% | -0.1% | +9.3% | +16.3% | +22.7% | +25.0% | +24.0% |
+| old file, energies from entropy | -10.5% | -0.3% | +14.5% | +21.9% | +27.7% | +29.0% | +27.4% |
 
-The curves are about 2% too soft near room temperature (as usual for
+The curves are about 3% too soft near room temperature (as usual for
 these calculations), and Cv falls below Cp at high temperatures (Cp-Cv
 and anharmonicity, no thermal expansion and bulk modulus were sourced to
 separate them).
@@ -208,7 +208,7 @@ gives Debye temperatures of 508 to 548K (Robie 1988: 539K), the curves of
 the new file have 486K at 0K. Their lowest acoustic modes are about 10%
 too soft, which puts Cv 28% above Cp from 15 to 30K. This part of the
 spectrum holds little weight: above 100K Cv is within 4.4%, and the
-entropy within 2.3% in phonon energy from 50K on.
+entropy within 5.0% in phonon energy from 50K on.
 
 The msd of the new file also agree with the isotropic displacements of
 wollastonite-1A itself (Ohashi and Finger 1978, Table 5), mean U =

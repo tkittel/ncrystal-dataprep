@@ -74,7 +74,7 @@ phonons measured by inelastic neutron scattering at 300K. It is taken from
 displacement at 293K, 0.00337Aa^2 (B=0.266Aa^2), agrees with the measured
 B=0.26(1)Aa^2 [3], and from 50 to 298K the measured entropy [1], less the
 electronic part (gamma=1.42mJ/(K^2 mol) [1]), implies phonon energies within
-1.2% of those of the curve. Its harmonic heat capacity exceeds the measured
+2.0% of those of the curve. Its harmonic heat capacity exceeds the measured
 Cp [1] by up to 3.7% (at 70K) from 50 to 135K, a sign that the phonons are a
 few % stiffer there than at 300K.
 

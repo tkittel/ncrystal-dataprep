@@ -346,8 +346,8 @@ not applied: the excess at 80 to 300K is spread over the whole spectrum.
 - For, at room T: Cv 1.3% above Cp (NCrystal 4.4.6 5.1%). Al msd 0.00296
   against 0.00243 and 0.00285 measured (NCrystal 4.4.6 0.00336). O
   0.00340 against 0.00285 and 0.00343 (NCrystal 4.4.6 0.00349, no real
-  difference). Entropy implies phonon energies 1.7% higher (NCrystal
-  4.4.6 5.4%).
+  difference). Entropy implies phonon energies 2.7% higher (NCrystal
+  4.4.6 8.8%).
 - Against: still too soft (Cv +11% at 50K, +1.3% at 298K). At 10 to 30K
   MP's Cv is 0.5 to 0.8% lower (closer, but well within the accuracy of
   Cp), but its sound velocities are further from the elastic ones (up to

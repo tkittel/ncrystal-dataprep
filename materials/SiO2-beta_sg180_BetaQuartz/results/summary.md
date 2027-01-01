@@ -6,7 +6,7 @@ displacements are those of the single crystal X-ray refinement of Kihara
 from phonondb input files, from a harmonic calculation of beta-quartz,
 which has many unstable modes.
 
-The curves are too soft: the NIST-JANAF entropy implies phonon energies 8%
+The curves are too soft: the NIST-JANAF entropy implies phonon energies 9%
 higher from 900 to 1300K, and the mean squared displacements at 848K are
 30% (Si) and 89% (O) above the values of Kihara. The VDOS of alpha-quartz
 from phonondb matches the entropy within 0.4%, but gives displacements 25%

@@ -1,7 +1,7 @@
 summary = """
 Beta-quartz (high quartz, hexagonal), formed from alpha-quartz at 847K and stable to about 1079K, where cristobalite becomes the stable phase, but persisting above. The structure and the shapes of the anisotropic displacements are those of the single crystal X-ray refinement of Kihara (1990) at 848K. The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files, from a harmonic calculation of beta-quartz, which has many unstable modes.
 
-The curves are too soft: the NIST-JANAF entropy implies phonon energies 8% higher from 900 to 1300K, and the mean squared displacements at 848K are 30% (Si) and 89% (O) above the values of Kihara. The VDOS of alpha-quartz from phonondb matches the entropy within 0.4%, but gives displacements 25% and 38% below those values: no harmonic spectrum describes the large anharmonic motion of O in beta-quartz. No measured total cross sections are among the data used.
+The curves are too soft: the NIST-JANAF entropy implies phonon energies 9% higher from 900 to 1300K, and the mean squared displacements at 848K are 30% (Si) and 89% (O) above the values of Kihara. The VDOS of alpha-quartz from phonondb matches the entropy within 0.4%, but gives displacements 25% and 38% below those values: no harmonic spectrum describes the large anharmonic motion of O in beta-quartz. No measured total cross sections are among the data used.
 """
 summary_ncrystal = "4.4.7"
 
@@ -12,7 +12,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "SiO2-beta_sg180_BetaQuartz_alphavdos.ncmat"
 label = "alpha-quartz phonons, phonondb (PBEsol)"
-reason = "VDOS curves of alpha-quartz, calculated with Phonopy from the PBEsol phonon calculation of mp-7000 in phonondb, as harmonic calculations of beta-quartz have many unstable modes. The entropy of NIST-JANAF implies phonon energies within 0.4% of its own from 900 to 1100 K (SiO2-beta_sg180_BetaQuartz.ncmat: +7.9% to +8.2%). Its mean squared displacements at 848 K, 0.0171 (Si) and 0.0342 Aa^2 (O), are -25% and -38% from the Ueq measured by Kihara 1990 (SiO2-beta_sg180_BetaQuartz.ncmat: +30% and +89%): the large anharmonic motion of O in beta-quartz is not in either."
+reason = "VDOS curves of alpha-quartz, calculated with Phonopy from the PBEsol phonon calculation of mp-7000 in phonondb, as harmonic calculations of beta-quartz have many unstable modes. The entropy of NIST-JANAF implies phonon energies within 0.4% of its own from 900 to 1100 K (SiO2-beta_sg180_BetaQuartz.ncmat: +9.1% to +9.1%). Its mean squared displacements at 848 K, 0.0171 (Si) and 0.0342 Aa^2 (O), are -25% and -38% from the Ueq measured by Kihara 1990 (SiO2-beta_sg180_BetaQuartz.ncmat: +30% and +89%): the large anharmonic motion of O in beta-quartz is not in either."
 extra = true
 
 [[plot]]
@@ -32,7 +32,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table O-037 (quartz). The entropy implies phonon energies +7.9%, +8.2% and +8.2% from those of SiO2-beta_sg180_BetaQuartz.ncmat at 900, 1100 and 1300 K, and -0.4%, -0.2% and -0.1% from those of the alpha-quartz curves."
+comment = "NIST-JANAF table O-037 (quartz). The entropy implies phonon energies +9.1%, +9.1% and +9.0% from those of SiO2-beta_sg180_BetaQuartz.ncmat at 900, 1100 and 1300 K, and -0.4%, -0.2% and -0.1% from those of the alpha-quartz curves."
 xmin = 848
 xmax = 1300
 

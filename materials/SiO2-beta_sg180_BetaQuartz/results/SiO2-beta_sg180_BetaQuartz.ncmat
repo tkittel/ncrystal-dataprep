@@ -30,7 +30,7 @@ NCMAT v8
 # Harmonic calculations of beta-quartz have many unstable (imaginary) modes,
 # and the curves are too soft: they start at 3.7meV, below which NCrystal
 # extrapolates them as E^2, the measured entropy [5] implies phonon energies
-# 8% higher at 1000K, and the mean squared displacements at 848K are
+# 9% higher at 1000K, and the mean squared displacements at 848K are
 # 0.0297Aa^2 (Si) and 0.1034Aa^2 (O), while X-ray diffraction [4] gives
 # 0.0229Aa^2 and 0.0548Aa^2 (Ueq).
 #

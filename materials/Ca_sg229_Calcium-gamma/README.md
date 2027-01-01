@@ -184,9 +184,9 @@ VDOS they used. The 750K set gives a 4% smaller msd:
 The candidate curve has the msd of the file (both come from the same
 measurement) with the spectrum of the measured phonons: 38% of the modes
 are above the Debye cut-off, and 23% below 9 meV (Debye model 19%). The
-evaluated entropy of Alcock et al. implies phonon energies 7.7% lower than
-this curve at 716K, 9.3% at 800K and 16% at 1115K (Debye model: +1.1%,
--0.5% and -7.4%). Near 716K the 705K force constants of fcc Ca
+evaluated entropy of Alcock et al. implies phonon energies 7.4% lower than
+this curve at 716K, 8.9% at 800K and 15% at 1115K (Debye model: +1.2%,
+-0.5% and -7.1%). Near 716K the 705K force constants of fcc Ca
 (Ca_sg225) fall short by 5.8% too, so most of this is not specific to
 this curve. The rest (0.5 J/(K mol)) is close to what Heiroth et al. find
 between the phonon entropy of transition, 0.85(20) J/(K mol), and the

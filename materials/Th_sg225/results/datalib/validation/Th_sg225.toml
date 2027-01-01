@@ -1,7 +1,7 @@
 summary = """
 Thorium in its fcc structure, stable from 0 to 1633K, with a=5.0843Aa (Wyckoff 1963, COD 9008485). The site is cubic, so displacements are isotropic.
 
-The VDOS is calculated from the force constants Reese et al. (1973) fitted to the phonon dispersion they measured at room temperature (89 frequencies within 3.3% rms). Measured at room temperature, these phonons are softer than at low temperatures: against the calorimetry of Skochdopole (1954), less the electronic part, the harmonic heat capacity is 10% too high from 20 to 30K, and the entropy implies phonon energies 4.3% too low at 100K and 1.7% at 298K. A curve digitised from a figure of Korshunov (1985) does worse (15%, 6.2% and 3.8%) and gives a 12% larger mean squared displacement at 293K. The measured total cross sections of Th metal are 3 to 7% below the file from 0.01 to 1eV, which points to the element data rather than to the phonons.
+The VDOS is calculated from the force constants Reese et al. (1973) fitted to the phonon dispersion they measured at room temperature (89 frequencies within 3.3% rms). Measured at room temperature, these phonons are softer than at low temperatures: against the calorimetry of Skochdopole (1954), less the electronic part, the harmonic heat capacity is 10% too high from 20 to 30K, and the entropy implies phonon energies 4.8% too low at 100K and 1.8% at 298K. A curve digitised from a figure of Korshunov (1985) does worse (15%, 6.2% and 3.8%) and gives a 12% larger mean squared displacement at 293K. The measured total cross sections of Th metal are 3 to 7% below the file from 0.01 to 1eV, which points to the element data rather than to the phonons.
 """
 summary_ncrystal = "4.4.7"
 
@@ -50,7 +50,7 @@ gamma_reference = "10.1103/PhysRevB.8.1332"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy at a temperature tests the phonon energies there. By the measured entropy less the electronic part, the phonon energies of Th_sg225.ncmat are too low by 4.3% at 100 K and 1.7% at 298 K, those of the spectrum digitised from a figure of Korshunov 1985, the other choice, by 6.2% and 3.8%, with a mean squared displacement at 293 K 12% larger (0.0103 against 0.0092 Aa^2)."
+comment = "The entropy at a temperature tests the phonon energies there. By the measured entropy less the electronic part, the phonon energies of Th_sg225.ncmat are too low by 4.8% at 100 K and 1.8% at 298 K, those of the spectrum digitised from a figure of Korshunov 1985, the other choice, by 7.2% and 3.9%, with a mean squared displacement at 293 K 12% larger (0.0103 against 0.0092 Aa^2)."
 xmin = 5
 xmax = 300
 

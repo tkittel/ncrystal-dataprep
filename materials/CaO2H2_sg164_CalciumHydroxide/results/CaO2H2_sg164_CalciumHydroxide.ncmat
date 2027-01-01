@@ -31,7 +31,7 @@ NCMAT v8
 # phonon calculations available for this material are unstable (they have
 # imaginary modes), and these curves are much too soft: they start at 5.0meV,
 # below which NCrystal extrapolates them as E^2, the measured entropy [6]
-# implies phonon energies 10% higher at 298K, and the mean squared
+# implies phonon energies 16% higher at 298K, and the mean squared
 # displacements at 293K are 0.1934Aa^2 (H), 0.0197Aa^2 (O) and 0.0152Aa^2
 # (Ca), while neutron diffraction [4,5] gives Ueq of about 0.04Aa^2 (H, or
 # 0.03Aa^2 for each of three split H sites), 0.01Aa^2 (O) and 0.01Aa^2 (Ca).

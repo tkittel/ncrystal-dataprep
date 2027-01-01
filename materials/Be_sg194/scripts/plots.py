@@ -290,7 +290,7 @@ def plot_debye():
             if t in ( 100, 200, 298.15, 500, 1000, 1500 ) ) )
         if f == inp / fn:
             k = np.isin( Tj, ( 298.15, 600, 1000 ) )
-            sm = compare.scaled_msd( f, Tj[k], np.exp( soft[k] ) )
+            sm = compare.scaled_msd( f, Tj[k], 1 + soft[k] )
             print( f'{lbl}: msd with the phonon energies scaled to the'
                    ' entropy at 298.15, 600, 1000K', ' '.join(
                        f'{x:.5f}' for x in sm ), 'Aa^2 (harmonic', ' '.join(
@@ -883,10 +883,10 @@ kind = "entropy"
 title = "entropy"
 cfg = [""]
 comment = "The entropy of NIST-JANAF (S(298.15 K) = 9.44 J/(K mol)) implies \
-phonon energies 0.1% lower than those of the curve at 100 K, 1.0% at \
-298.15 K, 2.6% at 500 K and 7.5% at 1000 K: a slight stiffness at room \
+phonon energies 1.2% lower than those of the curve at 100 K, 1.5% at \
+298.15 K, 3.1% at 500 K and 7.5% at 1000 K: a slight stiffness at room \
 temperature, and the softening of the phonons on heating. The Materials \
-Project (on request) is 2.1% too stiff at 298.15 K."
+Project (on request) is 3.3% too stiff at 298.15 K."
 xmin = 100
 xmax = 1500
 
@@ -903,8 +903,8 @@ comment = "Ueq at 295 K from neutron diffraction on a single crystal \
 diffraction (Larsen and Hansen 1984: 0.00594(2) Aa^2), both corrected for \
 thermal diffuse scattering. The curve is 5.2% below the neutron value and \
 7.7% below the X-ray value, the Materials Project (on request) 6.9% and \
-9.4%. With its phonon energies lowered by the 1.0% that the entropy of \
-NIST-JANAF implies at 298.15 K the curve would be 1.5% higher."
+9.4%. With its phonon energies lowered by the 1.5% that the entropy of \
+NIST-JANAF implies at 298.15 K the curve would be 2.4% higher."
 xmin = 2
 xmax = 1500
 

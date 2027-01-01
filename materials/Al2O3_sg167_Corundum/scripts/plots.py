@@ -458,9 +458,10 @@ def plot_uij():
 
 def plot_entropy():
     # Harmonic entropy of the candidates against Furukawa et al. (1956), per
-    # mol of atoms, and their ratio. Printed: the ratio and the mean change
-    # of the phonon energies (dln E) the measured entropy implies
-    # (compare.softening, meaningful from about 200K). NIST-JANAF as a check.
+    # mol of atoms, and their ratio. Printed: the ratio and the relative
+    # change of the phonon energies the measured entropy implies
+    # (compare.softening_file, meaningful from about 200K). NIST-JANAF as a
+    # check.
     plt = plots.plt()
     T, _, S = furukawa()
     S = S / 5
@@ -474,10 +475,8 @@ def plot_entropy():
         axs[0].plot( T[sel], s, label = lbl, **st )
         r = s / S[sel] - 1
         axs[1].plot( T[sel], 100 * r, **st )
-        c = { e : compare.full_vdos( f, e ) for e in elements }
-        d = sum( fractions[e] * compare.softening(
-            *c[e], T[sel], S[sel] ) for e in elements )
-        print( f'{lbl}: S/S(Furukawa 1956)-1 and dlnE: ' + ', '.join(
+        d = compare.softening_file( f, T[sel], S[sel] )
+        print( f'{lbl}: S/S(Furukawa 1956)-1 and energy shift: ' + ', '.join(
             f'{t:g}K {100 * x:+.1f}% {100 * y:+.1f}%'
             for t, x, y in zip( T[sel], r, d, strict = True )
             if t in ( 20, 30, 50, 100, 200, 298.16, 500, 800, 1000,

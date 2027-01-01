@@ -203,11 +203,11 @@ Both are too stiff from 100 to 300K (Cv 2 to 4% low). The dip near 40 to
 **Entropy.** Against NIST-JANAF (gamma T removed): ENDF/B-VIII.0 -4.4%,
 -2.4%, -2.6%, -3.4%, -5.2%, -8.0% at 100, 200, 298.15, 500, 1000, 1500K,
 mp-87 -8.7%, -6.4%, -5.5%, -5.3%, -6.3%, -8.9%. The phonon energies this
-implies (`compare.softening`): ENDF/B-VIII.0 -0.1%, -0.4%, -1.0%, -2.6%,
--7.5%, -15.5%, mp-87 -0.2%, -1.1%, -2.1%, -4.1%, -9.2%, -17.3%. Debye
+implies (`compare.softening`): ENDF/B-VIII.0 -1.2%, -1.0%, -1.5%, -3.1%,
+-7.5%, -14.6%, mp-87 -2.4%, -2.7%, -3.3%, -4.8%, -9.2%, -16.1%. Debye
 temperatures from the entropy of NIST-JANAF: 1099, 994, 971, 948, 901,
 832K. Scaling the phonon energies of ENDF/B-VIII.0 by these factors gives
-an msd of 0.00559, 0.00964 and 0.01657 Aa^2 at 298.15, 600 and 1000K
+an msd of 0.00564, 0.00972 and 0.01668 Aa^2 at 298.15, 600 and 1000K
 (harmonic 0.00551, 0.00906, 0.01432).
 
 ![debye](results/plots/debye.svg)
@@ -215,7 +215,7 @@ an msd of 0.00559, 0.00964 and 0.01657 Aa^2 at 298.15, 600 and 1000K
 **Displacements.** msd at 295K: ENDF/B-VIII.0 0.00548 Aa^2, 5.2% below the
 neutron Ueq and 7.7% below the X-ray Ueq of Larsen et al., mp-87 0.00538
 Aa^2, 6.9% and 9.4% below. With the softening implied by the entropy the
-ENDF/B-VIII.0 curve would be 1.5% higher. The proposed file at 295K: U11
+ENDF/B-VIII.0 curve would be 2.4% higher. The proposed file at 295K: U11
 0.00566, U33 0.00512 Aa^2 (both 5.2% below the neutron values). phonopy
 with mp-87: U33/U11 0.925 at 20K, 0.885 at 293.15K, 0.863 at 600K, so the
 shape of the neutron study (0.905) lies within the range the phonons give.

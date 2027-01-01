@@ -133,7 +133,7 @@ Heat capacity and entropy against Skochdopole 1954 (Cv and entropy),
 less the electronic part gamma T with gamma = 4.69 mJ/(K^2 mol) (Gordon
 et al. and Smith and Wolcott, as quoted by Reese et al.). With the
 electronic part left in, the gaps would be smaller (Cv +17.5% at 20K,
-energies 4.0 to 4.3% too low at 50 to 100K for the file).
+energies 4.9 to 6.0% too low at 50 to 100K for the file).
 
 | mean Cv/(Cv-gamma T)(measured)-1 | 20-30K | 30-50K | 50-100K | 100-200K | 200-300K |
 | --- | --- | --- | --- | --- | --- |
@@ -142,8 +142,8 @@ energies 4.0 to 4.3% too low at 50 to 100K for the file).
 
 | phonon energies from entropy | 20K | 50K | 100K | 150K | 200K | 250K | 298.16K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NCrystal 4.4.6 | +1.9% | +4.9% | +6.2% | +6.1% | +5.4% | +4.6% | +3.8% |
-| proposed | +1.1% | +3.2% | +4.3% | +4.0% | +3.3% | +2.5% | +1.7% |
+| NCrystal 4.4.6 | +10.3% | +7.5% | +7.2% | +6.6% | +5.7% | +4.8% | +3.9% |
+| proposed | +5.6% | +4.8% | +4.8% | +4.3% | +3.5% | +2.6% | +1.8% |
 
 Debye temperature at 0K: file 138.7K, proposed 157.7K, calorimetry
 163.3K (Gordon et al., as quoted). Cp - Cv of Skochdopole is 0.4% at

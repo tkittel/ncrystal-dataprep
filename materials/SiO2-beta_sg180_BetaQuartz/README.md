@@ -19,7 +19,7 @@
   maintainer), but wrong: harmonic
   calculations of beta-quartz are unstable. msd of O 0.103 Aa^2 at 848K
   against Ueq 0.055 (Kihara), Si 0.030 against 0.023, and the JANAF
-  entropy implies phonon energies 8% higher (900-1300K).
+  entropy implies phonon energies 9% higher (900-1300K).
 - **Proposed** (`output/SiO2-beta_sg180_BetaQuartz_alphavdos.ncmat`, a
   decision for the maintainer): the phonondb curves of alpha-quartz (mp-7000, stable),
   with the same structure and uij. Entropy within 0.4% in phonon energy
@@ -122,7 +122,7 @@ matched by the alpha-quartz curves, but these give too small msd,
 in particular for O, whose large anharmonic motion in beta-quartz (or
 disorder, as in the split model of Wright and Lehmann) they cannot
 describe. The beta curves of the Materials Project match the entropy as
-well (-0.3 to -0.2% in phonon energy), but are unstable, with msd of
+well (-0.4 to -0.2% in phonon energy), but are unstable, with msd of
 phonopy 31% (Si) and 96% (O) above the measured ones, which depend on
 the treatment of the unstable modes. The old curves overestimate the msd by a similar factor in the
 other direction. Neither is right, but the proposal is preferred because it

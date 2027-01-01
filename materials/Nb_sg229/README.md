@@ -43,8 +43,8 @@ The triage claims were checked and hold:
   the spectrum of Sharp 1969). At 20K +6.3% against Sears and Shelley.
 - Heat capacity against Arblaster 2017 (gamma 7.81 mJ/(K^2 mol)): Cv
   equals the total Cp within 0.3% from 50 to 120K, and exceeds Cp - gamma
-  T by 4.6% (40K) to 7.8% (298K). Entropy: phonon energies 1.1 to 2.3%
-  lower than the curve without gamma, 2.0% (100K) to 7.1% (298K) higher
+  T by 4.6% (40K) to 7.8% (298K). Entropy: phonon energies 1.4 to 5.1%
+  lower than the curve without gamma, 3.0% (100K) to 7.7% (298K) higher
   with gamma T removed.
 
 Header problems found and fixed: title, no phase range, one source cited
@@ -122,7 +122,7 @@ Against the curve of the file, the model has the same mean energy
 +5.3% against Butt et al.), a Debye temperature at 0K of 264 against
 253K, mean Cv/(Cp - gamma T) - 1 of +3.2%, +4.8% and +6.6% at 30-50,
 50-100 and 200-300K (file +3.6%, +4.9%, +6.5%), phonon energies from the
-entropy less gamma T +7.0% at 298.15K (file +7.1%), and Bragg cross
+entropy less gamma T +7.6% at 298.15K (file +7.7%), and Bragg cross
 sections at 293.15K +1.4%, +0.7% and +0.2% at 0.6, 1 and 1.8 Aa. Its
 curve starts at 0, that of the file at 5.17 meV (E^2 below). So the
 measured phonons give nearly the curve of the file: the gaps to B and to

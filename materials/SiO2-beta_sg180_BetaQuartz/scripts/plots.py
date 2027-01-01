@@ -160,14 +160,13 @@ def kihara_ueq():
     return out
 
 def thermo_numbers():
-    # Cv/Cp-1 and the change of the phonon energies implied by the entropy
-    # (dlnE, positive where the measured entropy is lower), per data file,
-    # at the temperatures of NIST-JANAF above the alpha-beta transition (per
-    # mol of atoms).
+    # Cv/Cp-1 and the relative change of the phonon energies implied by the
+    # entropy (compare.softening_file, positive where the measured entropy is
+    # lower), per data file, at the temperatures of NIST-JANAF above the
+    # alpha-beta transition (per mol of atoms).
     T, cp, S = compare.janaf( janaf_table, tmin = 848, tmax = 1300 )
     return list( T ), [ ( compare.cv_file( f, T ) / ( cp / 3 ) - 1,
-                          ( compare.entropy_file( f, T ) - S / 3 )
-                          / ( 3 * compare.R ) )
+                          compare.softening_file( f, T, S / 3 ) )
                         for _, f in candidates() ]
 
 def candidates():

@@ -238,7 +238,7 @@ at a cell 0.3% larger than measured): softer than Ge_sg227.ncmat, with 22% \
 of the modes below 10 meV (12%), a mean squared displacement at 293 K of \
 0.00840 Aa^2, 16% above the measured 0.00722(13) Aa^2 (Ge_sg227.ncmat \
 0.00692 Aa^2, 4% below), and an entropy at 298 K which implies phonon \
-energies 5% too low (Ge_sg227.ncmat 1% too high). Its heat capacity is 38% \
+energies 6% too low (Ge_sg227.ncmat 1% too high). Its heat capacity is 38% \
 above the measured one at 20 K and 10% at 50 K (Ge_sg227.ncmat 1.2% and \
 0.2%)."
 extra = true
@@ -335,7 +335,7 @@ comment = "Flubacher et al. 1959, smoothed values of their calorimetry \
 = Cp - (Cp - Cv), with Cp - Cv as given in the publication (0.3 to 0.4% of \
 Cp from 240 to 300 K), the harmonic heat capacity of Ge_sg227.ncmat is \
 within 1.3% from 15 to 240 K and 1.4 to 1.6% below from 260 to 300 K, \
-consistent with its phonon energies 1.1% too high from the entropy. At 2.5, \
+consistent with its phonon energies 1.2% too high from the entropy. At 2.5, \
 5 and 10 K it is 20, 14 and 4% above: there the heat capacity comes from the \
 modes below about 2 meV, under the first point of the curve (3.8 meV), below \
 which NCrystal extends it as E^2. The Materials Project spectrum is far too \
@@ -353,7 +353,7 @@ title = "entropy"
 cfg = [""]
 comment = "The entropy at 298 K from the heat capacity measured by Flubacher \
 et al. 1959 from 2 to 300 K: Ge_sg227.ncmat is 0.9% below it, which \
-corresponds to phonon energies 1.1% too high on average at room \
+corresponds to phonon energies 1.2% too high on average at room \
 temperature."
 xmin = 5
 xmax = 300

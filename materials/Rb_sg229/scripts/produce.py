@@ -125,9 +125,10 @@ the phonons measured at 120K.
 
 check_old = """
 The entropies evaluated in [1] show that the phonon energies of this
-curve are right near 150K, about 3% too low from 20 to 60K, and about 7%
-too high at room temperature (anharmonicity and thermal expansion), where
-the mean squared displacement is about 15% larger than from this curve.
+curve are right near 150K, about 3 to 5% too low from 20 to 60K, and
+about 7% too high at room temperature (anharmonicity and thermal
+expansion), where the mean squared displacement is about 15% larger than
+from this curve.
 The curve of the force constants at 205K of [2] fits the entropy at 298K
 and gives Bragg cross sections 20% lower at 293K (1 and 2Aa wavelength),
 but is too soft below 250K (Bragg cross sections 18% lower at 80K and

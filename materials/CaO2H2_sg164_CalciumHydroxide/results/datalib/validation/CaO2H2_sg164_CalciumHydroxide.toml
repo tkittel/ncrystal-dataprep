@@ -1,7 +1,7 @@
 summary = """
 Calcium hydroxide (Ca(OH)2, portlandite, trigonal), which decomposes into CaO and water vapour at about 790K under 1 bar of water vapour. The structure and the shapes of the anisotropic displacements are those measured by single crystal neutron diffraction at 300K (Desgranges et al. 1993, one H site). VDOS curves by K. Ramic (OCLIMAX, phonondb input files).
 
-The curves are much too soft: at 300K they give 5.0 (H), 2.2 (O) and 2.0 (Ca) times the measured Ueq, and their msd of H rise 9 to 10 times as fast as measured from 80 to 300K, 6 to 7 times from 308 to 583K (Xu et al. 2007, on Ca(OD)2). INS at 20K finds only acoustic modes below 30 meV. The NIST-JANAF entropy implies phonon energies 10% higher at 298.15K. All phonon calculations found are unstable. Those of phonondb (P-3m1) and the Materials Project match the entropy within 3% but give 2.8 times the Ueq of H. A C2 calculation is within 26% of the Ueq, but its cell is 10% too small and its energies 8% too high for the entropy.
+The curves are much too soft: at 300K they give 5.0 (H), 2.2 (O) and 2.0 (Ca) times the measured Ueq, and their msd of H rise 9 to 10 times as fast as measured from 80 to 300K, 6 to 7 times from 308 to 583K (Xu et al. 2007, on Ca(OD)2). INS at 20K finds only acoustic modes below 30 meV. The NIST-JANAF entropy implies phonon energies 16% higher at 298.15K. All phonon calculations found are unstable. Those of phonondb (P-3m1) and the Materials Project match the entropy within 4% but give 2.8 times the Ueq of H. A C2 calculation is within 26% of the Ueq, but its cell is 10% too small and its energies 13% too high for the entropy.
 """
 summary_ncrystal = "4.4.7"
 
@@ -12,19 +12,19 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "CaO2H2_sg164_CalciumHydroxide_phonondb.ncmat"
 label = "phonondb P-3m1 (PBEsol)"
-reason = "VDOS from the PBEsol phonon calculation of mp-23879 (P-3m1) in the later version of phonondb, from an earlier version of which the curves of CaO2H2_sg164_CalciumHydroxide.ncmat were made, with 1246 imaginary modes (left out, the lowest at -3.74 THz). Its mean squared displacements at 300 K are 0.1108 (H), 0.0138 (O), 0.0119 (Ca) Aa^2, against the Ueq 0.0392, 0.0090, 0.0076 of Desgranges et al. 1993, and from 80 to 300 K they rise by 0.0640, 0.0080, 0.0078 Aa^2, against 0.0126, 0.0052, 0.0045 measured. The entropy of NIST-JANAF implies phonon energies +3% from its own at 298.15 K, and its harmonic heat capacity is +8% from Cp at 100 K."
+reason = "VDOS from the PBEsol phonon calculation of mp-23879 (P-3m1) in the later version of phonondb, from an earlier version of which the curves of CaO2H2_sg164_CalciumHydroxide.ncmat were made, with 1246 imaginary modes (left out, the lowest at -3.74 THz). Its mean squared displacements at 300 K are 0.1108 (H), 0.0138 (O), 0.0119 (Ca) Aa^2, against the Ueq 0.0392, 0.0090, 0.0076 of Desgranges et al. 1993, and from 80 to 300 K they rise by 0.0640, 0.0080, 0.0078 Aa^2, against 0.0126, 0.0052, 0.0045 measured. The entropy of NIST-JANAF implies phonon energies +4% from its own at 298.15 K, and its harmonic heat capacity is +8% from Cp at 100 K."
 extra = true
 
 [[datafile]]
 file = "CaO2H2_sg164_CalciumHydroxide_c2.ncmat"
 label = "phonondb C2 (PBEsol)"
-reason = "VDOS from the PBEsol phonon calculation of mp-626644 in phonondb, a C2 structure with H off the 3-fold axis and a volume 10% smaller than measured, with 1288 imaginary modes (left out, the lowest at -3.59 THz). Its mean squared displacements at 300 K are 0.0291 (H), 0.0112 (O), 0.0089 (Ca) Aa^2, against the Ueq 0.0392, 0.0090, 0.0076 of Desgranges et al. 1993, and from 80 to 300 K they rise by 0.0088, 0.0062, 0.0056 Aa^2, against 0.0126, 0.0052, 0.0045 measured. The entropy of NIST-JANAF implies phonon energies -8% from its own at 298.15 K, and its harmonic heat capacity is -10% from Cp at 100 K."
+reason = "VDOS from the PBEsol phonon calculation of mp-626644 in phonondb, a C2 structure with H off the 3-fold axis and a volume 10% smaller than measured, with 1288 imaginary modes (left out, the lowest at -3.59 THz). Its mean squared displacements at 300 K are 0.0291 (H), 0.0112 (O), 0.0089 (Ca) Aa^2, against the Ueq 0.0392, 0.0090, 0.0076 of Desgranges et al. 1993, and from 80 to 300 K they rise by 0.0088, 0.0062, 0.0056 Aa^2, against 0.0126, 0.0052, 0.0045 measured. The entropy of NIST-JANAF implies phonon energies -13% from its own at 298.15 K, and its harmonic heat capacity is -10% from Cp at 100 K."
 extra = true
 
 [[datafile]]
 file = "CaO2H2_sg164_CalciumHydroxide_mp.ncmat"
 label = "Materials Project"
-reason = "VDOS from the force constants of the Materials Project for mp-23879 (with Born charges, P-3m1 at a cell 5% smaller in volume than measured), with 754 imaginary modes (left out, the lowest at -2.71 THz). Its mean squared displacements at 300 K are 0.1116 (H), 0.0146 (O), 0.0126 (Ca) Aa^2, against the Ueq 0.0392, 0.0090, 0.0076 of Desgranges et al. 1993, and from 80 to 300 K they rise by 0.0644, 0.0086, 0.0083 Aa^2, against 0.0126, 0.0052, 0.0045 measured. The entropy of NIST-JANAF implies phonon energies +2% from its own at 298.15 K, and its harmonic heat capacity is +6% from Cp at 100 K."
+reason = "VDOS from the force constants of the Materials Project for mp-23879 (with Born charges, P-3m1 at a cell 5% smaller in volume than measured), with 754 imaginary modes (left out, the lowest at -2.71 THz). Its mean squared displacements at 300 K are 0.1116 (H), 0.0146 (O), 0.0126 (Ca) Aa^2, against the Ueq 0.0392, 0.0090, 0.0076 of Desgranges et al. 1993, and from 80 to 300 K they rise by 0.0644, 0.0086, 0.0083 Aa^2, against 0.0126, 0.0052, 0.0045 measured. The entropy of NIST-JANAF implies phonon energies +3% from its own at 298.15 K, and its harmonic heat capacity is +6% from Cp at 100 K."
 extra = true
 
 [[plot]]
@@ -44,7 +44,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table Ca-020 (Ca(OH)2 decomposes into CaO and water vapour at about 790 K under 1 bar of water vapour). The entropy implies phonon energies 6.6% above those of CaO2H2_sg164_CalciumHydroxide.ncmat at 100 K, 9.8% at 298.15 K and 6.7% at 700 K, and +2%, +3% and -2% from those of phonondb P-3m1, -2%, -8% and -17% from those of phonondb C2, +1%, +2% and -2% from those of Materials Project."
+comment = "NIST-JANAF table Ca-020 (Ca(OH)2 decomposes into CaO and water vapour at about 790 K under 1 bar of water vapour). The entropy implies phonon energies 27% above those of CaO2H2_sg164_CalciumHydroxide.ncmat at 100 K, 16% at 298.15 K and 8.4% at 700 K, and +9%, +4% and -2% from those of phonondb P-3m1, -7%, -13% and -18% from those of phonondb C2, +5%, +3% and -2% from those of Materials Project."
 xmin = 5
 xmax = 700
 

@@ -158,15 +158,16 @@ keeps the first (see `docs/process.md`):
 - the 205K curve with energies scaled by 0.949, extrapolating the change
   of the mean phonon energy of the models from 120 to 205K (-5.0%) to
   293K.
-- the 120K curve with energies scaled by 0.932, to match the entropy at
+- the 120K curve with energies scaled by 0.931, to match the entropy at
   298.15K (an empirical fix).
 
 ![VDOS](results/plots/vdos.svg)
 
 Cv against Cp minus the electronic part gamma T, and the entropy against
-the measured one (as S changes by -3R per unit change of the mean ln(E)
-of the phonons, the difference gives the mean shift of the phonon
-energies the measurements imply at each temperature, bottom panel):
+the measured one (the factor by which all phonon energies of a curve
+must be scaled for its harmonic entropy to match gives the shift of the
+phonon energies the measurements imply at each temperature, bottom
+panel):
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
@@ -174,10 +175,10 @@ Phonon energies implied by the entropy, relative to each curve:
 
 | T [K] | 10 | 50 | 120 | 200 | 280 | 298.15 |
 | --- | --- | --- | --- | --- | --- | --- |
-| NCrystal 4.4.6 (120K) | +1.5% | +3.1% | +1.1% | -2.0% | -5.9% | -7.1% |
-| 205K | +3.6% | +8.4% | +6.7% | +3.7% | -0.2% | -1.4% |
-| 205K extrapolated to 293K | +5.3% | +13.3% | +11.9% | +8.9% | +5.0% | +3.8% |
-| 120K curve scaled to the entropy at 298.15K | +3.7% | +9.7% | +8.1% | +5.1% | +1.2% | 0.0% |
+| NCrystal 4.4.6 (120K) | +5.3% | +3.4% | +1.1% | -2.0% | -5.7% | -6.9% |
+| 205K | +12.8% | +9.5% | +7.0% | +3.8% | -0.2% | -1.4% |
+| 205K extrapolated to 293K | +18.9% | +15.4% | +12.8% | +9.4% | +5.1% | +3.9% |
+| 120K curve scaled to the entropy at 298.15K | +13.0% | +11.0% | +8.6% | +5.3% | +1.2% | 0.0% |
 
 The 120K curve is right near 150K, close to the temperature of its force
 constants. The 205K curve is not right at 205K by the entropy, but near
@@ -185,7 +186,7 @@ room temperature: it is 4% softer than the entropy implies at 200K. Yet
 it fits the phonons measured at 205K within 2.0% rms (see the dispersion
 below), so the phonons measured at 205K are softer than the entropy
 implies there: by the mean ln(E) of the force constants, 5.4% below
-those at 120K, against 1.9% from the entropy at 200K. Fewer phonons were
+those at 120K, against 2.0% from the entropy at 200K. Fewer phonons were
 measured at 205K, with larger errors, and the entropy weighs all modes,
 so the two do not settle which is right. Extrapolating the 205K curve
 further makes it 4% too soft at 298K.
@@ -199,7 +200,7 @@ scaling of the 120K curve, with the shape of measured phonons:
 | NCrystal 4.4.6 (kept) | 0.1761 |
 | 205K | 0.2132 |
 | 205K extrapolated to 293K | 0.2368 |
-| 120K curve scaled to the entropy at 298.15K | 0.2029 |
+| 120K curve scaled to the entropy at 298.15K | 0.2030 |
 | model of Sears and Shelley 1991 (from the 120K distribution) | 0.1680 |
 
 Phonon dispersion (`plot_dispersion` in `scripts/plots.py`): the
@@ -224,7 +225,7 @@ Branches over measured frequencies minus 1, mean (rms), all lines:
 The measured phonons soften on heating: by 3.7% from 12 to 120K and by
 6.9% from 120 to 205K at the measured points (mean ln(E) of the force
 constants: +2.1% at 12K, +0.5% at 85K and -5.4% at 205K against 120K).
-The entropy implies +3.0% at 20K, +2.3% at 80K and -1.9% at 200K against
+The entropy implies +4.6% at 20K, +2.4% at 80K and -2.0% at 200K against
 the 120K curve: it agrees at 12K, but implies less softening from 85 to
 205K than the phonons. At 205K the kept curve gives Bragg cross sections
 24% above those of the 205K curve (1 Aa wavelength), which matches the
@@ -250,12 +251,12 @@ Alcock et al. serves as an estimate of the phonons there.
 
 | T [K] | 20 | 80 | 150 | 200 | 250 | 298.15 |
 | --- | --- | --- | --- | --- | --- | --- |
-| energies from the entropy | x1.030 | x1.023 | x1.000 | x0.981 | x0.958 | x0.932 |
-| msd, kept / 205K / from entropy [Aa^2] | 0.0142 / 0.0167 / 0.0135 | 0.0486 / 0.0588 / 0.0464 | 0.0904 / 0.1094 / 0.0903 | 0.1203 / 0.1457 / 0.1251 | 0.1503 / 0.1820 / 0.1636 | 0.1791 / 0.2170 / 0.2064 |
-| Bragg at 1 Aa, kept | -3.6% | -4.6% | -0.1% | +4.5% | +10.3% | +18.4% |
-| Bragg at 1 Aa, 205K | -15.2% | -21.8% | -18.9% | -15.8% | -11.8% | -5.9% |
-| Bragg at 2 Aa, kept | -1.3% | -3.1% | -0.1% | +4.3% | +10.1% | +18.3% |
-| Bragg at 2 Aa, 205K | -5.7% | -15.9% | -17.6% | -15.4% | -11.7% | -5.9% |
+| energies from the entropy | x1.046 | x1.024 | x1.000 | x0.980 | x0.958 | x0.931 |
+| msd, kept / 205K / from entropy [Aa^2] | 0.0142 / 0.0167 / 0.0131 | 0.0486 / 0.0588 / 0.0464 | 0.0904 / 0.1094 / 0.0903 | 0.1203 / 0.1457 / 0.1251 | 0.1503 / 0.1820 / 0.1636 | 0.1791 / 0.2170 / 0.2065 |
+| Bragg at 1 Aa, kept | -5.4% | -4.8% | -0.1% | +4.5% | +10.3% | +18.4% |
+| Bragg at 1 Aa, 205K | -16.8% | -21.9% | -18.9% | -15.8% | -11.7% | -5.9% |
+| Bragg at 2 Aa, kept | -1.9% | -3.2% | -0.1% | +4.3% | +10.2% | +18.3% |
+| Bragg at 2 Aa, 205K | -6.3% | -15.9% | -17.6% | -15.4% | -11.6% | -5.8% |
 
 The kept curve is better below about 270K, the 205K curve near room
 temperature. No measured msd of Rb tests this.

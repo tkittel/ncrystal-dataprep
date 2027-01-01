@@ -77,7 +77,7 @@ Corrections to the previous version of this README:
 - "The entropies of Kresch et al. imply energies 5.4% below the file at
   300K": their measured phonon entropy at 300K (3.462 kB/atom) is 0.09
   kB/atom above NIST-JANAF minus the electronic part gamma T (3.370).
-  With JANAF the shift is 2.3%.
+  With JANAF the shift is 2.5%.
 - The 10K set of Kresch et al. is not a third independent low temperature
   model (see Dynamics).
 - Heat capacities against JANAF are compared after removing gamma T:

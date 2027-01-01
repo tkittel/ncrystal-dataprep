@@ -76,7 +76,7 @@ The curve, measured at 80K, is used at all temperatures. Its mean squared
 displacement (msd) at 293K, 0.00692Aa^2, is 4% below the measured
 0.00722(13)Aa^2 (B=0.57(1)Aa^2, N. M. Butt et al., Acta Cryst. A44 (1988)
 396, https://doi.org/10.1107/S0108767387011929), and its entropy at 298K
-implies phonon energies 1.1% higher than the measured one (P. Flubacher,
+implies phonon energies 1.2% higher than the measured one (P. Flubacher,
 A. J. Leadbetter and J. A. Morrison, Phil. Mag. 4 (1959) 273,
 https://doi.org/10.1080/14786435908233340). The phonons of the Materials
 Project (mp-32) are softer: msd 0.00840Aa^2 at 293K, 16% above the

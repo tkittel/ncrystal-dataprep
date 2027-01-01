@@ -128,9 +128,9 @@ def vdos_curves( s_ext ):
     # energy scale of the extrapolation to 293K).
     old = compare.full_vdos( matutils.subdir( 'input' ) / fn )
     new = compare.full_vdos( matutils.subdir( 'output' ) / produce.fn_205 )
-    s_ent = float( np.exp( compare.softening( *old, [ 298.15 ],
-                                              [ alcock_S[-1] ],
-                                              alcock['gamma'] )[0] ) )
+    s_ent = float( 1 + compare.softening( *old, [ 298.15 ],
+                                          [ alcock_S[-1] ],
+                                          alcock['gamma'] )[0] )
     return ( ( compare.old( 'Landolt-Boernstein, 120K curve of Copley and '
                             'Brockhouse 1973, kept' ), old ),
              ( compare.candidate( 'force constants at 205K of Copley and '
@@ -263,8 +263,8 @@ def tradeoff():
     f205 = matutils.subdir( 'output' ) / produce.fn_205
     for t in ( 20, 80, 150, 200, 250, 298.15 ):
         S = np.interp( t, alcock_T, alcock_S )
-        se = float( np.exp( compare.softening( *old, [ t ], [ S ],
-                                               alcock['gamma'] )[0] ) )
+        se = float( 1 + compare.softening( *old, [ t ], [ S ],
+                                           alcock['gamma'] )[0] )
         ms = { 'file' : scaled_file( 1.0, t ),
                '205K' : NC.load( f'{f205};temp={t}K;comp=bragg' ),
                'entropy' : scaled_file( se, t ) }

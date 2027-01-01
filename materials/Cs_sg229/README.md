@@ -22,7 +22,7 @@ powder examples), the last alkali metal missing from the library.
   at 0K is 41.2K (40.0(10)K from calorimetry), and its msd at 293K,
   0.266 Aa^2, is within 2% of that of the force constants Nuecker and
   Buchenau 1985 fitted to other measurements at 290K. The entropy at
-  298K implies energies 3.6% higher. Like every room temperature
+  298K implies energies 3.7% higher. Like every room temperature
   spectrum it is too soft at low temperatures (Cv 19% too high at 10K).
 - **VDOS of `results/Cs_sg229.ncmat`** (unchanged): own DFPT (PBE) scaled
   by 0.906 to the entropy at 298.15K. Its branches are 11.9% (rms) from
@@ -304,14 +304,14 @@ binned to 200 points for the data files.
 
 | Candidate | branches against Mizuki and Stassis, rms (mean) | Debye T at 0K | msd 293K [Aa^2] | energies from entropy, 298K | 100K | Cv at 10K |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Mizuki and Stassis 1986, 280K (proposed)** | 4.8% (-0.0%) | 41.2K | 0.266 | +3.6% | +13.0% | +19.0% |
-| Nuecker and Buchenau 1985, 290K | 15.8% (+3.2%) | 30.8K | 0.272 | -2.1% | +7.3% | +11.8% |
-| Nuecker and Buchenau 1985, 100K | 16.4% (+9.9%) | 38.7K | 0.222 | -7.1% | +2.3% | +6.2% |
-| DFPT a=6.160, x0.906 (results/) | 11.9% (+4.9%) | 43.8K | 0.226 | 0.0% | +9.3% | +16.2% |
-| DFPT a=6.160 | 19.8% (+15.8%) | 48.3K | 0.186 | -9.9% | -0.5% | +3.6% |
-| DFPT a=6.045 (5K cell) | 27.0% (+23.9%) | 50.8K | 0.163 | -16.8% | -7.3% | -5.0% |
-| SevenNet-omat a=6.160 | 36.6% (+30.7%) | 43.0K | 0.154 | -23.9% | -14.4% | -14.8% |
-| MACE-MPA-0 a=6.045 | 30.1% (+22.7%) | 28.3K | 0.200 | -20.1% | -10.5% | -10.1% |
+| **Mizuki and Stassis 1986, 280K (proposed)** | 4.8% (-0.0%) | 41.2K | 0.266 | +3.7% | +14.0% | +19.0% |
+| Nuecker and Buchenau 1985, 290K | 15.8% (+3.2%) | 30.8K | 0.272 | -2.1% | +7.6% | +11.8% |
+| Nuecker and Buchenau 1985, 100K | 16.4% (+9.9%) | 38.7K | 0.222 | -6.8% | +2.4% | +6.2% |
+| DFPT a=6.160, x0.906 (results/) | 11.9% (+4.9%) | 43.8K | 0.226 | 0.0% | +9.9% | +16.2% |
+| DFPT a=6.160 | 19.8% (+15.8%) | 48.3K | 0.186 | -9.4% | -0.5% | +3.6% |
+| DFPT a=6.045 (5K cell) | 27.0% (+23.9%) | 50.8K | 0.163 | -15.5% | -7.1% | -5.0% |
+| SevenNet-omat a=6.160 | 36.6% (+30.7%) | 43.0K | 0.154 | -21.3% | -13.5% | -14.8% |
+| MACE-MPA-0 a=6.045 | 30.1% (+22.7%) | 28.3K | 0.200 | -18.2% | -10.1% | -10.1% |
 
 Branches by polarisation, followed through crossings (along [xixixi] L
 falls below T beyond xi=0.55), at the same reduced q for all. Debye
@@ -321,8 +321,8 @@ Table 6.1). For the calculations these come from the Fourier interpolation
 of a 4x4x4 grid (DFPT) or supercell (potentials), so they are rough
 (DFPT a=6.160 Aa: 46.5K from the modes below 0.15 of the largest
 energy). msd from the curves of the data files. Energies from entropy:
-the mean change of ln E that the entropy of Alcock et al. implies against
-the curve (positive: the curve is too soft). Cv against Cp - gamma T.
+the relative change of the phonon energies that the entropy of Alcock et
+al. implies against the curve (positive: the curve is too soft). Cv against Cp - gamma T.
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -354,11 +354,11 @@ the entropy implies at each temperature (bottom):
 | Nuecker and Buchenau 100K | +10.0% | +6.2% | +1.8% | -1.0% | -3.0% | -5.7% | -8.1% | -20.0% |
 | DFPT x0.906 | +22.8% | +16.2% | +5.4% | -0.4% | -2.8% | -5.7% | -8.1% | -19.9% |
 | DFPT unscaled | -0.5% | +3.6% | +1.2% | -1.1% | -3.0% | -5.8% | -8.1% | -20.0% |
-| energies from entropy: Mizuki and Stassis | +3.1% | +8.4% | +12.8% | +14.1% | +13.0% | +11.3% | +9.2% | +3.6% |
-| Nuecker and Buchenau 290K | +2.0% | +4.9% | +7.8% | +8.5% | +7.3% | +5.6% | +3.5% | -2.1% |
-| Nuecker and Buchenau 100K | +0.8% | +2.1% | +3.6% | +3.7% | +2.3% | +0.6% | -1.5% | -7.1% |
-| DFPT x0.906 | +1.2% | +4.8% | +8.9% | +10.4% | +9.3% | +7.6% | +5.6% | 0.0% |
-| DFPT unscaled | -0.3% | 0.0% | +1.0% | +0.9% | -0.5% | -2.2% | -4.3% | -9.9% |
+| energies from entropy: Mizuki and Stassis | +19.9% | +19.2% | +17.5% | +15.9% | +14.0% | +12.0% | +9.7% | +3.7% |
+| Nuecker and Buchenau 290K | +14.3% | +11.3% | +10.4% | +9.3% | +7.6% | +5.7% | +3.6% | -2.1% |
+| Nuecker and Buchenau 100K | +5.6% | +4.8% | +4.7% | +3.9% | +2.4% | +0.6% | -1.5% | -6.8% |
+| DFPT x0.906 | +7.9% | +10.5% | +11.8% | +11.4% | +9.9% | +8.0% | +5.7% | 0.0% |
+| DFPT unscaled | -2.3% | +0.1% | +1.3% | +0.9% | -0.5% | -2.2% | -4.2% | -9.4% |
 
 The entropy at 298.15K (84.02 J/(K mol) without gamma T) implies a
 geometric mean phonon energy of 2.405 meV, against 2.631 meV at 100K: the
@@ -366,9 +366,9 @@ phonons soften by 9% from 100 to 298K. The measured phonons show the same
 trend: from 100 to 290K the geometric mean energy of the force constants
 of Nuecker and Buchenau falls by 4.8% (2.583 to 2.458 meV), and at the
 temperatures of their measurements the entropy implies energies within
-2.3% of both sets (+2.3% at 100K, -2.1% at 298K). The force constants of
-Mizuki and Stassis are softer than the entropy implies at 280K, by 5.0%
-(3.6% at 298K), within the errors of the measured frequencies (median
+2.4% of both sets (+2.4% at 100K, -2.1% at 298K). The force constants of
+Mizuki and Stassis are softer than the entropy implies at 280K, by 5.1%
+(3.7% at 298K), within the errors of the measured frequencies (median
 5.7%). The quasi-harmonic part from the calculations (mean ln E of DFPT
 -6.6% from a=6.045 to 6.160 Aa, a Grueneisen parameter of 1.22) and the
 thermal expansion (about 5% in volume from 78 to 293K) explain about 6%
@@ -411,11 +411,12 @@ Bragg cross sections at 1 Aa against the proposal (2 Aa in brackets):
 
 Trade-off by temperature (`tradeoff` in `scripts/plots.py`): with the
 proposed curve scaled at each temperature to the entropy, as an estimate
-of the phonons there, the proposal gives msd 26%, 31% and 25% too high
-at 20, 80 and 150K (0.0196 against 0.0155, 0.0730 against 0.0558, 0.1365
-against 0.1089 Aa^2), 20% at 200K and 8% at 298K (Bragg cross sections
-at 1 Aa 18%, 25%, 22%, 19% and 9% too low). The force constants of
-Nuecker and Buchenau at 100K are within 10% in msd up to 200K.
+of the phonons there, the proposal gives msd 34%, 32% and 25% too high
+at 20, 80 and 150K (0.0196 against 0.0146, 0.0730 against 0.0555, 0.1365
+against 0.1088 Aa^2), 20% at 200K and 8% at 298K (Bragg cross sections
+at 1 Aa 21%, 25%, 22%, 19% and 9% too low). The force constants of
+Nuecker and Buchenau at 100K are within 10% in msd from 80 to 200K (14%
+at 20K).
 
 Not proposed:
 
@@ -429,7 +430,7 @@ Not proposed:
   the proposal and closer to the entropy at 298K (-2.1%), but 15.8% from
   the measured branches, and a Debye temperature at 0K of 30.8K.
 - Low temperature curves (Nuecker and Buchenau at 100K, the unscaled
-  DFPT): better below 150K, but 7 to 10% too stiff at 298K, with msd 17
+  DFPT): better below 150K, but 7 to 9% too stiff at 298K, with msd 17
   to 30% below the measured phonons at 293K. Cs is used mostly near room
   temperature (McStas powder examples).
 
@@ -490,9 +491,9 @@ at 293.15 and 20K, with and without Bragg scattering:
 - VDOS: the force constants of Mizuki and Stassis 1986 at 280K
   (proposed), the scaled DFPT of `results/Cs_sg229.ncmat`, or a low
   temperature curve (`open.json`). Every candidate fits only one end:
-  the proposal is too soft below 200K (energies 8 to 14% below those the
+  the proposal is too soft below 200K (energies 10 to 19% below those the
   entropy implies, Cv 19% too high at 10K), the low temperature curves
-  are 7 to 10% too stiff at 298K.
+  are 7 to 9% too stiff at 298K.
 - Table II of Nuecker and Buchenau 1985: the row 2XY is 2YY, and 3XY at
   50K is printed +32.5 dyn/cm, which makes the model unstable, while
   Table III follows from it (see Dynamics). For UPSTREAM_ERRORS.md.

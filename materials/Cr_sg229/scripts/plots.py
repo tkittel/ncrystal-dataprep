@@ -399,7 +399,7 @@ title = "entropy"
 cfg = [""]
 comment = "The entropy at a temperature tests the phonon energies there. \
 Less the electronic part, the selected entropies of Arblaster 2025 imply \
-phonon energies within 1.2% of those of Cr_sg229.ncmat from 50 to 298 K."
+phonon energies within 2.0% of those of Cr_sg229.ncmat from 50 to 298 K."
 xmin = 20
 xmax = 300
 

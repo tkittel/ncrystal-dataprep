@@ -41,7 +41,6 @@ import functools
 
 import candidates
 import NCrystal as NC
-import numpy as np
 from measured import alcock, alcock_entropy
 
 from ncdataprep import bvk, compare, matutils
@@ -79,9 +78,9 @@ def scale_298K():
     # of Alcock et al. at 298.15K (electronic part removed).
     x, g = bvk.curve( candidates.at_cell( 'dfpt', 6.160 ) )
     T, S = alcock_entropy()
-    return float( np.exp( compare.softening(
+    return float( 1 + compare.softening(
         *compare.full_curve( ( x[0], x[-1] ), g ), T[-1:], S[-1:],
-        alcock['gamma'] )[0] ) )
+        alcock['gamma'] )[0] )
 
 def mesh( key ):
     _, src, c, _ = CANDS[key]
@@ -123,7 +122,7 @@ The VDOS curve was calculated for NCrystal by density functional
 perturbation theory (Quantum ESPRESSO, PBE, SG15 pseudopotential, 4x4x4
 q-points) at a=6.160Aa, the cell where PBE gives zero pressure. PBE
 overestimates the cell of Cs (6.045Aa at 5K): calculated there, the
-phonons are 4% too stiff at 20K.
+phonons are 5% too stiff at 20K.
 """
 
 ref_mizuki = """\
@@ -156,7 +155,7 @@ temperature the measured entropy [3] implies energies {{s298}}% above those
 of this curve at 298K, and the mean squared displacement at 293K,
 {{msd}}Aa^2, is within {{dn290}}% of that of the force constants fitted at 290K
 in [2]. At lower temperatures this curve is too soft: the entropy implies
-energies 8 to 14% higher from 10 to 200K, and its heat capacity is
+energies 10 to 19% higher from 10 to 200K, and its heat capacity is
 {{c10}}% too high at 10K and {{c20}}% at 20K.
 
 References:
@@ -189,20 +188,20 @@ and 220 (units a/2), which it does not state:
 
 The phonons of Cs soften on heating, so this curve suits low
 temperatures: the measured entropy (Alcock et al. 1994) implies energies
-within 4% of it up to 200K, but {{s298}}% below at 298K. The mean squared
+within 6% of it up to 200K, but {{s298}}% below at 298K. The mean squared
 displacement at 293K is {{msd}}Aa^2.""",
     '298K' : common + """
 Cs melts at 301.6K and its phonons soften strongly on heating: at 298K
-the measured entropy implies energies 10% below those calculated, and
+the measured entropy implies energies 9% below those calculated, and
 their mean squared displacement at 293K, 0.186Aa^2, is 16% below 0.221Aa^2
 obtained from the phonons measured by neutron scattering (Nuecker and
 Buchenau 1985, via Peng et al. 1996). The energies of this curve are
 therefore scaled by {scale:.3f}, to match the entropy at 298.15K (an
 empirical correction). This gives 0.226Aa^2 at 293K and 0.061Aa^2 at
 78K, 2% above and 1% below the values from the measured phonons. Below
-200K the entropy implies energies 5 to 10% above those of this curve, and
+200K the entropy implies energies 6 to 12% above those of this curve, and
 its heat capacity is 16% too high at 10K: there the unscaled curve, shown
-on the validation page of this file, fits the entropy within 1.2% and the
+on the validation page of this file, fits the entropy within 2.3% and the
 heat capacity within 4%.
 
 References:
@@ -217,7 +216,7 @@ References:
    DOI: https://dx.doi.org/10.1107/S010876739600089X""",
     'dfpt_scaled' : common + """
 Cs melts at 301.6K and its phonons soften strongly on heating: at 298K
-the measured entropy (Alcock et al. 1994) implies energies 10% below those
+the measured entropy (Alcock et al. 1994) implies energies 9% below those
 calculated. The energies of this curve are therefore scaled by
 {scale:.3f}, to match the entropy at 298.15K (an empirical correction).
 Its branches are {rms}% (rms) from the phonon frequencies measured at 280K
@@ -225,7 +224,7 @@ by Mizuki and Stassis (Phys. Rev. B 34 (1986) 5890), {mean}% too high on
 average, and its mean squared displacement at 293K, {msd}Aa^2, is {dmsd}%
 below that of the force constants they fitted.""",
     'dfpt' : common + """
-Unscaled, so too stiff near room temperature (10% in energy at 298K by
+Unscaled, so too stiff near room temperature (9% in energy at 298K by
 the measured entropy of Alcock et al. 1994).""",
     'dfpt_5K' : """
 The VDOS curve was calculated by density functional perturbation theory
@@ -243,7 +242,7 @@ MACE-MPA-0 at the cell at 5K, a=6.045Aa (unstable at larger cells).""" }
 # temperature at 0K (K), msd at 293K (Aa^2), the phonon energies the entropy
 # implies at 298K against the curve (%), heat capacity against the
 # evaluated one at 10 and 20K (%), and msd against other curves (%).
-quoted = { 'mizuki' : { 'rms' : '4.8', 'th0' : '41.2', 's298' : '3.6',
+quoted = { 'mizuki' : { 'rms' : '4.8', 'th0' : '41.2', 's298' : '3.7',
                         'msd' : '0.266', 'dn290' : '2', 'c10' : '19',
                         'c20' : '5' },
            'nucker290' : { 'rms' : '15.8', 'msd' : '0.272' },

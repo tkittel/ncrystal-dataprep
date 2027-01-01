@@ -1,7 +1,7 @@
 summary = """
 Magnesium hydroxide (Mg(OH)2, brucite, trigonal), which decomposes into MgO and water vapour at about 540K under 1 bar of water vapour. The structure is the powder neutron refinement of Catti et al. (1995) at ambient pressure. The shapes of the anisotropic displacements are those measured by single crystal neutron diffraction at 298K (Desgranges et al. 1996, one H site). The VDOS curves were calculated by K. Ramic with OCLIMAX from phonondb input files.
 
-The curves are too soft: their msd rise 3.2 (H) and 1.9 to 2.0 (O, Mg) times as fast as the measured Ueq from 70 to 298K, and twice as fast for H from 313 to 553K (Xu et al. 2013, on Mg(OD)2). At 298K they give 1.7 times the Ueq of H. The NIST-JANAF entropy implies phonon energies 4.8% higher at 298.15K. The two phonondb calculations found (P-3m1 and C2) are unstable. They match the entropy within 1.8% and are stiffer for O and Mg, but give nearly the same displacements of H, which dominates the scattering.
+The curves are too soft: their msd rise 3.2 (H) and 1.9 to 2.0 (O, Mg) times as fast as the measured Ueq from 70 to 298K, and twice as fast for H from 313 to 553K (Xu et al. 2013, on Mg(OD)2). At 298K they give 1.7 times the Ueq of H. The NIST-JANAF entropy implies phonon energies 8.2% higher at 298.15K. The two phonondb calculations found (P-3m1 and C2) are unstable. They match the entropy within 2.4% and are stiffer for O and Mg, but give nearly the same displacements of H, which dominates the scattering.
 """
 summary_ncrystal = "4.4.7"
 
@@ -12,13 +12,13 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "MgO2H2_sg164_MagnesiumHydroxide_phonondb.ncmat"
 label = "phonondb P-3m1 (PBEsol)"
-reason = "VDOS from the PBEsol phonon calculation of mp-30247 (P-3m1) in the later version of phonondb, from an earlier version of which the curves of MgO2H2_sg164_MagnesiumHydroxide.ncmat were made, with 1572 imaginary modes (left out, the lowest at -5.48 THz). Its mean squared displacements at 298 K are 0.0637 (H), 0.0083 (O), 0.0078 (Mg) Aa^2, against the Ueq 0.0383, 0.0094, 0.0096 of Desgranges et al. 1996, and from 70 to 298 K they rise by 0.0326, 0.0043, 0.0046 Aa^2, against 0.0103, 0.0029, 0.0031 measured. The entropy of NIST-JANAF implies phonon energies +0.3% from its own at 298.15 K."
+reason = "VDOS from the PBEsol phonon calculation of mp-30247 (P-3m1) in the later version of phonondb, from an earlier version of which the curves of MgO2H2_sg164_MagnesiumHydroxide.ncmat were made, with 1572 imaginary modes (left out, the lowest at -5.48 THz). Its mean squared displacements at 298 K are 0.0637 (H), 0.0083 (O), 0.0078 (Mg) Aa^2, against the Ueq 0.0383, 0.0094, 0.0096 of Desgranges et al. 1996, and from 70 to 298 K they rise by 0.0326, 0.0043, 0.0046 Aa^2, against 0.0103, 0.0029, 0.0031 measured. The entropy of NIST-JANAF implies phonon energies +0.5% from its own at 298.15 K."
 extra = true
 
 [[datafile]]
 file = "MgO2H2_sg164_MagnesiumHydroxide_c2.ncmat"
 label = "phonondb C2 (PBEsol)"
-reason = "VDOS from the PBEsol phonon calculation of mp-626143 in phonondb, a C2 structure with H off the 3-fold axis, with 1764 imaginary modes (left out, the lowest at -5.52 THz). Its mean squared displacements at 298 K are 0.0656 (H), 0.0083 (O), 0.0079 (Mg) Aa^2, against the Ueq 0.0383, 0.0094, 0.0096 of Desgranges et al. 1996, and from 70 to 298 K they rise by 0.0341, 0.0043, 0.0046 Aa^2, against 0.0103, 0.0029, 0.0031 measured. The entropy of NIST-JANAF implies phonon energies +0.3% from its own at 298.15 K."
+reason = "VDOS from the PBEsol phonon calculation of mp-626143 in phonondb, a C2 structure with H off the 3-fold axis, with 1764 imaginary modes (left out, the lowest at -5.52 THz). Its mean squared displacements at 298 K are 0.0656 (H), 0.0083 (O), 0.0079 (Mg) Aa^2, against the Ueq 0.0383, 0.0094, 0.0096 of Desgranges et al. 1996, and from 70 to 298 K they rise by 0.0341, 0.0043, 0.0046 Aa^2, against 0.0103, 0.0029, 0.0031 measured. The entropy of NIST-JANAF implies phonon energies +0.5% from its own at 298.15 K."
 extra = true
 
 [[plot]]
@@ -38,7 +38,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table H-057 (Mg(OH)2 decomposes into MgO and water vapour at about 540 K under 1 bar of water vapour). The entropy implies phonon energies 2.4% above those of MgO2H2_sg164_MagnesiumHydroxide.ncmat at 100 K, 4.8% at 298.15 K and 3.3% at 500 K, and +0.4%, +0.3% and -1.7% from those of phonondb P-3m1, +0.4%, +0.3% and -1.8% from those of phonondb C2."
+comment = "NIST-JANAF table H-057 (Mg(OH)2 decomposes into MgO and water vapour at about 540 K under 1 bar of water vapour). The entropy implies phonon energies 14% above those of MgO2H2_sg164_MagnesiumHydroxide.ncmat at 100 K, 8.2% at 298.15 K and 4.6% at 500 K, and +2.1%, +0.5% and -2.3% from those of phonondb P-3m1, +2.2%, +0.5% and -2.4% from those of phonondb C2."
 xmin = 5
 xmax = 500
 

@@ -28,9 +28,9 @@ NCMAT v8
 # perturbation theory (Quantum ESPRESSO, PBE, SG15 pseudopotential, 4x4x4
 # q-points) at a=6.160Aa, the cell where PBE gives zero pressure. PBE
 # overestimates the cell of Cs (6.045Aa at 5K): calculated there, the
-# phonons are 4% too stiff at 20K.
+# phonons are 5% too stiff at 20K.
 #
-# Unscaled, so too stiff near room temperature (10% in energy at 298K by
+# Unscaled, so too stiff near room temperature (9% in energy at 298K by
 # the measured entropy of Alcock et al. 1994).
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).

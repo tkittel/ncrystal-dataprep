@@ -239,7 +239,7 @@ def thermo_numbers():
     Tj, cpj, Sj = janaf_ref()
     cvj, _ = lattice( Tj, cpj )
     return { 'rows' : rows, 's' : sc / sm - 1, 'su' : su / sm,
-             'dlnE' : ( sc - sm ) / ( 3 * compare.R ),
+             'dE' : compare.softening( E, g, at, sm ),
              'theta0' : compare.theta0( E, g ), 'T' : T, 'r' : r, 'u' : u,
              'janaf' : ( Tj, cv_of( E, g, Tj ) / cvj - 1,
                          compare.softening( E, g, Tj, Sj, gamma ) ) }
@@ -316,7 +316,7 @@ def plot_thermo( plt ):
     print( 'Entropy against Desai less gamma T, S/S-1 (uncertainty) and'
            ' phonon energies:', ', '.join(
                f'{t:g}K {100 * s:+.1f}% ({100 * e:.1f}%) {100 * d:+.1f}%'
-               for t, s, e, d in zip( s_at, n['s'], n['su'], n['dlnE'],
+               for t, s, e, d in zip( s_at, n['s'], n['su'], n['dE'],
                                       strict = True ) ) )
     Tj, rj, dj = n['janaf']
     print( 'Against NIST-JANAF less gamma T and Cp - Cv, Cv/Cv-1 and phonon'
@@ -484,7 +484,8 @@ comment = "Entropies integrated from the heat capacities of Desai 1987 \
 (on request), less the electronic part. The entropy at a temperature tests \
 the phonon energies there. The entropy of Mo_sg229.ncmat is within 1% of \
 that of Desai 1987 from 50 to 298 K (uncertainty 1.6%), and both imply \
-phonon energies within 0.3% of those of the curve from 20 to 298 K. At 20 \
+phonon energies within 0.3% of those of the curve from 50 to 298 K (Desai \
+1987 2.9% at 20 K). At 20 \
 K it is 9% higher, from the disagreement of the values of Desai below 20 \
 K."
 xmin = 2

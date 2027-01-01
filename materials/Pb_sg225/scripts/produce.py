@@ -260,8 +260,8 @@ def scale_entropy():
     # rounded to 0.001.
     E, g = compare.full_curve( *egrid( curve( 'stedman' ) ) )
     s = janaf_s( 298.15 ) - electronic_entropy( 298.15 )
-    return round( float( np.exp( compare.softening( E, g, [ 298.15 ],
-                                                    [ s ] )[0] ) ), 3 )
+    return round( float( 1 + compare.softening( E, g, [ 298.15 ],
+                                                [ s ] )[0] ), 3 )
 
 def scale_butt():
     # Factor on the energies of the curve fitted at 80K which gives the msd

@@ -37,6 +37,7 @@ import csv
 import textwrap
 
 import numpy as np
+from scipy.optimize import brentq
 
 from ncdataprep import compare, matutils, review
 
@@ -210,10 +211,11 @@ def entropy( c, t ):
     return 5 * review.entropy( c, fractions, t )
 
 def softening( c ):
-    # Mean change of ln(E) of the phonons of curves c which matches the
-    # entropy measured at 298.15K (as compare.softening, positive where the
-    # curves are too stiff): S changes by -3R dln(E) per mol of atoms.
-    return ( s_at( 298.15 ) - entropy( c, 298.15 ) ) / ( 5 * 3 * compare.R )
+    # Relative change of the phonon energies of curves c which matches the
+    # entropy measured at 298.15K (as compare.softening, but positive where
+    # the curves are too stiff).
+    return -brentq( lambda f: entropy( c, 298.15 / ( 1 + f ) )
+                    - s_at( 298.15 ), -0.7, 2.0 )
 
 def site_list():
     # (element, x, y, z, uij) of the sites, uij of phonondb at 293K,

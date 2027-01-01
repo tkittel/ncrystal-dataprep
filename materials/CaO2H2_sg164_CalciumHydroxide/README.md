@@ -18,7 +18,7 @@
   293K H 0.193, O 0.0197, Ca 0.0152 Aa^2 against Ueq 0.039-0.041, 0.009-0.010
   and 0.008-0.011 (neutron), i.e. 4.7-4.9x for H (6.6x the Ueq of one site
   when H is split over three sites). The JANAF entropy implies phonon
-  energies 7-10% higher (100-700K). From 80 to 300K the msd of the curves
+  energies 8-27% higher (100-700K). From 80 to 300K the msd of the curves
   grow 10x (H) and 2.3-2.4x (O, Ca) as much as the measured Ueq of
   Desgranges et al. 1993, from 133 to 293K 9x (H) those of Busing and
   Levy 1957. INS at 20K (Baddour-Hadjean et al. 1995) shows no H modes
@@ -273,7 +273,7 @@ a dynamic msd at 300K of 0.0073 (Ca) and 0.0095-0.0098 (O): the old curves
 give 2.1x that (energies to be scaled by 1.48). The dynamic msd of H at
 300K is 0.026-0.037, depending on the curves and the H model, against
 0.198 of the old curves (5-8x). The C2 curves come closest in every
-respect, but they are too stiff for the entropy (by 2 to 17%, 100-700K),
+respect, but they are too stiff for the entropy (by 8 to 18%, 100-700K),
 and come from a cell 10% too small.
 
 ### Rise of the displacements from 308 to 583K

@@ -148,8 +148,8 @@ of 0.002784 Aa^2 at 293K (curve of the file 0.002783), a mean energy of
 24.31 meV (file 24.43) and a Debye temperature at 0K of 464.8K (file
 457.3K, from the E^2 law below its grid). Its Cv is within 1.3% of the
 lattice part of Desai from 60 to 298K (file 0.8%) and 3.2% (file 2.5%)
-from 25 to 50K, and its entropy implies phonon energies within 0.6% of
-its own from 20 to 298K (file 0.2%). The curve read off the figure of
+from 25 to 50K, and its entropy implies phonon energies within 0.8% of
+its own from 50 to 298K (file 0.3%) and 2.1% at 20K (file 2.9%). The curve read off the figure of
 Landolt-Boernstein is thus confirmed, and kept.
 
 Elastic constants (GPa) and the Debye temperatures they give (Christoffel
@@ -212,7 +212,7 @@ Single rows: -18.7% (2K, uncertainty 62%), -10.8% (5K, 13%), +30.4% (10K,
 Entropy integrated from the table (28.581 J/(K mol) at 298.15K, 28.592(80)
 printed), less gamma T, against the curve (S/S-1, uncertainty for fully
 correlated errors of Cp, phonon energies implied): +9.9% (15%) at 10K,
-+9.1% (4.1%) at 20K, +0.9% (1.7%) at 50K, +0.6% (1.6%, +0.2%) at 100K,
++9.1% (4.1%) at 20K, +0.9% (1.7%) at 50K, +0.6% (1.6%, +0.3%) at 100K,
 +0.2% (1.6%, +0.2%) at 200K, -0.2% (1.6%, -0.2%) at 298K. NIST-JANAF gives
 an entropy 0.08% higher at 298.15K.
 
