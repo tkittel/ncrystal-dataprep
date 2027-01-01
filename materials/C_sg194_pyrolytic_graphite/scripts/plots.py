@@ -1317,7 +1317,7 @@ def datalib_more():
             ' accurate measurements of specific heat of solids by drop'
             ' calorimetry up to 3000 C', 'Thermal Science and Engineering'
             ' Progress 26 (2021) 101130', 2021, '10.1016/j.tsep.2021.101130' ),
-        'Specific heat of the isotropic graphite IG210 from 1277 to 2877 K:'
+        'Specific heat of the isotropic graphite IG210 from 1273 to 2873 K:'
         ' the derivative of a fit to enthalpy increments measured by drop'
         ' calorimetry (Table 10 of the publication), digitised from Fig. 9'
         ' (marker centres from the vector graphics), converted from J/(g K)'

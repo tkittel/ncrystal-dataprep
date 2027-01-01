@@ -29,8 +29,8 @@
   300 K, and mp-48 is 40 to 70% high below 30 K. Above 500 K the DFPT,
   ENDF/B-VIII.0 and mp-48 agree within 1% in Cv. A decision for the
   maintainer (`open.json`).
-- New measurements compared: Cp at 292 to 298 K (Picard et al.) and 1277
-  to 2877 K (Pavlov et al., Razouk et al.), the entropy of DeSorbo and
+- New measurements compared: Cp at 292 to 298 K (Picard et al.) and 1273
+  to 2873 K (Pavlov et al., Razouk et al.), the entropy of DeSorbo and
   Tyler, the VDOS of nuclear graphite by inelastic neutron scattering
   (Al-Qasir et al. 2021, digitised), and the displacements of Ludsteck up
   to 2150 K in the validation.
@@ -159,7 +159,7 @@ Read for this material:
   isotropic graphite IG210 from 1300 to 3000 K. cp only as the derivative
   of a fit (Fig. 9, a straight line, digitised from the vector graphics),
   uncertainty a few percent (below 5%). 7% below NIST-JANAF at 1300 K,
-  2.6% above at 2900 K.
+  2.7% above at 2900 K.
 - Al-Qasir et al., Ann. Nucl. Energy 161 (2021) 108437,
   doi:10.1016/j.anucene.2021.108437 (author manuscript, all): VDOS of the
   nuclear graphites PGA and G347A at room temperature by inelastic
@@ -441,8 +441,8 @@ Above 300 K (Cv against NIST-JANAF Cp, which includes Cp - Cv, about
 1000 K, -5.1% at 2000 K. ENDF/B-VIII.0 and mp-48 within 1% of it from 500
 K, the Nicklow model 9.6% and 5.2% below NIST-JANAF at 500 and 1000 K. The measured Cp of
 nuclear graphites (Pavlov et al., IM1-24, 1647 to 2488 K, and Razouk et
-al., IG210, 1277 to 2877 K) lie 3 to 11% below NIST-JANAF up to 2500 K,
-and Razouk et al. 2.6% above it at 2877 K. So above 500 K the calorimetry
+al., IG210, 1273 to 2873 K) lie 3 to 11% below NIST-JANAF up to 2200 K,
+and Razouk et al. 2.7% above it at 2873 K. So above 500 K the calorimetry
 can not tell the candidates apart: harmonic Cv can be compared with it
 only below about 500 K, where Cp - Cv (under 1%) is smaller than the
 differences between candidates.
@@ -577,7 +577,7 @@ the review. Against the plots of ncrystal-datalib for the file of NCrystal
   How far Cv can be compared: Cp - Cv is about 0.5% at 300 K and 1 to 2%
   at 2000 K (from the thermal expansion and bulk modulus), while the
   candidates differ in Cv by under 1% above 500 K, and the measured
-  graphites lie 3 to 11% below NIST-JANAF at 1300 to 2500 K (Razouk +2.6%
+  graphites lie 3 to 11% below NIST-JANAF at 1300 to 2200 K (Razouk +2.7%
   at 2900 K). So above about 500 K the plot tells nothing between the
   candidates. It shows the expected order: harmonic Cv (DFPT, ENDF/B-VIII.0,
   mp-48) below Cp (NIST-JANAF) by 0.8 to 1.8% at 500 K, 2.4 to 2.8% at

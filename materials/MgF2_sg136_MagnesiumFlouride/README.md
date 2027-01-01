@@ -281,7 +281,7 @@ thermodynamics and phonons. Ratios are measured over calculated.
 | S(298.16K), J/(K mol MgF2) (Todd 57.24(29)) | 58.70 (+2.6%) | 58.04 (+1.4%) | 57.26 (+0.0%) | 55.97 (-2.2%) | 57.33 (+0.2%) |
 | Sound velocities, 8 waves (ultrasonic) | not known | -0.7 to -4.2% | -0.7 to +3.6%, [100] longitudinal and [110] shear [1-10] imaginary | 0.0 to +6.3%, [110] shear [1-10] +6.3% | -0.5 to +2.5%, [110] shear [1-10] +8.3% |
 | Gamma, B1g / B1u / Eg (neutron 2.68 / 6.30 / 8.77 THz) | not known | 2.45 / 5.95 / 8.67 | 2.33 / 6.04 / 8.77 | 2.19 / 6.08 / 9.12 | 2.64 / 6.06 / 8.73 |
-| Dispersion, 127 points above 1 THz, mean / rms of f/f_calc-1 (nearest branch) | not known | +4.0 / 5.4% | +2.4 / 7.3% | +2.5 / 6.4% | +2.1 / 3.6% |
+| Dispersion, 126 points above 1 THz, mean / rms of f/f_calc-1 (nearest branch) | not known | +4.0 / 5.4% | +2.4 / 7.3% | +2.5 / 6.4% | +2.1 / 3.6% |
 | Same, 48 points from 1 to 4 THz | not known | +5.3 / 6.8% | +3.1 / 11.1% | +4.2 / 9.3% | +1.7 / 3.6% |
 | LO along a, highest (infrared 18.51 THz) | not known | 18.28 | 18.38 | 19.02 | 18.40 |
 
@@ -563,13 +563,14 @@ at most 0.0008 in xi and 0.013 THz). Markers were found by template
 matching with the frame and the line at Gamma masked, then classed as
 filled or open from their interior, and as square or round from their
 corners (filled) or the bulge and length of their sides (open). An
-overlay of the classes on the figure was checked. 132 markers were
-found, centres good to about 1 pixel (0.0015 in xi, 0.015 THz). 12 have
-an unclear shape (`symbol_unsure` in the file), mostly where a curve
-crosses them or on the frame. Markers hidden by others near xi=0 in the
-acoustic branches are missing. The symbols of Kahn et al. differ from
-the others only by a small stroke and are not told apart. Fig. 5 shows
-the same points.
+overlay of the classes on the figure, and the symbols against a 1200 dpi
+render, were checked. 129 markers were found, centres good to about 1
+pixel (0.0015 in xi, 0.015 THz). 7 have an unclear shape
+(`symbol_unsure` in the file), mostly where a curve crosses them or on
+the frame. Markers hidden by others (near xi=0 in the acoustic branches,
+and three near 2.7, 4.0 and 5.0 THz) are missing. The symbols of Kahn et
+al. differ from the others only by a small stroke and are not told
+apart. Fig. 5 shows the same points.
 
 ## Upstream errors
 
@@ -593,7 +594,7 @@ the same points.
   suspect, besides the incoherent approximation of the coherent inelastic
   scattering. Another VDOS cannot fix it.
 - The representations of the digitised dispersion are those of the
-  symbols. 12 of 132 symbols are unclear (square or round), and the
+  symbols. 7 of 129 symbols are unclear (square or round), and the
   points of Kahn et al. (1968) are not told apart from the others.
   Labelling the calculated branches by representation would allow a
   branch by branch comparison.

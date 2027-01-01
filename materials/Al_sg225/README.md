@@ -15,7 +15,7 @@
   apart. A decision for the maintainer (see Open issues).
 - The phonon dispersion measured by Stedman and Nilsson 1966 at 300K
   (digitised, not fitted by either model) is within 1.8% (rms, mean 0.0%) of
-  the branches of the proposed force constants, and 3.1% (mean +1.0%) of
+  the branches of the proposed force constants, and 3.1% (mean +1.1%) of
   those of Kresch et al., whose transverse branch at X is 4.6% low and
   whose [xi xi 0] branches near Gamma are 4% off. This separates the two
   room temperature candidates, in favour of the proposal (see Dynamics).
@@ -144,17 +144,17 @@ files):
   (`input/mcdonald1967_fig4.csv`).
 - D. R. Chipman, J. Appl. Phys. 31 (1960) 2012, doi:10.1063/1.1735487:
   Fig. 3, X-ray Debye temperature of B (422 of annealed filings, TDS
-  corrected, scaled to 390(10)K at 300K) at 11 temperatures from 82 to
-  876K (`input/chipman1960_fig3.csv`).
+  corrected, scaled to 390(10)K at 300K) at 11 temperatures from 78 to
+  874K (`input/chipman1960_fig3.csv`).
 - R. Stedman and G. Nilsson, Phys. Rev. 145 (1966) 492,
   doi:10.1103/PhysRev.145.492: Fig. 2, phonon energies along [q00],
-  [qq0] and [qqq] at 80K (101 points) and 300K (80 points)
+  [qq0] and [qqq] at 80K (102 points) and 300K (83 points)
   (`input/stedman1966_fig2.csv`). No tables are printed (frequency
   tables "available on request", p. 498). Three 80K values printed by
   Stedman, Almqvist and Nilsson, Phys. Rev. 162 (1967) 549,
   doi:10.1103/PhysRev.162.549 (T at L and X,
-  L at (0.6,0.6,0)) agree within 0.7%. Markers on the frame at the zone
-  boundary are left out.
+  L at (0.6,0.6,0)) agree within 0.7%. Two markers merged with the frame
+  at the zone boundary are left out.
 - M. Kresch, M. Lucas, O. Delaire, J. Y. Y. Lin and B. Fultz, Phys. Rev.
   B 77 (2008) 024301, doi:10.1103/PhysRevB.77.024301: Fig. 2, phonon DOS at
   10, 150, 300, 525 and 775K (`input/kresch2008_fig2.csv`, from the
@@ -252,12 +252,12 @@ were not fitted, and along [q00] and [qq0] they are an independent
 test. Branches along the three directions, measured/curve - 1 against
 the nearest branch, mean and rms:
 
-| | 300K, all (80) | Gamma-X | Gamma-K-X | Gamma-L | 80K, all (101) |
+| | 300K, all (83) | Gamma-X | Gamma-K-X | Gamma-L | 80K, all (102) |
 | --- | --- | --- | --- | --- | --- |
-| **GN 300K (proposed)** | -0.0% / 1.8% | +0.4% / 2.0% | -0.3% / 1.8% | +0.3% / 1.7% | +2.5% / 3.5% |
-| Kresch 300K | +1.0% / 3.1% | +2.8% / 3.2% | +0.6% / 3.2% | -0.0% / 2.5% | +3.5% / 4.1% |
-| own DFPT | -2.1% / 3.7% | -3.4% / 4.6% | -1.5% / 3.3% | -2.7% / 3.4% | -0.3% / 2.8% |
-| GN 80K | -2.4% / 3.1% | -1.5% / 2.4% | -2.6% / 3.4% | -2.8% / 3.0% | -0.1% / 1.5% |
+| **GN 300K (proposed)** | -0.0% / 1.8% | +0.4% / 2.0% | -0.3% / 1.8% | +0.1% / 1.7% | +2.5% / 3.5% |
+| Kresch 300K | +1.1% / 3.1% | +2.8% / 3.2% | +0.8% / 3.3% | +0.0% / 2.4% | +3.6% / 4.2% |
+| own DFPT | -2.1% / 3.6% | -3.4% / 4.6% | -1.4% / 3.3% | -2.5% / 3.3% | -0.3% / 2.8% |
+| GN 80K | -2.4% / 3.1% | -1.5% / 2.4% | -2.5% / 3.4% | -2.8% / 3.0% | -0.1% / 1.5% |
 
 - At 300K GN 300K fits best. Kresch 300K, fitted to a DOS, gets the
   directions wrong: its transverse branch at X is 22.3 meV against 23.3
@@ -291,14 +291,14 @@ Butt et al. compile values at 293K only. Absolute B at other
 temperatures, corrected for thermal diffuse scattering, digitised (see
 Sources), as msd of the curve over the measured one:
 
-| | Chipman 82K | Chipman 304K | McDonald 297K | McDonald 485K | McDonald 656K | McDonald 863K |
+| | Chipman 78K | Chipman 300K | McDonald 297K | McDonald 485K | McDonald 656K | McDonald 863K |
 | --- | --- | --- | --- | --- | --- | --- |
-| measured msd [Aa^2] | 0.00406(25) | 0.01107(56) | 0.01110(55) | 0.01974(87) | 0.03008(116) | 0.04552(193) |
-| file | 1.013 | 0.915 | 0.893 | 0.795 | 0.700 | 0.606 |
-| **GN 300K (proposed)** | 1.092 | 1.019 | 0.995 | 0.888 | 0.783 | 0.678 |
+| measured msd [Aa^2] | 0.00400(24) | 0.01096(56) | 0.01110(55) | 0.01974(87) | 0.03008(116) | 0.04552(193) |
+| file | 1.014 | 0.915 | 0.893 | 0.795 | 0.700 | 0.606 |
+| **GN 300K (proposed)** | 1.091 | 1.019 | 0.995 | 0.888 | 0.783 | 0.678 |
 | own DFPT | 1.034 | 0.944 | 0.921 | 0.820 | 0.722 | 0.625 |
-| GN 80K | 1.033 | 0.942 | 0.920 | 0.819 | 0.721 | 0.624 |
-| Kresch 300K | 1.080 | 1.001 | 0.977 | 0.872 | 0.768 | 0.665 |
+| GN 80K | 1.032 | 0.942 | 0.920 | 0.819 | 0.721 | 0.624 |
+| Kresch 300K | 1.079 | 1.001 | 0.977 | 0.872 | 0.768 | 0.665 |
 
 - McDonald 1967: neutrons (1.10 Aa), two single crystal cylinders,
   99.995%, 300 to 860K, extinction corrected (only reflections with
@@ -320,8 +320,8 @@ Sources), as msd of the curve over the measured one:
   (anharmonicity, thermal expansion), as does Chipman's T dependence of
   Theta (Fig. 3). A single VDOS can not follow this. Palevsky et al.
   at 800K (cross sections) show the same.
-- The point at 82K (Chipman, +-15K in Theta) is 3% below GN 80K and DFPT
-  and 9% below GN 300K, within its 7% uncertainty.
+- The point at 78K (Chipman, +-15K in Theta) is 3% below GN 80K and DFPT
+  and 9% below GN 300K, within its 6% uncertainty.
  The COD entries of Al that could
 be fetched have no usable displacements: none, or those of Al refined as a
 side phase (Uiso 0.001, 0.0025 and -0.0044 Aa^2). Two X-ray studies give

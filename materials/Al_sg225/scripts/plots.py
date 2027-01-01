@@ -167,7 +167,7 @@ reason = "Phonons calculated for NCrystal with DFPT in Quantum ESPRESSO \
 7.6 (PBE functional, SG15 norm-conserving pseudopotential): heat capacity \
 within 6.5% of the measured one from 2 to 100K, but the mean squared \
 displacement at 293K is 7% low and the entropy at 300K 2.4% low. Its \
-branches are 2.1% below the dispersion measured at 300K (mean, 3.7% rms) \
+branches are 2.1% below the dispersion measured at 300K (mean, 3.6% rms) \
 and close to that measured at 80K: the phonons at low temperatures."
 extra = true
 
@@ -368,7 +368,7 @@ energies are within 1.8% (rms) of the branches of Al_sg225.ncmat, 3.1% of \
 those of Kresch et al. 2008, 300K, whose transverse branch is 5% low at \
 the X point, and 3.1% of those of Gilat and Nicklow 1966, 80K (2.4% low \
 on average). The branches of the DFPT calculation (2.1% low at 300 K, \
-3.7% rms) have no publication to cite, so they are not shown."
+3.6% rms) have no publication to cite, so they are not shown."
 
 [[plot.data]]
 literature = "stedman1966_al"
@@ -1303,8 +1303,8 @@ def datalib_digitised():
         ' spectrometer), along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in'
         ' reciprocal units of the cubic cell, all branches together.'
         ' Digitised from Fig. 2 of the publication (no table is printed),'
-        ' converted from 1e13 rad/s. Markers drawn on the frame at the zone'
-        ' boundary are left out, as are those hidden behind others.',
+        ' converted from 1e13 rad/s. Two markers merged with the frame at the'
+        ' zone boundary and markers hidden behind others are left out.',
         'dispersion', [ { 'temperature_K' : float( T ), 'direction' : n,
                           'xi' : r4( x ), 'energy_meV' : r4( y ) }
                         for ( n, T ), ( x, y ) in sn.items() ],

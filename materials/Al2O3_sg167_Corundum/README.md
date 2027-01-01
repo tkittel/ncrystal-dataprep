@@ -23,7 +23,7 @@
 - **Own DFPT** (LDA, `output/Al2O3_sg167_Corundum_dfpt.ncmat`, extra
   file): closest to the measurements that depend only on the phonons. Cv
   within 1.3% from 10 to 300K, optical modes +0.3% (rms 1.3%), acoustic
-  3% soft, mean energy of the measured neutron-weighted DOS within 1.1%.
+  3% soft, mean energy of the measured neutron-weighted DOS within 0.7%.
   Against: msd 3 to 4% below phonondb, and the single crystal cross
   section from 0.03 to 1 eV 4 to 8% above it. Whether it should replace
   phonondb is an open question.
@@ -133,7 +133,7 @@ Triage claims, checked:
   https://doi.org/10.1016/S0955-2219(99)00110-7. Read (preprint, OSTI
   report 10941). Fig. 7: generalised (neutron-weighted) DOS of a sample
   at 10K (HRMECS at IPNS), arbitrary units. Digitised from the page scan
-  by a script: 77 markers from 13 to 119 meV (`input/loong1999_fig7.csv`,
+  by a script: 88 markers from 11 to 119 meV (`input/loong1999_fig7.csv`,
   see its header). Sample form, incident energy and resolution are not
   given.
 - R. Dai, S. Zhang, N. Yin, Z.-C. Tan, Q. Shi, J. Chem. Thermodyn. 92,
@@ -210,7 +210,7 @@ was applied to the refinement used (MUSY), so Al has no uij. O: the longest axis
 | Cv/Cp-1 at 200, 298K | +11, +5.1% | +3.5, +1.3% | +3.3, +1.1% | -0.7, -1.1% | 0.1% |
 | S/S(Furukawa)-1 at 50, 100, 298K | +30, +33, +13% | +11, +9.9, +4.1% | +11, +9.7, +3.9% | +2.3, +1.0, -0.5% | |
 | S/S(Furukawa)-1 at 1000, 1200K | +3.6, +2.6% | -0.1, -0.6% | -0.2, -0.7% | -2.1, -2.4% | |
-| neutron-weighted DOS (Loong, 10K): mean energy, rms difference | -8.3%, 48% | -4.0%, 35% | -3.8%, 34% | -1.1%, 16% | 66.8 meV |
+| neutron-weighted DOS (Loong, 10K): mean energy, rms difference | -8.0%, 48% | -3.7%, 35% | -3.5%, 34% | -0.7%, 16% | 66.5 meV |
 | acoustic, xi 0.15-0.25: measured/calculated, weighted (chi^2/n) | | 1.054(13) (0.3) | 1.054(13) (0.3) | 1.033(13) (0.14) | Schober, 20K, 21 values |
 | optical above 8.5 THz: calculated/measured-1 (rms), nearest calculated mode | | -0.9% (1.9%) | -0.8% (2.0%) | +0.3% (1.3%) | 364 values |
 
@@ -309,7 +309,7 @@ The generalised DOS measured by Loong (1999, 10K, HRMECS) is digitised
 from Fig. 7 of the preprint (see Sources). The curves are weighted by
 the bound scattering cross section over the mass of each element (no
 Debye-Waller factor, which the paper does not mention), broadened by a
-Gaussian of 4 meV FWHM and scaled to the area of the data from 13 to 119
+Gaussian of 4 meV FWHM and scaled to the area of the data from 11 to 119
 meV. The resolution is not given: with 2 to 8 meV the rms differences
 change but keep their order (own DFPT 14 to 26%, phonondb and MP 24 to
 46%). The two peaks near 49 and 95 meV are at higher energies than in
@@ -369,8 +369,8 @@ Own DFPT (LDA, see Own calculation), extra file
 - Dispersion: optical modes +0.3% (rms 1.3%), acoustic 3.3(13)% soft
   with chi^2/n 0.14 (phonondb -0.9%, rms 1.9%, and 5.4(13)%), each
   optical value against the nearest calculated mode.
-- Neutron-weighted DOS: mean energy 1.1% below Loong's, rms difference
-  16% of the mean (phonondb 4.0% and 35%).
+- Neutron-weighted DOS: mean energy 0.7% below Loong's, rms difference
+  16% of the mean (phonondb 3.7% and 35%).
 - Against: the msd at 295K is 3 to 4% below phonondb (further from Lewis
   et al., closer to MUSY), and the total cross section of Cantargi from
   0.03 to 1 eV is 4 to 8% above it (phonondb 2 to 2.6%, see Validation).

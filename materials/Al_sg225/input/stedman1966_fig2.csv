@@ -2,12 +2,13 @@
 # frequencies of Al (single crystal, inelastic neutron scattering) at 80 K
 # (filled circles) and 300 K (open circles), along (a) [q,q,q], (b) [q,0,0]
 # and (c) [q,q,0], q the length of the wave vector in units of 2 pi / a.
-# Digitised from the page scan (1-bit, 612 dpi) by a script, not by eye:
-# axes by linear fits to the tick marks of the frames (with the skew of
-# the edges), filled circles by a
-# morphological opening, open circles by their holes, so markers drawn over
-# each other may be missed or merged. One unit of q is about 1100 pixels,
-# one unit of omega about 220 pixels.
+# Digitised from the page scan (1-bit, 612 dpi) by a script, not by eye: axes
+# by linear fits to the tick marks of the frames (with the skew of the edges),
+# filled circles by a morphological opening, open circles by their holes, so
+# markers drawn over each other may be missed or merged. One unit of q is
+# about 1100 pixels, one unit of omega about 220 pixels. Two filled circles
+# merged with the right edge of the frame ((a) at q = 0.862 and (c) at q =
+# 1.407, both near omega 6.1) are left out.
 # Calibration: (a) 16 q ticks, 9 frequency ticks, residuals at most 0.0014 and 0.006; (b) 18 q ticks, 15 frequency ticks, residuals at most 0.0017 and 0.007; (c) 25 q ticks, 9 frequency ticks, residuals at most 0.0021 and 0.009.
 # Columns: panel, T (K), q (2 pi / a), xi (reduced wave vector along
 # [xi,xi,xi], [xi,0,0] or [xi,xi,0]), omega (1e13 rad/s), E (meV).
@@ -45,6 +46,7 @@ a,300,0.7183,0.4147,5.805,38.212
 a,300,0.7781,0.4492,5.911,38.910
 a,300,0.7797,0.4502,2.548,16.770
 a,300,0.8604,0.4967,2.545,16.749
+a,300,0.8619,0.4976,5.970,39.293
 b,80,0.1937,0.1937,1.965,12.932
 b,80,0.1982,0.1982,1.101,7.244
 b,80,0.3002,0.3002,2.986,19.652
@@ -147,6 +149,7 @@ c,80,1.2967,0.9169,6.018,39.609
 c,80,1.3132,0.9286,3.727,24.529
 c,80,1.3475,0.9528,6.073,39.976
 c,80,1.3680,0.9673,3.662,24.105
+c,80,1.4023,0.9916,3.629,23.888
 c,300,0.1994,0.1410,0.903,5.946
 c,300,0.2064,0.1460,1.071,7.050
 c,300,0.2149,0.1519,2.184,14.377
@@ -193,3 +196,5 @@ c,300,1.2164,0.8601,4.036,26.568
 c,300,1.2999,0.9192,3.735,24.585
 c,300,1.3005,0.9196,3.594,23.656
 c,300,1.3007,0.9198,5.969,39.290
+c,300,1.4004,0.9902,3.560,23.432
+c,300,1.4033,0.9923,6.056,39.863

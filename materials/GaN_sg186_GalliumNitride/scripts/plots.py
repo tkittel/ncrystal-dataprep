@@ -204,7 +204,7 @@ def kremer_smooth():
 
 def danilchenko():
     # T (K) and Cp (J/(K mol GaN)) of Danilchenko et al. 2006: their Fig. 1
-    # (heat flow and adiabatic calorimetry, 7 to 293 K) and Fig. 2 (Cp/T
+    # (heat flow and adiabatic calorimetry, 18 to 293 K) and Fig. 2 (Cp/T
     # against T^2, adiabatic calorimetry below 50 K).
     f1 = np.array( sorted( ( float( x['T_K'] ), float( x['Cp_J_per_K_mol'] ) )
                            for x in read_csv( 'danilchenko2006_fig1.csv' ) )

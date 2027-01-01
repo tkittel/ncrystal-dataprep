@@ -6,33 +6,13 @@
 # (the thick line of small triangles), per mol of GaN. The fit of their
 # model is said to be within 3%, no uncertainty of the data is given.
 # Digitised by a script from the vector graphics of the page, not by eye:
-# centres of the bounding boxes of the triangles (2075 distinct ones; their
-# centroids would be 2.5 K higher), axes from the tick marks (residuals
-# 0.38 K and 0.008 J/(K mol); 0.112 pt per K and 2.37 pt per J/(K mol)).
+# centres of the bounding boxes of the triangles (2075 distinct ones, 2053
+# kept, their centroids would be 2.5 K higher), axes from the tick marks
+# (residuals 0.38 K and 0.008 J/(K mol), 0.112 pt per K and 2.37 pt per
+# J/(K mol)). The markers below 17.2 K are cut off by the frame of the
+# plot and are left out (their bounding boxes would give too low Cp).
 # Columns: T (K), Cp (J/(K mol GaN)).
 T_K,Cp_J_per_K_mol
-6.82,-0.018
-7.24,-0.010
-7.55,0.001
-8.14,0.015
-8.88,0.015
-9.59,0.015
-10.23,0.029
-10.94,0.029
-11.68,0.029
-12.27,0.049
-13.00,0.063
-13.72,0.078
-14.34,0.098
-15.07,0.112
-15.80,0.127
-16.39,0.146
-17.13,0.758
-17.13,0.599
-17.13,0.564
-17.13,0.439
-17.13,0.370
-17.13,0.112
 17.84,0.633
 17.84,0.599
 17.84,0.564
