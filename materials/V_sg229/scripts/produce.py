@@ -73,15 +73,15 @@ heat capacity exceeds the measured Cp [1] from about 35 to 145K (by 14.5% at
 50K and 5.9% at 100K), though Cp also has an electronic part (gamma=9.67
 mJ/(K^2 mol) at low temperatures [1], 0.97J/(K mol) at 100K), and its entropy
 exceeds the measured one [1] from 60 to 298K. So the curve has too many modes
-at low energies: the measured entropy implies phonon energies 1.6% (no
-electronic part) to 5.5% (less gamma T) higher than those of the curve at
-100K, and 0.3% to 12% higher at 298K.
+at low energies: the measured entropy implies phonon energies 2.9% (no
+electronic part) to 10.6% (less gamma T) higher than those of the curve at
+100K, and 0.4% to 14% higher at 298K.
 
 Yet the mean squared displacement of the curve at 293K, 0.00696Aa^2
 (B=0.550Aa^2), equals the measured B=0.55(3)Aa^2 [3], and it is 5% below that
 of the model of [2], fitted to the spectrum of D. I. Page (Proc. Phys. Soc.
-91 (1967) 76). Phonon energies 12% higher would lower the msd at 293K by 19%,
-but change the total cross section by less than 0.15% from 0.5 to 12Aa.
+91 (1967) 76). Phonon energies 14% higher would lower the msd at 293K by 22%,
+but change the total cross section by at most 0.16% from 0.5 to 12Aa.
 
 The site is cubic (m-3m), so its displacements are isotropic (no uij).
 

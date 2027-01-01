@@ -1,0 +1,118 @@
+# Bosak, Hoesch, Antonangeli, Farber, Fischer and Krisch, Phys. Rev. B 78
+# (2008) 020301(R), https://doi.org/10.1103/PhysRevB.78.020301, Fig. 2(a)
+# (p. 2): phonon energies of a single crystal of bcc vanadium measured by
+# inelastic X-ray scattering (ID28 at ESRF, resolution 3.0 meV, p. 1) along
+# Gamma-H, H-P-Gamma and Gamma-N. The temperature is not stated (presumably
+# room temperature). No table is printed.
+# Extracted by a script from the vector graphics of the PDF (marker centres,
+# energy calibrated on 8 ticks and xi on 6 ticks per panel, residuals below
+# 0.007 meV and 0.0005), not by eye. Two independent extractions: 86 markers
+# each, all matched, squares and circles within 0.0001 in xi and 0.001 meV.
+# The values are their mean. Left out: the dashed guides to the eye, the
+# lines of the ultrasonic elastic moduli and Fig. 2(b) (other data).
+# Columns: segment and direction of the panel, branch (LA, TA, and along
+# Gamma-N TA_<001> and TA_<1-10>), figure_label (L, T, T1, T2 as on the
+# figure), polarisation as in Table I of the paper (along [xi xi 0] relative
+# to q along [110]), xi as on the axis of the figure (q = xi times the
+# direction, in units of 2pi/a, H at xi=1 on [xi 0 0] and [xi xi xi], P at
+# 0.5 on [xi xi xi], N at 0.5 on [xi xi 0]), qx, qy, qz (2pi/a), E_meV
+# (meV), E_meV_centroid, symbol, point (high symmetry point).
+# Along Gamma-N the circles (T1) are taken as the branch polarised along
+# <1-10> and the squares (T2) as that along <001>: the ultrasonic lines
+# drawn in the panel have slopes 57.3 and 50.8 meV per unit xi, those of
+# C' = (C11-C12)/2 and C44 of vanadium (C' > C44), and the circles start on
+# the steeper one (E/xi 56.2 to 56.6 at xi 0.05 to 0.1), the squares below
+# it (52 to 55). The two branches cross near xi 0.15.
+# The three markers at H (LA 32.46 and 31.99 meV, TA 32.68 meV) are drawn
+# once at the junction of the Gamma-H and H-P-Gamma panels: listed once,
+# under Gamma-H, with xi=1.
+# Triangles (LA along Gamma-N): E_meV is the centre of the bounding box of
+# the marker, E_meV_centroid its centroid, 0.12 meV lower. The paper does
+# not say which point of the marker is the data point.
+segment,direction,branch,figure_label,polarisation,xi,qx,qy,qz,E_meV,E_meV_centroid,symbol,point
+G-H,[xi 0 0],LA,L,longitudinal,0.0498,0.0498,0.0000,0.0000,4.335,,square,
+G-H,[xi 0 0],LA,L,longitudinal,0.1002,0.1002,0.0000,0.0000,8.457,,square,
+G-H,[xi 0 0],LA,L,longitudinal,0.2001,0.2001,0.0000,0.0000,15.778,,square,
+G-H,[xi 0 0],LA,L,longitudinal,0.2999,0.2999,0.0000,0.0000,22.078,,square,
+G-H,[xi 0 0],LA,L,longitudinal,0.3998,0.3998,0.0000,0.0000,26.769,,square,
+G-H,[xi 0 0],LA,L,longitudinal,0.5005,0.5005,0.0000,0.0000,29.301,,square,
+G-H,[xi 0 0],LA,L,longitudinal,0.5500,0.5500,0.0000,0.0000,29.752,,square,
+G-H,[xi 0 0],LA,L,longitudinal,0.6003,0.6003,0.0000,0.0000,29.477,,square,
+G-H,[xi 0 0],LA,L,longitudinal,0.6333,0.6333,0.0000,0.0000,29.458,,square,
+G-H,[xi 0 0],LA,L,longitudinal,0.6672,0.6672,0.0000,0.0000,29.595,,square,
+G-H,[xi 0 0],LA,L,longitudinal,0.7002,0.7002,0.0000,0.0000,30.027,,square,
+G-H,[xi 0 0],LA,L,longitudinal,0.7332,0.7332,0.0000,0.0000,30.086,,square,
+G-H,[xi 0 0],LA,L,longitudinal,0.7671,0.7671,0.0000,0.0000,30.341,,square,
+G-H,[xi 0 0],LA,L,longitudinal,0.8001,0.8001,0.0000,0.0000,30.969,,square,
+G-H,[xi 0 0],LA,L,longitudinal,0.8505,0.8505,0.0000,0.0000,31.342,,square,
+G-H,[xi 0 0],LA,L,longitudinal,0.8999,0.8999,0.0000,0.0000,31.852,,square,
+G-H,[xi 0 0],LA,L,longitudinal,1.0000,1.0000,0.0000,0.0000,32.461,,square,H
+G-H,[xi 0 0],LA,L,longitudinal,1.0000,1.0000,0.0000,0.0000,31.990,,square,H
+G-H,[xi 0 0],TA,T,transverse_degenerate,0.0498,0.0498,0.0000,0.0000,1.823,,circle,
+G-H,[xi 0 0],TA,T,transverse_degenerate,0.1002,0.1002,0.0000,0.0000,3.629,,circle,
+G-H,[xi 0 0],TA,T,transverse_degenerate,0.2001,0.2001,0.0000,0.0000,6.906,,circle,
+G-H,[xi 0 0],TA,T,transverse_degenerate,0.2999,0.2999,0.0000,0.0000,10.675,,circle,
+G-H,[xi 0 0],TA,T,transverse_degenerate,0.3998,0.3998,0.0000,0.0000,15.876,,circle,
+G-H,[xi 0 0],TA,T,transverse_degenerate,0.5005,0.5005,0.0000,0.0000,21.293,,circle,
+G-H,[xi 0 0],TA,T,transverse_degenerate,0.6003,0.6003,0.0000,0.0000,26.180,,circle,
+G-H,[xi 0 0],TA,T,transverse_degenerate,0.7002,0.7002,0.0000,0.0000,29.614,,circle,
+G-H,[xi 0 0],TA,T,transverse_degenerate,0.8001,0.8001,0.0000,0.0000,30.988,,circle,
+G-H,[xi 0 0],TA,T,transverse_degenerate,0.8999,0.8999,0.0000,0.0000,32.029,,circle,
+G-H,[xi 0 0],TA,T,transverse_degenerate,1.0000,1.0000,0.0000,0.0000,32.676,,circle,H
+H-P-G,[xi xi xi],LA,L,longitudinal,0.8989,0.8989,0.8989,0.8989,30.242,,square,
+H-P-G,[xi xi xi],LA,L,longitudinal,0.7992,0.7992,0.7992,0.7992,24.257,,square,
+H-P-G,[xi xi xi],LA,L,longitudinal,0.6990,0.6990,0.6990,0.6990,20.194,,square,
+H-P-G,[xi xi xi],LA,L,longitudinal,0.5993,0.5993,0.5993,0.5993,21.783,,square,
+H-P-G,[xi xi xi],LA,L,longitudinal,0.5492,0.5492,0.5492,0.5492,23.903,,square,
+H-P-G,[xi xi xi],LA,L,longitudinal,0.5241,0.5241,0.5241,0.5241,25.041,,square,
+H-P-G,[xi xi xi],LA,L,longitudinal,0.4991,0.4991,0.4991,0.4991,25.355,,square,P
+H-P-G,[xi xi xi],LA,L,longitudinal,0.4745,0.4745,0.4745,0.4745,25.316,,square,
+H-P-G,[xi xi xi],LA,L,longitudinal,0.4495,0.4495,0.4495,0.4495,26.003,,square,
+H-P-G,[xi xi xi],LA,L,longitudinal,0.4244,0.4244,0.4244,0.4244,26.612,,square,
+H-P-G,[xi xi xi],LA,L,longitudinal,0.3994,0.3994,0.3994,0.3994,27.632,,square,
+H-P-G,[xi xi xi],LA,L,longitudinal,0.3493,0.3493,0.3493,0.3493,29.320,,square,
+H-P-G,[xi xi xi],LA,L,longitudinal,0.2997,0.2997,0.2997,0.2997,29.359,,square,
+H-P-G,[xi xi xi],LA,L,longitudinal,0.1995,0.1995,0.1995,0.1995,24.335,,square,
+H-P-G,[xi xi xi],LA,L,longitudinal,0.0997,0.0997,0.0997,0.0997,13.776,,square,
+H-P-G,[xi xi xi],LA,L,longitudinal,0.0496,0.0496,0.0496,0.0496,6.887,,square,
+H-P-G,[xi xi xi],TA,T,transverse_degenerate,0.8989,0.8989,0.8989,0.8989,31.616,,circle,
+H-P-G,[xi xi xi],TA,T,transverse_degenerate,0.7992,0.7992,0.7992,0.7992,29.379,,circle,
+H-P-G,[xi xi xi],TA,T,transverse_degenerate,0.7491,0.7491,0.7491,0.7491,28.103,,circle,
+H-P-G,[xi xi xi],TA,T,transverse_degenerate,0.6990,0.6990,0.6990,0.6990,26.749,,circle,
+H-P-G,[xi xi xi],TA,T,transverse_degenerate,0.6664,0.6664,0.6664,0.6664,26.160,,circle,
+H-P-G,[xi xi xi],TA,T,transverse_degenerate,0.6324,0.6324,0.6324,0.6324,25.512,,circle,
+H-P-G,[xi xi xi],TA,T,transverse_degenerate,0.5993,0.5993,0.5993,0.5993,25.140,,circle,
+H-P-G,[xi xi xi],TA,T,transverse_degenerate,0.5492,0.5492,0.5492,0.5492,25.375,,circle,
+H-P-G,[xi xi xi],TA,T,transverse_degenerate,0.4991,0.4991,0.4991,0.4991,25.454,,circle,P
+H-P-G,[xi xi xi],TA,T,transverse_degenerate,0.3994,0.3994,0.3994,0.3994,23.000,,circle,
+H-P-G,[xi xi xi],TA,T,transverse_degenerate,0.2997,0.2997,0.2997,0.2997,18.015,,circle,
+H-P-G,[xi xi xi],TA,T,transverse_degenerate,0.1994,0.1994,0.1994,0.1994,11.970,,circle,
+H-P-G,[xi xi xi],TA,T,transverse_degenerate,0.0997,0.0997,0.0997,0.0997,6.710,,circle,
+G-N,[xi xi 0],LA,L,longitudinal,0.0507,0.0507,0.0507,0.0000,5.955,5.834,triangle,
+G-N,[xi xi 0],LA,L,longitudinal,0.1006,0.1006,0.1006,0.0000,11.293,11.172,triangle,
+G-N,[xi xi 0],LA,L,longitudinal,0.1505,0.1505,0.1505,0.0000,16.474,16.353,triangle,
+G-N,[xi xi 0],LA,L,longitudinal,0.2004,0.2004,0.2004,0.0000,20.243,20.122,triangle,
+G-N,[xi xi 0],LA,L,longitudinal,0.2509,0.2509,0.2509,0.0000,23.363,23.242,triangle,
+G-N,[xi xi 0],LA,L,longitudinal,0.3008,0.3008,0.3008,0.0000,25.876,25.755,triangle,
+G-N,[xi xi 0],LA,L,longitudinal,0.3507,0.3507,0.3507,0.0000,27.210,27.089,triangle,
+G-N,[xi xi 0],LA,L,longitudinal,0.4006,0.4006,0.4006,0.0000,28.211,28.090,triangle,
+G-N,[xi xi 0],LA,L,longitudinal,0.4258,0.4258,0.4258,0.0000,28.368,28.247,triangle,
+G-N,[xi xi 0],LA,L,longitudinal,0.4511,0.4511,0.4511,0.0000,28.054,27.933,triangle,
+G-N,[xi xi 0],LA,L,longitudinal,0.4757,0.4757,0.4757,0.0000,28.074,27.953,triangle,
+G-N,[xi xi 0],LA,L,longitudinal,0.5010,0.5010,0.5010,0.0000,28.231,28.110,triangle,N
+G-N,[xi xi 0],TA_<001>,T2,[001],0.0509,0.0509,0.0509,0.0000,2.805,,square,
+G-N,[xi xi 0],TA_<001>,T2,[001],0.1008,0.1008,0.1008,0.0000,5.258,,square,
+G-N,[xi xi 0],TA_<001>,T2,[001],0.1507,0.1507,0.1507,0.0000,8.143,,square,
+G-N,[xi xi 0],TA_<001>,T2,[001],0.2006,0.2006,0.2006,0.0000,11.322,,square,
+G-N,[xi xi 0],TA_<001>,T2,[001],0.2511,0.2511,0.2511,0.0000,14.698,,square,
+G-N,[xi xi 0],TA_<001>,T2,[001],0.3010,0.3010,0.3010,0.0000,18.741,,square,
+G-N,[xi xi 0],TA_<001>,T2,[001],0.3509,0.3509,0.3509,0.0000,22.510,,square,
+G-N,[xi xi 0],TA_<001>,T2,[001],0.4008,0.4008,0.4008,0.0000,25.984,,square,
+G-N,[xi xi 0],TA_<001>,T2,[001],0.4513,0.4513,0.4513,0.0000,27.554,,square,
+G-N,[xi xi 0],TA_<001>,T2,[001],0.5012,0.5012,0.5012,0.0000,27.828,,square,N
+G-N,[xi xi 0],TA_<1-10>,T1,[1-10],0.0509,0.0509,0.0509,0.0000,2.863,,circle,
+G-N,[xi xi 0],TA_<1-10>,T1,[1-10],0.1008,0.1008,0.1008,0.0000,5.709,,circle,
+G-N,[xi xi 0],TA_<1-10>,T1,[1-10],0.2006,0.2006,0.2006,0.0000,10.891,,circle,
+G-N,[xi xi 0],TA_<1-10>,T1,[1-10],0.3010,0.3010,0.3010,0.0000,16.052,,circle,
+G-N,[xi xi 0],TA_<1-10>,T1,[1-10],0.4008,0.4008,0.4008,0.0000,19.173,,circle,
+G-N,[xi xi 0],TA_<1-10>,T1,[1-10],0.5012,0.5012,0.5012,0.0000,20.037,,circle,N

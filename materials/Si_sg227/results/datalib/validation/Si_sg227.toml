@@ -7,7 +7,7 @@ summary_ncrystal = "4.4.7"
 
 # Validation of Si_sg227.ncmat against the total cross sections of single crystals and
 # powders, the heat capacity, the entropy, the Debye-Waller factors from
-# diffraction, and the phonon dispersion.
+# diffraction, the phonon dispersion and phonon spectra.
 
 [[datafile]]
 file = "Si_sg227_phonondb.ncmat"
@@ -113,7 +113,12 @@ gamma = [0, 0]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "No measured phonon spectrum of silicon was found in numbers: those measured by inelastic neutron scattering are published as figures, and as silicon scatters coherently they are not the phonon spectrum without corrections. The measured phonon dispersion, heat capacity and Debye-Waller factors test it instead."
+comment = "Phonon spectra measured by inelastic neutron scattering on a powder by Kim et al. 2015 (digitised from a figure, averaged over a wide range of momentum transfer as silicon scatters coherently, resolution not given), at 100 and 300 K, and on request at 1000 and 1500 K. The spectrum of Si_sg227.ncmat is the closest in shape at 100 to 300 K (rms difference 12% of the highest value, the DFT curves 16 to 23%), but 1.9 to 2.1% higher in mean energy (the DFT curves 0.8 to 2.4% lower). The measured spectra at 100 to 300 K are themselves too soft for the measured entropy: their harmonic entropies are 7.0% (100 K) to 1.8% (300 K) above those of NIST-JANAF, which Si_sg227.ncmat matches within 1% in phonon energy, while from 600 to 1500 K they agree within 1%. The measured dispersion, heat capacity and Debye-Waller factors are the stronger tests."
+
+[[plot.data]]
+literature = "kim2015_si"
+element = "Si"
+extra_temperatures = [1000, 1500]
 
 [[plot]]
 kind = "total_xs"

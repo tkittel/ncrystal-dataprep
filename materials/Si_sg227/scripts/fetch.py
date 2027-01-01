@@ -27,7 +27,7 @@
 # of the Materials Project (mp-149, pheasy), the heat capacity and
 # entropy of the NIST-JANAF tables, the total cross sections compared in
 # README.md from EXFOR, and tables of publications (transcribed as printed,
-# in CSV files).
+# in CSV files), and the provenance of points digitised from a figure.
 
 from ncdataprep import fetch
 
@@ -410,6 +410,18 @@ EXFOR = [ '10943002', '10943003', '10943004', '13733004', '22007002',
           '22007003', '30528003', '30469002', '11145005', '11595002',
           '10779002', '41382007', '20857018' ]
 
+def digitised( p ):
+    # Points digitised once from a figure (see the header of the file).
+    doi = '10.1103/PhysRevB.91.014307'
+    f = p.add( 'kim2015_fig1.csv', origin = 'D. S. Kim, H. L. Smith, J. L.'
+               ' Niedziela, C. W. Li, D. L. Abernathy and B. Fultz, Phys. Rev.'
+               ' B 91 (2015) 014307', url = f'https://doi.org/{doi}',
+               doi = doi, terms = 'publication-values',
+               retrieved = '2027-01-01', note = 'points digitised from Fig.'
+               ' 1 (vertices of the curves extracted from the vector graphics'
+               ' of the PDF by a script), see the header of the file' )
+    assert f.exists(), f
+
 def main():
     p = fetch.Provenance()
     # keep the entry of the note written by ncdataprep mpsearch:
@@ -427,6 +439,7 @@ def main():
     fetch.janaf( p, 'Si-001', note = 'Cp and S of crystalline Si' )
     fetch.exfor( p, EXFOR )
     tables( p )
+    digitised( p )
     p.write()
 
 if __name__ == '__main__':

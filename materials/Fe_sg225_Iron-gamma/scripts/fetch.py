@@ -28,7 +28,9 @@
 # tables. EXFOR has no measurements of gamma-Fe (see README.md). Also writes
 # the values of tables of publications (the phonon energies at 1428K and the
 # Born-von Karman force constants of Zarestky and Stassis 1987, the lattice
-# parameters and formulae of Seki and Nagata 2005). The note
+# parameters and formulae of Seki and Nagata 2005), and the provenance of
+# the points digitised once from a figure of Mauger et al. 2014 (kept in
+# input/). The note
 # materialsproject.md was written by a search across materials and is kept
 # with its entry.
 
@@ -231,6 +233,19 @@ def tables( p ):
                terms = 'publication-values',
                note = 'values transcribed from the table' ).write_text( text )
 
+def digitised( p ):
+    # Points digitised once from figures (see the headers of the files).
+    doi = '10.1103/PhysRevB.90.064303'
+    f = p.add( 'mauger2014_fig11.csv', origin = (
+        'L. Mauger, M. S. Lucas, J. A. Munoz, S. J. Tracy, M. Kresch, Y. Xiao,'
+        ' P. Chow and B. Fultz, Phys. Rev. B 90 (2014) 064303' ),
+               url = f'https://doi.org/{doi}', doi = doi,
+               terms = 'publication-values', retrieved = '2027-01-01',
+               note = 'points digitised from Fig. 11 (vertices of the curves'
+               ' extracted from the vector graphics of the PDF by a script),'
+               ' see the header of the file' )
+    assert f.exists(), f
+
 def main():
     p = fetch.Provenance()
     p.entries['materialsproject.md'] = p.old['materialsproject.md']
@@ -242,6 +257,7 @@ def main():
     fetch.mp_cif( p, 150, note = 'DFT' )
     fetch.janaf( p, 'Fe-005', note = 'Cp of gamma-Fe' )
     tables( p )
+    digitised( p )
     p.write()
 
 if __name__ == '__main__':

@@ -206,7 +206,7 @@ def validation( q, xs, bragg, ent ):
     return f'''\
 # Validation of {fn} against the total cross sections of single crystals and
 # powders, the heat capacity, the entropy, the Debye-Waller factors from
-# diffraction, and the phonon dispersion.
+# diffraction, the phonon dispersion and phonon spectra.
 
 [[datafile]]
 file = "{P.fn_pdb}"
@@ -363,11 +363,22 @@ gamma = [0, 0]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "No measured phonon spectrum of silicon was found in \
-numbers: those measured by inelastic neutron scattering are published as \
-figures, and as silicon scatters coherently they are not the phonon spectrum \
-without corrections. The measured phonon dispersion, heat capacity and \
-Debye-Waller factors test it instead."
+comment = "Phonon spectra measured by inelastic neutron scattering on a powder \
+by Kim et al. 2015 (digitised from a figure, averaged over a wide range of \
+momentum transfer as silicon scatters coherently, resolution not given), at \
+100 and 300 K, and on request at 1000 and 1500 K. The spectrum of {fn} is the \
+closest in shape at 100 to 300 K (rms difference 12% of the highest value, the \
+DFT curves 16 to 23%), but 1.9 to 2.1% higher in mean energy (the DFT curves \
+0.8 to 2.4% lower). The measured spectra at 100 to 300 K are themselves too \
+soft for the measured entropy: their harmonic entropies are 7.0% (100 K) to \
+1.8% (300 K) above those of NIST-JANAF, which {fn} matches within 1% in phonon \
+energy, while from 600 to 1500 K they agree within 1%. The measured \
+dispersion, heat capacity and Debye-Waller factors are the stronger tests."
+
+[[plot.data]]
+literature = "kim2015_si"
+element = "Si"
+extra_temperatures = [1000, 1500]
 
 [[plot]]
 kind = "total_xs"
@@ -539,6 +550,35 @@ def entropy_numbers():
     return { 'T' : 1000, 'bvk' : -dev( P.out( fn ), 1000 ), 'shift' : shift,
              'dft500' : f'{min( d ):.1f} to {max( d ):.1f}%' }
 
+def export_kim():
+    # Phonon spectra of Kim et al. 2015 at 100, 300 (refrigerator), 1000 and
+    # 1500K, at the digitised points (energies above 0).
+    series = []
+    for r in produce.table( P.kim_file ):
+        t = float( r['T_K'] )
+        if t in ( 100, 300, 1000, 1500 ) and float( r['energy_meV'] ) > 0:
+            if not series or series[-1]['temperature_K'] != t:
+                series.append( { 'temperature_K' : t, 'energy_meV' : [],
+                                 'dos' : [] } )
+            series[-1]['energy_meV'].append( float( r['energy_meV'] ) )
+            series[-1]['dos'].append( max( float( r['dos_per_meV'] ), 0.0 ) )
+    compare.export_literature(
+        'kim2015_si', ref(
+            [ 'D.S.Kim', 'H.L.Smith', 'J.L.Niedziela', 'C.W.Li',
+              'D.L.Abernathy', 'B.Fultz' ], 'Phonon anharmonicity in silicon'
+            ' from 100 to 1500 K', 'Physical Review B 91 (2015) 014307', 2015,
+            '10.1103/PhysRevB.91.014307' ),
+        'Phonon density of states of silicon powder measured by inelastic'
+        ' neutron scattering (incident energy 97.5 meV) at 100 and 300 K in'
+        ' a closed-cycle refrigerator and at 1000 and 1500 K in a furnace,'
+        ' corrected for background, multiple and multiphonon scattering and'
+        ' averaged over 10 1/Aa of momentum transfer, normalised to unity.'
+        ' The resolution is not given. Extracted from the vector graphics of'
+        ' Fig. 1 of the publication (points every 1 meV), negative values'
+        ' set to zero.', 'dos', series,
+        internal_note = 'Vertices of the curves from the PDF, see'
+        ' input/kim2015_fig1.csv.' )
+
 def main():
     cs = produce.curves()
     q = { k : produce.numbers( c ) for k, c in cs.items() }
@@ -552,3 +592,4 @@ def main():
     export_thermo()
     export_msd()
     export_dispersion()
+    export_kim()

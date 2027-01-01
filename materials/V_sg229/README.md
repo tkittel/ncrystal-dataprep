@@ -29,8 +29,8 @@ part, gamma 9.67 mJ/(K^2 mol)):
 
 (J/(K mol).) The harmonic Cv exceeds even the total Cp from 35 to 145K,
 and the entropy exceeds the measured one from 60 to 298K. The entropy
-implies phonon energies 1.6% (electronic part left in) to 5.5% (gamma T
-removed) higher than the curve at 100K, 0.3% to 11.9% at 298K. The
+implies phonon energies 2.9% (electronic part left in) to 10.6% (gamma T
+removed) higher than the curve at 100K, 0.4% to 13.8% at 298K. The
 triage's numbers against NIST-JANAF V-002 (+8.5% at 100K) agree in sign:
 Arblaster 2017 has Cp 13.440 at 100K where JANAF has 13.12, and S(298.15)
 29.644 where JANAF has 28.94.
@@ -42,10 +42,10 @@ spectrum. Its mean energy is 23.1 meV.
 
 Yet the msd at 293K, 0.00696 Aa^2 (B 0.550), equals B=0.55(3) of Butt et
 al. 1988, and is 5.4% below the model of Sears and Shelley 1991 (fitted
-to the spectrum of Page 1967). Phonon energies 12% higher (all scaled, as
-the entropy at 298K implies with gamma T removed) would lower the msd at
-293K by 19%, and change the total cross section by less than 0.15% from
-0.5 to 12 Aa (-0.07% at 4 Aa, -0.14% at 12 Aa), since vanadium scatters
+to the spectrum of Page 1967). Phonon energies 13.8% higher (all scaled,
+as the entropy at 298K implies with gamma T removed) would lower the msd
+at 293K by 22%, and change the total cross section by at most 0.16% from
+0.5 to 12 Aa (-0.08% at 4 Aa, -0.16% at 12 Aa), since vanadium scatters
 almost only incoherently and elastically. So the VDOS is kept (decided
 with the maintainer), and the inconsistency is stated in the header with
 numbers.
@@ -78,6 +78,19 @@ stated).
   and S. A. Shelley, Acta Cryst. A47 (1991) 441,
   https://doi.org/10.1107/S0108767391002970 (tables in `input/*.csv`).
 - NIST-JANAF V-002 (fetched, superseded by Arblaster 2017 below 298K).
+- A. Bosak, M. Hoesch, D. Antonangeli, D. L. Farber, I. Fischer and M.
+  Krisch, Phys. Rev. B 78 (2008) 020301(R),
+  https://doi.org/10.1103/PhysRevB.78.020301: phonon dispersion of a
+  single crystal measured by inelastic X-ray scattering (resolution 3.0
+  meV, p. 1, temperature not stated, presumably room temperature), in Fig.
+  2(a) only (p. 2). Digitised by a script from the vector graphics of the
+  PDF into `input/bosak2008_fig2a.csv` (86 points, two independent
+  extractions identical within 0.001 meV, except the triangles, see
+  Dynamics). Reference slips: the text and the caption of Fig. 2(b)
+  attribute the earlier dispersion from thermal diffuse scattering to Ref.
+  8 (a calculation), it is Ref. 17 (Colella and Batterman 1970), and the
+  caption of Fig. 2(a) attributes the ultrasonic moduli to Ref. 12 (on
+  tantalum), where the text gives Ref. 22.
 - EXFOR search (`ncdataprep exfor '23-V-0' --emax 10` and `'23-V-51'`,
   EXFOR of 2026-09-08): 16 and 12 subentries. Used: 40294002 (Vertebnyi
   et al. 1973), 11634003 (Schmunk et al. 1960), 21278002 (Egelstaff 1953),
@@ -100,6 +113,73 @@ Bragg scattering is tiny in vanadium (0.01 barn at 1 to 1.8 Aa).
 Grid from 2.50 to 49.32 meV. The 0.06% of modes below the grid carry 7.9%
 of the msd at 293K.
 
+### Phonon dispersion of Bosak et al. 2008
+
+The file has a measured spectrum, with no branches to compare. So a
+Born-von Karman model is fitted to the 86 measured energies
+(`dispersion_numbers` in `scripts/plots.py`, `ncdataprep.bvk`): tensor
+force constants of five neighbour shells (13 constants), linear least
+squares on E^2 relative to E^2 of each point, each point on the branch of
+its polarisation (fixed by symmetry along these directions, checked as an
+eigenvector of the dynamical matrix). Branches as labelled in the figure
+and in Table I of the paper: along [xi,xi,0] the circles (T1) are taken as
+polarised along [1,-1,0] and the squares (T2) along [0,0,1], since the
+ultrasonic lines drawn in the panel have slopes of 57.3 and 50.8 meV per
+unit xi (C' and C44, C' the larger) and the circles start on the steeper
+one. The three points at H are drawn once and counted once. rms of the
+fit: 10.6% with 4 constants (two shells), 5.7% with 7, 3.6% with 11, 3.2%
+with 13.
+
+![Phonon dispersion](results/plots/dispersion.svg)
+
+| Branch (points) | rms | mean |
+| --- | --- | --- |
+| Gamma-H L (18) | 2.0% | -0.1% |
+| Gamma-H T (11) | 4.6% | -1.7% |
+| Gamma-P-H L (16) | 2.9% | +0.3% |
+| Gamma-P-H T (13) | 3.4% | +1.4% |
+| Gamma-N L (12) | 1.3% | -0.6% |
+| Gamma-N T2 [0,0,1] (10) | 4.9% | -1.4% |
+| Gamma-N T1 [1,-1,0] (6) | 1.6% | -0.7% |
+
+(model/measured - 1.) The initial slopes of the model along [xi,xi,0],
+49.0 and 56.8 meV per unit xi, are 3.5% and 0.9% below the ultrasonic
+lines of the figure. The largest residuals (5 to 9%) are on T along
+Gamma-H and T2 along Gamma-N, whose anomalous upward bending the paper
+notes (p. 3), and which five shells do not follow.
+
+The spectrum of the model against the curve (`vdos.svg`):
+
+| | curve (Munoz et al.) | model fitted to Bosak et al. |
+| --- | --- | --- |
+| mean energy | 23.10 meV | 23.28 meV |
+| highest energy | 49.32 meV | 32.47 meV (measured 32.68 at H) |
+| modes above 33.5 meV | 2.5% | 0 |
+| Debye temperature at 0K | 353K (E^2 law) | 385K (E^2 law at 0.244 meV), 376K (elastic limit) |
+| msd at 293.15K | 0.00696 Aa^2 (Butt et al. -0.0 sigma) | 0.00626 (-10.1%, -1.8 sigma) |
+| Cv/(Cp - gamma T) - 1 at 50, 100, 298K | +30.0%, +14.1%, +8.0% | +20.3%, +12.9%, +8.0% |
+| energies from S at 100, 200, 298K | +2.9%, +2.1%, +0.4% | -0.2%, -0.1%, -1.7% |
+| energies from S - gamma T at 100, 200, 298K | +10.6%, +12.0%, +13.8% | +7.1%, +9.5%, +11.4% |
+
+The model removes the tail above the highest measured energy and 10 of the
+30% excess heat capacity at 50K, but is 10% below the measured B at 293K.
+The measured dispersion agrees with the entropy of Arblaster with the
+electronic part left in (within 2% from 100 to 298K), and is 7 to 11% too
+soft for that with gamma T (the value of the normal state at low
+temperatures) removed: the electronic part at these temperatures is likely
+smaller than gamma T, which makes the "gamma T removed" numbers above an
+upper bound. The model is not clearly better than the curve (msd,
+and a fit of 13 constants to one figure), and the effect on cross sections
+is at most 0.16% either way, so it is not proposed.
+
+Triangles (L along Gamma-N): the point of the marker that is the data
+point is not stated. The box centre is used, the centroid is 0.12 meV
+lower (0.67% on average, 2.0% at the lowest point, 5.83 meV). With the
+centroids the rms of that branch goes from 1.3 to 1.5%, the force
+constants change by at most 0.08 N/m, the mean energy of the spectrum by
+-0.07%, the msd by +0.09% and the elastic limit by less than 0.1K: it does
+not matter here.
+
 ![msd](results/plots/msd.svg)
 
 ## Validation
@@ -120,13 +200,18 @@ al. against 4.90 b in NCrystal), element data rather than the file.
 Delivered to ncrystal-datalib (`results/datalib/`): total cross sections
 (5 sets shown, 5 on request, from 0.1 micro-eV), heat capacity and
 entropy (Arblaster 2017, with gamma), msd (Butt et al., Sears and
-Shelley). Missing: a measured phonon spectrum as data (the curve is digitised
+Shelley), phonon dispersion (Bosak et al. 2008, digitised, data only).
+Missing: a measured phonon spectrum as data (the curve is digitised
 from a figure of Munoz et al.), heat capacity over 298K (not transcribed).
 
 ## Open issues
 
 - The VDOS has too many modes at low energies (see the table). Replacing
   it (e.g. with DFT phonons of mp-146 or a fit to the measured dispersion)
-  would make the heat capacity consistent, at an effect on the total cross
-  section of less than 0.15%. Decided with the maintainer: kept, not on
-  the shortlist for a further round, as the effect is negligible.
+  would make the heat capacity more consistent, at an effect on the total
+  cross section of at most 0.16%. Decided with the maintainer: kept, not
+  on the shortlist for a further round, as the effect is negligible. A
+  fit to the dispersion of Bosak et al. 2008 (Dynamics) confirms the
+  direction (no modes above 32.5 meV, Cv at 50K 20% instead of 30% above
+  Cp - gamma T) but gives an msd 10% below the measured B, so it does not
+  change that decision.

@@ -5,6 +5,7 @@ spectrum measured by inelastic neutron scattering by Munoz et al. 2011.
 
 The spectrum has too many modes at low energies: its heat capacity exceeds
 the evaluated Cp (Arblaster 2017) by 14.5% at 50K, and the measured entropy
-implies phonon energies 5.5% higher at 100K and up to 12% higher at 298K.
-Its msd at 293K matches the measured B=0.55(3)Aa^2. Phonons 12% stiffer
-change the total cross section by less than 0.15% from 0.5 to 12Aa.
+implies phonon energies up to 11% higher at 100K and 14% at 298K. It has a
+tail above the highest energy of the dispersion measured by Bosak et al.
+2008. Its msd at 293K matches the measured B=0.55(3)Aa^2. Phonons 14%
+stiffer change the total cross section by at most 0.16% from 0.5 to 12Aa.

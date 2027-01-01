@@ -112,6 +112,16 @@ Fe_sg225_Iron-gamma.ncmat of NCrystal 4.4.6:
 - V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
   https://doi.org/10.1107/S0108767391002970: model of the Debye-Waller
   factor fitted to the same DOS (Table 1).
+- L. Mauger, M. S. Lucas, J. A. Munoz, S. J. Tracy, M. Kresch, Y. Xiao, P.
+  Chow and B. Fultz, Phys. Rev. B 90 (2014) 064303,
+  https://doi.org/10.1103/PhysRevB.90.064303: phonon spectra of fcc 57Fe
+  measured by nuclear resonant inelastic X-ray scattering at 1210 and
+  1265K (resolution 2.3 meV FWHM, p. 2), with a spectrum the authors
+  calculated from the force constants of Zarestky and Stassis at 1428K,
+  convolved with that resolution (p. 8), in Fig. 11 (p. 8) only.
+  Digitised by a script from the vector graphics of the PDF into
+  `input/mauger2014_fig11.csv` (two independent extractions, differences
+  at most 0.019% of the peak of each curve).
 - EXFOR: no measurement on gamma-iron (triage search). Phonons: phonondb
   has no elemental metals, the Materials Project no phonons for mp-150.
 
@@ -188,6 +198,37 @@ calculated curve is the one the publication describes, without the
 digitisation, and reproduces the measured dispersion and elastic constants.
 It is proposed in `output/` with the corrected cell.
 
+### Phonon spectra of Mauger et al. 2014
+
+The measured spectra have the energies of 57Fe (95% enriched foil), 0.9%
+below those of natural iron with the same force constants, and the
+resolution in them. The curves are compared with their energies lowered
+so, broadened by a Gaussian of 2.3 meV FWHM and normalised over 0 to 40
+meV like the spectra (`plot_nrixs` and `nrixs_numbers` in
+`scripts/plots.py`): measured/curve - 1 of the mean energy, the peaks of
+the transverse and longitudinal modes (meV) and the rms difference from 4
+meV up, relative to the highest value of the spectrum:
+
+![Phonon spectra of Mauger et al.](results/plots/nrixs.svg)
+
+| Spectrum (peaks) | file (peaks 20.8, 29.0) | proposed (20.7, 28.9) |
+| --- | --- | --- |
+| 1210K (21.0, 30.4) | +2.8%, rms 23.4% | +3.9%, rms 22.3% |
+| 1265K (21.0, 30.5) | +0.8%, rms 22.0% | +1.8%, rms 20.9% |
+| 1428K, model of the authors (21.0, 29.5) | +2.7%, rms 8.3% | +3.8%, rms 8.9% |
+
+The mean energies agree within 1 to 4%, but the measured longitudinal
+peak is much broader than that of either curve, with its maximum 1.5 meV
+higher and weight up to 37 meV: the paper notes (p. 8) that the measured
+spectra are significantly broader than the one calculated from the
+dispersion, possibly lifetime broadening. A harmonic curve can not have
+that, and the two curves differ from each other far less than from the
+measurement, so the spectra do not decide between them. The model curve of
+the authors at 1428K is closer to the curves with the energies of natural
+iron (mean energy +1.8% and +2.8%, rms 5.4% and 5.9%) than with those of
+57Fe: the figure apparently shows it without the mass of 57Fe, and even so
+its longitudinal peak is 0.2 to 0.3 meV higher than that of the curves.
+
 ### Other checks
 
 msd of the file against the model of Sears and Shelley (fitted to the
@@ -213,11 +254,11 @@ On the validation page (`results/datalib/`, written for the proposed file
 `output/Fe_sg225_Iron-gamma.ncmat`): the summary, the phonon dispersion
 measured at 1428K (Table I of Zarestky and Stassis) against the branches of
 their force constants (Table II), from which the proposed VDOS is
-calculated, and the VDOS, with the reason why there is no measured
-spectrum.
+calculated, and the VDOS with the spectra of Mauger et al. 2014 at 1210
+and 1265K (57Fe, not the model curve at 1428K).
 
-Missing: total cross sections, displacements and phonon spectra of
-gamma-iron (none found).
+Missing: total cross sections and displacements of gamma-iron (none
+found).
 
 ## Open issues
 
@@ -240,5 +281,9 @@ gamma-iron (none found).
   35 (1987) 4500, https://doi.org/10.1103/PhysRevB.35.4500
 - V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
   https://doi.org/10.1107/S0108767391002970
+- L. Mauger, M. S. Lucas, J. A. Munoz, S. J. Tracy, M. Kresch, Y. Xiao, P.
+  Chow and B. Fultz, "Nonharmonic phonons in alpha-iron at high
+  temperatures", Phys. Rev. B 90 (2014) 064303,
+  https://doi.org/10.1103/PhysRevB.90.064303
 - M. W. Chase, NIST-JANAF Thermochemical Tables, Fourth Edition, J. Phys.
   Chem. Ref. Data, Monograph 9 (1998), table Fe-005

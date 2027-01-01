@@ -1,12 +1,12 @@
 summary = """
 Pure gamma-iron (austenite) in its fcc structure, which at atmospheric pressure exists only from 1184 to 1665K (NIST-JANAF). The lattice parameter, a=3.6558Aa, is that at 1300K by a straight line through the measurements of Seki and Nagata (2005), whose own formula lies 0.06% higher. The VDOS is calculated from the force constants that Zarestky and Stassis (1987) fitted to the phonons they measured at 1428K: they reproduce the 85 measured energies within 2.8% (rms). The site is cubic, so displacements are isotropic.
 
-NCrystal uses 293.15K unless a temperature is given, where pure gamma-iron does not exist: the mean squared displacement is then 0.0073Aa^2 instead of 0.0312Aa^2 at 1300K. For austenitic steels at room temperature the cell would be about 2% smaller. No measured displacements, total cross sections or phonon spectra of gamma-iron were found. Magnetic scattering is not included.
+NCrystal uses 293.15K unless a temperature is given, where pure gamma-iron does not exist: the mean squared displacement is then 0.0073Aa^2 instead of 0.0312Aa^2 at 1300K. For austenitic steels at room temperature the cell would be about 2% smaller. No measured displacements or total cross sections of gamma-iron were found. Spectra measured at 1210 and 1265K (Mauger et al. 2014) agree in mean energy within 4%. Magnetic scattering is not included.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of Fe_sg225_Iron-gamma.ncmat against the phonon dispersion
-# measured at 1428 K.
+# measured at 1428 K and phonon spectra measured at 1210 and 1265 K.
 
 [[plot]]
 kind = "dispersion"
@@ -28,4 +28,8 @@ vdos_of_cfg = ""
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "No measured phonon spectrum of gamma-iron was found: the spectrum of Fe_sg225_Iron-gamma.ncmat is calculated from the force constants fitted to phonons measured at 1428 K by Zarestky and Stassis 1987 (see the dispersion plot). No total cross sections or displacements of gamma-iron were found either."
+comment = "Spectra of 57Fe measured at 1210 and 1265 K by Mauger et al. 2014 (nuclear resonant inelastic X-ray scattering, digitised from a figure), with the energies of 57Fe, 0.9% below those of natural iron, and the resolution of 2.3 meV not removed. The spectrum of Fe_sg225_Iron-gamma.ncmat is calculated from the force constants fitted to phonons measured at 1428 K by Zarestky and Stassis 1987 (see the dispersion plot). With its energies so lowered and broadened by the resolution, its mean energy is 3.9% (1210 K) and 1.8% (1265 K) below those measured. The measured longitudinal peak is much broader, and its maximum higher (30.4 against 28.9 meV), as the publication notes (p. 8). No total cross sections or displacements of gamma-iron were found."
+
+[[plot.data]]
+literature = "mauger2014_fe_gamma"
+element = "Fe"

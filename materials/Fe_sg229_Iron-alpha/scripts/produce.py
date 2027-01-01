@@ -185,8 +185,8 @@ nuclear resonant scattering at 30 to 130K [9] give an excess of {c_low} at
 temperatures, which explains part of the excess only. Its Debye temperature
 at 0K is 458K (465(3)K [4], and {th_mink}K from the force constants of
 Minkiewicz et al.). The entropy [4] less the electronic part implies phonon
-energies 1.7 to 1.9% higher than those of the curve at 100 to 200K, and 0.9%
-higher at 298K.
+energies 3.8% higher than those of the curve at 100K, 2.4% at 200K and 1.0%
+at 298K.
 
 The entropies of the phonon spectra measured from 510 to 1180K [9] imply
 phonon energies {soft} below those of the curve, which is harmonic: with its
@@ -320,8 +320,8 @@ Debye temperature at 0K is {th0}K (465(3)K [4]).
 # et al., Cv/Cv-1 against Desai at 40 to 60K and the Debye temperature at 0K
 # (K).
 quoted_old = { 'dc_mink' : '0.6%', 'dc_abou' : '0.9%', 'th_mink' : '466',
-               'c_low' : '2 to 10%', 'c_rt' : '9 to 17%', 'soft' : '3 to 23%',
-               'dmsd773' : '19%', 'dmsd1000' : '33%' }
+               'c_low' : '2 to 10%', 'c_rt' : '9 to 17%', 'soft' : '3 to 21%',
+               'dmsd773' : '19%', 'dmsd1000' : '34%' }
 quoted = { 'minkiewicz' : { 'rms' : '2.2', 'msd' : '0.00429', 'b' : '0.339',
                             'dmsd' : '3.2%', 'c4060' : '14 to 19%',
                             'th0' : '466' },

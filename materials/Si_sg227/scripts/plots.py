@@ -25,7 +25,8 @@
 # Nelin (1972), msd against diffraction, heat capacity against Flubacher et
 # al. (1959), heat capacity and entropy against NIST-JANAF, single crystal
 # cross sections against EXFOR (measured over calculated), and polycrystal
-# cross sections of the files compared. Also the files for
+# cross sections of the files compared, and the phonon spectra measured by
+# Kim et al. (2015) from 100 to 1500K. Also the files for
 # ncrystal-datalib, with the proposed file as the data file of the
 # material. Numbers quoted in README.md and the validation texts are
 # printed.
@@ -251,6 +252,108 @@ def plot_thermo():
     review.plot_thermo( dyn(), 'Si-001', 1, 1600,
                         ( 100, 200, 298.15, 500, 1000, 1500 ) )
 
+# Phonon spectra of Kim et al. 2015 (Fig. 1, digitised): file, energy grid
+# (meV), windows (meV) of the transverse acoustic and optical peaks, and the
+# temperatures of the tables (100 to 300K in a refrigerator, 301K and up in
+# a furnace).
+kim_file = 'kim2015_fig1.csv'
+kim_x = np.arange( 0.0, 80.05, 0.1 )
+kim_peaks = ( ( 12, 22 ), ( 55, 67 ) )
+kim_temps = ( 100, 200, 300, 301, 600, 1000, 1500 )
+
+def kim():
+    # {T: DOS on kim_x (1/meV, normalised over 0 to 80 meV)}, linear between
+    # the points, negative values set to zero.
+    d = {}
+    for r in produce.table( kim_file ):
+        e, g = d.setdefault( int( r['T_K'] ), ( [], [] ) )
+        e.append( float( r['energy_meV'] ) )
+        g.append( float( r['dos_per_meV'] ) )
+    out = {}
+    for t, ( e, g ) in d.items():
+        y = np.clip( np.interp( kim_x, e, g, right = 0.0 ), 0.0, None )
+        out[t] = y / np.trapezoid( y, kim_x )
+    return out
+
+def kim_curve( f ):
+    # VDOS of a file on kim_x (1/meV, normalised).
+    E, g = compare.full_vdos( f )
+    y = np.interp( kim_x, 1e3 * E, 1e-3 * g, right = 0.0 )
+    return y / np.trapezoid( y, kim_x )
+
+def kim_stats( y ):
+    # Mean energy (meV) and peak energies (meV) of a DOS on kim_x.
+    m = np.trapezoid( kim_x * y, kim_x )
+    return m, [ kim_x[np.argmax( np.where( ( kim_x >= lo ) & ( kim_x < hi ),
+                                           y, -1 ) )] for lo, hi in kim_peaks ]
+
+def kim_entropy( y, t ):
+    # Harmonic entropy (J/(K mol)) of a DOS on kim_x at t (K).
+    return compare.entropy( 1e-3 * kim_x[1:], 1e3 * y[1:], t )
+
+def kim_numbers():
+    # Measured: mean energy, peaks, harmonic entropy. Each curve: mean energy
+    # and rms difference (from 4 meV, of the highest measured value) against
+    # the spectra, and the change of its phonon energies that gives the
+    # entropy of the measured spectrum (no resolution is removed or added:
+    # the paper gives none).
+    d = kim()
+    for t, y in sorted( d.items() ):
+        m, pk = kim_stats( y )
+        print( f'Kim et al. {t}K: mean energy {m:.2f} meV, peaks '
+               + ' '.join( f'{v:.0f}' for v in pk ) + ' meV, S '
+               f'{kim_entropy( y, t ):.3f} J/(K mol)' )
+    Tj, _, Sj = compare.janaf( 'Si-001' )
+    print( 'Kim et al., entropy of the spectra/NIST-JANAF-1: ' + ', '.join(
+        f'{t}K {kim_entropy( d[t], t ) / Sj[Tj == t][0] - 1:+.1%}'
+        for t in kim_temps if t in Tj ) )
+    s, ds = produce.flubacher_s298()
+    print( f'Kim et al. 300K at 298.15K: S {kim_entropy( d[300], 298.15 ):.3f}'
+           f', Flubacher {s:.3f}({1000 * ds:.0f}) J/(K mol)' )
+    for lbl, f in dyn():
+        E, g = compare.full_vdos( f )
+        yc = kim_curve( f )
+        mc, pc = kim_stats( yc )
+        k = kim_x >= 4
+        def rms( t, yc = yc, k = k ):
+            return np.sqrt( np.mean( ( yc[k] - d[t][k] )**2 ) ) / d[t].max()
+        def shift( t, E = E, g = g ):
+            return compare.softening( E, g, [ t ],
+                                      [ kim_entropy( d[t], t ) ] )[0]
+        print( f'{lbl}: mean energy {mc:.2f} meV, peaks '
+               + ' '.join( f'{v:.1f}' for v in pc ) + ' meV; T, measured/'
+               'curve-1 of the mean energy, rms difference, energies from'
+               ' the entropy of the spectrum: ' + ', '.join(
+                   f'{t}K {kim_stats( d[t] )[0] / mc - 1:+.1%} '
+                   f'{rms( t ):.1%} {shift( t ):+.1%}' for t in kim_temps ) )
+
+def plot_kim():
+    d = kim()
+    plt = plots.plt()
+    fig, axs = plt.subplots( 1, 2, figsize = ( 9.0, 3.6 ),
+                             layout = 'constrained' )
+    lbls = [ lb for lb, _ in dyn() ]
+    for ( lbl, f ), st in zip( dyn(), compare.styles( lbls ), strict = True ):
+        axs[0].plot( kim_x, kim_curve( f ), label = lbl, **st )
+        axs[1].axhline( kim_stats( kim_curve( f ) )[0], label = lbl, **st )
+    for t, mk in ( ( 100, 'o' ), ( 300, 's' ) ):
+        axs[0].plot( kim_x[::20], d[t][::20], mk, ms = 3, mfc = 'none',
+                     color = 'k', label = compare.measured(
+                         f'Kim et al. 2015, {t} K (digitised)' ) )
+    ts = sorted( d )
+    axs[1].plot( ts, [ kim_stats( d[t] )[0] for t in ts ], 'ko', ms = 4,
+                 mfc = 'none', label = compare.measured(
+                     'Kim et al. 2015 (digitised)' ) )
+    axs[0].set_xlabel( 'Energy [meV]' )
+    axs[0].set_ylabel( 'DOS [1/meV]' )
+    axs[0].set_xlim( 0, 80 )
+    axs[0].set_ylim( 0, None )
+    axs[1].set_xlabel( 'Temperature [K]' )
+    axs[1].set_ylabel( 'Mean energy [meV]' )
+    for ax in axs:
+        ax.legend( frameon = False, fontsize = 6 )
+    plots.save( fig, 'kim.svg' )
+
 def crystal_xs( f, T, E ):
     sc = NC.createScatter( f'{f};temp={T}K;comp=inelas,incoh_elas' )
     ab = NC.createAbsorption( f'{f};temp={T}K' )
@@ -357,6 +460,8 @@ def main():
     plot_msd()
     plot_heatcapacity()
     plot_thermo()
+    plot_kim()
+    kim_numbers()
     plot_crystals()
     plot_xs()
     import datalib

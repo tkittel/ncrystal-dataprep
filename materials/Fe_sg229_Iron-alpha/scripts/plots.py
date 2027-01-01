@@ -265,7 +265,7 @@ def mauger_numbers():
         if lbl == lbl_old:
             k = np.isin( tm, ( 510, 773, 1000, 1180 ) )
             m0 = compare.scaled_msd( f, tm[k], np.ones( k.sum() ) )
-            m1 = compare.scaled_msd( f, tm[k], np.exp( d[k] ) )
+            m1 = compare.scaled_msd( f, tm[k], 1 + d[k] )
             print( '  msd (Aa^2) of the curve and with its energies scaled as'
                    ' the entropy implies:', ', '.join(
                        f'{t:g}K {a:.5f} {b:.5f} ({b / a - 1:+.0%})' for t, a, b
@@ -275,7 +275,8 @@ def mauger_numbers():
     k = ( T >= 40 ) & ( T <= 60 )
     meas = abouhelal()
     print( 'Fits of Mauger et al. 2014: table, T, Cv/Cv(Desai)-1 at 40 to 60K,'
-           ' 20K, 80K, 100K, Debye temperature at 0K, S (57Fe) / S(measured)'
+           ' 20K, 80K, 100K, Debye temperature at 0K (elastic limit), S (57Fe)'
+           ' / S(measured)'
            ' - 1, msd at 293.15K, mean energy, branches against Abou-Helal'
            ' (rms, mean):' )
     for t in ( 2, 3 ):
@@ -297,11 +298,190 @@ def mauger_numbers():
                    f' {100 * r[k].max():+.1f}%, {100 * r[T == 20][0]:+.1f}%,'
                    f' {100 * r[T == 80][0]:+.1f}%,'
                    f' {100 * r[T == 100][0]:+.1f}%,'
-                   f' {compare.theta0( x, g ):.0f}K, {100 * s:+.1f}%,'
+                   f' {sound_theta0( produce.shells( key ) ):.0f}K,'
+                   f' {100 * s:+.1f}%,'
                    f' {bvk.msd( Ew, mass, 293.15 ):.5f} Aa^2,'
                    f' {1e3 * np.trapezoid( x * g, x ):.2f} meV,'
                    f' {100 * np.sqrt( ( a**2 ).mean() ):.1f}%'
                    f' {100 * a.mean():+.1f}%' )
+
+def sound_theta0( shells ):
+    # Debye temperature at 0K (K) of the sound velocities of a force
+    # constant model (the elastic limit): all branches at |q| = 1e-4 (2pi/a)
+    # in 20000 random directions. Velocities scale as a and the number
+    # density as a^-3, so it does not depend on the cell (a = 1 here).
+    u = compare.random_directions( 20000, seed = 2 )
+    hv = bvk.energies( shells, mass, 1e-4 * u ) / ( 2e-4 * np.pi )
+    ed3 = 36 * np.pi**2 / ( hv**-3.0 ).sum( axis = 1 ).mean()
+    return float( ed3**( 1 / 3 ) * 1e-3 / compare.KB )
+
+# Phonon spectra of 57Fe of Mauger et al. 2014 (Fig. 1, digitised): the
+# resolution (2.3 meV FWHM, p. 2, taken as Gaussian) is not removed, and
+# below 4 meV the spectra are an extrapolation (p. 6). The curves are
+# compared with their energies lowered to those of 57Fe (m57), broadened by
+# the resolution and normalised over 0 to 50 meV like the spectra. Series
+# at room temperature and below, the rows of Table II of the Supplemental
+# Material at 300K, and the windows (meV) of the three peaks.
+nrixs_file = 'mauger2014_fig1.csv'
+nrixs_fwhm = 2.3
+nrixs_emin = 4.0
+nrixs_rt = ( '298K', '299K', '300K_a', '300K_b' )
+nrixs_cold = ( '30K', '50K', '130K' )
+nrixs_extra = ( '773K', '1180K' )
+rows300 = ( 5, 6 )
+peak_windows = ( ( 19, 25 ), ( 25, 31 ), ( 31, 39 ) )
+
+def nrixs():
+    # {series: (T, E in meV, g in 1/meV)} of Fig. 1 of Mauger et al.
+    out = {}
+    for r in table( nrixs_file ):
+        _, e, g = out.setdefault( r['series'], ( float( r['T_K'] ), [], [] ) )
+        e.append( float( r['energy_meV'] ) )
+        g.append( float( r['dos_per_meV'] ) )
+    return { k : ( t, np.array( e ), np.array( g ) )
+             for k, ( t, e, g ) in out.items() }
+
+def nrixs_grid( Em, gm ):
+    # A measured spectrum on a grid of 0.1 meV (linear between the
+    # vertices, as they were drawn).
+    x = np.arange( 0.0, Em[-1], 0.1 )
+    return x, np.interp( x, Em, gm )
+
+def nrixs_curve( E, g, x ):
+    # A VDOS (E in eV, as from full_vdos) as Mauger et al. would measure it,
+    # at the energies x (meV): energies of 57Fe, broadened, normalised over x.
+    e = 1e3 * m57 * E
+    s = nrixs_fwhm / np.sqrt( 8 * np.log( 2 ) )
+    k = np.exp( -0.5 * ( ( e[None, :] - x[:, None] ) / s )**2 )
+    y = np.trapezoid( k * g, e, axis = 1 )
+    return y / np.trapezoid( y, x )
+
+def dos_stats( x, y, ym = None ):
+    # Mean energy (meV) and the energies (meV) of the highest points in the
+    # peak windows of a spectrum y at x, and with a measured one ym the rms
+    # of y - ym from nrixs_emin up, relative to the highest value of ym.
+    m = np.trapezoid( x * y, x ) / np.trapezoid( y, x )
+    pk = [ x[np.argmax( np.where( ( x >= lo ) & ( x < hi ), y, -1 ) )]
+           for lo, hi in peak_windows ]
+    if ym is None:
+        return m, pk
+    k = x >= nrixs_emin
+    return m, pk, np.sqrt( np.mean( ( y[k] - ym[k] )**2 ) ) / ym.max()
+
+def curves300():
+    # Label and VDOS of the fits of Table II of Mauger et al. at 300K
+    # (128^3 mesh, as a data file: E^2 below the first point).
+    out = []
+    for i in rows300:
+        x, g = bvk.curve( produce.model( f'mauger2_{i}', 128 ) )
+        out.append( ( compare.candidate(
+            'force constants of Mauger et al. 2014 (300 K,'
+            f' {( "first", "second" )[i - rows300[0]]} row of Table II)' ),
+                     compare.full_curve( ( x[0], x[-1] ), g ) ) )
+    return out
+
+def nrixs_numbers():
+    # Printed: mean energies of all spectra of Mauger et al., the rms
+    # differences between the four at room temperature, and for each curve
+    # (the data files and the fits at 300K) against those at room
+    # temperature and below: measured/curve - 1 of the mean energy, peaks,
+    # rms difference. Then for the fits at 300K against the curve of the
+    # file of NCrystal 4.4.6: Debye temperature at 0K from the E^2 law at
+    # the first point and from the sound velocities, mean energy, msd at
+    # 293.15K and Cv against Desai at 40 to 60K.
+    d = nrixs()
+    print( 'Mauger et al. 2014, Fig. 1: T, mean energy (meV), harmonic entropy'
+           ' (k_B) against Table I:' )
+    sm = mauger_s()[1]
+    for ( s, ( t, Em, gm ) ), st in zip( d.items(), sm, strict = True ):
+        x, y = nrixs_grid( Em, gm )
+        ds = ( compare.entropy( 1e-3 * x, 1e3 * y, t ) - st ) / compare.R
+        print( f'  {s} {t:g}K {dos_stats( x, y )[0]:.2f} {ds:+.3f}' )
+    rt = [ nrixs_grid( *d[s][1:] ) for s in nrixs_rt ]
+    dd = []
+    for i, ( xa, ya ) in enumerate( rt ):
+        for xb, yb in rt[i + 1:]:
+            n = min( len( xa ), len( xb ) )
+            k = xa[:n] >= nrixs_emin
+            dd.append( np.sqrt( np.mean( ( ya[:n] - yb[:n] )[k]**2 ) )
+                       / ya.max() )
+    print( f'  rms differences between the spectra at room temperature:'
+           f' {100 * min( dd ):.1f} to {100 * max( dd ):.1f}%' )
+    cs = [ ( lbl, compare.full_vdos( f ) ) for lbl, f in files() ]
+    cs += curves300()
+    for lbl, ( E, g ) in cs:
+        em = 1e3 * m57 * np.trapezoid( E * g, E )
+        print( f'{lbl}: mean energy (57Fe) {em:.2f} meV; against Mauger'
+               ' et al.: measured/curve-1 of the mean energy, peaks'
+               ' measured/curve (meV), rms difference:' )
+        for s in nrixs_cold + nrixs_rt:
+            x, ym = nrixs_grid( *d[s][1:] )
+            y = nrixs_curve( E, g, x )
+            mm, pm = dos_stats( x, ym )
+            mc, pc, r = dos_stats( x, y, ym )
+            print( f'  {s} {100 * ( mm / mc - 1 ):+.1f}%, ' + ' '.join(
+                f'{a:.1f}/{b:.1f}' for a, b in zip( pm, pc, strict = True ) )
+                   + f', {100 * r:.1f}%' )
+    T, cp = desai_cp()
+    cvm, _ = lattice( T, cp )
+    k = ( T >= 40 ) & ( T <= 60 )
+    f0 = files()[0][1]
+    E0, g0 = compare.full_vdos( f0 )
+    m0 = NC.createInfo( f'{f0};temp=293.15K' ).atominfos[0].msd
+    print( f'{lbl_old}: Debye temperature at 0K from the E^2 law at the first'
+           f' point {compare.theta0_e2( f0 ):.1f}K, mean energy'
+           f' {1e3 * np.trapezoid( E0 * g0, E0 ):.2f} meV, msd at 293.15K'
+           f' {m0:.5f} Aa^2' )
+    for i, ( lbl, ( E, g ) ) in zip( rows300, curves300(), strict = True ):
+        key = f'mauger2_{i}'
+        e0 = E[E > 0][49]
+        th2 = ( 3 * e0**2 / np.interp( e0, E, g ) )**( 1 / 3 ) / compare.KB
+        msd = bvk.msd( produce.model( key, 128 ), mass, 293.15 )
+        r = cv_of( E, g, T[k] ) / cvm[k] - 1
+        print( f'{lbl}: Debye temperature at 0K from the E^2 law at the first'
+               f' point ({1e3 * e0:.3f} meV) {th2:.1f}K, elastic limit'
+               f' {sound_theta0( produce.shells( key ) ):.1f}K, mean energy'
+               f' {1e3 * np.trapezoid( E * g, E ):.2f} meV, msd at 293.15K'
+               f' {msd:.5f} Aa^2 ({msd / m0 - 1:+.1%} against the curve), Cv'
+               f' against Desai at 40 to 60K {100 * r.min():+.1f} to'
+               f' {100 * r.max():+.1f}%' )
+
+def plot_nrixs( plt ):
+    # The curves against the spectra of Mauger et al. at room temperature
+    # and at 30K, and the mean energies of all the spectra against T.
+    d = nrixs()
+    fig, axs = plt.subplots( 3, 1, figsize = ( 6.4, 9.0 ),
+                             layout = 'constrained' )
+    x = np.arange( 0.0, 50.0, 0.1 )
+    for ( lbl, f ), st in styled():
+        E, g = compare.full_vdos( f )
+        y = nrixs_curve( E, g, x )
+        for ax in axs[:2]:
+            ax.plot( x, y, label = lbl, **st )
+        axs[2].axhline( dos_stats( x, y )[0], **st )
+    for ax, ss in ( ( axs[0], nrixs_rt ), ( axs[1], ( '30K', ) ) ):
+        for s, mk in zip( ss, 'os^v', strict = False ):
+            _, Em, gm = d[s]
+            ax.plot( Em, gm, mk, ms = 2.5, mfc = 'none', mew = 0.6,
+                     color = 'k', label = compare.measured(
+                         f'Mauger et al. 2014, {s} (57Fe, digitised)' ) )
+        ax.set_xlim( 0, 50 )
+        ax.set_ylim( 0, None )
+        ax.set_xlabel( 'Energy of 57Fe [meV]' )
+        ax.set_ylabel( 'DOS [1/meV]' )
+        ax.legend( frameon = False, fontsize = 6 )
+    axs[0].set_title( 'broadened by 2.3 meV (FWHM), room temperature',
+                      fontsize = 9 )
+    axs[1].set_title( '30 K', fontsize = 9 )
+    tt = [ v[0] for v in d.values() ]
+    mm = [ dos_stats( *nrixs_grid( *v[1:] ) )[0] for v in d.values() ]
+    axs[2].plot( tt, mm, 'ko', ms = 3, mfc = 'none', label = compare.measured(
+        'mean energy of the spectra of Mauger et al. 2014 (57Fe, digitised)' ) )
+    axs[2].set_xlabel( 'Temperature [K]' )
+    axs[2].set_ylabel( 'Mean energy [meV]' )
+    axs[2].set_xlim( 0, 1200 )
+    axs[2].legend( frameon = False, fontsize = 6 )
+    plots.save( fig, 'nrixs.svg' )
 
 def thermo_numbers( f ):
     # Cv of the curve against the lattice part of the Cp of Desai: mean
@@ -332,7 +512,7 @@ def thermo_numbers( f ):
     Tj, cpj, Sj = janaf_ref()
     cvj, _ = lattice( Tj, cpj )
     return { 'rows' : rows, 's' : sc / sm - 1, 'su' : su / sm,
-             'dlnE' : ( sc - sm ) / ( 3 * compare.R ),
+             'dlnE' : compare.softening( E, g, at, sm ),
              'theta0' : compare.theta0( E, g ), 'T' : T, 'r' : r, 'u' : u,
              'janaf' : ( Tj, cv_of( E, g, Tj ) / cvj - 1,
                          compare.softening( E, g, Tj, Sj, gamma ) ) }
@@ -654,8 +834,8 @@ def summary():
 
 validation = """\
 # Validation of Fe_sg229_Iron-alpha.ncmat against measured total cross
-# sections, Debye-Waller factor and phonon dispersion, and evaluated heat
-# capacities and entropies.
+# sections, Debye-Waller factor, phonon dispersion and phonon spectra, and
+# evaluated heat capacities and entropies.
 
 [[datafile]]
 file = "Fe_sg229_Iron-alpha_minkiewicz.ncmat"
@@ -836,13 +1016,13 @@ comment = "Entropies integrated from the heat capacities of Desai 1986 \
 (on request, 0.9% higher at 298.15 K), less the electronic part. The \
 entropy of Fe_sg229_Iron-alpha.ncmat is 12% too high at 50 K and 8% at 100 \
 K (uncertainty about 2%). The entropies of Desai 1986 imply phonon energies \
-1.7 to 1.9% higher than those of the curve at 100 to 200 K and 0.9% higher \
-at 298 K, those of NIST-JANAF 1.1% higher at 100 to 200 K and equal at 298 K \
-(the magnetic part of the entropy is not separated). The phonon spectra of \
-57Fe measured by Mauger et al. 2014 (not shown, another isotope) give \
-entropies 6% (50 K) and 2% (130 K) lower than the curve with the mass of \
-57Fe, and within 1.2% at 298 to 300 K. Their spectra from 510 to 1180 K \
-imply phonon energies 3 to 23% below those of the curve, which is harmonic."
+3.8% higher than those of the curve at 100 K, 2.4% at 200 K and 1.0% at 298 \
+K, those of NIST-JANAF 2.4% at 100 K, 1.4% at 200 K and equal at 298 K (the \
+magnetic part of the entropy is not separated). The phonon spectra of 57Fe \
+measured by Mauger et al. 2014 (not shown, another isotope) give entropies \
+6% (50 K) and 2% (130 K) lower than the curve with the mass of 57Fe, and \
+within 1.2% at 298 to 300 K. Their spectra from 510 to 1180 K imply phonon \
+energies 3 to 21% below those of the curve, which is harmonic."
 xmin = 2
 xmax = 300
 
@@ -882,10 +1062,22 @@ element = "Fe"
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "No measured phonon spectrum of iron is shown: the partial \
-spectrum of 57Fe of Toellner et al. 1997 (nuclear resonant inelastic \
-scattering), against which the curve was validated, is not among the data \
-used."
+comment = "Spectra of 57Fe measured by Mauger et al. 2014 (nuclear resonant \
+inelastic X-ray scattering, digitised from a figure), with the energies of \
+57Fe, 0.9% below those of natural iron, the resolution of 2.3 meV not \
+removed, and below 4 meV an extrapolation. With its energies so lowered and \
+broadened by the resolution, the curve of Fe_sg229_Iron-alpha.ncmat is \
+within 1.6 to 3.6% (rms, of the highest value) of the four spectra at 298 \
+to 300 K, which differ by 1.9 to 4.8% among themselves, and their mean \
+energies are 0.2% below to 1.3% above that of the curve. The spectra at 30 \
+to 130 K (on request) have mean energies 1.9 to 3.1% above it and the \
+longitudinal peak 0.7 to 1.1 meV higher: iron is stiffer when cold. Those \
+at 773 and 1180 K (on request) show the softening at high temperatures."
+
+[[plot.data]]
+literature = "mauger2014_fe"
+element = "Fe"
+extra_temperatures = [30, 50, 130, 773, 1180]
 
 [[plot]]
 kind = "dispersion"
@@ -1083,11 +1275,42 @@ def export_dispersion():
             ' cell, at steps of 0.01 in x.', 'dispersion', series,
             calculated = True )
 
+def export_nrixs():
+    # The phonon spectra of Mauger et al. at room temperature and below, and
+    # at 773 and 1180K (energies above 0, as digitised).
+    d = nrixs()
+    series = []
+    for s in nrixs_cold + nrixs_rt + nrixs_extra:
+        t, E, g = d[s]
+        k = E > 0
+        series.append( { 'temperature_K' : t, 'energy_meV' : r4( E[k] ),
+                         'dos' : r4( g[k] ) } )
+    compare.export_literature(
+        'mauger2014_fe', ref(
+            [ 'L.Mauger', 'M.S.Lucas', 'J.A.Munoz', 'S.J.Tracy', 'M.Kresch',
+              'Y.Xiao', 'P.Chow', 'B.Fultz' ], 'Nonharmonic phonons in'
+            ' alpha-iron at high temperatures', 'Physical Review B 90 (2014)'
+            ' 064303', 2014, '10.1103/PhysRevB.90.064303' ),
+        'Phonon density of states of bcc 57Fe (foil, 95% enriched) measured'
+        ' by nuclear resonant inelastic X-ray scattering at 30, 50 and 130 K,'
+        ' four times at 298 to 300 K, and at 773 and 1180 K (temperatures'
+        ' within 20 K), with the energies of 57Fe: those of natural iron are'
+        ' 0.9% higher. The resolution (2.3 meV FWHM) is not removed, and'
+        ' below 4 meV the spectra are an extrapolation where the elastic peak'
+        ' was removed. Extracted from the vector graphics of Fig. 1 of the'
+        ' publication, each spectrum normalised over 0 to 50 meV. Their'
+        ' harmonic entropies agree with those tabulated in the Supplemental'
+        ' Material within 0.016 k_B per atom from 30 to 300 K.', 'dos',
+        series,
+        internal_note = 'Vertices of the curves from the PDF, see'
+        ' input/mauger2014_fig1.csv of the Fe_sg229_Iron-alpha material.' )
+
 def datalib():
     # Files for ncrystal-datalib: validation plots and data from
     # publications.
     compare.export_validation( fn, validation )
     export_thermo()
+    export_nrixs()
     export_dw()
     export_dispersion()
     for f in ( fn_mink, fn_abou, fn_maug ):
@@ -1100,7 +1323,9 @@ def main():
     plot_thermo( plt )
     plot_msd( plt )
     plot_dispersion( plt )
+    plot_nrixs( plt )
     mauger_numbers()
+    nrixs_numbers()
     exfor_ratios()
     summary()
     datalib()

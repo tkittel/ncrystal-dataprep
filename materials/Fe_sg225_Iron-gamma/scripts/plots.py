@@ -27,9 +27,10 @@
 # in the file of NCrystal 4.4.6, and calculated from their force constants,
 # proposed in output/), the dispersion of their model against the phonons
 # they measured at 1428K, msd against the model of Sears and Shelley 1991,
-# and heat capacity and entropy against NIST-JANAF in the range of the phase.
-# Also the files for ncrystal-datalib (summary, the dispersion and the
-# phonon spectrum).
+# heat capacity and entropy against NIST-JANAF in the range of the phase,
+# and the curves against the phonon spectra of 57Fe measured by Mauger et
+# al. 2014 at 1210 and 1265K. Also the files for ncrystal-datalib (summary,
+# the dispersion and the phonon spectrum).
 
 import csv
 
@@ -194,6 +195,109 @@ def elastic_limit():
                         f' {compare.theta0( *compare.full_vdos( f ) ):.1f}K'
                         for lbl, f in files() ) )
 
+# Mauger et al. 2014, Fig. 11 (digitised): spectra of 57Fe (foil, 95%
+# enriched) at 1210 and 1265K, with the resolution (2.3 meV FWHM, p. 2,
+# taken as Gaussian) not removed, and their DOS at 1428K from the force
+# constants of Zarestky and Stassis convolved with it (a model). The
+# curves are compared with their energies lowered to those of 57Fe (same
+# force constants), broadened and normalised over 0 to 40 meV like the
+# spectra, from 4 meV up (below, an extrapolation where the elastic peak was
+# removed, p. 6 of the paper for alpha-iron). Windows (meV) of the peaks.
+nrixs_file = 'mauger2014_fig11.csv'
+nrixs_fwhm = 2.3
+nrixs_emin = 4.0
+peak_windows = ( ( 15, 25 ), ( 25, 35 ) )
+
+def m57():
+    # Energies of 57Fe (95%) over those of natural iron.
+    return np.sqrt( mass() / ( 0.95 * NC.atomDB( 'Fe57' ).averageMassAMU()
+                               + 0.05 * mass() ) )
+
+def nrixs():
+    # {series: (T, E in meV on a grid of 0.1 meV, g in 1/meV)}, linear
+    # between the vertices, as they were drawn.
+    x = np.arange( 0.0, 40.0, 0.1 )
+    return { k : ( t, x, np.interp( x, e, g, right = 0.0 ) )
+             for k, ( t, e, g ) in nrixs_points().items() }
+
+def nrixs_points():
+    # {series: (T, E in meV, g in 1/meV)} at the vertices, as digitised.
+    out = {}
+    for r in table( nrixs_file ):
+        _, e, g = out.setdefault( r['series'], ( float( r['T_K'] ), [], [] ) )
+        e.append( float( r['energy_meV'] ) )
+        g.append( float( r['dos_per_meV'] ) )
+    return { k : ( t, np.array( e ), np.array( g ) )
+             for k, ( t, e, g ) in out.items() }
+
+def nrixs_curve( E, g, x, scale ):
+    # A VDOS (E in eV) with its energies times scale, broadened by the
+    # resolution, at the energies x (meV), normalised over x.
+    e = 1e3 * scale * E
+    s = nrixs_fwhm / np.sqrt( 8 * np.log( 2 ) )
+    k = np.exp( -0.5 * ( ( e[None, :] - x[:, None] ) / s )**2 )
+    y = np.trapezoid( k * g, e, axis = 1 )
+    return y / np.trapezoid( y, x )
+
+def dos_stats( x, y, ym = None ):
+    # Mean energy (meV), the energies (meV) of the highest points in the
+    # peak windows, and with a measured ym the rms of y - ym from nrixs_emin
+    # up, relative to the highest value of ym.
+    m = np.trapezoid( x * y, x ) / np.trapezoid( y, x )
+    pk = [ x[np.argmax( np.where( ( x >= lo ) & ( x < hi ), y, -1 ) )]
+           for lo, hi in peak_windows ]
+    if ym is None:
+        return m, pk
+    k = x >= nrixs_emin
+    return m, pk, np.sqrt( np.mean( ( y[k] - ym[k] )**2 ) ) / ym.max()
+
+def nrixs_numbers():
+    # Printed: each curve (57Fe, broadened) against each series of Fig. 11:
+    # measured/curve - 1 of the mean energy, the peaks, the rms difference.
+    # The model of Fig. 11 is also compared with the proposed curve with the
+    # energies of natural iron, to see which mass the authors used.
+    d = nrixs()
+    for s, ( _, x, ym ) in d.items():
+        m, pk = dos_stats( x, ym )
+        print( f'Mauger et al. 2014, {s}: mean energy {m:.2f} meV, peaks',
+               ' '.join( f'{v:.1f}' for v in pk ), 'meV' )
+    for lbl, f in files():
+        E, g = compare.full_vdos( f )
+        for scale, how in ( ( m57(), '57Fe' ), ( 1.0, 'natural Fe' ) ):
+            for s, ( _, x, ym ) in d.items():
+                mc, pc, r = dos_stats( x, nrixs_curve( E, g, x, scale ), ym )
+                dm = dos_stats( x, ym )[0] / mc - 1
+                print( f'{lbl} ({how}) against {s}: mean energy'
+                       f' measured/curve-1 {100 * dm:+.1f}%,'
+                       ' peaks', ' '.join( f'{v:.1f}' for v in pc ),
+                       f'meV, rms difference {100 * r:.1f}%' )
+
+def plot_nrixs( plt ):
+    # The curves (57Fe, broadened) against the spectra of Fig. 11.
+    d = nrixs()
+    fig, ax = plt.subplots( figsize = ( 6.4, 3.8 ), layout = 'constrained' )
+    fs = files()
+    x = np.arange( 0.0, 40.0, 0.1 )
+    for ( lbl, f ), st in zip( fs, compare.styles( [ lb for lb, _ in fs ] ),
+                               strict = True ):
+        ax.plot( x, nrixs_curve( *compare.full_vdos( f ), x, m57() ),
+                 label = f'{lbl}, 57Fe, broadened', **st )
+    for ( s, ( t, xm, ym ) ), mk in zip( d.items(), 'os', strict = False ):
+        if s.endswith( 'NRIXS' ):
+            ax.plot( xm[::5], ym[::5], mk, ms = 3, mfc = 'none', color = 'k',
+                     label = compare.measured(
+                         f'Mauger et al. 2014, {t:g} K (57Fe, digitised)' ) )
+        else:
+            ax.plot( xm, ym, ':', color = 'k', lw = 1,
+                     label = 'Mauger et al. 2014, Fig. 11: their DOS of the'
+                     ' force constants of Zarestky and Stassis (digitised)' )
+    ax.set_xlabel( 'Energy of 57Fe [meV]' )
+    ax.set_ylabel( 'DOS [1/meV]' )
+    ax.set_xlim( 0, 40 )
+    ax.set_ylim( 0, None )
+    ax.legend( frameon = False, fontsize = 6 )
+    plots.save( fig, 'nrixs.svg' )
+
 def plot_structures():
     inp = matutils.subdir( 'input' )
     n = review.load( stdlib(), ';comp=bragg', temp )
@@ -329,7 +433,7 @@ def datalib_dispersion():
 
 validation = f"""
 # Validation of Fe_sg225_Iron-gamma.ncmat against the phonon dispersion
-# measured at 1428 K.
+# measured at 1428 K and phonon spectra measured at 1210 and 1265 K.
 
 [[plot]]
 kind = "dispersion"
@@ -361,12 +465,49 @@ vdos_of_cfg = ""
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "No measured phonon spectrum of gamma-iron was found: the \
-spectrum of Fe_sg225_Iron-gamma.ncmat is calculated from the force constants \
-fitted to phonons measured at 1428 K by Zarestky and Stassis 1987 (see the \
-dispersion plot). No total cross sections or displacements of gamma-iron \
-were found either."
+comment = "Spectra of 57Fe measured at 1210 and 1265 K by Mauger et al. 2014 \
+(nuclear resonant inelastic X-ray scattering, digitised from a figure), with \
+the energies of 57Fe, 0.9% below those of natural iron, and the resolution of \
+2.3 meV not removed. The spectrum of Fe_sg225_Iron-gamma.ncmat is calculated \
+from the force constants fitted to phonons measured at 1428 K by Zarestky and \
+Stassis 1987 (see the dispersion plot). With its energies so lowered and \
+broadened by the resolution, its mean energy is 3.9% (1210 K) and 1.8% (1265 \
+K) below those measured. The measured longitudinal peak is much broader, and \
+its maximum higher (30.4 against 28.9 meV), as the publication notes (p. 8). \
+No total cross sections or displacements of gamma-iron were found."
+
+[[plot.data]]
+literature = "mauger2014_fe_gamma"
+element = "Fe"
 """
+
+def export_nrixs():
+    # The two measured spectra of Fig. 11 of Mauger et al. (energies above
+    # 0, as digitised), not the model curve.
+    series = []
+    for s, ( t, E, g ) in nrixs_points().items():
+        if s.endswith( 'NRIXS' ):
+            k = E > 0
+            series.append( { 'temperature_K' : t,
+                             'energy_meV' : [ float( f'{v:.4g}' )
+                                              for v in E[k] ],
+                             'dos' : [ float( f'{v:.4g}' ) for v in g[k] ] } )
+    compare.export_literature(
+        'mauger2014_fe_gamma', {
+            'authors' : [ 'L.Mauger', 'M.S.Lucas', 'J.A.Munoz', 'S.J.Tracy',
+                          'M.Kresch', 'Y.Xiao', 'P.Chow', 'B.Fultz' ],
+            'title' : 'Nonharmonic phonons in alpha-iron at high temperatures',
+            'publication' : 'Physical Review B 90 (2014) 064303', 'year' : 2014,
+            'doi' : '10.1103/PhysRevB.90.064303' },
+        'Phonon density of states of fcc 57Fe (foil, 95% enriched) measured by'
+        ' nuclear resonant inelastic X-ray scattering at 1210 and 1265 K'
+        ' (temperatures within 20 K), with the energies of 57Fe: those of'
+        ' natural iron are 0.9% higher. The resolution (2.3 meV FWHM) is not'
+        ' removed. Extracted from the vector graphics of Fig. 11 of the'
+        ' publication, each spectrum normalised over 0 to 40 meV. The model'
+        ' curve at 1428 K of the same figure is not included.', 'dos', series,
+        internal_note = 'Vertices of the curves from the PDF, see'
+        ' input/mauger2014_fig11.csv.' )
 
 def main():
     plt = plots.plt()
@@ -377,8 +518,11 @@ def main():
     elastic_limit()
     plot_msd()
     thermo()
+    plot_nrixs( plt )
+    nrixs_numbers()
     compare.export_validation( fn, validation.lstrip( '\n' ) )
     datalib_dispersion()
+    export_nrixs()
     review.summary( [ ( lbl, f ) for lbl, f in files() ], [ el ],
                     temp = temp )
 

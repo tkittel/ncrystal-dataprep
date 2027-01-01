@@ -25,7 +25,9 @@
 # Fetches the input files: the data file as it was, CIF files of the
 # structures compared, the heat capacity and entropy of NIST-JANAF, total
 # cross sections from EXFOR, and tables of publications (transcribed as
-# printed, in CSV files). No phonons from DFT are used (see README.md).
+# printed, in CSV files). Also the provenance of the points digitised once
+# from a figure (kept in input/). No phonons from DFT are used (see
+# README.md).
 
 import json
 
@@ -405,6 +407,19 @@ def tables( p ):
                note = 'values transcribed from the publication'
                ).write_text( text )
 
+def digitised( p ):
+    # Points digitised once from figures (see the headers of the files).
+    doi = MAUGER[0]
+    f = p.add( 'mauger2014_fig1.csv', origin = (
+        'L. Mauger, M. S. Lucas, J. A. Munoz, S. J. Tracy, M. Kresch, Y. Xiao,'
+        ' P. Chow and B. Fultz, Phys. Rev. B 90 (2014) 064303' ),
+               url = f'https://doi.org/{doi}', doi = doi,
+               terms = 'publication-values', retrieved = '2027-01-01',
+               note = 'points digitised from Fig. 1 (vertices of the curves'
+               ' extracted from the vector graphics of the PDF by a script),'
+               ' see the header of the file' )
+    assert f.exists(), f
+
 # Total cross sections of Fe in EXFOR (see README.md for the search).
 EXFOR = [ '13733005', '11714002', '11714003', '11714004', '11732002',
           '11732014', '11732016', '30177002' ]
@@ -426,6 +441,7 @@ def main():
     fetch.janaf( p, 'Fe-004', note = 'Cp and S of crystalline Fe' )
     fetch.exfor( p, EXFOR )
     tables( p )
+    digitised( p )
     p.write()
 
 if __name__ == '__main__':

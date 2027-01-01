@@ -47,7 +47,8 @@
   1986 and Baisheng et al. 1990 as quoted by Flensburg and Stewart), the
   measured dispersion (Nilsson and Nelin 1972, Tables I and II) with the
   Raman frequency, and the branches of the three calculations, all from
-  tables or text: nothing was digitised.
+  tables or text, and the phonon spectra of Kim et al. (2015) at 100 to
+  1500K, digitised from a figure.
 
 ## Review of the existing file
 
@@ -88,6 +89,16 @@ quantified: see Dynamics.
   https://doi.org/10.1103/PhysRev.155.712, as quoted by Flensburg and
   Stewart, NIST-JANAF Si-001, and 13 EXFOR subentries of total cross
   sections.
+- Phonon spectra: D. S. Kim, H. L. Smith, J. L. Niedziela, C. W. Li, D. L.
+  Abernathy and B. Fultz, Phys. Rev. B 91 (2015) 014307,
+  https://doi.org/10.1103/PhysRevB.91.014307, inelastic neutron scattering
+  on a powder at 100, 200, 300 (refrigerator), 301, 600, 900 and 1000 to
+  1500K (furnace), in Fig. 1 only. Digitised by a script from the vector
+  graphics of the preprint (8 October 2014) into `input/kim2015_fig1.csv`
+  (two independent extractions, differences at most 0.036% of the peak of
+  each curve). Misprints: the abstract gives the mean isobaric Grueneisen
+  parameter as 6.95(67), Table I as 7.00(67), and "a kinetic energy cutoff
+  of 500 meV" (p. 2) is meant as 500 eV.
 - Tables were transcribed from the publications (`input/*.csv`, with
   headers citing table and page). Values used here were checked against
   the page: the Flubacher Appendix (138.00 K 2.603, 213.38 K 3.924, 12.649
@@ -166,8 +177,55 @@ and the curve of NCrystal 4.4.6 are 33 to 40% above at 30K.
 ![thermo](results/plots/thermo.svg)
 
 Against NIST-JANAF the proposal gives the phonon energies of the entropy
-within 0.3% from 100 to 298K, and 0.8% low at 500K, 3.9% at 1000K
+within 1.0% from 100 to 298K, and 0.9% low at 500K, 3.9% at 1000K
 (anharmonic softening on heating, which no fixed VDOS follows).
+
+### Phonon spectra of Kim et al. 2015
+
+![Phonon spectra of Kim et al.](results/plots/kim.svg)
+
+The spectra (averaged over 10 1/Aa, so close to the phonon spectrum of a
+monatomic crystal, resolution not given, so none is applied to the curves)
+against the curves on a grid of 0.1 meV, normalised over 0 to 80 meV
+(`kim_numbers` in `scripts/plots.py`): measured/curve - 1 of the mean
+energy, the rms difference from 4 meV up relative to the highest measured
+value, and the change of the phonon energies of the curve that gives the
+harmonic entropy of the measured spectrum:
+
+| T (K) | proposal | NCrystal 4.4.6 (Liu et al.) | phonondb | Materials Project |
+| --- | --- | --- | --- | --- |
+| 100 | -2.1%, 12.3%, -2.6% | +2.2%, 23.4%, +3.3% | +0.8%, 17.6%, +4.1% | +1.0%, 18.3%, +4.0% |
+| 200 | -1.9%, 12.2%, -1.9% | +2.4%, 23.0%, +3.4% | +1.0%, 17.2%, +3.1% | +1.2%, 17.9%, +3.2% |
+| 300 | -1.9%, 11.9%, -1.7% | +2.4%, 21.8%, +3.3% | +1.0%, 16.0%, +2.8% | +1.2%, 16.6%, +2.9% |
+| 301 | -1.0%, 12.2%, -0.8% | +3.4%, 22.3%, +4.3% | +2.0%, 16.5%, +3.7% | +2.2%, 17.2%, +3.8% |
+| 600 | -2.0%, 15.2%, -1.7% | +2.4%, 17.7%, +3.2% | +1.0%, 13.6%, +2.5% | +1.1%, 13.8%, +2.6% |
+| 1000 | -3.5%, 20.8%, -3.3% | +0.8%, 13.6%, +1.5% | -0.6%, 15.0%, +0.8% | -0.4%, 14.7%, +0.9% |
+| 1500 | -5.9%, 29.4%, -6.2% | -1.7%, 18.8%, -1.6% | -3.0%, 24.1%, -2.3% | -2.9%, 23.9%, -2.2% |
+
+Mean energies measured: 40.85 meV at 100K, 40.94 at 200 and 300K, 41.33
+at 301K (furnace), 40.28 at 1000K, 39.28 at 1500K (-3.8% from 100K).
+Peaks of the transverse acoustic and optical modes: measured 19 to 20 and
+60 meV at 100 to 300K (points every 1 meV), proposal 18.5 and 61.0, DFT
+17.0 and 59.5 to 60.0, Liu et al. 17.8 and 58.7.
+
+At 100 to 300K the proposal has the shape of the spectra best (rms 12%
+against 16 to 18% for the DFT curves and 22 to 23% for Liu et al.), but
+its mean energy is about 2% higher and the entropy of the spectra asks for
+energies 1.7 to 2.6% lower. The spectra are softer than the calorimetry,
+though: their harmonic entropies are 7.0% (100K), 3.1% (200K) and 1.8%
+(300K) above NIST-JANAF, and that of the 300K spectrum at 298.15K, 19.156
+J/(K mol), is 1.8% above the 18.815(38) of Flubacher et al., which the
+proposal matches. From 600 to 1500K the entropies of the spectra agree with
+NIST-JANAF within 1% (+0.2%, -0.3%, -0.9%), as the paper says (Fig. 5).
+So at low temperatures the spectra have too much weight at low energies
+(resolution or the momentum average of a coherent scatterer), and the
+calorimetry, dispersion and msd, which the proposal meets, are the
+stronger tests. The DFT curves have the entropy of the spectra with
+energies 2.8 to 4.1% higher, even though the spectra are soft. The
+softening on heating is in the spectra as in the entropy: relative to the
+proposal, the spectra soften by 0.7% from 100 to 1000K and 3.7% to 1500K
+(entropy of the spectra), NIST-JANAF by 4.9% and 9.0%: the spectra soften
+less than the entropy of the calorimetry asks.
 
 ### Choice
 
@@ -244,8 +302,9 @@ builds) as extra data files. Plots:
   shown).
 - entropy: Flubacher et al. at 298.15K and NIST-JANAF 100 to 1000K
   (calculated).
-- vdos: no measured data in numbers (Kim et al. 2015 has figures only, and
-  Si scatters coherently), with a reason.
+- vdos: the spectra of Kim et al. 2015 at 100 and 300K (1000 and 1500K
+  on request), digitised, with a comment on their soft low-temperature
+  entropies.
 - total_xs: single crystals at 21 and 77K, single crystals at room
   temperature (868K extra), powders, above 1 eV. EXFOR 13759002
   (Harvey and Larson, 5910 points) is left out: too large for the

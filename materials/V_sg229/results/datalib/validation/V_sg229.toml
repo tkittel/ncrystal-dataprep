@@ -1,12 +1,13 @@
 summary = """
 Vanadium in its bcc structure (Wyckoff 1963, COD 9008557, a=3.024Aa), stable from 0 to 2201K. It scatters almost only incoherently, so it is used to normalise neutron instruments. The VDOS was digitised from the phonon spectrum measured by inelastic neutron scattering by Munoz et al. 2011.
 
-The spectrum has too many modes at low energies: its heat capacity exceeds the evaluated Cp (Arblaster 2017) by 14.5% at 50K, and the measured entropy implies phonon energies 5.5% higher at 100K and up to 12% higher at 298K. Its msd at 293K matches the measured B=0.55(3)Aa^2. Phonons 12% stiffer change the total cross section by less than 0.15% from 0.5 to 12Aa.
+The spectrum has too many modes at low energies: its heat capacity exceeds the evaluated Cp (Arblaster 2017) by 14.5% at 50K, and the measured entropy implies phonon energies up to 11% higher at 100K and 14% at 298K. It has a tail above the highest energy of the dispersion measured by Bosak et al. 2008. Its msd at 293K matches the measured B=0.55(3)Aa^2. Phonons 14% stiffer change the total cross section by at most 0.16% from 0.5 to 12Aa.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of V_sg229.ncmat against measured total cross sections and
-# Debye-Waller factor, and evaluated heat capacities and entropies.
+# Validation of V_sg229.ncmat against measured total cross sections,
+# Debye-Waller factor and phonon dispersion, and evaluated heat capacities
+# and entropies.
 
 [[plot]]
 kind = "total_xs"
@@ -67,7 +68,7 @@ gamma_reference = "10.1007/s11669-016-0514-7"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy at a temperature tests the phonon energies there. V_sg229.ncmat exceeds the selected entropies of Arblaster 2017 from 60 to 298 K, even with the electronic part left in them. They imply phonon energies 1.6% (electronic part left in) to 5.5% (gamma T subtracted) higher than those of V_sg229.ncmat at 100 K, and 0.3 to 12% higher at 298 K."
+comment = "The entropy at a temperature tests the phonon energies there. V_sg229.ncmat exceeds the selected entropies of Arblaster 2017 from 60 to 298 K, even with the electronic part left in them. They imply phonon energies 2.9% (electronic part left in) to 10.6% (gamma T subtracted) higher than those of V_sg229.ncmat at 100 K, and 0.4 to 14% higher at 298 K. A Born-von Karman model fitted to the phonon dispersion measured by Bosak et al. 2008 (see the dispersion plot) is within 2% of the phonon energies implied with the electronic part left in from 100 to 298 K, and 7 to 11% below those implied with gamma T subtracted."
 xmin = 20
 xmax = 300
 
@@ -80,7 +81,7 @@ gamma_reference = "10.1007/s11669-016-0514-7"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "B = 0.55(3) Aa^2 of Butt et al. 1988 at 293 K equals that of V_sg229.ncmat (0.550 Aa^2). The model of Sears and Shelley 1991, fitted to the phonon spectrum of Page 1967, is 5.7% higher at 293 K (0.581 Aa^2). Phonon energies 12% higher than those of V_sg229.ncmat, as the entropy at 298 K implies with gamma T subtracted, would give 19% less."
+comment = "B = 0.55(3) Aa^2 of Butt et al. 1988 at 293 K equals that of V_sg229.ncmat (0.550 Aa^2). The model of Sears and Shelley 1991, fitted to the phonon spectrum of Page 1967, is 5.7% higher at 293 K (0.581 Aa^2). Phonon energies 14% higher than those of V_sg229.ncmat, as the entropy at 298 K implies with gamma T subtracted, would give 22% less. A Born-von Karman model fitted to the phonon dispersion measured by Bosak et al. 2008 gives 10% less (0.494 Aa^2)."
 xmin = 2
 xmax = 1000
 
@@ -96,4 +97,13 @@ element = "V"
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "The phonon spectrum measured by Munoz et al. 2011 is the source of the curve of V_sg229.ncmat (digitised from their figure), and no table of it is among the data used."
+no_data_reason = "The phonon spectrum measured by Munoz et al. 2011 is the source of the curve of V_sg229.ncmat (digitised from their figure), and no table of it is among the data used. Its tail from 33.5 to 49.3 meV (2.5% of the modes) lies above the highest phonon energy measured by Bosak et al. 2008 (32.7 meV, see the dispersion plot)."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-H", "Gamma-P-H", "Gamma-N"]
+comment = "Measured by Bosak et al. 2008 (inelastic X-ray scattering on a single crystal, resolution 3.0 meV, temperature not stated, presumably room temperature), digitised from a figure. V_sg229.ncmat has a measured phonon spectrum, not a model with branches. A Born-von Karman model with five neighbour shells fitted to these 86 energies (in the README of the material) reproduces them within 3.2% (rms), and its spectrum ends at 32.5 meV, where the curve of V_sg229.ncmat has 2.5% of its modes above 33.5 meV. xi is along [xi,0,0], [xi,xi,xi] and [xi,xi,0] in reciprocal units of the cubic cell (H at xi=1, P at 0.5 along [xi,xi,xi], N at 0.5 along [xi,xi,0]). Branches as labelled in the figure: along [xi,xi,0] T1 is polarised along [1,-1,0] and T2 along [0,0,1], as the slopes of the ultrasonic lines drawn there show. The points along [xi,xi,0] are the centres of the boxes of triangles, whose centroids are 0.12 meV lower, which changes the fitted model by less than 0.1%."
+
+[[plot.data]]
+literature = "bosak2008_v"

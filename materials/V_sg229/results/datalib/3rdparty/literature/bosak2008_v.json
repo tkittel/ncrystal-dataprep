@@ -1,0 +1,58 @@
+{
+ "id": "bosak2008_v",
+ "reference": {
+  "authors": ["A.Bosak", "M.Hoesch", "D.Antonangeli", "D.L.Farber", "I.Fischer", "M.Krisch"],
+  "title": "Lattice dynamics of vanadium: inelastic x-ray scattering measurements",
+  "publication": "Physical Review B 78 (2008) 020301(R)",
+  "year": 2008,
+  "doi": "10.1103/PhysRevB.78.020301"
+ },
+ "origin": "Phonon energies of a single crystal of bcc vanadium measured by inelastic X-ray scattering (resolution 3.0 meV, temperature not stated, presumably room temperature), along [xi,0,0] (Gamma-H), [xi,xi,xi] (Gamma-P-H, H at xi=1) and [xi,xi,0] (Gamma-N, N at xi=0.5) in reciprocal units of the cubic cell, with the labels of the branches of the figure (T1 polarised along [1,-1,0], T2 along [0,0,1]). Extracted from the vector graphics of Fig. 2(a) of the publication (centres of the markers, of the boxes for the triangles along [xi,xi,0], whose centroids are 0.12 meV lower). The three points at H are drawn once and listed along Gamma-H.",
+ "terms": "publication-values",
+ "internal_note": "Marker centres from the PDF, see input/bosak2008_fig2a.csv.",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "direction": "Gamma-H",
+   "branch": "L",
+   "xi": [0.0498, 0.1002, 0.2001, 0.2999, 0.3998, 0.5005, 0.55, 0.6003, 0.6333, 0.6672, 0.7002, 0.7332, 0.7671, 0.8001, 0.8505, 0.8999, 1.0, 1.0],
+   "energy_meV": [4.335, 8.457, 15.778, 22.078, 26.769, 29.301, 29.752, 29.477, 29.458, 29.595, 30.027, 30.086, 30.341, 30.969, 31.342, 31.852, 31.99, 32.461]
+  },
+  {
+   "direction": "Gamma-H",
+   "branch": "T",
+   "xi": [0.0498, 0.1002, 0.2001, 0.2999, 0.3998, 0.5005, 0.6003, 0.7002, 0.8001, 0.8999, 1.0],
+   "energy_meV": [1.823, 3.629, 6.906, 10.675, 15.876, 21.293, 26.18, 29.614, 30.988, 32.029, 32.676]
+  },
+  {
+   "direction": "Gamma-P-H",
+   "branch": "L",
+   "xi": [0.0496, 0.0997, 0.1995, 0.2997, 0.3493, 0.3994, 0.4244, 0.4495, 0.4745, 0.4991, 0.5241, 0.5492, 0.5993, 0.699, 0.7992, 0.8989],
+   "energy_meV": [6.887, 13.776, 24.335, 29.359, 29.32, 27.632, 26.612, 26.003, 25.316, 25.355, 25.041, 23.903, 21.783, 20.194, 24.257, 30.242]
+  },
+  {
+   "direction": "Gamma-P-H",
+   "branch": "T",
+   "xi": [0.0997, 0.1994, 0.2997, 0.3994, 0.4991, 0.5492, 0.5993, 0.6324, 0.6664, 0.699, 0.7491, 0.7992, 0.8989],
+   "energy_meV": [6.71, 11.97, 18.015, 23.0, 25.454, 25.375, 25.14, 25.512, 26.16, 26.749, 28.103, 29.379, 31.616]
+  },
+  {
+   "direction": "Gamma-N",
+   "branch": "L",
+   "xi": [0.0507, 0.1006, 0.1505, 0.2004, 0.2509, 0.3008, 0.3507, 0.4006, 0.4258, 0.4511, 0.4757, 0.501],
+   "energy_meV": [5.955, 11.293, 16.474, 20.243, 23.363, 25.876, 27.21, 28.211, 28.368, 28.054, 28.074, 28.231]
+  },
+  {
+   "direction": "Gamma-N",
+   "branch": "T2",
+   "xi": [0.0509, 0.1008, 0.1507, 0.2006, 0.2511, 0.301, 0.3509, 0.4008, 0.4513, 0.5012],
+   "energy_meV": [2.805, 5.258, 8.143, 11.322, 14.698, 18.741, 22.51, 25.984, 27.554, 27.828]
+  },
+  {
+   "direction": "Gamma-N",
+   "branch": "T1",
+   "xi": [0.0509, 0.1008, 0.2006, 0.301, 0.4008, 0.5012],
+   "energy_meV": [2.863, 5.709, 10.891, 16.052, 19.173, 20.037]
+  }
+ ]
+}

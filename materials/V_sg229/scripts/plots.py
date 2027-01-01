@@ -24,16 +24,18 @@
 
 # Plots for the README: Bragg cross sections of the structures compared, the
 # VDOS curve, heat capacity and entropy against Arblaster 2017, and msd
-# against measured and modelled Debye-Waller factors. Printed: the numbers
-# of the README (also the total cross sections against EXFOR). Also the
-# files for ncrystal-datalib: validation plots and data from publications.
+# against measured and modelled Debye-Waller factors, and the phonon
+# dispersion measured by Bosak et al. 2008 with a Born-von Karman model
+# fitted to it. Printed: the numbers of the README (also the total cross
+# sections against EXFOR). Also the files for ncrystal-datalib: validation
+# plots and data from publications.
 
 import csv
 
 import NCrystal as NC
 import numpy as np
 
-from ncdataprep import compare, matutils, plots
+from ncdataprep import bvk, compare, matutils, plots
 
 fn = 'V_sg229.ncmat'
 el = 'V'
@@ -64,6 +66,33 @@ thermo_pub = 'Journal of Phase Equilibria and Diffusion 38 (2017) 51-64'
 thermo_year = 2017
 thermo_doi = '10.1007/s11669-016-0514-7'
 thermo_where = 'Table 17'
+disp_file = 'bosak2008_fig2a.csv'
+disp_label = 'Bosak et al. 2008 (digitised)'
+fit_label = 'Born-von Karman model fitted to Bosak et al. 2008'
+# Force constants fitted (neighbour in units a/2, component), five shells.
+fit_params = ( ( ( 1, 1, 1 ), 'xx' ), ( ( 1, 1, 1 ), 'xy' ),
+               ( ( 2, 0, 0 ), 'xx' ), ( ( 2, 0, 0 ), 'yy' ),
+               ( ( 2, 2, 0 ), 'xx' ), ( ( 2, 2, 0 ), 'zz' ),
+               ( ( 2, 2, 0 ), 'xy' ), ( ( 3, 1, 1 ), 'xx' ),
+               ( ( 3, 1, 1 ), 'yy' ), ( ( 3, 1, 1 ), 'yz' ),
+               ( ( 3, 1, 1 ), 'xy' ), ( ( 2, 2, 2 ), 'xx' ),
+               ( ( 2, 2, 2 ), 'xy' ) )
+# Polarisation of each branch (along [xi 0 0], [xi xi xi], [xi xi 0]).
+polarisations = {
+    ( 'longitudinal', '[xi 0 0]' ) : ( 1, 0, 0 ),
+    ( 'longitudinal', '[xi xi xi]' ) : ( 1, 1, 1 ),
+    ( 'longitudinal', '[xi xi 0]' ) : ( 1, 1, 0 ),
+    ( 'transverse_degenerate', '[xi 0 0]' ) : ( 0, 1, 0 ),
+    ( 'transverse_degenerate', '[xi xi xi]' ) : ( 1, -1, 0 ),
+    ( '[001]', '[xi xi 0]' ) : ( 0, 0, 1 ),
+    ( '[1-10]', '[xi xi 0]' ) : ( 1, -1, 0 ) }
+# Directions of the plots: name, segment of the data, q at xi = 1, xi range.
+directions = ( ( 'Gamma-H', 'G-H', ( 1, 0, 0 ), 1.0 ),
+               ( 'Gamma-P-H', 'H-P-G', ( 1, 1, 1 ), 1.0 ),
+               ( 'Gamma-N', 'G-N', ( 1, 1, 0 ), 0.5 ) )
+# Slopes (meV per unit xi along Gamma-N) of the lines of the ultrasonic
+# moduli drawn in Fig. 2(a) of Bosak et al., as digitised: C' and C44.
+ultrasonic_slopes = { "C'" : 57.3, 'C44' : 50.8 }
 
 def table( name ):
     # Rows of a CSV table in input/ (comment lines starting with #).
@@ -101,6 +130,189 @@ def thermo_ref():
     T, cp, S = compare.janaf( janaf_table, tmin = 100, tmax = 300 )
     return T, cp, S
 
+def bosak( centroid = False ):
+    # Measured points: (segment, branch, polarisation vector, q in 2pi/a,
+    # energy in meV, xi). Triangles at the centre of their box, or at their
+    # centroid.
+    out = []
+    for r in table( disp_file ):
+        q = np.array( [ float( r[k] ) for k in ( 'qx', 'qy', 'qz' ) ] )
+        e = np.array( polarisations[ r['polarisation'], r['direction'] ],
+                      dtype = float )
+        E = float( r['E_meV_centroid'] if centroid and r['E_meV_centroid']
+                   else r['E_meV'] )
+        out.append( ( r['segment'], r['branch'], e / np.linalg.norm( e ), q,
+                      E, float( r['xi'] ) ) )
+    return out
+
+def mass():
+    return NC.atomDB( el ).averageMassAMU()
+
+def e2_of( shells, q, e ):
+    # E^2 (meV^2) of the mode polarised along e at q (e is an eigenvector by
+    # symmetry, checked).
+    rs, phis = bvk.neighbours( shells )
+    w = 1.0 - np.cos( np.pi * q @ rs.T )
+    D = np.einsum( 'n,nij->ij', w, phis )
+    lam = e @ D @ e
+    assert np.allclose( D @ e, lam * e, atol = 1e-9 ), 'not an eigenvector'
+    return ( bvk.HBAR / bvk.MEV )**2 * lam / ( mass() * bvk.AMU )
+
+def fit( centroid = False, nparams = None ):
+    # Force constants (N/m) fitted to the measured points by linear least
+    # squares on E^2, relative (weights 1/E^2): shells and relative
+    # residuals of the energies.
+    pts = bosak( centroid )
+    ps = fit_params[:nparams or len( fit_params )]
+    A = np.array( [ [ e2_of( [ bvk.shell( r, **{ c : 1.0 } ) ], q, e )
+                      for r, c in ps ] for _, _, e, q, _, _ in pts ] )
+    E = np.array( [ p[4] for p in pts ] )
+    x = np.linalg.lstsq( A / E[:, None]**2, np.ones( len( E ) ),
+                         rcond = None )[0]
+    comp = {}
+    for ( r, c ), v in zip( ps, x, strict = True ):
+        comp.setdefault( r, {} )[c] = float( v )
+    shells = [ bvk.shell( r, **c ) for r, c in comp.items() ]
+    return shells, x, np.sqrt( A @ x ) / E - 1
+
+def fit_curve( shells ):
+    # VDOS curve of force constants (bins of Emax/200, E^2 below), its
+    # full form (eV, 1/eV) and the msd at 293.15K.
+    Ew = bvk.mesh_energies( shells, mass(), 'bcc' )
+    x, g = bvk.curve( Ew )
+    E, gg = compare.full_curve( ( x[0], x[-1] ), g )
+    return E, gg, bvk.msd( Ew, mass(), 293.15 ), x, g
+
+def sound_theta0( shells ):
+    # Debye temperature at 0K of the sound velocities of force constants
+    # (random directions, |q| = 1e-4 of 2pi/a).
+    n = compare.random_directions( 20000 )
+    dq = 1e-4
+    Es = bvk.energies( shells, mass(), dq * n )
+    v = Es * bvk.MEV / bvk.HBAR / ( 2 * np.pi * dq / ( a * 1e-10 ) )
+    return compare.debye_from_sound( v.ravel(), 2 / ( a * 1e-10 )**3 )
+
+def e2_theta0( x, g ):
+    # Debye temperature at 0K of the E^2 law below the first point of a
+    # curve (eV, density).
+    return ( 3 * x[0]**2 / g[0] )**( 1 / 3 ) / compare.KB
+
+def branches( shells, q1, xi ):
+    # Energies (meV) of the three branches along q1 at xi.
+    return bvk.energies( shells, mass(), np.outer( xi, q1 ) )
+
+def plot_dispersion( plt ):
+    shells = fit()[0]
+    pts = bosak()
+    fig, axs = plt.subplots( 1, 3, figsize = ( 8.0, 3.4 ), sharey = True,
+                             layout = 'constrained' )
+    mk = { 'LA' : 's', 'TA' : 'o', 'TA_<001>' : 's', 'TA_<1-10>' : 'o' }
+    for ax, ( name, seg, q1, xm ) in zip( axs, directions, strict = True ):
+        xi = np.linspace( 0, xm, 101 )
+        ax.plot( xi, branches( shells, q1, xi ), color = 'C1', lw = 1,
+                 label = [ fit_label, None, None ] )
+        for br in dict.fromkeys( p[1] for p in pts if p[0] == seg ):
+            k = [ p for p in pts if p[0] == seg and p[1] == br ]
+            ax.plot( [ p[5] for p in k ], [ p[4] for p in k ], mk[br],
+                     ms = 3.5, mfc = 'none', color = 'k',
+                     label = compare.measured( f'{disp_label}, {br}' ) )
+        ax.set_xlim( 0, xm )
+        ax.set_title( name, fontsize = 9 )
+        ax.set_xlabel( 'xi [2pi/a]' )
+        ax.legend( frameon = False, fontsize = 6 )
+    axs[0].set_ylim( 0, None )
+    axs[0].set_ylabel( 'Energy [meV]' )
+    plots.save( fig, 'dispersion.svg' )
+
+def dispersion_numbers():
+    # Fit quality per branch, its spectrum against the curve, and the effect
+    # of the centre of the triangles (LA along Gamma-N).
+    pts = bosak()
+    for n in ( 4, 7, 11, 13 ):
+        _, x, r = fit( nparams = n )
+        print( f'fit with {n} force constants: rms '
+               f'{np.sqrt( np.mean( r**2 ) ):.2%}' )
+    runs = {}
+    for cen in ( False, True ):
+        shells, x, r = fit( cen )
+        E, g, m, xc, gc = fit_curve( shells )
+        runs[cen] = ( shells, x, r, E, g, m, xc, gc )
+        what = 'centroids' if cen else 'box centres'
+        print( f'fit (triangles at their {what}): rms '
+               f'{np.sqrt( np.mean( r**2 ) ):.2%}, force constants (N/m) '
+               + ', '.join( f'{c} {rr} {v:.2f}' for ( rr, c ), v in
+                            zip( fit_params, x, strict = True ) ) )
+        for key in dict.fromkeys( ( p[0], p[1] ) for p in pts ):
+            k = np.array( [ ( p[0], p[1] ) == key for p in pts ] )
+            print( f'  {key[0]} {key[1]} ({k.sum()} points): rms '
+                   f'{np.sqrt( np.mean( r[k]**2 ) ):.1%}, mean '
+                   f'{np.mean( r[k] ):+.1%}' )
+        sl = branches( shells, ( 1, 1, 0 ), [ 1e-4 ] )[0] / 1e-4
+        print( f'  slopes along Gamma-N (meV per unit xi): {sl[0]:.1f}, '
+               f'{sl[1]:.1f}, {sl[2]:.1f}; ultrasonic lines of the figure '
+               + ', '.join( f'{k} {v:g}' for k, v in
+                            ultrasonic_slopes.items() ) )
+        print( f'  spectrum: mean energy {1e3 * np.trapezoid( E * g, E ):.2f}'
+               f' meV, highest {1e3 * xc[-1]:.2f} meV, msd at 293.15K '
+               f'{m:.5f} Aa^2, Debye temperature at 0K from the E^2 law at'
+               f' the first point ({1e3 * xc[0]:.3f} meV) '
+               f'{e2_theta0( xc, gc ):.1f}K, elastic limit '
+               f'{sound_theta0( shells ):.1f}K' )
+    E0, g0 = compare.full_vdos( files()[0][1] )
+    b, db = butt()
+    k8 = 8 * np.pi**2
+    T, cp, S = thermo_ref()
+    for lbl, ( E, g, m ) in ( ( 'curve', ( E0, g0, NC.createInfo(
+            f'{files()[0][1]};temp=293.15K' ).atominfos[0].msd ) ),
+            ( 'fit', runs[False][3:6] ) ):
+        k = np.isin( T, ( 50, 100, 150, 200, 298.15 ) )
+        cv = np.array( [ compare.cv( E, g, t ) for t in T[k] ] )
+        hi = E > 0.0335
+        d0 = compare.softening( E, g, T[k], S[k] )
+        dg = compare.softening( E, g, T[k], S[k], gamma )
+        print( f'{lbl}: mean energy {1e3 * np.trapezoid( E * g, E ):.2f} '
+               f'meV, msd at 293.15K {m:.5f} ({m / ( b / k8 ) - 1:+.1%} '
+               f'against Butt et al., {( k8 * m - b ) / db:+.1f} sigma), '
+               f'modes above 33.5 meV {np.trapezoid( g[hi], E[hi] ):.2%}'
+               '; T, Cv/(Cp - gamma T) - 1, energies from S, from S -'
+               ' gamma T: ' + ', '.join(
+                   f'{t:g}K {c / ( p - gamma * t ) - 1:+.1%} {100 * x:+.1f}%'
+                   f' {100 * y:+.1f}%' for t, c, p, x, y in zip(
+                       T[k], cv, cp[k], d0, dg, strict = True ) ) )
+    ( s0, x0 ), ( s1, x1 ) = ( runs[c][:2] for c in ( False, True ) )
+    mean = { c : np.trapezoid( runs[c][3] * runs[c][4], runs[c][3] )
+             for c in runs }
+    la = np.array( [ p[0] == 'G-N' and p[1] == 'LA' for p in pts ] )
+    Ec = np.array( [ p[4] for p in bosak( True ) ] )
+    Eb = np.array( [ p[4] for p in pts ] )
+    print( 'triangles at the centroids instead of the box centres: energies'
+           f' {np.mean( Ec[la] / Eb[la] - 1 ):+.2%}'
+           f' ({Ec[la].min():.2f} to {Ec[la].max():.2f} meV), force constants'
+           f' change by up to {np.max( np.abs( x1 - x0 ) ):.2f} N/m, mean'
+           f' energy {mean[True] / mean[False] - 1:+.2%},'
+           f' msd {runs[True][5] / runs[False][5] - 1:+.2%}, elastic limit'
+           f' {sound_theta0( s1 ) - sound_theta0( s0 ):+.1f}K' )
+
+def stiffer( s ):
+    # msd at 293K and total cross sections (0.5 to 12 Aa) of the curve with
+    # all phonon energies scaled by s, against those of the curve.
+    f = files()[0][1]
+    info = NC.createInfo( str( f ) )
+    di = info.dyninfos[0]
+    c = NC.NCMATComposer( str( f ) )
+    e0, e1 = di.vdosOrigEgrid()
+    c.set_dyninfo_vdos( el, ( s * e0, s * e1 ), di.vdosOrigDensity() )
+    wl = np.array( [ 0.5, 1, 2, 4, 8, 12 ] )
+    m0 = NC.load( f'{f};temp=293.15K' )
+    m1 = NC.directMultiCreate( c.create_ncmat(), 'temp=293.15K' )
+    x0 = m0.scatter.xsect( wl = wl ) + m0.absorption.xsect( wl = wl )
+    xs = m1.scatter.xsect( wl = wl ) + m1.absorption.xsect( wl = wl )
+    print( f'phonon energies {s - 1:+.1%}: msd at 293.15K '
+           f'{m1.info.atominfos[0].msd / m0.info.atominfos[0].msd - 1:+.1%},'
+           ' total cross section ' + ', '.join(
+               f'{w:g} Aa {y / x - 1:+.2%}' for w, x, y in zip(
+                   wl, x0, xs, strict = True ) ) )
+
 def files():
     return ( ( compare.old( vdos_label ), matutils.subdir( 'input' ) / fn ), )
 
@@ -134,6 +346,9 @@ def plot_vdos( plt ):
     fig, ax = plt.subplots( figsize = ( 6.4, 3.2 ), layout = 'constrained' )
     st = compare.style( files()[0][0] )
     ax.plot( 1e3 * E, g / 1e3, label = files()[0][0], **st )
+    Ef, gf = fit_curve( fit()[0] )[:2]
+    ax.plot( 1e3 * Ef, gf / 1e3, label = compare.candidate( fit_label ),
+             **compare.style( compare.candidate( fit_label ) ) )
     ax.axvline( 1e3 * e0, color = 'k', lw = 0.5, ls = ':' )
     ax.set_xlabel( 'Energy [meV]' )
     ax.set_ylabel( 'VDOS [1/meV]' )
@@ -275,8 +490,9 @@ def summary():
                f'{ai.debyeTemperature:.1f}K' )
 
 validation = """\
-# Validation of V_sg229.ncmat against measured total cross sections and
-# Debye-Waller factor, and evaluated heat capacities and entropies.
+# Validation of V_sg229.ncmat against measured total cross sections,
+# Debye-Waller factor and phonon dispersion, and evaluated heat capacities
+# and entropies.
 
 [[plot]]
 kind = "total_xs"
@@ -359,8 +575,12 @@ cfg = [""]
 comment = "The entropy at a temperature tests the phonon energies there. \
 V_sg229.ncmat exceeds the selected entropies of Arblaster 2017 from 60 to \
 298 K, even with the electronic part left in them. They imply phonon \
-energies 1.6% (electronic part left in) to 5.5% (gamma T subtracted) higher \
-than those of V_sg229.ncmat at 100 K, and 0.3 to 12% higher at 298 K."
+energies 2.9% (electronic part left in) to 10.6% (gamma T subtracted) higher \
+than those of V_sg229.ncmat at 100 K, and 0.4 to 14% higher at 298 K. A \
+Born-von Karman model fitted to the phonon dispersion measured by Bosak et \
+al. 2008 (see the dispersion plot) is within 2% of the phonon energies \
+implied with the electronic part left in from 100 to 298 K, and 7 to 11% \
+below those implied with gamma T subtracted."
 xmin = 20
 xmax = 300
 
@@ -376,8 +596,10 @@ cfg = [""]
 comment = "B = 0.55(3) Aa^2 of Butt et al. 1988 at 293 K equals that of \
 V_sg229.ncmat (0.550 Aa^2). The model of Sears and Shelley 1991, fitted to \
 the phonon spectrum of Page 1967, is 5.7% higher at 293 K (0.581 Aa^2). \
-Phonon energies 12% higher than those of V_sg229.ncmat, as the entropy at \
-298 K implies with gamma T subtracted, would give 19% less."
+Phonon energies 14% higher than those of V_sg229.ncmat, as the entropy at \
+298 K implies with gamma T subtracted, would give 22% less. A Born-von \
+Karman model fitted to the phonon dispersion measured by Bosak et al. 2008 \
+gives 10% less (0.494 Aa^2)."
 xmin = 2
 xmax = 1000
 
@@ -395,7 +617,31 @@ title = "phonon spectrum"
 cfg = [""]
 no_data_reason = "The phonon spectrum measured by Munoz et al. 2011 is the \
 source of the curve of V_sg229.ncmat (digitised from their figure), and no \
-table of it is among the data used."
+table of it is among the data used. Its tail from 33.5 to 49.3 meV (2.5% of \
+the modes) lies above the highest phonon energy measured by Bosak et al. \
+2008 (32.7 meV, see the dispersion plot)."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-H", "Gamma-P-H", "Gamma-N"]
+comment = "Measured by Bosak et al. 2008 (inelastic X-ray scattering on a \
+single crystal, resolution 3.0 meV, temperature not stated, presumably room \
+temperature), digitised from a figure. V_sg229.ncmat has a measured phonon \
+spectrum, not a model with branches. A Born-von Karman model with five \
+neighbour shells fitted to these 86 energies (in the README of the \
+material) reproduces them within 3.2% (rms), and its spectrum ends at 32.5 \
+meV, where the curve of V_sg229.ncmat has 2.5% of its modes above 33.5 \
+meV. xi is along [xi,0,0], [xi,xi,xi] and [xi,xi,0] in reciprocal units of \
+the cubic cell (H at xi=1, P at 0.5 along [xi,xi,xi], N at 0.5 along \
+[xi,xi,0]). Branches as labelled in the figure: along [xi,xi,0] T1 is \
+polarised along [1,-1,0] and T2 along [0,0,1], as the slopes of the \
+ultrasonic lines drawn there show. The points along [xi,xi,0] are the \
+centres of the boxes of triangles, whose centroids are 0.12 meV lower, \
+which changes the fitted model by less than 0.1%."
+
+[[plot.data]]
+literature = "bosak2008_v"
 """
 def ref( authors, title, publication, year, doi ):
     return { 'authors' : authors, 'title' : title, 'publication' : publication,
@@ -469,12 +715,45 @@ def export_dw():
         'debye_waller_b', [ { 'temperatures_K' : ts, 'b_AA2' : r4(
             8 * np.pi**2 * sears_msd( ts ) ) } ], calculated = True )
 
+def export_dispersion():
+    # Phonon energies of Fig. 2(a) of Bosak et al., a series per direction
+    # and branch, with the labels of the figure.
+    names = { seg : name for name, seg, _, _ in directions }
+    series = {}
+    for r in table( disp_file ):
+        k = ( names[r['segment']], r['figure_label'] )
+        series.setdefault( k, [] ).append( ( float( r['xi'] ),
+                                             float( r['E_meV'] ) ) )
+    compare.export_literature(
+        'bosak2008_v', ref(
+            [ 'A.Bosak', 'M.Hoesch', 'D.Antonangeli', 'D.L.Farber',
+              'I.Fischer', 'M.Krisch' ], 'Lattice dynamics of vanadium:'
+            ' inelastic x-ray scattering measurements', 'Physical Review B'
+            ' 78 (2008) 020301(R)', 2008, '10.1103/PhysRevB.78.020301' ),
+        'Phonon energies of a single crystal of bcc vanadium measured by'
+        ' inelastic X-ray scattering (resolution 3.0 meV, temperature not'
+        ' stated, presumably room temperature), along [xi,0,0] (Gamma-H),'
+        ' [xi,xi,xi] (Gamma-P-H, H at xi=1) and [xi,xi,0] (Gamma-N, N at'
+        ' xi=0.5) in reciprocal units of the cubic cell, with the labels of'
+        ' the branches of the figure (T1 polarised along [1,-1,0], T2 along'
+        ' [0,0,1]). Extracted from the vector graphics of Fig. 2(a) of the'
+        ' publication (centres of the markers, of the boxes for the'
+        ' triangles along [xi,xi,0], whose centroids are 0.12 meV lower).'
+        ' The three points at H are drawn once and listed along Gamma-H.',
+        'dispersion', [ { 'direction' : d, 'branch' : b,
+                          'xi' : [ x for x, _ in sorted( v ) ],
+                          'energy_meV' : [ y for _, y in sorted( v ) ] }
+                        for ( d, b ), v in series.items() ],
+        internal_note = 'Marker centres from the PDF, see'
+        ' input/bosak2008_fig2a.csv.' )
+
 def datalib():
     # Files for ncrystal-datalib: validation plots and data from
     # publications.
     compare.export_validation( fn, validation )
     export_thermo()
     export_dw()
+    export_dispersion()
 
 def main():
     plt = plots.plt()
@@ -482,6 +761,12 @@ def main():
     plot_vdos( plt )
     plot_thermo( plt )
     plot_msd( plt )
+    plot_dispersion( plt )
+    dispersion_numbers()
+    T, _, S = thermo_ref()
+    k = T == 298.15
+    stiffer( 1 + compare.softening( *compare.full_vdos( files()[0][1] ),
+                                    T[k], S[k], gamma )[0] )
     exfor_ratios()
     summary()
     datalib()
