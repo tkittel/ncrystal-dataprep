@@ -25,11 +25,12 @@
 # Plots for the README: Bragg cross sections of the structures compared and
 # with uij of phonondb, measured or none, Ln-O distances, VDOS curves (of the
 # file, of phonondb), msd against the measured displacements, total cross
-# sections of the old and new file. Also a check of the uij orientation with
-# independent structure factors, and the files for ncrystal-datalib:
-# validation plots, the entropy of the NBS tables, the heat capacity and
-# entropy of Goldstein et al. 1959, the displacements of Maslen et al. 1996
-# and the phonondb variant.
+# sections of the old and new file, and the neutron-weighted DOS of the
+# candidates against that measured by Bose et al. 2011. Also a check of the
+# uij orientation with independent structure factors, and the files for
+# ncrystal-datalib: validation plots, the entropy of the NBS tables, the heat
+# capacity and entropy of Goldstein et al. 1959, the displacements of Maslen
+# et al. 1996 and the phonondb variant.
 
 import csv
 import json
@@ -38,6 +39,7 @@ import NCrystal as NC
 import numpy as np
 import produce
 from produce import fn_phonondb
+from scipy.signal import find_peaks
 
 from ncdataprep import compare, matutils, plots, review
 
@@ -293,6 +295,92 @@ def plot_vdos( plt ):
     axs[-1].set_xlim( 0, 85 )
     plots.save( fig, 'vdos.svg' )
 
+# ------------------------------------------ neutron-weighted DOS at 300 K
+
+# Bose et al. 2011 (Fig. 2): weights sigma/m (barn/amu, p. 2 of the
+# publication), and the resolution they give their calculated curves
+# (Gaussian FWHM 10% of the energy, caption of Fig. 2).
+bose_weights = { el : 0.086, 'O' : 0.265 }
+bose_fwhm = 0.10
+# Energy ranges (meV) of the comparison: the whole curve up to 80 meV (no
+# modes above it, the measured points there are a tail), below the gap at
+# 30 meV (mostly Y), the band of the Y peak of the file (33 to 41 meV)
+# inside the lower O band (30 to 50 meV), and the upper O bands.
+gdos_ranges = ( ( 0, 80 ), ( 0, 30 ), ( 30, 50 ), ( 33, 41 ), ( 50, 80 ) )
+
+def bose_fig2():
+    # Energies (meV) and g(n)(E) (1/meV) of Y2O3 at 300 K, Fig. 2 of Bose et
+    # al. 2011 (input/bose2011_fig2.csv).
+    rows = read_csv( 'bose2011_fig2.csv' )
+    return ( np.array( [ float( r['energy_meV'] ) for r in rows ] ),
+             np.array( [ float( r['gdos_per_meV'] ) for r in rows ] ) )
+
+def weighted( f ):
+    # The neutron-weighted DOS of data file f as Bose et al. define it (sum
+    # of fraction * sigma/m * partial VDOS, normalised), broadened as their
+    # calculated curves, on a grid of 0.05 meV, scaled to the area of the
+    # measured points over their energies.
+    x = np.arange( 0.0, 120.0, 0.05 )
+    tot = np.zeros_like( x )
+    for e, w in zip( ( el, 'O' ), ( 0.4, 0.6 ), strict = True ):
+        E, g = compare.full_vdos( f, e )
+        tot += w * bose_weights[e] * np.interp( x, 1e3 * E, g / 1e3,
+                                                left = 0.0, right = 0.0 )
+    s = np.maximum( bose_fwhm * x, 0.02 ) / 2.3548
+    k = np.exp( -0.5 * ( ( x[:,None] - x[None,:] ) / s[None,:] )**2 ) / (
+        s[None,:] * np.sqrt( 2 * np.pi ) )
+    gb = k @ tot
+    Em, Gm = bose_fig2()
+    m = x <= Em[-1]
+    return x, gb * np.trapezoid( Gm, Em ) / np.trapezoid( gb[m], x[m] )
+
+def gdos_numbers():
+    # Per energy range: area, mean energy and rms difference of the
+    # broadened neutron-weighted DOS of each candidate at the measured
+    # energies, and the measured area and mean energy. Also the peaks (meV).
+    Em, Gm = bose_fig2()
+    curves = { 'measured' : Gm }
+    for lbl, f in dyn():
+        curves[lbl] = np.interp( Em, *weighted( f ) )
+    out = {}
+    for lbl, g in curves.items():
+        out[lbl] = {}
+        for lo, hi in gdos_ranges:
+            m = ( Em >= lo ) & ( Em <= hi )
+            a = np.trapezoid( g[m], Em[m] )
+            out[lbl][( lo, hi )] = (
+                a, np.trapezoid( g[m] * Em[m], Em[m] ) / a,
+                np.sqrt( np.mean( ( g[m] - Gm[m] )**2 ) ) )
+        pk, _ = find_peaks( g, prominence = 0.0015 )
+        out[lbl]['peaks'] = [ float( Em[i] ) for i in pk ]
+        print( f'g(n) of Y2O3 at 300 K, {lbl}: ' + ', '.join(
+            f'{lo}-{hi} meV area {a:.3f} mean {me:.1f} meV rms {r:.4f}'
+            for ( lo, hi ), ( a, me, r ) in ( ( k, out[lbl][k] )
+                                              for k in gdos_ranges ) )
+            + ', peaks '
+            + ' '.join( f'{v:.1f}' for v in out[lbl]['peaks'] ) + ' meV' )
+    return out
+
+def plot_gdos( plt ):
+    # The measured g(n)(E) of Bose et al. 2011 against the neutron-weighted
+    # DOS of the candidates.
+    Em, Gm = bose_fig2()
+    lbls = [ lbl for lbl, _ in dyn() ]
+    fig, ax = plt.subplots( figsize = ( 6.4, 3.8 ), layout = 'constrained' )
+    for ( lbl, f ), st in zip( dyn(), compare.styles( lbls ), strict = True ):
+        ax.plot( *weighted( f ), label = lbl, **st )
+    ax.plot( Em, Gm, 'o', ms = 2.5, color = 'k', mfc = 'none',
+             label = compare.measured( 'Bose et al. 2011, IN4, 300 K'
+                                       ' (Fig. 2, digitised)' ) )
+    ax.set_xlabel( 'Energy [meV]' )
+    ax.set_ylabel( 'Neutron-weighted DOS [1/meV]' )
+    ax.set_title( f'{formula}, neutron-weighted DOS (Y 0.086, O 0.265'
+                  ' barn/amu, curves broadened by 10% of E)', fontsize = 8 )
+    ax.set_xlim( 0, 95 )
+    ax.set_ylim( 0, 1.3 * ax.get_ylim()[1] )
+    ax.legend( frameon = False, fontsize = 7, loc = 'upper left' )
+    plots.save( fig, 'gdos.svg' )
+
 def plot_msd():
     # msd of the VDOS candidates against the Ueq of Maslen et al. at 293K.
     ph = phonondb()['elements']
@@ -479,9 +567,32 @@ def mean_energy( f, e ):
 
 def validation():
     no_vdos = (
-        f'No measured phonon spectrum of {formula} is among the data used:'
-        ' that of Bose et al. 2011 (inelastic neutron scattering at 300 K,'
-        ' neutron-weighted) is only given in a figure.' )
+        f'The measured phonon spectrum of {formula} (Bose et al. 2011,'
+        ' inelastic neutron scattering at 300 K, Fig. 2 of the publication,'
+        ' digitised) is neutron weighted, 82% from O, which this kind of plot'
+        ' can not show: see the comment.' )
+    gd = gdos_numbers()
+    gm, gf, gp = ( gd[k] for k in [ 'measured' ] + [ lb for lb, _ in dyn() ] )
+    def ga( d, r ):
+        return f'{d[r][0]:.3f}'
+    vdos_comment = (
+        f'Neutron-weighted DOS of {formula} measured at 300 K by Bose et al.'
+        ' 2011 (IN4, ILL, multiphonon part subtracted, digitised from Fig. 2'
+        ' of the publication) against the partial curves weighted as there'
+        ' (Y 0.086, O 0.265 barn/amu) and broadened by a Gaussian of 10% of'
+        ' the energy, as the authors broaden theirs. Measured, its peaks are'
+        ' at ' + ', '.join( f'{v:.1f}' for v in gm['peaks'] ) + f' meV. {fn}'
+        ' gives ' + ', '.join( f'{v:.1f}' for v in gf['peaks'] ) + ' meV,'
+        ' phonondb ' + ', '.join( f'{v:.1f}' for v in gp['peaks'] ) + ' meV:'
+        ' both put the bands of O 2 to 5 meV low. Areas (1.00 over all points)'
+        ' from 0 to 30, 33 to 41 and 50 to 80 meV: measured'
+        f' {ga( gm, ( 0, 30 ) )}, {ga( gm, ( 33, 41 ) )} and'
+        f' {ga( gm, ( 50, 80 ) )}, {fn} {ga( gf, ( 0, 30 ) )},'
+        f' {ga( gf, ( 33, 41 ) )} and {ga( gf, ( 50, 80 ) )}, phonondb'
+        f' {ga( gp, ( 0, 30 ) )}, {ga( gp, ( 33, 41 ) )} and'
+        f' {ga( gp, ( 50, 80 ) )}: the peak of Y near 38 meV of {fn} is not'
+        ' seen. Both elements scatter mostly coherently, so the spectrum, an'
+        ' average over angles up to 120 degrees, is weak evidence.' )
     msd_comments, msd_reason = maslen_ueq_texts()
     ( _, f ), ( _, fpd ) = dyn()
     s, spd = ( thermo( g, [ 298.15 ] )[1][0] for g in ( f, fpd ) )
@@ -610,6 +721,7 @@ gamma = [0, 0]
 kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
+comment = {q( vdos_comment )}
 no_data_reason = {q( no_vdos )}
 '''
 
@@ -713,6 +825,7 @@ def main():
     plot_uij( plt )
     check_uij()
     plot_vdos( plt )
+    plot_gdos( plt )
     plot_msd()
     plot_thermo()
     plot_xs( plt )

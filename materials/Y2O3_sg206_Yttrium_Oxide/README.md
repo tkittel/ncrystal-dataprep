@@ -22,7 +22,10 @@
   from 60 to 120K), but phonondb exceeds the measured Cp by 1 to 3.3%
   from 76 to 160K. The measured Ueq at 293K (Maslen et al. 1996) favour
   the file for Y (file +19%, phonondb +30%) and phonondb for O (+18%
-  against +10%).
+  against +10%). The neutron-weighted DOS measured by Bose et al. at 300K
+  (digitised from their Fig. 2) favours phonondb as weak evidence (rms
+  difference 0.0032 against 0.0039 1/meV, no Y peak near 38 meV), and
+  puts the O bands 2 to 5 meV above both.
 - The file name has an underscore in "Yttrium_Oxide" (already in
   FILE_NAMES.md). It is kept.
 
@@ -79,7 +82,13 @@ without authors' initials. It is rewritten in the style of
   neutron powder data (Tables I, II).
 - P. P. Bose et al., Phys. Rev. B 84 (2011) 094301,
   doi:10.1103/PhysRevB.84.094301: VDOS of the file (digitised by T.
-  Kittelmann from Fig. 3, ab initio curve at 0 GPa).
+  Kittelmann from Fig. 3, ab initio curve at 0 GPa), and the
+  neutron-weighted DOS measured at 300K (IN4, multiphonon part
+  subtracted, Fig. 2, p. 5), digitised by a script from the vector
+  drawing (two independent readings within 0.024% of the peak), in
+  `input/bose2011_fig2.csv`. Their weights, Y 0.086 and O 0.265 barn/amu
+  (p. 2), give O 82% of the signal with the 3:2 ratio of O to Y, not the
+  75% of the text (which is 0.265/(0.265+0.086), per atom).
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,
   https://doi.org/10.1016/j.scriptamat.2015.07.021 (phonondb)
 - phonondb (A. Togo, PBEsol, CC BY 4.0), mp-2652 (cell a=10.541 Aa):
@@ -197,10 +206,43 @@ candidates are well above the measurement (as for Dy2O3 and Ho2O3 of the
 same study, where the heat capacity favours the curves of the files).
 Antic et al. give one B=0.19(1) Aa^2 for all atoms (U=0.0024 Aa^2,
 neutron powder), half the mean msd of either candidate (0.0048, 0.0047).
-The measured VDOS of Bose et al. (300K, inelastic neutron scattering) is
-only in a figure (Fig. 2), neutron-weighted and so about 80% from O, with
-no table or supplement. Fig. 8 has no heat capacity below 300K. The curves
-of the file are kept: the decision is the maintainer's.
+Fig. 8 of Bose et al. has no heat capacity below 300K. The curves of the
+file are kept: the decision is the maintainer's.
+
+### Neutron-weighted DOS
+
+Bose et al. measured the neutron-weighted DOS at 300K (IN4, all angles up
+to 120 deg summed, multiphonon part subtracted), shown only in their Fig.
+2 (no table or supplement), so it was digitised (see Sources). The
+candidates are weighted as there (0.4 x 0.086 g_Y + 0.6 x 0.265 g_O),
+broadened by a Gaussian of FWHM 10% of E (as the authors broaden their
+calculated curves, caption of Fig. 2) and scaled to the area of the
+measured points (1.004 from 0 to 90 meV):
+
+![Neutron-weighted DOS](results/plots/gdos.svg)
+
+| Y2O3, g(n), 300K | measured | file (Bose et al. ab initio) | phonondb |
+| --- | --- | --- | --- |
+| peaks [meV] | 17.7, 21.1, 46.6, 58.6, 73.4 | 18.0, 37.8, 44.5, 55.0, 68.7 | 16.1, 44.5, 55.9, 69.8 |
+| area 0 to 30 meV (mostly Y) | 0.182 | 0.160 | 0.175 |
+| area 33 to 41 meV | 0.120 | 0.207 | 0.168 |
+| area 30 to 50 meV | 0.354 | 0.486 | 0.462 |
+| area 50 to 80 meV | 0.417 | 0.337 | 0.345 |
+| mean energy 0 to 80 meV | 46.8 | 44.8 | 44.8 |
+| rms difference 0 to 80 meV [1/meV] | | 0.0039 (15% of the peak) | 0.0032 (13%) |
+
+Both candidates put the three O bands 2 to 5 meV (5 to 7%) below the
+measured ones, although the measurement is at 300K (thermal expansion
+and anharmonicity soften the phonons), and too much of the spectrum in
+the lower O band. The strong Y peak of the file near 38 meV is not seen:
+the measured area from 33 to 41 meV is 0.120, the file has 0.207, phonondb
+0.168. Below 30 meV phonondb is within 4% of the measured area, the file
+12% low. This favours phonondb, in line with the calorimetry. Y and O
+scatter mostly coherently and the spectrum is an average over a limited
+range of Q (incident 14.2 meV, energy gain), so this is weak evidence
+only. The measured points above
+80 meV (about 0.003 1/meV, 3% of the area) are a tail: Bose et al. see
+no modes there.
 
 ### Heat capacity
 
@@ -280,7 +322,9 @@ without sources, shown as calculated: file 95.95, phonondb 99.09) and the
 calorimetric entropy of Goldstein et al. 1959 (Table II), of the heat
 capacity measured by Goldstein et al. (Table I), of the
 msd (Ueq) of Y and O and of the uij of the three sites against Maslen et
-al. 1996 (293K, without uncertainties), and of the phonon spectra, with the
+al. 1996 (293K, without uncertainties), and of the phonon spectra (with the comparison of the neutron-weighted
+DOS of Bose et al. in its comment, as the plot can not show
+neutron-weighted spectra of compounds), with the
 phonondb variant (`output/Y2O3_sg206_Yttrium_Oxide_phonondb.ncmat`) as an
 extra data file, and the summary of `results/summary.md`.
 
@@ -291,7 +335,8 @@ extra data file, and the summary of `results/summary.md`.
   298K, heat capacity from 44K), which however exceeds the measured Cp by
   up to 3.3% from 76 to 160K. The measured Ueq of Maslen et al. do not
   decide (Y favours the file, O phonondb).
-  The measured neutron-weighted VDOS of Bose et al. (Fig. 2 only) could
-  be digitised, but it mostly shows O, where the candidates differ less.
+  The neutron-weighted DOS of Bose et al. (Fig. 2, digitised) favours
+  phonondb as weak evidence (coherent scatterers), and shows both
+  candidates 2 to 5 meV low in the O bands.
 - uij shapes from phonondb (used, as for the whole series) or the
   measured ones of Maslen et al. 1996 (Bragg cross sections 0.02% apart).

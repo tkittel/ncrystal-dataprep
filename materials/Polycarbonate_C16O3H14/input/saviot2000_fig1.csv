@@ -1,0 +1,30 @@
+# Mean square displacement <u^2> of bisphenol A polycarbonate glass (Bayer,
+# sheets 0.29 mm thick) against temperature, from the elastic intensity on
+# IN6 (ILL, 5.12 Aa incident, elastic resolution 80 micro-eV, incoherent
+# scattering of H): the + markers of Fig. 1 (p. 16 of the arXiv version
+# cond-mat/0009234) of L. Saviot, E. Duval, J. F. Jal and A. J. Dianoux,
+# Eur. Phys. J. B 17 (2000) 661 (https://doi.org/10.1007/s100510070105).
+# Convention (p. 4): 2W(Q) = Q^2 <u^2>/3 from the slope against Q^2 (0.2 to
+# 1.9 1/Aa) of ln S(Q,0,T)/S(Q,0,0), so <u^2> is three-dimensional (a third
+# of it along a direction) and relative to the lowest temperature (the
+# zero-point part is not in it, 0 at 15 K). The text puts anharmonic
+# motion in it from slightly above 50 K.
+# Columns: T_K (K), u2_A2 (<u^2> in Aa^2, as plotted).
+# Digitised by a script, not by eye: centres of the strokes of the 12 +
+# markers of the vector drawing (the straight harmonic line of the figure
+# left out), calibrated by 9 ticks in T and 7 in <u^2> (largest residuals
+# 0.027 K and 7e-5 Aa^2). Two independent readings are identical to the
+# digits given (0.01 K, 1e-5 Aa^2).
+T_K,u2_A2
+14.98,0.00001
+30.03,0.00921
+49.97,0.02280
+79.98,0.04638
+109.99,0.07356
+140.00,0.10254
+170.01,0.13732
+220.06,0.20347
+260.04,0.26742
+300.02,0.33817
+340.00,0.42471
+390.05,0.54602

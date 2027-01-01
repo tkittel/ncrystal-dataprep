@@ -1,4 +1,6 @@
 {
  "papers_wanted": [],
- "questions": []
+ "questions": [
+  "Polycarbonate_C16O3H14: the only measured msd of H in polycarbonate found, that of Saviot et al. 2000 (IN6, 15 to 390 K, Eur. Phys. J. B 17, 661, https://doi.org/10.1007/s100510070105), is only given in their Fig. 1, so it was digitised by a script, not by eye (input/saviot2000_fig1.csv). With their convention (2W = Q^2 <u^2>/3, relative to 15 K), the rise of the msd of H of Polycarbonate_C16O3H14.ncmat of NCrystal 4.4.6 above 15 K is 52 and 61% of the measured one at 30 and 50 K (harmonic there, as the paper says) and 44 to 66% from 80 to 390 K (where the measurement also holds relaxations). May the digitised curve be used as validation data when the file is curated?"
+ ]
 }

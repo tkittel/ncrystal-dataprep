@@ -26,7 +26,8 @@
 # curves (of the file, of phonondb and of the shell model IV of Verble
 # 1967), heat capacity and entropy against NIST-JANAF, msd of H and Li
 # against measurements, the phonon dispersion of 7LiD of phonondb and of the
-# shell model against that measured by Verble 1967, and total cross sections
+# shell model against that measured by Verble 1967, the spectrum of H at 20.1
+# K against that measured by Boronat et al. 2004, and total cross sections
 # of the old and new file and of the variants. Also the files for
 # ncrystal-datalib: validation plots, the data of NIST-JANAF, of Boronat et
 # al. 2004, of Vidal and Vidal-Valat 1986 and of Calder et al. 1962, and the
@@ -38,6 +39,7 @@ import json
 import NCrystal as NC
 import numpy as np
 from produce import a, fn, fn_phonondb, fn_shellmodel
+from scipy.integrate import cumulative_trapezoid
 
 from ncdataprep import compare, matutils, plots
 
@@ -242,6 +244,92 @@ def h_moments( E, g, t ):
     ec = np.concatenate( ( [ 2 * compare.KB * t ], E[1:] / np.tanh( x ) ) )
     return ( 750 * np.trapezoid( g * ec, E ),
              1e3 * np.sqrt( np.trapezoid( g * E**2, E ) ) )
+
+# ------------------------------------------------- spectrum of H at 20.1 K
+
+# Resolution of TOSCA-II (Gaussian FWHM as a fraction of the energy): 1.6 meV
+# at the lower optical peak (Boronat et al. 2004, p. 13), within the 1.3 to
+# 2.3% given for the whole range (p. 5).
+TOSCA_FWHM = 0.016
+# Energies (meV) of the comparison (those of the figure), and the split
+# between the lower (TO) and upper (LO) optical band of H (the minimum of
+# the measured Z_H between them).
+ZH_RANGE = ( 60.0, 156.0 )
+ZH_SPLIT = 115.0
+
+def boronat_fig2():
+    # Energies (meV) and Z_H (1/meV, normalised to 1 over all energies) of
+    # LiH at 20.1 K, Fig. 2 of Boronat et al. 2004 (input/boronat2004_fig2.csv).
+    f = matutils.subdir( 'input' ) / 'boronat2004_fig2.csv'
+    with f.open() as fh:
+        rows = list( csv.DictReader( ln for ln in fh
+                                     if not ln.startswith( '#' ) ) )
+    return ( np.array( [ float( r['energy_meV'] ) for r in rows ] ),
+             np.array( [ float( r['Z_H_per_meV'] ) for r in rows ] ) )
+
+def broadened_h( f, fwhm = TOSCA_FWHM ):
+    # The VDOS of H of data file f (normalised to 1 over all energies) in
+    # 1/meV on a grid of 0.1 meV, broadened by a Gaussian of FWHM fwhm*E.
+    E, g = compare.full_vdos( f, 'H' )
+    x = np.arange( 0.0, 200.05, 0.1 )
+    gi = np.interp( x, 1e3 * E, g / 1e3, left = 0.0, right = 0.0 )
+    s = np.maximum( fwhm * x, 0.05 ) / 2.3548
+    k = np.exp( -0.5 * ( ( x[:,None] - x[None,:] ) / s[None,:] )**2 ) / (
+        s[None,:] * np.sqrt( 2 * np.pi ) )
+    return x, k @ gi * 0.1
+
+def zh_stats( e, g ):
+    # Area, mean energy, the energies below which 5, 50 and 95% of the area
+    # lie, and the peaks of both optical bands of a spectrum of H over
+    # ZH_RANGE (energies e in meV).
+    m = ( e >= ZH_RANGE[0] ) & ( e <= ZH_RANGE[1] )
+    e, g = e[m], g[m]
+    c = cumulative_trapezoid( g, e, initial = 0.0 )
+    out = { 'area' : c[-1], 'mean' : np.trapezoid( g * e, e ) / c[-1] }
+    for p in ( 5, 50, 95 ):
+        out[f'{p}%'] = np.interp( p / 100, c / c[-1], e )
+    for band, sel in ( ( 'TO', e < ZH_SPLIT ), ( 'LO', e >= ZH_SPLIT ) ):
+        out[f'{band} peak'] = e[sel][np.argmax( g[sel] )]
+    return out
+
+def zh_numbers():
+    # The measured Z_H against the broadened spectra of H of the data files:
+    # {label: stats} with the rms difference at the measured energies (also
+    # as a fraction of the measured peak).
+    Em, Zm = boronat_fig2()
+    out = { 'measured' : zh_stats( Em, Zm ) }
+    for lbl, f in files()[1:]:
+        x, gb = broadened_h( f )
+        out[lbl] = zh_stats( x, gb )
+        rms = np.sqrt( np.mean( ( np.interp( Em, x, gb ) - Zm )**2 ) )
+        out[lbl]['rms'] = rms
+        out[lbl]['rms/peak'] = rms / Zm.max()
+    for lbl, st in out.items():
+        print( f'Z_H of LiH at 20.1 K, {lbl}:', ', '.join(
+            f'{k} {v:.4f}' if k in ( 'area', 'rms', 'rms/peak' )
+            else f'{k} {v:.1f} meV' for k, v in st.items() ) )
+    return out
+
+def plot_h_spectrum( plt ):
+    # The measured Z_H of Boronat et al. 2004 against the spectra of H of the
+    # data files, broadened by the resolution of TOSCA-II.
+    Em, Zm = boronat_fig2()
+    lbls = ( LBL_FILE, LBL_PDB, LBL_SM )
+    fig, ax = plt.subplots( figsize = ( 6.4, 3.8 ), layout = 'constrained' )
+    for ( _, f ), lbl, st in zip( files()[1:], lbls, compare.styles( lbls ),
+                                  strict = True ):
+        ax.plot( *broadened_h( f ), label = lbl, **st )
+    ax.plot( Em, Zm, 'o', ms = 2.5, color = 'k', mfc = 'none',
+             label = compare.measured( 'Boronat et al. 2004, INS, 20.1 K'
+                                       ' (Fig. 2, digitised)' ) )
+    ax.set_xlabel( 'Energy [meV]' )
+    ax.set_ylabel( 'VDOS of H [1/meV]' )
+    ax.set_title( 'LiH, spectrum of H at 20.1 K (curves broadened by 1.6% of'
+                  ' E, the TOSCA-II resolution)', fontsize = 8 )
+    ax.set_xlim( 55, 160 )
+    ax.set_ylim( 0, 1.3 * ax.get_ylim()[1] )
+    ax.legend( frameon = False, fontsize = 7, loc = 'upper right' )
+    plots.save( fig, 'h_spectrum.svg' )
 
 def plot_xs( plt ):
     # Total cross sections of the old and new file (and the phonondb
@@ -654,6 +742,29 @@ def validation():
         f' value, {xb * B2MSD:.4f}({1e4 * xe * B2MSD:.0f}) Aa^2, is not'
         ' shown: it depends on the form factor assumed for Li and has no'
         ' correction for thermal diffuse scattering.' )
+    zh = zh_numbers()
+    zm = zh['measured']
+    zf, zp, zs = ( zh[lbl] for lbl, _ in files()[1:] )
+    vdos_comment = (
+        'Spectrum of H in LiH (natural Li, powder) at 20.1 K from incoherent'
+        ' inelastic neutron scattering (Boronat et al. 2004, TOSCA-II at ISIS,'
+        ' Fig. 2 of the publication, digitised), corrected for multiphonon'
+        ' scattering, shown from 60 to 156 meV (the optical bands, more than'
+        ' 97% of the spectrum of H). Measured, the peaks of the lower and'
+        f' upper band are at {zm["TO peak"]:.1f} and {zm["LO peak"]:.1f} meV.'
+        f' With the TOSCA-II resolution (1.6 meV there), {fn} has them at'
+        f' {zf["TO peak"]:.1f} and {zf["LO peak"]:.1f} meV, phonondb at'
+        f' {zp["TO peak"]:.1f} and {zp["LO peak"]:.1f} meV, the shell model IV'
+        f' of Verble 1967 at {zs["TO peak"]:.1f} and {zs["LO peak"]:.1f} meV.'
+        f' Mean energies over the same range: {zm["mean"]:.1f} meV measured,'
+        f' {zf["mean"]:.1f}, {zp["mean"]:.1f} and {zs["mean"]:.1f} meV. The'
+        ' measured bands are broader than all curves (5 to 95% of the area'
+        f' from {zm["5%"]:.1f} to {zm["95%"]:.1f} meV, {fn}'
+        f' {zf["5%"]:.1f} to {zf["95%"]:.1f} meV), which the authors ascribe'
+        ' to the anharmonic dynamics of H. The phonon frequencies of 7LiD'
+        ' measured at 300 K (Verble 1967) test the force constants of'
+        ' phonondb and of the shell model through their branches with the'
+        ' masses of 7Li and D: see the reasons of these data files.' )
     def msd_data( el ):
         return ''.join( f'''\
 [[plot.data]]
@@ -724,21 +835,19 @@ xmax = 900
 kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
-no_data_reason = {q( 'No measured phonon spectrum of LiH is shown. The'
-                     ' moments of the spectrum of H measured by inelastic'
-                     ' neutron scattering at 20.1 K (Boronat et al. 2004)'
-                     ' are compared in the comment of the plot of the'
-                     ' displacements of H. The phonon frequencies of 7LiD'
-                     ' measured at 300 K (Verble 1967) test the force'
-                     ' constants of phonondb and of the shell model through'
-                     ' their branches with the masses of 7Li and D: see the'
-                     ' reasons of these data files.' )}
+comment = {q( vdos_comment )}
+
+[[plot.data]]
+literature = "boronat2004_lih_h_dos"
+element = "H"
+note = "neutron spectrum of H, 20.1 K"
 '''
 
 def datalib():
     # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF,
-    # of Boronat et al. 2004 and of Vidal and Vidal-Valat 1986, and the data
-    # file with the phonon spectra of phonondb.
+    # of Boronat et al. 2004 (msd and spectrum of H), of Vidal and
+    # Vidal-Valat 1986 and of Calder et al. 1962, and the data files with the
+    # phonon spectra of phonondb and of the shell model.
     compare.export_validation( fn, validation() )
     compare.export_datafile( fn_phonondb )
     compare.export_datafile( fn_shellmodel )
@@ -777,6 +886,20 @@ def datalib():
         ' (along a direction).', 'msd', [ {
             'temperatures_K' : [ t ], 'msd_AA2' : [ round( u, 5 ) ],
             'msd_err_AA2' : [ round( e, 5 ) ] } ] )
+    Em, Zm = boronat_fig2()
+    compare.export_literature(
+        'boronat2004_lih_h_dos', bref,
+        'Hydrogen-projected phonon density of states Z_H of LiH (natural Li,'
+        ' powder) at 20.1 K from incoherent inelastic neutron scattering'
+        ' (TOSCA-II, ISIS), corrected for absorption, multiple scattering, the'
+        ' scattering of Li and multiphonon scattering, not for the resolution'
+        ' (1.6 meV in the lower optical band), Fig. 2 of the publication, from'
+        ' 60 to 156 meV (the optical bands, more than 97% of Z_H), in 1/meV'
+        ' (Z_H normalised to 1 over all energies), digitised by a script (not'
+        ' by eye) from the vector drawing of the figure.',
+        'dos', [ { 'temperature_K' : 20.1, 'energy_meV' : [
+            round( float( x ), 3 ) for x in Em ], 'dos' : [
+                round( float( v ), 6 ) for v in Zm ] } ] )
     vref = { 'authors' : [ 'J.P.Vidal', 'G.Vidal-Valat' ], 'title' :
              'Accurate Debye-Waller factors of 7LiH and 7LiD by neutron'
              ' diffraction at three temperatures', 'publication' : 'Acta'
@@ -851,6 +974,7 @@ def main():
     plot_msd( plt )
     plot_dispersion( plt )
     dispersion_numbers()
+    plot_h_spectrum( plt )
     plot_xs( plt )
     datalib()
     summary()

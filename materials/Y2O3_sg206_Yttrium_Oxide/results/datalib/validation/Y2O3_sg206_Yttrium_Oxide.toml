@@ -1,7 +1,7 @@
 summary = """
 Yttrium oxide in its cubic C-type (bixbyite) structure, stable up to 2620K. The cell (a=10.604Aa at 295K) and positions are those of Ferreira et al. (2006), confirmed by Maslen et al. (1996). The VDOS curves were digitised from the first-principles curves of Bose et al. (2011), the anisotropic displacements have the shapes of phonondb (PBEsol, mp-2652).
 
-Against the calorimetry of Goldstein et al. (1959), the entropy at 298K is 3.2% below the measured 99.13(29) J/(K mol), and the heat capacity 1.4 to 10% low from 60 to 120K. The VDOS of phonondb fits the entropy within 0.03% and the heat capacity within 3.5% from 44K, but is up to 3.3% above it from 76 to 160K. Neither explains the excess measured below 30K. The mean squared displacements at 293K are 19% (Y) and 18% (O) above the X-ray Ueq of Maslen et al. (phonondb 30% and 10%). The only total cross section data is a single Maxwellian-averaged value.
+Against the calorimetry of Goldstein et al. (1959), the entropy at 298K is 3.2% below the measured 99.13(29) J/(K mol), and the heat capacity 1.4 to 10% low from 60 to 120K. The VDOS of phonondb fits the entropy within 0.03% and the heat capacity within 3.5% from 44K, but is up to 3.3% above it from 76 to 160K. Neither explains the excess measured below 30K. The mean squared displacements at 293K are 19% (Y) and 18% (O) above the X-ray Ueq of Maslen et al. (phonondb 30% and 10%). The neutron spectrum of Bose et al. at 300K has its O bands 5 to 7% above both curves. The only total cross section data is a single Maxwellian average.
 """
 summary_ncrystal = "4.4.7"
 
@@ -120,4 +120,5 @@ literature = "maslen1996_y2o3_uij_o_offdiag"
 kind = "vdos"
 title = "phonon spectra"
 cfg = [""]
-no_data_reason = "No measured phonon spectrum of Y2O3 is among the data used: that of Bose et al. 2011 (inelastic neutron scattering at 300 K, neutron-weighted) is only given in a figure."
+comment = "Neutron-weighted DOS of Y2O3 measured at 300 K by Bose et al. 2011 (IN4, ILL, multiphonon part subtracted, digitised from Fig. 2 of the publication) against the partial curves weighted as there (Y 0.086, O 0.265 barn/amu) and broadened by a Gaussian of 10% of the energy, as the authors broaden theirs. Measured, its peaks are at 17.7, 21.1, 46.6, 58.6, 73.4 meV. Y2O3_sg206_Yttrium_Oxide.ncmat gives 18.0, 37.8, 44.5, 55.0, 68.7 meV, phonondb 16.1, 44.5, 55.9, 69.8 meV: both put the bands of O 2 to 5 meV low. Areas (1.00 over all points) from 0 to 30, 33 to 41 and 50 to 80 meV: measured 0.182, 0.120 and 0.417, Y2O3_sg206_Yttrium_Oxide.ncmat 0.160, 0.207 and 0.337, phonondb 0.175, 0.168 and 0.345: the peak of Y near 38 meV of Y2O3_sg206_Yttrium_Oxide.ncmat is not seen. Both elements scatter mostly coherently, so the spectrum, an average over angles up to 120 degrees, is weak evidence."
+no_data_reason = "The measured phonon spectrum of Y2O3 (Bose et al. 2011, inelastic neutron scattering at 300 K, Fig. 2 of the publication, digitised) is neutron weighted, 82% from O, which this kind of plot can not show: see the comment."

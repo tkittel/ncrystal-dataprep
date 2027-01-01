@@ -13,7 +13,8 @@
   (NIST-JANAF 961.8K, was 960K), dead phonondb address replaced, OCLIMAX
   authors corrected, tool name dropped, note that both sites are cubic.
 - VDOS curves unchanged. At 20K they reproduce the measured H dynamics
-  (INS) very well, but their msd of H and Li from 93 to 293K are 12-21%
+  (INS) very well (moments within 1%, both optical peaks of the digitised
+  spectrum within 0.8 meV), but their msd of H and Li from 93 to 293K are 12-21%
   above the neutron diffraction values of Vidal and Vidal-Valat 1986
   (whose H value at 93K is itself 9% below the INS value at 20K). The
   phonondb curves are within 8% of those (Li at 293K -12%), but fit the
@@ -21,7 +22,7 @@
   temperature worse. A third candidate, the shell model IV of Verble 1967
   fitted to the measured phonons of 7LiD at 300K, gives LiH Cv within
   1.3% and S within 1% of NIST-JANAF and Li msd within 7%, but its H band
-  is 3 to 4% below the INS at 20K. With 7Li and D masses, phonondb is 4.3% above the
+  is 3 to 4% below the INS at 20K (upper peak 10.8 meV low). With 7Li and D masses, phonondb is 4.3% above the
   measured 7LiD branches on average (acoustic +5.3%, C11 +37%). **Decision
   for the maintainer**: keep the curves, or use those of phonondb
   (`output/LiH_sg225_LithiumHydride_phonondb.ncmat`) or of the shell model
@@ -103,7 +104,11 @@ Melting point: 961.8K in NIST-JANAF (table H-014), the file said 960K.
 - J. Boronat, C. Cazorla, D. Colognesi and M. Zoppi, Phys. Rev. B 69
   (2004) 174302, arXiv:cond-mat/0403322 (read in the arXiv version): their
   INS of LiH at 20K (msd, mean kinetic energy and Einstein energy of H),
-  and their extrapolation to 20K of the H msd of Vidal and Vidal-Valat.
+  their extrapolation to 20K of the H msd of Vidal and Vidal-Valat, and
+  the H-projected DOS Z_H of Fig. 2 (p. 22, 60 to 156 meV, natural Li,
+  TOSCA-II), digitised by a script from the vector drawing (two
+  independent readings within 0.001 meV and 0.003% of the peak), in
+  `input/boronat2004_fig2.csv`.
 - J. P. Vidal and G. Vidal-Valat, Acta Cryst. B 42 (1986) 131: cells
   (Table 1), U (Table 2) and B (Table 4, LINEX and iterative Fourier) of
   Li and H in 7LiH at 93, 160 and 293K and of Li and D in 7LiD at 83, 160
@@ -196,6 +201,37 @@ H dynamics at low temperature. Measured moments of the H VDOS at 20K
 
 (the paper gives the 3D msd, 0.062(1) Aa^2, divided by 3 here). Both
 curves fit well, the file slightly better.
+
+The spectrum itself (Z_H of Fig. 2 of Boronat et al., digitised by a
+script from the vector drawing, `input/boronat2004_fig2.csv`, on the
+absolute scale of the figure: Z_H is normalised to 1, eq. (1), p. 3),
+against the curves of H broadened by the TOSCA-II resolution (Gaussian,
+FWHM 1.6% of E: 1.6 meV at the lower optical peak, p. 13, within the 1.3
+to 2.3% of p. 5). The digitised points give an Einstein energy of 109.1
+meV and a mean kinetic energy of 79.7 meV, against 109.2(9) and 80(1) meV
+in the text. From 60 to 156 meV (the optical bands, more than 97% of Z_H,
+p. 12):
+
+![Spectrum of H at 20.1 K](results/plots/h_spectrum.svg)
+
+| LiH, Z_H at 20.1K | measured | file | phonondb | shell model IV |
+| --- | --- | --- | --- | --- |
+| area, 60 to 156 meV | 0.974 | 0.980 | 0.983 | 0.981 |
+| mean energy [meV] | 109.1 | 108.7 | 109.9 | 105.0 |
+| peak of the lower (TO) band [meV] | 98.7 | 99.5 | 103.8 | 101.4 |
+| peak of the upper (LO) band [meV] | 128.1 | 128.2 | 129.9 | 117.3 |
+| 5 / 50 / 95% of the area below [meV] | 83.9 / 104.0 / 137.8 | 89.5 / 104.2 / 130.0 | 89.0 / 105.8 / 131.8 | 85.9 / 102.6 / 126.1 |
+| rms difference [1/meV] (of the measured peak) | | 0.0087 (27%) | 0.0081 (25%) | 0.0072 (22%) |
+
+The file puts both peaks within 0.8 meV of the measured ones, phonondb
+its lower peak 5.1 meV too high, the shell model its upper peak 10.8 meV
+too low. The measured bands are much broader than all curves (the lower
+peak half as high as that of the file), more than the resolution
+explains: Boronat et al. ascribe this to the anharmonic dynamics of H
+(p. 13, the TO band 5.1 meV wider than in the DDM13 lattice dynamics).
+The rms differences are dominated by this width, so they favour the
+broadest curve (the shell model) and do not rank the candidates. The
+peak positions and the mean energy favour the curves of the file.
 
 At room temperature the msd also depends on the acoustic band. The file
 has more weight there, including noise below 10 meV (the first points of
@@ -346,7 +382,8 @@ points makes its Cv 3 to 6 times too large there.
 Summary of the test: model IV is the best of the three for the
 thermodynamic data and the Li msd, and its acoustic branches match 7LiD.
 The file matches the INS spectrum of H at 20K, which model IV misses by
-3% (kinetic energy) and 4% (Einstein energy), beyond the 1% uncertainty.
+3% (kinetic energy) and 4% (Einstein energy), beyond the 1% uncertainty,
+and by 10.8 meV in the peak of the upper optical band.
 Whether that is the mass scaling, the temperature of the fit (300K) or
 the model cannot be told from these data. No candidate is clearly better
 in all tests, so the file keeps its curves (policy of this batch) and
@@ -369,14 +406,16 @@ of Vidal and Vidal-Valat (93, 160 and 293K) and Calder et al. (293K,
 neutron), without the extrapolation to 20K of
 Boronat et al., with the measured moments of the H VDOS in its comment,
 of the msd of Li against the same diffraction values, and of the phonon
-spectra, with the phonondb and shell model variants as extra data files
-(with the test against 7LiD in their reasons), and the summary of
-`results/summary.md`.
+spectra against the digitised Z_H of Boronat et al. (peak positions and
+mean energies in its comment), with the phonondb and shell model
+variants as extra data files (with the test against 7LiD in their
+reasons), and the summary of `results/summary.md`. The spectrum of H is
+measured only in a figure, so it was digitised (see Sources).
 
 ## Open issues
 
-- Decision for the maintainer: VDOS curves of the file (20K moments of H,
-  rise of the Li msd), of phonondb (levels of the H msd from 93 to 293K)
+- Decision for the maintainer: VDOS curves of the file (20K moments and
+  peak positions of the spectrum of H, rise of the Li msd), of phonondb (levels of the H msd from 93 to 293K)
   or of the shell model IV of Verble 1967 (heat capacity, entropy, Li
   msd, low temperature Cv, measured 7LiD phonons), see `open.json`.
 - A measured dispersion or a temperature dependent INS spectrum of LiH

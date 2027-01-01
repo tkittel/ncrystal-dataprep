@@ -10,5 +10,6 @@ Against the calorimetry of Goldstein et al. (1959), the entropy at 298K is
 and the heat capacity within 3.5% from 44K, but is up to 3.3% above it from
 76 to 160K. Neither explains the excess measured below 30K. The mean squared
 displacements at 293K are 19% (Y) and 18% (O) above the X-ray Ueq of Maslen
-et al. (phonondb 30% and 10%). The only total cross section data is a single
-Maxwellian-averaged value.
+et al. (phonondb 30% and 10%). The neutron spectrum of Bose et al. at 300K
+has its O bands 5 to 7% above both curves. The only total cross section
+data is a single Maxwellian average.

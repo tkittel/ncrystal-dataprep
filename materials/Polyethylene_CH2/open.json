@@ -1,3 +1,6 @@
 {
- "papers_wanted": []
+ "papers_wanted": [],
+ "questions": [
+  "Polyethylene_CH2: the generalised DOS of HDPE measured on ARCS at 5 and 295 K by Ramic et al. 2018 (Ann. Nucl. Energy 120, 778, https://doi.org/10.1016/j.anucene.2018.06.029) is only given in their Fig. 3, so it was digitised by a script, not by eye (input/ramic2018_fig3.csv). It is the partial VDOS of H (C is 0.28% of the neutron weight), with multiphonon scattering not removed. The peaks of Polyethylene_CH2.ncmat of NCrystal 4.4.6 are within 2.6 meV of the measured ones up to 200 meV and 4.4 meV (1.2%) for the C-H stretching at 360.1 meV, while the measured weight below 40 meV is less than half of that of the file. May the digitised curve be used as validation data when the file is curated?"
+ ]
 }
