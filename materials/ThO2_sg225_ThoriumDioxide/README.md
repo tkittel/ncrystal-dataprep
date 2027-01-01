@@ -16,20 +16,20 @@ header alone (`output/ThO2_sg225_ThoriumDioxide_oclimax.ncmat`).
 - **Proposed VDOS** (`output/ThO2_sg225_ThoriumDioxide.ncmat`): curves
   made with phonopy from phonondb mp-643 (PBEsol, with Born charges), with
   a header following docs/ncmat_style.md. Harmonic Cv against the measured
-  heat capacity (Osborne and Westrum 1953): +0.4% at 21K, +1.2% at 31K,
-  +0.6% at 50K, +1.2% at 100K, where the curves of NCrystal 4.4.6 give
-  +16.3%, +12.0%, +5.8% and +2.6%. Entropy within 0.8% from 50 to 300K
+  heat capacity (Osborne and Westrum 1953): +0.6% at 21K, +1.3% at 31K,
+  +0.7% at 50K, +1.2% at 100K, where the curves of NCrystal 4.4.6 give
+  +16.4%, +12.0%, +5.8% and +2.6%. Entropy within 0.8% from 50 to 300K
   (NCrystal 4.4.6: +9.1% at 50K, +2.0% at 298K). msd at 293K Th 0.0028,
   O 0.0053 Aa^2: +10% and +12% from Willis 1963 (NCrystal 4.4.6: Th
   0.0031, +23%). The Materials Project force constants and Born charges
   (mp-643, pheasy) give nearly the same curves
   (`output/ThO2_sg225_ThoriumDioxide_mp.ncmat`): closer at 10 and 15K
-  (-30.5% and -8.9% against -34.4% and -11.2%) and in entropy (within
-  0.7% against 0.8%), further at 21K (+1.0% against +0.4%) and in the msd
+  (-30.2% and -8.6% against -34.0% and -10.9%) and in entropy (within
+  0.7% against 0.8%), further at 21K (+1.1% against +0.6%) and in the msd
   of Th (+11.0% against +9.8%).
 - **Shell model** of Clausen et al. 1987 (`scripts/shellmodel.py`,
   `output/ThO2_sg225_ThoriumDioxide_clausen.ncmat`), fitted to the
-  measured dispersion: too stiff acoustic phonons (Cv -13.8% at 21K, -4.0%
+  measured dispersion: too stiff acoustic phonons (Cv -13.6% at 21K, -3.9%
   at 50K, entropy -1.6% at 298K). Not preferred.
 - **Header alone** (`output/ThO2_sg225_ThoriumDioxide_oclimax.ncmat`, data
   lines of NCrystal 4.4.6 kept as they are): title spelt right with the
@@ -195,10 +195,10 @@ Cv/Cp - 1 against Table I of Osborne and Westrum:
 
 | T (K) | 10.19 | 15.15 | 21.18 | 30.52 | 50.49 | 99.61 | 148.37 | 205.69 | 296.52 |
 |---|---|---|---|---|---|---|---|---|---|
-| NCrystal 4.4.6 | -15.0% | +7.8% | +16.3% | +12.0% | +5.8% | +2.6% | +1.7% | +0.7% | -0.6% |
-| phonondb (proposed) | -34.4% | -11.2% | +0.4% | +1.2% | +0.6% | +1.2% | +0.8% | +0.1% | -1.0% |
-| Materials Project | -30.5% | -8.9% | +1.0% | +1.0% | +0.4% | +1.0% | +0.7% | +0.0% | -1.0% |
-| shell model | -42.5% | -23.3% | -13.8% | -10.1% | -4.0% | +0.5% | -0.5% | -1.5% | -2.3% |
+| NCrystal 4.4.6 | -15.0% | +7.8% | +16.4% | +12.0% | +5.8% | +2.6% | +1.7% | +0.7% | -0.6% |
+| phonondb (proposed) | -34.0% | -10.9% | +0.6% | +1.3% | +0.7% | +1.2% | +0.8% | +0.1% | -1.0% |
+| Materials Project | -30.2% | -8.6% | +1.1% | +1.0% | +0.4% | +1.0% | +0.7% | +0.0% | -1.0% |
+| shell model | -42.2% | -23.0% | -13.6% | -10.1% | -3.9% | +0.5% | -0.5% | -1.5% | -2.3% |
 
 Cp - Cv (T V beta^2 K, beta from Hoch and Momin, K = 202 GPa from the
 phonondb sound velocities) is 0.24% at 100K, 0.55% at 150K and 1.65% at
@@ -278,11 +278,11 @@ extinction or texture in these coarse samples. Without Bragg scattering
 the candidates differ from NCrystal 4.4.6 by -0.6 to -0.8% at 293K below
 6.4 Aa.
 
-Choice: phonondb with phonopy is proposed. It is within 1.2% of the heat
+Choice: phonondb with phonopy is proposed. It is within 1.3% of the heat
 capacity from 20 to 150K and 0.8% of the entropy from 50 to 300K, which
 NCrystal 4.4.6 misses by up to 16% and 9%. The Materials Project is
-nearly equivalent on all thermal data: closer at 10 and 15K (3.9 and 2.3
-points) and in entropy (up to 0.1 point), further at 21K (0.6 point), and
+nearly equivalent on all thermal data: closer at 10 and 15K (3.8 and 2.3
+points) and in entropy (up to 0.1 point), further at 21K (0.5 point), and
 1.2 points further in the msd of Th at 293K. The shell model
 is fitted to the measured dispersion but its acoustic branches are too
 stiff, so it fails the heat capacity below 50K. No candidate agrees with

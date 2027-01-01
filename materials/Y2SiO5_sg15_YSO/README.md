@@ -38,7 +38,7 @@ of NCrystal 4.4.6:
   same phonondb calculation, whose msd at 293K are 0 to 11% above the
   X-ray values of Leonyuk et al. (`results/`: 24 to 37%), and whose heat
   capacity is closer to the measured one of Serrano et al. 2026 (30%
-  above at 20K, against 79%). See Dynamics and `open.json`.
+  above at 20K, against 80%). See Dynamics and `open.json`.
 
 Diff of the data lines against NCrystal 4.4.6: `@CELL` (lengths 14.402
 6.721 10.410, beta 122.201, was a DFT cell of 890.0 Aa^3), `@ATOMSITES`
@@ -246,8 +246,8 @@ Fig. 2, see Sources) and the fit of Sun et al. 2009 from 473 to 1173K:
 
 | Cv/Cp - 1 | 5K | 10K | 20K | 32K | 44K | 69K | 105K | 150K | 250K |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| OCLIMAX | +269% | +200% | +79% | +40% | +26% | +14% | +8.4% | +5.1% | +3.0% |
-| phonopy (proposed) | +120% | +81% | +30% | +13% | +8.2% | +4.4% | +2.8% | +1.7% | +1.5% |
+| OCLIMAX | +268% | +200% | +80% | +40% | +26% | +14% | +8.4% | +5.1% | +3.0% |
+| phonopy (proposed) | +120% | +82% | +30% | +13% | +8.3% | +4.4% | +2.8% | +1.7% | +1.5% |
 
 A harmonic Cv can not exceed Cp. Both sets of curves do below 250K, so
 their lowest phonon energies are too low, the OCLIMAX curves by more.

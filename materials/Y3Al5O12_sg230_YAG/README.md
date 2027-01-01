@@ -206,9 +206,9 @@ over the points read off their figures:
 
 | T range | points | digitisation | NCrystal 4.4.6 | phonondb mp-3050 (proposed) |
 | --- | --- | --- | --- | --- |
-| 3-6 K | 7 | 1-5% | +59% | +1% |
-| 6-12 K | 7 | 0.2-1% | +68% | +8% |
-| 12-20 K | 5 | 1% | +57% | +12% |
+| 3-6 K | 7 | 1-5% | +59% | 0% |
+| 6-12 K | 7 | 0.2-1% | +68% | +9% |
+| 12-20 K | 5 | 1% | +57% | +13% |
 | 20-30 K | 4 | 1% | +44% | +16% |
 | 30-45 K | 4 | 1% | +31% | +14% |
 | 45-70 K | 4 | 1% | +20% | +11% |
@@ -217,7 +217,7 @@ The points of Fig. 3 (below 11 K) scatter by 7% about a smooth curve,
 far more than the digitisation uncertainty, so the measurement itself
 scatters there. Nikitov et al. give no uncertainty. Their C/T^3 tends to
 about 0.97e-4 J/(K^4 mol) for T -> 0 (Debye temperature 739 K, they fit
-750 K): phonondb gives 726 K and NCrystal 4.4.6 623 K. The measured C/T^3
+750 K): phonondb gives 727 K and NCrystal 4.4.6 623 K. The measured C/T^3
 peaks at 1.85e-4 J/(K^4 mol) near 40 K, phonondb at 2.11e-4 and NCrystal
 4.4.6 at 2.44e-4 (36 K). At 298 K, the Cv of phonondb is 351.4 J/(K mol)
 and that of NCrystal 4.4.6 354.0, against the Cp of Sagi and Hayun 2016,
@@ -282,7 +282,7 @@ above them: by 1.1 to 1.4 times at 20 to 27 K and 2 to 3.4 times below 17
 K, and they scatter by 10 to 30% between and within runs (e.g. run 3:
 17.23 K 1.09, 18.78 K 1.12, run 7: 17.90 K 1.024 J/(K mol)). Their T^3
 coefficient (to 18 K) gives a Debye temperature of 562 K, against 739 K
-from the single crystal of Nikitov et al., 726 K for phonondb and 623 K
+from the single crystal of Nikitov et al., 727 K for phonondb and 623 K
 for NCrystal 4.4.6. Konings et al. give no uncertainty and call their runs
 2 to 10 highly reproducible (p. 204). Below 27 K the two measurements can
 not both be right, and the comparison of the curves rests on the single

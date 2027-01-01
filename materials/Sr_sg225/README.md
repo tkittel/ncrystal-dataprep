@@ -124,7 +124,7 @@ brackets):
 
 | Data | T [K] | Sr_sg225.ncmat (NCrystal 4.4.6) |
 | --- | --- | --- |
-| Boerio and Westrum 1978, measured | 6 to 10 | -11.5% (-19.0 to -3.5%) |
+| Boerio and Westrum 1978, measured | 6 to 10 | -11.5% (-18.9 to -3.5%) |
 | Boerio and Westrum 1978, measured | 10 to 20 | -2.7% (-7.0 to -1.1%) |
 | Boerio and Westrum 1978, measured | 20 to 30 | -1.4% (-1.8 to -1.1%) |
 | Boerio and Westrum 1978, measured | 30 to 100 | -1.2% (-1.6 to -0.9%) |

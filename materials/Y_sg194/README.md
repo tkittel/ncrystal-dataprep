@@ -192,23 +192,23 @@ against Arblaster 2013 and Jennings et al. 1960, as in the table above:
 | curve, set, electronic part | 5-10K | 10-15K | 15-20K | 20-30K | 30-60K | 60-100K | 100-200K | 200-340K | S 20K | S 50K | S 100K | S 298K |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | file, Arblaster, gamma T | +16.4% | +19.5% | +17.6% | +6.9% | +2.2% | +0.5% | +0.4% | +1.1% | +15.3% | +3.8% | +1.7% | +1.1% |
-| proposed, Arblaster, gamma T | +0.8% | +10.5% | +13.2% | +5.1% | +1.8% | +0.4% | +0.4% | +1.1% | +10.6% | +2.8% | +1.3% | +0.9% |
+| proposed, Arblaster, gamma T | +0.9% | +10.5% | +13.3% | +5.1% | +1.8% | +0.4% | +0.4% | +1.1% | +10.6% | +2.8% | +1.3% | +0.9% |
 | proposed, Arblaster, gamma T/1.74 | | | | +1.8% | +0.2% | -1.1% | -1.8% | -2.4% | -2.3% | +0.1% | -0.6% | -1.4% |
 | proposed, Jennings, gamma T | | | +9.7% | +7.1% | +3.3% | +2.5% | +1.3% | +0.7% | +4.6% | +3.2% | +2.7% | +1.7% |
-| proposed, Cetas first, a1 T | +23.1% | +18.7% | +13.3% | +7.5% | | | | | | | | |
-| proposed, Cetas second, a1 T | +12.4% | +15.6% | +12.1% | +6.9% | | | | | | | | |
+| proposed, Cetas first, a1 T | +23.2% | +18.7% | +13.3% | +7.5% | | | | | | | | |
+| proposed, Cetas second, a1 T | +12.5% | +15.7% | +12.1% | +6.9% | | | | | | | | |
 
 Debye temperatures from Cv of the proposed curve at 0, 5, 10, 15, 20, 30,
-40, 60, 100K: 246, 243, 226, 207, 201, 202, 204, 206, 208K (file 232,
+40, 60, 100K: 244, 243, 226, 207, 201, 202, 204, 206, 208K (file 232,
 232, 220, 204, 200, 201, 203, 206, 208K, Arblaster less gamma T 244.4(5)
 (Tsang), 244, 233, 216, 206, 204, 206, 207, 210K).
 
-- The model brings the Debye temperature at 0K to 246K (244.4(5)K
+- The model brings the Debye temperature at 0K to 244K (244.4(5)K
   measured), but that value is set by the elastic constants at room
   temperature that the model is fitted to (Smith and Gjevre 1960, Sinha et
   al. p. 2432), so it is no independent test: the Debye temperature at 0K
-  of elastic constants used by Cetas et al. is 256K. Cv at 5K is +0.8%
-  instead of +16.4%, and the excess at 10 and 15K is lower (10.5 and 13.2%
+  of elastic constants used by Cetas et al. is 256K. Cv at 5K is +0.9%
+  instead of +16.4%, and the excess at 10 and 15K is lower (10.5 and 13.3%
   instead of 19.5 and 17.6%). It is still above Cp - gamma T from 10 to
   30K, which a harmonic Cv can not be. The measured dispersion does not
   show why: at 10 and 15K Cv comes from modes of 2 to 10 meV (10 to 90% of
@@ -263,16 +263,16 @@ printed constants: delta1 = 9.67, delta3 = -0.62 N/m), against Arblaster
 
 | delta1, delta3 [N/m] | theta0 | B 295K | Cv 5-10K | 10-15K | 15-20K | 20-30K | 30-60K | 60-100K | 100-200K | 200-298K | S 20K | S 50K | S 100K | S 298K |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0, 0 | 253K | 0.749 | -8.1% | -14.2% | -22.0% | -20.4% | -7.4% | -1.3% | +0.0% | +1.0% | -20.6% | -10.3% | -4.6% | -1.7% |
-| 9.67, 0 | 237K | 0.823 | +11.6% | +5.7% | -2.6% | -6.4% | -2.4% | -0.6% | +0.1% | +1.0% | -2.1% | -3.0% | -1.4% | -0.3% |
-| 0, -0.62 | 253K | 0.749 | -7.9% | -14.0% | -21.9% | -20.3% | -7.4% | -1.3% | +0.0% | +1.0% | -20.4% | -10.3% | -4.5% | -1.7% |
-| 9.67, -0.62 | 232K | 0.834 | +19.4% | +11.0% | -0.3% | -5.7% | -2.3% | -0.6% | +0.1% | +1.0% | +0.4% | -2.6% | -1.3% | -0.3% |
+| 0, 0 | 251K | 0.749 | -8.0% | -14.2% | -22.0% | -20.4% | -7.4% | -1.3% | +0.0% | +1.0% | -20.5% | -10.3% | -4.6% | -1.7% |
+| 9.67, 0 | 236K | 0.823 | +11.7% | +5.7% | -2.6% | -6.3% | -2.4% | -0.6% | +0.1% | +1.0% | -2.0% | -3.0% | -1.4% | -0.3% |
+| 0, -0.62 | 251K | 0.749 | -7.8% | -14.0% | -21.9% | -20.3% | -7.4% | -1.3% | +0.0% | +1.0% | -20.4% | -10.3% | -4.5% | -1.7% |
+| 9.67, -0.62 | 230K | 0.834 | +19.5% | +11.0% | -0.3% | -5.7% | -2.3% | -0.6% | +0.1% | +1.0% | +0.4% | -2.6% | -1.3% | -0.3% |
 | curve of the file | 232K | 0.883 | +16.4% | +19.5% | +17.6% | +6.9% | +2.2% | +0.5% | +0.4% | +1.1% | +15.3% | +3.8% | +1.7% | +1.1% |
 
 Measured: theta0 244.4(5)K (Tsang et al.). Below 60K the result depends
 on delta1: with zero Cv is 8 to 22% too low from 5 to 30K and B 9% below
-the measured one, with the axial value Cv is 6 to 19% too high below 15K
-and 6% too low from 20 to 30K, while B fits. theta0 spans 232 to 253K,
+the measured one, with the axial value Cv is 6 to 20% too high below 15K
+and 6% too low from 20 to 30K, while B fits. theta0 spans 230 to 251K,
 which brackets the measured value. delta3 matters little (-0.62 N/m).
 Above 100K all agree within 0.1%. delta1 acts through the sound
 velocities off the symmetry directions: at 45 degrees to c the transverse

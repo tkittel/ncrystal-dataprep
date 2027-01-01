@@ -127,7 +127,7 @@ The VDOS curves were calculated with Phonopy [1] from the PBEsol phonon
 calculation of mp-3520 in phonondb [2]. Their mean squared displacements
 at 293K are 11% (Y), 0% (Si) and 10% (O) above those of the X-ray
 refinement [4]. Their heat capacity is above the one measured by Serrano
-et al. [6] up to 250K (by 81% at 10K, 30% at 20K, 8% at 44K, 1.5% at
+et al. [6] up to 250K (by 82% at 10K, 30% at 20K, 8% at 44K, 1.5% at
 250K): the lowest phonon energies are somewhat too low.
 """
 
@@ -136,7 +136,7 @@ The VDOS curves were calculated using Phonopy [1] input files from [2] and
 OCLIMAX [7] software by Kemal Ramic from ESS Spallation Physics group. Their
 mean squared displacements at 293K are 37% (Y), 24% (Si) and 34% (O) above
 those of the X-ray refinement [4], and their heat capacity is above the one
-measured by Serrano et al. [6] up to 250K (by 200% at 10K, 79% at 20K, 26%
+measured by Serrano et al. [6] up to 250K (by 200% at 10K, 80% at 20K, 26%
 at 44K, 3% at 250K).
 """
 

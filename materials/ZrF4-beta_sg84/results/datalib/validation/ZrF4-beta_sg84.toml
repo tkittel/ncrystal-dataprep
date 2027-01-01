@@ -19,7 +19,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity (of beta-ZrF4)"
 cfg = [""]
-comment = "Smoothed heat capacity of Westrum 1965 (adiabatic calorimetry from 6 to 302 K, Table II of the publication) on monoclinic beta-ZrF4, the stable form, as no measurement on tetragonal alpha-ZrF4 was found. The two forms differ: the Materials Project phonons give beta a harmonic Cv 71%, 8% and 3% above alpha at 20, 50 and 100 K. The same calculation for beta (mp-1194272) is 32%, 10% and 5% above the measured Cp at these temperatures, so its low energy modes are too soft, and those of alpha probably too. The harmonic Cv of ZrF4-beta_sg84.ncmat is -23%, +2% and +3% from the Cp of beta, that of phonondb (unstable) +48%, +3% and +1%."
+comment = "Smoothed heat capacity of Westrum 1965 (adiabatic calorimetry from 6 to 302 K, Table II of the publication) on monoclinic beta-ZrF4, the stable form, as no measurement on tetragonal alpha-ZrF4 was found. The two forms differ: the Materials Project phonons give beta a harmonic Cv 71%, 8% and 3% above alpha at 20, 50 and 100 K. The same calculation for beta (mp-1194272) is 32%, 10% and 5% above the measured Cp at these temperatures, so its low energy modes are too soft, and those of alpha probably too. The harmonic Cv of ZrF4-beta_sg84.ncmat is -22%, +2% and +3% from the Cp of beta, that of phonondb (unstable) +48%, +3% and +1%."
 xmin = 5
 xmax = 300
 

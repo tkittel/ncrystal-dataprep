@@ -21,7 +21,7 @@
   of pure monoclinic ZrO2 of Tojo et al. 1999 (14.3 to 300.9K), the
   harmonic Cv of the curves of NCrystal 4.4.6 is 36%, 23% and 13% above
   the measured Cp on average from 20 to 30, 30 to 60 and 60 to 100K, that
-  of phonondb 8.5%, 7.8% and 5.7% (standard deviation of the measurements
+  of phonondb 8.6%, 7.8% and 5.7% (standard deviation of the measurements
   0.3% at 50K). Entropy at 298.15K: +6.5% and +3.1%. Neither agrees within
   the uncertainties, phonondb is far closer. `results/` keeps the curves of
   NCrystal 4.4.6, with a header note that they are too soft at low
@@ -213,11 +213,11 @@ Against the smoothed values (Table 3):
 
 | T [K] | Cv/Cp-1, NCrystal 4.4.6 | phonondb | MP | S/S-1, NCrystal 4.4.6 | phonondb | MP |
 | --- | --- | --- | --- | --- | --- | --- |
-| 15 | +27.4% | -6.6% | +0.7% | | | |
-| 20 | +39.2% | +6.7% | +13.8% | +27.5% | -6.1% | -0.5% |
-| 30 | +31.8% | +8.9% | +12.5% | +33.2% | +4.5% | +9.7% |
-| 50 | +19.8% | +7.3% | +8.3% | +25.9% | +7.3% | +9.7% |
-| 100 | +9.7% | +4.8% | +4.9% | +15.5% | +6.1% | +6.7% |
+| 15 | +27.4% | -6.3% | +1.1% | | | |
+| 20 | +39.3% | +6.9% | +14.1% | +27.5% | -5.8% | +0.1% |
+| 30 | +31.9% | +9.0% | +12.6% | +33.3% | +4.7% | +10.0% |
+| 50 | +19.8% | +7.3% | +8.3% | +26.0% | +7.4% | +9.9% |
+| 100 | +9.7% | +4.8% | +4.9% | +15.5% | +6.1% | +6.8% |
 | 200 | +4.0% | +2.3% | +2.3% | +9.0% | +4.2% | +4.4% |
 | 298.15 | +1.5% | +0.7% | +0.7% | +6.5% | +3.1% | +3.2% |
 
@@ -226,15 +226,15 @@ mean Cv/Cp-1 over the measured points:
 
 | Range [K] | points | NCrystal 4.4.6 | phonondb | MP |
 | --- | --- | --- | --- | --- |
-| 14-20 | 5 | +31.4% | -2.3% | +5.0% |
-| 20-30 | 8 | +36.0% | +8.5% | +13.7% |
-| 30-60 | 16 | +22.9% | +7.8% | +9.4% |
+| 14-20 | 5 | +31.4% | -2.1% | +5.4% |
+| 20-30 | 8 | +36.2% | +8.6% | +14.0% |
+| 30-60 | 16 | +23.0% | +7.8% | +9.4% |
 | 60-100 | 22 | +12.6% | +5.7% | +5.9% |
 | 100-200 | 50 | +6.2% | +3.4% | +3.4% |
 | 200-301 | 48 | +2.6% | +1.4% | +1.4% |
 
 Debye temperature from Cp at the lowest point (14.286K): measured 553K,
-NCrystal 4.4.6 514K, phonondb 571K, MP 557K. At 0K (Cv/T^3 at 1K, E^2
+NCrystal 4.4.6 514K, phonondb 570K, MP 556K. At 0K (Cv/T^3 at 1K, E^2
 below the grids): NCrystal 4.4.6 520K, phonondb 587K (the MP DOS does not
 resolve the E^2 limit). Tojo et al. give no T^3 coefficient (their Debye
 temperatures are in their Fig. 2 only).
@@ -245,7 +245,7 @@ The curves of NCrystal 4.4.6 are far too soft at low energies: from 14 to
 Since a harmonic Cv can not exceed Cp, these excesses are lower bounds of
 the error. phonondb is also too soft from 20 to 200K (Cv 3 to 9% above
 Cp), but its acoustic limit is slightly too stiff: below 20K its Cv falls
-below the measured Cp (-2.3% from 14 to 20K, Debye temperature 571K at
+below the measured Cp (-2.1% from 14 to 20K, Debye temperature 570K at
 14.3K against 553K). The Materials Project DOS is close to phonondb above
 60K and softer below (+14% from 20 to 30K). No Cp - Cv correction is
 applied: it is negligible below about 100K, and above, Cv is above the

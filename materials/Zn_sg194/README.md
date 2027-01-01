@@ -208,7 +208,7 @@ about 12% of itself, so the heat capacity tests the curves only below.
 | --- | --- | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 (Landolt-Boernstein) | +83 to +132% | +32 to +136% | +8 to +23% | -1.5 to +0.7% | +0.1 to +1.6% | +0.4 to +0.8% |
 | scaled by 0.977 | +97 to +149% | +44 to +154% | +13 to +32% | +1.1 to +5.2% | +1.3 to +2.8% | +0.8 to +1.1% |
-| own DFPT (unstable) | +719 to +926% | +143 to +670% | +7 to +44% | -1.0 to +0.2% | +0.8 to +2.1% | +0.6 to +0.9% |
+| own DFPT (unstable) | +719 to +923% | +143 to +663% | +7 to +44% | -1.0 to +0.2% | +0.8 to +2.1% | +0.6 to +0.9% |
 
 Against Cetas et al. 1969, less a1 T (643.3 microJ/(K^2 mol)), smallest
 and largest Cv/(Cp - a1 T) - 1 in each range (Cp - Cv is below 0.2% of Cp
@@ -219,7 +219,7 @@ there):
 | measured | 325.4(3.5)K | | | | | | | |
 | NCrystal 4.4.6 | 228K | +160 to +186% | +120 to +160% | +61 to +120% | +30 to +61% | +18 to +30% | +11 to +18% | +6 to +11% |
 | scaled by 0.977 | 223K | +179 to +207% | +136 to +179% | +75 to +136% | +41 to +75% | +27 to +41% | +18 to +27% | +12 to +18% |
-| own DFPT (unstable) | 139K | +1047 to +1180% | +712 to +1047% | +296 to +712% | +89 to +296% | +33 to +89% | +14 to +33% | +6 to +14% |
+| own DFPT (unstable) | 139K | +1031 to +1180% | +702 to +1031% | +296 to +702% | +89 to +296% | +33 to +89% | +14 to +33% | +6 to +14% |
 
 Debye temperatures from Cv (K) at 1, 4, 10, 15, 20 and 25K: Cetas et al.
 (Cp - a1 T) 324, 306, 236, 209, 203, 205, file 228, 228, 211, 196, 196,

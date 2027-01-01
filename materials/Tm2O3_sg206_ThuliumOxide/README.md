@@ -188,9 +188,9 @@ Cp 116.73 against Cv 101.02. Justice et al. 1969 measured Cp from 10 to
 contribution at all temperatures (Cp 3.36 J/(K mol) at 10K, 13% above the
 lattice part at 300K). They also estimate the lattice part (Table IV),
 interpolated in Z between the measured Cp of Gd2O3 and Lu2O3 (no
-crystal-field levels). Cv of the file against it: -4.1% at 25K, +0.6% at
+crystal-field levels). Cv of the file against it: -4.1% at 25K, +0.7% at
 50K, -0.5% at 100K, -1.8% at 300K (Cp-Cv is about 1% there). phonondb:
--13.3%, -2.6%, -1.6%, -2.0%. Lu2O3, measured, agrees within 2.1% from 25
+-13.2%, -2.6%, -1.6%, -2.0%. Lu2O3, measured, agrees within 2.1% from 25
 to 350K and 0.3% in S(298.15K).
 
 ![Heat capacity and entropy](results/plots/thermo.svg)

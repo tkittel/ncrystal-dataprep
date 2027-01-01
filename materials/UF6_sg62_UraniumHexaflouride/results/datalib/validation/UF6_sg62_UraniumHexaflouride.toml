@@ -13,14 +13,14 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "UF6_sg62_UraniumHexaflouride_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the PBEsol phonon calculation of mp-2275 in phonondb, made at its relaxed cell (3.8% larger in volume than measured at 293 K), with 268 imaginary modes on a mesh of 9x9x15 (left out, the lowest at -0.31 THz). Its mean squared displacements at 293 K are 0.0529 (U) and 0.0760 Aa^2 (F), +51% and +41% from the Ueq of Levy et al. 1976 (UF6_sg62_UraniumHexaflouride.ncmat: +6% and +7%). Its harmonic entropy is +5.1% from the measured one at 298.16 K (UF6_sg62_UraniumHexaflouride.ncmat: +1.3%), and its harmonic heat capacity exceeds the measured Cp up to 115 K, by +51% at 20 K (UF6_sg62_UraniumHexaflouride.ncmat: up to 100 K, +31% at 20 K). Its Raman active lattice modes at the zone centre, 20.6 to 79.0 cm^-1, are below those measured at 77 K, 28.4 to 103.2 cm^-1."
+reason = "VDOS from the PBEsol phonon calculation of mp-2275 in phonondb, made at its relaxed cell (3.8% larger in volume than measured at 293 K), with 268 imaginary modes on a mesh of 9x9x15 (left out, the lowest at -0.31 THz). Its mean squared displacements at 293 K are 0.0529 (U) and 0.0760 Aa^2 (F), +51% and +41% from the Ueq of Levy et al. 1976 (UF6_sg62_UraniumHexaflouride.ncmat: +6% and +7%). Its harmonic entropy is +5.1% from the measured one at 298.16 K (UF6_sg62_UraniumHexaflouride.ncmat: +1.3%), and its harmonic heat capacity exceeds the measured Cp up to 115 K, by +50% at 20 K (UF6_sg62_UraniumHexaflouride.ncmat: up to 100 K, +31% at 20 K). Its Raman active lattice modes at the zone centre, 20.6 to 79.0 cm^-1, are below those measured at 77 K, 28.4 to 103.2 cm^-1."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Brickwedde et al. 1948 (adiabatic calorimetry from 14 K, tabulated from 20 K, heat capacity under the saturated vapour). The harmonic Cv of UF6_sg62_UraniumHexaflouride.ncmat is +31%, +8% and 0% from Cp at 20, 50 and 100 K, and above Cp up to 100 K. The crystal contracts on cooling (its volume is 7% smaller at 77 K than at 293 K) and its lattice modes stiffen, while the VDOS describes the crystal near room temperature. The calculation of phonondb gives +51%, +13% and +2%. Above 125 K the measured Cp exceeds the harmonic Cv of the internal modes of the molecule (gas, NIST Chemistry WebBook) plus 6R for the lattice modes, an upper bound of any harmonic Cv, by more than the two calculations differ, so the plot ends there. At 298.16 K Cp exceeds that bound by 20.7 J/(K mol UF6), by thermal expansion and anharmonicity."
+comment = "Brickwedde et al. 1948 (adiabatic calorimetry from 14 K, tabulated from 20 K, heat capacity under the saturated vapour). The harmonic Cv of UF6_sg62_UraniumHexaflouride.ncmat is +31%, +8% and 0% from Cp at 20, 50 and 100 K, and above Cp up to 100 K. The crystal contracts on cooling (its volume is 7% smaller at 77 K than at 293 K) and its lattice modes stiffen, while the VDOS describes the crystal near room temperature. The calculation of phonondb gives +50%, +13% and +2%. Above 125 K the measured Cp exceeds the harmonic Cv of the internal modes of the molecule (gas, NIST Chemistry WebBook) plus 6R for the lattice modes, an upper bound of any harmonic Cv, by more than the two calculations differ, so the plot ends there. At 298.16 K Cp exceeds that bound by 20.7 J/(K mol UF6), by thermal expansion and anharmonicity."
 xmin = 5
 xmax = 125
 
@@ -33,7 +33,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Brickwedde et al. 1948, from the integrated heat capacity. The harmonic entropy of UF6_sg62_UraniumHexaflouride.ncmat is +54.5%, +12.5%, +5.0% and +1.3% from it at 20, 100, 200 and 298.16 K, that of the calculation of phonondb +98.6%, +21.0%, +10.0% and +5.1%. The measured entropy at a temperature reflects the phonon energies of the crystal at that temperature: near room temperature it is close to that of the curves of the data file, below about 100 K it shows the stiffer lattice modes of the colder crystal."
+comment = "Brickwedde et al. 1948, from the integrated heat capacity. The harmonic entropy of UF6_sg62_UraniumHexaflouride.ncmat is +54.1%, +12.4%, +5.0% and +1.3% from it at 20, 100, 200 and 298.16 K, that of the calculation of phonondb +98.3%, +21.0%, +9.9% and +5.1%. The measured entropy at a temperature reflects the phonon energies of the crystal at that temperature: near room temperature it is close to that of the curves of the data file, below about 100 K it shows the stiffer lattice modes of the colder crystal."
 xmin = 5
 xmax = 337
 

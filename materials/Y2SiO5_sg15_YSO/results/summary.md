@@ -13,4 +13,4 @@ ones of Leonyuk et al. Their heat capacity is above that measured by
 Serrano et al. (2026, traced from a figure) up to 250K, by 30% at 20K
 and 8% at 44K: the lowest phonon energies are somewhat too low. OCLIMAX
 curves from the same calculation are further off (displacements 24 to
-37% above, heat capacity 79% above at 20K).
+37% above, heat capacity 80% above at 20K).

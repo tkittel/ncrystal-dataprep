@@ -111,7 +111,7 @@ without authors' initials. It is rewritten in the style of
   al. 1982, J. Phys. Chem. Ref. Data 11 Suppl. 2, Table 61, free at
   srd.nist.gov) give S(298.15K) 99.08 and Cp 102.51 J/(K mol), H-H0 16.665
   kJ/mol, without their source: S of the file 95.95 (-3.2%), of phonondb
-  99.09.
+  99.10.
 
 ## Structure
 
@@ -192,7 +192,7 @@ differs, unlike for the other oxides of the series (`vdos.svg`):
 | mean energy O [meV] | 48.80 | 49.27 |
 | msd Y at 293.15K [Aa^2] | 0.00337 | 0.00367 |
 | msd O at 293.15K [Aa^2] | 0.00568 | 0.00532 |
-| S(298.15K) [J/(K mol)] | 95.95 | 99.09 |
+| S(298.15K) [J/(K mol)] | 95.95 | 99.10 |
 
 The Y partial of the file has a strong peak near 35 meV which phonondb
 puts lower, and the digitised O partial differs in detail above 60 meV.
@@ -252,7 +252,7 @@ Goldstein et al. 1959 measured Cp from 16 to 298 K (`thermo.svg`). Cv/Cp
 
 | | file (Bose et al.) | phonondb |
 | --- | --- | --- |
-| Cv/Cp-1, 16 to 26 K | -78 to -36% | -81 to -29% |
+| Cv/Cp-1, 16 to 26 K | -78 to -36% | -81 to -28% |
 | 31 to 41 K | -24 to -19% | -11 to -7% |
 | 44 to 56 K | -17 to -11% | -3.5 to +2.4% |
 | 66 to 119 K | -10 to -1.4% | +0.2 to +3.3% |
@@ -318,7 +318,7 @@ averaged point (EXFOR 12634034). Y absorbs little (1.28 barn at 2200 m/s).
 Delivered to ncrystal-datalib (`results/datalib/`, written by
 `scripts/plots.py`): plots of the entropy against S(298.15K)=99.08
 J/(K mol) of the NBS tables (Wagman et al. 1982, Table 61, an evaluation
-without sources, shown as calculated: file 95.95, phonondb 99.09) and the
+without sources, shown as calculated: file 95.95, phonondb 99.10) and the
 calorimetric entropy of Goldstein et al. 1959 (Table II), of the heat
 capacity measured by Goldstein et al. (Table I), of the
 msd (Ueq) of Y and O and of the uij of the three sites against Maslen et

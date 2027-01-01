@@ -314,14 +314,14 @@ points):
 
 | Potential | 20 to 50K | 100 to 300K | 100 to 300K, Cp - gamma T | 200 to 330K |
 | --- | --- | --- | --- | --- |
-| **MACE-OMAT-0 (proposed)** | +2.8% | -0.5% | +1.8 to +2.1% | -2.3% |
+| **MACE-OMAT-0 (proposed)** | +2.9% | -0.5% | +1.8 to +2.1% | -2.3% |
 | MatterSim v1 5M | +6.4% | -0.2% | +2.1 to +2.4% | -2.2% |
-| SevenNet-MF-ompa, OMat24 head | +8.6% | +0.7% | +3.0 to +3.3% | -1.6% |
-| MACE-MPA-0 | +9.6% | +1.7% | +4.1 to +4.3% | -1.0% |
+| SevenNet-MF-ompa, OMat24 head | +8.7% | +0.7% | +3.0 to +3.3% | -1.6% |
+| MACE-MPA-0 | +9.7% | +1.7% | +4.1 to +4.3% | -1.0% |
 | SevenNet-MF-ompa, MPA head | +10.2% | +1.6% | +4.0 to +4.3% | -1.0% |
-| SevenNet-0 | +26.3% | +3.1% | +5.5 to +5.8% | -0.2% |
-| MACE-MP-0 | +27.6% | +4.4% | +6.9 to +7.2% | +0.7% |
-| CHGNet 0.3.0 | +58.9% | +5.3% | +7.7 to +8.0% | +0.7% |
+| SevenNet-0 | +26.4% | +3.1% | +5.5 to +5.8% | -0.2% |
+| MACE-MP-0 | +27.7% | +4.4% | +6.9 to +7.2% | +0.7% |
+| CHGNet 0.3.0 | +59.0% | +5.3% | +7.7 to +8.0% | +0.7% |
 
 Phonopy curves of the 4x4x1 supercells, the data files agree within
 0.1%. gamma is 27 to 30 mJ/(K^2 mol) (Junod et al. 1987). Cv must be

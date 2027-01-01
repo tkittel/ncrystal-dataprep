@@ -199,14 +199,14 @@ Candidates, all against the measurements:
 | msd F, 293K [Aa^2] (Levy 1976: 0.0538(6)) | 0.0577 (+7%) | 0.0760 (+41%) |
 | msd U, 77K (Levy 1983: 0.0194, powder) | 0.0100 | 0.0141 |
 | msd F, 77K (Levy 1983: 0.0256, powder) | 0.0171 | 0.0219 |
-| Cv/Cp-1, 20K | +31.0% | +50.5% |
+| Cv/Cp-1, 20K | +30.9% | +50.5% |
 | Cv/Cp-1, 50K | +8.3% | +12.7% |
 | Cv/Cp-1, 100K | +0.2% | +1.8% |
 | Cv/Cp-1, 200K | -6.2% | -5.5% |
 | Cv/Cp-1, 298.16K | -12.2% | -11.9% |
-| S/S_meas-1, 20K | +54.5% | +98.6% |
-| S/S_meas-1, 100K | +12.5% | +21.0% |
-| S/S_meas-1, 200K | +5.0% | +10.0% |
+| S/S_meas-1, 20K | +54.1% | +98.3% |
+| S/S_meas-1, 100K | +12.4% | +21.0% |
+| S/S_meas-1, 200K | +5.0% | +9.9% |
 | S/S_meas-1, 298.16K | +1.3% | +5.1% |
 | Raman active lattice modes, zone centre [cm^-1] (77K: 28.4-103.2) | (same calculation) | 20.6-79.0 |
 

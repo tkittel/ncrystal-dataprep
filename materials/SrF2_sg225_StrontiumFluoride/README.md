@@ -156,8 +156,8 @@ entropy against that of the rows (T^3 law below 2K,
 | VDOS | theta0 | Cv 2-5K | 5-10K | 10-20K | 20-30K | 30-40K | S 10K | S 20K | S 40K |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | measured | 381.7(1.0)K | | | | | | | | |
-| NCrystal 4.4.6 (`results/`) | 379.2K | +1.8% | +0.6% | +5.4% | +12.4% | +9.8% | +0.6% | +6.1% | +10.6% |
-| phonondb (`output/`) | 369.8K | +10.4% | +9.6% | +10.7% | +10.1% | +6.1% | +9.7% | +10.8% | +8.2% |
+| NCrystal 4.4.6 (`results/`) | 379.2K | +1.8% | +0.7% | +5.4% | +12.4% | +9.8% | +0.6% | +6.1% | +10.6% |
+| phonondb (`output/`) | 369.8K | +9.9% | +10.0% | +11.1% | +10.3% | +6.2% | +10.1% | +11.1% | +8.3% |
 
 Cp - Cv is negligible below 40K (it goes as T beta^2, and the expansion
 coefficient beta falls like Cv at low temperatures), so a Cv above Cp

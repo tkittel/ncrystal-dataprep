@@ -33,7 +33,7 @@ gamma = [0, 0]
 kind = "heat_capacity"
 title = "heat capacity below 40 K"
 cfg = [""]
-comment = "Collocott and Collins 1983 (adiabatic heat pulse calorimetry of single crystals from 1.7 to 40 K, smoothed values of their Table 1, overall inaccuracy below 0.5%). Their Debye temperature at 0 K is 381.7(1.0) K, that of the phonon spectra of SrF2_sg225_StrontiumFluoride.ncmat 379 K (as NCrystal extends them below their first point, as E^2), of phonondb 370 K. On average from 2 to 5, 5 to 10, 10 to 20, 20 to 30 and 30 to 40 K the harmonic Cv of SrF2_sg225_StrontiumFluoride.ncmat is +1.8%, +0.6%, +5.4%, +12.4%, +9.8% from Cp, that of phonondb +10.4%, +9.6%, +10.7%, +10.1%, +6.1%: both have too many low energy modes, as a harmonic Cv can not exceed Cp, and Cp - Cv is negligible below 40 K."
+comment = "Collocott and Collins 1983 (adiabatic heat pulse calorimetry of single crystals from 1.7 to 40 K, smoothed values of their Table 1, overall inaccuracy below 0.5%). Their Debye temperature at 0 K is 381.7(1.0) K, that of the phonon spectra of SrF2_sg225_StrontiumFluoride.ncmat 379 K (as NCrystal extends them below their first point, as E^2), of phonondb 370 K. On average from 2 to 5, 5 to 10, 10 to 20, 20 to 30 and 30 to 40 K the harmonic Cv of SrF2_sg225_StrontiumFluoride.ncmat is +1.8%, +0.7%, +5.4%, +12.4%, +9.8% from Cp, that of phonondb +9.9%, +10.0%, +11.1%, +10.3%, +6.2%: both have too many low energy modes, as a harmonic Cv can not exceed Cp, and Cp - Cv is negligible below 40 K."
 xmin = 2
 xmax = 40
 

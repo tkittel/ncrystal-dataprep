@@ -296,11 +296,11 @@ point of the curve (as NCrystal extends it):
 | VDOS | theta0 | Cv 4-10K | 10-30K | 30-60K | 60-100K | 100-200K | 200-300K | S 20K | S 50K | S 100K | S 298K |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | measured | 250K | | | | | | | | | | |
-| fit to Woods and elastic constants (proposed) | 256K | -7.3% | -10.1% | -1.6% | +0.4% | +1.0% | +2.0% | -11.4% | -3.0% | -0.7% | +0.6% |
-| Woods, general model as printed | 247K | -1.3% | -11.8% | -1.9% | +0.6% | +1.1% | +2.0% | -13.2% | -3.6% | -0.7% | +0.6% |
-| third-neighbour fit | 258K | -13.7% | -25.8% | -11.5% | -2.9% | -0.1% | +1.7% | -27.3% | -14.3% | -6.7% | -2.3% |
-| MACE-OMAT-0 | 185K | +115% | +29.4% | +10.1% | +4.5% | +2.3% | +2.4% | +33.2% | +12.8% | +7.4% | +4.3% |
-| SevenNet-MF-ompa, OMat24 head | 196K | +101% | +33.6% | +10.8% | +4.6% | +2.3% | +2.4% | +37.4% | +13.9% | +7.8% | +4.5% |
+| fit to Woods and elastic constants (proposed) | 256K | -7.1% | -10.1% | -1.6% | +0.4% | +1.0% | +2.0% | -11.4% | -3.0% | -0.7% | +0.6% |
+| Woods, general model as printed | 247K | -1.2% | -11.8% | -1.9% | +0.6% | +1.1% | +2.0% | -13.2% | -3.6% | -0.7% | +0.6% |
+| third-neighbour fit | 258K | -13.6% | -25.8% | -11.5% | -2.9% | -0.1% | +1.7% | -27.3% | -14.3% | -6.7% | -2.3% |
+| MACE-OMAT-0 | 185K | +115% | +29.4% | +10.1% | +4.5% | +2.3% | +2.4% | +33.3% | +12.8% | +7.4% | +4.3% |
+| SevenNet-MF-ompa, OMat24 head | 196K | +101% | +33.7% | +10.8% | +4.6% | +2.3% | +2.4% | +37.5% | +13.9% | +7.8% | +4.5% |
 
 The Debye temperature from the measured Cp - gamma T falls from 250K at
 0K to 232K at 10K, 224K at 20K and 222K at 25 to 30K, and is 228K from 60
@@ -338,7 +338,7 @@ Gniewek at 100K, 0.7% at 200K and 1.0% at 298K in entropy (41.47 against
 | fit to Woods and elastic constants (proposed) | +2.0% | +2.9% | +1.3% | +1.8% | +3.7% |
 | Woods, general model as printed | +2.2% | +2.9% | +1.3% | +1.8% | +3.7% |
 | third-neighbour fit | +0.2% | +2.7% | -4.8% | -1.1% | +2.0% |
-| MACE-OMAT-0 | +4.3% | +3.2% | +9.5% | +5.5% | +5.9% |
+| MACE-OMAT-0 | +4.3% | +3.2% | +9.6% | +5.5% | +5.9% |
 | SevenNet-MF-ompa, OMat24 head | +4.4% | +3.2% | +10.0% | +5.7% | +6.0% |
 
 The Debye temperatures from the evaluated entropy rise from 229K at 100K

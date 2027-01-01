@@ -75,7 +75,7 @@ Johnston assumed 242K below 14K):
 | VDOS | theta0 | 14-20K | 20-25K | 25-30K | 30-60K | 60-100K | 100-150K | 150-200K | 200-300K | S 25K | S 50K | S 100K | S 298K |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NCrystal 4.4.6 (Crocombette et al. 2015) | 278K | -13.6% | -4.7% | +6.2% | +9.9% | +5.0% | +0.8% | -1.6% | -3.6% | -10.0% | +6.4% | +5.9% | +1.2% |
-| mp-131 | 124K | +118% | +85% | +70% | +32.7% | +9.4% | +2.3% | -0.9% | -3.3% | +98% | +49% | +22.7% | +7.8% |
+| mp-131 | 123K | +118% | +85% | +70% | +32.7% | +9.4% | +2.3% | -0.9% | -3.3% | +98% | +49% | +22.7% | +7.8% |
 
 Debye temperatures (K) from Cv, and from the measured Cp (electronic part
 not removed, which would raise them):
@@ -139,8 +139,8 @@ xi=0.3 0.8% higher, and three lower: LO along [00xi] at xi=0.1 and 0.2
 | VDOS | theta0 | 14-20K | 20-25K | 25-30K | 30-60K | 60-100K | 100-150K | 150-200K | 200-300K | S 25K | S 50K | S 100K | S 298K |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NCrystal 4.4.6 (Crocombette et al. 2015) | 278K | -13.6% | -4.7% | +6.2% | +9.9% | +5.0% | +0.8% | -1.6% | -3.6% | -10.0% | +6.4% | +5.9% | +1.2% |
-| proposed (Stassis et al. 1978) | 273K | -7.5% | -1.9% | +5.2% | +4.3% | +0.9% | -1.3% | -2.6% | -4.1% | -6.2% | +2.7% | +1.7% | -1.1% |
-| the same, energies x1.03 (illustration) | 281K | -16.5% | -10.6% | -3.0% | -1.2% | -1.6% | -2.4% | -3.2% | -4.4% | -14.8% | -3.8% | -2.2% | -2.9% |
+| proposed (Stassis et al. 1978) | 272K | -7.4% | -1.9% | +5.2% | +4.3% | +0.9% | -1.3% | -2.6% | -4.1% | -6.2% | +2.7% | +1.7% | -1.1% |
+| the same, energies x1.03 (illustration) | 280K | -16.5% | -10.6% | -3.0% | -1.2% | -1.6% | -2.4% | -3.2% | -4.4% | -14.8% | -3.8% | -2.2% | -2.9% |
 
 (Cv/Cp - 1 per range of the points of Skinner and Johnston, entropy
 against their Table II, electronic part not removed.) Debye temperatures

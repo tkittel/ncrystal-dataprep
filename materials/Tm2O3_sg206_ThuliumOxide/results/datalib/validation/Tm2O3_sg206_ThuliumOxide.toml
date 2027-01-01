@@ -11,14 +11,14 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Tm2O3_sg206_ThuliumOxide_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-1767, no Born charges) from which the curves of Tm2O3_sg206_ThuliumOxide.ncmat were made. Its harmonic Cv is 13.3% below the lattice part of Cp of Tm2O3 estimated from Justice et al. 1969 at 25 K (Tm2O3_sg206_ThuliumOxide.ncmat: 4.1%). Its mean squared displacements at 293 K are 0.00332 (Tm) and 0.00488 Aa^2 (O), against 0.00367 and 0.00502 Aa^2 of Tm2O3_sg206_ThuliumOxide.ncmat. No measured displacements of Tm2O3 are among the data used."
+reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-1767, no Born charges) from which the curves of Tm2O3_sg206_ThuliumOxide.ncmat were made. Its harmonic Cv is 13.2% below the lattice part of Cp of Tm2O3 estimated from Justice et al. 1969 at 25 K (Tm2O3_sg206_ThuliumOxide.ncmat: 4.1%). Its mean squared displacements at 293 K are 0.00332 (Tm) and 0.00488 Aa^2 (O), against 0.00367 and 0.00502 Aa^2 of Tm2O3_sg206_ThuliumOxide.ncmat. No measured displacements of Tm2O3 are among the data used."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Lattice part of the heat capacity of Tm2O3 estimated by Justice et al. 1969, interpolated linearly in atomic number between the Cp measured for Gd2O3 and Lu2O3, as the measured Cp of Tm2O3 also has the part of the crystal-field levels of Tm3+, which the phonon spectra lack. The harmonic Cv of Tm2O3_sg206_ThuliumOxide.ncmat is -4.1%, +0.6%, -0.5% and -1.8% from it at 25, 50, 100 and 300 K, that of phonondb -13.3%, -2.6%, -1.6% and -2.0%. At 10 K they are 46.7% and 63.4% below it. From 300 K on, Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends there. No entropy is shown: the measured entropy of Tm2O3 at 298.15 K, 139.7 J/(K mol) (Konings et al. 2014), includes that of the crystal-field levels, while the harmonic entropy of Tm2O3_sg206_ThuliumOxide.ncmat is 110.5 J/(K mol). The measured Cp of Tm2O3 (Justice et al. 1969, shown on request) includes the crystal-field levels: 3.36 J/(K mol) at 10 K, and 13.4% above the lattice part at 300 K."
+comment = "Lattice part of the heat capacity of Tm2O3 estimated by Justice et al. 1969, interpolated linearly in atomic number between the Cp measured for Gd2O3 and Lu2O3, as the measured Cp of Tm2O3 also has the part of the crystal-field levels of Tm3+, which the phonon spectra lack. The harmonic Cv of Tm2O3_sg206_ThuliumOxide.ncmat is -4.1%, +0.7%, -0.5% and -1.8% from it at 25, 50, 100 and 300 K, that of phonondb -13.2%, -2.6%, -1.6% and -2.0%. At 10 K they are 46.7% and 63.2% below it. From 300 K on, Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends there. No entropy is shown: the measured entropy of Tm2O3 at 298.15 K, 139.7 J/(K mol) (Konings et al. 2014), includes that of the crystal-field levels, while the harmonic entropy of Tm2O3_sg206_ThuliumOxide.ncmat is 110.5 J/(K mol). The measured Cp of Tm2O3 (Justice et al. 1969, shown on request) includes the crystal-field levels: 3.36 J/(K mol) at 10 K, and 13.4% above the lattice part at 300 K."
 xmin = 5
 xmax = 300
 

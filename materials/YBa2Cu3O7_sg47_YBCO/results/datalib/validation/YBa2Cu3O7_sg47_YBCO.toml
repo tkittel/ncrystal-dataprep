@@ -17,13 +17,13 @@ extra = true
 [[datafile]]
 file = "YBa2Cu3O7_sg47_YBCO_sevennet-omat.ncmat"
 label = "SevenNet-MF-ompa (OMat24 head)"
-reason = "Phonons of the potential SevenNet-MF-ompa (OMat24 head): zone-centre modes -7.2% on average (7.6% mean absolute difference), heat capacity from 20 to 50 K +8.6% and from 100 to 300 K +0.7% from the measured one, msd at 296 K of Y, Ba, Cu, O -4%, -6%, +7%, +0% from Schweiss et al. 1994."
+reason = "Phonons of the potential SevenNet-MF-ompa (OMat24 head): zone-centre modes -7.2% on average (7.6% mean absolute difference), heat capacity from 20 to 50 K +8.7% and from 100 to 300 K +0.7% from the measured one, msd at 296 K of Y, Ba, Cu, O -4%, -6%, +7%, +0% from Schweiss et al. 1994."
 extra = true
 
 [[datafile]]
 file = "YBa2Cu3O7_sg47_YBCO_mace-mpa-0.ncmat"
 label = "MACE-MPA-0"
-reason = "Phonons of the potential MACE-MPA-0: zone-centre modes -8.5% on average (8.9% mean absolute difference), heat capacity from 20 to 50 K +9.6% and from 100 to 300 K +1.7% from the measured one, msd at 296 K of Y, Ba, Cu, O +2%, -11%, +15%, +3% from Schweiss et al. 1994."
+reason = "Phonons of the potential MACE-MPA-0: zone-centre modes -8.5% on average (8.9% mean absolute difference), heat capacity from 20 to 50 K +9.7% and from 100 to 300 K +1.7% from the measured one, msd at 296 K of Y, Ba, Cu, O +2%, -11%, +15%, +3% from Schweiss et al. 1994."
 extra = true
 
 [[plot]]
@@ -217,7 +217,7 @@ branch_reason = "Each tabulated mode matched to the calculated mode of its repre
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Measured on a sintered ceramic of nominal composition YBa2Cu3O6.9 (Robie and Hemingway 1994, per formula unit, divided by its 12.9 atoms). The curves are per atom of YBa2Cu3O7. From 100 to 300 K YBa2Cu3O7_sg47_YBCO.ncmat is -0.5% from the measured values on average, and +1.8% to +2.1% with the electronic heat capacity of the metal subtracted (gamma 9 to 10 mJ/(K^2 mol Cu), estimated by Junod et al. 1987 from the jump at Tc and the BCS ratio). No thermal expansion term is estimated, as no measurement of it was found: Cv must be below Cp - gamma T by that term. Below Tc = 88 K the electronic part is that of a superconductor, smaller than gamma T. The jump at Tc and the anomalies near 58 and 68 K that the authors found are not phonons. From 20 to 50 K YBa2Cu3O7_sg47_YBCO.ncmat is +2.9% from the measured values, the candidates +6.4% (MatterSim v1 5M), +8.6% (SevenNet-MF-ompa (OMat24 head)), +9.6% (MACE-MPA-0)."
+comment = "Measured on a sintered ceramic of nominal composition YBa2Cu3O6.9 (Robie and Hemingway 1994, per formula unit, divided by its 12.9 atoms). The curves are per atom of YBa2Cu3O7. From 100 to 300 K YBa2Cu3O7_sg47_YBCO.ncmat is -0.5% from the measured values on average, and +1.8% to +2.1% with the electronic heat capacity of the metal subtracted (gamma 9 to 10 mJ/(K^2 mol Cu), estimated by Junod et al. 1987 from the jump at Tc and the BCS ratio). No thermal expansion term is estimated, as no measurement of it was found: Cv must be below Cp - gamma T by that term. Below Tc = 88 K the electronic part is that of a superconductor, smaller than gamma T. The jump at Tc and the anomalies near 58 and 68 K that the authors found are not phonons. From 20 to 50 K YBa2Cu3O7_sg47_YBCO.ncmat is +3.0% from the measured values, the candidates +6.4% (MatterSim v1 5M), +8.7% (SevenNet-MF-ompa (OMat24 head)), +9.7% (MACE-MPA-0)."
 xmin = 5
 xmax = 340
 

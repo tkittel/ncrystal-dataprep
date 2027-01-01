@@ -252,8 +252,8 @@ factors of the file agree with an independent sum over the sites within
   0.1%), so these data do not tell them apart. The excess may be from
   nitrogen vacancies forming on heating, or from the sample (Th3N3.93),
   but is not explained by thermal expansion.
-- Harmonic Cv at 10, 20 and 50 K: file 1.48, 9.01, 40.33, proposed 0.82,
-  7.01, 38.73, Materials Project 0.86, 7.09, 38.82 J/(K mol Th3N4). The
+- Harmonic Cv at 10, 20 and 50 K: file 1.48, 9.02, 40.33, proposed 0.82,
+  7.02, 38.73, Materials Project 0.86, 7.11, 38.82 J/(K mol Th3N4). The
   low temperature calorimetry noted by Konings et al. would decide these
   directly (requested).
 

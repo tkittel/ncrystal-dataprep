@@ -268,15 +268,15 @@ temperatures from Cv:
 | | 5K | 10K | 20K | 50K | 100K |
 | --- | --- | --- | --- | --- | --- |
 | Debye temperature, measured | 87.1 | 87.2 | 99.4 | 109.1 | 101.1 K |
-| file | +34.5% | +19.0% | +9.9% | +2.1% | -0.5% |
-| shell model | -6.3% | +2.0% | +2.6% | +0.3% | -1.0% |
-| phonondb | +19.6% | +15.1% | +7.9% | +1.5% | -0.7% |
-| Materials Project | +35.6% | +22.4% | +12.1% | +2.7% | -0.4% |
+| file | +34.6% | +19.0% | +9.9% | +2.1% | -0.5% |
+| shell model | -6.2% | +2.0% | +2.6% | +0.3% | -1.0% |
+| phonondb | +19.8% | +15.1% | +7.9% | +1.5% | -0.7% |
+| Materials Project | +35.8% | +22.4% | +12.1% | +2.7% | -0.4% |
 
 The accuracy of the measurements is 3% at 5K, 0.5% at 10K and under 0.1%
 above 20K. The shell model, fitted only to the frequencies, comes within
 3% from 10 to 100K, but is 2.0 to 2.7% above the measured Cp from 10 to
-25K (outside the accuracy) and 6.3% below at 5K:
+25K (outside the accuracy) and 6.2% below at 5K:
 
 ![Heat capacity below room temperature](results/plots/heatcapacity_low.svg)
 

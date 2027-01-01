@@ -12,7 +12,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Th3N4_sg166_ThoriumNitride_mp.ncmat"
 label = "Materials Project phonons (pheasy)"
-reason = "Same structure and kind of calculation, but with the VDOS and shapes of the displacements from the force constants of the phonons of mp-467 in the Materials Project (pheasy, with the non-analytic term from its Born charges, no imaginary frequencies). Its harmonic entropy at 298.15 K is 185.21 J/(K mol Th3N4) (Th3N4_sg166_ThoriumNitride.ncmat: 184.83, Konings et al. 2010: 182.8 +- 2.1), its harmonic Cv at 10, 20 and 50 K 0.86, 7.09 and 38.82 J/(K mol Th3N4) (Th3N4_sg166_ThoriumNitride.ncmat: 0.82, 7.01 and 38.73), its mean squared displacements at 293 K 0.00487 (Th) and 0.00859 Aa^2 (N) (Th3N4_sg166_ThoriumNitride.ncmat: 0.00476 and 0.00844 Aa^2)."
+reason = "Same structure and kind of calculation, but with the VDOS and shapes of the displacements from the force constants of the phonons of mp-467 in the Materials Project (pheasy, with the non-analytic term from its Born charges, no imaginary frequencies). Its harmonic entropy at 298.15 K is 185.21 J/(K mol Th3N4) (Th3N4_sg166_ThoriumNitride.ncmat: 184.83, Konings et al. 2010: 182.8 +- 2.1), its harmonic Cv at 10, 20 and 50 K 0.86, 7.11 and 38.82 J/(K mol Th3N4) (Th3N4_sg166_ThoriumNitride.ncmat: 0.82, 7.02 and 38.73), its mean squared displacements at 293 K 0.00487 (Th) and 0.00859 Aa^2 (N) (Th3N4_sg166_ThoriumNitride.ncmat: 0.00476 and 0.00844 Aa^2)."
 extra = true
 
 [[plot]]

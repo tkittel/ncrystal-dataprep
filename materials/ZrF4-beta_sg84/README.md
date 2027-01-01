@@ -155,7 +155,7 @@ hkl) agrees to 2e-13, with the off-diagonal uij negated the deviation is
 | msd F at 293K [Aa^2] | 0.01216 | 0.00931 | 0.01231 | 0.00861(20) |
 | mean energy Zr, F [meV] | 31.25, 39.10 | 30.84, 39.08 | 31.37, 39.22 | |
 | S at 298.15K [J/(K mol ZrF4)] | 106.08 | 105.35 | 105.63 | 104.60 (beta) |
-| Cv at 20, 50, 100K [J/(K mol ZrF4)] | 1.782, 13.34, 42.66 | 0.913, 13.00, 43.22 | 1.741, 13.18, 42.42 | 1.180, 12.80, 42.09 (beta) |
+| Cv at 20, 50, 100K [J/(K mol ZrF4)] | 1.783, 13.34, 42.66 | 0.915, 13.01, 43.22 | 1.743, 13.18, 42.42 | 1.180, 12.80, 42.09 (beta) |
 
 (msd and thermal values from the curves in the data files. phonopy on a
 9x9x9 mesh gives Zr 0.00354, F 0.00917 Aa^2 for the Materials Project and

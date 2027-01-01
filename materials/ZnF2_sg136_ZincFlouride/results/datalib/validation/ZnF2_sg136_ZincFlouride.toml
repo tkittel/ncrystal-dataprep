@@ -17,14 +17,14 @@ extra = true
 [[datafile]]
 file = "ZnF2_sg136_ZincFlouride_mp.ncmat"
 label = "Materials Project (pheasy)"
-reason = "VDOS from the force constants of the Materials Project (mp-1873, pheasy, with Born charges). Its sound velocities are +3.0% to +8.6% for the transverse waves and +2.4% to +4.4% for the longitudinal ones from those of the elastic constants. Its harmonic heat capacity is 11 to 14% above the measured one from 19 to 53 K and 4.5% at 100 K, and its entropy at 298.16 K is +2.9% from the measured one. Its Raman frequencies are those of phonondb within 1.5% (B1g -17%). Its mean squared displacements at 293 K, 0.0073 (Zn) and 0.0118 Å² (F), are closer to the X-ray values (-17% and -4%)."
+reason = "VDOS from the force constants of the Materials Project (mp-1873, pheasy, with Born charges). Its sound velocities are +3.0% to +8.6% for the transverse waves and +2.4% to +4.4% for the longitudinal ones from those of the elastic constants. Its harmonic heat capacity is 11 to 14% above the measured one from 19 to 53 K and 4.6% at 100 K, and its entropy at 298.16 K is +2.9% from the measured one. Its Raman frequencies are those of phonondb within 1.5% (B1g -17%). Its mean squared displacements at 293 K, 0.0073 (Zn) and 0.0118 Å² (F), are closer to the X-ray values (-17% and -4%)."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Adiabatic calorimetry of Stout and Catalano on 269 g of crushed crystals, 11 to 299 K (stated accuracy of the smoothed values 3% at 15 K, 1% at 20 K, 0.2% from 40 to 200 K and 0.5% at 300 K). The phonon energies of ZnF2_sg136_ZincFlouride.ncmat (phonondb mp-1873) are scaled: by 1.033 above 30 meV, from the Raman frequencies, and by 1.076 below 15 meV, fitted to these data up to 150 K. Its harmonic Cv is within 2.6% of the measured Cp from 15 to 150 K, 5.5 to 12.7% below it at 11 to 13 K, where the accuracy is lower, and 1.0 to 2.0% below it from 150 to 300 K. Without the scaling (phonondb, extra curve) Cv is above Cp by 24% at 20 K, 12% at 50 K and 4.9% at 100 K, which a harmonic Cv cannot be, and with the force constants of the Materials Project (extra curve) by 11 to 14% from 19 to 53 K. Cp-Cv is not known for ZnF2 (the measured thermal expansion, negative below 75 K, is only given in figures)."
+comment = "Adiabatic calorimetry of Stout and Catalano on 269 g of crushed crystals, 11 to 299 K (stated accuracy of the smoothed values 3% at 15 K, 1% at 20 K, 0.2% from 40 to 200 K and 0.5% at 300 K). The phonon energies of ZnF2_sg136_ZincFlouride.ncmat (phonondb mp-1873) are scaled: by 1.033 above 30 meV, from the Raman frequencies, and by 1.076 below 15 meV, fitted to these data up to 150 K. Its harmonic Cv is within 2.4% of the measured Cp from 15 to 150 K, 5.0 to 12.3% below it at 11 to 13 K, where the accuracy is lower, and 1.0 to 2.0% below it from 150 to 300 K. Without the scaling (phonondb, extra curve) Cv is above Cp by 24% at 20 K, 12% at 50 K and 4.9% at 100 K, which a harmonic Cv cannot be, and with the force constants of the Materials Project (extra curve) by 11 to 14% from 19 to 53 K. Cp-Cv is not known for ZnF2 (the measured thermal expansion, negative below 75 K, is only given in figures)."
 xmin = 10
 xmax = 300
 

@@ -246,11 +246,11 @@ VDOS of phonondb per principal axis of each site (in
 
 | | file | phonondb | phonondb scaled | Materials Project | measured |
 | --- | --- | --- | --- | --- | --- |
-| Cv/Cp-1 at 14.7 K | +32.5% | +25.8% | -2.8% | +8.7% | Cp 0.080 cal/(K mol), 3% |
-| at 19.5 K | +31.7% | +24.2% | -2.6% | +12.4% | 1% |
-| at 29.7 K | +25.0% | +18.9% | -1.4% | +13.4% | |
+| Cv/Cp-1 at 14.7 K | +32.7% | +26.2% | -2.4% | +9.1% | Cp 0.080 cal/(K mol), 3% |
+| at 19.5 K | +31.8% | +24.4% | -2.4% | +12.6% | 1% |
+| at 29.7 K | +25.1% | +19.0% | -1.3% | +13.5% | |
 | at 52.1 K | +15.7% | +12.2% | +0.7% | +10.6% | 0.2% |
-| at 98.1 K | +6.3% | +4.9% | -0.3% | +4.5% | 0.2% |
+| at 98.1 K | +6.3% | +4.9% | -0.3% | +4.6% | 0.2% |
 | at 147.6 K | +3.0% | +2.2% | -0.8% | +2.1% | 0.2% |
 | at 203 K | +1.1% | +0.6% | -1.3% | +0.6% | |
 | at 299.4 K | -0.8% | -1.1% | -2.0% | -1.1% | 0.5% |
@@ -328,7 +328,7 @@ the same way.
 
 What the scaling cannot fix: the B1g mode stays 11% low (it needs 1.21),
 the LA sound velocities become 10% too fast (phonondb has them right and
-the TA ones 3 to 7% slow), and its Cv is 5.5 to 12.7% below the measured
+the TA ones 3 to 7% slow), and its Cv is 5.0 to 12.3% below the measured
 points at 11 to 13 K, where the stated accuracy is worse than 3%. All
 candidates show the same dip of Cv/Cp there (the file: from +34% at 16 K
 to +17% at 11 K), so these first points may be high.

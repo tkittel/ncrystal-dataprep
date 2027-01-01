@@ -106,7 +106,7 @@ header_phonondb = head + """
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
 calculation of mp-2858 (with Born charges) in phonondb [2], made at its
 relaxed cell (a={a:.4f}Aa, b={b:.4f}Aa, c={c:.4f}Aa, beta={beta:.2f}deg).
-Their harmonic heat capacity is above the measured one [3] by 6.7% at 20K,
+Their harmonic heat capacity is above the measured one [3] by 6.9% at 20K,
 7.3% at 50K and 4.8% at 100K, and their entropy at 298.15K is 3.1% above.
 
 References:

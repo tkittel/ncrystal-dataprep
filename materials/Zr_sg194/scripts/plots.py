@@ -264,13 +264,19 @@ def plot_lowtemp( plt ):
         f'Cv {lo}-{hi}K' for lo, hi in hc_ranges ) + ' | ' + ' | '.join(
             f'S {t:g}K' for t in hc_s_at ) + ' |' )
     res = []
-    for lbl, ( E, g ) in curves:
+    # theta0: the E^2 law below the first point of the curves of data files
+    # (scaled with the energies), Cv/T^3 at 1 K for mp-131 (no E^2 part).
+    th0 = ( compare.theta0_e2( data_file() ),
+            compare.theta0_e2( proposed_file() ),
+            stiffer * compare.theta0_e2( proposed_file() ),
+            compare.theta0( Em, gm / np.trapezoid( gm, Em ) ) )
+    for ( lbl, ( E, g ) ), t0 in zip( curves, th0, strict = True ):
         cv = np.array( [ compare.cv( E, g, t ) for t in T ] )
         r = cv / cp - 1
         rr = [ r[m].mean() for m in compare.in_ranges( T, hc_ranges ) ]
         rs = [ compare.entropy( E, g, t ) / S[t == Ts][0] - 1
                for t in hc_s_at ]
-        print( f'| {lbl} | {compare.theta0( E, g ):.0f} | ' + ' | '.join(
+        print( f'| {lbl} | {t0:.0f} | ' + ' | '.join(
             f'{100 * x:+.1f}%' for x in ( *rr, *rs ) ) + ' |' )
         res.append( ( lbl, E, g, r ) )
     for t in ( 20.93, 25.46, 31.07, 41.43, 53.59, 76.04, 101.97 ):

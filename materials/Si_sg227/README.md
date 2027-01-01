@@ -40,8 +40,8 @@
   Validation). The choice stays with the proposal.
 - **Not proposed**: phonondb and the Materials Project (mp-149), whose TA
   branches are 9.4 and 9.5% below the measured ones (12 to 13% at X), with
-  msd 21% above Butt et al. and Cv 7% above Cp at 100K and 39 to 40% at
-  30K, the same as the PBEsol curve of NCrystal 4.4.6 within 2%.
+  msd 21% above Butt et al. and Cv 7% above Cp at 100K and 40% at 30K,
+  the same as the PBEsol curve of NCrystal 4.4.6 within 2%.
 - **New validation data**: Cp from 7.7 to 288K and S(298.15K) of Flubacher
   et al. (1959), msd and B at room temperature (Butt et al. 1988, Spackman
   1986 and Baisheng et al. 1990 as quoted by Flensburg and Stewart), the
@@ -146,10 +146,10 @@ Materials Project (`scripts/phonons.py`).
 | | TA rms | TA(X) | Gamma optical | msd 293K | Cv/Cp-1 30K, 100K | S(298K) |
 |---|---|---|---|---|---|---|
 | measured | | 4.51 THz | 15.595 THz | 0.0057(1) Aa^2 | | 18.815(38) J/(K mol) |
-| proposed (Flensburg and Stewart) | 1.2% | +0.7% | 15.58 | 0.00593 | +3.1%, +0.9% | +0.0% |
+| proposed (Flensburg and Stewart) | 1.2% | +0.7% | 15.58 | 0.00593 | +3.2%, +0.9% | +0.0% |
 | NCrystal 4.4.6 (Liu et al.) | (no branches) | | | 0.00677 | +32.9%, +7.7% | +5.3% |
-| phonondb | 9.4% low | -11.7% | 15.29 | 0.00688 | +39.4%, +6.9% | +4.7% |
-| Materials Project | 9.5% low | -11.0% | 15.25 | 0.00690 | +39.7%, +7.0% | +4.8% |
+| phonondb | 9.4% low | -11.7% | 15.29 | 0.00688 | +39.5%, +6.9% | +4.7% |
+| Materials Project | 9.5% low | -11.0% | 15.25 | 0.00690 | +39.8%, +7.0% | +4.8% |
 
 TA rms: the 25 transverse acoustic phonons of Table I of Nilsson and Nelin
 (Delta5, Lambda3, Sigma4), calculated over measured. TA(X): calculated

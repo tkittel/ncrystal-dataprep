@@ -12,14 +12,14 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Y2O3_sg206_Yttrium_Oxide_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the PBEsol phonon calculation of phonondb (mp-2652, no Born charges). Its mean phonon energies are 24.47 (Y) and 49.27 meV (O), against 26.85 and 48.80 meV of Y2O3_sg206_Yttrium_Oxide.ncmat. Its entropy at 298.15 K is 99.09 J/(K mol), against 99.08 of the NBS tables and 95.95 of Y2O3_sg206_Yttrium_Oxide.ncmat. Its mean squared displacements at 293 K, 0.00367 (Y) and 0.00532 Aa^2 (O), are +30% and +10% from the Ueq measured by Maslen et al. 1996 (Y2O3_sg206_Yttrium_Oxide.ncmat: +19% and +18%)."
+reason = "VDOS from the PBEsol phonon calculation of phonondb (mp-2652, no Born charges). Its mean phonon energies are 24.47 (Y) and 49.27 meV (O), against 26.85 and 48.80 meV of Y2O3_sg206_Yttrium_Oxide.ncmat. Its entropy at 298.15 K is 99.10 J/(K mol), against 99.08 of the NBS tables and 95.95 of Y2O3_sg206_Yttrium_Oxide.ncmat. Its mean squared displacements at 293 K, 0.00367 (Y) and 0.00532 Aa^2 (O), are +30% and +10% from the Ueq measured by Maslen et al. 1996 (Y2O3_sg206_Yttrium_Oxide.ncmat: +19% and +18%)."
 extra = true
 
 [[plot]]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NBS tables (Wagman et al. 1982), an evaluation which does not give its sources: 99.08 J/(K mol) at 298.15 K. The harmonic entropy of Y2O3_sg206_Yttrium_Oxide.ncmat is 95.95 J/(K mol) (-3.15%), that of phonondb 99.09 (+0.02%): the evaluated entropy implies phonon energies 3.0% below those of Y2O3_sg206_Yttrium_Oxide.ncmat, and within 0.05% of those of phonondb. The calorimetric entropy of Goldstein et al. 1959 (Table II, measured from 16 K) is 99.13 J/(K mol) at 298.16 K (uncertainty 0.29), within 0.05% of the NBS value. Below 100 K both curves are below the measured entropy, which includes the excess heat capacity below 30 K (see the heat capacity plot)."
+comment = "NBS tables (Wagman et al. 1982), an evaluation which does not give its sources: 99.08 J/(K mol) at 298.15 K. The harmonic entropy of Y2O3_sg206_Yttrium_Oxide.ncmat is 95.95 J/(K mol) (-3.15%), that of phonondb 99.10 (+0.02%): the evaluated entropy implies phonon energies 3.0% below those of Y2O3_sg206_Yttrium_Oxide.ncmat, and within 0.05% of those of phonondb. The calorimetric entropy of Goldstein et al. 1959 (Table II, measured from 16 K) is 99.13 J/(K mol) at 298.16 K (uncertainty 0.29), within 0.05% of the NBS value. Below 100 K both curves are below the measured entropy, which includes the excess heat capacity below 30 K (see the heat capacity plot)."
 xmin = 5
 xmax = 400
 
@@ -37,7 +37,7 @@ gamma = [0, 0]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Cp measured by adiabatic calorimetry from 16 to 298 K by Goldstein et al. 1959 (Table I), with no electronic or magnetic part. Below 30 K the measured Cp flattens (0.345 cal/(K mol) at 16 K, 0.401 at 20.5 K, 0.801 at 30.9 K), far above a T^3 law from 30 K, which no phonon spectrum can give: both curves are 28.5% to 80.7% below it there. Cv/Cp - 1 of Y2O3_sg206_Yttrium_Oxide.ncmat is -24.3% to -11.0% from 30 to 56 K, -10.1% to -1.4% from 60 to 119 K and -2.3% to +0.0% from 200 to 298 K, that of phonondb -11.3% to +2.4%, +0.2% to +3.3% and -1.9% to +0.9%: phonondb is closer, but its harmonic Cv exceeds the measured Cp by 1 to 3.3% from 76 to 160 K, which it should not. The paper states no uncertainty of Cp."
+comment = "Cp measured by adiabatic calorimetry from 16 to 298 K by Goldstein et al. 1959 (Table I), with no electronic or magnetic part. Below 30 K the measured Cp flattens (0.345 cal/(K mol) at 16 K, 0.401 at 20.5 K, 0.801 at 30.9 K), far above a T^3 law from 30 K, which no phonon spectrum can give: both curves are 28.4% to 80.6% below it there. Cv/Cp - 1 of Y2O3_sg206_Yttrium_Oxide.ncmat is -24.3% to -11.0% from 30 to 56 K, -10.1% to -1.4% from 60 to 119 K and -2.3% to +0.0% from 200 to 298 K, that of phonondb -11.3% to +2.4%, +0.2% to +3.3% and -1.9% to +0.9%: phonondb is closer, but its harmonic Cv exceeds the measured Cp by 1 to 3.3% from 76 to 160 K, which it should not. The paper states no uncertainty of Cp."
 xmin = 5
 xmax = 300
 

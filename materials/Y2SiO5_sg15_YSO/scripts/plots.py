@@ -366,7 +366,7 @@ label = "phonondb mp-3520 (PBEsol), OCLIMAX"
 reason = "VDOS curves made by K. Ramic with OCLIMAX from the same phonondb \
 calculation as those of Y2SiO5_sg15_YSO.ncmat (made with phonopy), with more \
 weight below about 15 meV. Their heat capacity is further above the measured \
-one of Serrano et al. 2026 (79% at 20 K, 26% at 44 K, 14% at 69 K, 3% at \
+one of Serrano et al. 2026 (80% at 20 K, 26% at 44 K, 14% at 69 K, 3% at \
 250 K, against 30, 8, 4 and 1.5%), and their mean squared displacements at \
 293 K are 37% (Y), 24% (Si) and 34% (O) above those of the X-ray refinement \
 of Leonyuk et al. 1999 (Y2SiO5_sg15_YSO.ncmat: 11, 0 and 10%)."
@@ -379,7 +379,7 @@ cfg = [""]
 comment = "The heat capacity of a Eu(0.1%):Y2SiO5 single crystal measured \
 by Serrano et al. 2026 with a relaxation calorimeter, traced from the vector \
 markers of their Fig. 2 (no table published). A harmonic Cv can not exceed \
-the measured Cp, but that of Y2SiO5_sg15_YSO.ncmat does up to 250 K, by 81% \
+the measured Cp, but that of Y2SiO5_sg15_YSO.ncmat does up to 250 K, by 82% \
 at 10 K, 30% at 20 K, 8% at 44 K, 4% at 69 K and 1.5% at 250 K: its lowest \
 phonon energies are somewhat too low. The curves made \
 with OCLIMAX (on request) are further above."
