@@ -17,7 +17,7 @@
 - **VDOS curves unchanged** (a new VDOS is a decision for the
   maintainer), but they are wrong:
   msd of Ti 0.0166 Aa^2 at 293K against 0.0061 measured, and the measured
-  entropy implies phonon energies 6-12% higher.
+  entropy implies phonon energies 12-29% higher.
 - **Proposed** (`output/TiO2_sg136_Rutile.ncmat`, a decision for the
   maintainer): VDOS curves and uij shapes of the own DFPT calculation
   (Quantum ESPRESSO, LDA, see Own calculation), not fitted to any
@@ -351,8 +351,8 @@ e1=11 meV (the TA modes: the highest TA energy at the zone boundary is
 between e1 and e2, and unchanged above e2. Only e2 is fitted, to the
 JANAF entropy at 298.15K: 43.8 meV. All other checks are then
 independent: msd of Ti and O within 2% of Howard's Ueq, entropy within
-1.3% in phonon energy from 100 to 1000K (2.3% at 1500K, where Cp is
-anharmonic), Cv/Cp-1 between -0.03 and +0.03 up to 1000K (old file: +0.19
+1.2% in phonon energy from 200 to 1000K (5.1% at 100K, 2.3% at 1500K,
+where Cp is anharmonic), Cv/Cp-1 between -0.03 and +0.03 up to 1000K (old file: +0.19
 at 100K). The mapped TA energies at X and Z are 12.4 and 15.7 meV
 (measured 12.75 and 15.29).
 
@@ -431,7 +431,7 @@ Aa^2) agree with Howard 1991 (0.0068, 0.0046, -0.0004), unlike phonondb
 | first DOS peak, 1.0 / 2.5 meV FWHM [meV] | 9.1 / 9.2 | 12.1 / 12.0 | 17.1 / 17.1 | 10.6 / 10.4 | 13.2 / 13.2 (velocities: 12.1 / 12.4) | 14.0 / 14.1 (Lan) |
 | msd Ti at 293K [Aa^2] | 0.0166 | 0.0073 | 0.0060 | 0.0119 | 0.0063 | 0.0061, 0.0062 |
 | msd O at 293K [Aa^2] | 0.0058 | 0.0051 | 0.0045 | 0.0053 | 0.0058 | 0.0046, 0.0052 |
-| phonon energies from S, 100-1000K | +6 to +12% | +1.0 to +2.5% | -1.3 to +0.3% | +4 to +8% | +1 to +7% | (JANAF) |
+| phonon energies from S, 100-1000K | +12 to +29% | +1.2 to +4.2% | -5.1 to +0.4% | +7 to +16% | +4 to +8% | (JANAF) |
 | Cv/Cp-1 at 100K, 298K | +0.19, +0.04 | +0.05, +0.01 | +0.00, +0.02 | +0.12, +0.03 | +0.13, +0.05 | |
 | area of difference, 0-26 meV (Ei=30meV) | 0.73 | 0.52 | 0.40 | 0.68 | 0.49 (velocities: 0.45) | |
 | area of difference, 0-65 meV (Ei=75meV) | 0.31 | 0.28 | 0.29 | 0.30 | 0.26 (velocities: 0.20) | |

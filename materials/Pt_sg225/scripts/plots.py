@@ -257,8 +257,8 @@ def thermo():
     for t, c, x in zip( T, dc, ds, strict = True ):
         print( f'T={t:g}K: Cv/(Cp-gamma T)-1 {c:+.3f}, phonon energies from '
                f'entropy {100 * x:+.1f}%' )
-    m = compare.scaled_msd( data_file(), [ 293.15 ], [ np.exp( ds[-1] ) ] )
-    print( f'msd at 293.15K with the energies scaled by {np.exp( ds[-1] ):.4f}'
+    m = compare.scaled_msd( data_file(), [ 293.15 ], [ 1 + ds[-1] ] )
+    print( f'msd at 293.15K with the energies scaled by {1 + ds[-1]:.4f}'
            f' (entropy at 298.15K): {m[0]:.6f} Aa^2' )
 
 def sears_msd( T ):
@@ -411,10 +411,10 @@ comments = {
     excess of 1% there is less certain.""",
     'COMMENT_S' : """The entropy at a temperature tests the phonon
     energies there. Pt_sg225.ncmat is above the evaluated entropy, less
-    gamma T, at all temperatures: its phonon energies are too low by 0.6%
-    at 50 K, 1.4% at 100 K, 2.1% at 200 K and 2.4% at 298 K (with the same
+    gamma T, at all temperatures: its phonon energies are too low by 1.4%
+    at 50 K, 1.8% at 100 K, 2.2% at 200 K and 2.5% at 298 K (with the same
     caveat on gamma T towards room temperature). With its energies scaled
-    by 1.024, its mean squared displacement at 293 K would be 0.0042 Aa^2,
+    by 1.025, its mean squared displacement at 293 K would be 0.0042 Aa^2,
     4% above the 0.0041(3) Aa^2 of Butt et al. 1988 rather than 8%.""",
 }
 

@@ -268,10 +268,10 @@ and the change of the phonon energies implied by the JANAF entropy
 
 | | Cv/Cp-1, 100K | 200K | 298.15K | 400K | entropy, 100K | 200K | 298.15K | 400K |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| file | -0.6% | -1.9% | -2.1% | -2.8% | -0.1% | -0.8% | -1.6% | -2.2% |
-| shell model | +0.2% | -1.7% | -2.0% | -2.8% | +3.2% | +2.8% | +2.0% | +1.4% |
-| phonondb | -1.2% | -2.1% | -2.2% | -2.9% | -1.8% | -2.7% | -3.5% | -4.2% |
-| Materials Project | -2.6% | -2.5% | -2.4% | -3.0% | -2.8% | -4.2% | -5.2% | -5.9% |
+| file | -0.6% | -1.9% | -2.1% | -2.8% | -0.1% | -0.8% | -1.6% | -2.3% |
+| shell model | +0.2% | -1.7% | -2.0% | -2.8% | +4.2% | +3.0% | +2.1% | +1.4% |
+| phonondb | -1.2% | -2.1% | -2.2% | -2.9% | -2.2% | -2.8% | -3.6% | -4.2% |
+| Materials Project | -2.6% | -2.5% | -2.4% | -3.0% | -3.6% | -4.4% | -5.2% | -5.8% |
 
 Cp-Cv is about 0.4% at room temperature (Cardona et al.), so the
 remaining deficit of 1.6% at 298.15K is anharmonic. The entropies at

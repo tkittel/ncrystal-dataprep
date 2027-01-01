@@ -18,9 +18,9 @@
   file as the data file.
 - The VDOS curves of the file are much too soft at low energies: their
   harmonic heat capacity is 31% above the measured Cp at 50K and 11% at
-  100K, and the measured entropy implies phonon energies 3.2% above those
+  100K, and the measured entropy implies phonon energies 5.5% above those
   of the curves at room temperature. The proposed curves are 7% and 2%
-  above Cp at these temperatures, and within 0.3% by the entropy. No
+  above Cp at these temperatures, and within 0.5% by the entropy. No
   candidate agrees with all measurements: see Validation.
 - Header problems of the file, to fix with any change of it: dead phonondb
   address, Togo and Tanaka 2015 without DOI, a third author (Kolesnikov)
@@ -214,12 +214,12 @@ Materials Project transverse branches nearly as without the term (within
 Heat capacity and entropy against Hemingway et al. 1977 (per mol of atoms,
 `plots/heatcapacity.svg`), Cv/Cp-1:
 
-| Candidate | 20K | 30K | 50K | 100K | 200K | 298.15K | dlnE from S, 298.15K |
+| Candidate | 20K | 30K | 50K | 100K | 200K | 298.15K | dE/E from S, 298.15K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NCrystal 4.4.6 | +102% | +51% | +31% | +10.6% | +2.8% | +0.4% | +3.2% |
-| Materials Project, Born charges (proposed) | +40% | +8.8% | +6.9% | +1.9% | -0.3% | -1.3% | +0.3% |
-| phonondb, Born charges | +44% | +17% | +13% | +4.1% | +0.3% | -1.1% | +1.0% |
-| Materials Project, no LO-TO term | +4.3% | -3.9% | +4.8% | +1.9% | -0.2% | -1.3% | +0.2% |
+| NCrystal 4.4.6 | +102% | +51% | +31% | +10.6% | +2.8% | +0.4% | +5.5% |
+| Materials Project, Born charges (proposed) | +40% | +8.8% | +6.9% | +1.9% | -0.3% | -1.3% | +0.5% |
+| phonondb, Born charges | +44% | +17% | +13% | +4.1% | +0.3% | -1.1% | +1.6% |
+| Materials Project, no LO-TO term | +4.3% | -3.9% | +4.8% | +1.9% | -0.2% | -1.3% | +0.4% |
 
 Against Robie and Hemingway 1994 at 50K the proposed file is +2.8%. Below
 20K the measured Cp falls below the Debye heat capacity of the elastic
@@ -345,7 +345,8 @@ Total cross sections of the file and the proposed one at 293.15 and 77K
 Choice: no candidate agrees with all measurements. The proposed curves
 (Materials Project with its Born charges, as the Materials Project uses
 them) are the best compromise: heat capacity within +1.9 to +8.8% from 30
-to 100K (+2.8% against the natural crystal at 50K), entropy within 0.3%,
+to 100K (+2.8% against the natural crystal at 50K), entropy within 0.5% at
+room temperature,
 msd as close to the X-ray values as phonondb, but with the transverse
 sound waves along Gamma-A and Gamma-D 20 to 25% too slow. phonondb has the
 best sound velocities but a heat capacity 13% above Cp at 50K and 4% at

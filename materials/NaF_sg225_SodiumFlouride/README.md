@@ -27,8 +27,8 @@
   above, the shell model 5% below) and with that of Sharma 1974 as
   corrected in 1975 (within 1.8%, the file 5-11% above, the shell model
   4-6% below), with the LO branch up to 50 meV (the
-  file ends at 43.2 meV), and an entropy within 1.8% of NIST-JANAF in
-  phonon energy (file 2.2-3.0%). Its weak point: its acoustic modes are
+  file ends at 43.2 meV), and an entropy within 3.2% of NIST-JANAF in
+  phonon energy (file 2.5-5.3%). Its weak point: its acoustic modes are
   too soft, so Cv is 14% above the Cp measured from 2 to 20K by Birch et
   al. 1979 (Debye temperature at 0K 468K against 488(2)K). The validation
   page is written for this proposed file as the data file (`results/`
@@ -310,8 +310,8 @@ Heat capacity: Cv per mol of atoms against Cp of NIST-JANAF (divided by
 phonondb curves +3.5%, -1.4% and -3.6%, the shell model +1.5%, -2.0% and
 -3.9%. Above, the difference grows with Cp-Cv and anharmonicity. The mean
 phonon energies that give the JANAF entropy are higher than those of the
-curves by 2.4%, 3.0% and 2.2% (file), 1.4%, 1.8% and 0.9% (phonondb) and
-0.5%, 0.3% and -0.7% (shell model). The file is too soft, the shell model
+curves by 5.3%, 3.8% and 2.5% (file), 3.2%, 2.2% and 1.0% (phonondb) and
+1.1%, 0.4% and -0.8% (shell model). The file is too soft, the shell model
 fits best:
 
 ![Heat capacity](results/plots/heatcapacity.svg)

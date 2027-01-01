@@ -309,10 +309,10 @@ Against Archer 1992 (Table 4), Cv/Cp - 1 and S/S - 1:
 | shell model 2 | +1.1%, +0.5% | -0.1%, +0.5% | -0.8%, -0.1% | -1.1%, -0.6% | -3.6%, -1.7% | -4.9%, -2.4% | -24.8%, -6.8% |
 | Materials Project | +12.8%, +10.0% | +7.1%, +9.7% | +3.2%, +6.6% | +0.7%, +3.7% | -3.1%, +0.8% | -4.7%, -0.5% | -24.8%, -5.8% |
 
-Against NIST-JANAF the entropy implies phonon energies +3.7% (file),
-+2.6% (phonondb), 0.0% (shell model 2), +2.1% (Materials Project) and
-+2.4% (shell model II) from those of the curves at 100 K, +1.5%, +0.2%,
--3.1%, -0.4% and +0.2% at 298.15 K. The proposed shell model II is too
+Against NIST-JANAF the entropy implies phonon energies +5.5% (file),
++3.9% (phonondb), +0.1% (shell model 2), +3.1% (Materials Project) and
++3.4% (shell model II) from those of the curves at 100 K, +1.6%, +0.2%,
+-3.2%, -0.4% and +0.2% at 298.15 K. The proposed shell model II is too
 soft from 10 to 60 K (Cv up to +10%), as a model fitted at 300 K is
 expected to be, but less so than phonondb.
 Above 300 K Cp exceeds the harmonic Cv of all candidates alike (thermal

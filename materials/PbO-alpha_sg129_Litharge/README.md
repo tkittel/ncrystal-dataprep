@@ -24,7 +24,7 @@
 - **Proposed** (`output/PbO-alpha_sg129_Litharge_phonondb.ncmat`, a
   decision for the maintainer): the curves of phonondb at NIMS, not
   scaled. Nearly the same curves above 2 meV, msd Pb 0.0178, O 0.0208 Aa^2, and entropy
-  closer to JANAF (2.6% instead of 5.5% in phonon energy at 298K). The
+  closer to JANAF (3.0% instead of 6.4% in phonon energy at 298K). The
   heat capacity measured by King 1958 from 53 to 296K confirms it: Cv of
   phonondb within 0.5% of Cp from 53 to 100K, the curves of NCrystal 4.4.6
   1 to 2% above (too soft).
@@ -136,7 +136,7 @@ The shapes agree with the neutron values. `compare.check_uij` (d>0.5 Aa,
 | S at 298.15K [J/(K mol atoms)] | 34.53 | 33.80 | 33.16 (JANAF), 32.64(42) (King) |
 | S(298.15K) - S(51K) [J/(K mol atoms)] | 27.25 | 27.01 | 27.43 (King) |
 | Debye temperature at 0K | 94K | 117K | |
-| phonon energies from S, 100/298/700K | +8.8/+5.5/-2.8% | +6.4/+2.6/-5.8% | |
+| phonon energies from S, 100/298/700K | +18.8/+6.4/-2.8% | +13.2/+3.0/-5.8% | |
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -149,7 +149,7 @@ same above 2 meV. Those of NCrystal 4.4.6 start at 1.5 meV with a density that N
 extrapolates as E^2 to twice as many modes below 2 meV as phonondb has,
 which gives the large msd. The phonondb curves agree with the neutron
 displacements within 12% and with the entropy within 3% near room
-temperature. The entropy implies phonon energies that fall by 12% from
+temperature. The entropy implies phonon energies that fall by 17% from
 100 to 700K, and Cv is 11 to 14% below Cp from 500 to 700K: strong
 anharmonicity, which no harmonic curve can follow. The proposed file has
 the phonondb curves unscaled.

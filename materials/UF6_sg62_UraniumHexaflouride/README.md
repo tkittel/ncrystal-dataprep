@@ -243,8 +243,8 @@ Candidates, all against the measurements:
   give.
 - **Entropy**: the phonon energies from the entropy (bottom panel of the
   thermo plot) show the stiffening on cooling: the measured crystal is
-  about 6% stiffer than the curves of the file near 100K, and agrees near
-  330K. The crystal is 5% (330K) to 10% (100K) stiffer than the phonondb
+  about 13% stiffer than the curves of the file near 100K, and agrees near
+  330K. The crystal is 6% (330K) to 23% (100K) stiffer than the phonondb
   entry retrieved 2026-12-29.
 - **Levy 1983 at 77K**: a profile refinement of neutron powder data, one
   B for all F. B(U) 1.53(14) and B(F) 2.02(13) Aa^2, as Ueq 0.0194 and

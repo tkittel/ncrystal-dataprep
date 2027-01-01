@@ -40,7 +40,7 @@ Changes against Ni_sg225.ncmat of NCrystal 4.4.6:
   Sears and Shelley model (from the DOS of Birgeneau et al. 1964). Against
   NIST-JANAF less gamma T (7.0 mJ/(K^2 mol), NBS Monograph 21): Cv/Cp-1
   +3.6% at 100K, and
-  the entropy implies phonon energies 2.1 to 2.8% above those of the file
+  the entropy implies phonon energies 2.3 to 4.1% above those of the file
   from 100 to 300K (a lower bound: magnetic entropy is not removed).
 - Kresch et al. 2007, Fig. 4 (p. 104301-3): measured DOS (markers) at
   300, 575, 875 and 1275K, with lines that are not independent fits: the
@@ -253,13 +253,13 @@ NCrystal):
 Model (a) at single temperatures: 10K -13.2%, 15K +0.3%, 20K -0.5%, 25K
 +3.5%, 30K +5.9%, 40K +6.1%, 50K +5.7%, 70K +3.9%, 100K +2.4%, 160K +0.4%,
 200K -0.9%, 300K -4.2%. Against NIST-JANAF less gamma T the entropy of
-model (a) implies phonon energies 1.0, 1.3 and 0.6% above those of the
-curve at 100, 200 and 298K (NCrystal 4.4.6: 2.1, 2.8 and 2.1%).
+model (a) implies phonon energies 1.9, 1.6 and 0.7% above those of the
+curve at 100, 200 and 298K (NCrystal 4.4.6: 4.1, 3.4 and 2.3%).
 
 The model of Kresch et al. at single temperatures: 10K -17.0%, 15K -3.9%,
 20K -4.4%, 25K -0.2%, 30K +2.6%, 40K +3.7%, 50K +3.9%, 70K +2.8%, 100K
 +1.9%, 160K +0.1%, 200K -1.1%, 300K -4.3%. Against NIST-JANAF less gamma
-T its entropy implies phonon energies 0.7, 0.9 and 0.1% above those of the
+T its entropy implies phonon energies 1.3, 1.0 and 0.1% above those of the
 curve at 100, 200 and 298K.
 
 The Debye temperature from the measured Cp - gamma T is 426 to 440K from 10
@@ -291,8 +291,8 @@ anharmonicity.
 
 So the curve of NCrystal 4.4.6 is too soft at all temperatures up to
 160K: Cv 20 to 32% too high from 10 to 30K and 3.8% at 100K, entropy 8.0%
-too high at 100K and 2.0% at 298K (phonon energies 2.2% too low, a lower
-bound). The scaled curve is better at every temperature and fits the
+too high at 100K and 2.0% at 298K (phonon energies 4.2 and 2.4% too low, a
+lower bound). The scaled curve is better at every temperature and fits the
 msd of Butt et al., but it is still too soft from 10 to 30K (Cv 3 to 14%
 high, 6 to 9% on average over 10 to 20K and 20 to 30K, against an
 accuracy of 1 to 2% there), and

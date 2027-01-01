@@ -7,7 +7,7 @@ is rounder (0.43 against 0.70). The VDOS curves were made by K. Ramic with
 OCLIMAX from phonondb.
 
 Against NIST-JANAF the harmonic heat capacity is within 0.5% of Cp at 100
-and 200K, and the entropy implies phonon energies 1.2 to 1.9% above those
+and 200K, and the entropy implies phonon energies 1.7 to 2.4% above those
 of the curves from 100 to 300K. The harmonic heat capacity is 1 to 1.5%
 above that measured by King (1958) at 54 to 100K. The mean squared displacements at 293K are
 11% (Pb) and 7% (O) above those of Hill. The later phonondb calculation

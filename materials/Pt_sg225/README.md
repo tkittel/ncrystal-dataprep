@@ -39,8 +39,8 @@ Changes against Pt_sg225.ncmat of NCrystal 4.4.6:
   +0.022, +0.038, +0.042, +0.018, +0.018, +0.008 and +0.009 at 2, 10,
   20, 25, 50, 100, 200 and 298.15K (stated uncertainty of Cp 1% at 1K,
   0.4% at 50K, 0.3% at 300K). The entropy gives phonon energies too low
-  by 0.6, 1.4, 2.1 and 2.4% at 50, 100, 200 and 298.15K. Scaled by 1.0239
-  (the entropy at 298.15K), the msd at 293.15K is 0.004197 Aa^2, 3.6%
+  by 1.4, 1.8, 2.2 and 2.5% at 50, 100, 200 and 298.15K. Scaled by 1.0247
+  (the entropy at 298.15K), the msd at 293.15K is 0.004190 Aa^2, 3.5%
   above Butt et al. 1988. The curve is thus slightly too soft. Caveat:
   gamma includes the electron-phonon enhancement measured at low
   temperatures, which fades towards room temperature, so gamma T may

@@ -1361,8 +1361,8 @@ comment = "Entropy of Shomate 1947 at 298.16K (50.25 J/(K mol), \
 uncertainty 0.21, of which 5% extrapolated below 52K) and of NIST-JANAF \
 (from calorimetry). {fn} is 3.6% above Shomate 1947 at 298.15K. Against \
 NIST-JANAF it is 7.7% above at 100K, 3.5% at 298.15K and within 2.2% from \
-500 to 1500K: the entropy implies phonon energies 1 to 2.5% above those of \
-{fn}."
+500 to 1500K: the entropy implies phonon energies 1.2 to 4.2% above those \
+of {fn} from 100 to 1000K."
 xmin = 50
 xmax = 1500
 

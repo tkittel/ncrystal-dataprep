@@ -39,7 +39,7 @@
   measured frequencies, +14 to +69% from the low temperature heat
   capacity, msd +21% (Na) and +8% (Br). It loses to the shell model and
   phonondb on all of these. Only the entropy at 298.15 K is closer
-  (phonon energies -0.2%, shell model -1.2%, phonondb -1.1%).
+  (phonon energies -0.3%, shell model -1.2%, phonondb -1.1%).
 
 ## Review of the existing file
 
@@ -202,10 +202,10 @@ Heat capacity and entropy against NIST-JANAF:
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
-The entropy implies phonon energies +4.0%, +2.8% and +1.1% from those of
-the file at 100, 200 and 298.15 K, +1.7%, +0.5% and -1.2% from those of the
-shell model, +2.0%, +0.7% and -1.1% from those of phonondb and +2.7%,
-+1.5% and -0.2% from those of the Materials Project. The
+The entropy implies phonon energies +5.1%, +3.1% and +1.1% from those of
+the file at 100, 200 and 298.15 K, +2.1%, +0.6% and -1.2% from those of the
+shell model, +2.6%, +0.8% and -1.1% from those of phonondb and +3.5%,
++1.6% and -0.3% from those of the Materials Project. The
 measurements of Gardner and Taylor 1964 from 7 to 300 K behind the table
 would test the range from 20 to 100 K, where the candidates differ most
 apart from the lowest temperatures (papers wanted).

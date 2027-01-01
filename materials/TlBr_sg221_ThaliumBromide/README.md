@@ -252,10 +252,10 @@ of the curves by:
 
 | | 50K | 100K | 200K | 298.15K | 350K |
 | --- | --- | --- | --- | --- | --- |
-| file | 5.8% | 6.2% | 4.9% | 3.2% | 2.2% |
-| shell model | 1.0% | 0.7% | -0.7% | -2.5% | -3.5% |
-| phonondb | 4.4% | 4.6% | 3.2% | 1.5% | 0.5% |
-| Materials Project | 6.9% | 7.5% | 6.3% | 4.5% | 3.6% |
+| file | 7.4% | 6.8% | 5.1% | 3.2% | 2.2% |
+| shell model | 1.2% | 0.8% | -0.7% | -2.5% | -3.5% |
+| phonondb | 5.6% | 5.0% | 3.3% | 1.5% | 0.5% |
+| Materials Project | 9.0% | 8.3% | 6.6% | 4.7% | 3.6% |
 
 The entropy holds the softening with rising temperature, which makes the
 shell model (100K frequencies) too stiff above 200K:

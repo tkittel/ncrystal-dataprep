@@ -275,8 +275,8 @@ model +0.3% (Cv of Berg and Morrison).
 Against NIST-JANAF (Cp and S per mol of atoms): Cv is 0.7 to 1.5% below
 Cp at 100 K for all four, 6.2 to 6.3% at 298.15 K (thermal expansion).
 The entropy implies phonon energies higher than those of the curves by
-5.1%, 3.5% and 1.5% at 100, 200 and 298.15 K (file), 3.1%, 1.4% and -0.7%
-(phonondb), -0.2%, -1.9% and -4.0% (scaled phonondb) and +0.6%, -1.2%
+6.1%, 3.8% and 1.5% at 100, 200 and 298.15 K (file), 3.7%, 1.5% and -0.7%
+(phonondb), -0.2%, -2.0% and -4.0% (scaled phonondb) and +0.8%, -1.2%
 and -3.3% (shell model VI). At 298.15 K the
 harmonic entropy of the file exceeds the measured one, which includes the
 softening by thermal expansion: the file is too soft. The scaled curves

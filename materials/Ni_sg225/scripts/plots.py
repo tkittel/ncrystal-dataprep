@@ -555,9 +555,9 @@ cfg = [""]
 comment = "The entropy at a temperature tests the mean phonon energies there. \
 Ni_sg225.ncmat is 28% above the entropy integrated from the heat capacity of \
 Corruccini and Gniewek 1960 at 20 K, 16% at 50 K, 8.0% at 100 K and 2.0% at \
-298 K, which implies phonon energies 2.2% above those of the curve at 100 \
-and 298 K, a lower bound, as the magnetic entropy is not removed. NIST-JANAF \
-agrees with the integrated entropy within 0.1% at 298 K."
+298 K, which implies phonon energies 4.2 and 2.4% above those of the curve \
+at 100 and 298 K, a lower bound, as the magnetic entropy is not removed. \
+NIST-JANAF agrees with the integrated entropy within 0.1% at 298 K."
 xmin = 10
 xmax = 500
 

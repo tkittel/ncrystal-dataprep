@@ -16,7 +16,7 @@
   mp-20878 dropped from the compatible entries (its relaxed cell is 5.4%
   larger in volume), dead phonondb address, tool name and OCLIMAX authors
   fixed.
-- VDOS curves unchanged. They agree with the measured entropy within 2%
+- VDOS curves unchanged. They agree with the measured entropy within 2.5%
   in phonon energy (100 to 300K). The msd at 293K is 7-12% above the
   displacements of Hill. Against the heat capacity measured by King 1958
   from 54 to 296K they are 1.4% too soft below 100K, the phonondb curves
@@ -120,7 +120,7 @@ off-diagonal uij of O gives deviations of 0.5.
 ![msd](results/plots/msd.svg)
 
 The curves of the file and of the phonondb entry at NIMS are nearly the
-same. Both are 1-2% too soft against the JANAF entropy (100-300K), and
+same. Both are 1-2.5% too soft against the JANAF entropy (100-300K), and
 Cv agrees with Cp within 2.5% up to 300K (at higher temperatures Cp
 exceeds Cv, as expected). The msd of the file is 7-12% above Hill's Ueq,
 which come from a powder refinement and are less certain than the

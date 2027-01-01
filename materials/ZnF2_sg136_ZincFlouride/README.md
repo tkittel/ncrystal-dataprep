@@ -273,9 +273,9 @@ Materials Project rises from 9% above Cp at 14.7 K to 13% at 30 K.
 
 The mean phonon energies implied by the entropy (`compare.softening`,
 positive where the measured entropy is lower) are above those of the file by
-1.3, 3.2, 4.5 and 4.6% at 50, 100, 200 and 300 K, above those of phonondb by
-1.0, 2.5, 3.4 and 3.4%, above those of the Materials Project by 0.7, 2.0,
-2.9 and 2.9%, and match the scaled curves within 0.8%. The calorimetry thus
+8.7, 7.7, 6.2 and 5.4% at 50, 100, 200 and 300 K, above those of phonondb by
+6.7, 5.9, 4.7 and 4.0%, above those of the Materials Project by 4.8, 4.8,
+4.0 and 3.4%, and match the scaled curves within 1.0%. The calorimetry thus
 says that both the file and phonondb are too soft, most at low energies (the
 Cv excess peaks near 16 K), and so do the TA sound velocities of phonondb
 (5.7 to 7.1% slow for C44) and the Raman frequencies.
@@ -349,8 +349,8 @@ The measurements disagree with each other within a harmonic picture:
   even phonondb, and the rise of the msd of Zn and the second order
   Doppler shift from 4.2 to 55.3 K (67Zn Moessbauer, relative values, see
   above). The entropy at 298.16 K, which measures the phonon
-  energies at room temperature, allows only 0.8% of softening against
-  the scaled curves (about 1.7% in msd). Either the room temperature
+  energies at room temperature, allows only 1.0% of softening against
+  the scaled curves (about 2.0% in msd). Either the room temperature
   X-ray Ueq is too high (one measurement, the older one of Baur and Khan
   being lower), or the low energy modes which dominate the msd soften
   much more on warming than the entropy shows.

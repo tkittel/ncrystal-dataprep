@@ -195,7 +195,7 @@ Against NIST-JANAF (100 to 800K, gamma T removed):
 | T [K] | 100 | 200 | 298.15 | 500 | 800 |
 | --- | --- | --- | --- | --- | --- |
 | Cv/(Cp-gamma T)-1 | -1.3% | -2.6% | -4.0% | -7.8% | -14.2% |
-| phonon energies from entropy | -1.7% | -3.0% | -4.3% | -7.4% | -13.1% |
+| phonon energies from entropy | -1.9% | -3.1% | -4.3% | -7.2% | -12.3% |
 
 NIST-JANAF leaves out Roberts 1957 (Alcock et al., p. 57) and agrees with
 Boerio and Westrum (S(298.15K) 55.69 J/(K mol)).

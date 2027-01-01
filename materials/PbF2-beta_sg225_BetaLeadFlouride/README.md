@@ -119,8 +119,8 @@ measured entropy, positive when the curves are too soft):
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
 At 298.15K the entropy of the file is 37.31 J/(K mol atoms), phonondb
-37.01, the Materials Project DOS 37.01, JANAF 38.13: the curves are 3.3%
-(file) and 4.5% (phonondb) too stiff, and Cv is 4.6% below Cp. Both are
+37.01, the Materials Project DOS 37.01, JANAF 38.13: the curves are 3.4%
+(file) and 4.6% (phonondb) too stiff, and Cv is 4.6% below Cp. Both are
 expected for a harmonic model of a fluorite with large thermal expansion
 (Cp-Cv, softening of the phonons with volume), and phonondb is calculated
 at a cell 0.8% smaller than measured. But the JANAF entropy of beta is not
