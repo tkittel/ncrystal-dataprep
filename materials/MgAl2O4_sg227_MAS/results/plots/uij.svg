@@ -392,7 +392,7 @@ L 375.867373 146.635515
 L 450.46519 145.473337 
 L 455.253041 145.391161 
 L 455.253041 145.391161 
-" clip-path="url(#p71721055c5)" style="fill: none; stroke: #1f77b4; stroke-linecap: square"/>
+" clip-path="url(#p9d3e504c86)" style="fill: none; stroke: #1f77b4; stroke-linecap: square"/>
    </g>
    <g id="line2d_13">
     <path d="M 53.691295 109.226422 
@@ -644,7 +644,7 @@ L 375.867373 146.631717
 L 450.46519 145.467764 
 L 455.253041 145.385463 
 L 455.253041 145.385463 
-" clip-path="url(#p71721055c5)" style="fill: none; stroke: #ff7f0e; stroke-linecap: square"/>
+" clip-path="url(#p9d3e504c86)" style="fill: none; stroke: #ff7f0e; stroke-linecap: square"/>
    </g>
    <g id="patch_3">
     <path d="M 53.691295 152.691362 
@@ -671,22 +671,22 @@ L 455.253041 19.46274
    </g>
    <g id="legend_1">
     <g id="line2d_14">
-     <path d="M 344.587416 30.09399 
-L 351.587416 30.09399 
-L 358.587416 30.09399 
+     <path d="M 275.007416 30.09399 
+L 282.007416 30.09399 
+L 289.007416 30.09399 
 " style="fill: none; stroke: #1f77b4; stroke-linecap: square"/>
     </g>
     <g id="text_7">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="364.187416" y="32.54399" transform="rotate(-0 364.187416 32.54399)">new file (uij of phonondb)</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="294.607416" y="32.54399" transform="rotate(-0 294.607416 32.54399)">MgAl2O4_sg227_MAS.ncmat (uij of phonondb)</text>
     </g>
     <g id="line2d_15">
-     <path d="M 344.587416 42.063717 
-L 351.587416 42.063717 
-L 358.587416 42.063717 
+     <path d="M 275.007416 42.063717 
+L 282.007416 42.063717 
+L 289.007416 42.063717 
 " style="fill: none; stroke: #ff7f0e; stroke-linecap: square"/>
     </g>
     <g id="text_8">
-     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="364.187416" y="44.513717" transform="rotate(-0 364.187416 44.513717)">no uij (isotropic)</text>
+     <text style="font-size: 7px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="294.607416" y="44.513717" transform="rotate(-0 294.607416 44.513717)">no uij (isotropic)</text>
     </g>
    </g>
   </g>
@@ -836,7 +836,7 @@ z
      </g>
     </g>
     <g id="text_23">
-     <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="11.71899" y="228.806152" transform="rotate(-90 11.71899 228.806152)">Difference to new file [barn/atom]</text>
+     <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="11.71899" y="228.806152" transform="rotate(-90 11.71899 228.806152)">Difference to MgAl2O4_sg227_MAS.ncmat [barn/atom]</text>
     </g>
    </g>
    <g id="line2d_29">
@@ -1164,7 +1164,7 @@ L 375.867373 234.936642
 L 451.546317 233.789488 
 L 455.253041 233.727596 
 L 455.253041 233.727596 
-" clip-path="url(#pe6c64e8bc6)" style="fill: none; stroke: #ff7f0e; stroke-linecap: square"/>
+" clip-path="url(#p49b8de4347)" style="fill: none; stroke: #ff7f0e; stroke-linecap: square"/>
    </g>
    <g id="patch_8">
     <path d="M 53.691295 295.420463 
@@ -1189,10 +1189,10 @@ L 455.253041 162.191842
   </g>
  </g>
  <defs>
-  <clipPath id="p71721055c5">
+  <clipPath id="p9d3e504c86">
    <rect x="53.691295" y="19.46274" width="401.561747" height="133.228622"/>
   </clipPath>
-  <clipPath id="pe6c64e8bc6">
+  <clipPath id="p49b8de4347">
    <rect x="53.691295" y="162.191842" width="401.561747" height="133.228622"/>
   </clipPath>
  </defs>

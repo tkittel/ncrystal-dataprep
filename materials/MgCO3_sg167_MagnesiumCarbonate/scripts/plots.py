@@ -36,6 +36,7 @@
 import json
 
 import numpy as np
+import phonons
 from phonons import direction_hex, directions
 from produce import (
     cell,
@@ -170,6 +171,16 @@ def plot_thermo():
                ', '.join( f'{t:g}K {100 * c:+.1f}% {100 * s:+.1f}%'
                           for t, c, s in zip( T, dc, ds, strict = True )
                           if t in ( 20, 30, 50, 100, 200, room() ) ) )
+    T4, cp4, _ = robie1994()
+    for lbl, f in files():
+        print( f'{lbl}: Cv/Cp-1 against Robie and Hemingway 1994 at',
+               ', '.join( f'{t:g}K'
+                          f' {5 * compare.cv_file( f, [ t ] )[0] / c - 1:+.1%}'
+                          for t, c in zip( T4, cp4, strict = True )
+                          if t in ( 25, 30, 40, 50, 70, 100, 200, room() ) ) )
+    for lbl, f in files():
+        print( f'{lbl}: Debye temperature at 0 K {theta0( f ):.0f} K (elastic'
+               f' constants {debye_elastic( [ 1.0 ] )[1]:.0f} K)' )
     print( 'Robie and Hemingway 1994 / Hemingway et al. 1977 - 1 (Cp): '
            + ', '.join( f'{t:g}K {cp4_over( t ):+.2%}' for t in
                         ( 25, 30, 40, 50, 70, 100, 200, room() ) ) )
@@ -372,6 +383,23 @@ def summary():
             f'{el} {r[el]:.5f} ({r0[el] / r[el]:.2f})' for el in elements ) )
     print( 'measured rise ' + ', '.join( f'{el} {r0[el]:.5f}'
                                          for el in elements ) )
+    for lbl, f in files():
+        x = rise_expected( f )
+        print( f'{lbl}: msd rise over harmonic rise, with the softening from'
+               ' the entropy, measured (error): ' + ', '.join(
+                   f'{el} {x[el][0]:.2f}, {x[el][1]:.2f}({x[el][2]:.2f})'
+                   for el in elements ) )
+    print( f'Cp - Cv {cp_cv( out( fn ), [ 298.15 ] )[0]:.2f} J/(K mol) at'
+           f' 298.15 K, heat capacity plot to {tplot():g} K' )
+    nm = nac_methods()
+    print( f'Materials Project near Gamma: Gonze and Wang et al. differ by'
+           f' up to {nm["Gamma"][0]:.4f} THz, Gonze and no term by'
+           f' {nm.pop( "Gamma" )[1]:.2f} THz' )
+    for ( name, xi ), ( g, w ) in nm.items():
+        print( f'Materials Project, {name} at xi {xi:g}, three lowest branches'
+               ' with the non-analytic term over those without it - 1: Gonze '
+               + ' '.join( pct( x ) for x in g ) + ', Wang et al. '
+               + ' '.join( pct( x ) for x in w ) )
     for k in ( 'mp', 'phonondb', 'mp_nonac', 'phonondb_nonac' ):
         print( f'{k}: lowest energy at F {f_point( k ):.2f} meV'
                f' ({f_point( k ) / stekiel_f - 1:+.1%})' )
@@ -481,6 +509,87 @@ def rises( f ):
         return { el : u[773.15][el] - u[297.15][el] for el in elements }
     m = [ review.msd_at( f, t ) for t in ( 297.15, 773.15 ) ]
     return { el : m[1][el] - m[0][el] for el in elements }
+
+def rise_expected( f ):
+    # Per element: the msd rise from 297 to 773 K of a data file scaled by
+    # the mean softening implied by the measured entropy (softening_file s,
+    # msd times (1 + s)^-2 at both temperatures, s from Hemingway et al. 1977
+    # at 297 K and Robie and Hemingway 1995 at 773 K, interpolated), as a
+    # ratio to the harmonic rise, and the measured rise over the harmonic
+    # one with its error (from the Ueq errors of markgraf_uij).
+    T, _, S = hemingway()
+    T5, _, S5 = robie1995()
+    s0 = compare.softening_file( f, [ 297.15 ], [ np.interp(
+        297.15, T, S ) / 5 ] )[0]
+    s1 = compare.softening_file( f, [ 773.15 ], [ np.interp(
+        773.15, T5, S5 ) / 5 ] )[0]
+    m0, m1 = ( review.msd_at( f, t ) for t in ( 297.15, 773.15 ) )
+    r0 = rises( None )
+    me = markgraf_uij()[2]
+    out = {}
+    for el in elements:
+        h = m1[el] - m0[el]
+        out[el] = ( ( m1[el] / ( 1 + s1 )**2 - m0[el] / ( 1 + s0 )**2 ) / h,
+                    r0[el] / h, float( np.hypot( me[297.15][el],
+                                                 me[773.15][el] ) ) / h )
+    return out
+
+def theta0( f ):
+    # Debye temperature (K) at 0 K of the VDOS of a data file (E^2 below
+    # its grid), from Cv/T^3 at 1 K.
+    return float( compare.debye_from_t3( compare.cv_file( f, [ 1.0 ] )[0] ) )
+
+def cp_cv( f, T ):
+    # Cp - Cv = T V beta^2 K (J/(K mol MgCO3)) at temperatures T, with the
+    # Reuss bulk modulus, and beta that of Markgraf and Reeder 1985 from 24
+    # to 200 C at 298.15 K, proportional to the Cv of f (a constant
+    # Grueneisen parameter) at other temperatures.
+    T = np.asarray( T, dtype = float )
+    b = expansion()[0] * compare.cv_file( f, T ) / compare.cv_file(
+        f, [ 298.15 ] )[0]
+    return 5 * compare.cp_minus_cv( f, T, b, bulk_reuss() )
+
+def tplot():
+    # The temperature (to 10 K) where Cp - Cv reaches the largest difference
+    # between the Cv of the candidates of the validation page (the data file
+    # and the two extra data files), for the end of the heat capacity plot.
+    T = np.arange( 100.0, 381.0, 5.0 )
+    cv = [ 5 * compare.cv_file( f, T ) for _, f in files()[1:] ]
+    d = np.max( [ abs( a - b ) for i, a in enumerate( cv )
+                  for b in cv[i + 1:] ], axis = 0 )
+    x = d - cp_cv( out( fn ), T )
+    i = int( np.argmax( x < 0 ) )
+    return round( T[i - 1] + ( T[i] - T[i - 1] ) * x[i - 1]
+                  / ( x[i - 1] - x[i] ), -1 )
+
+def nac_methods():
+    # The three lowest branches along Gamma-A and Gamma-D at xi = 0.02 and
+    # 0.05 of the force constants of the Materials Project with the
+    # non-analytic term by the method of Gonze (the phonopy default, used
+    # for the data files) and by that of Wang et al., relative to those
+    # without the term: {(direction, xi): (Gonze, Wang)}, arrays of 3.
+    # At xi = 1e-4 (key 'Gamma'): the largest difference (THz) of all
+    # modes between the two methods, and between Gonze and no term, along
+    # the three directions.
+    phs = [ phonons.load( 'mp', nac ) for nac in ( True, True, False ) ]
+    phs[1].nac_params = dict( phs[1].nac_params, method = 'wang' )
+    out = {}
+    d = []
+    for name in directions:
+        f = []
+        for ph in phs:
+            ph.run_qpoints( [ 1e-4 * np.asarray( directions[name], float ) ] )
+            f.append( np.sort( ph.qpoints.frequencies[0] ) )
+        d.append( ( np.abs( f[0] - f[1] ).max(), np.abs( f[0] - f[2] ).max() ) )
+    out['Gamma'] = np.max( d, axis = 0 )
+    for name in ( 'Gamma-A', 'Gamma-D' ):
+        for xi in ( 0.02, 0.05 ):
+            f = []
+            for ph in phs:
+                ph.run_qpoints( [ xi * np.asarray( directions[name], float ) ] )
+                f.append( np.sort( ph.qpoints.frequencies[0] )[:3] )
+            out[name, xi] = ( f[0] / f[2] - 1, f[1] / f[2] - 1 )
+    return out
 
 def cel_tuple():
     return tuple( cell[k] for k in ( 'a', 'b', 'c', 'alpha', 'beta',
@@ -768,7 +877,8 @@ def numbers():
               'msd' : { t : review.msd_at( f, t ) for _, _, t in xray },
               'vel' : vel[k], 'dcv' : dcv,
               'cv600' : 5 * compare.cv_file( f, [ 600.0 ] )[0] / cp6 - 1,
-              'rise' : rises( f ) }
+              'rise' : rises( f ), 'theta0' : theta0( f ),
+              'rise_exp' : rise_expected( f ) }
         n[k] = d
     return n
 
@@ -788,48 +898,71 @@ def validation():
     i20 = list( T ).index( 20.0 )
     tr = room()
     s298 = float( S[ list( T ).index( tr ) ] )
+    t4 = ( 25.0, 30.0, 40.0, 50.0, 100.0 )
+    cvs = lambda d, k: ', '.join( pct( d[k][t] ) for t in t4 ) # noqa: E731
+    def rise_text( d ):
+        return ( 'Measured rise of the Ueq of Markgraf and Reeder 1985 from'
+                 ' 297 to 773 K over the harmonic rise of the msd: '
+                 + ', '.join( f'{d["rise_exp"][el][1]:.2f}'
+                              f'({round( 100 * d["rise_exp"][el][2] ):.0f})'
+                              for el in elements )
+                 + ' (Mg, C, O), against about '
+                 + '-'.join( sorted( { f'{d["rise_exp"][el][0]:.2f}'
+                                       for el in elements } ) )
+                 + ' expected from the softening implied by the measured'
+                 ' entropy.' )
     dfile = lambda d, lbl: ( # noqa: E731
-        f'{lbl} Cv/Cp-1 against Hemingway et al. 1977: {pct( d["cv"][50.0] )}'
-        f' at 50 K and {pct( d["cv"][100.0] )} at 100 K. The entropy at'
+        f'{lbl} Cv/Cp-1 at 25, 30, 40, 50 and 100 K against Hemingway et al.'
+        f' 1977: {cvs( d, "cv" )}, against Robie and Hemingway 1994:'
+        f' {cvs( d, "cv4" )}. Debye temperature at 0 K {d["theta0"]:.0f} K'
+        f' ({th:.0f} K from the elastic constants). The entropy at'
         f' {room():g} K implies phonon energies {pct( d["s"][room()] )} from'
         ' its'
         ' own (positive where the measured entropy is lower). Mean squared'
         ' displacements at 295 K against the Ueq of Maslen et al. 1995:'
         f' {msd_text( d )}. Sound velocities of the elastic constants of'
-        f' Sanchez-Valle et al. 2011: rms deviation {rms( d["vel"] )}.' )
+        f' Sanchez-Valle et al. 2011: rms deviation {rms( d["vel"] )}. '
+        + rise_text( d ) )
     reason_db = (
         'VDOS from the phonon calculation of phonondb (PBEsol, mp-5348,'
         ' with the non-analytic term from Born charges), for comparison.'
-        + dfile( D, '' ) + f' ({fn}: Cv/Cp-1 {pct( P["cv"][50.0] )} and'
-        f' {pct( P["cv"][100.0] )}, sound velocities {rms( P["vel"] )}.)' )
+        + dfile( D, '' ) )
     reason_o = (
         'VDOS from the same force constants of the Materials Project as'
-        f' {fn}, without the non-analytic term (no LO-TO splitting), for'
-        ' comparison.' + dfile( A, '' ) )
+        f' {fn}, without the non-analytic term (no LO-TO splitting), with'
+        f' the same structure: the other candidate for {fn}, the choice'
+        ' between them has not been made.' + dfile( A, '' ) + f' For {fn}:'
+        + dfile( P, '' ) )
+    cpfile = lambda d, lbl: ( # noqa: E731
+        f'{lbl} {cvs( d, "cv" )} against Hemingway et al. and'
+        f' {cvs( d, "cv4" )} against Robie and Hemingway, Debye temperature'
+        f' at 0 K {d["theta0"]:.0f} K' )
     cp_comment = (
         'Adiabatic calorimetry of synthetic magnesite by Hemingway et al.'
         ' 1977 from 13 to 380 K, and on request of natural crystals by'
-        ' Robie and Hemingway 1994, whose Cp is'
-        f' {pct( cp4_over( 40.0 ) )} and {pct( cp4_over( 50.0 ) )} from'
-        ' that of the synthetic sample at 40 and 50 K and within 1% from'
-        f' 70 K on. The harmonic Cv of {fn} is'
-        f' {pct( P["cv"][30.0] )}, {pct( P["cv"][50.0] )},'
-        f' {pct( P["cv"][100.0] )} and {pct( P["cv"][tr] )} from the'
-        f' Cp of Hemingway et al. at 30, 50, 100 and {tr:g} K, and'
-        f' {pct( P["cv4"][50.0] )} from that of Robie and Hemingway at'
-        ' 50 K. A harmonic Cv can not exceed Cp, so the curves are somewhat'
-        ' too soft at low energies. Below 20 K the measured Cp falls below'
-        ' the Debye heat capacity of the elastic constants of Sanchez-Valle'
-        f' et al. 2011 (Debye temperature {th:.0f} K, {cd[0]:.3f} against'
-        f' {cp[i20]:.3f} J/(K mol MgCO3) at 20 K). Cp - Cv = T V beta^2 K,'
-        ' with the volume expansion of the cells of Markgraf and Reeder 1985'
-        f' ({b1 * 1e5:.2f}e-5/K from 24 to 200 C, {b2 * 1e5:.2f}e-5/K from'
-        ' 200 to 400 C) and the Reuss bulk modulus of the elastic constants'
-        f' ({bulk_reuss() / 1e9:.0f} GPa), is {pct( cpcv[0] )} of Cp at'
-        f' {tr:g} K and {pct( cpcv[1] )} at 600 K. Without it the Cv of'
-        f' {fn} is {pct( P["dcv"][tr] )} from the measured Cv at {tr:g} K'
-        f' and {pct( P["dcv"][600.0] )} at 600 K (Robie and Hemingway'
-        ' 1995).' )
+        ' Robie and Hemingway 1994, whose Cp is ' + ', '.join(
+            pct( cp4_over( t ) ) for t in t4[:4] ) + ' from that of the'
+        ' synthetic sample at 25, 30, 40 and 50 K and within 1% from 70 K'
+        ' on. Harmonic Cv/Cp-1 at 25, 30, 40, 50 and 100 K: '
+        + cpfile( P, f'{fn} (with the non-analytic term)' ) + ', '
+        + cpfile( A, f'{fn_other} (without it)' ) + ', '
+        + cpfile( D, f'{fn_phonondb}' ) + ', against'
+        f' {th:.0f} K from the elastic constants of Sanchez-Valle et al.'
+        ' 2011. A harmonic Cv can not exceed Cp. Below 20 K the measured Cp'
+        ' falls below the Debye heat capacity of the elastic constants'
+        f' ({cd[0]:.3f} against {cp[i20]:.3f} J/(K mol MgCO3) at 20 K).'
+        ' Cp - Cv = T V beta^2 K, with the volume expansion of the cells of'
+        f' Markgraf and Reeder 1985 ({b1 * 1e5:.2f}e-5/K from 24 to 200 C,'
+        f' {b2 * 1e5:.2f}e-5/K from 200 to 400 C) and the Reuss bulk modulus'
+        f' of the elastic constants ({bulk_reuss() / 1e9:.0f} GPa), is'
+        f' {pct( cpcv[0] )} of Cp at {tr:g} K and {pct( cpcv[1] )} at 600'
+        ' K. With beta proportional to Cv it exceeds the largest difference'
+        ' between the Cv of the three data files above about'
+        f' {tplot():g} K, where the plot ends. Without it the Cv of {fn} and'
+        f' of {fn_other} are {pct( P["dcv"][tr] )} and'
+        f' {pct( A["dcv"][tr] )} from the measured Cv at {tr:g} K, and'
+        f' {pct( P["dcv"][600.0] )} and {pct( A["dcv"][600.0] )} at 600 K'
+        ' (Robie and Hemingway 1995).' )
     s_comment = (
         f'Hemingway et al. 1977 up to 380 K, with S({tr:g} K) ='
         f' {s298:.2f} J/(K mol MgCO3), and the evaluation of Robie and'
@@ -857,7 +990,14 @@ def validation():
             f' {D["rise"][el]:.5f}, without the non-analytic term'
             f' {A["rise"][el]:.5f}). The rise does not depend on static'
             ' offsets such as extinction, while thermal expansion makes the'
-            ' measured rise larger than a harmonic one.' )
+            ' measured rise larger than a harmonic one: with the softening'
+            ' implied by the measured entropy, by a factor of about'
+            f' {P["rise_exp"][el][0]:.2f} for {fn} and'
+            f' {A["rise_exp"][el][0]:.2f} without the non-analytic term. The'
+            ' measured rise is'
+            f' {P["rise_exp"][el][1]:.2f}({P["rise_exp"][el][2]:.2f}) and'
+            f' {A["rise_exp"][el][1]:.2f}({A["rise_exp"][el][2]:.2f}) times'
+            ' these harmonic rises.' )
     lo = [ rel( d, 295.0, 'C' ) for d in n.values() ]
     c_note = ( ' The two refinements agree for C, while the three phonon'
                f' calculations shown give {pct( max( lo ), 0 )} to'
@@ -936,7 +1076,7 @@ title = "heat capacity"
 cfg = [""]
 comment = {q( cp_comment )}
 xmin = 5
-xmax = 380
+xmax = {tplot():g}
 
 [[plot.data]]
 literature = "hemingway1977_mgco3"
@@ -948,7 +1088,6 @@ literature = "robie1994_mgco3"
 divide_by = 5
 gamma = [0, 0]
 note = "natural crystals"
-extra = true
 
 [[plot]]
 kind = "entropy"

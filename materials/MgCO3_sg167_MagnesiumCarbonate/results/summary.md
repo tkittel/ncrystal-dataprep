@@ -1,16 +1,16 @@
 Magnesite (MgCO3, trigonal, SG-167), stable up to about 680K, where it
-decomposes into MgO and CO2 under 1 bar of CO2. The structure is the
-synchrotron X-ray refinement of Maslen et al. (1995) at 295K, with its cell
-(a=4.632Aa, c=15.007Aa). The anisotropic displacements of all sites have
-the shape of that refinement. The VDOS curves come from the force constants
-of the Materials Project (mp-5348), with the non-analytic term from its
-Born charges.
+decomposes into MgO and CO2 under 1 bar of CO2. The structure is the X-ray
+refinement of Maslen et al. (1995) at 295K, with its cell (a=4.632Aa,
+c=15.007Aa) and the shape of its anisotropic displacements. The VDOS curves
+come from the force constants of the Materials Project (mp-5348) with the
+non-analytic term from its Born charges. The same force constants without
+it (extra data file) are the other candidate.
 
-The harmonic heat capacity is within 2% of the calorimetry of Hemingway et
-al. (1977) from 100 to 300K, but 7% above it at 50K (phonondb curves: 13%).
-The mean squared displacements are 15% below to 10% above those of two
-X-ray refinements at room temperature, and their rise to 773K is within 12%
-of the measured one. The lowest phonon energy at F is 8% below that
-measured by X-ray scattering. Transverse sound waves along two directions
-are up to 25% slower than those of the elastic constants. No measured total
-cross sections were found.
+The harmonic heat capacity is 21% above the calorimetry of Robie and
+Hemingway (1994) at 25K, 7% above that of Hemingway et al. (1977) at 50K
+and within 2% of it from 100 to 300K (without the term: within 2.2% of
+Robie and Hemingway from 25K). Transverse sound waves are up to 25% too
+slow (without the term: 17% too fast). The mean squared displacements are
+15% below to 10% above two X-ray refinements at room temperature (without
+the term: 22% below to 3% above). No measured total cross sections were
+found.

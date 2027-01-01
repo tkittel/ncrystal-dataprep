@@ -13,21 +13,21 @@
   address replaced, tool name dropped, OCLIMAX reference fixed, a note
   that the VDOS curves are too soft (against the measured heat capacity
   of Klemme and Ahrens 2007).
-- VDOS curves unchanged (policy of this batch). They are too soft: their
-  harmonic Cv is 31 to 38% above the measured Cp from 8 to 50K, 13% from 70
-  to 100K, the entropy at 298.15K 4.8% above.
+- VDOS curves of NCrystal 4.4.6 kept in `results/`. They are too soft:
+  their harmonic Cv is 31 to 38% above the measured Cp from 8 to 50K, 13%
+  from 70 to 100K, the entropy at 298.15K 4.8% above.
 - **Proposed** (`output/MgAl2O4_sg227_MAS.ncmat`, a decision for the
   maintainer): the curves of phonondb mp-3536 (PBEsol, NIMS repository)
   computed with phonopy, same structure and uij. Off by half as much from
   20 to 300K (Cv 16% above Cp from 30 to 70K, entropy 3.4% above), but
   too stiff below 20K (16% below Cp from 8 to 20K).
-- The elastic constants measured by Yoneda 1990 (Debye temperature 851K
-  at room temperature) confirm both errors at low energies: the old curves
-  give 743K (T^3 heat capacity 1.50 times too high), the proposal 870 to
-  900K at 2 to 5 meV (0.84 times), its force constants 884K. They also
-  show that the measured Cp from 8 to 20K is 12 to 19% above the T^3 law
-  of the elastic constants, so part of the 16% of the proposal there is
-  not the VDOS.
+- The elastic constants measured by Yoneda 1990 (Debye temperature 851K at
+  room temperature) confirm both errors at low energies: the curves of
+  NCrystal 4.4.6 give 743K (T^3 heat capacity 1.50 times too high), the
+  proposal 870 to 900K at 2 to 5 meV (0.84 times), its force constants
+  884K. The measured Cp from 8 to 20K is 12 to 19% above the T^3 law of
+  the elastic constants, so part of the 16% of the proposal there may not
+  be the VDOS.
 - The file name uses an acronym (listed in FILE_NAMES.md).
 
 ## Review of the existing file
@@ -35,19 +35,19 @@
 Confirmed: COD 5000120 (Yamanaka 1983, "Thermal movement of atoms in the
 spinel structure", a=8.2065 Aa, u=0.3855) is not compatible: Bragg cross
 sections 5.9% apart, the cell 1.6% larger than the room temperature
-measurements (8.080-8.085 Aa). It is the 1660C structure of Table 1 of
-the paper (a=8.2065(12) Aa, u=0.3855(1)). The cited source is fine: Ishii, Hiraishi
-and Yamanaka 1982 (COD 9005767), the stoichiometric MgO.Al2O3 sample of
-their solid solution study, a=8.0806 Aa, u=0.3873 (origin choice 1),
-density 3.5818 g/cm3 (the CIF has 3.582). The anisotropic U of that CIF
-(0.076-0.110 Aa^2) are exactly 10 times the U from the 20C beta of
-Yamanaka 1983, Table 1 (same a and u, before TDS correction), with the sign
-of U12 of O flipped: listed in UPSTREAM_ERRORS.md, not used. The thermal
-parameters of Ishii et al. (Table 1, p. 65) are labelled beta without a
-definition or units (0.0230, 0.0248 and 0.0333 for Mg, Al and O): as
-dimensionless beta they would mean B of 6 to 9 Aa^2, so they are not
-used either. The phase range 0 to
-2408K agrees with NIST-JANAF (melting at 2408K).
+measurements (8.080-8.085 Aa). It is the 1660C structure of Table 1 of the
+paper (a=8.2065(12) Aa, u=0.3855(1)). The cited source is fine: Ishii,
+Hiraishi and Yamanaka 1982 (COD 9005767), the stoichiometric MgO.Al2O3
+sample of their solid solution study, a=8.0806 Aa, u=0.3873 (origin choice
+1), density 3.5818 g/cm3 (the CIF has 3.582). The anisotropic U of that
+CIF (0.076-0.110 Aa^2) are exactly 10 times the U from the 20C beta of
+Yamanaka 1983, Table 1 (same a and u, before TDS correction), with the
+sign of U12 of O flipped: listed in UPSTREAM_ERRORS.md, not used. The
+thermal parameters of Ishii et al. (Table 1, p. 65) are labelled beta
+without a definition or units (0.0230, 0.0248 and 0.0333 for Mg, Al and
+O): as dimensionless beta they would mean B of 6 to 9 Aa^2, so they are
+not used either. The phase range 0 to 2408K agrees with NIST-JANAF
+(melting at 2408K).
 
 ## Sources
 
@@ -119,12 +119,12 @@ used either. The phase range 0 to
 Normal spinel (Fd-3m, origin choice 1): Mg 8a (0,0,0), Al 16d
 (5/8,5/8,5/8), O 32e (u,u,u), u=0.3873, a=8.0806 Aa. Bragg cross sections
 of the structures compared (CIF files with their own uij shapes, where
-given, and the dynamics of the new file):
+given, and the dynamics of the file of `results/`):
 
 | Entry | a [Aa] | u (origin 1) | Inversion | Mean difference to COD 9005767 |
 | --- | --- | --- | --- | --- |
-| new file | 8.0806 | 0.3873 | 0 | 0.06% (uij) |
-| old file | 8.0806 | 0.3873 | 0 | 0.01% |
+| MgAl2O4_sg227_MAS.ncmat | 8.0806 | 0.3873 | 0 | 0.06% (uij) |
+| NCrystal 4.4.6 | 8.0806 | 0.3873 | 0 | 0.01% |
 | COD 9007115 (Carbonin et al. 2002, X-ray, 298K) | 8.0849 | 0.38699 | 0.24 | 2.14% |
 | COD 9001364 (Peterson et al. 1991, neutron, 293K) | 8.08435 | 0.38648 | 0.32 | 2.67% |
 | mp-3536 (DFT) | 8.0804 | 0.38872 | 0 | 1.16% |
@@ -132,14 +132,15 @@ given, and the dynamics of the new file):
 
 ![Structures compared](results/plots/structures.svg)
 
-COD 9007115 and 9001364 have the same cell (within 0.05%) and O position,
-but measured inversion (Mg and Al exchanged on part of the sites). Treated
-as normal spinels their Bragg cross sections are 0.41% and 0.77% from COD
-9005767, and Ishii's structure with inversion 0.24 is 1.95% from it: the
-differences are the inversion. They are not listed as compatible
-(different site occupancies). The header notes them instead. Only mp-3536
-is listed. Inversion depends on the thermal history of a sample. The
-file describes the ordered, normal spinel.
+COD 9007115 and 9001364 have nearly the same cell (0.05% larger) and O
+position (u 0.38699 and 0.38648 against 0.3873), but measured inversion
+(Mg and Al exchanged on part of the sites). Treated as normal spinels
+their Bragg cross sections are 0.41% and 0.77% from COD 9005767, and
+Ishii's structure with inversion 0.24 is 1.95% from it: the differences
+are the inversion. They are not listed as compatible (different site
+occupancies). The header notes them instead. Only mp-3536 is listed.
+Inversion depends on the thermal history of a sample. The file describes
+the ordered, normal spinel.
 
 **uij** (Aa^2, CIF convention, before NCrystal scales them to the msd of
 the VDOS), from phonopy at 293K (`scripts/phonons.py`, mesh 17x17x17, no
@@ -181,7 +182,13 @@ The phonopy column (mesh 17x17x17) is not converged: extrapolated in
 Measured Uiso at room temperature: Carbonin et al. (X-ray) Mg 0.0049, Al
 0.0050, O 0.0079, and Peterson et al. (neutron) 0.0030, 0.0089, 0.0067 Aa^2,
 both on inverted samples (tetrahedral and octahedral sites with mixed
-occupancy). They scatter around both curves:
+occupancy). For Mg they lie on both sides of the curves (0.70 and 1.13
+times the msd of the proposal). For Al (1.46 and 2.59 times) and O (1.96
+and 1.66 times) both refinements are far above both curves (1.37 to 2.43
+and 1.54 to 1.82 times those of NCrystal 4.4.6). A likely cause is static
+displacements on the sites of mixed occupancy (Mg and Al differ in size),
+which raise refined displacements. So they can not decide between curves
+that differ by 6 to 8%:
 
 ![msd](results/plots/msd.svg)
 
@@ -191,16 +198,18 @@ Harmonic Cv per mol of atoms against the measured Cp (mean of Cv/Cp-1 over
 the points of Klemme and Ahrens 2007 in each range, uncertainty 0.5%).
 Cp - Cv is positive, so Cv above Cp is an error of the curves whatever its
 size. At 298.15K it is 0.120 J/(K mol atoms), 0.68% of Cp (T V beta^2 KT
-with beta 1.9e-5 /K and KT 196.5 GPa of Yoneda 1990, Table 2), so from 250
-to 306K a harmonic Cv should be about 0.7% below Cp:
+with beta 1.9e-5 /K and KT 196.5 GPa of Yoneda 1990, Table 2). With beta
+proportional to Cv (a constant Grueneisen parameter) it is 0.5% of Cp at
+250K, so from 250 to 306K a harmonic Cv should be about 0.5 to 0.7% below
+Cp:
 
 | Range [K] | 4.3-8 | 8-20 | 20-30 | 30-50 | 50-70 | 70-100 | 100-150 | 150-200 | 200-250 | 250-306 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| old file | -12.6% | +30.7% | +37.5% | +34.0% | +23.4% | +13.3% | +8.8% | +4.7% | +1.7% | -0.7% |
+| NCrystal 4.4.6 | -12.6% | +30.7% | +37.5% | +34.0% | +23.4% | +13.3% | +8.8% | +4.7% | +1.7% | -0.7% |
 | proposed (phonondb) | -48.1% | -16.0% | +3.5% | +16.4% | +15.5% | +9.7% | +7.0% | +3.7% | +1.0% | -1.1% |
 | MP total DOS | -43.5% | +0.2% | +9.8% | +10.2% | +5.7% | +2.6% | +3.0% | +1.3% | -0.6% | -2.3% |
 
-| | old file | proposed | MP total DOS | measured |
+| | NCrystal 4.4.6 | proposed | MP total DOS | measured |
 | --- | --- | --- | --- | --- |
 | S at 298.15K [J/(K mol atoms)] | 12.11 (+4.8%) | 11.95 (+3.4%) | 11.64 (+0.7%) | 11.56(9) (Klemme), 11.51(6) (King) |
 | Debye temperature at 0K [K] | 743 | 902 | (histogram) | 802 to 820 (Cp/T^3, 8 to 30K) |
@@ -214,12 +223,12 @@ law (646K from 4.3 to 6K) and scatter by 7% (rms about a smooth curve),
 so that range decides nothing. From 8 to 16K they scatter by 2%, above
 90K by up to 1.5%. Against King 1955 (from 54K) the ranking is the same.
 
-The old curves are far too soft from 8 to 100K (Cv 31 to 38% above Cp
-from 8 to 50K). The phonondb curves halve that from 30 to 300K, but are
-too stiff below 20K (Debye temperature 902K against about 810K). The MP total
-DOS (pheasy, the same structure) is closest from 8 to 300K, but has no
-partial DOS per element, so it gives no data file. The force constants
-of mp-3536, which would, have not been fetched for this material
+The curves of NCrystal 4.4.6 are far too soft from 8 to 100K (Cv 31 to 38%
+above Cp from 8 to 50K). The phonondb curves halve that from 30 to 300K,
+but are too stiff below 20K (Debye temperature 902K against about 810K).
+The MP total DOS (pheasy, the same structure) is closest from 8 to 300K,
+but has no partial DOS per element, so it gives no data file. The force
+constants of mp-3536, which would, have not been fetched for this material
 (`open.json`).
 
 ### Zone centre frequencies
@@ -257,7 +266,8 @@ at the zone centre, which agrees in sign with its entropy at 298.15K
 (3.4% too high) and with its Cv above Cp from 20 to 250K. What it cannot
 show: the acoustic branches and the dispersion, which set the Cv below
 30K (where the proposal is too stiff), the weights of the elements, and
-the LO modes. The old curves have no force constants to test. Their
+the LO modes. The curves of NCrystal 4.4.6 have no force constants to
+test. Their
 mean energies are 0.5 to 0.7% below those of phonondb, so their optic
 modes are softer still, on average. Neither the proposal nor the
 decision changes.
@@ -283,44 +293,51 @@ curves themselves, as Debye temperatures of VDOS/E^2 (total, per atom):
 
 | | 2 meV | 3 meV | 4 meV | 6 meV | 8 meV | 12 meV | T^3 law against the elastic constants |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| old file | 743 K | 743 K | 743 K | 743 K | 743 K | 743 K | x1.50 |
+| NCrystal 4.4.6 | 743 K | 743 K | 743 K | 743 K | 743 K | 743 K | x1.50 |
 | proposed (phonondb) | 902 K | 872 K | 877 K | 856 K | 846 K | 801 K | x0.84 |
 | MP total DOS (histogram, 0.63 meV bins) | 841 K | 809 K | 799 K | 800 K | 804 K | 801 K | |
 
 ![Low energy VDOS against the elastic constants](results/plots/lowenergy.svg)
 
-The old curves start at 13.5 meV, below which NCrystal extends them as
-E^2: a Debye temperature of 743K, 13% below that of the elastic
-constants, so their Cv is 50% too high at the lowest temperatures. The
-proposal is 2 to 6% too stiff below 5 meV (its first point, 902K, is mesh
-noise of the 17x17x17 sum, its force constants give 884K), so its Cv is
-16% too low there. The MP total DOS is 5 to 6% too soft at 3 to 12 meV (closer to the measured Cp
-below 20K for that reason).
-The elastic constants at 0K are somewhat stiffer than at room temperature
-(dKs/dT = -0.015 GPa/K, Chang and Barsch 1973 as quoted in Table 2 of
-Yoneda, so Ks rises by at most 2.3% to 0K), which widens the gap of the old curves and
-narrows that of the proposal a little.
+The curves of NCrystal 4.4.6 start at 13.5 meV (O 14.5 meV), below which
+NCrystal extends them as E^2: a Debye temperature of 743K, 13% below that
+of the elastic constants, so their Cv is 50% too high at the lowest
+temperatures. The proposal is 2 to 6% too stiff below 5 meV, so its Cv is
+16% too low there. Its first point (2 meV) gives 902K, stiffer than the
+884K of its own acoustic branches: the DOS of the 61x61x61 mesh
+(`dos_mesh` in `output/phonons.json`) is not exact at the lowest
+energies. So the T^3 law of the data file is 0.94 times that of its force
+constants, on top of their 4% stiffness against the elastic constants. It
+matters below about 15K only, not for the msd or the cross sections. The
+MP total DOS is 5 to 6% too soft at 3 to 12 meV (closer to the measured
+Cp below 20K for that reason). The elastic constants at 0K are somewhat
+stiffer than at room temperature (dKs/dT = -0.015 GPa/K, Chang and Barsch
+1973 as quoted in Table 2 of Yoneda, so Ks rises by at most 2.3% to 0K),
+which widens the gap of the curves of NCrystal 4.4.6 and narrows that of
+the proposal a little.
 
 What this says about the measured Cp below 20K: the Debye temperatures of
 the Cp/T^3 of Klemme and Ahrens, 802 to 806K from 8 to 12K and 817 to 819K
 from 12 to 20K, are below the 851K of the elastic constants, so the
 measured Cp from 8 to 20K is 12 to 19% above their T^3 law, and below 8K
 it lies above a T^3 law of 646K. Dispersion raises Cv/T^3 with
-temperature, but the proposal, whose own Debye temperature of Cv falls
-from 884K to 872K at 10K, shows how little it does at 10K. So the
-measured points below about 20K carry a part not from the phonons of a
-VDOS that has the measured sound velocities (the sample is a powder with
-an unmeasured degree of inversion), and the 16% by which the proposal is
-below them from 8 to 20K is partly that part. The measured elastic
-constants put the proposal 16% low and the old curves 50% high in the T^3
-law, so at the lowest energies the proposal is still the better of the two.
+temperature. In the proposal its Debye temperature of Cv falls only from
+884K to 872K at 10K, but its acoustic shear branches are wrong (above), so
+this does not show how much dispersion does in the crystal. The measured
+points below about 20K may therefore carry a part not from the phonons of
+a VDOS with the measured sound velocities (the sample is a powder with an
+unmeasured degree of inversion), and the 16% by which the proposal is
+below them from 8 to 20K may partly be that part. This is possible, not
+shown. The measured elastic constants put the proposal 16% low and the
+curves of NCrystal 4.4.6 50% high in the T^3 law, so at the lowest
+energies the proposal is the better of the two.
 
 ### Displacements at high temperature
 
 Yamanaka 1983 (Table 1, TDS corrected, Ueq = beta11 a^2/(2 pi^2)) against
 the msd of the curves at the same temperatures:
 
-| | 20C | 1230C | 1390C | 1660C | rise 1230 to 1660C: measured/old | measured/proposed |
+| | 20C | 1230C | 1390C | 1660C | rise 1230 to 1660C: measured/NCrystal 4.4.6 | measured/proposed |
 | --- | --- | --- | --- | --- | --- | --- |
 | Mg (8a) | 0.00784 | 0.02190 | 0.02383 | 0.02723 | 0.87 | 0.95 |
 | Al (16d) | 0.00834 | 0.02204 | 0.02417 | 0.02842 | 1.38 | 1.49 |
@@ -331,54 +348,56 @@ the msd of the curves at the same temperatures:
 At 20C the Ueq are 1.7 to 2.8 times the msd of the curves and about twice
 the Uiso of Carbonin et al. and Peterson et al., a temperature independent
 excess of the refinement (Yamanaka gives no absorption correction or
-sample size in the tables), so only the rise with temperature is
-compared. From 1230 to 1660C, where the harmonic msd is proportional to T,
-the O rise is 1.34 (old) and 1.46 (proposed) times the harmonic one, that
-of the mean of the cations 1.18 and 1.28. Mg and Al exchange sites on
+sample size in the tables), so only the rise with temperature is compared.
+From 1230 to 1660C, where the harmonic msd is proportional to T, the O
+rise is 1.34 (NCrystal 4.4.6) and 1.46 (proposed) times the harmonic one,
+that of the mean of the cations 1.18 and 1.28. Mg and Al exchange sites on
 heating, which lowers the rise of the tetrahedral site and raises that of
 the octahedral one, as measured. The excess over the harmonic rise is the
 expected one of a hot crystal: the cell grows by 1.6% from 20 to 1660C
 (Table 1), which with gamma 1.29 (Yoneda, Table 2) lowers the phonon
 energies by about 6% and raises the msd by about 12%, and explicit
 anharmonicity adds to it. Both candidates are harmonic, so these data do
-not decide between them (the old curves come closer through the softness
-which the heat capacity shows to be wrong). Table 2 (anharmonic
-refinements) gives harmonic parts within 16% of Table 1 (Ueq of O at 20C 0.0129). Not in the
-validation plots (the excess at 20C), shown in the README plot of the msd.
+not decide between them (the curves of NCrystal 4.4.6 come closer through
+the softness which the heat capacity shows to be wrong). Table 2
+(anharmonic refinements) gives harmonic parts within 16% of Table 1 (Ueq
+of O at 20C 0.0129). Not in the validation plots (the excess at 20C),
+shown in the README plot of the msd.
 
-### Earlier checks
+### Choice
 
-Earlier the curves were checked against NIST-JANAF only, from 100K, where
-both looked a little soft (Cv 8 to 11% above Cp at 100K), and the
-entropy could not be checked (NIST-JANAF includes 8.075 J/(K mol) of
-cation disorder). The measured Cp from 4K shows the old curves 31 to 38%
-too high from 8 to 50K, and the calorimetric entropy allows an entropy
-plot. The phonondb curves are clearly better than the old ones over 20 to
-300K (beyond the 0.5% uncertainty), so they are the proposal
-(`output/MgAl2O4_sg227_MAS.ncmat`). `results/` keeps the curves of
-NCrystal 4.4.6, with a header note on their softness.
+Against NIST-JANAF alone (from 100K) both sets of curves are a little soft
+(Cv 8 to 11% above Cp at 100K), and its entropy includes 8.075 J/(K mol)
+of cation disorder, so it can not test the entropy. The measured Cp from
+4K shows the curves of NCrystal 4.4.6 31 to 38% too high from 8 to 50K,
+and the calorimetric entropy allows an entropy plot. The phonondb curves
+are better than those of NCrystal 4.4.6 from 20 to 300K (beyond the 0.5%
+uncertainty) and closer to the elastic constants at the lowest energies,
+so they are the proposal (`output/MgAl2O4_sg227_MAS.ncmat`), though too
+stiff from 8 to 20K. `results/` keeps the curves of NCrystal 4.4.6, with
+a header note on their softness.
 
 ## Validation
 
 Heat capacity: Cv per mol of atoms against Cp of NIST-JANAF (divided by
-7). At 100, 200 and 298K the old curves are +10.8%, +3.8% and +1.1% off,
-the phonondb curves +8.3%, +3.1% and +0.8% (see Dynamics for the measured
-Cp below 100K):
+7). At 100, 200 and 298K the curves of NCrystal 4.4.6 are +10.8%, +3.8%
+and +1.1% off, the phonondb curves +8.3%, +3.1% and +0.8% (see Dynamics
+for the measured Cp below 100K):
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
-No measured cross sections (EXFOR). Old, delivered and proposed file at
-293.15 and 77K:
+No measured cross sections (EXFOR). The file of NCrystal 4.4.6 and those
+of `results/` and `output/` at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
 Delivered to ncrystal-datalib (`results/datalib/`, written by
 `scripts/plots.py`), for the proposed file as final: plots of the heat
 capacity against Klemme and Ahrens 2007 (4.33 to 305.2K), King 1955 and
-NIST-JANAF (4 to 500K: above about 400K Cv is below Cp, and the two sets
-of curves differ by at most 0.2% up to 1000K), of the entropy against the
-S298 of Klemme and Ahrens and of King (the NIST-JANAF entropy includes
-8.075 J/(K mol) at 0K, cation disorder, so it is not shown), of the msd of
+NIST-JANAF (4 to 250K, where Cp - Cv reaches the difference between the
+two sets of curves), of the entropy against the S298 of Klemme and Ahrens
+and of King (the NIST-JANAF entropy includes 8.075 J/(K mol) at 0K,
+cation disorder, so it is not shown), of the msd of
 each element against the Uiso of Carbonin et al. 2002 (X-ray, 298K) and
 Peterson et al. 1991 (neutron, 293K), both of inverted spinels (the
 cation sites have mixed occupancy, so their Uiso are only roughly those
@@ -388,19 +407,22 @@ Debye temperatures of the elastic constants of Yoneda 1990 and of the
 acoustic branches of phonondb (no plot of ncrystal-datalib shows sound
 velocities without measured dispersion, so `lowenergy.svg` stays in this
 README). The Ueq of Yamanaka 1983 are left out of the msd plots, with the
-reason in their comments. The old curves are mentioned in the comments only.
+reason in their comments. The curves of NCrystal 4.4.6 are an extra data
+file (`output/MgAl2O4_sg227_MAS_oclimax.ncmat`, a copy of `results/`),
+with the reason in numbers.
 
 ## Open issues
 
 - Decision: replace the VDOS curves by those of phonondb mp-3536
   (`output/MgAl2O4_sg227_MAS.ncmat`). Neither agrees with the measured
   heat capacity within its uncertainty. Against the elastic constants of
-  Yoneda 1990 the proposal is 2 to 6% too stiff below 5 meV, the old curves
-  13% too soft. Replacing the proposal below about 7 meV by the E^2 law of
-  the elastic constants (851K) would remove the first, at the cost of a
-  spliced curve. Not done, as the measured Cp below 20K has a part not
-  from the phonons (see Elastic constants) and the change hardly matters
-  above 30K.
+  Yoneda 1990 the proposal is 2 to 6% too stiff below 5 meV, the curves
+  of NCrystal 4.4.6 13% too soft. Replacing the proposal below about 7
+  meV by the E^2 law of the elastic constants (851K) would remove the
+  first, at the cost of a spliced curve. Not done: splicing is a last
+  resort, the measured Cp below 20K may have a part not from the phonons
+  (see Elastic constants), and the change hardly matters above 30K. It is
+  an option for the maintainer (`open.json`).
 - Above 1200C the measured displacements rise 18 to 46% faster than the
   harmonic ones (Yamanaka 1983): no harmonic VDOS describes the hot
   crystal.

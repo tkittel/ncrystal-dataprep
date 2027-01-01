@@ -1,13 +1,13 @@
 summary = """
 Forsterite (Mg2SiO4, orthorhombic olivine), stable up to its melting point at 2163K. The structure is the single-crystal X-ray refinement of Fujino et al. (1981). The VDOS curves and the shapes of the anisotropic displacements come from the PBEsol phonons of phonondb (mp-2895).
 
-Against the calorimetry of Robie et al. (1982) the harmonic heat capacity is 11% above Cp from 15 to 60K, 4% from 100 to 200K and within 2% above 200K, and the entropy implies phonon energies 2.5% above those of the curves at 298.15K. The earlier curves of the file (phonondb of 2018 through OCLIMAX, extra data file) are about twice as soft by these measures (24% at 30 to 60K, 4.9%). The mean squared displacements at 293K lie within the spread of three X-ray refinements (13% above to 22% below). No measured total cross sections of forsterite were found.
+Against the calorimetry of Robie et al. (1982) the harmonic heat capacity is 11% above Cp from 15 to 60K, 4% from 100 to 200K and within 2% above 200K, and 0.8% above Cp less Cp - Cv from 300 to 385K. The entropy implies phonon energies 2.5% above those of the curves at 298.15K. The curves of phonondb of 2018 processed with OCLIMAX (in NCrystal 4.4.6, extra data file) are about twice as soft by these measures (24% at 30 to 60K, 4.9%). The mean squared displacements at 293K lie within the spread of three X-ray refinements (13% above to 22% below). No measured total cross sections of forsterite were found.
 """
 summary_ncrystal = "4.4.7"
 
 # Validation of Mg2SiO4_sg62_MagnesiumSilicate.ncmat against the heat capacity
 # and entropy of Robie et al. 1982 and NIST-JANAF and the displacements of
-# Mg, Si and O from two X-ray refinements of single crystals.
+# Mg, Si and O from three X-ray refinements of single crystals.
 
 [[datafile]]
 file = "Mg2SiO4_sg62_MagnesiumSilicate_oclimax.ncmat"
@@ -19,9 +19,9 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Adiabatic calorimetry of synthetic single crystals by Robie et al. 1982 (measured points of Table 2 and smoothed values of Table 5, 5 to 380 K), and NIST-JANAF table Mg-028 (an evaluation, from 100 K). The harmonic Cv of Mg2SiO4_sg62_MagnesiumSilicate.ncmat is on average +12.0% from 15 to 30 K, +11.3% from 30 to 60 K, +7.6% from 60 to 100 K, +3.6% from 100 to 200 K, +1.0% from 200 to 300 K, -0.4% from 300 to 385 K from the measured points. The harmonic Cv should stay below Cp, so the curves are still somewhat too soft, but less than those of the file in NCrystal 4.4.6 (+34.7% from 15 to 30 K, +23.7% from 30 to 60 K, +14.3% from 60 to 100 K, +6.6% from 100 to 200 K, +2.4% from 200 to 300 K, +0.4% from 300 to 385 K). Cp/T^3 of the points from 8.4 to 13.8 K gives Debye temperatures of 757 to 792 K (768(15) K stated), the curves 745 K at 0 K. Against NIST-JANAF Cv falls below Cp above 368 K (542 K for the curves of the file), as Cp exceeds the harmonic Cv by thermal expansion and anharmonicity, and the two sets of curves differ by at most 0.3% from 600 to 1000 K, so the plot ends at 600 K."
+comment = "Adiabatic calorimetry of synthetic single crystals by Robie et al. 1982 (measured points of Table 2 and smoothed values of Table 5, 5 to 380 K), and NIST-JANAF table Mg-028 (an evaluation, from 100 K). The harmonic Cv of Mg2SiO4_sg62_MagnesiumSilicate.ncmat is on average +12.0% from 15 to 30 K, +11.3% from 30 to 60 K, +7.6% from 60 to 100 K, +3.6% from 100 to 200 K, +1.0% from 200 to 300 K, -0.4% from 300 to 385 K from the measured points. The harmonic Cv should stay below Cp, so the curves are still somewhat too soft, but less than those of the file in NCrystal 4.4.6 (+34.7% from 15 to 30 K, +23.7% from 30 to 60 K, +14.3% from 60 to 100 K, +6.6% from 100 to 200 K, +2.4% from 200 to 300 K, +0.4% from 300 to 385 K). Cp/T^3 of the points from 8.4 to 13.8 K gives Debye temperatures of 757 to 792 K (768(15) K stated), the curves 745 K at 0 K. Cp - Cv = T V beta^2 K_T, with the volume expansion and isothermal bulk modulus compiled by Akaogi et al. 2007 (Table 7), is 1.17 J/(K mol) at 298.15 K (1.0% of Cp), and reaches the difference between the two sets of curves at 300 K, where the plot ends. With it subtracted from the measured points from 300 to 385 K, Cv of Mg2SiO4_sg62_MagnesiumSilicate.ncmat is on average +0.8% from them (+0.5% to +1.1%), that of the curves of the file +1.6%: both are still too soft there. Against NIST-JANAF, Cv falls below Cp above 368 K (542 K for the curves of the file), and the two sets of curves differ by at most 0.3% from 600 to 1000 K."
 xmin = 5
-xmax = 600
+xmax = 300
 
 [[plot.data]]
 literature = "robie1982_mg2sio4"
@@ -62,7 +62,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Mg"
 cfg = [""]
-comment = "Ueq of Mg, averaged over its sites by multiplicity (4a and 4c), from X-ray refinements of single crystals of forsterite: Fujino et al. 1981 (COD 9016385, synthetic, room temperature, taken as 293 K) and Takeuchi et al. 1984 (COD 9013093, 298 K, from the anisotropic displacements): Fujino et al. 1981 0.00563 and Takeuchi et al. 1984 0.00677 Aa^2. Mg2SiO4_sg62_MagnesiumSilicate.ncmat gives 0.00536 Aa^2 at 293 K (-5% and -21%), the curves of the file 0.00574 Aa^2 (+2% and -15%). The two refinements differ by 17 to 23%. Kirfel et al. 2005 (synchrotron, 100.6 keV, room temperature, no correction for thermal diffuse scattering, which lowers refined displacements, Table 2, high order refinement) give 0.00489 Aa^2: Mg2SiO4_sg62_MagnesiumSilicate.ncmat +10%, the curves of the file +17%."
+comment = "Ueq of Mg, averaged over its sites by multiplicity (4a and 4c), from X-ray refinements of single crystals of forsterite: Fujino et al. 1981 (COD 9016385, synthetic, room temperature, taken as 293 K) and Takeuchi et al. 1984 (COD 9013093, 298 K, from the anisotropic displacements): Fujino et al. 1981 0.00563 and Takeuchi et al. 1984 0.00677 Aa^2. Mg2SiO4_sg62_MagnesiumSilicate.ncmat gives 0.00536 Aa^2 at 293 K (-5% and -21%), the curves of the file 0.00574 Aa^2 (+2% and -15%). The Ueq of Takeuchi et al. are 20 to 24% above those of Fujino et al. (Mg, Si and O). Kirfel et al. 2005 (synchrotron, 100.6 keV, room temperature, no correction for thermal diffuse scattering, which lowers refined displacements, Table 2, high order refinement) give 0.00489 Aa^2: Mg2SiO4_sg62_MagnesiumSilicate.ncmat +10%, the curves of the file +17%."
 xmin = 5
 xmax = 2000
 
@@ -83,7 +83,7 @@ note = "no TDS correction"
 kind = "msd"
 title = "displacements of Si"
 cfg = [""]
-comment = "Ueq of Si, from X-ray refinements of single crystals of forsterite: Fujino et al. 1981 (COD 9016385, synthetic, room temperature, taken as 293 K) and Takeuchi et al. 1984 (COD 9013093, 298 K, from the anisotropic displacements): Fujino et al. 1981 0.00385 and Takeuchi et al. 1984 0.00472 Aa^2. Mg2SiO4_sg62_MagnesiumSilicate.ncmat gives 0.00367 Aa^2 at 293 K (-5% and -22%), the curves of the file 0.00398 Aa^2 (+3% and -16%). The two refinements differ by 17 to 23%. Kirfel et al. 2005 (synchrotron, 100.6 keV, room temperature, no correction for thermal diffuse scattering, which lowers refined displacements, Table 2, high order refinement) give 0.00325 Aa^2: Mg2SiO4_sg62_MagnesiumSilicate.ncmat +13%, the curves of the file +22%."
+comment = "Ueq of Si, from X-ray refinements of single crystals of forsterite: Fujino et al. 1981 (COD 9016385, synthetic, room temperature, taken as 293 K) and Takeuchi et al. 1984 (COD 9013093, 298 K, from the anisotropic displacements): Fujino et al. 1981 0.00385 and Takeuchi et al. 1984 0.00472 Aa^2. Mg2SiO4_sg62_MagnesiumSilicate.ncmat gives 0.00367 Aa^2 at 293 K (-5% and -22%), the curves of the file 0.00398 Aa^2 (+3% and -16%). The Ueq of Takeuchi et al. are 20 to 24% above those of Fujino et al. (Mg, Si and O). Kirfel et al. 2005 (synchrotron, 100.6 keV, room temperature, no correction for thermal diffuse scattering, which lowers refined displacements, Table 2, high order refinement) give 0.00325 Aa^2: Mg2SiO4_sg62_MagnesiumSilicate.ncmat +13%, the curves of the file +22%."
 xmin = 5
 xmax = 2000
 
@@ -104,7 +104,7 @@ note = "no TDS correction"
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Ueq of O, averaged over its sites by multiplicity (4c, 4c and 8d), from X-ray refinements of single crystals of forsterite: Fujino et al. 1981 (COD 9016385, synthetic, room temperature, taken as 293 K) and Takeuchi et al. 1984 (COD 9013093, 298 K, from the anisotropic displacements): Fujino et al. 1981 0.00530 and Takeuchi et al. 1984 0.00659 Aa^2. Mg2SiO4_sg62_MagnesiumSilicate.ncmat gives 0.00530 Aa^2 at 293 K (0% and -20%), the curves of the file 0.00563 Aa^2 (+6% and -15%). The two refinements differ by 17 to 23%. Kirfel et al. 2005 (synchrotron, 100.6 keV, room temperature, no correction for thermal diffuse scattering, which lowers refined displacements, Table 2, high order refinement) give 0.00492 Aa^2: Mg2SiO4_sg62_MagnesiumSilicate.ncmat +8%, the curves of the file +14%."
+comment = "Ueq of O, averaged over its sites by multiplicity (4c, 4c and 8d), from X-ray refinements of single crystals of forsterite: Fujino et al. 1981 (COD 9016385, synthetic, room temperature, taken as 293 K) and Takeuchi et al. 1984 (COD 9013093, 298 K, from the anisotropic displacements): Fujino et al. 1981 0.00530 and Takeuchi et al. 1984 0.00659 Aa^2. Mg2SiO4_sg62_MagnesiumSilicate.ncmat gives 0.00530 Aa^2 at 293 K (0% and -20%), the curves of the file 0.00563 Aa^2 (+6% and -15%). The Ueq of Takeuchi et al. are 20 to 24% above those of Fujino et al. (Mg, Si and O). Kirfel et al. 2005 (synchrotron, 100.6 keV, room temperature, no correction for thermal diffuse scattering, which lowers refined displacements, Table 2, high order refinement) give 0.00492 Aa^2: Mg2SiO4_sg62_MagnesiumSilicate.ncmat +8%, the curves of the file +14%."
 xmin = 5
 xmax = 2000
 

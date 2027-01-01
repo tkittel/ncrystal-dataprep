@@ -26,21 +26,19 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-2895
 #
 # The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-# calculation of mp-2895 (with Born charges) in the later version of
-# phonondb [2], made at its relaxed cell.
+# calculation of mp-2895 (with Born charges) of phonondb [2], made at its
+# relaxed cell.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
 #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
-#  [2]: Kyoto University database of phonon calculations (phonondb), files
-#       for Mg2SiO4 (mp-2895) of its version of 2018-04-17. A later version is
-#       at:
+#  [2]: phonondb, PBEsol phonon calculation of Mg2SiO4 (mp-2895) on NIMS
+#       MDR:
 #     https://mdr.nims.go.jp/datasets/0995462c-07bb-441d-8ce3-833074139ad0
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
-# Phonopy for 293K, from the PBEsol phonon calculation of mp-2895 in the
-# later version of phonondb [2]. Only the shapes are used, the magnitudes of
-# the displacements follow from the VDOS curves.
+# Phonopy for 293K, from the phonondb calculation [2]. Only the shapes are
+# used, the magnitudes of the displacements follow from the VDOS curves.
 #
 @CELL
   lengths 10.1902 5.9783 4.7534

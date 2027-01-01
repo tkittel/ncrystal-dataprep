@@ -24,12 +24,12 @@
 
 # Writes Mg2SiO4_sg62_MagnesiumSilicate.ncmat: structure of Fujino et al.
 # (1981, COD 9016385, single crystal X-ray) converted from Pbnm to Pnma, VDOS
-# curves of the earlier file, and shapes of the displacements (uij) from
-# phonondb (scripts/phonons.py). Also the proposal
-# output/Mg2SiO4_sg62_MagnesiumSilicate.ncmat, with the VDOS curves of the
-# later phonondb entry instead (closer to the measured heat capacity), and
+# curves of the file of NCrystal 4.4.6, and shapes of the displacements (uij)
+# from the phonondb entry on NIMS MDR (scripts/phonons.py). Also the proposal
+# output/Mg2SiO4_sg62_MagnesiumSilicate.ncmat, with the VDOS curves of that
+# phonondb entry instead (closer to the measured heat capacity), and
 # output/Mg2SiO4_sg62_MagnesiumSilicate_oclimax.ncmat, a copy of the file
-# with the curves of the earlier file, shown on the validation page.
+# with the curves of NCrystal 4.4.6, shown on the validation page.
 
 import json
 
@@ -72,18 +72,18 @@ References:
  [1]: "First principles phonon calculations in materials science",
        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
  [2]: Kyoto University database of phonon calculations (phonondb), files
-      for Mg2SiO4 (mp-2895) of its version of 2018-04-17. A later version is
-      at:
-    https://mdr.nims.go.jp/datasets/0995462c-07bb-441d-8ce3-833074139ad0
+      for Mg2SiO4 (mp-2895) of its version of 2018-04-17.
  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
       Chemical Theory and Computation 16 (2020) 5212,
       https://doi.org/10.1021/acs.jctc.0c00569
+ [4]: phonondb, PBEsol phonon calculation of Mg2SiO4 (mp-2895) on NIMS
+      MDR:
+    https://mdr.nims.go.jp/datasets/0995462c-07bb-441d-8ce3-833074139ad0
 
 The shapes of the anisotropic displacements (uij) were calculated with
-Phonopy for 293K, from the PBEsol phonon calculation of mp-2895 in the
-later version of phonondb [2]. Only the shapes are used, the magnitudes of
-the displacements follow from the VDOS curves.
+Phonopy for 293K, from the phonondb calculation [4]. Only the shapes are
+used, the magnitudes of the displacements follow from the VDOS curves.
 """
 
 compatible = ( 'https://www.crystallography.net/cod/9015658.html',
@@ -91,20 +91,21 @@ compatible = ( 'https://www.crystallography.net/cod/9015658.html',
                'https://www.materialsproject.org/materials/mp-2895' )
 
 # The VDOS paragraph of the variant with the curves of phonondb (replacing
-# that of the header and the reference to OCLIMAX):
+# that of the header and the references [2] and [3], [4] becoming [2]):
 vdos_phonondb = """
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-calculation of mp-2895 (with Born charges) in the later version of
-phonondb [2], made at its relaxed cell.
+calculation of mp-2895 (with Born charges) of phonondb [2], made at its
+relaxed cell.
 """
 
 def phonondb_header( text ):
     start = text.index( 'The VDOS curves were calculated' )
-    refs = text.index( 'References:' )
-    oclimax = text.index( ' [3]:' )
-    end = text.index( '\n\n', oclimax )
+    refs = text.index( ' [2]:' )
+    nims = text.index( ' [4]:' )
     return ( text[:start] + vdos_phonondb.lstrip( '\n' ) + '\n'
-             + text[refs:oclimax].rstrip( '\n' ) + text[end:] )
+             + text[text.index( 'References:' ):refs]
+             + text[nims:].replace( ' [4]:', ' [2]:' )
+             .replace( 'calculation [4]', 'calculation [2]' ) )
 
 def uij( site ):
     # Rounded to 4 digits, with the zeros of the site symmetry exact.

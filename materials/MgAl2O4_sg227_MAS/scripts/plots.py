@@ -29,11 +29,12 @@
 # against Klemme and Ahrens 2007 (4 to 305 K), King 1955 (54 to 296 K) and
 # NIST-JANAF, zone centre frequencies of phonondb against the measured
 # infrared and Raman frequencies quoted by Ishii et al. 1982, and total
-# cross sections of the old, delivered and proposed file. Also a check of
-# the uij orientation with independent structure factors, and the files
-# for ncrystal-datalib, for the proposed data file as
-# final: validation plots, the data of Klemme and Ahrens, King, NIST-JANAF
-# and of two refinements.
+# cross sections of the file of NCrystal 4.4.6 and of the files of results/
+# and output/. Also a check of the uij orientation with independent
+# structure factors, and the files for ncrystal-datalib, for the proposed
+# data file as final: validation plots, the data of Klemme and Ahrens, King,
+# NIST-JANAF and of two refinements, and the file with the curves of
+# NCrystal 4.4.6.
 
 import csv
 import json
@@ -41,7 +42,7 @@ import json
 import NCrystal as NC
 import numpy as np
 from phonons import a
-from produce import fn, klemme, site_list
+from produce import fn, fn_oclimax, klemme, site_list
 
 from ncdataprep import compare, matutils, plots
 
@@ -98,7 +99,7 @@ t3_ranges = ( ( 4.3, 6 ), ( 6, 8 ), ( 8, 10 ), ( 10, 12 ), ( 12, 16 ),
               ( 16, 20 ), ( 20, 25 ), ( 25, 30 ) )
 
 def files():
-    return ( ( 'old file (NCrystal 4.4.6)', matutils.subdir( 'input' ) / fn ),
+    return ( ( 'NCrystal 4.4.6', matutils.subdir( 'input' ) / fn ),
              ( 'delivered file (VDOS of NCrystal 4.4.6)',
                matutils.subdir( 'results' ) / fn ),
              ( 'proposed (VDOS of phonondb mp-3536)',
@@ -283,8 +284,8 @@ def plot_structures( plt ):
     inp = matutils.subdir( 'input' )
     new = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
     cif = lambda f: plots.bragg_from_cif( inp / f, new.info ) # noqa: E731
-    structs = [ ( 'new file', new, '-' ),
-                ( 'old file', load( inp / fn, ';comp=bragg' ), '--' ),
+    structs = [ ( fn, new, '-' ),
+                ( 'NCrystal 4.4.6', load( inp / fn, ';comp=bragg' ), '--' ),
                 ( 'COD 9005767 (Ishii et al. 1982)',
                   cif( 'cod_9005767.cif' ), ':' ),
                 ( 'COD 9007115 (Carbonin et al. 2002, 298K)',
@@ -308,7 +309,7 @@ def plot_structures( plt ):
                    ' (0.5-7Aa)' )
     axs[0].set_ylabel( 'Bragg cross section [barn/atom]' )
     axs[0].set_title( 'MgAl2O4 at 293.15 K, structures compared '
-                      '(dynamics of the new file)' )
+                      f'(dynamics of {fn})' )
     axs[0].legend( frameon = False, fontsize = 7 )
     axs[1].set_ylabel( 'Difference to COD 9005767 [barn/atom]' )
     axs[1].set_xlabel( 'Neutron wavelength [Aa]' )
@@ -322,24 +323,24 @@ def plot_uij( plt ):
     xs = without_uij().scatter.xsect( wl = wl )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 4.6 ), sharex = True,
                              layout = 'constrained' )
-    axs[0].plot( wl, ref, lw = 1, label = 'new file (uij of phonondb)' )
+    axs[0].plot( wl, ref, lw = 1, label = f'{fn} (uij of phonondb)' )
     axs[0].plot( wl, xs, lw = 1, label = 'no uij (isotropic)' )
     axs[1].plot( wl, xs - ref, lw = 1, color = 'C1' )
     axs[0].set_ylabel( 'Bragg cross section [barn/atom]' )
     axs[0].legend( frameon = False, fontsize = 7 )
     axs[0].set_title( 'MgAl2O4 at 293.15 K, uij compared' )
-    axs[1].set_ylabel( 'Difference to new file [barn/atom]' )
+    axs[1].set_ylabel( f'Difference to {fn} [barn/atom]' )
     axs[1].set_xlabel( 'Neutron wavelength [Aa]' )
     axs[1].set_xlim( 0.5, 7.0 )
     plots.save( fig, 'uij.svg' )
-    print( 'Bragg cross section without uij: mean |difference| to the new '
-           f'file {np.abs( xs - ref ).mean() / ref.mean():.2%} (0.5-7Aa)' )
+    print( 'Bragg cross section without uij: mean |difference| to '
+           f'{fn} {np.abs( xs - ref ).mean() / ref.mean():.2%} (0.5-7Aa)' )
 
 def check_uij():
-    # Structure factors of the new file against an independent sum over the
-    # listed sites and uij (operations of Fd-3m, origin choice 1, of spglib,
-    # hall number 525), also with the off-diagonal uij of O negated (to show
-    # that the check is sensitive to them).
+    # Structure factors of the file of results/ against an independent sum
+    # over the listed sites and uij (operations of Fd-3m, origin choice 1, of
+    # spglib, hall number 525), also with the off-diagonal uij of O negated
+    # (to show that the check is sensitive to them).
     f = matutils.subdir( 'results' ) / fn
     s = [ ( el, tuple( p[:3] ), p[3] if len( p ) > 3 else [ 1, 1, 1, 0, 0, 0 ] )
           for el, *p in site_list() ]
@@ -518,15 +519,37 @@ def elastic_numbers():
             f'{1e3 * e:g} meV {x:.0f} K' for e, x in zip( Es, d,
                                                           strict = True ) )
                + f'; Cv at 1 K (T^3 law) x{( th / d[0] )**3:.2f} of that of'
-               ' the elastic constants' )
+               f' the elastic constants, x{( thp / d[0] )**3:.2f} of that of'
+               ' the acoustic branches of phonondb' )
     f = matutils.subdir( 'output' ) / fn
     T, cp = klemme()
-    dc = compare.cp_minus_cv( f, [ 298.15 ], beta, 1e9 * kt )[0]
+    dc = cp_cv( f, [ 298.15 ] )[0]
     m = T >= 250
     print( f'Cp - Cv at 298.15 K (beta {beta:g}/K, KT {kt:g} GPa, {YONEDA}'
            f' Table 2): {dc:.3f} J/(K mol atoms),'
-           f' {dc / ( cp[m][-1] / 7 ):.2%} of Cp at {T[m][-1]:g} K' )
+           f' {dc / ( cp[m][-1] / 7 ):.2%} of Cp at {T[m][-1]:g} K; reaches'
+           f' the difference between the two sets of curves at {tplot():.0f}'
+           ' K' )
     return th, thp, dc
+
+def cp_cv( f, T ):
+    # Cp - Cv = T V beta^2 KT (J/(K mol atoms)) of data file f at
+    # temperatures T, with the volume expansion beta and KT used by Yoneda
+    # 1990 (Table 2) at room temperature, and beta proportional to the Cv
+    # of f (a constant Grueneisen parameter) at other temperatures.
+    T = np.asarray( T, dtype = float )
+    *_, beta, kt = yoneda()
+    b = beta * compare.cv_file( f, T ) / compare.cv_file( f, [ 298.15 ] )[0]
+    return compare.cp_minus_cv( f, T, b, 1e9 * kt )
+
+def tplot():
+    # The temperature (to 10 K) where Cp - Cv reaches the difference between
+    # the Cv of the two sets of curves, for the end of the heat capacity
+    # plot.
+    T = np.arange( 100.0, 401.0, 5.0 )
+    ( _, fo ), ( _, f ) = dyn()
+    cv, cvo = compare.cv_file( f, T ), compare.cv_file( fo, T )
+    return round( crossing( T, abs( cvo - cv ) - cp_cv( f, T ) ), -1 )
 
 def yamanaka():
     # Temperatures (K) of Yamanaka 1983 and {element: Ueq (Aa^2)} of the
@@ -711,7 +734,26 @@ def validation():
     oclimax = ( 'the curves made with OCLIMAX from the 2018 version of'
                 ' phonondb mp-3536' )
     dg = gamma_numbers()
-    th_el, th_pdb, _ = elastic_numbers()
+    r = lambda d, i: spct( d['raw'][i] ) # noqa: E731
+    th_el, th_pdb, dcv = elastic_numbers()
+    tmax = tplot()
+    Tj, cpj = klemme()
+    cpj298 = float( np.interp( 298.15, Tj, cpj ) )
+    reason = (
+        'The structure and uij of the data file with the VDOS curves of the'
+        ' file in NCrystal 4.4.6 (made with OCLIMAX from the phonondb files'
+        f' of 2018), the curves replaced by {fn}. Against {KLEMME} its mean'
+        f' Cv/Cp-1 is {r( old, 1 )}, {r( old, 2 )}, {r( old, 3 )},'
+        f' {r( old, 4 )} and {r( old, 5 )} from 8 to 20, 20 to 30, 30 to 50,'
+        f' 50 to 70 and 70 to 100 K ({fn}: {r( new, 1 )}, {r( new, 2 )},'
+        f' {r( new, 3 )}, {r( new, 4 )} and {r( new, 5 )}), its entropy at'
+        f' 298.15 K {spct( old["s298"] )} ({fn}: {spct( new["s298"] )}). Its'
+        f' Debye temperature at 0 K is {old["theta0"]:.0f} K ({fn}:'
+        f' {new["theta0"]:.0f} K, elastic constants of {YONEDA}:'
+        f' {th_el:.0f} K). Its mean squared displacements at 293 K are'
+        f' {pct( min( m[e] / mpd[e] - 1 for e in elements ) )} to'
+        f' {pct( max( m[e] / mpd[e] - 1 for e in elements ) )} larger than'
+        f' those of {fn}.' )
     vdos_reason = (
         'No measured phonon spectrum of MgAl2O4 was found. The zone centre'
         ' modes of the force constants of phonondb mp-3536 are'
@@ -719,7 +761,6 @@ def validation():
         f' {len( dg )} strong infrared TO and Raman peaks of MgAl2O4 (O\'Horo'
         ' et al. 1973, as quoted by Ishii et al. 1982, Tables 3 and 4), a'
         ' test of the optic modes only.' )
-    r = lambda d, i: spct( d['raw'][i] ) # noqa: E731
     cp_comment = (
         f'{KLEMME} (adiabatic calorimetry of a synthetic powder, all'
         f' {len( Tm )} points from {Tm[0]:g} to {Tm[-1]:g} K, uncertainty'
@@ -740,18 +781,23 @@ def validation():
         f' phonondb mp-3536 {th_pdb:.0f} K (too stiff), so the measured Cp from'
         f' 8 to 20 K is {pct( ( th_el / max( th[2:6] ) )**3 - 1 )} to'
         f' {pct( ( th_el / min( th[2:6] ) )**3 - 1 )} above the T^3 law of'
-        ' the elastic constants'
-        ' and not all of it is the phonons of the VDOS.'
+        ' the elastic constants, and part of it may not come from the'
+        ' phonons (the inversion of the powder is not measured).'
         ' {oc} are softer: {a}, {b}, {c2}'
         ' and {d} over the same ranges (Debye temperature at 0 K {t} K). The'
         ' total phonon DOS of the Materials Project (no data file) is closer:'
         ' {e}, {f2}, {g} and {h}. King agrees with Klemme and Ahrens within'
         ' 2.1% from 62 to 206 K, is 1.4 to 3.6% below them from 216 to 296 K'
         ' and 5 to 9% above at 54 and 58 K.'
-        f' Above {t0:.0f} K Cv falls below Cp, which exceeds the harmonic Cv by'
-        ' thermal expansion and anharmonicity, and the two curves differ by at'
-        f' most {pct( abs( c[sel] - cpd[sel] ).max() )} up to 1000 K, so the'
-        ' plot ends at 500 K.' ).format(
+        ' Cp exceeds the harmonic Cv by thermal expansion and anharmonicity:'
+        f' Cp - Cv = T V beta^2 KT (with beta and KT of {YONEDA}, Table 2, and'
+        ' beta proportional to Cv) is'
+        f' {pct( dcv / ( cpj298 / 7 ) )} of Cp at 298.15 K, and reaches the'
+        f' difference between the two sets of curves at {tmax:.0f} K, where'
+        f' the plot ends. Against NIST-JANAF Cv falls below Cp above'
+        f' {t0:.0f} K, and the two sets of curves differ by at most'
+        f' {pct( abs( c[sel] - cpd[sel] ).max() )} from there up to 1000'
+        ' K.' ).format(
             oc = oclimax[0].upper() + oclimax[1:], a = r( old, 1 ),
             b = r( old, 3 ), c2 = r( old, 4 ), d = r( old, 5 ),
             t = f'{old["theta0"]:.0f}', e = r( mp, 1 ), f2 = r( mp, 3 ),
@@ -807,13 +853,19 @@ element = "{e}"
 # by Klemme and Ahrens 2007 and King 1955, that of NIST-JANAF, the measured
 # entropy, and the displacements of two refinements of inverted spinels.
 
+[[datafile]]
+file = "{fn_oclimax}"
+label = "curves of NCrystal 4.4.6"
+reason = {q( reason )}
+extra = true
+
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
 comment = {q( cp_comment )}
 xmin = 4
-xmax = 500
+xmax = {tmax:.0f}
 
 [[plot.data]]
 literature = "klemme2007_mgal2o4"
@@ -858,8 +910,10 @@ no_data_reason = {q( vdos_reason )}
 def datalib():
     # Files for ncrystal-datalib, for the proposed data file as final:
     # validation plots, the data of Klemme and Ahrens 2007, King 1955,
-    # NIST-JANAF and of two refinements.
+    # NIST-JANAF and of two refinements, and the data file with the curves
+    # of NCrystal 4.4.6.
     compare.export_validation( fn, validation() )
+    compare.export_datafile( fn_oclimax )
     kref = { 'authors' : [ 'S.Klemme', 'M.Ahrens' ], 'title' :
              'Low-temperature heat capacities of MgAl2O4 and spinels of the'
              ' MgCr2O4-MgAl2O4 solid solution', 'publication' : 'Physics and'

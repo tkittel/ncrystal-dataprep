@@ -16,19 +16,19 @@ NCMAT v8
 # That entry is the stoichiometric sample (MgO.Al2O3) of the study, with Mg
 # on the tetrahedral and Al on the octahedral sites (normal spinel). Spinel
 # crystals usually have some Mg and Al exchanged (inversion), which is not
-# included here. COD 9007115 and 9001364 (inversion 0.24 and 0.32) have the
-# same cell and O position, but Bragg cross sections 2-3% different.
+# included here. COD 9007115 and 9001364 (inversion 0.24 and 0.32) have
+# nearly the same cell and O position (a 0.05% larger, u 0.3870 and 0.3865
+# against 0.3873), but Bragg cross sections 2-3% different.
 #
 # This crystal structure is also compatible with structure obtained from:
 #
 #    https://www.materialsproject.org/materials/mp-3536
 #
 # The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-# calculation of mp-3536 (without Born charges) in the later version of
-# phonondb [2], made at its relaxed cell. Against the heat capacity measured
-# by Klemme and Ahrens [3] their harmonic heat capacity is -14% on average
-# from 10 to 20K (too stiff), +16% from 30 to 70K (too soft), and +10% from
-# 70 to 100K.
+# calculation of mp-3536 (without Born charges) of phonondb [2], made at its
+# relaxed cell. Against the heat capacity measured by Klemme and Ahrens [3]
+# their harmonic heat capacity is -14% on average from 10 to 20K (too stiff),
+# +16% from 30 to 70K (too soft), and +10% from 70 to 100K.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",
@@ -43,9 +43,9 @@ NCMAT v8
 #
 # The shapes of the anisotropic displacements (uij) of Al and O were
 # calculated with Phonopy for 293K, from the PBEsol phonon calculation of
-# mp-3536 in the later version of phonondb [2]. Only the shapes are used,
-# the magnitudes of the displacements follow from the VDOS curves. The Mg
-# site is cubic (-43m), so its displacements are isotropic (no uij).
+# mp-3536 of phonondb [2]. Only the shapes are used, the magnitudes of the
+# displacements follow from the VDOS curves. The Mg site is cubic (-43m), so
+# its displacements are isotropic (no uij).
 #
 @CELL
   cubic 8.0806

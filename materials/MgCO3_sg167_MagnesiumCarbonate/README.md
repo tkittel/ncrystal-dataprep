@@ -10,18 +10,22 @@
   (`output/MgCO3_sg167_MagnesiumCarbonate.ncmat`): the same structure with
   the cell of the paper, the measured shapes of the anisotropic
   displacements (uij) of all three sites (the file has none, while O is
-  strongly anisotropic), VDOS curves from the force constants of the
-  Materials Project (mp-5348) with the non-analytic term from its Born
-  charges, the phase range up to the decomposition at about 680K (the file
-  says 623K, without a source), and a header following
-  `docs/ncmat_style.md`. The validation page is written for this proposed
-  file as the data file.
+  strongly anisotropic), other VDOS curves, the phase range up to the
+  decomposition at about 680K (the file says 623K, without a source), and
+  a header following `docs/ncmat_style.md`. Two sets of VDOS curves from
+  the same force constants of the Materials Project (mp-5348) are the
+  candidates: A with the non-analytic term from its Born charges (in the
+  output file) and B without it
+  (`output/MgCO3_sg167_MagnesiumCarbonate_mp_nonac.ncmat`). Neither agrees
+  with all measurements, and the choice between them is left to the
+  maintainers (`open.json`). The validation page is written for A as the
+  data file, with B and the curves of phonondb as extra data files.
 - The VDOS curves of the file are much too soft at low energies: their
   harmonic heat capacity is 31% above the measured Cp at 50K and 11% at
   100K, and the measured entropy implies phonon energies 5.5% above those
-  of the curves at room temperature. The proposed curves are 7% and 2%
-  above Cp at these temperatures, and within 0.5% by the entropy. No
-  candidate agrees with all measurements: see Validation.
+  of the curves at room temperature. A and B are 6.9% and 4.8% above Cp
+  at 50K, both 1.9% at 100K, and within 0.5% by the entropy. The trade-off
+  between A and B is set out under Validation.
 - Header problems of the file, to fix with any change of it: dead phonondb
   address, Togo and Tanaka 2015 without DOI, a third author (Kolesnikov)
   wrongly given for the OCLIMAX paper, a line of 81 characters, the name
@@ -182,16 +186,16 @@ steps of 0.01, followed through crossings by eigenvector overlap.
 | Candidate | msd Mg, C, O at 293K [Aa^2] | anisotropy Mg, C, O |
 | --- | --- | --- |
 | NCrystal 4.4.6 (OCLIMAX) | 0.00624, 0.00560, 0.00749 | (no uij) |
-| Materials Project, Born charges (proposed) | 0.00582, 0.00484, 0.00653 | 0.09, 0.17, 0.70 |
+| A: Materials Project, Born charges | 0.00582, 0.00484, 0.00653 | 0.09, 0.17, 0.70 |
 | phonondb, Born charges | 0.00579, 0.00488, 0.00662 | 0.14, 0.21, 0.73 |
-| Materials Project, no LO-TO term | 0.00543, 0.00448, 0.00616 | 0.14, 0.25, 0.76 |
+| B: Materials Project, no LO-TO term | 0.00543, 0.00448, 0.00616 | 0.14, 0.25, 0.76 |
 | phonondb, no LO-TO term | 0.00542, 0.00456, 0.00629 (phonopy) | 0.20, 0.29, 0.79 |
 | Maslen et al. 1995 (Ueq, 295K) | 0.00666, 0.00570, 0.00735 | 0.19, 0.05, 0.73 |
 | Markgraf and Reeder 1985 (Ueq, 297K) | 0.00535, 0.00577, 0.00688 | 0.30, 0.02, 0.86 |
 
 (msd of the data files from NCrystal, the extrapolated phonopy values
-agree within 0.3%.) The mean phonon energies are the same in all new
-candidates within 0.5% (Mg 37.9, C 126.0, O 66.5 to 66.9 meV). The
+agree within 0.3%.) The mean phonon energies are the same in all four
+phonopy calculations within 0.5% (Mg 37.9, C 126.0, O 66.5 to 66.9 meV). The
 calculations give O the measured shape (U33/U11 1.66 to 1.84 against
 1.75 Maslen, 1.98 Markgraf) but Mg and C nearly the reverse of the
 measurements: C more anisotropic (0.17 to 0.29 against 0.02 to 0.05), Mg
@@ -202,10 +206,16 @@ The non-analytic term softens both calculations: it raises the msd by 5
 to 8%. For phonondb this brings the acoustic velocities closer to those
 of the elastic constants (rms deviation 6% against 11% without it), for
 the Materials Project it makes the transverse waves along Gamma-A and
-Gamma-D 20 to 25% too slow (rms 15% against 9%). phonopy's method of Wang
-et al. instead of that of Gonze leaves the acoustic branches of the
-Materials Project transverse branches nearly as without the term (within
-3% at xi=0.02 along a*).
+Gamma-D 20 to 25% too slow (rms 15% against 9%). The files use the
+method of Gonze for the term (the phonopy default). With the method of
+Wang et al. instead (a phonopy option), the two transverse branches of
+the Materials Project along Gamma-A and Gamma-D at xi=0.02 and 0.05 stay
+within 2.4% of those without the term (Gonze: 20 to 34% lower), and the
+longitudinal one is 4 to 7% lower (Gonze: 6 to 10%). Both methods give
+the same LO-TO splitting at Gamma (within 0.001 THz at xi=1e-4, where
+the term shifts modes by up to 3.9 THz), so the change of the acoustic branches
+comes from how the term is combined with these force constants, not from
+the splitting itself.
 
 ![vdos](results/plots/vdos.svg)
 
@@ -217,17 +227,34 @@ Heat capacity and entropy against Hemingway et al. 1977 (per mol of atoms,
 | Candidate | 20K | 30K | 50K | 100K | 200K | 298.15K | dE/E from S, 298.15K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 | +102% | +51% | +31% | +10.6% | +2.8% | +0.4% | +5.5% |
-| Materials Project, Born charges (proposed) | +41% | +8.9% | +6.9% | +1.9% | -0.3% | -1.3% | +0.5% |
+| A: Materials Project, Born charges | +41% | +8.9% | +6.9% | +1.9% | -0.3% | -1.3% | +0.5% |
 | phonondb, Born charges | +44% | +17% | +13% | +4.2% | +0.3% | -1.1% | +1.6% |
-| Materials Project, no LO-TO term | +4.5% | -3.8% | +4.8% | +1.9% | -0.2% | -1.3% | +0.4% |
+| B: Materials Project, no LO-TO term | +4.5% | -3.8% | +4.8% | +1.9% | -0.2% | -1.3% | +0.4% |
 
-Against Robie and Hemingway 1994 at 50K the proposed file is +2.9%. Below
-20K the measured Cp falls below the Debye heat capacity of the elastic
-constants (Debye temperature 744K: 0.189 against 0.169 J/(K mol MgCO3) at
-20K), so the 15 and 20K values are less reliable than the rest. With
-Robie and Hemingway 1995 the entropy implies phonon energies 1.8% and
-5.7% below those of the proposed curves at 600 and 1000K (thermal
-expansion, metastable above 680K).
+Against Robie and Hemingway 1994 (natural crystals), Cv/Cp-1, and the
+Debye temperature at 0 K of the curves (from Cv/T^3 at 1K), against 744K
+from the elastic constants of Sanchez-Valle et al. 2011:
+
+| Candidate | 25K | 30K | 40K | 50K | 70K | 100K | theta0 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| NCrystal 4.4.6 | +72% | +58% | +35% | +26% | +17% | +10.5% | 612K |
+| A: Materials Project, Born charges | +20.7% | +13.4% | +4.3% | +2.9% | +2.6% | +1.8% | 620K |
+| phonondb, Born charges | +28% | +22% | +11.8% | +8.9% | +6.5% | +4.1% | 684K |
+| B: Materials Project, no LO-TO term | -0.9% | +0.1% | -0.6% | +0.9% | +2.2% | +1.8% | 809K |
+
+B is within -1.5 to +2.2% of this data set from 25 to 340K, and within
+-5.7 to +4.8% of that of Hemingway et al. from 25 to 100K. Below 70K the
+two data sets differ by -4.8 to +4.0%, as much as B differs from either.
+The Debye temperatures order the low-energy modes as the transverse
+sound velocities do (below): A has 1.73 times the low-energy VDOS of the
+elastic constants ((744/620)^3), B 0.78 times.
+
+Below 20K the measured Cp falls below the Debye heat capacity of the
+elastic constants (0.189 against 0.169 J/(K mol MgCO3) at 20K), so the
+15 and 20K values are less reliable than the rest. With Robie and
+Hemingway 1995 the entropy implies phonon energies 1.8% and 5.7% below
+those of A at 600 and 1000K (B 1.9% and 5.8%, thermal expansion,
+metastable above 680K).
 
 Cp - Cv = T V beta^2 K, with the volume expansion of the cells of
 Markgraf and Reeder 1985 (Table 1: 2.85(57)e-5/K from 24 to 200 C,
@@ -238,13 +265,17 @@ constants of Sanchez-Valle et al. 2011 (112 GPa), is 1.0% of Cp at
 | Candidate | 298.15K (Hemingway et al. 1977) | 600K (Robie and Hemingway 1995) |
 | --- | --- | --- |
 | NCrystal 4.4.6 | +1.4% (Cv/Cp-1 +0.4%) | -1.5% (-4.2%) |
-| Materials Project, Born charges (proposed) | -0.3% (-1.3%) | -2.1% (-4.7%) |
+| A: Materials Project, Born charges | -0.3% (-1.3%) | -2.1% (-4.7%) |
 | phonondb, Born charges | -0.0% (-1.0%) | -2.1% (-4.7%) |
-| Materials Project, no LO-TO term | -0.3% (-1.3%) | -2.1% (-4.7%) |
+| B: Materials Project, no LO-TO term | -0.3% (-1.3%) | -2.1% (-4.7%) |
 
-With the Cp - Cv term the new candidates match the room temperature heat
-capacity within 0.3%. The error of the expansion coefficient (20%) makes
-that of Cp - Cv about 40%, so the term does not separate them.
+With the Cp - Cv term the three phonopy candidates match the room
+temperature heat capacity within 0.3%. The error of the expansion
+coefficient (20%) makes that of Cp - Cv about 40%, so the term does not
+separate them. With beta proportional to Cv (a constant Grueneisen
+parameter), Cp - Cv exceeds the largest difference between the Cv of A,
+B and phonondb above about 210K (0.56% of Cv against 0.54% at 210K), so
+the heat capacity plot of the validation page ends there.
 
 ![heat capacity](results/plots/heatcapacity.svg)
 
@@ -254,40 +285,52 @@ Maslen et al. 1995 at 295K (Mg, C, O):
 | Candidate | Maslen 295K |
 | --- | --- |
 | NCrystal 4.4.6 | -6%, -1%, +2% |
-| Materials Project, Born charges (proposed) | -12%, -15%, -11% |
+| A: Materials Project, Born charges | -12%, -15%, -11% |
 | phonondb, Born charges | -13%, -14%, -9% |
-| Materials Project, no LO-TO term | -18%, -21%, -16% |
+| B: Materials Project, no LO-TO term | -18%, -21%, -16% |
 
 and against Markgraf and Reeder 1985 (Table 4, Mg, C, O):
 
 | Candidate | 24C (297K) | 200C (473K) | 300C (573K) | 400C (673K) | 500C (773K) |
 | --- | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 | +18%, -2%, +10% | +22%, +13%, +22% | +18%, +14%, +21% | +11%, +12%, +14% | +4%, +7%, +9% |
-| Materials Project, Born charges (proposed) | +10%, -15%, -4% | +14%, -4%, +5% | +10%, -3%, +4% | +3%, -5%, -2% | -4%, -9%, -6% |
+| A: Materials Project, Born charges | +10%, -15%, -4% | +14%, -4%, +5% | +10%, -3%, +4% | +3%, -5%, -2% | -4%, -9%, -6% |
 | phonondb, Born charges | +10%, -15%, -3% | +13%, -3%, +7% | +9%, -2%, +6% | +3%, -4%, 0% | -4%, -8%, -5% |
-| Materials Project, no LO-TO term | +3%, -22%, -10% | +6%, -12%, -1% | +2%, -11%, -2% | -4%, -13%, -8% | -11%, -17%, -12% |
+| B: Materials Project, no LO-TO term | +3%, -22%, -10% | +6%, -12%, -1% | +2%, -11%, -2% | -4%, -13%, -8% | -11%, -17%, -12% |
 | Ueq measured [Aa^2] | 0.00535, 0.00577, 0.00688 | 0.00780, 0.00734, 0.00931 | 0.00965, 0.00859, 0.01123 | 0.01197, 0.01010, 0.01383 | 0.01465, 0.01204, 0.01660 |
 | error [Aa^2] | 0.00020, 0.00047, 0.00022 | 0.00020, 0.00036, 0.00022 | 0.00020, 0.00036, 0.00020 | 0.00020, 0.00036, 0.00023 | 0.00023, 0.00027, 0.00027 |
 
 The rise from 297 to 773K does not depend on static offsets such as
 extinction or bonding density, which are largely the same at all
-temperatures in one refinement (Aa^2, measured rise over calculated in brackets):
+temperatures in one refinement (Aa^2, measured rise over calculated in
+brackets):
 
 | | Mg | C | O |
 | --- | --- | --- | --- |
 | Markgraf and Reeder (Ueq) | 0.00930 | 0.00627 | 0.00972 |
 | NCrystal 4.4.6 | 0.00892 (1.04) | 0.00725 (0.86) | 0.01047 (0.93) |
-| Materials Project, Born charges (proposed) | 0.00825 (1.13) | 0.00605 (1.04) | 0.00892 (1.09) |
+| A: Materials Project, Born charges | 0.00825 (1.13) | 0.00605 (1.04) | 0.00892 (1.09) |
 | phonondb, Born charges | 0.00819 (1.14) | 0.00611 (1.03) | 0.00907 (1.07) |
-| Materials Project, no LO-TO term | 0.00761 (1.22) | 0.00545 (1.15) | 0.00831 (1.17) |
+| B: Materials Project, no LO-TO term | 0.00761 (1.22) | 0.00545 (1.15) | 0.00831 (1.17) |
 
 Thermal expansion softens the phonons, so the measured rise should be
-somewhat larger than a harmonic one: the entropy implies phonon energies
-1.8% below the proposed curves at 600K and 5.7% at 1000K, which raises
-the msd by about 4% and 11%. The proposed curves and
-phonondb (ratios 1.03 to 1.14) fit this, the curves without the
-non-analytic term (1.15 to 1.22) are too stiff, and those of the file
-(0.86 to 1.04) too soft for C and O.
+larger than a harmonic one. With the mean softening implied by the
+measured entropy (Hemingway et al. at 297K, Robie and Hemingway 1995 at
+773K, msd scaled by (1 + dE/E)^-2 at both), a rise of about 1.12 to 1.13
+times the harmonic one is expected for A and B (1.10 to 1.11 for
+phonondb, 1.04 to 1.05 for the file). With the errors of the Ueq the
+measured ratios of A are 1.13(4), 1.04(9) and 1.09(4), those of B
+1.22(4), 1.15(10) and 1.17(4) (Mg, C, O). A is within 1.0 standard
+deviations of the estimate for all three elements. For B the measured
+rise exceeds it by 2.5 standard deviations for Mg, 1.1 for O and 0.2 for
+C. The curves of the file are 2.5 and 3.5 standard deviations below for
+C and O. The estimate rests on one series of refinements without
+extinction correction and on a uniform softening of all modes.
+
+A and B have the same mean phonon energies within 0.2% (Mg 37.96 and
+37.91, C 125.99 and 125.94, O 66.88 and 66.87 meV), so the 6 to 8%
+larger msd of A come from its softer low-energy modes, those that put
+its Cv above Cp below 50K.
 
 Cells of Markgraf and Reeder (Table 1): a from 4.635(2) to 4.650(1) Aa
 and c from 15.019(3) to 15.186(2) Aa between 24 and 500 C, mean linear
@@ -316,68 +359,94 @@ taken negative in the axes of the file (x along a, O at x,0,1/4), as all
 four calculations show: their slowest transverse wave is slower along
 Gamma-A than along Gamma-D, which needs C14 < 0 in these axes. With C14 >
 0 the rms deviations below would be 14%, 9%, 11% and 14% instead of 15%,
-6%, 9% and 11%, so the choice of the proposal does not depend on it. Calculated/measured - 1, Gamma-Z TA, TA, LA, Gamma-A TA1, TA2,
-LA, Gamma-D TA1, TA2, LA:
+6%, 9% and 11%, so the order of A, B and phonondb does not depend on it.
+Calculated/measured - 1, Gamma-Z TA, TA, LA, Gamma-A TA1, TA2, LA,
+Gamma-D TA1, TA2, LA:
 
 | Candidate | deviations | rms |
 | --- | --- | --- |
-| Materials Project, Born charges (proposed) | -1 -1 -1, -20 -23 -4, -20 -25 -1 % | 15% |
+| A: Materials Project, Born charges | -1 -1 -1, -20 -23 -4, -20 -25 -1 % | 15% |
 | phonondb, Born charges | -2 -2 -1, -2 -16 +2, -1 0 -4 % | 6% |
-| Materials Project, no LO-TO term | -6 -6 0, +12 +17 +6, +6 +13 +6 % | 9% |
+| B: Materials Project, no LO-TO term | -6 -6 0, +12 +17 +6, +6 +13 +6 % | 9% |
 | phonondb, no LO-TO term | -2 -2 +11, +4 +17 +7, +10 +23 +1 % | 11% |
 
 Lowest phonon energy at F (the end of Gamma-D) against 22.4 meV
-measured by Stekiel et al. 2019 (p. 5): Materials Project with Born
-charges (proposed) 20.6 meV (-8.0%), phonondb 21.1 meV (-5.7%, with or
-without the non-analytic term, the same as the 21.1 meV of the paper's
-own calculation), Materials Project without the term 20.8 meV (-7.2%).
+measured by Stekiel et al. 2019 (p. 5): A 20.6 meV (-8.0%), phonondb
+21.1 meV (-5.7%, with or without the non-analytic term, the same as the
+21.1 meV of the paper's own calculation), B 20.8 meV (-7.2%).
 All calculations are too soft at F by 6 to 8%, in line with their heat
 capacity above Cp at low temperatures. One number does not separate the
 candidates: the measured branch is a figure only.
 
 ![dispersion](results/plots/dispersion.svg)
 
-Total cross sections of the file and the proposed one at 293.15 and 77K
+Total cross sections of the file and of A at 293.15 and 77K
 (`plots/xs.svg`). No measurements exist to compare with.
 
 ![xs](results/plots/xs.svg)
 
-Choice: no candidate agrees with all measurements. The proposed curves
-(Materials Project with its Born charges, as the Materials Project uses
-them) are the best compromise: heat capacity within +1.9 to +8.9% from 30
-to 100K (+2.9% against the natural crystal at 50K), entropy within 0.5% at
-room temperature,
-msd as close to the X-ray values as phonondb, but with the transverse
-sound waves along Gamma-A and Gamma-D 20 to 25% too slow. phonondb has the
-best sound velocities but a heat capacity 13% above Cp at 50K and 4% at
-100K. The Materials Project force constants without the non-analytic term
-fit the heat capacity best (within -4 to +5% from 20 to 100K) but give
-msd 3% above to 22% below the X-ray values and lack the LO-TO splitting. The
-curves of the file are far too soft by the heat capacity and entropy,
-although their msd match the X-ray values (by being too soft). The
-measurements added since (msd from 297 to 773K, Cp - Cv, the energy at F)
-do not change this: the proposed curves and phonondb rise with
-temperature as measured and both are 6 to 8% soft at F. The
-alternatives are on the validation page as extra data files.
+### A or B
+
+| Measurement | A (with the term) | B (without it) | phonondb |
+| --- | --- | --- | --- |
+| Cv/Cp-1, Hemingway et al. 1977, 25, 30, 50K | +14.8, +8.9, +6.9% | -5.7, -3.8, +4.8% | +21.9, +17.1, +13.2% |
+| Cv/Cp-1, Robie and Hemingway 1994, 25, 30, 50K | +20.7, +13.4, +2.9% | -0.9, +0.1, +0.9% | +28.1, +21.9, +8.9% |
+| Cv/Cp-1 at 100K, 1977 and 1994 | +1.9, +1.8% | +1.9, +1.8% | +4.2, +4.1% |
+| Debye temperature at 0 K (elastic 744K) | 620K | 809K | 684K |
+| dE/E from the entropy at 298.15K | +0.5% | +0.4% | +1.6% |
+| msd/Ueq-1, Maslen et al., 295K (Mg, C, O) | -12, -15, -11% | -18, -21, -16% | -13, -14, -9% |
+| msd/Ueq-1, Markgraf and Reeder, 297K | +10, -15, -4% | +3, -22, -10% | +10, -15, -3% |
+| msd rise 297-773K, measured/harmonic | 1.13, 1.04, 1.09 | 1.22, 1.15, 1.17 | 1.14, 1.03, 1.07 |
+| expected from the entropy | 1.12-1.13 | 1.12-1.13 | 1.10-1.11 |
+| sound velocities, rms (TA along Gamma-A, Gamma-D) | 15% (-20 to -25%) | 9% (+6 to +17%) | 6% (-16 to 0%) |
+| lowest energy at F (22.4 meV measured) | -8.0% | -7.2% | -5.7% |
+| LO-TO splitting | yes | no | yes |
+
+No candidate agrees with all measurements. A follows the measured rise
+of the msd with temperature and is closer to the absolute X-ray msd, but
+its low-energy modes are too soft: Cv 15 to 21% above Cp at 25K, Debye
+temperature 620K against 744K, transverse sound waves along Gamma-A and
+Gamma-D 20 to 25% too slow. Its larger msd come from these modes (same
+mean energies as B). B is within -5.7 to +4.8% of Hemingway et al. and
+-1.5 to +2.2% of Robie and Hemingway from 25K, where the two data sets
+differ by up to 4.8%, but its Debye temperature is 9%
+above that of the elastic constants, its transverse waves are 6 to 17%
+too fast, its msd are 16 to 21% below the refinement of Maslen et al.,
+and the measured rise of Mg exceeds its estimate by 2.5 standard
+deviations. The missing LO-TO splitting changes the VDOS little: the Cv
+of A and B agree within 0.05% from 100K on and their entropies at
+298.15K within 0.2%. The difference at low energies comes from how the
+term is combined with these force constants (Dynamics). phonondb has
+the best sound velocities and energy at F, but a Cv 9 to 13% above Cp
+at 50K. The curves of the file are far too soft by the heat capacity and
+entropy, although their msd match the X-ray values. All three are on the
+validation page. Taking B means `proposed = 'mp_nonac'` in
+`scripts/produce.py` and swapping the names of A and B in the page texts
+of `scripts/plots.py`.
 
 ## Open issues
 
-- Apply the proposed file (or keep the curves of the file with a header
-  fix): `open.json`.
-- The low temperature heat capacity of all candidates is above Cp, the
-  lowest energy at F is 6 to 8% below the measured one, and the measured
-  Ueq of C at room temperature are about 15% above all calculations (while
-  their rise to 773K agrees within 4%): neutron displacements or a
-  tabulated dispersion would settle which part of the spectrum is wrong.
-  The dispersion of Stekiel et al. 2019 is a figure only.
+- Apply the proposed file with the VDOS curves A or B (or those of
+  phonondb), or keep the curves of the file with a header fix:
+  `open.json`.
+- The low temperature heat capacity of A and phonondb is above Cp (B is
+  within about 2% of that of the natural crystals), the lowest energy at
+  F is 6 to 8% below the measured one in all calculations, and all of
+  them give the msd of C 14 to 21% below the Ueq of Maslen et al. (the
+  measured rise to 773K is 1.03 to 1.15 times theirs): neutron
+  displacements or a tabulated dispersion would settle which part of the
+  spectrum is wrong. The dispersion of Stekiel et al. 2019 is a figure
+  only.
 - The COD 9007692 cell (c=15.002 against 15.007 Aa in the paper), for
   UPSTREAM_ERRORS.md.
 - With their Born charges (Gonze method), the force constants of the
   Materials Project give transverse acoustic waves along Gamma-A and
   Gamma-D 20 to 25% slower than the elastic constants, while phonondb with
-  its Born charges is within 6% rms (see Validation). Whether other files
-  made from Materials Project force constants with Born charges show the
-  same is a question for all of them, not for this file alone.
+  its Born charges is within 6% rms (see Validation). With the method of
+  Wang et al. they stay within 2.4% of those without the term. Whether
+  other files made from Materials Project force constants with Born
+  charges show the same is a question for all of them, not for this file
+  alone.
 
 ## References
 

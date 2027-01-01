@@ -16,8 +16,9 @@ NCMAT v8
 # That entry is the stoichiometric sample (MgO.Al2O3) of the study, with Mg
 # on the tetrahedral and Al on the octahedral sites (normal spinel). Spinel
 # crystals usually have some Mg and Al exchanged (inversion), which is not
-# included here. COD 9007115 and 9001364 (inversion 0.24 and 0.32) have the
-# same cell and O position, but Bragg cross sections 2-3% different.
+# included here. COD 9007115 and 9001364 (inversion 0.24 and 0.32) have
+# nearly the same cell and O position (a 0.05% larger, u 0.3870 and 0.3865
+# against 0.3873), but Bragg cross sections 2-3% different.
 #
 # This crystal structure is also compatible with structure obtained from:
 #
@@ -33,9 +34,7 @@ NCMAT v8
 #  [1]: "First principles phonon calculations in materials science",
 #        Atsushi Togo and Isao Tanaka, Scr. Mater., 108, 1-5 (2015)
 #  [2]: Kyoto University database of phonon calculations (phonondb), files
-#       for MgAl2O4 (mp-3536) of its version of 2018-04-17. A later version
-#       is at:
-#     https://mdr.nims.go.jp/datasets/3ea18722-a4c2-4189-a560-cef0d58f4d0f
+#       for MgAl2O4 (mp-3536) of its version of 2018-04-17.
 #  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
 #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 #       Chemical Theory and Computation 16 (2020) 5212,
@@ -44,12 +43,15 @@ NCMAT v8
 #       and spinels of the MgCr2O4-MgAl2O4 solid solution", Physics and
 #       Chemistry of Minerals 34 (2007) 59,
 #       https://doi.org/10.1007/s00269-006-0128-4
+#  [5]: phonondb, PBEsol phonon calculation of MgAl2O4 (mp-3536) on NIMS
+#       MDR:
+#     https://mdr.nims.go.jp/datasets/3ea18722-a4c2-4189-a560-cef0d58f4d0f
 #
 # The shapes of the anisotropic displacements (uij) of Al and O were
 # calculated with Phonopy for 293K, from the PBEsol phonon calculation of
-# mp-3536 in the later version of phonondb [2]. Only the shapes are used,
-# the magnitudes of the displacements follow from the VDOS curves. The Mg
-# site is cubic (-43m), so its displacements are isotropic (no uij).
+# mp-3536 of phonondb [5]. Only the shapes are used, the magnitudes of the
+# displacements follow from the VDOS curves. The Mg site is cubic (-43m), so
+# its displacements are isotropic (no uij).
 #
 @CELL
   cubic 8.0806

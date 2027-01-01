@@ -28,9 +28,10 @@
 # structure of Maslen et al. 1995 with the c of the paper (15.007Aa, the
 # COD entry has 15.002Aa), the shapes of their measured anisotropic
 # displacements (uij), VDOS curves of the Materials Project force
-# constants, header following docs/ncmat_style.md. And the alternative
-# MgCO3_sg167_MagnesiumCarbonate_phonondb.ncmat, the same with the VDOS
-# curves of phonondb, shown on the validation page.
+# constants, header following docs/ncmat_style.md. And the same with the
+# other VDOS curves of the Materials Project (fn_other) and with those of
+# phonondb (MgCO3_sg167_MagnesiumCarbonate_phonondb.ncmat), shown on the
+# validation page.
 
 import json
 
@@ -41,8 +42,9 @@ from ncdataprep import compare, matutils, phonons, review
 
 fn = 'MgCO3_sg167_MagnesiumCarbonate.ncmat'
 fn_phonondb = fn.replace( '.ncmat', '_phonondb.ncmat' )
-# The calculation behind the proposed file, and the other one of the
-# Materials Project (with or without the non-analytic term).
+# The calculation behind the proposed file, 'mp' (with the non-analytic
+# term) or 'mp_nonac' (without it), and the other one. The choice between
+# the two is open (open.json): the page is written for 'mp'.
 proposed = 'mp'
 other = 'mp_nonac' if proposed == 'mp' else 'mp'
 fn_other = fn.replace( '.ncmat', f'_{other}.ncmat' )

@@ -24,10 +24,13 @@
 
 
 # Writes MgAl2O4_sg227_MAS.ncmat: structure of Ishii et al. (1982, COD
-# 9005767) with its representative positions, VDOS curves of the earlier
-# file, and shapes of the displacements (uij) of Al and O from phonondb
-# (scripts/phonons.py). Also output/MgAl2O4_sg227_MAS.ncmat with the
-# proposed dynamics: the VDOS curves of the later phonondb entry.
+# 9005767) with its representative positions, VDOS curves of the file of
+# NCrystal 4.4.6, and shapes of the displacements (uij) of Al and O from the
+# phonondb entry on NIMS MDR (scripts/phonons.py). Also
+# output/MgAl2O4_sg227_MAS.ncmat with the proposed dynamics, the VDOS
+# curves of that phonondb entry, and output/MgAl2O4_sg227_MAS_oclimax.ncmat,
+# a copy of the file with the curves of NCrystal 4.4.6, shown on the
+# validation page.
 
 import json
 
@@ -38,6 +41,7 @@ from phonons import a, sites
 from ncdataprep import compare, matutils, phonons
 
 fn = 'MgAl2O4_sg227_MAS.ncmat'
+fn_oclimax = fn.replace( '.ncmat', '_oclimax.ncmat' )
 fractions = { 'Mg' : 1 / 7, 'Al' : 2 / 7, 'O' : 4 / 7 }
 
 header = """
@@ -57,8 +61,9 @@ Structure converted from:
 That entry is the stoichiometric sample (MgO.Al2O3) of the study, with Mg
 on the tetrahedral and Al on the octahedral sites (normal spinel). Spinel
 crystals usually have some Mg and Al exchanged (inversion), which is not
-included here. COD 9007115 and 9001364 (inversion 0.24 and 0.32) have the
-same cell and O position, but Bragg cross sections 2-3% different.
+included here. COD 9007115 and 9001364 (inversion 0.24 and 0.32) have
+nearly the same cell and O position (a 0.05% larger, u 0.3870 and 0.3865
+against 0.3873), but Bragg cross sections 2-3% different.
 
 This crystal structure is also compatible with structure obtained from:
 
@@ -68,9 +73,9 @@ VDOS
 
 The shapes of the anisotropic displacements (uij) of Al and O were
 calculated with Phonopy for 293K, from the PBEsol phonon calculation of
-mp-3536 in the later version of phonondb [2]. Only the shapes are used,
-the magnitudes of the displacements follow from the VDOS curves. The Mg
-site is cubic (-43m), so its displacements are isotropic (no uij).
+mp-3536 of phonondb [NIMS]. Only the shapes are used, the magnitudes of the
+displacements follow from the VDOS curves. The Mg site is cubic (-43m), so
+its displacements are isotropic (no uij).
 """
 
 ref1 = """\
@@ -95,22 +100,23 @@ and {mid} from 50 to 100K.
 References:
 """ + ref1 + """\
  [2]: Kyoto University database of phonon calculations (phonondb), files
-      for MgAl2O4 (mp-3536) of its version of 2018-04-17. A later version
-      is at:
-    https://mdr.nims.go.jp/datasets/3ea18722-a4c2-4189-a560-cef0d58f4d0f
+      for MgAl2O4 (mp-3536) of its version of 2018-04-17.
  [3]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
       Chemical Theory and Computation 16 (2020) 5212,
       https://doi.org/10.1021/acs.jctc.0c00569
- [4]: """ + ref_klemme.lstrip()
+ [4]: """ + ref_klemme.lstrip() + """\
+ [5]: phonondb, PBEsol phonon calculation of MgAl2O4 (mp-3536) on NIMS
+      MDR:
+    https://mdr.nims.go.jp/datasets/3ea18722-a4c2-4189-a560-cef0d58f4d0f
+"""
 
 vdos_new = """\
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
-calculation of mp-3536 (without Born charges) in the later version of
-phonondb [2], made at its relaxed cell. Against the heat capacity measured
-by Klemme and Ahrens [3] their harmonic heat capacity is {lo} on average
-from 10 to 20K (too stiff), {lo2} from 30 to 70K (too soft), and {mid} from
-70 to 100K.
+calculation of mp-3536 (without Born charges) of phonondb [2], made at its
+relaxed cell. Against the heat capacity measured by Klemme and Ahrens [3]
+their harmonic heat capacity is {lo} on average from 10 to 20K (too stiff),
+{lo2} from 30 to 70K (too soft), and {mid} from 70 to 100K.
 
 References:
 """ + ref1 + """\
@@ -137,11 +143,13 @@ def klemme_dev( curves, lo, hi ):
                      for t in T[m] ] )
     return ( cv / ( cp[m] / 7 ) - 1 ).mean()
 
-def text( vdos, curves, ranges ):
+def text( vdos, curves, ranges, nims ):
     # The header with the VDOS paragraph, its numbers (key: range of
-    # temperatures) filled in.
+    # temperatures) filled in, and nims the reference to the phonondb entry
+    # on NIMS MDR.
     return header.replace( 'VDOS\n', vdos.format( **{
-        k : f'{klemme_dev( curves, *r ):+.0%}' for k, r in ranges.items() } ) )
+        k : f'{klemme_dev( curves, *r ):+.0%}' for k, r in ranges.items() } )
+                           ).replace( '[NIMS]', nims )
 
 def uij( site ):
     return [ float( f'{u:.4g}' ) if abs( u ) > 1e-8 else 0.0
@@ -172,15 +180,17 @@ def main():
     keys = f.read_text().splitlines()[2].split()[3:]
     c_new = { el : phonons.ncmat_vdos( f, keys.index( el ) + 1 )
               for el in ( 'Mg', 'Al', 'O' ) }
-    for c, vdos, ranges, where in (
+    for c, vdos, ranges, nims, outs in (
             ( c_old, vdos_old, { 'lo' : ( 10, 50 ), 'mid' : ( 50, 100 ) },
-              'results' ),
+              '[5]', ( ( fn, 'results' ), ( fn_oclimax, 'output' ) ) ),
             ( c_new, vdos_new, { 'lo' : ( 10, 20 ), 'lo2' : ( 30, 70 ),
-                                 'mid' : ( 70, 100 ) }, 'output' ) ):
-        comp = composer( text( vdos, c, ranges ) )
+                                 'mid' : ( 70, 100 ) }, '[2]',
+              ( ( fn, 'output' ), ) ) ):
+        comp = composer( text( vdos, c, ranges, nims ) )
         for el, v in c.items():
             comp.set_dyninfo_vdos( el, *v )
-        matutils.write_ncmat( comp, fn, where = where )
+        for name, where in outs:
+            matutils.write_ncmat( comp, name, where = where )
 
 if __name__ == '__main__':
     main()

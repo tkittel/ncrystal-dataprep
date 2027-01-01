@@ -25,12 +25,12 @@
 # without uij), Si-O and Mg-O distances, VDOS curves (of the file, of
 # phonondb and of the Materials Project), heat capacity and entropy against
 # NIST-JANAF, msd against the measured displacements, and total cross
-# sections of the old and new file. Also a check of the uij orientation
-# with independent structure factors, the comparison with the heat capacity
-# of Robie et al. 1982, and the files for ncrystal-datalib: validation
-# plots (for the proposal with the curves of phonondb), the data of Robie et
-# al. 1982, NIST-JANAF and two refinements, and the file with the curves of
-# NCrystal 4.4.6.
+# sections of the files of NCrystal 4.4.6 and results/. Also a check of the
+# uij orientation with independent structure factors, the comparison with
+# the heat capacity of Robie et al. 1982, and the files for ncrystal-datalib:
+# validation plots (for the proposal with the curves of phonondb), the data
+# of Robie et al. 1982, NIST-JANAF and three refinements, and the file with
+# the curves of NCrystal 4.4.6.
 
 import json
 
@@ -149,9 +149,9 @@ def files():
     return ( ( compare.old( 'NCrystal 4.4.6' ),
                matutils.subdir( 'input' ) / fn ),
              ( compare.candidate( 'curves of the file (phonondb 2018,'
-                                  ' OCLIMAX), new structure' ),
+                                  ' OCLIMAX), structure of Fujino et al.' ),
                matutils.subdir( 'results' ) / fn ),
-             ( compare.proposed( 'phonondb mp-2895 (PBEsol), new structure' ),
+             ( compare.proposed( 'phonondb mp-2895 (PBEsol)' ),
                matutils.subdir( 'output' ) / fn ) )
 
 # Molar mass of Mg2SiO4 (g/mol) used by Robie et al. 1982 (p. 472), for the
@@ -200,6 +200,42 @@ def robie_numbers( f ):
     return ( T, 7 * compare.cv_file( f, T ) / cp - 1,
              compare.softening_file( f, T, S / 7 ) )
 
+# Volume expansion coefficient (1/K) and isothermal bulk modulus (Pa) of
+# forsterite as compiled by Akaogi et al. 2007 (Table 7, p. 178): alpha_T =
+# a0 + a1 T + a2 / T^2 (Suzuki 1975), K_0T = 128.0 GPa (Meng et al. 1993,
+# taken at 298 K) and dK_T/dT = -0.0206 GPa/K.
+def beta_v( T ):
+    return 3.060e-5 + 7.960e-9 * T - 0.5782 / T**2
+
+def bulk( T ):
+    return 1e9 * ( 128.0 - 2.06e-2 * ( T - 298.15 ) )
+
+def cp_cv( f, T ):
+    # Cp - Cv = T V beta^2 K_T (J/(K mol Mg2SiO4)), with V of data file f.
+    T = np.asarray( T, dtype = float )
+    return 7 * compare.cp_minus_cv( f, T, beta_v( T ), bulk( T ) )
+
+def cp_cv_numbers():
+    # Cp - Cv at 298.15 K (absolute and relative to Cp of Table 5), the
+    # temperature (to 10 K) where it reaches the difference between the Cv
+    # of the two sets of curves (Table 5 rows from 250 K), and the mean,
+    # lowest and highest Cv/(Cp - (Cp - Cv)) - 1 of each set of curves
+    # against the measured points from 300 K.
+    fo, f = ( f for _, f in files()[1:] )
+    T, cp, _ = robie_smoothed()
+    sel = T >= 250
+    T, cp = T[sel], cp[sel]
+    d = cp_cv( f, T ) / cp
+    diff = 7 * abs( compare.cv_file( fo, T ) - compare.cv_file( f, T ) ) / cp
+    t = crossing( T, diff - d )
+    i = list( T ).index( 298.15 )
+    Tm, cpm = robie_measured()
+    m = Tm >= 300
+    cvm = cpm[m] - cp_cv( f, Tm[m] )
+    r = [ 7 * compare.cv_file( x, Tm[m] ) / cvm - 1 for x in ( f, fo ) ]
+    return ( cp[i] * d[i], d[i], round( t, -1 ),
+             [ ( x.mean(), x.min(), x.max() ) for x in r ] )
+
 def theta0_measured():
     # Debye temperatures of Cp/T^3 of the measured points from 8.4 to 13.8 K
     # (the three lowest points scatter: 7.66 K is printed below 6.23 K).
@@ -224,20 +260,21 @@ def phonondb():
                        .read_text() )
 
 def without_uij():
-    # The new file without uij (isotropic displacements).
+    # The file of results/ without uij (isotropic displacements).
     new = NC.createInfo( str( matutils.subdir( 'results' ) / fn ) )
     c = produce.composer( '', with_uij = False )
     c.transfer_dyninfo_objects( new, strict = True )
     return NC.directLoad( c.create_ncmat(), 'temp=293.15K;comp=bragg' )
 
 def structures():
-    # (label, loaded material, line style) of the new and old file and of
-    # the CIF files, all with the dynamics of the new file.
+    # (label, loaded material, line style) of the files of results/ and of
+    # NCrystal 4.4.6 and of the CIF files, all with the dynamics of the file
+    # of results/.
     inp = matutils.subdir( 'input' )
     new = load( matutils.subdir( 'results' ) / fn, ';comp=bragg' )
-    out = [ ( 'new file', new, '-' ),
-            ( 'new file without uij', without_uij(), '-.' ),
-            ( f'old file, {old_label}', load( inp / fn, ';comp=bragg' ),
+    out = [ ( fn, new, '-' ),
+            ( f'{fn} without uij', without_uij(), '-.' ),
+            ( f'NCrystal 4.4.6, {old_label}', load( inp / fn, ';comp=bragg' ),
               '-' ) ]
     for lbl, f in cifs:
         out.append( ( lbl, plots.bragg_from_cif( inp / f, new.info ),
@@ -270,8 +307,8 @@ def plot_structures( plt, structs ):
                    f'{structs[ref_index][0]} '
                    f'{np.abs( xs - ref ).mean() / ref.mean():.2%} (0.5-7Aa)' )
     a, b = ( m.scatter.xsect( wl = wl ) for _, m, _ in structs[:2] )
-    print( 'Bragg cross section without uij: mean |difference| to the new '
-           f'file {np.abs( b - a ).mean() / a.mean():.2%} (0.5-7Aa)' )
+    print( 'Bragg cross section without uij: mean |difference| to '
+           f'{fn} {np.abs( b - a ).mean() / a.mean():.2%} (0.5-7Aa)' )
     axs[0].set_ylabel( 'Bragg cross section [barn/atom]' )
     axs[0].set_title( f'{name} at 293.15 K, structures compared' )
     axs[0].legend( frameon = False, fontsize = 7 )
@@ -356,7 +393,8 @@ def plot_msd( plt ):
     plots.save( fig, 'msd.svg' )
 
 def plot_xs( plt ):
-    # Total cross sections of the old and new file, at 293.15 and 77 K.
+    # Total cross sections of the files of NCrystal 4.4.6 and results/, at
+    # 293.15 and 77 K.
     wl = np.linspace( 0.3, 8.0, 771 )
     fig, axs = plt.subplots( 2, 1, figsize = ( 6.4, 5.4 ),
                              layout = 'constrained' )
@@ -389,6 +427,13 @@ def summary():
             f'{t:g}K Cv/Cp-1 {100 * x:+.1f}% energies {100 * y:+.2f}%'
             for t, x, y in zip( T, c, d, strict = True )
             if t in ( 20, 30, 50, 100, 200, 298.15, 380 ) ) )
+    dcv, dcv_rel, tmax, cr = cp_cv_numbers()
+    print( f'Cp - Cv at 298.15 K: {dcv:.3f} J/(K mol), {100 * dcv_rel:.2f}%'
+           f' of Cp, reaches the difference between the curves at {tmax:.0f}'
+           ' K. Cv/(Cp - (Cp - Cv)) - 1 from 300 to 385 K, proposal and'
+           ' curves of the file: ' + ', '.join(
+               f'{100 * a:+.1f}% ({100 * b:+.1f}% to {100 * c:+.1f}%)'
+               for a, b, c in cr ) )
     print( 'Debye temperatures of Cp/T^3, 8.4 to 13.8 K: ' + ', '.join(
         f'{x:.0f}' for x in theta0_measured() ) )
     T, cp = robie_measured()
@@ -484,6 +529,7 @@ def validation():
     sro = robie_numbers( fo )[2]
     i298 = list( Tr ).index( 298.15 )
     th = theta0_measured()
+    dcv, dcv_rel, tmax, ( cr, cro ) = cp_cv_numbers()
     rng = lambda r: ', '.join( # noqa: E731
         f'{sgn( x[0] )} from {lo} to {hi} K'
         for ( lo, hi ), x in zip( RANGES[1:], r[1:], strict = True ) )
@@ -510,12 +556,20 @@ def validation():
         f' file in NCrystal 4.4.6 ({rng( ro )}). Cp/T^3 of the points from'
         f' 8.4 to 13.8 K gives Debye temperatures of {th.min():.0f} to'
         f' {th.max():.0f} K (768(15) K stated), the curves'
-        f' {theta0_file( f ):.0f} K at 0 K. Against NIST-JANAF Cv falls'
-        f' below Cp above {t0:.0f} K ({t1:.0f} K for the curves of the'
-        ' file), as Cp exceeds the harmonic Cv by thermal expansion and'
-        ' anharmonicity, and the two sets of curves differ by at most'
-        f' {pct( abs( c[sel] - cpd[sel] ).max() )} from 600 to 1000 K, so'
-        ' the plot ends at 600 K.' )
+        f' {theta0_file( f ):.0f} K at 0 K. Cp - Cv = T V beta^2 K_T, with'
+        ' the volume expansion and isothermal bulk modulus compiled by'
+        ' Akaogi et al. 2007 (Table 7), is'
+        f' {dcv:.2f} J/(K mol) at 298.15 K ({pct( dcv_rel )} of Cp), and'
+        f' reaches the difference between the two sets of curves at'
+        f' {tmax:.0f} K, where the plot ends. With it subtracted from the'
+        ' measured points from 300 to 385 K, Cv of'
+        f' {fn} is on average {sgn( cr[0] )} from them ({sgn( cr[1] )} to'
+        f' {sgn( cr[2] )}), that of the curves of the file {sgn( cro[0] )}:'
+        ' both are still too soft there.'
+        f' Against NIST-JANAF, Cv falls below Cp above {t0:.0f} K'
+        f' ({t1:.0f} K for the curves of the file), and the two sets of'
+        ' curves differ by at most'
+        f' {pct( abs( c[sel] - cpd[sel] ).max() )} from 600 to 1000 K.' )
     s_comment = (
         'Robie et al. 1982 (Table 5, S(298.15 K) = 94.11(10) J/(K mol)) up'
         ' to 380 K, and NIST-JANAF table Mg-028 (95.14 J/(K mol) at 298.15'
@@ -528,6 +582,8 @@ def validation():
     def ueq_text( e ):
         return ( f'Fujino et al. 1981 {fuj[e]:.5f} and Takeuchi et al. 1984'
                  f' {tak[e]:.5f} Aa^2' )
+    spread = [ 100 * g( tak[e] / fuj[e] - 1 for e in elements )
+               for g in ( min, max ) ]
     avg = { 'Mg' : ', averaged over its sites by multiplicity (4a and 4c)',
             'Si' : '', 'O' : ', averaged over its sites by multiplicity'
             ' (4c, 4c and 8d)' }
@@ -538,11 +594,12 @@ def validation():
         f' 298 K, from the anisotropic displacements): {ueq_text( e )}. {fn}'
         f' gives {m[e]:.5f} Aa^2 at 293 K ({rel( m[e], fuj[e] )} and'
         f' {rel( m[e], tak[e] )}), the curves of the file {mo[e]:.5f} Aa^2'
-        f' ({rel( mo[e], fuj[e] )} and {rel( mo[e], tak[e] )}). The two'
-        ' refinements differ by 17 to 23%. Kirfel et al. 2005 (synchrotron,'
-        ' 100.6 keV, room temperature, no correction for thermal diffuse'
-        ' scattering, which lowers refined displacements, Table 2, high'
-        f' order refinement) give {kir[e]:.5f} Aa^2: {fn}'
+        f' ({rel( mo[e], fuj[e] )} and {rel( mo[e], tak[e] )}). The Ueq of'
+        f' Takeuchi et al. are {spread[0]:.0f} to {spread[1]:.0f}% above'
+        ' those of Fujino et al. (Mg, Si and O). Kirfel et al. 2005'
+        ' (synchrotron, 100.6 keV, room temperature, no correction for'
+        ' thermal diffuse scattering, which lowers refined displacements,'
+        f' Table 2, high order refinement) give {kir[e]:.5f} Aa^2: {fn}'
         f' {rel( m[e], kir[e] )}, the curves of the file'
         f' {rel( mo[e], kir[e] )}.' )
         for e in elements }
@@ -572,7 +629,7 @@ note = "no TDS correction"
     return f"""\
 # Validation of {fn} against the heat capacity
 # and entropy of Robie et al. 1982 and NIST-JANAF and the displacements of
-# Mg, Si and O from two X-ray refinements of single crystals.
+# Mg, Si and O from three X-ray refinements of single crystals.
 
 [[datafile]]
 file = "{fn_oclimax}"
@@ -586,7 +643,7 @@ title = "heat capacity"
 cfg = [""]
 comment = {q( cp_comment )}
 xmin = 5
-xmax = 600
+xmax = {tmax:.0f}
 
 [[plot.data]]
 literature = "robie1982_mg2sio4"
@@ -634,9 +691,9 @@ def sgn( x ):
     return f'{100 * x:+.1f}%'
 
 def datalib():
-    # Files for ncrystal-datalib: validation plots, the data of NIST-JANAF
-    # and of two refinements, and the data file with the phonon spectra of
-    # phonondb.
+    # Files for ncrystal-datalib: validation plots, the data of Robie et al.
+    # 1982, NIST-JANAF and three refinements, and the data file with the
+    # curves of NCrystal 4.4.6.
     compare.export_validation( fn, validation() )
     compare.export_datafile( fn_oclimax )
     rref = { 'authors' : [ 'R.A.Robie', 'B.S.Hemingway', 'H.Takei' ],

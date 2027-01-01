@@ -2,16 +2,17 @@
 
 ## Summary
 
-- **Structure replaced**: the old file had a Rietveld refinement of
-  Yamazaki and Toraya 1999 (COD 9015658), from a study of site occupancies
-  in (Mg,Mn)2SiO4, with Si-O distances of 1.601-1.628 Aa (mean 1.614). It
-  is their "e = 1" refinement. Their other one ("e = eo", COD 9014297) has
-  Si-O 1.612-1.657 Aa (mean 1.635) and Uiso 0.006-0.008 Aa^2. The
-  new file has the single-crystal X-ray refinement of Fujino et al. 1981
-  (COD 9016385), converted from Pbnm to Pnma (62:abc): a=10.1902,
-  b=5.9783, c=4.7534 Aa, Si-O 1.614-1.655 Aa (mean 1.636). Density from
-  3.2195 to 3.2271 g/cm3. Bragg cross sections change by 1.4% on average.
-  The first edge, (200), moves from 10.201 to 10.190 Aa.
+- **Structure replaced**: the file of NCrystal 4.4.6 has a Rietveld
+  refinement of Yamazaki and Toraya 1999 (COD 9015658), from a study of
+  site occupancies in (Mg,Mn)2SiO4, with Si-O distances of 1.601-1.628
+  Aa (mean 1.614). It is their "e = 1" refinement. Their other one ("e =
+  eo", COD 9014297) has Si-O 1.612-1.657 Aa (mean 1.635) and Uiso
+  0.006-0.008 Aa^2. Mg2SiO4_sg62_MagnesiumSilicate.ncmat has the
+  single-crystal X-ray refinement of Fujino et al. 1981 (COD 9016385),
+  converted from Pbnm to Pnma (62:abc): a=10.1902, b=5.9783, c=4.7534
+  Aa, Si-O 1.614-1.655 Aa (mean 1.636). Density from 3.2195 to 3.2271
+  g/cm3. Bragg cross sections change by 1.4% on average. The first edge,
+  (200), moves from 10.201 to 10.190 Aa.
 - **uij added** for all 6 sites (anisotropy 0.20 to 0.67), shapes at 293K
   from the PBEsol calculation of phonondb (mp-2895).
 - **Header**: mineral name, compatible entries (Takeuchi 1984 added),
@@ -33,13 +34,13 @@
 | Source | a, b, c (Pnma) [Aa] | V [Aa^3] | Density | Si-O [Aa] | Mg-O [Aa] | Bragg, mean diff. to COD 9016385 |
 | --- | --- | --- | --- | --- | --- | --- |
 | COD 9016385 (Fujino et al. 1981, single crystal) | 10.1902 5.9783 4.7534 | 289.58 | 3.227 | 1.614-1.655 | 2.045-2.210 | |
-| COD 9015658 (Yamazaki and Toraya 1999), old file | 10.2014 5.9835 4.7553 | 290.27 | 3.220 | 1.601-1.628 | 2.067-2.210 | 1.39% |
+| COD 9015658 (Yamazaki and Toraya 1999), NCrystal 4.4.6 | 10.2014 5.9835 4.7553 | 290.27 | 3.220 | 1.601-1.628 | 2.067-2.210 | 1.39% |
 | COD 9013093 (Takeuchi 1984, 298K, single crystal) | 10.187 5.9771 4.7503 | 289.24 | 3.231 | 1.614-1.654 | 2.045-2.210 | 0.21% |
 | mp-2895 (relaxed) | 10.183 5.9699 4.7509 | 288.81 | 3.236 | 1.617-1.658 | 2.041-2.207 | 0.45% |
 | phonondb mp-2895 (PBEsol) | 10.2083 5.9901 4.7680 | 291.55 | | | | |
-| new file | 10.1902 5.9783 4.7534 | 289.58 | 3.227 | 1.614-1.655 | 2.045-2.210 | 0.18% (0.00% without uij) |
+| Mg2SiO4_sg62_MagnesiumSilicate.ncmat | 10.1902 5.9783 4.7534 | 289.58 | 3.227 | 1.614-1.655 | 2.045-2.210 | 0.18% (0.00% without uij) |
 
-The review finding is confirmed: the old Si-O distances are about 0.02
+The Si-O distances of NCrystal 4.4.6 are about 0.02
 Aa short compared with every single-crystal refinement and with DFT. This
 holds only for the "e = 1" refinement of Yamazaki and Toraya. Their "e =
 eo" refinement (COD 9014297) has a mean of 1.635 Aa.
@@ -59,7 +60,7 @@ NIST-JANAF has 2171K.
   Cell and positions used, converted from Pbnm: (x,y,z) of Pnma are
   (y,z,x) of Pbnm.
 - COD 9015658: S. Yamazaki, H. Toraya, J. Appl. Cryst. 32, 51 (1999).
-  Old file, compared.
+  File of NCrystal 4.4.6, compared.
 - COD 9013093: Y. Takeuchi, T. Yamanaka, N. Haga, M. Hirano, in
   "Materials Science of the Earth's Interior", ed. I. Sunagawa (1984), pp.
   191-231, 298K. Compared.
@@ -98,7 +99,10 @@ NIST-JANAF has 2171K.
 - M. Akaogi et al., Phys. Chem. Miner. 34, 169 (2007): no measurement of
   forsterite. Their S298 of forsterite (Table 6) is that of Robie et al.
   1982 and their Cp above 298K (Table 7) is taken from Jacobs and Oonk
-  2001, so they add nothing here.
+  2001. Their Table 7 (p. 178) also compiles the volume expansion of
+  Suzuki 1975 (alpha_T = 3.060e-5 + 7.960e-9 T - 0.5782/T^2 1/K) and the
+  isothermal bulk modulus of Meng et al. 1993 (K_0T = 128.0 GPa, dK_T/dT =
+  -0.0206 GPa/K), used here for Cp - Cv.
 - EXFOR: no data. Searched (all processes, all energies) for
   `MG2SIO4|MG2-SI-O4|FORSTERITE|OLIVINE|MAGNESIUM.?SILICATE` (none), and
   for Mg and Si compound targets (`12-MG-CMP`, `14-SI-CMP`: only MgO-type
@@ -137,7 +141,7 @@ off-diagonal uij of O gives deviations of up to 0.62.
 
 ## Dynamics
 
-| | old file | phonondb curve | phonopy | MP | measured |
+| | NCrystal 4.4.6 | phonondb curve | phonopy | MP | measured |
 | --- | --- | --- | --- | --- | --- |
 | msd Mg at 293K [Aa^2] | 0.00574 | 0.00536 | 0.00525 | | 0.00563 (Fujino), 0.00677 (Takeuchi) |
 | msd Si at 293K [Aa^2] | 0.00398 | 0.00367 | 0.00356 | | 0.00385, 0.00472 |
@@ -165,9 +169,11 @@ the curves.
 ![msd](results/plots/msd.svg)
 
 The curves of the file (phonondb of 2018 with OCLIMAX, by K. Ramic) start
-at 15 meV and are extrapolated as E^2 below. They are 2-3% too soft
-against the JANAF entropy from 200 to 800K and give 11% too much heat
-capacity at 100K. The phonondb curves on NIMS MDR are closer (1% and 6%).
+at 15 meV and are extrapolated as E^2 below. Against NIST-JANAF, the
+entropy implies phonon energies 4.3, 4.0, 3.5 and 2.8% above them at 200,
+298.15, 500 and 800K, and they give 11% too much heat capacity at 100K.
+The phonondb curves on NIMS MDR are closer (1.7, 1.6, 1.3 and 0.7%, and
+6%).
 
 Against the 87 measured points of Robie et al. 1982 (Table 2), mean
 Cv/Cp-1 in each range (lowest to highest, number of points):
@@ -187,13 +193,20 @@ Cp/T^3 of the points from 8.4 to 13.8K gives Debye temperatures of 757 to
 792K (768(15) K stated), the phonondb curves have 745K at 0K, the curves
 of the file 679K. With Table 5 the entropy implies phonon energies +6.5%,
 +5.5%, +4.9% above those of the file at 100, 200 and 298.15K, and +3.3%,
-+2.9%, +2.5% above those of phonondb. No thermal expansion and bulk
-modulus were sourced for Cp-Cv, which is small below 300K.
++2.9%, +2.5% above those of phonondb. Cp - Cv = T V beta^2 K_T, with
+the volume expansion (alpha_T = a0 + a1 T + a2/T^2 of Suzuki 1975) and the
+isothermal bulk modulus (128.0 GPa, -0.0206 GPa/K, Meng et al. 1993)
+as compiled by Akaogi et al. 2007 (Table 7, p. 178), is 1.17 J/(K mol) at
+298.15K, 0.98% of Cp, as large as the difference of Cv between the two
+sets of curves there (0.98%). With it subtracted from the measured
+points from 300 to 385K, the Cv of the phonondb curves is +0.8% (+0.5 to
++1.1%) from it, that of the curves of the file +1.6% (+1.1 to +2.0%).
 
 Both sets of curves are too soft (Cv above Cp below 300K), the phonondb
-curves by about half as much in every range. They are therefore
-proposed, in `output/Mg2SiO4_sg62_MagnesiumSilicate.ncmat` (the same
-structure and uij). Their msd are 5% below (Mg, Si) and equal to (O)
+curves by about half as much in every range, also from 300 to 385K once
+Cp - Cv is subtracted. They are therefore proposed, in
+`output/Mg2SiO4_sg62_MagnesiumSilicate.ncmat` (the same structure and
+uij). Their msd are 5% below (Mg, Si) and equal to (O)
 those of Fujino et al., 20 to 22% below Takeuchi et al. and 8 to 13%
 above Kirfel et al.: within the spread of the refinements. Neither
 candidate agrees with the heat capacity within its uncertainty (0.2%
@@ -201,14 +214,15 @@ above 30K), so the proposal is the better of two, not a match.
 
 ## Validation
 
-No measured cross sections (EXFOR). Old and new file at 293.15 and 77K:
+No measured cross sections (EXFOR). The files of NCrystal 4.4.6 and
+`results/` at 293.15 and 77K:
 
 ![Cross sections](results/plots/xs.svg)
 
 Delivered to ncrystal-datalib (`results/datalib/`, written by
 `scripts/plots.py`), for the proposed file as the data file: plots of the
-heat capacity (to 600K: from there Cv is below Cp, and the two sets of
-curves differ by at most 0.3% up to 1000K) against Robie et al. 1982
+heat capacity (to 300K, where Cp - Cv reaches the difference between the
+two sets of curves) against Robie et al. 1982
 (smoothed, with the measured points as extra data) and NIST-JANAF, of
 the entropy (to 2100K) against both, of the msd of each element (Ueq
 averaged over its sites by multiplicity) against Fujino et al. 1981,
