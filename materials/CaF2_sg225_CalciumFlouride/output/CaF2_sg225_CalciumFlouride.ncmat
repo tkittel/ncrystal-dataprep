@@ -30,12 +30,13 @@ NCMAT v8
 # cell (a=5.4132Aa). Its sound velocities give a Debye temperature at 0K of
 # 505K, the elastic constants measured at 4.2K [3] 514K. The harmonic heat
 # capacity of the curves is +4% and +19% from the one measured on a single
-# crystal [3] at 10 and 30K, +5% from the one of [4] at 95.04K, and their
-# entropy at 298.15K is +1% from NIST-JANAF: the phonons are a few per cent
-# too soft. Their mean squared displacements at 293K are Ca 0.0066 and F
-# 0.0092Aa^2, while neutron powder diffraction at room temperature gives
-# 0.0072 and 0.0103Aa^2 [5], and the temperature factors used by Cooper and
-# Rouse [6] (from the measured phonons) 0.00642 and 0.00883Aa^2.
+# crystal [3] at 10 and 30K (interpolated), +5% from the one of [4] at 95.04K,
+# and their entropy at 298.16K is +1% from that of [4]: the phonons are a few
+# per cent too soft. Their mean squared displacements at 293K are Ca 0.0066
+# and F 0.0092Aa^2, while neutron powder diffraction at room temperature gives
+# 0.0072 and 0.0103Aa^2 [5], the values recommended from seven diffraction
+# studies [7] 0.0070 and 0.0096Aa^2, and the temperature factors used by
+# Cooper and Rouse [6] (from the measured phonons) 0.00642 and 0.00883Aa^2.
 #
 # Both sites are cubic (m-3m and -43m), so their displacements are isotropic
 # (no uij).
@@ -45,7 +46,7 @@ NCMAT v8
 #       materials science", Scripta Materialia 108 (2015) 1,
 #       https://doi.org/10.1016/j.scriptamat.2015.07.021
 #  [2]: phonondb of A. Togo, PBEsol calculation of CaF2 (mp-2741):
-#     https://mdr.nims.go.jp/datasets/e656e00b-aeae-46a8-b882-7e828ae0bbb7
+#       https://mdr.nims.go.jp/datasets/e656e00b-aeae-46a8-b882-7e828ae0bbb7
 #  [3]: Huffman, D. R. and Norwood, M. H., "Specific heat and elastic
 #       constants of calcium fluoride at low temperatures", Physical Review
 #       117 (1960) 709, https://doi.org/10.1103/PhysRev.117.709
@@ -59,6 +60,9 @@ NCMAT v8
 #  [6]: Cooper, M. J. and Rouse, K. D., "A neutron diffraction study of SrF2
 #       and CaF2", Acta Crystallographica A27 (1971) 622,
 #       https://doi.org/10.1107/S0567739471001360
+#  [7]: Butt, N. M., Bashir, J. and Nasir Khan, M., "Compilation of
+#       temperature factors of cubic compounds", Acta Crystallographica A49
+#       (1993) 171, https://doi.org/10.1107/S0108767392006974
 #
 @CELL
   cubic 5.4631

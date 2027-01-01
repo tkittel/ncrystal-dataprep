@@ -33,6 +33,7 @@
 import NCrystal as NC
 import numpy as np
 from produce import (
+    butt,
     cheetham,
     cooper,
     debye0_elastic,
@@ -255,7 +256,9 @@ def measured_msd():
         ( compare.measured( 'Kleemiss 2021, X-ray single crystal' ), 100.0,
           { e : v[0] for e, v in k.items() } ),
         ( compare.measured( 'Schreyer 2014, X-ray powder' ), 298.0,
-          { e : v[0] for e, v in s.items() } ) ]
+          { e : v[0] for e, v in s.items() } ),
+        ( compare.measured( 'Butt 1993, recommended' ), 293.0,
+          { e : v[0] for e, v in butt().items() } ) ]
 
 def cooper_msd():
     # (label, T, {element: msd}) of the temperature factors of Cooper and
@@ -436,6 +439,10 @@ schreyer_ref = ref( [ 'M.Schreyer', 'L.Guo', 'S.Thirunahari', 'F.Gao',
                     ' entropy minimization and Rietveld methods', 'Journal of'
                     ' Applied Crystallography 47 (2014) 659-667', 2014,
                     '10.1107/S1600576714003379' )
+butt_ref = ref( [ 'N.M.Butt', 'J.Bashir', 'M.Nasir Khan' ], 'Compilation'
+                ' of temperature factors of cubic compounds', 'Acta'
+                ' Crystallographica A49 (1993) 171-174', 1993,
+                '10.1107/S0108767392006974' )
 cooper_ref = ref( [ 'M.J.Cooper', 'K.D.Rouse' ], 'A neutron diffraction'
                   ' study of SrF2 and CaF2', 'Acta Crystallographica A27'
                   ' (1971) 622-628', 1971, '10.1107/S0567739471001360' )
@@ -531,6 +538,16 @@ def export_msd():
             ' mentioned in the CIF.', 'msd',
             [ { 'temperatures_K' : [ 298.0 ], 'msd_AA2' : [ s[el][0] ],
                 'msd_err_AA2' : [ s[el][1] ] } ] )
+        bu = butt()
+        compare.export_literature(
+            f'butt1993_caf2_{el.lower()}', butt_ref,
+            f'Recommended isotropic temperature factor B of {name} in CaF2 at'
+            ' room temperature (293 K), Table 1 of the publication: the'
+            ' weighted mean of seven diffraction studies (Cheetham et al.'
+            ' 1971 among them), with its esd.', 'debye_waller_b',
+            [ { 'temperatures_K' : [ 293.0 ],
+                'b_AA2' : [ round( 8 * np.pi**2 * bu[el][0], 2 ) ],
+                'b_err_AA2' : [ round( 8 * np.pi**2 * bu[el][1], 2 ) ] } ] )
         b = { 'Ca' : 'M', 'F' : 'F' }[el]
         compare.export_literature(
             f'cooper1971_caf2_{el.lower()}', cooper_ref,
@@ -696,6 +713,10 @@ element = "Ca"
 literature = "cooper1971_caf2_ca"
 element = "Ca"
 
+[[plot.data]]
+literature = "butt1993_caf2_ca"
+element = "Ca"
+
 [[plot]]
 kind = "msd"
 title = "displacements of F"
@@ -718,6 +739,10 @@ element = "F"
 
 [[plot.data]]
 literature = "cooper1971_caf2_f"
+element = "F"
+
+[[plot.data]]
+literature = "butt1993_caf2_f"
 element = "F"
 
 [[plot]]
@@ -785,6 +810,7 @@ def comments():
     p, q = n['new'], n['mp']
     tm, d = cp_minus_cv()
     c, k, s = cheetham(), kleemiss(), schreyer()
+    bu = butt()
     ko, _ = cooper()
     ph, mp = phonondb(), phonondb( 'mp' )
     g, gx = schmalzl(), schmalzl_x()
@@ -866,7 +892,13 @@ def comments():
             f' {ko[el]:.5f} Aa^2, shown as calculated:'
             ' CaF2_sg225_CalciumFlouride.ncmat is'
             f' {msd( "new", el, 293, ko[el] )} from it, the Materials Project'
-            f' {msd( "mp", el, 293, ko[el] )}.' )
+            f' {msd( "mp", el, 293, ko[el] )}. The value recommended by Butt'
+            ' et al. 1993 from seven diffraction studies is'
+            f' {bu[el][0]:.5f}({1e5 * bu[el][1]:.0f}) Aa^2:'
+            f' CaF2_sg225_CalciumFlouride.ncmat is'
+            f' {msd( "new", el, 293, bu[el][0] )} from it, the Materials'
+            f' Project {msd( "mp", el, 293, bu[el][0] )}, within its'
+            f' uncertainty of {bu[el][1] / bu[el][0]:.0%}.' )
     c_ca = c_msd( 'Ca' ) + (
         ' The heat capacity, which like the displacements depends most on'
         ' the lowest phonon energies, shows the phonons of'

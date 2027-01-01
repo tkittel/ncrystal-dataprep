@@ -4,8 +4,9 @@
 #   at room temperature).
 # johnston1951: H. L. Johnston and T. W. Bauer, J. Am. Chem. Soc. 73 (1951)
 #   1119, p. 1119 (molal entropy of Li2O at 298.16 K and its error).
-# hull1988: S. Hull et al., J. Nucl. Mater. 160 (1988) 125, eq. (5) (linear
-#   thermal expansion coefficient at 293 K from the lattice parameters).
+# hull1988: S. Hull et al., J. Nucl. Mater. 160 (1988) 125, p. 130, eq. (5)
+#   (linear thermal expansion coefficient alpha293 + alpha_quadratic
+#   (T-293)^2 from their fit of the lattice parameters from 293 to 1603 K).
 # farley1988: T. W. D. Farley et al., Solid State Ionics 28-30 (1988) 189,
 #   p. 191 (elastic constants given by the shell model fit).
 quantity,value,unit,source
@@ -15,6 +16,7 @@ Raman,523,cm-1,osaka1984
 S298.16,9.06,cal/(K mol),johnston1951
 S298.16_err,0.03,cal/(K mol),johnston1951
 alpha293,2.782e-5,1/K,hull1988
+alpha_quadratic,1.775e-11,1/K^3,hull1988
 c11,20.5,1e10 N/m2,farley1988
 c12,2.7,1e10 N/m2,farley1988
 c44,5.8,1e10 N/m2,farley1988

@@ -109,7 +109,12 @@ Triage (`triage.json`) and this review:
   293 K. These values are not a diffraction measurement of the msd, but a
   harmonic msd of a model fitted to measured phonons, and they gave
   discrepancy indices of 3.9 to 6.3% against the corrected intensities
-  (their Table 11).
+  (their Table 11). N. M. Butt, J. Bashir and M. Nasir Khan, Acta
+  Cryst. A49 (1993) 171, doi 10.1107/S0108767392006974 (Table 1
+  transcribed, input/butt1993_table1.csv): recommended values at 293 K,
+  weighted means of seven studies (Cheetham et al. 1971 among them),
+  B(Ca) 0.55(5), B(F) 0.76(7) Aa^2, msd 0.00697(63) and 0.00963(89)
+  Aa^2.
 - Phonons measured: K. Schmalzl, D. Strauch and H. Schober, Phys. Rev. B
   68 (2003) 144301, doi 10.1103/PhysRevB.68.144301: zone centre energies
   at 300K (Table III: TO 32.28, Raman 39.6, LO 58.65 meV), and the
@@ -118,7 +123,8 @@ Triage (`triage.json`) and this review:
   off curves). Their dispersion at room temperature (IN1, IN3) is only in
   Fig. 2.
 - Tables of Huffman and Norwood (I, II), Todd (I, II), Cheetham et al.
-  (4) and Schmalzl et al. (III) were transcribed independently and are in
+  (4), Butt et al. (1, row CaF2) and Schmalzl et al. (III) were
+  transcribed independently and are in
   `input/` as written by `scripts/fetch.py` (provenance in
   `input/provenance.json`). They agree with the readings of this review
   in every value. Table I of Huffman and Norwood is headed C_p, with a few
@@ -175,8 +181,8 @@ and of natural crystals (Todd 1949, 53 to 297K), per mol of CaF2:
 | Cv/Cp - 1 | 3.6K | 5.0K | 8.2K | 14.6K | 20.2K | 25.5K | 30.1K | 53.5K | 76K | 95K | 124K | 156K | 206K | 297K |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 | +34% | +38% | +38% | +36% | +36% | +34% | +40% | +16% | +9.8% | +7.2% | +4.0% | +1.8% | -0.1% | -1.9% |
-| proposed | +2.2% | +4.2% | +3.9% | +5.1% | +8.7% | +12% | +21% | +9.6% | +6.5% | +5.0% | +2.7% | +0.9% | -0.6% | -2.2% |
-| Materials Project | +6.3% | +8.3% | +7.2% | +6.5% | +8.7% | +11% | +19% | +8.3% | +5.7% | +4.5% | +2.4% | +0.8% | -0.8% | -2.2% |
+| proposed | +1.5% | +4.2% | +4.4% | +5.5% | +8.9% | +12% | +21% | +9.7% | +6.5% | +5.0% | +2.7% | +0.9% | -0.6% | -2.2% |
+| Materials Project | +5.5% | +8.2% | +7.7% | +6.9% | +8.9% | +11.5% | +19% | +8.3% | +5.7% | +4.5% | +2.4% | +0.8% | -0.8% | -2.2% |
 
 (Cp-Cv)/Cp from the thermal expansion and the elastic constants of
 Huffman and Norwood (T V beta^2 K, densities and c11, c12 of their Table
@@ -187,7 +193,7 @@ NCrystal 4.4.6 by much more below 50K. Debye temperatures at 0K: 508(5)K
 from the measured heat capacity below 8K and 513.6(25)K from the elastic
 constants at 4.2K (Huffman and Norwood, recomputed here: 514.2K), 504.9K
 from the sound velocities of phonondb, 502K from the proposed curves at
-2K, 497.4K and 495K from the sound velocities and curves of the
+2K, 497.4K and 496K from the sound velocities and curves of the
 Materials Project and 457K from the curves of NCrystal 4.4.6 at 2K.
 
 Heat capacity and entropy against NIST-JANAF:
@@ -247,6 +253,7 @@ Displacements against diffraction:
 | Kleemiss 2021, X-ray single crystal, 100K (0.00334, 0.00505) | -2.7%, -10.5%, -10.3% | -4.5%, -8.1%, -8.6% |
 | Schreyer 2014, X-ray powder, 298K (0.00629, 0.00783) | +18.0%, +5.9%, +6.3% | +26.1%, +19.4%, +18.5% |
 | Cooper 1971, from the measured phonons of Elcombe and Pryor 1970, 293K (0.00642, 0.00883) | +13.8%, +2.2%, +2.6% | +10.3%, +4.4%, +3.6% |
+| Butt 1993, recommended from seven studies, 293K (0.00697(63), 0.00963(89)) | +4.9%, -5.8%, -5.4% | +1.1%, -4.2%, -5.0% |
 
 The diffraction values disagree: at room temperature the X-ray powder
 values are 13% (Ca) and 24% (F) below the neutron ones. Two of three
@@ -267,7 +274,10 @@ the Materials Project 2.6% and 3.6%, the curves of NCrystal 4.4.6 13.8%
 and 10.3%. So the measured phonons agree with the heat capacity on the
 choice. The neutron powder and 100K X-ray values may hold other
 contributions (static disorder, anharmonicity, systematic errors of the
-refinements, no correction for thermal diffuse scattering).
+refinements, no correction for thermal diffuse scattering). The values
+recommended by Butt et al. (1993) from seven diffraction studies, with
+uncertainties of 9%, lie between the two sets of curves (proposed 5.8%
+and 4.2% below, NCrystal 4.4.6 4.9% and 1.1% above) and do not decide.
 
 Total cross sections of the file of NCrystal 4.4.6 and the proposed file
 at 293.15 and 20K:
@@ -286,8 +296,8 @@ curves of NCrystal 4.4.6 appear only in the plots of this page
 Materials Project is not preferred: with its Born charges its curves are
 about as good for the heat capacity, entropy, displacements and the
 energies at the zone centre, but worse below 10K (+7% against +3% below
-6K), where the heat capacity tests the lowest phonon energies. None agrees with the heat capacity within its uncertainties
-below 150K. Curves spliced or adjusted by hand were not made: there is no
+6K), where the heat capacity tests the lowest phonon energies. None
+agrees with the heat capacity within its uncertainties below 150K. Curves spliced or adjusted by hand were not made: there is no
 measured spectrum or tabulated dispersion to adjust them to.
 
 ## Validation
@@ -297,14 +307,15 @@ file as the data file of the material, final (its texts describe that
 file and never the curves of NCrystal 4.4.6):
 
 - heat capacity: Huffman and Norwood (3.6 to 30K) and Todd (53 to 297K),
-  per mol of CaF2 (divide_by 3), up to 150K, where Cp - Cv (1.0% at 150K,
+  per mol of CaF2 (divide_by 3), up to 150K, where Cp - Cv (1.1% at 150K,
   from the expansion and elastic constants of Huffman and Norwood)
   becomes larger than the difference between the curves of phonondb,
   the Materials Project and NCrystal 4.4.6 (0.9% at 150K).
 - entropy: Todd at 298.16K and NIST-JANAF (calculated) from 100 to 1400K.
 - msd of Ca and F: Cheetham et al. (B, neutron powder), Kleemiss et al.
-  (100K) and Schreyer et al. (298K), and the B of Cooper and Rouse (from
-  the measured phonons of Elcombe and Pryor, shown as calculated).
+  (100K) and Schreyer et al. (298K), the recommended B of Butt et al.,
+  and the B of Cooper and Rouse (from the measured phonons of Elcombe
+  and Pryor, shown as calculated).
 - phonon dispersion: energies at the zone centre (Table III) and at X
   (fits beside Figs. 3 and 4) of Schmalzl et al., sound velocities of
   Huffman and Norwood (4.2K, 300K on request), and the branches of
@@ -326,7 +337,8 @@ No total cross section plot (no measured data, see Sources).
 - Measured displacements disagree with each other by up to 24%. Cooper
   and Rouse 1971 did not refine them for CaF2 (extinction): their values
   are those of Elcombe and Pryor 1970 from measured phonons, which favour
-  the proposed curves.
+  the proposed curves. The recommended values of Butt et al. 1993 lie
+  between the two sets of curves, within their uncertainties of 9%.
 - Not read: the dispersion and temperature factors of Elcombe and Pryor
   1970, the displacements of Iizumi 1973, Strock and Batterman 1972 and
   Mair et al. 1983.

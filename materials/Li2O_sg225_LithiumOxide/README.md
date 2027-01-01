@@ -2,25 +2,31 @@
 
 ## Summary
 
-- **Dynamics: replacement proposed** (a decision for the maintainer, see
-  `open.json`): VDOS curves made with phonopy from the phonondb
-  entry of Li2O in the NIMS repository (mp-1960, PBEsol, with Born charges), in
-  `output/Li2O_sg225_LithiumOxide.ncmat`, the data file of the validation
-  page. The curves of NCrystal 4.4.6 (phonondb of 2018 through OCLIMAX,
-  grid from 24.7 meV, E^2 below) give a harmonic Cv above the measured one
-  (Johnston and Bauer 1951, thermal expansion removed) by 2.6% to 6% from 52
-  to 97 K, where the measurements are given as accurate within 0.2%, and an
-  msd of O 17.5% (7 sigma) above the one measured by neutron diffraction on
-  a single crystal at 293 K (Farley et al. 1991). The proposed curves give
-  Cv 2% to 4% below the measured one from 70 to 160 K and within 1.2% from
-  200 to 300 K, msd of Li -2.0% (-0.7 sigma) and of O +8.4% (+3.4 sigma).
-  **No candidate agrees with all measurements within their uncertainties**:
-  the msd of O at 293 K is 8% to 9% above the measured one for all three
-  lattice dynamical candidates (phonondb, Materials Project, and the shell
-  model fitted to the measured dispersion).
+- **Dynamics: the choice is left to the maintainer** (`open.json`).
+  **No candidate agrees with all measurements within their
+  uncertainties.** The curves of NCrystal 4.4.6 (phonondb of 2018 through
+  OCLIMAX, grid from 24.7 meV, E^2 below) have a harmonic Cv above the
+  measured Cp of Johnston and Bauer 1951 by 2.3% to 6.6% from 46 to 97 K,
+  where the measurements are given as accurate within 0.2%, and an msd of O
+  17.5% (7 sigma) above the one measured by neutron diffraction on a single
+  crystal at 293 K (Farley et al. 1991). The three lattice dynamical
+  candidates (phonondb, Materials Project, shell model fitted to the
+  measured dispersion) have the msd of O 8.4% to 9.3% (3.4 to 3.7 sigma)
+  above the measured one, and Cv 6% to 12% below the measured one from 46
+  to 58 K. phonondb and the Materials Project are not told apart by the
+  msd (0.4 sigma apart). The Materials Project is closer in heat capacity
+  (1.1% to 2.1% below from 74 to 156 K, phonondb 2.1% to 3.6%) and
+  entropy, phonondb in the Raman and LO modes. The shell model has Cv
+  above the measured Cp by up to 5.3% from 74 to 156 K. Table of all
+  checks in "Comparison of the candidates".
+- `output/Li2O_sg225_LithiumOxide.ncmat`, the data file of the validation
+  page, has the phonondb curves (phonopy, with Born charges) because they
+  come from the same calculation as those of NCrystal 4.4.6, not because
+  the measurements favour them over the Materials Project.
 - Structure unchanged (Wyckoff 1963 from Zintl et al. 1934, a=4.619 Aa,
   0.2% above the 4.610 to 4.6124 Aa of neutron and X-ray diffraction at
-  room temperature, not an error a quick fix would correct).
+  room temperature, not an error a quick fix would correct). A question
+  in `open.json` offers the cell of Farley et al. 1991.
 - `results/` holds the file of NCrystal 4.4.6 unchanged: its header has
   errors (below), but none of its data. With the curves kept, the header
   alone could be updated (`output/Li2O_sg225_LithiumOxide_oclimax.ncmat`).
@@ -124,7 +130,8 @@ Measurements:
   https://doi.org/10.1016/0022-3115(88)90039-6: slopes of the acoustic
   branches of 7Li2O (inelastic neutron scattering) from 293 to 1603 K, Table
   3 (C11 202.0(55), C12 21.5(66), C44 58.7(8) GPa at 293 K), linear thermal
-  expansion at 293 K 2.782e-5 1/K (eq. 5). The densities of Table 3 are
+  expansion at 293 K 2.782e-5 1/K (eq. 5, the value of a fit whose form
+  makes d alpha/dT zero at 293 K, see Heat capacity). The densities of Table 3 are
   those of 7Li2O (scaled here to natural Li for sound velocities). Its eq.
   (6) prints the bulk modulus as (C11-C12)/3, a misprint for (C11+2 C12)/3,
   which is used here. The density of Table 3 at 293 K, 2.046(1) g/cm3,
@@ -171,8 +178,11 @@ above the neutron single crystal value at 293 K (4.610 Aa, Farley et al.
 1991, while Hull et al. 1988 give 4.606(3) Aa from their neutron data and
 4.611 Aa from their fit of the lattice parameters from 293 to 1603 K) and the
 X-ray powder value at room temperature (4.6124(1) Aa, David et al. 2007).
-The Bragg cross sections of the structures differ by at most 1% (0.67% for
-Farley et al. 1991), mp-1960 (PBE) by 3.6%:
+With 4.610 Aa the density is 2.0258 g/cm3 instead of 2.0140 (0.6% more).
+The Bragg cross sections of the structures differ from those of the file by
+0.48% (David et al. 2007) to 0.97% (Cabana et al. 2004) on average, 0.67%
+for Farley et al. 1991, mp-1960 (PBE) by 3.6%. Keeping 4.619 Aa or taking
+4.610 Aa is a question in `open.json`:
 
 ![structures](results/plots/structures.svg)
 
@@ -185,7 +195,7 @@ Candidates (`scripts/phonons.py`, `scripts/shellmodel.py`):
 
 - **NCrystal 4.4.6**: phonondb of 2018 (mp-1960) through OCLIMAX (K.
   Ramic), grid from 24.7 meV.
-- **phonondb** (proposed): the phonondb calculation of mp-1960 at NIMS
+- **phonondb** (the data file of the validation page): the phonondb calculation of mp-1960 at NIMS
   (PBEsol, with Born charges, a=4.5772 Aa, 0.7% below the measured one at
   293 K), phonopy on a 61^3 mesh (VDOS 99^3), no imaginary modes.
 - **Materials Project**: force constants and Born charges of mp-1960
@@ -234,40 +244,70 @@ K and 0.3% at 97 K:
 
 ![heatcapacity](results/plots/heatcapacity.svg)
 
-| Cv / (Cp - (Cp-Cv)) - 1 | 41 K | 52 K | 74 K | 97 K | 127 K | 156 K | 204 K | 249 K | 299 K |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NCrystal 4.4.6 | +10.1% | +3.0% | +5.9% | +2.6% | +0.8% | +0.7% | +0.5% | +1.0% | +1.3% |
-| phonondb (proposed) | -11.1% | -12.2% | -3.6% | -3.4% | -3.0% | -2.1% | -1.2% | -0.2% | +0.3% |
-| Materials Project | -9.9% | -10.6% | -1.8% | -1.9% | -1.8% | -1.1% | -0.6% | +0.2% | +0.7% |
-| shell model | -9.2% | -8.9% | +3.2% | +5.1% | +5.4% | +5.1% | +3.8% | +3.4% | +2.9% |
+| Cv / (Cp - (Cp-Cv)) - 1 | 41 K | 46 K | 52 K | 58 K | 74 K | 97 K | 127 K | 156 K | 204 K | 249 K | 299 K |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| NCrystal 4.4.6 | +10.1% | +6.6% | +3.0% | +2.7% | +5.9% | +2.6% | +0.8% | +0.7% | +0.5% | +1.0% | +1.3% |
+| phonondb | -11.1% | -11.4% | -12.2% | -10.5% | -3.6% | -3.4% | -3.0% | -2.1% | -1.2% | -0.2% | +0.3% |
+| Materials Project | -9.9% | -10.0% | -10.6% | -8.9% | -1.8% | -1.9% | -1.8% | -1.1% | -0.6% | +0.2% | +0.7% |
+| shell model | -9.2% | -8.9% | -8.9% | -6.4% | +3.2% | +5.1% | +5.4% | +5.1% | +3.8% | +3.4% | +2.9% |
 
-The curves of NCrystal 4.4.6 are above the measured heat capacity from 33
-to 300 K, by 2.6% to 6% from 52 to 97 K where the measurements are given as
-accurate within 0.2%: their phonons are too soft (from the E^2 extension
-below 24.7 meV). The shell model, fitted to the phonons at 293 K, is above
-it from 70 K on. phonondb and the Materials Project are 2% to 4% below from
-70 to 160 K, and agree within about 1% from 200 to 300 K.
+Johnston and Bauer give their smoothed values as accurate within 0.2%
+above 45 K and to 2% at 20 K (p. 1119), and below 30 K the empty
+calorimeter took almost 90% of the heat. The same weight is given here to
+every candidate in each range:
 
-Below 60 K all lattice dynamical candidates are 9% to 12% below the
-measured points (and 26% to 60% below them under 25 K). The measured
-points imply much softer acoustic phonons than the elastic constants:
-their T^3 Debye temperatures are 704 K at 17 K, 814 K at 23 K and 888 K at
-30 K, while the elastic constants of Hull et al. at 293 K give 950 K (at
-0 K it can only be higher), phonondb 964 K and the Materials Project 956 K
-from their sound velocities (within 2.1% of the measured ones). The
-calorimeter correction, about 90% of the heat below 30 K, and the scatter of
-the measured points about the smoothed ones (up to 50% at 25 K) make the
-measurements below about 60 K unreliable, so they do not decide between
-the candidates (another low temperature measurement is asked for in
-`open.json`).
+- From 46 to 58 K (inside the 0.2% range) no candidate agrees. NCrystal
+  4.4.6 is 2.7% to 6.6% above the measurement, phonondb 10.5% to 12.2%,
+  the Materials Project 8.9% to 10.6% and the shell model 6.4% to 8.9%
+  below. NCrystal 4.4.6 is the closest there, but above the measured Cp
+  (Cp - Cv is 0.02% of Cp at 52 K), which a harmonic Cv can not be, and
+  with a low energy part (the E^2 extension below 24.7 meV) whose Debye
+  temperature at 0 K (851 K) is 10% below that of the elastic constants
+  measured at 293 K (950 K). The shell model, fitted to the dispersion
+  measured by neutrons, is below the calorimetry there as the DFT
+  candidates are, whose sound velocities are within 2% of the measured
+  ones. So either the calorimetry is high there, beyond its stated
+  accuracy, or all phonon calculations lack low energy modes: the data
+  held do not tell (another measurement is asked for in `open.json`).
+- From 74 to 156 K (inside the 0.2% range, Cp - Cv at most 1.2% of Cp):
+  NCrystal 4.4.6 is 0.6% to 5.9% above (up to 5.8% above the measured Cp
+  itself, a lower bound of its error), the shell model 3.2% to 5.7% above
+  (up to 5.3% above Cp), phonondb 2.1% to 3.6% below and the Materials
+  Project 1.1% to 2.1% below. The Materials Project is closer than
+  phonondb by 0.9 to 1.7 points at every point of the range.
+- From 204 to 299 K: NCrystal 4.4.6 +0.5% to +1.3%, phonondb -1.2% to
+  +0.3%, the Materials Project -0.6% to +0.7%, the shell model +2.7% to
+  +4.1%. Here the comparison rests on Cp - Cv (2.2% to 4.6% of Cp), which
+  is uncertain (below).
+- Below 30 K the measured points imply T^3 Debye temperatures of 704 K at
+  17 K, 814 K at 23 K and 888 K at 30 K, below the 950 K of the elastic
+  constants (phonondb 964 K and the Materials Project 956 K from their
+  sound velocities), and they lie up to 50% above the smoothed values of
+  the same paper at 25 K. They judge no candidate (shown on request on the
+  validation page).
+
+Cp - Cv: Hull et al. give the expansion at 293 K only through their fit
+(eq. (5), p. 130) a0 = m0 + m1 (T-293) + m2 (T-293)^3 from 293 to 1603 K,
+whose form makes d alpha/dT zero at 293 K. With the expansion
+proportional to the harmonic Cv (Grueneisen relation with constant gamma
+and K_T), matched to eq. (5) at 773 K (3.19e-5/K), it would be 2.32e-5/K
+at 293 K (with the phonondb curves, 2.32e-5 to 2.37e-5 with the others)
+instead of 2.782e-5, and Cp - Cv 31% smaller: 3.2% of Cp at 299 K, 1.6% at
+204 K, 0.8% at 156 K. The ratios of all candidates then drop by 1.4 to 1.5
+points at 299 K, 0.7 at 204 K, 0.3 to 0.4 at 156 K and 0.1 at 97 K: at
+299 K NCrystal 4.4.6 -0.2%, phonondb -1.1%, the Materials Project -0.8%,
+the shell model +1.4%. The differences between the candidates below 160 K
+do not depend on it.
 
 Entropy at 298.16 K (integrated from the Cp of Johnston and Bauer: 37.59(13)
 J/(K mol Li2O), see Sources): NCrystal 4.4.6 -0.96%, phonondb -3.79%,
-Materials Project -3.01%, shell model +1.51%. Thermal expansion adds about
-0.81 J/(K mol) (2.1%) to the measured entropy, so a harmonic entropy 2.1%
-below the measured one is expected: phonondb is 1.7% and the Materials
-Project 0.9% below that, NCrystal 4.4.6 1.2% above, the shell model 3.7%
-above. Against the printed 37.91 J/(K mol) all are 0.8% lower. Against NIST-JANAF up to 1200 K:
+Materials Project -3.01%, shell model +1.51%. Thermal expansion adds 0.81
+J/(K mol) (2.1%) to the measured entropy with eq. (5) of Hull et al., 0.56
+J/(K mol) (1.5%) with the smaller Cp - Cv above, so a harmonic entropy
+1.5% to 2.1% below the measured one is expected: NCrystal 4.4.6 is 0.5 to
+1.2 points above that, the Materials Project 0.9 to 1.5 and phonondb 1.6
+to 2.3 points below, the shell model 3.0 to 3.7 points above. Against the
+printed 37.91 J/(K mol) all are 0.8% lower. Against NIST-JANAF up to 1200 K:
 
 ![thermo](results/plots/thermo.svg)
 
@@ -280,7 +320,7 @@ changes the msd of Li at 293 K by -0.2% in the shell model):
 | --- | --- | --- | --- | --- |
 | measured | 0.00937(25) | 0.00507(13) | 0.0308(4) | 0.01811(13) |
 | NCrystal 4.4.6 | 0.00984 (+5.0%, +1.8 sigma) | 0.00595 (+17.5%, +7.0 sigma) | 0.02452 (-20%) | 0.01560 (-14%) |
-| phonondb (proposed) | 0.00919 (-2.0%, -0.7 sigma) | 0.00549 (+8.4%, +3.4 sigma) | 0.02259 (-27%) | 0.01423 (-21%) |
+| phonondb | 0.00919 (-2.0%, -0.7 sigma) | 0.00549 (+8.4%, +3.4 sigma) | 0.02259 (-27%) | 0.01423 (-21%) |
 | Materials Project | 0.00928 (-1.0%, -0.4 sigma) | 0.00554 (+9.3%, +3.7 sigma) | 0.02286 (-26%) | 0.01436 (-21%) |
 | shell model | 0.00988 (+5.4%, +2.0 sigma) | 0.00550 (+8.6%, +3.4 sigma) | 0.02462 (-20%) | 0.01425 (-21%) |
 
@@ -290,14 +330,14 @@ all harmonic curves are 14% to 27% below the measured values: Li2O expands
 strongly (alpha rises with (T-293)^2) and its Li sublattice is strongly
 anharmonic towards the fast ion phase. At the higher temperatures of
 Farley et al. (model II at 1123 K, model IV above, with up to 17% of the
-Li off their sites at 1603 K) the gap grows: the proposed curves are 31%
+Li off their sites at 1603 K) the gap grows: the phonondb curves are 31%
 (Li) and 25% (O) below the measured msd at 1123 K and 49% and 47% at
 1603 K, NCrystal 4.4.6 25% and 18%, and 45% and 42%. None of the files
 describes Li2O there (see Review). The msd of O at 293 K is 8% to 9%
 above the measured one for all three lattice dynamical candidates,
-including the shell model fitted to the measured dispersion, which points
-to the measurement (or a mode not seen in the fits) rather than to one of
-the calculations. That of the file is 17.5% above.
+including the shell model fitted to the measured dispersion: a common
+cause (the measurement, or modes that none of the models has) is more
+likely than an error of one calculation. That of the file is 17.5% above.
 
 ![msd](results/plots/msd.svg)
 
@@ -318,34 +358,64 @@ the measured sound velocities. The lowest mode at X is an optic mode of Li
 at 30.5 meV in phonondb (30.0 meV in the Materials Project, 33.3 meV in the
 shell model).
 
-### Choice
+### Comparison of the candidates
 
-The curves of NCrystal 4.4.6 are wrong by the measurements: their Cv
-exceeds the measured heat capacity by 2.6% to 6% from 52 to 97 K (a lower
-bound of the error), their msd of O is 17.5% (7 sigma) above the measured
-one, and their low energy part is the E^2 extension of a grid starting at
-24.7 meV (Debye temperature 851 K against 950 K from the elastic
-constants). Of the other candidates, none agrees with all measurements
-within their uncertainties. phonondb is proposed: same calculation as the
-curves of NCrystal 4.4.6 (processed with phonopy from 2 meV), Born charges
-(LO-TO splitting), sound velocities within 2% of the measured ones, Cv
-within -3.6% to +0.3% of the measured one from 74 to 300 K, msd of Li
-within 1 sigma. The Materials Project curves are slightly closer in Cv (up to
-1.8 points) and give the msd of O 1 point further off, the Raman mode 1.4
-points and the LO mode 0.4 points further off. The shell model has the right zone centre modes, but its Cv is above
-the measured one from 70 K on.
+All checks, with the same weight for every candidate (docs/process.md
+puts the msd first, through the Bragg intensities):
+
+| check (uncertainty) | NCrystal 4.4.6 | phonondb | Materials Project | shell model |
+| --- | --- | --- | --- | --- |
+| msd of Li at 293 K (2.7%) | +5.0% (+1.8 sigma) | -2.0% (-0.7 sigma) | -1.0% (-0.4 sigma) | +5.4% (+2.0 sigma) |
+| msd of O at 293 K (2.6%) | +17.5% (+7.0 sigma) | +8.4% (+3.4 sigma) | +9.3% (+3.7 sigma) | +8.6% (+3.4 sigma) |
+| Cv 46 to 58 K (0.2%) | +2.7% to +6.6% | -12.2% to -10.5% | -10.6% to -8.9% | -8.9% to -6.4% |
+| Cv 74 to 156 K (0.2%, Cp - Cv up to 1.2%) | +0.6% to +5.9% | -3.6% to -2.1% | -2.1% to -1.1% | +3.2% to +5.7% |
+| Cv 204 to 299 K (Cp - Cv 2.2% to 4.6%, up to 31% less) | +0.5% to +1.3% | -1.2% to +0.3% | -0.6% to +0.7% | +2.7% to +4.1% |
+| entropy at 298.16 K, against 1.5% to 2.1% below (0.35%) | +0.5 to +1.2 points | -2.3 to -1.6 points | -1.5 to -0.9 points | +3.0 to +3.7 points |
+| Debye temperature at 0 K from Cv at 2 K (elastic constants at 293 K: 950 K) | 851 K | 970 K | 963 K | 885 K |
+| TO, Raman, LO modes | | +7.6%, +3.8%, -3.2% | +6.7%, +5.2%, -3.6% | +1.7%, +0.4%, +0.2% |
+| sound velocities | | +0.6% to +1.6% | -0.4% to +2.0% | fitted |
+
+- NCrystal 4.4.6: the msd of O is 7 sigma high, and Cv is above the
+  measured Cp by up to 6.6% from 46 to 97 K, which a harmonic Cv can not
+  be. It is the closest from 46 to 58 K, through a low energy part with
+  a Debye temperature 10% below that of the elastic constants, and in
+  entropy with the smaller Cp - Cv (with eq. (5) of Hull et al. the
+  Materials Project is, 0.9 points below against 1.2 above).
+- phonondb and the Materials Project are not told apart by the msd: 0.4
+  sigma apart for both elements, both within 1 sigma for Li and 3.4 to 3.7
+  sigma high for O. The Materials Project is closer in heat capacity from
+  46 to 156 K (by 1.4 to 1.6 points from 46 to 58 K and 0.9 to 1.7 points
+  from 74 to 156 K, beyond the 0.2% of the measurements and independent
+  of Cp - Cv) and in entropy (0.8 points). phonondb is closer in the Raman
+  (1.4 points) and LO (0.4 points) modes, the Materials Project in the TO
+  mode (0.9 points). Their Bragg cross sections at 293 K differ by 0.13% on
+  average (0.8% at most), the cross sections without Bragg scattering by
+  less than 0.03%.
+- The shell model has the right zone centre modes, but Cv above the
+  measured Cp by up to 5.3% from 74 to 156 K, which a harmonic Cv can not
+  be.
+
+None passes all checks. `output/Li2O_sg225_LithiumOxide.ncmat`, the data
+file of the validation page, has the phonondb curves because they come
+from the same force constants as the curves of NCrystal 4.4.6 (the change
+is their processing, with phonopy from 2 meV, with Born charges), not
+because the measurements favour them: on the measurements the Materials
+Project is ahead in heat capacity and entropy, phonondb in two of the
+three zone centre modes, and neither in the msd. Whether to replace the
+curves, and by which candidate, is left to the maintainer (`open.json`).
 
 Effect on cross sections (`scripts/plots.py`, summary): without Bragg
-scattering the proposed file scatters 0.03% less than NCrystal 4.4.6 at
-293 K below 6.4 Aa (0.01% at 20 K):
+scattering the phonondb file scatters 0.03% less than NCrystal 4.4.6 at
+293 K below 6.4 Aa (0.01% at 20 K). Its Bragg cross sections at 293 K
+differ from those of NCrystal 4.4.6 by 1.2% on average (7.0% at most):
 
 ![xs](results/plots/xs.svg)
 
 ## Validation
 
-`results/datalib/` holds the validation page for the proposed file
+`results/datalib/` holds the validation page for the phonondb file
 (`output/Li2O_sg225_LithiumOxide.ncmat`) as final: heat capacity against
-Johnston and Bauer (Table I), entropy against Johnston and Bauer and
+Johnston and Bauer (Table I, the points below 30 K on request), entropy against Johnston and Bauer and
 NIST-JANAF, msd of Li and O against Farley et al. 1991 (293 and 873 K), no
 VDOS plot (no tabulated spectra), and the dispersion against Osaka and
 Shindo (zone centre) and the sound velocities of Hull et al., with the
@@ -358,9 +428,16 @@ files: the Materials Project and shell model curves.
 - The msd of O at 293 K: all lattice dynamical candidates are 8% to 9%
   above the single crystal neutron value of Farley et al. 1991. Another
   measurement of the displacements would settle it.
-- The heat capacity below 60 K: the only measurement (Johnston and Bauer
-  1951) is unreliable there. Another one would test the low energy part of
-  the curves.
+- The heat capacity from 46 to 58 K: every candidate misses the only
+  measurement (Johnston and Bauer 1951, given as accurate within 0.2%) by
+  2.7% to 12.2%, NCrystal 4.4.6 above it, the others below. Below 30 K it
+  is dominated by the empty calorimeter. Another measurement would
+  decide.
+- The thermal expansion at 293 K is known only from the fit of Hull et al.
+  1988 (eq. (5)): Cp - Cv may be up to 31% smaller, which moves the
+  heat capacity ratios near 300 K by up to 1.5 points.
+- The lattice parameter (`open.json`): 4.619 Aa of Zintl et al. 1934 or
+  4.610 Aa of Farley et al. 1991.
 - The measured dispersion of Farley et al. 1988 is only in a figure, and
   so are the INS spectra of Gupta et al. 2019 (open access, not digitised)
   and the dispersion of Ishii et al. 1995 (requested, read: no tables). No

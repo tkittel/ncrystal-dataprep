@@ -99,6 +99,14 @@ def cheetham():
     return { el : tuple( v / ( 8 * np.pi**2 ) for v in b[k] )
              for el, k in ( ( 'Ca', 'B(M)' ), ( 'F', 'B(F or O)' ) ) }
 
+def butt():
+    # {element: (msd, uncertainty)} (Aa^2) from the recommended B at 293K of
+    # Butt et al. (1993, Table 1, row CaF2), weighted means of seven studies.
+    b = { x['quantity'] : ( float( x['value'] ), float( x['esd'] ) )
+          for x in rows( 'butt1993_table1.csv' ) }
+    return { el : tuple( v / ( 8 * np.pi**2 ) for v in b[k] )
+             for el, k in ( ( 'Ca', 'B+ (Ca)' ), ( 'F', 'B- (F)' ) ) }
+
 KB_ERG = 1.380649e-16   # erg/K
 
 def cooper():
@@ -132,8 +140,8 @@ def phonondb( key = 'phonondb' ):
 
 def ratios( curves ):
     # Harmonic Cv/Cp - 1 at 10 and 30K (Huffman and Norwood, interpolated
-    # in log(Cv) against log(T)) and at 95K (Todd), and entropy/NIST-JANAF - 1
-    # at 298.15K, of curves.
+    # in log(Cv) against log(T)) and at 95K (Todd), and entropy at 298.16K
+    # / that of Todd - 1, of curves.
     T, c = huffman()
     tt, ct = todd()
     E_g = { el : compare.full_curve( *curves[el] ) for el in elements }
@@ -141,8 +149,7 @@ def ratios( curves ):
     def cv( t ):
         return 3 * sum( fractions[el] * compare.cv( *E_g[el], t )
                         for el in elements )
-    _, _, js = compare.janaf( 'Ca-014', tmin = 298.15, tmax = 298.15 )
-    s = 3 * sum( fractions[el] * compare.entropy( *E_g[el], 298.15 )
+    s = 3 * sum( fractions[el] * compare.entropy( *E_g[el], 298.16 )
                  for el in elements )
     i95 = int( np.argmin( abs( tt - 95 ) ) )
 
@@ -151,7 +158,7 @@ def ratios( curves ):
     return { 'cv10' : cv( 10.0 ) / meas( 10.0 ) - 1,
              'cv30' : cv( 30.0 ) / meas( 30.0 ) - 1,
              't95' : tt[i95], 'cv95' : cv( tt[i95] ) / ct[i95] - 1,
-             's298' : s / js[0] - 1 }
+             's298' : s / todd_s298[0] - 1 }
 
 def pct( x ):
     return f'{100 * x:+.0f}%'
@@ -185,15 +192,17 @@ This crystal structure is also compatible with structure obtained from:
 
 vdos_oclimax = """
 The VDOS curves were calculated by K. Ramic (ESS Spallation Physics group)
-with OCLIMAX [7] from the phonopy [1] files of phonondb [2]. They start at
+with OCLIMAX [8] from the phonopy [1] files of phonondb [2]. They start at
 15.6meV, and NCrystal extends them below as E^2, which puts too many
 phonons at low energies: their harmonic heat capacity is {cv10} and {cv30}
-from the one measured on a single crystal [3] at 10 and 30K, {cv95} from
-the one of [4] at {t95:g}K, and their entropy at 298.15K is {s298} from
-NIST-JANAF. Their mean squared displacements at 293K are Ca {mca} and F
+from the one measured on a single crystal [3] at 10 and 30K (interpolated),
+{cv95} from the one of [4] at {t95:g}K, and their entropy at 298.16K is
+{s298} from that of [4]. Their mean squared displacements at 293K are
+Ca {mca} and F
 {mf}Aa^2, while neutron powder diffraction at room temperature gives
-{cca} and {cf}Aa^2 [5], and the temperature factors used by Cooper and
-Rouse [6] (from the measured phonons) {kca} and {kf}Aa^2.
+{cca} and {cf}Aa^2 [5], the values recommended from seven diffraction
+studies [7] {bca} and {bf}Aa^2, and the temperature factors used by
+Cooper and Rouse [6] (from the measured phonons) {kca} and {kf}Aa^2.
 """
 
 vdos_phonopy = """
@@ -202,12 +211,15 @@ calculation of mp-2741 (with Born charges) in phonondb [2], at its relaxed
 cell (a={cell:.4f}Aa). Its sound velocities give a Debye temperature at 0K
 of {th:.0f}K, the elastic constants measured at 4.2K [3] {thm:.0f}K. The
 harmonic heat capacity of the curves is {cv10} and {cv30} from the one
-measured on a single crystal [3] at 10 and 30K, {cv95} from the one of [4]
-at {t95:g}K, and their entropy at 298.15K is {s298} from NIST-JANAF: the
+measured on a single crystal [3] at 10 and 30K (interpolated), {cv95} from
+the one of [4]
+at {t95:g}K, and their entropy at 298.16K is {s298} from that of [4]: the
 phonons are a few per cent too soft. Their mean squared displacements at
 293K are Ca {mca} and F {mf}Aa^2, while neutron powder diffraction at room
-temperature gives {cca} and {cf}Aa^2 [5], and the temperature factors used
-by Cooper and Rouse [6] (from the measured phonons) {kca} and {kf}Aa^2.
+temperature gives {cca} and {cf}Aa^2 [5], the values recommended from seven
+diffraction studies [7] {bca} and {bf}Aa^2, and the temperature factors
+used by Cooper and Rouse [6] (from the measured phonons) {kca} and
+{kf}Aa^2.
 """
 
 vdos_mp = """
@@ -216,12 +228,14 @@ the Materials Project entry mp-2741 [2] (pheasy, with its Born charges), at
 its relaxed cell (a={cell:.4f}Aa). Its sound velocities give a Debye
 temperature at 0K of {th:.0f}K, the elastic constants measured at 4.2K [3]
 {thm:.0f}K. The harmonic heat capacity of the curves is {cv10} and {cv30}
-from the one measured on a single crystal [3] at 10 and 30K, {cv95} from the
-one of [4] at {t95:g}K, and their entropy at 298.15K is {s298} from
-NIST-JANAF. Their mean squared displacements at 293K are Ca {mca} and F
+from the one measured on a single crystal [3] at 10 and 30K (interpolated),
+{cv95} from the one of [4] at {t95:g}K, and their entropy at 298.16K is
+{s298} from that of [4]. Their mean squared displacements at 293K are
+Ca {mca} and F
 {mf}Aa^2, while neutron powder diffraction at room temperature gives {cca}
-and {cf}Aa^2 [5], and the temperature factors used by Cooper and Rouse [6]
-(from the measured phonons) {kca} and {kf}Aa^2.
+and {cf}Aa^2 [5], the values recommended from seven diffraction studies
+[7] {bca} and {bf}Aa^2, and the temperature factors used by Cooper and
+Rouse [6] (from the measured phonons) {kca} and {kf}Aa^2.
 """
 
 refs = """
@@ -245,10 +259,13 @@ References:
  [6]: Cooper, M. J. and Rouse, K. D., "A neutron diffraction study of SrF2
       and CaF2", Acta Crystallographica A27 (1971) 622,
       https://doi.org/10.1107/S0567739471001360
+ [7]: Butt, N. M., Bashir, J. and Nasir Khan, M., "Compilation of
+      temperature factors of cubic compounds", Acta Crystallographica A49
+      (1993) 171, https://doi.org/10.1107/S0108767392006974
 {oclimax}"""
 
 url_phonondb = \
-    '    https://mdr.nims.go.jp/datasets/e656e00b-aeae-46a8-b882-7e828ae0bbb7\n'
+    '      https://mdr.nims.go.jp/datasets/e656e00b-aeae-46a8-b882-7e828ae0bbb7\n'
 
 ref_phonondb = """\
  [2]: phonondb of A. Togo, PBEsol calculation of CaF2 (mp-2741):
@@ -256,7 +273,7 @@ ref_phonondb = """\
 
 ref_mp = """\
  [2]: Materials Project, phonons of mp-2741 (force constants, pheasy):
-    https://www.materialsproject.org/materials/mp-2741
+      https://www.materialsproject.org/materials/mp-2741
 """
 
 ref_2018 = """\
@@ -266,7 +283,7 @@ ref_2018 = """\
 """ + url_phonondb
 
 ref_oclimax = """\
- [7]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
+ [8]: Cheng, Y. Q. and Ramirez-Cuesta, A. J., "Calculation of the Thermal
       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
       Chemical Theory and Computation 16 (2020) 5212,
       https://doi.org/10.1021/acs.jctc.0c00569
@@ -280,13 +297,15 @@ def fill( s ):
 def text( vdos, curves, key = 'phonondb' ):
     m = review.msd( review.with_curves( composer( '' ), curves ) )
     c = cheetham()
+    b = butt()
     k, _ = cooper()
     ph = phonondb( key )
     r = ratios( curves )
     oclimax = 'OCLIMAX' in vdos
     return ( top + fill( vdos.format(
         mca = m['Ca'], mf = m['F'], cca = f'{c["Ca"][0]:.4f}',
-        cf = f'{c["F"][0]:.4f}', kca = f'{k["Ca"]:.5f}',
+        cf = f'{c["F"][0]:.4f}', bca = f'{b["Ca"][0]:.4f}',
+        bf = f'{b["F"][0]:.4f}', kca = f'{k["Ca"]:.5f}',
         kf = f'{k["F"]:.5f}', cell = ph['cell'], th = ph['debye0'],
         thm = debye0_elastic(), t95 = r['t95'],
         **{ k : pct( r[k] ) for k in ( 'cv10', 'cv30', 'cv95', 's298' ) } ) )

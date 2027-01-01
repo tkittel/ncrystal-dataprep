@@ -1,0 +1,19 @@
+{
+ "id": "johnston1951_li2o_below30k",
+ "reference": {
+  "authors": ["H.L.Johnston", "T.W.Bauer"],
+  "title": "Low temperature heat capacities of inorganic solids. VII. Heat capacity and thermodynamic functions of Li2O. Thermodynamics of the Li2O-H2O system",
+  "publication": "Journal of the American Chemical Society 73 (1951) 1119-1122",
+  "year": 1951,
+  "doi": "10.1021/ja01147a070"
+ },
+ "origin": "Heat capacity Cp of Li2O (99.90% Li2O, 1.442 mol, corrected for CaO), per mol of Li2O, from adiabatic calorimetry, converted from cal/(K mol) with the thermochemical calorie of 4.184 J. The publication gives its smoothed values as accurate within 0.2% above 45 K and to 2% at 20 K. The measured points of Table I of the publication below 30 K, where the empty calorimeter took almost 90% of the heat: they lie well above the smoothed values of the same publication (0.0358 against 0.024 cal/(K mol) at 25 K) and imply T^3 Debye temperatures of 704 to 888 K, below the 950 K of the elastic constants measured at 293 K (Hull et al. 1988).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "series": [
+  {
+   "temperatures_K": [17.06, 20.68, 23.03, 25.01, 27.23, 29.87],
+   "cp_J_per_K_mol": [0.08284, 0.1205, 0.1322, 0.1498, 0.1874, 0.2222]
+  }
+ ]
+}

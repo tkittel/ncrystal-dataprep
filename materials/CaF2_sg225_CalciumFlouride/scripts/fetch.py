@@ -98,6 +98,21 @@ B(F or O),0.81,0.02
 b(Ca/Y),0.477,0.004
 """
 
+butt = """\
+# N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49 (1993) 171,
+# Table 1 (p. 172): recommended temperature factors of cubic compounds at
+# room temperature (293 K), row CaF2: B of the cation (B+), of the anion
+# (B-), their mass weighted mean and the Debye temperature, weighted means
+# of seven studies (references [31], [35], [44], [118], [123], [134] and
+# [138] of the publication, [31] Cheetham et al. 1971), with esd in the
+# last digits.
+quantity,value,esd
+B+ (Ca),0.55,0.05
+B- (F),0.76,0.07
+B mean,0.65,0.09
+Theta_K,452,31
+"""
+
 schmalzl = """\
 # K. Schmalzl, D. Strauch and H. Schober, Phys. Rev. B 68 (2003) 144301,
 # Table III (p. 144301-7): energies (meV) at Gamma, measured at 300K and
@@ -292,6 +307,10 @@ def tables( p ):
             ( 'cheetham1971_table4.csv', cheetham, 'A. K. Cheetham, B. E. F. '
               'Fender and M. J. Cooper, J. Phys. C 4 (1971) 3107',
               '10.1088/0022-3719/4/18/016',
+              'values transcribed from the table' ),
+            ( 'butt1993_table1.csv', butt, 'N. M. Butt, J. Bashir and M. '
+              'Nasir Khan, Acta Cryst. A49 (1993) 171',
+              '10.1107/S0108767392006974',
               'values transcribed from the table' ),
             ( 'schmalzl2003_table3.csv', schmalzl, 'K. Schmalzl, D. Strauch '
               'and H. Schober, Phys. Rev. B 68 (2003) 144301',

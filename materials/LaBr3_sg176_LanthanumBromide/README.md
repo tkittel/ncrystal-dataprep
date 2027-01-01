@@ -31,11 +31,12 @@
   Materials Project (`output/LaBr3_sg176_LanthanumBromide_mp.ncmat`,
   pheasy) is shown as an extra data file: same Raman agreement on average
   (-6.9%), Cv within 0.05% above 250 K, msd within 0.6% of phonondb.
-- The heat capacity measured by DSC (Rycerz et al. 2004) is 4.9% above the
-  harmonic Cv at 298.15 K, more than Cp - Cv of about 2% from the measured
-  thermal expansion: the calorimetry is probably a few percent high near
-  room temperature, and can not tell the candidates apart (they differ by
-  less than 0.1% above 250 K).
+- The heat capacity measured by DSC (Rycerz et al. 2004) is 5.2% above the
+  harmonic Cv at 298.15 K (Cv 4.9% below Cp), and 3.0% above Cv plus the
+  quasi-harmonic Cp - Cv of 2.04 J/(K mol) from the measured thermal
+  expansion: anharmonicity beyond that term or an error of the
+  calorimetry, which the data do not tell apart. It can not tell the
+  candidates apart (they differ by less than 0.1% above 250 K).
 - The NCrystal element data of La give a total cross section about 10%
   below the measured ones of La metal (Endo et al. 2023, Shwe et al. 1967)
   from 0.03 to 3 eV (question in `open.json`).
@@ -309,8 +310,11 @@ nearest mode of the assigned representation (cm-1):
 
 (percentages measured/calculated - 1, E1u against the transverse modes,
 NCrystal 4.4.6 is the phonondb column lowered by 0.81 cm-1). The u levels,
-E1g and nu7 are within 11%, in both directions, but the two Bg levels lie
-22 to 47% below any Bg mode of either calculation, and the E2g level at
+E1g and nu7 are within 11%, in both directions, but the Bg level nu1
+lies 42% (phonondb) and 47% (Materials Project) below the lowest Bg mode,
+nu4 lies between the two Bg modes of each calculation (22% below the
+upper one of phonondb, 33% above the lower one of the Materials Project),
+and the E2g level at
 68.2 cm-1 is 18% below the E2g line at 83 cm-1 that Asawa measured
 directly by Raman scattering (at 77 K, where the modes are softer, not
 harder, than at 4.2 K). Vibronic sidebands also weigh the whole Brillouin
@@ -331,8 +335,15 @@ At 298.15 K the measured Cp is 102.40 J/(K mol), above the classical limit
 3NR = 99.77, while the candidates give 97.36 to 97.40 (-4.9%). Cp - Cv = T
 V beta^2 K with the measured expansion (beta = 2 x 28.1e-6 + 7.5e-6 =
 63.7e-6/K), Vm = 74.64 cm3/mol and the Reuss bulk modulus of mp-23263
-(22.65 GPa) is 2.04 J/(K mol), so the measured Cp is about 3% higher than
-a harmonic Cv can explain. At 1000 K, Cv/Cp - 1 = -14.6% (Cp 116.6 J/(K
+(22.65 GPa) is 2.04 J/(K mol). The measured Cp exceeds Cv plus that term
+by 3.0 J/(K mol) (2.9% of Cp): the quasi-harmonic term leaves out
+intrinsic anharmonicity (T/theta about 1.5 at 298 K, with the limiting
+Debye temperature of 196 K of phonondb), the PBE bulk modulus may be low
+(PBE puts the cell volume 2.2% above the measured one), and the
+calorimetry may be high. The data do not tell these apart. Cp -
+Cv exceeds the differences between the candidates at every measured
+temperature, and the heat capacity plot of the validation page reaches
+1050 K only to show the measurement. At 1000 K, Cv/Cp - 1 = -14.6% (Cp 116.6 J/(K
 mol), near melting). The candidates differ by up to 8% at 10 K, 3% at 20 K, 1%
 at 50 K and by less than 0.1% above 250 K: without calorimetry below room
 temperature the heat capacity can not choose. The harmonic entropy at

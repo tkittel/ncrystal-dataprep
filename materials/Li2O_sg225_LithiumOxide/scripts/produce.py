@@ -24,7 +24,7 @@
 
 # Writes Li2O_sg225_LithiumOxide.ncmat as it is in NCrystal 4.4.6 (no
 # error of its data that a quick fix would correct). In output/: the data
-# file proposed instead (the same name, a header following
+# file of the validation page (the same name, a header following
 # docs/ncmat_style.md and VDOS curves made with phonopy from the phonondb
 # entry, scripts/phonons.py), Li2O_sg225_LithiumOxide_oclimax.ncmat, the
 # data lines of NCrystal 4.4.6 with that header (the proposal if the VDOS
@@ -124,9 +124,20 @@ def cp_minus_cv_factor():
     _, cp, _ = compare.janaf( 'Li-014', tmin = 298.15, tmax = 298.15 )
     return 9 * alpha**2 * K * V / cp[0]**2
 
-def cv_measured( T, cp ):
-    # Harmonic Cv from measured Cp: Cp - A Cp^2 T.
-    return cp - cp_minus_cv_factor() * cp**2 * T
+def cv_measured( T, cp, scale = 1.0 ):
+    # Harmonic Cv from measured Cp: Cp - A Cp^2 T (Cp - Cv times scale).
+    return cp - scale * cp_minus_cv_factor() * cp**2 * T
+
+def alpha293_grueneisen( f ):
+    # Linear expansion (1/K) at 293K if it were proportional to the harmonic
+    # Cv of data file f (Grueneisen relation with constant gamma and K_T),
+    # matched to eq. (5) of Hull et al. at 773K. Eq. (5) comes from a fit
+    # whose form makes d alpha/dT zero at 293K, so its value there is
+    # uncertain.
+    a773 = ( text_value( 'alpha293' )
+             + text_value( 'alpha_quadratic' ) * ( 773 - 293 )**2 )
+    c293, c773 = compare.cv_file( f, [ 293.0, 773.0 ] )
+    return a773 * c293 / c773
 
 def farley_msd():
     # {T (K): {element: (msd, uncertainty)}} (Aa^2) from B of Table 4 of

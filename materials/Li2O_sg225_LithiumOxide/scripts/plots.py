@@ -32,6 +32,7 @@
 import NCrystal as NC
 import numpy as np
 from produce import (
+    alpha293_grueneisen,
     cp_minus_cv_factor,
     cv_measured,
     elements,
@@ -49,6 +50,7 @@ from produce import (
     osaka,
     phonondb,
     shellmodel,
+    text_value,
     velocity,
 )
 
@@ -59,6 +61,9 @@ NEW = compare.proposed( 'phonondb mp-1960 (PBEsol), phonopy' )
 MP = compare.candidate( 'Materials Project mp-1960 (pheasy), phonopy' )
 SM = compare.candidate( 'shell model, Farley et al. 1988' )
 THz_meV = 4.135667696
+# Below this temperature (K) the empty calorimeter of Johnston and Bauer took
+# almost 90% of the heat (p. 1119 of the publication).
+T_CALORIMETER = 30.0
 cifs = ( ( 'COD 1011372 (Zintl et al. 1934)', 'cod_1011372.cif' ),
          ( 'COD 1514086 (Farley et al. 1991, 293K)', 'cod_1514086.cif' ),
          ( 'COD 4121515 (David et al. 2007)', 'cod_4121515.cif' ),
@@ -126,11 +131,23 @@ def debye_low( f, t = 2.0 ):
     c = compare.cv_file( f, [ t ] )[0]
     return float( np.cbrt( 12 * np.pi**4 / 5 * 8.314462618 * t**3 / c ) )
 
-def cv_ratios( f ):
+def cv_ratios( f, scale = 1.0 ):
     # (T, Cv of a data file / Cv from the measured Cp - 1) at the points of
-    # Johnston and Bauer.
+    # Johnston and Bauer (Cp - Cv times scale).
     T, cp = johnston()
-    return T, 3 * compare.cv_file( f, T ) / cv_measured( T, cp ) - 1
+    return T, 3 * compare.cv_file( f, T ) / cv_measured( T, cp, scale ) - 1
+
+def cpcv_scale():
+    # Factor on Cp - Cv with the expansion at 293K of alpha293_grueneisen
+    # (with the curves of the proposed file) instead of eq. (5) of Hull et al.
+    return ( alpha293_grueneisen( out( fn ) ) / text_value( 'alpha293' ) )**2
+
+def cv_range( f, lo, hi, raw = False ):
+    # Smallest and largest Cv / (Cp - (Cp-Cv)) - 1 (Cv / Cp - 1 if raw) of a
+    # data file at the measured points from lo to hi (K).
+    t, r = cv_ratios( f, 0.0 if raw else 1.0 )
+    sel = ( t > lo ) & ( t < hi )
+    return float( r[sel].min() ), float( r[sel].max() )
 
 def plot_heatcapacity():
     # Cv of the candidates against Cp of Johnston and Bauer (17 to 299K),
@@ -178,6 +195,28 @@ def plot_heatcapacity():
         f'{t:g}K {100 * A * c * t:.2f}%'
         for t, c in zip( T, cp, strict = True )
         if np.isclose( t, sel, atol = 0.01 ).any() ) )
+    k = cpcv_scale()
+    print( 'alpha(293K) with alpha proportional to Cv, matched at 773K:'
+           + ', '.join( f' {lbl} {alpha293_grueneisen( f ):.3e}'
+                        for lbl, f in dyn() )
+           + f' (eq. (5) {text_value( "alpha293" ):.3e}); Cp - Cv times'
+           f' {k:.3f} with the proposed file' )
+    for lbl, f in dyn():
+        _, r0 = cv_ratios( f )
+        _, r1 = cv_ratios( f, k )
+        print( f'{lbl}: Cv/(Cp-(Cp-Cv))-1 with eq. (5) and with the smaller'
+               ' Cp - Cv ' + ', '.join(
+                   f'{t:g}K {100 * x:+.1f}%/{100 * y:+.1f}%'
+                   for t, x, y in zip( T, r0, r1, strict = True )
+                   if np.isclose( t, sel, atol = 0.01 ).any() and t > 90 )
+               + '; 46 to 58K {:+.1f}% to {:+.1f}%'.format(
+                   *( 100 * x for x in cv_range( f, 45, 60 ) ) )
+               + '; 74 to 156K {:+.1f}% to {:+.1f}%'.format(
+                   *( 100 * x for x in cv_range( f, 70, 160 ) ) )
+               + ' (Cv/Cp-1 {:+.1f}% to {:+.1f}%)'.format(
+                   *( 100 * x for x in cv_range( f, 70, 160, True ) ) )
+               + '; 204 to 299K {:+.1f}% to {:+.1f}%'.format(
+                   *( 100 * x for x in cv_range( f, 200, 300 ) ) ) )
     print( f'Debye temperature at 0K of the elastic constants of Hull et al. '
            f'at 293K: {debye0_elastic():.0f}K, of phonondb (sound velocities)'
            f' {phonondb()["debye0"]:.0f}K, Materials Project '
@@ -202,8 +241,10 @@ def plot_thermo():
     A = cp_minus_cv_factor()
     sel = T <= 298.89
     ds = np.trapezoid( A * cp[sel]**2, T[sel] )
+    k = cpcv_scale()
     print( f'Entropy of thermal expansion to 298.16K, integral of (Cp-Cv)/T:'
-           f' {ds:.2f} J/(K mol Li2O) ({ds / S:.1%} of S)' )
+           f' {ds:.2f} J/(K mol Li2O) ({ds / S:.1%} of S), with the smaller'
+           f' Cp - Cv {k * ds:.2f} ({k * ds / S:.1%})' )
 
 def measured_msd():
     # (label, T, {element: msd}) of Farley et al. at 293 and 873K.
@@ -389,18 +430,37 @@ branch_text = (
 
 def export_thermo():
     T, cp = johnston()
-    compare.export_literature(
-        'johnston1951_li2o', johnston_ref,
-        'Heat capacity Cp of Li2O (99.90% Li2O, 1.442 mol, corrected for'
-        ' CaO) from 17 to 299 K, per mol of Li2O, from adiabatic'
-        ' calorimetry, all measured points of Table I of the publication,'
-        ' converted from cal/(K mol) with the thermochemical calorie of'
-        ' 4.184 J. The publication gives its smoothed values as accurate'
-        ' within 0.2% above 45 K and to 2% at 20 K. Below 30 K the empty'
-        ' calorimeter took about 90% of the measured heat.',
-        'heat_capacity',
-        [ { 'temperatures_K' : T.tolist(),
-            'cp_J_per_K_mol' : [ float( f'{x:.4g}' ) for x in cp ] } ] )
+    ts, cs, _ = johnston_smoothed()
+    low = T < T_CALORIMETER
+    th = [ debye_from_cv( c, t ) for t, c in zip( T[low], cp[low],
+                                                   strict = True ) ]
+    i25 = int( np.argmin( abs( T - 25 ) ) )
+    j25 = int( np.argmin( abs( ts - 25 ) ) )
+    what = ( 'Heat capacity Cp of Li2O (99.90% Li2O, 1.442 mol, corrected'
+             ' for CaO), per mol of Li2O, from adiabatic calorimetry,'
+             ' converted from cal/(K mol) with the thermochemical calorie of'
+             ' 4.184 J. The publication gives its smoothed values as accurate'
+             ' within 0.2% above 45 K and to 2% at 20 K.' )
+    for name, sel, text in (
+            ( 'johnston1951_li2o', ~low,
+              f' The measured points of Table I of the publication from'
+              f' {T_CALORIMETER:g} to 299 K (those below are a separate data'
+              ' set, as the empty calorimeter took almost 90% of the heat'
+              ' there).' ),
+            ( 'johnston1951_li2o_below30k', low,
+              f' The measured points of Table I of the publication below'
+              f' {T_CALORIMETER:g} K, where the empty calorimeter took almost'
+              ' 90% of the heat: they lie well above the smoothed values'
+              f' of the same publication ({cp[i25] / 4.184:.4f} against'
+              f' {cs[j25] / 4.184:.3f} cal/(K mol) at 25 K) and imply T^3'
+              f' Debye temperatures of {min( th ):.0f} to {max( th ):.0f} K,'
+              f' below the {debye0_elastic():.0f} K of the elastic constants'
+              ' measured at 293 K (Hull et al. 1988).' ) ):
+        compare.export_literature(
+            name, johnston_ref, what + text, 'heat_capacity',
+            [ { 'temperatures_K' : T[sel].tolist(),
+                'cp_J_per_K_mol' : [ float( f'{x:.4g}' )
+                                     for x in cp[sel] ] } ] )
     S, dS = johnston_s298()
     compare.export_literature(
         'johnston1951_li2o_entropy', johnston_ref,
@@ -542,6 +602,12 @@ literature = "johnston1951_li2o"
 divide_by = 3
 gamma = [0, 0]
 
+[[plot.data]]
+literature = "johnston1951_li2o_below30k"
+divide_by = 3
+gamma = [0, 0]
+extra = true
+
 [[plot]]
 kind = "entropy"
 title = "entropy"
@@ -675,6 +741,12 @@ def comments():
     i156 = int( np.argmin( abs( T - 156 ) ) )
     i25 = int( np.argmin( abs( T - 25 ) ) )
     j25 = int( np.argmin( abs( ts - 25 ) ) )
+    _, rp = cv_ratios( out( fn ) )
+    _, rq = cv_ratios( out( fn_mp ) )
+    sel = ( T > 70 ) & ( T < 160 )
+    gain = rq[sel] - rp[sel]
+    dmsd = max( abs( n['mp']['msd'][293.0][el] - n['new']['msd'][293.0][el] )
+                / f[293.0][el][1] for el in elements )
     reason_mp = (
         'VDOS from the force constants and Born charges of the Materials'
         f' Project (mp-1960, pheasy, a = {mp["cell"]:.3f} Aa). Heat'
@@ -683,7 +755,16 @@ def comments():
         f' one, displacements of Li {msds( "mp", "Li" )} and of O'
         f' {msds( "mp", "O" )} from neutron diffraction. TO, Raman and LO'
         f' modes {pc( dg["mp"]["TO"], 1 )}, {pc( dg["mp"]["Raman"], 1 )} and'
-        f' {pc( dg["mp"]["LO"], 1 )} from the measured ones.' )
+        f' {pc( dg["mp"]["LO"], 1 )} from the measured ones. Against'
+        ' Li2O_sg225_LithiumOxide.ncmat it is closer to the measured heat'
+        f' capacity by {100 * gain.min():.1f} to {100 * gain.max():.1f}'
+        ' points from 74 to 156 K, where the measurements are given as'
+        ' accurate within 0.2%, and by'
+        f' {100 * ( q["s298"] - p["s298"] ):.1f} points in entropy, as close'
+        ' to the measured displacements (the two differ by at most'
+        f' {dmsd:.1f} standard deviations of the measurement), and further'
+        ' from the measured Raman and LO modes.' )
+    sm_hi = cv_range( out( fn_farley ), 70, 160, True )[1]
     reason_sm = (
         'VDOS from the shell model fitted to the phonon dispersion measured'
         ' by inelastic neutron scattering on 7Li2O at 293 K and to the'
@@ -691,23 +772,42 @@ def comments():
         f' {cvs( s )} from the measured one (thermal expansion removed),'
         f' entropy at 298 K {pc( s["s298"], 1 )} from the measured one,'
         f' displacements of Li {msds( "sm", "Li" )} and of O'
-        f' {msds( "sm", "O" )} from neutron diffraction.' )
+        f' {msds( "sm", "O" )} from neutron diffraction. Its heat capacity'
+        f' is above the measured Cp by up to {100 * sm_hi:.1f}% from 74 to'
+        ' 156 K, which a harmonic heat capacity can not be.' )
+    k = cpcv_scale()
+    _, rp1 = cv_ratios( out( fn ), k )
+
+    def lowr( fl ):
+        return '{} to {}'.format( *( pc( x, 1 ) for x in cv_range( fl, 45,
+                                                                  60 ) ) )
     c_cp = (
         'Heat capacity Cp from adiabatic calorimetry (Johnston and Bauer'
-        ' 1951), given as accurate within 0.2% above 45 K. Below 30 K the'
-        ' empty calorimeter took about 90% of the measured heat, and the'
-        f' measured points lie above the smoothed values of the same paper'
-        f' ({cp[i25] / 4.184:.4f} against {cs[j25] / 4.184:.3f} cal/(K mol)'
-        f' at 25 K). Cp exceeds the harmonic Cv by thermal expansion,'
+        ' 1951), given as accurate within 0.2% above 45 K and to 2% at 20 K.'
+        f' Below {T_CALORIMETER:g} K the empty calorimeter took almost 90% of'
+        ' the heat, and the measured points lie well above the smoothed'
+        f' values of the same paper ({cp[i25] / 4.184:.4f} against'
+        f' {cs[j25] / 4.184:.3f} cal/(K mol) at 25 K): those points are shown'
+        ' on request. Cp exceeds the harmonic Cv by thermal expansion,'
         f' {100 * A * cp[i156] * T[i156]:.1f}% at 156 K and'
         f' {100 * A * cp[i299] * T[i299]:.1f}% at 299 K from the expansion'
-        ' and elastic constants of Hull et al. (1988). With that removed,'
-        f' Li2O_sg225_LithiumOxide.ncmat is {cvs( p )} from the'
-        f' measurements, and {pc( p["cv41"] )} at 41 K. Its Debye'
-        f' temperature at 0 K is {ph["debye0"]:.0f} K, that of the elastic'
-        f' constants measured at 293 K {debye0_elastic():.0f} K. The curves'
-        f' of the Materials Project give {cvs( q )}, those of the shell'
-        f' model {cvs( s )}.' )
+        ' and elastic constants of Hull et al. (1988). Their expansion at'
+        ' 293 K comes from a fit whose form makes its slope zero there: with'
+        ' the expansion proportional to the harmonic Cv, Cp - Cv would be'
+        f' {100 * ( 1 - k ):.0f}% smaller, and the ratios below'
+        f' {100 * ( rp[i299] - rp1[i299] ):.1f} points lower at 299 K and'
+        f' {100 * ( rp[i156] - rp1[i156] ):.1f} lower at 156 K. With Cp - Cv'
+        f' removed, Li2O_sg225_LithiumOxide.ncmat is {cvs( p )} from the'
+        f' measurements, the curves of the Materials Project {cvs( q )},'
+        f' those of the shell model {cvs( s )}. From 46 to 58 K, where the'
+        ' measurements are given as accurate within 0.2%, no phonon'
+        f' calculation agrees: Li2O_sg225_LithiumOxide.ncmat is'
+        f' {lowr( out( fn ) )} from them, the Materials Project'
+        f' {lowr( out( fn_mp ) )} and the shell model, fitted to the'
+        f' measured dispersion, {lowr( out( fn_farley ) )}. The Debye'
+        ' temperature at 0 K of Li2O_sg225_LithiumOxide.ncmat is'
+        f' {ph["debye0"]:.0f} K (from its sound velocities), that of the'
+        f' elastic constants measured at 293 K {debye0_elastic():.0f} K.' )
     c_s = (
         'Entropy at 298.16 K integrated from the measured heat capacity of'
         f' Johnston and Bauer (1951), {johnston_s298()[0]:.2f} J/(K mol) (they'
@@ -718,8 +818,10 @@ def comments():
         f' {pc( p["s298"], 1 )} from the measured value, the curves of the'
         f' Materials Project {pc( q["s298"], 1 )} and those of the shell'
         f' model {pc( s["s298"], 1 )}. Thermal expansion adds about'
-        f' {100 * ds298 / johnston_s298()[0]:.0f}% to the measured entropy'
-        ' at 298 K, which the harmonic curves lack.'
+        f' {100 * ds298 / johnston_s298()[0]:.1f}% to the measured entropy'
+        f' at 298 K ({100 * k * ds298 / johnston_s298()[0]:.1f}% with the'
+        ' smaller Cp - Cv of the heat capacity plot), which the harmonic'
+        ' curves lack.'
         ' From about 1200 K the Li ions leave their sites (Frenkel defects),'
         ' which adds to the measured entropy.' )
 
@@ -731,8 +833,10 @@ def comments():
             f' {f[873.0][el][0]:.4f} Aa^2). Li2O_sg225_LithiumOxide.ncmat'
             f' is {msds( "new", el )} from them, the curves of the Materials'
             f' Project {msds( "mp", el )}, those of the shell model'
-            f' {msds( "sm", el )}. The mass of 7Li changes the msd of Li at'
-            f' 293 K by {pc( li7 - 1, 1 )} (shell model).' )
+            f' {msds( "sm", el )}.' + ( ' The mass of 7Li changes the msd'
+                                         ' of Li at 293 K by'
+                                         f' {pc( li7 - 1, 1 )} (shell model).'
+                                         if el == 'Li' else '' ) )
     c_vdos = (
         'Inelastic neutron scattering spectra of Li2O have been published'
         ' in figures only.' )

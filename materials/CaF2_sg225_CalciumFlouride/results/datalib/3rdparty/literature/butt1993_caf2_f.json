@@ -1,0 +1,20 @@
+{
+ "id": "butt1993_caf2_f",
+ "reference": {
+  "authors": ["N.M.Butt", "J.Bashir", "M.Nasir Khan"],
+  "title": "Compilation of temperature factors of cubic compounds",
+  "publication": "Acta Crystallographica A49 (1993) 171-174",
+  "year": 1993,
+  "doi": "10.1107/S0108767392006974"
+ },
+ "origin": "Recommended isotropic temperature factor B of F in CaF2 at room temperature (293 K), Table 1 of the publication: the weighted mean of seven diffraction studies (Cheetham et al. 1971 among them), with its esd.",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [293.0],
+   "b_AA2": [0.76],
+   "b_err_AA2": [0.07]
+  }
+ ]
+}
