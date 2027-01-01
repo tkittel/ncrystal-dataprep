@@ -19,7 +19,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table Cu-019 (Cu2O, an evaluation of calorimetry). The harmonic Cv of Cu2O_sg224_Cuprite.ncmat is -0.5%, -1.8% and -2.4% from Cp at 100, 200 and 298.15 K, that of the unscaled Materials Project curves +3.8%, -0.7% and -1.9%. From 298.15 K Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends at 298.15 K. Hu and Johnston 1951 measured Cp by adiabatic calorimetry from 15 to 300 K (59 points, not used in the scaling). On average from 14 to 20, 20 to 30, 30 to 50 and 50 to 100 K the harmonic Cv of Cu2O_sg224_Cuprite.ncmat is -3.6%, +4.5%, +2.3%, -0.6% from their Cp, that of the unscaled curves +33.7%, +36.7%, +22.0%, +8.3% and that of NCrystal 4.4.6 +38.3%, +38.5%, +22.8%, +8.6%. Cp - Cv is small below 100 K (it goes as the square of the expansion coefficient, whatever its sign), so the unscaled and old curves have far too many low energy modes, while the scaled ones are within 5% (from 8% below at 14.7 K to 5% above at 26 to 31 K). The entropy of Hu and Johnston at 298.16 K, 93.9(3) J/(K mol Cu2O), is 1.6% above NIST-JANAF, against which the curves were scaled."
+comment = "NIST-JANAF table Cu-019 (Cu2O, an evaluation of calorimetry). The harmonic Cv of Cu2O_sg224_Cuprite.ncmat is -0.5%, -1.8% and -2.4% from Cp at 100, 200 and 298.15 K, that of the unscaled Materials Project curves +3.7%, -0.7% and -1.9%. From 298.15 K Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends at 298.15 K. Hu and Johnston 1951 measured Cp by adiabatic calorimetry from 15 to 300 K (59 points, not used in the scaling). On average from 14 to 20, 20 to 30, 30 to 50 and 50 to 100 K the harmonic Cv of Cu2O_sg224_Cuprite.ncmat is -3.5%, +4.6%, +2.3%, -0.6% from their Cp, that of the unscaled curves +33.8%, +36.8%, +22.0%, +8.3% and that of NCrystal 4.4.6 +38.3%, +38.5%, +22.8%, +8.6%. Cp - Cv is small below 100 K (it goes as the square of the expansion coefficient, whatever its sign), so the unscaled and old curves have far too many low energy modes, while the scaled ones are within 5% (from 8% below at 14.7 K to 5% above at 26 to 31 K). The entropy of Hu and Johnston at 298.16 K, 93.9(3) J/(K mol Cu2O), is 1.6% above NIST-JANAF, against which the curves were scaled."
 xmin = 10
 xmax = 298.15
 
@@ -37,7 +37,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table Cu-019 (Cu2O). The phonon energies of Cu2O_sg224_Cuprite.ncmat below 40 meV are scaled so that its entropy matches NIST-JANAF at 298.15 K. The entropy then implies phonon energies +2.2%, -1.3% and -5.3% from those of Cu2O_sg224_Cuprite.ncmat at 100, 500 and 1000 K, and +17.2%, +11.1% and +8.5% from those of the unscaled Materials Project curves at 100, 298.15 and 500 K."
+comment = "NIST-JANAF table Cu-019 (Cu2O). The phonon energies of Cu2O_sg224_Cuprite.ncmat below 40 meV are scaled so that its entropy matches NIST-JANAF at 298.15 K. The entropy then implies phonon energies +2.2%, -1.3% and -5.3% from those of Cu2O_sg224_Cuprite.ncmat at 100, 500 and 1000 K, and +17.3%, +11.1% and +8.5% from those of the unscaled Materials Project curves at 100, 298.15 and 500 K."
 xmin = 5
 xmax = 1500
 

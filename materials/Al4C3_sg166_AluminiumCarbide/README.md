@@ -11,8 +11,8 @@
     Born charges) as calculated with phonopy, instead of the curves made
     with OCLIMAX from the 2018 version of the same entry. The harmonic Cv
     of the file is 74%, 36% and 12% above the measured Cp of Furukawa et
-    al. 1965 at 30, 50 and 100 K, that of phonondb 9.6%, 7.4% and 3.7%.
-    The harmonic entropy at 298.15 K is 94.75 (file) and 90.58 (phonondb)
+    al. 1965 at 30, 50 and 100 K, that of phonondb 9.7%, 7.4% and 3.7%.
+    The harmonic entropy at 298.15 K is 94.75 (file) and 90.57 (phonondb)
     J/(K mol Al4C3), measured 88.969. The msd at 293 K go down by 16% (Al)
     and 12% (C).
   - the structure of the single crystal refinement of Gesing and Jeitschko
@@ -28,8 +28,8 @@
     2425 K (Deffrennes et al. 2019) instead of 2470 K.
 - An alternative with the force constants of the Materials Project and
   their Born charges (`output/Al4C3_sg166_AluminiumCarbide_mp.ncmat`) is
-  closer to the measured heat capacity below 100 K (Cv 4.9%, 5.7% and 3.5%
-  above Cp at 30, 50 and 100 K, against 9.6%, 7.4% and 3.7% for
+  closer to the measured heat capacity below 100 K (Cv 5.0%, 5.7% and 3.5%
+  above Cp at 30, 50 and 100 K, against 9.7%, 7.4% and 3.7% for
   phonondb), with msd within 1% of phonondb. It is shown as an extra data
   file. Whether to propose it instead is a question for the maintainer
   (`open.json`).
@@ -193,8 +193,8 @@ Candidates (`scripts/phonons.py`, phonopy, no imaginary modes in any):
 | | msd Al, C at 293 K [Aa^2] | mean energy Al, C [meV] | Cv/Cp-1 at 30, 50, 100, 200, 298.15 K | S at 298.15 K [J/(K mol)] |
 | --- | --- | --- | --- | --- |
 | data file (NCrystal 4.4.6) | 0.00516, 0.00484 | 43.51, 73.43 | +74.5, +36.3, +11.6, +3.3, +0.8% | 94.75 |
-| phonondb, with Born charges (proposed) | 0.00435, 0.00425 | 44.57, 74.41 | +9.6, +7.4, +3.7, +1.1, -0.3% | 90.58 |
-| Materials Project (pheasy, with Born charges) | 0.00431, 0.00421 | 44.64, 74.40 | +4.9, +5.7, +3.5, +1.1, -0.3% | 90.42 |
+| phonondb, with Born charges (proposed) | 0.00435, 0.00425 | 44.57, 74.41 | +9.7, +7.4, +3.7, +1.1, -0.3% | 90.57 |
+| Materials Project (pheasy, with Born charges) | 0.00431, 0.00421 | 44.64, 74.40 | +5.0, +5.7, +3.5, +1.1, -0.3% | 90.42 |
 | measured | Al 0.0070(4), C 0.0042(6) (Gesing 1995) | | (Furukawa 1965) | 88.969 |
 
 phonopy msd of phonondb on meshes of 15^3, 21^3, 29^3 extrapolated in
@@ -231,7 +231,7 @@ uncertain by about 2 to 3% of Cp at 50 K, less than the excess of the
 calculation. More free Al than assumed would lower Cp further. So phonondb
 is also a little too soft at low energies. The Materials Project force
 constants (other supercell and fit, with their Born charges) are closer,
-but still above Cp: by 4.9% at 30 K, 5.7% at 50 K and 3.5% at 100 K.
+but still above Cp: by 5.0% at 30 K, 5.7% at 50 K and 3.5% at 100 K.
 Without their Born charges they gave 12.5%, 10.2% and 4.1%: phonopy adds
 the dipole-dipole term of the Born charges over the whole Brillouin zone,
 and for Al4C3 it also stiffens the low energy modes. Both supercells span
@@ -240,7 +240,7 @@ the low energy modes.
 
 A check, not proposed: the phonondb curves with all energies scaled by
 1.02 give Cv/Cp-1 of +0.7% at 50 K and -0.1% at 100 K, entropy -0.8% at
-298.15 K, msd 0.00420 (Al) and 0.00412 Aa^2 (C). Scaled by 1.03: Cv 2.5%
+298.15 K, msd 0.00420 (Al) and 0.00412 Aa^2 (C). Scaled by 1.03: Cv 2.4%
 below Cp at 50 K. A larger calculation should decide this rather than a
 scale factor (`open.json`).
 

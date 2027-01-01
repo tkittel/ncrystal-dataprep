@@ -34,7 +34,7 @@
   (`output/Al_sg225_kresch300.ncmat`). Its msd at 293K is 1.6% below Butt
   et al. (0.01072), its slope near 290K is that of Nicklow and Young
   (0.0%), its entropy at 298K 0.13 J/(K mol) above the measured one, and
-  its heat capacity 1 to 7% high below 21K, 8 to 11% at 30 to 50K and 2%
+  its heat capacity 3 to 7% high below 21K, 8 to 11% at 30 to 50K and 2%
   at 100K. Its single crystal cross section is 3.1% below that of Grabcev et
   al. (proposed curve 2.3%). Its better heat capacity at low temperatures
   does not come from better phonons at 300K: its sound velocities give a
@@ -275,10 +275,10 @@ the nearest branch, mean and rms:
 | | msd 293.15K [Aa^2] | msd 20K | Cv/C 2.77K | Cv/C 10-20K | S-S_m 298K |
 | --- | --- | --- | --- | --- | --- |
 | file | 0.00981 | 0.00342 | 0.698 | 0.77-0.91 | -0.62 |
-| **GN 300K (proposed)** | 0.01092 | 0.00356 | 1.158 | 1.17-1.19 | -0.03 |
-| own DFPT | 0.01011 | 0.00344 | 1.047 | 0.96-0.98 | -0.67 |
+| **GN 300K (proposed)** | 0.01092 | 0.00356 | 1.174 | 1.17-1.19 | -0.03 |
+| own DFPT | 0.01011 | 0.00344 | 1.039 | 0.96-0.98 | -0.67 |
 | GN 80K | 0.01011 | 0.00343 | 0.999 | 0.99-1.02 | -0.73 |
-| Kresch 300K | 0.01072 | 0.00356 | 1.017 | 1.04-1.07 | +0.13 |
+| Kresch 300K | 0.01072 | 0.00356 | 1.030 | 1.04-1.07 | +0.13 |
 | measured | 0.01089(13) | | 1 | 1 | 0 |
 
 C is the lattice heat capacity Cp - gamma T of Berg. S_m is the entropy
@@ -404,7 +404,7 @@ and 300K also against their Cv (Table III), Cv/(Cv_m - gamma T):
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | file | 0.894 | 0.966 | 0.992 | 0.984 | 0.964 | 0.949 | 0.989 | 0.992 |
 | **GN 300K (proposed)** | 1.145 | 1.115 | 1.072 | 1.009 | 0.970 | 0.952 | 0.995 | 0.995 |
-| own DFPT | 0.951 | 0.969 | 0.987 | 0.980 | 0.963 | 0.949 | 0.988 | 0.992 |
+| own DFPT | 0.953 | 0.969 | 0.987 | 0.980 | 0.963 | 0.949 | 0.988 | 0.992 |
 | GN 80K | 0.972 | 0.970 | 0.985 | 0.977 | 0.961 | 0.948 | 0.986 | 0.991 |
 | Kresch 300K | 1.051 | 1.084 | 1.079 | 1.021 | 0.975 | 0.954 | 1.000 | 0.997 |
 
@@ -477,10 +477,10 @@ known to 10% (from 8.2K for Dickson et al., 9.7K for Morishita et al.):
 | | Dickson 10-21K | Dickson 29-51K | Dickson 100.9K | Morishita 14-18K | Morishita 31-49K | Morishita 100.7K |
 | --- | --- | --- | --- | --- | --- | --- |
 | file | 0.761-0.911 | 0.980-1.005 | 0.994 | 0.806-0.859 | 0.969-0.990 | 0.989 |
-| **GN 300K (proposed)** | 1.158-1.172 | 1.089-1.148 | 1.018 | 1.128-1.148 | 1.072-1.129 | 1.013 |
-| own DFPT | 0.952-0.970 | 0.988-0.999 | 0.991 | 0.932-0.941 | 0.967-0.985 | 0.986 |
+| **GN 300K (proposed)** | 1.158-1.173 | 1.089-1.148 | 1.018 | 1.128-1.149 | 1.072-1.129 | 1.013 |
+| own DFPT | 0.954-0.974 | 0.989-0.999 | 0.991 | 0.934-0.944 | 0.968-0.985 | 0.986 |
 | GN 80K | 0.984-1.005 | 0.992-0.997 | 0.987 | 0.959-0.981 | 0.967-0.984 | 0.982 |
-| Kresch 300K | 1.037-1.068 | 1.095-1.111 | 1.029 | 1.027 | 1.077-1.098 | 1.024 |
+| Kresch 300K | 1.038-1.068 | 1.095-1.111 | 1.029 | 1.027 | 1.077-1.098 | 1.024 |
 
 The entropy at 298.1K from their Cp/T is 28.19 J/(K mol) (Dickson et
 al., 1.15 for fully correlated errors of 4%) and 28.23 (Morishita et

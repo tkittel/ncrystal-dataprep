@@ -234,16 +234,16 @@ Mean Cv/Cp-1 over the measured points:
 
 | Range [K] | points | old file (Debye) | phonondb (new file) | MP mp-696746 | MP mp-1238815 |
 | --- | --- | --- | --- | --- | --- |
-| 54-62 | 2 | +211% | +5.6% | -6.5% | -8.2% |
+| 54-62 | 2 | +211% | +5.7% | -6.5% | -8.2% |
 | 62-100 | 7 | +163% | -3.2% | -10.7% | -8.7% |
-| 100-150 | 5 | +140% | -2.6% | -5.7% | -1.5% |
+| 100-150 | 5 | +140% | -2.6% | -5.7% | -1.4% |
 | 150-200 | 5 | +110% | -2.4% | -3.6% | -1.0% |
 | 200-295 | 10 | +73% | -1.5% | -1.8% | -1.2% |
 
 Entropy at 298.15K against Kelley's 27.07(29) J/(K mol B4C) (6.47(7)
 cal): old file +95.5%, phonondb -1.7%, MP mp-696746 -3.0%, MP
 mp-1238815 -1.4%. Debye temperatures from Cp at 54.5K: measured 1324K,
-old file 894K, phonondb 1286K, MP 1343K and 1353K. At 0K: old file 894K,
+old file 894K, phonondb 1286K, MP 1343K and 1353K. At 0K: old file 892K,
 phonondb 1536K (the MP DOS curves are smoothed and do not resolve the E^2
 limit), against 1470K from the elastic moduli (Tuerkes et al. 1986, p.
 349, not a heat capacity).

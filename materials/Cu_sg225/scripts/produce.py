@@ -154,7 +154,8 @@ Debye temperature at 0K is {th0}K ({th_ref}K from the copper reference
 equation [2]). Against the heat capacity measured by adiabatic calorimetry
 [3], less the electronic part (gamma=0.69434mJ/(K^2 mol) [2]) and Cp - Cv,
 its heat capacity is {c1630} at 16 to 30K, {c3060} at 30 to 60K and {c60100}
-at 60 to 100K, and {cref} the reference equation from 2 to 25K. The phonons
+at 60 to 100K, and {cref} the reference equation from 4 to 25K ({cref2} at
+2K). The phonons
 are stiffer than at room temperature: its mean squared displacement at 293K
 is {msd}Aa^2, {dmsd} below the 0.0072(1)Aa^2 measured by diffraction
 (B=0.57(1)Aa^2 [4]), and the entropy measured at 298K [3] implies phonon
@@ -185,9 +186,10 @@ References:
 # capacity against Stevens and Boerio-Goates by range and against the
 # reference equation, its msd at 293K, and the phonon energies implied by
 # the measured entropy at 298K.
-quoted_n49 = { 'rms' : '1.2%', 'th0' : '347', 'th_ref' : '344.5',
-               'c1630' : '1.7% below', 'c3060' : '0.4% above',
-               'c60100' : '0.6% above', 'cref' : '1.0 to 2.7% below',
+quoted_n49 = { 'rms' : '1.2%', 'th0' : '342', 'th_ref' : '344.5',
+               'c1630' : '1.6% below', 'c3060' : '0.5% above',
+               'c60100' : '0.6% above', 'cref' : '0.6 to 2.7% below',
+               'cref2' : '0.5% above',
                'msd' : '0.00668', 'dmsd' : '7.5%', 'ds298' : '1.2%' }
 
 def fill( text ):

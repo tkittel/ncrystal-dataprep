@@ -32,7 +32,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table Be-019, up to the transition to the high-quartz form at 500 K. The entropy implies phonon energies which differ from those of BeF2_sg152_Beryllium_Fluoride.ncmat by +5.2%, +2.1% and +0.5% at 100, 298.15 and 400 K (phonondb +4.1%, +1.5% and +0.0%), positive where the measured entropy is lower."
+comment = "NIST-JANAF table Be-019, up to the transition to the high-quartz form at 500 K. The entropy implies phonon energies which differ from those of BeF2_sg152_Beryllium_Fluoride.ncmat by +5.2%, +2.1% and +0.5% at 100, 298.15 and 400 K (phonondb +4.2%, +1.5% and +0.0%), positive where the measured entropy is lower."
 xmin = 5
 xmax = 500
 

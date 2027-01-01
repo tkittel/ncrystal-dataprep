@@ -29,7 +29,7 @@ NCMAT v8
 # VASP forces (GGA, 2x2x2 supercell) with the PHONON code. The mean phonon
 # energies are 84.0meV (Be) and 69.0meV (O), against 84.8 and 68.9meV in
 # phonondb [4]. The harmonic heat capacity differs from the measured one [5]
-# by -13.2% at 20K, -0.7% at 50K, +5.1% at 100K, +2.8% at 200K and +0.6% at
+# by -12.7% at 20K, -0.6% at 50K, +5.2% at 100K, +2.8% at 200K and +0.6% at
 # 298.15K, and the entropy by +2.6% at 298.15K. The mean squared displacements
 # at 293K are 0.00413Aa^2 (Be) and 0.00311Aa^2 (O).
 #

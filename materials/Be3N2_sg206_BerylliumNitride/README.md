@@ -231,7 +231,7 @@ within 1.2%):
 
 | | file | phonondb | Materials Project |
 | --- | --- | --- | --- |
-| 20 K | -36.9% | -54.7% | -33.6% |
+| 20 K | -36.9% | -54.7% | -33.5% |
 | 30 K | -35.5% | -51.4% | -31.6% |
 | 50 K | -26.8% | -37.5% | -21.0% |
 | 70 K | -16.6% | -23.2% | -13.0% |
@@ -245,8 +245,8 @@ within 1.2%):
 | Justice, 150, 200, 250, 298.15 K | -2.8, -1.6, -1.5, -1.5% | -4.8, -2.9, -2.3, -2.2% | -3.6, -2.3, -2.0, -2.0% |
 | Justice less Cp - Cv, 200, 250, 298.15 K | -1.3, -0.8, -0.6% | -2.6, -1.7, -1.3% | -2.0, -1.4, -1.0% |
 | Justice, S(298.15 K) | -2.5% | -4.1% | -2.9% |
-| Debye temperature at 0 K | 1721 K | 2173 K | 1218 K |
-| Debye temperature of Cv at 25, 50, 100 K | 1405, 1360, 1191 K | 1558, 1434, 1207 K | 1381, 1326, 1189 K |
+| Debye temperature at 0 K | 1405 K | 2173 K | 1217 K |
+| Debye temperature of Cv at 25, 50, 100 K | 1405, 1360, 1190 K | 1558, 1433, 1207 K | 1381, 1326, 1189 K |
 | msd 293.15 K, Be / N (Aa^2) | 0.00435 / 0.00297 | 0.00420 / 0.00286 | 0.00437 / 0.00302 |
 | msd 20 K, Be / N (Aa^2) | 0.00336 / 0.00221 | 0.00332 / 0.00219 | 0.00336 / 0.00221 |
 
@@ -300,8 +300,8 @@ Reilly, far beyond the uncertainty, and Justice confirms it from 40 to 100 K
 from 20 to 70 K, while that of the curves is 1381 (Materials Project) to 1558
 K (phonondb) at 25 K: the calculations have too few modes at low energy. The
 Materials Project force constants come closest from 20 to 100 K (the largest
-supercell, and a Debye temperature at 0 K of 1218 K, from its acoustic
-branches near Gamma), the file's E^2 extension next (1721 K at 0 K), phonondb
+supercell, and a Debye temperature at 0 K of 1217 K, from its acoustic
+branches near Gamma), the file's E^2 extension next (1405 K at 0 K), phonondb
 (an 80-atom supercell, poor acoustic branches, 2173 K) is far off. With two
 samples of different impurities agreeing, the deficit is a property of
 Be3N2, not of the impurities of one sample.

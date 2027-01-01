@@ -98,7 +98,7 @@ It describes the phonons at room temperature: the mean squared
 displacement at 293K (0.0109Aa^2) agrees with the measured Debye-Waller
 factor, B=0.86(1)Aa^2 (N. M. Butt et al., Acta Cryst. A44 (1988) 396,
 https://doi.org/10.1107/S0108767387011929). The phonons are stiffer at
-low temperatures: below 21K the heat capacity of this curve is 15 to 19%
+low temperatures: below 21K the heat capacity of this curve is 16 to 19%
 above the measured one. Above room temperature the measured mean squared
 displacement rises faster than that of any fixed VDOS curve (anharmonicity
 and thermal expansion): this curve is 11% below it at 485K and 32% below
@@ -140,7 +140,7 @@ displacement at 293K (0.0107Aa^2) is 2% below the one of the measured
 Debye-Waller factor, B=0.86(1)Aa^2 (N. M. Butt et al., Acta Cryst. A44
 (1988) 396, https://doi.org/10.1107/S0108767387011929). The phonons are
 stiffer at low temperatures: below 21K the heat capacity of this curve is
-1 to 7% above the measured one.
+3 to 7% above the measured one.
 """
 
 # M. Kresch et al., Phys. Rev. B 77 (2008) 024301, Table II: force constants

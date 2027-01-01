@@ -204,11 +204,11 @@ was applied to the refinement used (MUSY), so Al has no uij. O: the longest axis
 | msd O at 295K [Aa^2] | 0.00349 | 0.00340 | 0.00339 | 0.00326 | 0.00285 (MUSY), 0.00343 (Lewis, 293K), 0.00387 (Ishizawa, 296K) |
 | msd/Ishizawa-1 at 873, 1173K, Al and O | +3, +3%, -8, -7% | -11, -11%, -11, -10% | -11, -11%, -11, -10% | -15, -16%, -15, -14% | |
 | mean energy Al, O [meV] | 49.8, 62.6 | 53.1, 65.5 | 53.2, 65.5 | 54.7, 67.4 | |
-| Cv/Cp-1 at 2.15 to 9.3K (Cp of Dai et al.) | -24 to -18% | +0.4 to +5.0% | -0.1 to +4.4% | -2.2 to +3.2% | 7 to 8% |
-| Cv/Cp-1 at 10, 20, 30K | -18, -10, +15% | +4, +7, +9% | +3, +6, +8% | -0.5, +1.1, +1.1% | accuracy 10% at 10K |
+| Cv/Cp-1 at 2.15 to 9.3K (Cp of Dai et al.) | -24 to -18% | -0.1 to +5.1% | -0.7 to +4.4% | -1.8 to +2.5% | 7 to 8% |
+| Cv/Cp-1 at 10, 20, 30K | -18, -10, +15% | +4, +7, +9% | +4, +6, +8% | 0.0, +1.3, +1.2% | accuracy 10% at 10K |
 | Cv/Cp-1 at 50, 100K | +42, +27% | +11, +8.2% | +11, +8.0% | +1.3, +0.3% | 1%, 0.1% |
 | Cv/Cp-1 at 200, 298K | +11, +5.1% | +3.5, +1.3% | +3.3, +1.1% | -0.7, -1.1% | 0.1% |
-| S/S(Furukawa)-1 at 50, 100, 298K | +30, +33, +13% | +11, +9.9, +4.1% | +11, +9.7, +3.9% | +2.3, +1.0, -0.5% | |
+| S/S(Furukawa)-1 at 50, 100, 298K | +30, +33, +13% | +11, +9.9, +4.1% | +11, +9.7, +3.9% | +2.4, +1.0, -0.5% | |
 | S/S(Furukawa)-1 at 1000, 1200K | +3.6, +2.6% | -0.1, -0.6% | -0.2, -0.7% | -2.1, -2.4% | |
 | neutron-weighted DOS (Loong, 10K): mean energy, rms difference | -8.0%, 48% | -3.7%, 35% | -3.5%, 34% | -0.7%, 16% | 66.5 meV |
 | acoustic, xi 0.15-0.25: measured/calculated, weighted (chi^2/n) | | 1.054(13) (0.3) | 1.054(13) (0.3) | 1.033(13) (0.14) | Schober, 20K, 21 values |
@@ -225,10 +225,10 @@ capacity of Dai et al. 2016 (open circles, against their Cp, with their
 uncertainty shaded) is the only measurement used. It agrees with
 Ditmars et al. where both exist: +0.3 to +1.7% at 10.3 to 26.2K and -1.0
 to +0.5% at 29 to 398K (Ditmars et al. interpolated as ln Cp against ln
-T, crosses). Below 10K, from 2.15 to 9.3K, the Cv of phonondb is +0.4 to
-+5.0% from it, MP -0.1 to +4.4%, own DFPT -2.2 to +3.2%, all within the
+T, crosses). Below 10K, from 2.15 to 9.3K, the Cv of phonondb is -0.1 to
++5.1% from it, MP -0.7 to +4.4%, own DFPT -1.8 to +2.5%, all within the
 uncertainty, and the curves of NCrystal 4.4.6 -24 to -18%. At 1.93K all
-three are 8% low (NCrystal 4.4.6: 30%): that point is high against its
+three are 8 to 9% low (NCrystal 4.4.6: 30%): that point is high against its
 neighbours, within its 8.6%. So the T^3 range does not separate
 phonondb, MP and own DFPT, and confirms that the curves of NCrystal
 4.4.6 are too stiff there. No conclusion changes.
@@ -267,7 +267,7 @@ Where the candidates differ by more than the measurement uncertainty:
 The entropy of Furukawa et al. is their measured Cp integrated from 0K,
 so it tells the same as the heat capacity, summed over all lower
 temperatures: phonondb is 10 to 11% high from 40 to 100K, the own DFPT
-within 2.7% at all temperatures up to 300K. Above 500K all harmonic
+within 2.8% at all temperatures up to 300K. Above 500K all harmonic
 curves fall below the data (by 0.6 to 2.4% at 1200K), as the measured
 entropy holds thermal expansion and anharmonicity. The own DFPT falls
 most, being the stiffest. NIST-JANAF is shown only as a check: it agrees
@@ -339,7 +339,7 @@ not applied: the excess at 80 to 300K is spread over the whole spectrum.
 
 **Proposed**: replace both curves by phonondb (Al and O).
 
-- For, at low T: Cv within the accuracy at 10K (+4%) and within 5% of
+- For, at low T: Cv within the accuracy at 10K (+4%) and within 5.1% of
   Dai et al. from 2.15 to 9.3K (uncertainty 7 to 8%), 7 to 11% above Cp
   at 20 to 100K, against -24% to +42% for NCrystal 4.4.6. Acoustic
   branches 5.4(13)% soft against 20K data.

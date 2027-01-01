@@ -22,7 +22,7 @@
   mp-87 are stiffer, and are an extra data file of the page. Neither
   agrees with the measurements within their uncertainties: both DFT
   calculations are slightly too stiff at room temperature (msd 5 to 7% low)
-  and have too soft acoustic branches (heat capacity 14 and 32% high at
+  and have too soft acoustic branches (heat capacity 19 and 32% high at
   5K).
 - Total cross sections can not decide between the candidates: they differ
   by 3% below the Bragg cut-off at 293K, where the measured samples differ
@@ -182,13 +182,13 @@ NIST-JANAF):
 
 | T [K] | 3 | 5 | 10 | 20 | 30 | 40 | 60 | 80 | 100 | 200 | 298.15 | 500 | 1000 | 1500 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ENDF/B-VIII.0 | +14.7% | +14.0% | +7.6% | +4.4% | -2.8% | -36.5% | -18.8% | -4.7% | -3.0% | -2.2% | -4.3% | -4.2% | -12.0% | -22.1% |
-| mp-87 | +35.8% | +31.8% | +24.9% | +13.2% | +2.1% | -34.8% | -21.0% | -9.9% | -8.6% | -5.1% | -5.9% | -4.8% | -12.1% | -22.2% |
+| ENDF/B-VIII.0 | +26.5% | +19.3% | +9.0% | +4.7% | -2.7% | -36.4% | -18.8% | -4.6% | -3.0% | -2.2% | -4.3% | -4.2% | -12.0% | -22.1% |
+| mp-87 | +34.6% | +31.5% | +25.5% | +13.4% | +2.2% | -34.8% | -21.0% | -9.9% | -8.6% | -5.1% | -5.9% | -4.8% | -12.1% | -22.2% |
 
 Against NIST-JANAF alone: ENDF/B-VIII.0 -3.3%, -2.0%, -4.0% at 100, 200,
 298.15K, mp-87 -8.9%, -4.9%, -5.5%. At 298.15K, after Cp - Cv: -3.1%
-and -4.6%. Debye temperatures of Cv at 3 and 5K: ENDF/B-VIII.0 1414K,
-mp-87 1336 and 1348K (elastic Debye temperature of mp-87 from its sound
+and -4.6%. Debye temperatures of Cv at 3 and 5K: ENDF/B-VIII.0 1369 and 1393K,
+mp-87 1340 and 1348K (elastic Debye temperature of mp-87 from its sound
 velocities 1359K), against 1481(16)K of Ahlers. Both curves have too much
 weight at the lowest energies (too soft acoustic branches, mp-87 much
 more: its slowest TA velocity along [100], polarised in the basal plane,
@@ -268,7 +268,7 @@ Its sound velocities: along [100] 6904, 9259, 11603 m/s, along [001] 9185,
 ![dispersion](results/plots/dispersion.svg)
 
 **Choice.** The ENDF/B-VIII.0 curve is closer than mp-87 to every
-measurement: msd at 295K (5.2% against 6.9% low), Cv at 5K (14% against
+measurement: msd at 295K (5.2% against 6.9% low), Cv at 5K (19% against
 32% high), Cv and entropy at 100 to 300K (2 to 4% against 5 to 9% low).
 Neither agrees within the uncertainties of the measurements, so this is
 said in the header and summary. A curve with energies scaled by hand is

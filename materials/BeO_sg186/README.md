@@ -12,10 +12,10 @@
   Materials Project mp-2542 (pheasy) agree with them within 1% in mean
   phonon energy and within 0.1% in total cross section, and neither is
   closer to the measurements overall. None agrees with the calorimetry of
-  Furukawa and Reilly (1968) within its uncertainty. The file is 13.2%
-  below it at 20 K, within 2.4% at 40 and 50 K and 5.1% above it at 100 K.
-  phonondb is 3.2% above it at 20 K and 9 to 13% above it from 30 to 80 K,
-  the Materials Project (with its Born charges) 14.8% at 20 K and 12 to
+  Furukawa and Reilly (1968) within its uncertainty. The file is 12.7%
+  below it at 20 K, within 2.3% at 40 and 50 K and 5.2% above it at 100 K.
+  phonondb is 3.4% above it at 20 K and 9 to 13% above it from 30 to 80 K,
+  the Materials Project (with its Born charges) 15.0% at 20 K and 12 to
   18% from 30 to 80 K. The branches of phonondb are 3 to 6% below
   those measured by neutron scattering (Ostheller et al. 1968) on average,
   and its transverse sound velocities 6 to 10% below those measured by
@@ -220,11 +220,11 @@ the Bragg cross sections at 293 K change by at most 0.06% rms
 | mean energy Be, O (meV) | 84.0, 69.0 | 84.8, 68.9 | 84.6, 68.7 |
 | msd at 293 K, Be, O (Aa^2) | 0.00413, 0.00311 | 0.00414, 0.00321 | 0.00420, 0.00325 |
 | msd at 20 K, Be, O (Aa^2) | 0.00315, 0.00218 | 0.00313, 0.00220 | 0.00315, 0.00220 |
-| Cv / Cp - 1 at 20, 30, 40, 50 K | -13.2%, -7.8%, -2.4%, -0.7% | +3.2%, +8.9%, +12.6%, +11.6% | +14.8%, +17.1%, +17.9%, +14.9% |
-| Cv / Cp - 1 at 60, 80, 100 K | +1.9%, +4.6%, +5.1% | +11.8%, +10.7%, +8.5% | +13.9%, +11.8%, +9.2% |
+| Cv / Cp - 1 at 20, 30, 40, 50 K | -12.7%, -7.5%, -2.3%, -0.6% | +3.4%, +9.0%, +12.6%, +11.6% | +15.0%, +17.2%, +17.9%, +14.9% |
+| Cv / Cp - 1 at 60, 80, 100 K | +2.0%, +4.6%, +5.2% | +11.8%, +10.7%, +8.5% | +14.0%, +11.8%, +9.2% |
 | Cv / Cp - 1 at 200, 298.15 K | +2.8%, +0.6% | +1.7%, -0.2% | +2.1%, +0.1% |
 | S(298.15 K) / measured - 1 | +2.6% | +2.4% | +2.9% |
-| Debye temperature from Cv at 20, 30, 40 K | 1289, 1279, 1253 K | 1217, 1210, 1194 K | 1174, 1181, 1176 K |
+| Debye temperature from Cv at 20, 30, 40 K | 1287, 1278, 1252 K | 1216, 1210, 1194 K | 1174, 1181, 1176 K |
 | branches / neutron data - 1 (mean per branch) | none | -6.3% to -3.3%, LA [0001] +4.0% | -9.6% to -2.3%, LA [0001] +0.8% |
 | Ueq / gamma-ray (Downs) - 1, Be, O | -5.3%, -4.7% | -5.1%, -1.9% | -3.9%, -0.5% |
 | total xs / Fermi - 1 above 30 meV | -1.4%, 0.0% | -1.4%, 0.0% | -1.4%, 0.0% |
@@ -272,8 +272,8 @@ and 1260 K. The extrapolation of Furukawa and Reilly below 15 K has
 ### Against the measurements
 
 - Heat capacity from 15 to 373 K (`results/plots/lowt.svg`, Furukawa and
-  Reilly, Table 2): the file is 13.2% below the measured Cp at 20 K, 7.8%
-  at 30 K, within 2.4% at 40 and 50 K, then 1.9 to 5.1% above it from 60
+  Reilly, Table 2): the file is 12.7% below the measured Cp at 20 K, 7.5%
+  at 30 K, within 2.3% at 40 and 50 K, then 2.0 to 5.2% above it from 60
   to 100 K and 2.8% at 200 K.
 - Sound velocity limit: at low energy a VDOS cannot fall below the Debye
   law of the measured elastic constants. Against that of Bosak et al.
@@ -288,7 +288,7 @@ and 1260 K. The extrapolation of Furukawa and Reilly below 15 K has
   that conflict is gone.
 - Debye temperatures from the heat capacity: the
   measured Cp gives 1229, 1245 and 1243 K at 20, 30
-  and 40 K, the file 1289, 1279 and 1253 K, phonondb 1217, 1210 and 1194
+  and 40 K, the file 1287, 1278 and 1252 K, phonondb 1216, 1210 and 1194
   K. The measured values at 20 and 30 K have only one or two digits
   (rounding 12% and 4%) and rest on the extrapolation, so the deficit of
   the file there is less certain than the excess of phonondb (9 to 13%

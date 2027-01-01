@@ -11,7 +11,7 @@
     Born charges) as calculated with phonopy, instead of the curves made
     with OCLIMAX from the 2018 version of the same entry without Born
     charges. Harmonic Cv against the Cp of NIST-JANAF Al-071 at 100, 200
-    and 298.15 K: file +13.7%, +4.7%, +1.9%, phonondb +7.9%, +2.7%,
+    and 298.15 K: file +13.7%, +4.6%, +1.9%, phonondb +7.9%, +2.7%,
     +1.0%. Harmonic entropy at 298.15 K: file 21.40, phonondb 20.80 J/(K
     mol AlN), against 20.14(21) (NIST-JANAF) and 20.89 (Sedmidubsky et al.
     2009). The msd at 293 K go down by 7% (Al) and 4% (N).
@@ -205,7 +205,7 @@ Candidates (`scripts/phonons.py`, phonopy, no imaginary modes in any):
 
 | | msd Al, N at 293 K [Aa^2] | mean energy Al, N [meV] | Cv/Cp-1 at 100, 200, 298.15 K | S at 298.15 K [J/(K mol AlN)] |
 | --- | --- | --- | --- | --- |
-| data file (NCrystal 4.4.6) | 0.00352, 0.00374 | 51.92, 74.86 | +13.7, +4.7, +1.9% | 21.40 |
+| data file (NCrystal 4.4.6) | 0.00352, 0.00374 | 51.92, 74.86 | +13.7, +4.6, +1.9% | 21.40 |
 | phonondb, with Born charges (proposed) | 0.00327, 0.00359 | 52.75, 75.58 | +7.9, +2.7, +1.0% | 20.80 |
 | Materials Project (pheasy, with Born charges) | 0.00331, 0.00364 | 52.81, 75.55 | +8.1, +2.7, +0.9% | 20.82 |
 | phonondb without Born charges | 0.00319, 0.00351 | | +7.2% at 100 K | 20.74 |

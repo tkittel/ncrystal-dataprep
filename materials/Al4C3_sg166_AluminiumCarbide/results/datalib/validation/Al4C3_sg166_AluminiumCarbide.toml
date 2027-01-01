@@ -12,14 +12,14 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Al4C3_sg166_AluminiumCarbide_mp.ncmat"
 label = "Materials Project phonons"
-reason = "Same structure and kind of calculation, but with the VDOS and shapes of the displacements from the force constants of the phonons of mp-1591 in the Materials Project (pheasy, with Born charges): an independent fit of the forces of a supercell of the same size. Its harmonic Cv is +4.9%, +5.7% and +3.5% above the measured Cp at 30, 50 and 100 K (Al4C3_sg166_AluminiumCarbide.ncmat: +9.6%, +7.4% and +3.7%), its harmonic entropy at 298.15 K 90.42 J/(K mol Al4C3) (Al4C3_sg166_AluminiumCarbide.ncmat: 90.58, measured 88.969), its mean squared displacements at 293 K 0.00431 (Al) and 0.00421 Aa^2 (C) (Al4C3_sg166_AluminiumCarbide.ncmat: 0.00435 and 0.00425 Aa^2)."
+reason = "Same structure and kind of calculation, but with the VDOS and shapes of the displacements from the force constants of the phonons of mp-1591 in the Materials Project (pheasy, with Born charges): an independent fit of the forces of a supercell of the same size. Its harmonic Cv is +5.0%, +5.7% and +3.5% above the measured Cp at 30, 50 and 100 K (Al4C3_sg166_AluminiumCarbide.ncmat: +9.7%, +7.4% and +3.7%), its harmonic entropy at 298.15 K 90.42 J/(K mol Al4C3) (Al4C3_sg166_AluminiumCarbide.ncmat: 90.57, measured 88.969), its mean squared displacements at 293 K 0.00431 (Al) and 0.00421 Aa^2 (C) (Al4C3_sg166_AluminiumCarbide.ncmat: 0.00435 and 0.00425 Aa^2)."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Observed heat capacity of Furukawa et al. 1965 (adiabatic calorimetry, 18.4 to 376.4 K, Table 3), on a sample of 94.8 wt% Al4C3, corrected by the authors for its free Al (1.0 wt%), free C (1.0 wt%), AlN (1.3 wt%) and Al2O3 (2.2 wt%). NIST-JANAF C-139 is based on it. The harmonic Cv of Al4C3_sg166_AluminiumCarbide.ncmat is +9.6%, +7.4%, +3.7%, +1.1% and -0.3% from the smoothed Cp of the same publication at 30, 50, 100, 200 and 298.15 K. A harmonic Cv can not exceed Cp: the phonons of the calculation are slightly too soft at low energies. At 400 K Cp exceeds the harmonic Cv by 1.4%, through thermal expansion and anharmonicity, more than the curves of the Materials Project differ from those of the data file, so the plot ends at 300 K."
+comment = "Observed heat capacity of Furukawa et al. 1965 (adiabatic calorimetry, 18.4 to 376.4 K, Table 3), on a sample of 94.8 wt% Al4C3, corrected by the authors for its free Al (1.0 wt%), free C (1.0 wt%), AlN (1.3 wt%) and Al2O3 (2.2 wt%). NIST-JANAF C-139 is based on it. The harmonic Cv of Al4C3_sg166_AluminiumCarbide.ncmat is +9.7%, +7.4%, +3.7%, +1.1% and -0.3% from the smoothed Cp of the same publication at 30, 50, 100, 200 and 298.15 K. A harmonic Cv can not exceed Cp: the phonons of the calculation are slightly too soft at low energies. At 400 K Cp exceeds the harmonic Cv by 1.4%, through thermal expansion and anharmonicity, more than the curves of the Materials Project differ from those of the data file, so the plot ends at 300 K."
 xmin = 5
 xmax = 300
 
@@ -38,7 +38,7 @@ extra = true
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropy of Furukawa et al. 1965 from 20 to 400 K (smoothed values of their Appendix, from their heat capacities, with a Debye extrapolation below 18 K), and NIST-JANAF C-139, based on the same measurements and drop calorimetry up to 1173 K. At 298.15 K the measured value is 88.969 J/(K mol Al4C3), the harmonic one of Al4C3_sg166_AluminiumCarbide.ncmat 90.58 (+1.8%), consistent with the slightly too high heat capacity at low temperatures."
+comment = "Entropy of Furukawa et al. 1965 from 20 to 400 K (smoothed values of their Appendix, from their heat capacities, with a Debye extrapolation below 18 K), and NIST-JANAF C-139, based on the same measurements and drop calorimetry up to 1173 K. At 298.15 K the measured value is 88.969 J/(K mol Al4C3), the harmonic one of Al4C3_sg166_AluminiumCarbide.ncmat 90.57 (+1.8%), consistent with the slightly too high heat capacity at low temperatures."
 xmin = 5
 xmax = 1000
 

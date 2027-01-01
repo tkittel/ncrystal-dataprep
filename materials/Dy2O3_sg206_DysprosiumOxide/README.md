@@ -203,8 +203,8 @@ At 298.15K the measured S is 149.8 J/(K mol) against 113.0 from the file,
 Cp 116.27 against Cv 102.32. Justice et al. 1969 (Table IV) estimate the
 lattice part of Cp of Dy2O3, interpolated in Z between the measured Cp of
 Gd2O3 and Lu2O3 (no crystal-field levels). Cv of the file against it:
--6.0% at 25K, +0.9% at 50K, -0.4% at 100K, -2.1% at 300K (Cp-Cv is about
-1% there). phonondb: -13.6%, -2.1%, -1.5%, -2.3%. Lu2O3, measured, agrees
+-5.9% at 25K, +0.9% at 50K, -0.4% at 100K, -2.1% at 300K (Cp-Cv is about
+1% there). phonondb: -13.5%, -2.1%, -1.5%, -2.3%. Lu2O3, measured, agrees
 within 2.1% from 25 to 350K and 0.3% in S(298.15K).
 
 ![Heat capacity and entropy](results/plots/thermo.svg)

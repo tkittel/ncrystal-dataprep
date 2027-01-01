@@ -34,7 +34,7 @@ Brockhouse 1969, although no candidate passes all checks:
 - it fits the phonons of Drexel 1972 within 0.147 THz (rms) and the
   entropy within 0.2% at 298 K, 2.6% from 100 K and 4.9% from 50 K (the
   file of NCrystal 4.4.6: 4 to 19%),
-- but its Cv is above the measured Cp by 1.7, 4.5, 8.0, 6.3 and 2.7% at
+- but its Cv is above the measured Cp by 1.8, 4.5, 8.0, 6.3 and 2.7% at
   5, 10, 20, 30 and 50 K (phonons of room temperature), and its msd at
   293 K, 0.00899 Aa^2, is 10.2% below Butt et al. 1988 (1.5 times the 7%
   typical error that Sears and Shelley 1991 give for such values) and
@@ -107,7 +107,7 @@ Brockhouse 1969, although no candidate passes all checks:
   constraint [3] under Table 4, 3(7YZ) = 7XY, gives 44/3 with 7XY = 44
   (Pt, Pd and Cu meet it within 1 dyn/cm, and the other constraints hold
   for Ag). With 44/3 the rms is 0.147 THz as printed, Cv rises from +1.1%
-  to +2.7% at 5 K (Debye temperature 224.1 K against 225.7 K) and the
+  to +2.8% at 5 K (Debye temperature 223.5 K against 225.2 K) and the
   msd by 0.3%. Used as printed.
 - W. A. Kamitakahara and B. N. Brockhouse, Phys. Lett. A 29 (1969) 639,
   https://doi.org/10.1016/0375-9601(69)91142-6: phonons at 296 K (figure
@@ -187,7 +187,7 @@ gamma T, and Butt et al. (msd 0.0100(3) Aa^2 at 293 K):
 | S/S-1, 20 K | +33% | +44% | +52% | +72% | -10% | +6.7% | +6.8% |
 | 100 K | +10.5% | +12% | +12% | +11% | -0.1% | +2.2% | +2.6% |
 | 298.15 K | +4.0% | +4.6% | +4.7% | +3.9% | -1.0% | 0.0% | +0.2% |
-| Debye temperature at 0 K [K] | 145.9 | 204.5 | 198.3 | 138.0 | 252.1 | 225.7 | 225.4 |
+| Debye temperature at 0 K [K] | 146.2 | 204.0 | 197.8 | 137.6 | 251.5 | 225.2 | 224.8 |
 | msd at 293.15 K [Aa^2] | 0.01089 | 0.01073 | 0.01104 | 0.01304 | 0.00818 | 0.00895 | 0.00898 |
 
 The model of Kamitakahara and Brockhouse is a fit to their own 68
@@ -195,8 +195,8 @@ phonons at 296 K, while the paper of Dutton et al. does not say where
 its constants of Ag come from. The two agree within 0.7% in Cv from 10
 to 298 K, 0.4% in entropy and 0.3% in msd, so the documented one is the
 candidate in `output/`. With 3YZ = +0.005 instead of -0.005 the rms is
-the same and Cv is unchanged from 20 K, but it rises below 10 K (+5.1%
-at 5 K, Debye temperature 222.5 K against 225.4 K and the measured 226.6
+the same and Cv is unchanged from 20 K, but it rises below 10 K (+5.2%
+at 5 K, Debye temperature 222.0 K against 224.8 K and the measured 226.6
 K): the negative sign, as read, agrees better.
 
 The models of Drexel, with the constants rounded to 0.1 N/m as printed,
@@ -213,7 +213,7 @@ typical error that Sears and Shelley give for such values), and 3% below
 the model of Sears and Shelley. Their entropy at 298 K is within 0.2%.
 No candidate passes all checks. The model of Kamitakahara and
 Brockhouse is proposed as the best (`output/Ag_sg225.ncmat`, 192^3 mesh:
-Cv +1.7, +4.5, +8.0, +6.3, +2.7% at 5, 10, 20, 30, 50 K, entropy +0.2%
+Cv +1.8, +4.5, +8.0, +6.3, +2.7% at 5, 10, 20, 30, 50 K, entropy +0.2%
 at 298 K, msd 0.00899 Aa^2), with the trade-off in `open.json`.
 
 ![Dispersion](results/plots/dispersion.svg)
@@ -227,15 +227,15 @@ Cv/(Cp-gamma T)-1:
 | T [K] | 3 | 5 | 10 | 15 | 20 | 25 | 30 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | file | +54% | +30% | +31% | +34% | +31% | +27% | +22% |
-| Dutton et al., Table 5 | +1.4% | +2.0% | +4.4% | +7.5% | +7.2% | +6.5% | +5.6% |
-| Kamitakahara and Brockhouse | +1.9% | +2.6% | +4.3% | +7.4% | +7.6% | +7.1% | +6.4% |
-| the same, 3YZ = +0.005 | +5.7% | +6.1% | +6.7% | +8.6% | +8.1% | +7.4% | +6.5% |
+| Dutton et al., Table 5 | +1.4% | +2.1% | +4.4% | +7.5% | +7.2% | +6.5% | +5.6% |
+| Kamitakahara and Brockhouse | +2.0% | +2.6% | +4.3% | +7.4% | +7.6% | +7.1% | +6.4% |
+| the same, 3YZ = +0.005 | +5.8% | +6.2% | +6.7% | +8.6% | +8.1% | +7.4% | +6.5% |
 
 Debye temperatures at 0 K: calorimetric 226.6 K (Martin), 227.0 K from
 the elastic constants at 0 K (215.2 K at 300 K, sound velocities averaged
-over 20000 directions, density of the file's cell), file 145.9 K, model
-of Table 5 225.7 K (225.9 K from its slopes at q = 0.005), model of
-Kamitakahara and Brockhouse 225.4 K (225.7 K from its slopes). Sound
+over 20000 directions, density of the file's cell), file 146.2 K, model
+of Table 5 225.2 K (225.9 K from its slopes at q = 0.005), model of
+Kamitakahara and Brockhouse 224.8 K (225.7 K from its slopes). Sound
 velocities along [001], transverse and longitudinal, in m/s:
 
 | | T [001] | L [001] | T1 [110] | L [110] | T [111] | L [111] |

@@ -169,7 +169,7 @@ Errors found in sources:
 | | msd Ag 293K | msd Br 293K | mean B [Aa^2] | E^2 Debye T [K] | S(298.15) [J/(K mol)] |
 | --- | --- | --- | --- | --- | --- |
 | file (NCrystal 4.4.6) | 0.0371 | 0.0353 | 2.87 | 103.8 | 105.36 |
-| shell model (proposed) | 0.0300 | 0.0229 | 2.13 | 146.1 | 104.39 |
+| shell model (proposed) | 0.0300 | 0.0229 | 2.13 | 146.1 | 104.40 |
 | phonondb with NAC | 0.0316 | 0.0294 | 2.42 | 129.8 | 104.17 |
 | Materials Project (with Born charges) | 0.0347 | 0.0329 | 2.68 | 105.2 | 105.24 |
 | measured | | | 2.14(6) | 150.7 (77K) | 107.19(42) |
@@ -279,8 +279,8 @@ Buhrer from 80 to 295 K):
 | | msd Ag, Br at 293K [Aa^2] | mean B [Aa^2] | S(298.15K) [J/(K mol)] | Cv/Cp-1 24-60K | Cv/Cp-1 289K |
 | --- | --- | --- | --- | --- | --- |
 | shell model refitted at 295 K | 0.0384, 0.0341 | 2.89 | 109.96 | +9.8% (rms 11.1%) | -4.8% |
-| shell model x0.874 | 0.0392, 0.0300 | 2.78 | 111.04 | +12.4% (rms 13.7%) | -4.7% |
-| shell model (proposed) | | 2.13 | 104.39 | (rms 1.3%) | -5.0% |
+| shell model x0.874 | 0.0392, 0.0300 | 2.78 | 111.04 | +12.4% (rms 13.8%) | -4.7% |
+| shell model (proposed) | | 2.13 | 104.40 | (rms 1.3%) | -5.0% |
 | file | 0.0371, 0.0353 | 2.87 | 105.36 | (rms 2.7%) | -5.1% |
 | measured | | 2.14(6) | 107.19(42) | | |
 
@@ -344,7 +344,7 @@ thermal expansion and anharmonicity: no thermal expansion data was at
 hand to separate them). The NBS tables give Cp = 52.38 J/(K mol) at
 298.15K (Eastman and Milner 12.375 cal/(K mol) = 51.78 at 289K).
 Entropy at 298K: Eastman and Milner 107.19(42), NBS 107.1 J/(K mol),
-harmonic file 105.36, shell 104.39, phonondb 104.17, MP 105.24.
+harmonic file 105.36, shell 104.40, phonondb 104.17, MP 105.24.
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 

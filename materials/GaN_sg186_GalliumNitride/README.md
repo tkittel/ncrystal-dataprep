@@ -25,7 +25,7 @@
   measurements it does better than the curves of NCrystal 4.4.6 at low
   energies (Debye temperature for T->0 595K instead of 540K, against 652K
   from the elastic constants, maximum of Cv/T^3 at 40.8K instead of 39.0K,
-  measured 41.4K) and in entropy (+0.8% instead of +1.5% at
+  measured 41.4K) and in entropy (+0.7% instead of +1.5% at
   298.15K), and matches the TDS-corrected msd of Ga of Xiong and Moss
   1997 (+0.9%, NCrystal 4.4.6 +7.1%), but its N msd is 7.6% below theirs
   (NCrystal 4.4.6 -2.6%). The heat capacity of single crystals of Kremer
@@ -165,8 +165,8 @@ and find Ga almost isotropic.
 | Candidate | msd 293K Ga, N [Aa^2] | S(298.15K) [J/(K mol GaN)] | Cv/T^3 max | Debye T (T->0) |
 | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 (phonondb 2015 + OCLIMAX) | 0.00371, 0.00420 | 33.16 (+1.5%) | 39.0K | 540K |
-| proposed: phonondb mp-804 (PBEsol, LO-TO) | 0.00349, 0.00398 | 32.92 (+0.8%) | 40.8K | 595K |
-| Materials Project mp-804 (pheasy, Born charges) | 0.00348, 0.00399 | 32.78 (+0.3%) | 40.9K | 586K |
+| proposed: phonondb mp-804 (PBEsol, LO-TO) | 0.00349, 0.00398 | 32.91 (+0.7%) | 40.8K | 595K |
+| Materials Project mp-804 (pheasy, Born charges) | 0.00348, 0.00399 | 32.78 (+0.3%) | 40.8K | 586K |
 | measured | Ga 0.00346, N 0.00431 (Xiong and Moss), 0.00437(15), 0.00547(61) (Schulz and Thiemann, Ueq) | 32.67 (Sedmidubsky et al., Cp accuracy claimed within 3%), 31.72 (Kremer et al., read off Fig. 4) | 41.4K (Kremer et al., read off Fig. 4) | 652K (elastic constants of Polian et al.) |
 
 Against Xiong and Moss: NCrystal 4.4.6 Ga +7.1%, N -2.6%, phonondb +0.9%
@@ -206,10 +206,10 @@ expansion):
 
 | T range | digitisation | NCrystal 4.4.6 | phonondb (proposed) | Materials Project |
 | --- | --- | --- | --- | --- |
-| 20-30K | 0.05% | +23.4% | +7.5% | +6.9% |
-| 30-40K | 0.04% | +22.0% | +11.7% | +10.4% |
-| 40-50K | 0.03% | +17.7% | +10.7% | +9.4% |
-| 50-60K | 0.04% | +13.8% | +9.0% | +7.9% |
+| 20-30K | 0.05% | +23.5% | +7.7% | +7.1% |
+| 30-40K | 0.04% | +22.1% | +11.8% | +10.5% |
+| 40-50K | 0.03% | +17.7% | +10.7% | +9.5% |
+| 50-60K | 0.04% | +13.9% | +9.0% | +7.9% |
 | 60-80K | 0.04% | +10.3% | +7.3% | +6.5% |
 | 80-100K | 0.06% | +7.5% | +5.9% | +5.2% |
 | 100-150K | 0.1% | +4.6% | +4.1% | +3.6% |
@@ -222,14 +222,14 @@ within 1.5%, three runs differ by up to 2%), and note that the data of
 Leitner et al. lie up to 2% above theirs at 300K. Their points scatter
 by 0.35% (rms) about a smooth curve. The measured Cp/T^3 peaks at 29.0
 uJ/(K^4 mol) at 41.4K (Cv/T^3: NCrystal 4.4.6 39.0K, phonondb 40.8K,
-Materials Project 40.9K). Integrated with Cp/T^3 linear below 20K from
+Materials Project 40.8K). Integrated with Cp/T^3 linear below 20K from
 the value of the elastic constants of Polian et al. at 0K (14.0
 uJ/(K^4 mol)), Kremer et al. give S(298.15K) = 31.72 J/(K mol GaN), 2.9%
 below Sedmidubsky et al. (32.67): the candidates are +4.5%, +3.8% and
-+3.3% from it, and +1.5%, +0.8% and +0.3% from Sedmidubsky et al. The
++3.3% from it, and +1.5%, +0.7% and +0.3% from Sedmidubsky et al. The
 two measured entropies differ by about the accuracy claimed, so the
 entropy does not decide. Below 100K the heat capacity does: phonondb and
-the Materials Project are 7 to 16 and 8 to 17 points closer than NCrystal
+the Materials Project are 7 to 16 and 8 to 16 points closer than NCrystal
 4.4.6 at 20 to 50K, far beyond the digitisation and the scatter, and the
 Materials Project is about 1 point closer than phonondb, which decides
 nothing. All three are too soft at low energies (Cv above Cp), so none

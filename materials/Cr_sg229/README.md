@@ -103,9 +103,9 @@ P 8.32 THz. Against the file:
 |---|---|---|
 | mean energy | 29.98 meV | 29.96 meV |
 | modes below 10.34 meV | 0.83% | 0.76% |
-| theta0 | 592K | 619K |
+| theta0 | 592K | 613K |
 | B at 293K | 0.266 Aa^2 | 0.263 Aa^2 |
-| Cv/(Cp - gamma T) - 1, 10K | -16.5% | -24.9% |
+| Cv/(Cp - gamma T) - 1, 10K | -16.5% | -24.8% |
 | 20K | -4.1% | -9.4% |
 | 30K | +6.8% | +4.5% |
 | 50K | +5.4% | +5.2% |

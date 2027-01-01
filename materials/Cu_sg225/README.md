@@ -162,10 +162,10 @@ than the file):
 
 | | file | model 298K | model 49K (candidate) |
 | --- | --- | --- | --- |
-| Debye temperature at 0K | 339.6K | 334.0K | 346.6K |
+| Debye temperature at 0K | 339.6K | 330.1K | 342.4K |
 | mean energy (meV) | 20.17 | 20.22 | 20.38 |
-| S/S-1 of the file at 10K | | -4.1% | +5.6% |
-| at 30K | | -0.5% | +4.9% |
+| S/S-1 of the file at 10K | | -4.2% | +5.4% |
+| at 30K | | -0.5% | +4.8% |
 | at 100K | | +0.3% | +1.9% |
 | at 298K | | +0.1% | +0.8% |
 | energies from S, 50K | | +0.1% | +1.3% |
@@ -175,7 +175,7 @@ than the file):
 The digitised curve is the spectrum of the 298K model within 0.3% in
 entropy from 30 to 298K. Below 5.8 meV, the start of the digitised curve,
 NCrystal extends it as E^2, with fewer modes at the lowest energies than
-the model: its Debye temperature at 0K is 6K higher. The 49K model has a Debye temperature at 0K of 347K,
+the model: its Debye temperature at 0K is 9.5K higher. The 49K model has a Debye temperature at 0K of 342K,
 against 344.5K from the copper reference equation (A3 = 0.047548 mJ/(K^4
 mol), White and Collocott 1984).
 
@@ -207,15 +207,15 @@ uncertainty of the measurement (95%):
 
 | Data | T [K] | Nicklow 1967 (file) | mp-30 | Nicklow 49K model | Nicklow 298K model | Uncertainty |
 |---|---|---|---|---|---|---|
-| reference equation | 2 | +4.3% | -83% | -1.0% | +10.3% | 0.4% |
-| reference equation | 4 | +4.2% | -27% | -1.0% | +9.8% | 0.4% |
-| reference equation | 10 | +3.2% | +12.7% | -2.3% | +6.7% | 0.4% |
-| reference equation | 15 | +2.8% | +9.4% | -2.7% | +4.6% | 0.4% |
-| reference equation | 25 | +2.6% | -1.5% | -2.0% | +2.7% | 0.4% |
-| Bissengaliyeva et al. | 6 to 16 | +3.8% | +9.9% | -1.7% | +7.4% | 26% |
-| Dai et al. | 6 to 16 | +1.5% | +7.3% | -3.9% | +4.9% | 8.2% |
-| Stevens and Boerio-Goates | 16 to 30 | +3.3% | +2.2% | -1.7% | +3.9% | 0.4% |
-| Stevens and Boerio-Goates | 30 to 60 | +3.2% | -2.4% | +0.4% | +2.8% | 0.2% |
+| reference equation | 2 | +4.3% | -83% | +0.5% | +11.9% | 0.4% |
+| reference equation | 4 | +4.2% | -27% | -0.6% | +10.3% | 0.4% |
+| reference equation | 10 | +3.2% | +12.7% | -2.3% | +6.8% | 0.4% |
+| reference equation | 15 | +2.8% | +9.5% | -2.7% | +4.7% | 0.4% |
+| reference equation | 25 | +2.6% | -1.5% | -1.9% | +2.7% | 0.4% |
+| Bissengaliyeva et al. | 6 to 16 | +3.8% | +9.9% | -1.7% | +7.5% | 26% |
+| Dai et al. | 6 to 16 | +1.5% | +7.3% | -3.8% | +5.0% | 8.2% |
+| Stevens and Boerio-Goates | 16 to 30 | +3.3% | +2.2% | -1.6% | +3.9% | 0.4% |
+| Stevens and Boerio-Goates | 30 to 60 | +3.2% | -2.4% | +0.5% | +2.8% | 0.2% |
 | Stevens and Boerio-Goates | 60 to 100 | +1.9% | -1.7% | +0.6% | +1.6% | 0.2% |
 | Stevens and Boerio-Goates | 100 to 200 | +0.8% | -0.7% | +0.3% | +0.7% | 0.2% |
 | Stevens and Boerio-Goates | 200 to 300 | +0.4% | -0.1% | +0.3% | +0.4% | 0.2% |
@@ -259,15 +259,15 @@ What it means:
   below the measured one.
 - The 49K model of Nicklow et al.: Cv within 0.6% from 30 to 400K (0.3%
   above 100K, as for the file, where Cv hardly depends on the energies),
-  1.7% low at 16 to 30K and 1.0 to 2.7% below the reference equation from
-  2 to 25K (phonons about 0.5% too stiff there), and the entropy right
-  within 0.1% in energies at 50 and 100K. At room temperature its phonons
-  are 1.2% too stiff (entropy at 298K), and its msd at 293K is 7.5% below
-  Butt et al. (4.3 standard deviations), against 5.0% for the file. It is
-  what the file is at 298K: the phonons of copper soften by about 1.3%
-  from 49 to 298K, and one VDOS can only be right at one end.
+  1.6% low at 16 to 30K, +0.5% at 2K and 0.6 to 2.7% below the reference
+  equation from 4 to 25K (phonons about 0.5% too stiff there), and the
+  entropy right within 0.1% in energies at 50 and 100K. At room temperature
+  its phonons are 1.2% too stiff (entropy at 298K), and its msd at 293K is
+  7.5% below Butt et al. (4.3 standard deviations), against 5.0% for the
+  file. It is what the file is at 298K: the phonons of copper soften by
+  about 1.3% from 49 to 298K, and one VDOS can only be right at one end.
 - The 298K model, computed from Table II, has the excess of the file from
-  30 to 400K. Below 30K it is 3 to 10% high, more than the file, whose
+  30 to 400K. Below 30K it is 3 to 12% high, more than the file, whose
   curve is extended as E^2 below 5.8 meV.
 - Neither curve agrees with the calorimetry within its uncertainty at all
   temperatures. The curve of the file is the better one where it matters

@@ -148,7 +148,7 @@ measured Cp is wrong. Cv/Cp - 1 against all of Table 4 of NBS Monograph
 | T [K] | 10 | 15 to 40 | 50 to 60 | 70 | 80 to 100 | 120 to 140 | 160 to 300 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | kept (Xie et al. 1999) | -4.3% | +9.7 to +15.1% | +11.1 to +11.4% | +4.7% | +1.5 to +3.1% | -0.7 to -0.1% | -2.4 to -1.6% |
-| Materials Project mp-66 | -37.2% | -27.1 to -9.5% | -5.4 to -0.4% | -2.5% | -1.0 to +1.6% | +2.1 to +2.6% | +1.1 to +2.5% |
+| Materials Project mp-66 | -37.2% | -27.1 to -9.5% | -5.3 to -0.4% | -2.5% | -1.0 to +1.6% | +2.1 to +2.6% | +1.1 to +2.5% |
 
 The 10K row is doubtful (see Sources).
 

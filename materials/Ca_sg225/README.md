@@ -243,8 +243,8 @@ first point of the curve (as NCrystal extends it below), from Cv/T^3 at
 | Curve | first point [meV] | from E^2 start [K] | from Cv/T^3 at 1K [K] | elastic limit [K] |
 | --- | --- | --- | --- | --- |
 | old (file) | 7.291 | 207.1 | 207.1 | |
-| proposed (Stassis et al.) | 0.144 | 234.7 | 235.4 | 235.4 |
-| Heiroth et al. 293K | 0.156 | 210.3 | 210.7 | 210.1 |
+| proposed (Stassis et al.) | 0.144 | 234.7 | 233.6 | 235.4 |
+| Heiroth et al. 293K | 0.156 | 210.3 | 208.9 | 210.1 |
 
 The first five points of the curves from force constants are within 1%
 of the E^2 trend of the elastic limit, and their Debye temperatures from
@@ -294,7 +294,7 @@ entropy to equal the measured one):
 | energies from entropy, proposed | +2.6% | +3.6% | +4.1% | +3.0% | +1.9% | +0.4% | -1.7% | -4.4% | -8.0% |
 | energies from entropy, Heiroth 293K | +1.8% | +1.7% | +2.1% | +0.9% | -0.1% | -1.6% | -3.7% | -6.3% | -9.8% |
 
-Below 20K the entropy is small and the shifts scatter (proposed +8.7% at
+Below 20K the entropy is small and the shifts scatter (proposed +8.8% at
 5K, -7.9% at 10K).
 
 Cp - Cv = T V beta^2 K with beta = 3 alpha from the expansion of Bernstein
@@ -311,7 +311,7 @@ al.:
 | Curve | 5-20K | 20-50K | 50-100K | 100-200K | 200-298K | 298-500K | 500-716K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | old (file) | +41.5% | +10.1% | +4.2% | -0.6% | -2.3% | -1.6% | -12.8% |
-| proposed (Stassis et al.) | +20.1% | +8.1% | +4.1% | -0.6% | -2.3% | -1.6% | -12.8% |
+| proposed (Stassis et al.) | +20.2% | +8.1% | +4.1% | -0.6% | -2.3% | -1.6% | -12.8% |
 | Heiroth et al. 293K | +28.1% | +3.8% | +2.3% | -1.2% | -2.5% | -1.7% | -12.8% |
 | Heiroth et al. 705K | +85.2% | +17.2% | +5.2% | -0.5% | -2.3% | -1.6% | -12.8% |
 | mp-45 (DFT) | +4.2% | -2.0% | +0.6% | -1.6% | -2.6% | -1.8% | -12.8% |

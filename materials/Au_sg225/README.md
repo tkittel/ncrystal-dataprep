@@ -80,7 +80,7 @@ uij. Unchanged.
 At 293.15K: msd 0.00781 Aa^2 (B 0.617 Aa^2), 8.2% above Butt et al. (1.2
 standard deviations), equal to the Sears and Shelley model (0.00782).
 Against Arblaster 2016 less gamma T, Cv/Cp-1 is +0.7% at 10K, +1.8% at 15K,
-+1.7% at 20K, +0.7% at 50K, -0.3% at 100K (Cp exceeds Cv above by
++1.8% at 20K, +0.7% at 50K, -0.3% at 100K (Cp exceeds Cv above by
 expansion: -2.4% at 298K), and the entropy implies phonon energies within
 0.8% from 10 to 298K (`results/plots/thermo.svg`).
 
@@ -110,25 +110,25 @@ measured ones are higher):
 
 | | file | M1 | M2 |
 | --- | --- | --- | --- |
-| Debye temperature at 0K | 166.8K | 159.5K | 162.3K |
+| Debye temperature at 0K | 166.8K | 158.3K | 161.1K |
 | mean energy (meV) | 11.59 | 11.59 | 11.64 |
 | msd at 293.15K (Aa^2) | 0.00781 | 0.00795 | 0.00786 |
-| S of the file against it, 10K | | -3.8% | -1.9% |
+| S of the file against it, 10K | | -3.9% | -1.9% |
 | at 50K | | -0.2% | +0.5% |
 | at 298K | | -0.0% | +0.2% |
-| Cv at 5K | -2.4% | +4.0% | +1.1% |
+| Cv at 5K | -2.4% | +4.1% | +1.2% |
 | Cv at 10K | +0.7% | +2.7% | +1.4% |
-| Cv at 20K | +1.7% | +2.1% | +1.2% |
+| Cv at 20K | +1.8% | +2.1% | +1.2% |
 | Cv at 50K | +0.7% | +0.7% | +0.3% |
 | Cv at 100K | -0.3% | -0.4% | -0.5% |
-| energies from S, 20K | +0.4% | +0.9% | +0.5% |
+| energies from S, 20K | +0.5% | +0.9% | +0.5% |
 | energies from S, 100K | +0.6% | +0.7% | +0.3% |
 | energies from S, 298K | -0.8% | -0.8% | -1.2% |
 
 The file is the spectrum of M1 within 0.2% in entropy from 50 to 298K.
 Below 3.1 meV (0.75 THz, the start of Table 4 of Landolt-Boernstein)
 NCrystal extends it as E^2, with fewer modes than M1 at the lowest
-energies: its Debye temperature at 0K is 7.3K higher. This happens to
+energies: its Debye temperature at 0K is 8.5K higher. This happens to
 bring its heat capacity closer to the measured one at 10 to 20K than M1
 (the electronic part is 22% of Cp at 10K, so gamma, 0.689(1) mJ/(K^2 mol),
 matters little). M2 is within 1.6% from 5 to 30K, but 1.2% too stiff at

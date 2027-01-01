@@ -296,10 +296,10 @@ Slopes of straight lines through the 10 temperatures from 308 to 583K
 | | Ca | O | H [classical] | measured/curves: Ca, O, D |
 | --- | --- | --- | --- | --- |
 | measured (Uiso, D) | 4.01 | 5.02 | 8.29 (one of three sites), 10.31 (as one site) | |
-| old file | 5.00 | 6.31 | 61.4 [62.3] | 0.80, 0.80, 0.14-0.17 |
-| phonondb P-3m1 | 3.80 | 4.21 | 32.5 [33.7] | 1.06, 1.19, 0.25-0.31 |
+| old file | 5.00 | 6.31 | 61.4 [62.8] | 0.80, 0.80, 0.14-0.17 |
+| phonondb P-3m1 | 3.80 | 4.21 | 32.5 [33.8] | 1.06, 1.19, 0.25-0.31 |
 | phonondb C2 | 2.80 | 3.35 | 5.62 [6.73] | 1.43, 1.50, 1.47-1.53 |
-| MP | 4.02 | 4.46 | 32.8 [33.9] | 1.00, 1.12, 0.25-0.30 |
+| MP | 4.02 | 4.46 | 32.8 [34.1] | 1.00, 1.12, 0.25-0.30 |
 
 ![Rise of the msd from 308K](results/plots/msd_rise.svg)
 

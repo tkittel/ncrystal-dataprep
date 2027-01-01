@@ -25,7 +25,7 @@
   `output/Cu2O_sg224_Cuprite_unscaled.ncmat` for comparison.
 - **Heat capacity measured from 15 to 300K** (Hu and Johnston 1951, 59
   points, not used in the fit) confirms the scaling independently: Cv of
-  the proposed curves is within 5% of Cp from 15 to 100K (-3.6%, +4.5%,
+  the proposed curves is within 5% of Cp from 15 to 100K (-3.5%, +4.6%,
   +2.3% and -0.6% on average from 14 to 20, 20 to 30, 30 to 50 and 50 to
   100K), those of NCrystal 4.4.6 and the unscaled curves are 34 to 42%
   above Cp from 15 to 30K. A scale fitted to this Cp instead of the
@@ -234,8 +234,8 @@ J/(K mol atoms), 93.87 per mol of Cu2O):
 | VDOS | theta0 | 14-20K | 20-30K | 30-50K | 50-100K | 100-200K | 200-300K | S(298.15K) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 (`results/`) | 126K | +38.3% | +38.5% | +22.8% | +8.6% | +0.1% | -3.2% | +5.4% |
-| proposed, scaled (`output/`) | 163K | -3.6% | +4.5% | +2.3% | -0.6% | -1.7% | -3.3% | -1.6% |
-| unscaled | 141K | +33.7% | +36.7% | +22.0% | +8.3% | +0.5% | -2.6% | +5.2% |
+| proposed, scaled (`output/`) | 163K | -3.5% | +4.6% | +2.3% | -0.6% | -1.7% | -3.3% | -1.6% |
+| unscaled | 141K | +33.8% | +36.8% | +22.0% | +8.3% | +0.5% | -2.6% | +5.2% |
 
 ![Hu and Johnston 1951](results/plots/hu.svg)
 

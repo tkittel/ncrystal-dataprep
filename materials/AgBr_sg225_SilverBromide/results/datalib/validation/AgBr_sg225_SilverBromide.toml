@@ -38,7 +38,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropy S(298 K) - S(0) of AgBr from the calorimetry of Eastman and Milner 1933, 107.19(42) J/(K mol) (of which 3.77 J/(K mol) below 24 K from fitted Debye and Einstein functions), and S(298.15 K) of the NBS tables, 107.1 J/(K mol). The harmonic entropy of the curves at 298.15 K is 104.39 J/(K mol), that of phonondb 104.17 J/(K mol), 2.80 and 3.03 J/(K mol) below the calorimetry. The measured entropy also holds thermal expansion and anharmonicity, which lower the phonon energies as the temperature rises."
+comment = "Entropy S(298 K) - S(0) of AgBr from the calorimetry of Eastman and Milner 1933, 107.19(42) J/(K mol) (of which 3.77 J/(K mol) below 24 K from fitted Debye and Einstein functions), and S(298.15 K) of the NBS tables, 107.1 J/(K mol). The harmonic entropy of the curves at 298.15 K is 104.40 J/(K mol), that of phonondb 104.17 J/(K mol), 2.79 and 3.03 J/(K mol) below the calorimetry. The measured entropy also holds thermal expansion and anharmonicity, which lower the phonon energies as the temperature rises."
 xmin = 5
 xmax = 700
 

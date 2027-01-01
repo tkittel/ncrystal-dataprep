@@ -779,7 +779,7 @@ cell with a and c 1.2 and 0.7% smaller than those of {fn}), stiffer \
 than those of {fn}: \
 mean squared displacement at 295 K 6.9% below the neutron value of Larsen \
 et al. 1980 ({fn}: 5.2%), heat capacity 32% above the measurements of \
-Ahlers 1966 at 5 K (14%) and 5.5% below Cp of NIST-JANAF at 298.15 K \
+Ahlers 1966 at 5 K (19%) and 5.5% below Cp of NIST-JANAF at 298.15 K \
 (4.0%), with an elastic Debye temperature of 1359 K against 1481(16) K \
 from the heat capacity. Its phonon frequencies at the symmetry points are \
 4.5% above those measured at 80 K by Stedman et al. 1976 on average. Its \
@@ -850,9 +850,10 @@ title = "heat capacity"
 cfg = [""]
 comment = "Ahlers 1966 measured zone refined Be from 1.4 to 30 K, shown is \
 his fit (uncertainty of the lattice part 3 to 4%). The Debye temperature of \
-its T^3 term is 1481(16) K, that of the curve 1414 K and that of the \
-Materials Project (on request) 1348 K: the curve is 14% above at 5 K, 8% at \
-10 K, 4% at 20 K and 3% below at 30 K. From 100 to 298.15 K it is 2 to 4% \
+its T^3 term is 1481(16) K, that of the curve 1393 K and that of the \
+Materials Project (on request) 1348 K (at 5 K): the curve is 19% above at \
+5 K, 9% at 10 K, 5% at 20 K and 3% below at 30 K. From 100 to 298.15 K it \
+is 2 to 4% \
 below Cp of NIST-JANAF, 3% at 298.15 K after removing Cp - Cv (0.15 \
 J/(K mol), from the thermal expansion of Gordon 1949). From 40 to 300 K the \
 only measurements are those of Hill and Smith 1953 on a commercial sample \

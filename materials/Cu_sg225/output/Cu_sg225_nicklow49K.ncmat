@@ -12,15 +12,15 @@ NCMAT v8
 # phonons of copper measured at 49K in [1].
 #
 # Its branches are within 1.2% (rms) of the phonons measured at 49K in [1]. Its
-# Debye temperature at 0K is 347K (344.5K from the copper reference equation
+# Debye temperature at 0K is 342K (344.5K from the copper reference equation
 # [2]). Against the heat capacity measured by adiabatic calorimetry [3], less
 # the electronic part (gamma=0.69434mJ/(K^2 mol) [2]) and Cp - Cv, its heat
-# capacity is 1.7% below at 16 to 30K, 0.4% above at 30 to 60K and 0.6% above at
-# 60 to 100K, and 1.0 to 2.7% below the reference equation from 2 to 25K. The
-# phonons are stiffer than at room temperature: its mean squared displacement at
-# 293K is 0.00668Aa^2, 7.5% below the 0.0072(1)Aa^2 measured by diffraction
-# (B=0.57(1)Aa^2 [4]), and the entropy measured at 298K [3] implies phonon
-# energies 1.2% lower.
+# capacity is 1.6% below at 16 to 30K, 0.5% above at 30 to 60K and 0.6% above at
+# 60 to 100K, and 0.6 to 2.7% below the reference equation from 4 to 25K (0.5%
+# above at 2K). The phonons are stiffer than at room temperature: its mean
+# squared displacement at 293K is 0.00668Aa^2, 7.5% below the 0.0072(1)Aa^2
+# measured by diffraction (B=0.57(1)Aa^2 [4]), and the entropy measured at 298K
+# [3] implies phonon energies 1.2% lower.
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #
