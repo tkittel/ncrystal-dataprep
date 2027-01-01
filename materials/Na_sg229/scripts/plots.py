@@ -25,11 +25,14 @@
 # Plots for the README: Bragg cross sections of the structures compared, the
 # VDOS curves, heat capacity and entropy against the tables of Alcock et al.
 # 1994 (with the phonon softening they imply), msd against the measured
-# Debye-Waller factor, and total cross sections against EXFOR. Printed: the
-# elastic constants of the force constants of Millington and Squires 1971
-# and the Debye temperatures at 0K. Also the files for ncrystal-datalib:
-# validation plots, data from publications and the data files of the two
-# candidates.
+# Debye-Waller factor, the dispersion of the force constants of Millington
+# and Squires 1971 against the phonons they measured at 296K, and total
+# cross sections against EXFOR. Printed: the elastic constants of those
+# force constants and the Debye temperatures at 0K. Also the files for
+# ncrystal-datalib: validation plots, data from publications and the data
+# files of the two candidates.
+
+import csv
 
 import NCrystal as NC
 import numpy as np
@@ -147,6 +150,166 @@ def force_constants():
     t, c = alcock_T[0], alcock_cp[0] - alcock['gamma'] * alcock_T[0]
     print( f'Alcock et al. at {t} K (less gamma T): Debye temperature'
            f' {compare.debye_from_t3( c / t**3 ):.1f} K' )
+
+# Phonons measured at 296K by Millington and Squires 1971, digitised from
+# their Figs. 2 to 6 (input/, see its header). Per figure: the direction as
+# named in ncrystal-datalib, its unit vector, the end of the axis (|q|a/2pi
+# as printed), and for the directions off the axes the normal of their
+# mirror plane: the mode polarised along it has no cross section in that
+# plane (p. 247), so the points are those of the other two.
+THZ = 4.135667696 # meV per THz
+s18 = np.radians( 18 )
+fig_dirs = {
+    2 : ( 'Gamma-H', ( 1, 0, 0 ), 1.0, None ),
+    3 : ( 'Gamma-N', ( 1, 1, 0 ), 0.5**0.5, None ),
+    4 : ( 'Gamma-P-H', ( 1, 1, 1 ), 3**0.5, None ),
+    5 : ( '18 deg from [1,0,0] in (001)', ( np.cos( s18 ), np.sin( s18 ), 0 ),
+          0.8, ( 0, 0, 1 ) ),
+    6 : ( '45 deg from [0,0,1] in (1-10)', ( 0.5, 0.5, 0.5**0.5 ), 1.4,
+          ( 1, -1, 0 ) ) }
+
+def millington_figs():
+    # Measured points: {(figure, branch): (|q|a/2pi, THz)}, sorted in q.
+    f = matutils.subdir( 'input' ) / 'millington1971_fig2-6.csv'
+    rows = list( csv.DictReader( r for r in f.read_text().splitlines()
+                                 if not r.startswith( '#' ) ) )
+    out = {}
+    for fg in fig_dirs:
+        for b in ( 'L', 'T' ):
+            p = sorted( ( float( r['qa_2pi'] ), float( r['nu_THz'] ) )
+                        for r in rows if int( r['figure'] ) == fg
+                        and r['branch'] == b )
+            out[fg, b] = tuple( np.array( p ).T )
+    return out
+
+def branches( shells, fg, qa ):
+    # Frequencies (THz) along the direction of figure fg at |q|a/2pi = qa,
+    # by branch, from eigenvectors: on the axes L (along the direction) and
+    # T (on [zz0] T1 along [0,0,1] and T2 along [1,-1,0]), off the axes the
+    # two modes polarised in the mirror plane (T the lower, L the upper).
+    _, u, _, n = fig_dirs[fg]
+    u = np.asarray( u, float ) / np.linalg.norm( u )
+    rs, phis = bvk.neighbours( shells )
+    q = np.outer( np.asarray( qa, float ), u )
+    d = np.einsum( 'qn,nij->qij', 1 - np.cos( np.pi * q @ rs.T ), phis )
+    w2, v = np.linalg.eigh( d / ( produce.mass * bvk.AMU ) )
+    f = bvk.HBAR * np.sqrt( np.clip( w2, 0, None ) ) / bvk.MEV / THZ
+    idx = np.arange( len( q ) )
+    if n is not None:
+        nn = np.asarray( n, float ) / np.linalg.norm( n )
+        off = np.abs( np.einsum( 'i,qij->qj', nn, v ) ).argmax( 1 )
+        fi = np.sort( np.where( np.arange( 3 ) == off[:, None], np.inf, f ),
+                      axis = 1 )
+        return { 'T' : fi[:, 0], 'L' : fi[:, 1] }
+    il = np.abs( np.einsum( 'i,qij->qj', u, v ) ).argmax( 1 )
+    ft = np.sort( np.where( np.arange( 3 ) == il[:, None], np.inf, f ),
+                  axis = 1 )[:, :2]
+    out = { 'L' : f[idx, il] }
+    if fg == 3:
+        it1 = np.abs( v[:, 2, :] ).argmax( 1 )
+        out['T1 [0,0,1]'] = f[idx, it1]
+        out['T2 [1,-1,0]'] = ft.sum( 1 ) - f[idx, it1]
+    else:
+        out['T'] = ft[:, 0]
+    return out
+
+def dispersion_models():
+    # Force constants of Table 1 of Millington and Squires compared with the
+    # measured phonons: label, shells, scale of the frequencies.
+    sh = produce.millington_shells()
+    sh[3] = bvk.shell( ( 3, 1, 1 ), xx = 0.042, yy = 0.058, yz = -0.038,
+                       xz = 0.008 )
+    t90 = produce.millington_shells( 'T90K' )
+    return ( ( '296 K, constrained, 4yy = -58', produce.millington_shells(),
+               1.0 ),
+             ( '296 K, constrained, 4yy = +58 as printed', sh, 1.0 ),
+             ( '296 K, unconstrained',
+               produce.millington_shells( 'T296K_unconstrained' ), 1.0 ),
+             ( '90 K', t90, 1.0 ),
+             ( f'90 K, frequencies x{produce.scale:g}', t90,
+               produce.scale ) )
+
+def dispersion_residuals( shells, scale = 1.0 ):
+    # Calculated minus measured frequencies (THz), {(figure, branch): array}:
+    # L points against L, T points against the nearer T branch.
+    out = {}
+    for ( fg, b ), ( x, y ) in millington_figs().items():
+        br = { k : scale * v for k, v in branches( shells, fg, x ).items() }
+        if b == 'L':
+            c = br['L']
+        else:
+            t = np.array( [ v for k, v in br.items() if k != 'L' ] )
+            c = t[ np.abs( t - y ).argmin( 0 ), np.arange( len( y ) ) ]
+        out[fg, b] = c - y
+    return out
+
+def plot_dispersion( plt ):
+    # The force constants at 296K (-58 and +58) and at 90K against the
+    # phonons measured at 296K. Printed: rms and mean of calculated minus
+    # measured frequencies by figure and branch, the scale of the
+    # frequencies that fits best, and the frequencies at H and N.
+    meas = millington_figs()
+    models = dispersion_models()
+    fig, axs = plt.subplots( 1, 5, figsize = ( 7.6, 3.8 ), sharey = True,
+                             layout = 'constrained', width_ratios = [
+                                 d[2] for d in fig_dirs.values() ] )
+    cand = compare.candidate( 'force constants at 296 K, 4yy = -58' )
+    st = [ ( cand, models[0][1], compare.style( cand ) ),
+           ( '296 K, 4yy = +58 as printed', models[1][1],
+             { 'color' : 'C1', 'lw' : 0.8, 'ls' : ':' } ),
+           ( 'force constants at 90 K (phonons of Woods et al. 1962)',
+             models[3][1], { 'color' : '0.55', 'lw' : 1.2 } ) ]
+    for ax, ( fg, ( name, _, xmax, _ ) ) in zip( axs, fig_dirs.items(),
+                                                strict = True ):
+        x = np.linspace( 0, xmax, 281 )
+        for lbl, sh, kw in st:
+            for i, e in enumerate( branches( sh, fg, x ).values() ):
+                ax.plot( x, e, **kw, label = lbl if fg == 2 and i == 0
+                         else None )
+        for b, mfc in ( ( 'L', 'k' ), ( 'T', 'none' ) ):
+            ax.plot( *meas[fg, b], 'o', ms = 2.5, color = 'k', mfc = mfc,
+                     mew = 0.7, label = compare.measured(
+                         f'Millington and Squires 1971, 296 K, {b}'
+                         ' (digitised)' ) if fg == 2 else None )
+        ax.set_title( f'Fig. {fg}: ' + name.split( ' from' )[0], loc = 'left',
+                      fontsize = 7 )
+        ax.set_xlim( 0, xmax )
+        ax.set_xlabel( '|q|a/2pi', fontsize = 8 )
+    axs[0].set_ylabel( 'Phonon frequency [THz]' )
+    axs[0].set_ylim( 0, 4.2 )
+    fig.legend( *axs[0].get_legend_handles_labels(), loc = 'outside lower '
+                'center', ncols = 2, frameon = False, fontsize = 7 )
+    plots.save( fig, 'dispersion.svg' )
+    y = np.concatenate( [ v[1] for v in meas.values() ] )
+    for lbl, sh, s in models:
+        res = dispersion_residuals( sh, s )
+        print( f'Table 1, {lbl}, calculated - measured (THz):' )
+        for ( fg, b ), r in res.items():
+            print( f'  Fig. {fg} {b}: {len( r )} points, rms'
+                   f' {np.sqrt( ( r**2 ).mean() ):.3f}, mean {r.mean():+.3f}'
+                   f' ({100 * ( r / meas[fg, b][1] ).mean():+.1f}%)' )
+        r = np.concatenate( list( res.values() ) )
+        c = r + y
+        print( f'  all: {len( r )} points, rms {np.sqrt( ( r**2 ).mean() ):.3f}'
+               f' THz, mean {r.mean():+.3f} THz, best scale of the'
+               f' frequencies {( c * y ).sum() / ( c * c ).sum():.3f}' )
+        if s == 1.0:
+            h = branches( sh, 2, [ 1.0 ] )['L'][0]
+            nb = branches( sh, 3, [ 0.5**0.5 ] )
+            print( f'  H {h:.3f} THz, N ' + ', '.join(
+                f'{k} {v[0]:.3f}' for k, v in nb.items() ) + ' THz' )
+            # Measured points near H ([z00] and [zzz]) and N ([zz0]), and
+            # the highest one, against the calculated frequencies.
+            top = max( ( y.max(), k ) for k, ( _, y ) in meas.items() )[1]
+            for ( fg, b ), lo in ( ( ( 2, 'L' ), 0.9 ), ( ( 2, 'T' ), 0.9 ),
+                                   ( ( 4, 'T' ), 1.55 ), ( ( 3, 'T' ), 0.6 ),
+                                   ( top, 0 ) ):
+                x, yy = meas[fg, b]
+                k = ( x > lo ) if lo else ( yy == yy.max() )
+                print( f'  Fig. {fg} {b}: ' + ', '.join(
+                    f'|q|a/2pi {a:.3f} measured {m:.3f} THz calculated'
+                    f' {m + d:.3f}' for a, m, d in zip(
+                        x[k], yy[k], res[fg, b][k], strict = True ) ) )
 
 def plot_vdos( plt ):
     fig, ax = plt.subplots( figsize = ( 6.4, 3.4 ), layout = 'constrained' )
@@ -294,8 +457,9 @@ def plot_exfor( plt ):
     plots.save( fig, 'xs_exfor.svg' )
 
 validation = """
-# Validation of Na_sg229.ncmat against measured total cross sections and
-# Debye-Waller factor, and evaluated heat capacities and entropies.
+# Validation of Na_sg229.ncmat against measured total cross sections,
+# Debye-Waller factor and phonon dispersion, and evaluated heat capacities
+# and entropies.
 
 [[datafile]]
 file = "Na_sg229_bvk296.ncmat"
@@ -314,7 +478,9 @@ at 1, 2 and 4 Aa wavelength at 293 K, total cross sections within -1.3 to \
 +0.8% below the Bragg cut-off. But too soft at low temperatures, where the \
 phonons are stiffer: energies 4 to 7% too low from 30 to 200 K by the \
 entropy, heat capacity 63% too high at 10 K and 27% at 20 K, Debye \
-temperature at 0 K 126 K against 150 K from the evaluated Cp at 5 K."
+temperature at 0 K 126 K against 150 K from the evaluated Cp at 5 K. It \
+reproduces the phonons measured at 296 K that it was fitted to (rms 0.086 \
+THz, see the dispersion plot), with the printed +58 it would not."
 
 [[datafile]]
 file = "Na_sg229_scaled.ncmat"
@@ -330,7 +496,10 @@ energies 5 to 6% too low at 50 to 100 K by the entropy, heat capacity 41% \
 too high at 10 K. Scaled to the evaluated entropy at each temperature, the \
 spectrum of Na_sg229.ncmat suggests Bragg cross sections at 1 Aa wavelength \
 11% above this spectrum at 80 K, while Na_sg229.ncmat is 16% too high at \
-298 K. Matching the measured displacement would need energies 10% lower."
+298 K. Matching the measured displacement would need energies 10% lower. \
+The force constants fitted to phonons at 90 K, which reproduce the spectrum \
+of Na_sg229.ncmat, fit the phonons measured at 296 K with their frequencies \
+scaled by 0.937 (rms 0.073 THz)."
 
 [[plot]]
 kind = "total_xs"
@@ -417,6 +586,54 @@ literature = "butt1988_na"
 element = "Na"
 
 [[plot]]
+kind = "dispersion"
+title = "phonon dispersion at 296 K"
+directions = ["Gamma-H", "Gamma-N", "Gamma-P-H", \
+"18 deg from [1,0,0] in (001)", "45 deg from [0,0,1] in (1-10)"]
+comment = "Phonons measured on single crystals at 296 K by Millington and \
+Squires 1971 (neutron time of flight, digitised from their Figs. 2 to 6), \
+against the branches of the force constants they fitted to them (Table 1, \
+with the elastic constants as constraint, fourth neighbour yy taken as -58 \
+dyn/cm): rms deviation 0.086 THz, frequencies 1.8% low on average. With the \
+printed +58 the transverse frequencies would be 27 to 65% too high. The \
+force constants fitted to the phonons of Woods et al. 1962 at 90 K (extra), \
+which reproduce the phonon spectrum of Na_sg229.ncmat, give frequencies 7% \
+above those measured at 296 K (best fit with them scaled by 0.938). xi is \
+the length of the wave vector in units of 2pi/a, as printed: H at 1 along \
+[xi,0,0] and at 1.732 along [xi,xi,xi] (P at 0.866), N at 0.707 along \
+[xi,xi,0]. Along the two directions off the axes, 18 deg from [1,0,0] in the \
+(001) plane and 45 deg from [0,0,1] in the (1-10) plane, only the two modes \
+polarised in that plane are measured and drawn (the third has no cross \
+section there)."
+
+[[plot.data]]
+literature = "millington1971_na"
+note = "digitised"
+
+[[plot.data]]
+literature = "millington1971_na_bvk296"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of \
+0.01 in xi, smooth by construction."
+branch_reason = "Branches are named by polarisation, from the eigenvectors: \
+on the axes L along the wave vector and T across it (along [xi,xi,0] T1 along \
+[0,0,1] and T2 along [1,-1,0]), off the axes the upper (L) and lower (T) of \
+the two modes polarised in the plane. The measured T points are matched to \
+the nearer T branch."
+vdos_of_datafile = "Na_sg229_bvk296.ncmat"
+
+[[plot.data]]
+literature = "millington1971_na_bvk90"
+extra = true
+line = true
+line_reason = "Each branch is computed from the force constants at steps of \
+0.01 in xi, smooth by construction."
+branch_reason = "Branches are named by polarisation, from the eigenvectors: \
+on the axes L along the wave vector and T across it (along [xi,xi,0] T1 along \
+[0,0,1] and T2 along [1,-1,0]), off the axes the upper (L) and lower (T) of \
+the two modes polarised in the plane."
+
+[[plot]]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
@@ -436,6 +653,48 @@ def datalib():
     compare.export_validation( fn, validation.lstrip( '\n' ) )
     compare.export_datafile( produce.fn_bvk )
     compare.export_datafile( produce.fn_scaled )
+    mref = ref( [ 'A.J.Millington', 'G.L.Squires' ], 'Measurements of the'
+                ' frequencies of the normal modes in sodium', 'Journal of'
+                ' Physics F: Metal Physics 1 (1971) 244-258', 1971,
+                '10.1088/0305-4608/1/3/306' )
+    compare.export_literature(
+        'millington1971_na', mref, 'Phonon frequencies of sodium single'
+        ' crystals at 296 K, measured by cold neutron time of flight and'
+        ' interpolated by the authors onto these directions from about 600'
+        ' phonons in the (001) and (1-10) planes, digitised by script from'
+        ' Figs. 2 to 6 of the publication (two independent readings, rms'
+        ' difference 0.0035 THz). Branch L: filled circles, T: open circles'
+        ' (the two T branches are not told apart there). xi is the length of'
+        ' the wave vector in units of 2pi/a, as printed. The directions off'
+        ' the axes are 18 deg from [1,0,0] in the (001) plane (Fig. 5) and 45'
+        ' deg from [0,0,1] in the (1-10) plane (Fig. 6, the caption says 45'
+        ' deg to [110], the same direction).', 'dispersion',
+        [ { 'temperature_K' : 296.0, 'direction' : fig_dirs[fg][0],
+            'branch' : b, 'xi' : x, 'frequency_THz' : y }
+          for ( fg, b ), ( x, y ) in millington_figs().items() ] )
+    for ident, col, t, what in (
+            ( 'millington1971_na_bvk296', 'T296K_constrained', 296.0,
+              'fitted to the phonons they measured at 296 K with the elastic'
+              ' constants of Daniels 1960 as constraint (fourth neighbour yy'
+              ' taken as -58 dyn/cm, printed without sign)' ),
+            ( 'millington1971_na_bvk90', 'T90K', 90.0, 'fitted to the'
+              ' phonons measured at 90 K by Woods et al. 1962' ) ):
+        sh = produce.millington_shells( col )
+        series = []
+        for fg, ( name, _, xmax, _ ) in fig_dirs.items():
+            xi = np.round( np.arange( 0, xmax + 1e-9, 0.01 ), 6 )
+            series += [ { 'temperature_K' : t, 'direction' : name,
+                          'branch' : b, 'xi' : xi,
+                          'energy_meV' : [ float( f'{THZ * v:.4g}' )
+                                           for v in e ] }
+                        for b, e in branches( sh, fg, xi ).items() ]
+        compare.export_literature(
+            ident, mref, 'Phonon branches of sodium calculated from the'
+            ' Born-von Karman force constants to fifth neighbours of Table 1'
+            f' of the publication, {what}, along the directions of the'
+            ' measurements at steps of 0.01 in xi (the length of the wave'
+            ' vector in units of 2pi/a).', 'dispersion', series,
+            calculated = True )
     aref = ref( [ 'C.B.Alcock', 'M.W.Chase', 'V.P.Itkin' ], 'Thermodynamic'
                 ' properties of the group IA elements', 'Journal of Physical'
                 ' and Chemical Reference Data 23 (1994) 385', 1994,
@@ -475,6 +734,7 @@ def main():
     thermo()
     plot_msd()
     force_constants()
+    plot_dispersion( plt )
     tradeoff()
     plot_exfor( plt )
     datalib()

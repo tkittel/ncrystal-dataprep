@@ -30,7 +30,9 @@ that pass, `output/Na_sg229_bvk296.ncmat` has the VDOS of the force
 constants measured at 296K by Millington and Squires 1971: the only curve
 that agrees at room temperature with both the measured msd (0.104 against
 0.100(3) Aa^2) and the evaluated entropy (energies within 0.8%), but too
-soft below about 250K. It is shown by default on the validation page, the
+soft below about 250K. It reproduces the phonons measured at 296K that it
+was fitted to (rms 0.086 THz, digitised from the figures of the
+publication). It is shown by default on the validation page, the
 curve scaled to the entropy at 298K as extra (see `open.json`).
 
 ## Review of the existing file
@@ -85,8 +87,15 @@ curve scaled to the entropy at 298K as extra (see `open.json`).
   Cell 4.29 Aa at 20C (Table 2). Two misprints in Table 1: the second
   element of neighbour 2 is printed xy, which vanishes by symmetry for the
   (2,0,0) neighbour, so it is yy, and neighbour 4 yy at 296K with
-  constraints is printed 58 without sign, taken as -58 (see Dynamics).
-  The units are printed "dynes cm^-2" for dyn/cm.
+  constraints is printed 58 without sign, taken as -58, as the measured
+  phonons confirm (see Dynamics). The units are printed "dynes cm^-2" for
+  dyn/cm. Figs. 2 to 6 (pp. 245 to 247): the phonons at 296K along [z00],
+  [zz0], [zzz], 18 deg from [100] in the (001) plane and 45 deg from [001]
+  in the (1-10) plane (the caption says 45 deg to [110], the same
+  direction), interpolated by the authors from their measurements, in
+  figures only: digitised by script from the PDF, 193 points
+  (`input/millington1971_fig2-6.csv`, two independent readings, rms
+  difference 0.0035 THz).
 
 ## Structure
 
@@ -126,6 +135,64 @@ lost in print. The unconstrained model is marginally unstable (C11-C12
 slightly negative), which is presumably why the authors constrained it.
 The 90K force constants reproduce the curve of the file (top within 0.1%,
 msd within 0.3%), as they should (the same phonons of Woods et al.).
+
+Against the phonons measured at 296K (Figs. 2 to 6 of Millington and
+Squires, digitised): calculated minus measured frequencies, rms by
+direction and branch [THz], the rms and mean of all, and the scale of the
+calculated frequencies that fits best (`plot_dispersion` in
+`scripts/plots.py`). Branches by polarisation, from the eigenvectors: on
+the axes L along the wave vector and T across it, each T point matched to
+the nearer T branch (the two differ only along [zz0]). Off the axes (Fig.
+5: 18 deg, Fig. 6: 45 deg) the mode polarised normal to the plane of the
+measurement has no cross section (p. 247), so filled points are matched to
+the upper and open ones to the lower of the other two modes. Taking instead
+the mode with the largest longitudinal part puts the two filled points of
+Fig. 6 beyond the zone boundary (|q|a/2pi 1.26 and 1.39) on the mode
+normal to the plane, about 0.9 THz above them.
+
+| Table 1 column | [z00] L | [z00] T | [zz0] L | [zz0] T | [zzz] L | [zzz] T | 18 deg L | 18 deg T | 45 deg L | 45 deg T | all | mean | scale |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| points | 19 | 14 | 26 | 12 | 23 | 16 | 32 | 25 | 13 | 13 | 193 | | |
+| 296K, constrained, 4yy = -58 | 0.145 | 0.066 | 0.083 | 0.045 | 0.077 | 0.076 | 0.081 | 0.077 | 0.094 | 0.069 | 0.086 | -0.038 | 1.018 |
+| 296K, constrained, 4yy = +58 | 0.151 | 0.321 | 0.113 | 0.503 | 0.225 | 0.318 | 0.141 | 0.306 | 0.184 | 0.427 | 0.268 | +0.218 | 0.897 |
+| 296K, unconstrained | 0.125 | 0.063 | 0.067 | 0.114 | 0.076 | 0.071 | 0.060 | 0.080 | 0.085 | 0.075 | 0.082 | -0.017 | 1.007 |
+| 90K | 0.136 | 0.127 | 0.116 | 0.081 | 0.161 | 0.188 | 0.132 | 0.113 | 0.156 | 0.168 | 0.139 | +0.112 | 0.938 |
+| 90K, frequencies x0.937 | 0.063 | 0.058 | 0.070 | 0.051 | 0.090 | 0.065 | 0.063 | 0.067 | 0.086 | 0.112 | 0.073 | +0.008 | 1.001 |
+
+Near the zone boundary [THz], at the measured points (|q|a/2pi, H at 1 on
+[z00] and 1.732 on [zzz], N at 0.707 on [zz0]) and at H and N:
+
+| | measured | 4yy = -58 | 4yy = +58 | 90K |
+| --- | --- | --- | --- | --- |
+| [z00] L, 0.980 | 3.373 | 3.314 | 3.667 | 3.591 |
+| [z00] T, 0.948 | 3.346 | 3.314 | 3.655 | 3.582 |
+| [zzz] T, 1.692 | 3.338 | 3.319 | 3.666 | 3.592 |
+| [zz0] T along [001], 0.621 | 2.340 | 2.334 | 2.609 | 2.523 |
+| [zz0] T along [1-10], 0.612 | 0.991 | 0.955 | 1.481 | 0.939 |
+| [zz0] T along [1-10], 0.663 | 0.954 | 0.980 | 1.484 | 0.951 |
+| 18 deg L, 0.702 (highest measured) | 3.524 | 3.494 | 3.656 | 3.659 |
+| H | | 3.316 | 3.669 | 3.593 |
+| N, L (the highest frequency of each model) | | 3.669 | 3.833 | 3.829 |
+| N, T along [001] | | 2.384 | 2.630 | 2.570 |
+| N, T along [1-10] | | 0.987 | 1.485 | 0.954 |
+
+The -58 reading reproduces the phonons it was fitted to, 1.8% low on
+average, the printed +58 does not: its transverse frequencies are 27 to
+65% too high on average per direction, the lowest branch near N by 49 and
+56%, and it is 9 to 10% too high at the points nearest H and 4% at the
+highest measured point. This confirms the misprint. The largest deviation
+of the -58 model is for [z00] L (-0.117 THz on average). The 90K force
+constants, which reproduce the curve of the file, give frequencies 7%
+above those measured at 296K (best scale 0.938, +0.112 THz on average), so
+the phonons of the file are too stiff at room temperature. Scaled by
+0.937, the factor of `output/Na_sg229_scaled.ncmat`, they fit the 296K
+phonons as well as the -58 model does (rms 0.073 against 0.086 THz): the
+dispersion does not tell these two candidates apart. They differ mainly at
+low energies (below), which the dispersion tests only near the origin. The
+unconstrained model fits as well (rms 0.082 THz) but is marginally
+unstable.
+
+![Dispersion](results/plots/dispersion.svg)
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -233,10 +300,12 @@ On the validation page (`results/datalib/`):
 - the curve of the 296K force constants as a data file shown by default,
   and the x0.937 curve as extra, with the trade-off in their reasons and
   in the comments.
+- the phonons measured at 296K by Millington and Squires 1971 (digitised),
+  with the branches of their force constants at 296K (4yy = -58, tied to
+  the data file of those force constants) and, as extra, at 90K.
 
-Missing: measured msd at other temperatures, the phonons measured at 90
-and 296K (Woods et al. 1962, Millington and Squires 1971) on a
-dispersion plot, Bragg edge data.
+Missing: measured msd at other temperatures, the phonons measured at 90K
+(Woods et al. 1962, not held), Bragg edge data.
 
 ![EXFOR](results/plots/xs_exfor.svg)
 
@@ -247,3 +316,6 @@ dispersion plot, Bragg edge data.
   Na together in a later full pass. The candidate for Na is the VDOS of
   the force constants of Millington and Squires 1971 at 296K
   (`output/Na_sg229_bvk296.ncmat`), see the question in `open.json`.
+- The phonons at 296K of Millington and Squires 1971 are printed only in
+  figures: digitised by script (`input/millington1971_fig2-6.csv`). A
+  table of them, if one was ever published, would replace the points.

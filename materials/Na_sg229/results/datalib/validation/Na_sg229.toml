@@ -1,23 +1,24 @@
 summary = """
 Sodium in its bcc structure, stable from 35 to 371K, with a=4.2906Aa at 293K (Wyckoff 1963, COD 9008545). The site is cubic, so displacements are isotropic.
 
-The VDOS is that of phonons measured at 90K (Landolt-Boernstein, Schober and Dederichs 1981). It fits the evaluated entropy of Alcock et al. (1994) within 1% from 10 to 100K, but the phonons soften on heating: at 298K the entropy implies energies 6.5% lower, and the mean squared displacement at 293K, 0.081Aa^2, is 19% below the measured 0.100(3)Aa^2 (Butt et al. 1988). The force constants measured at 296K by Millington and Squires (1971) give 0.104Aa^2 and fit the entropy at 298K within 0.8%, with Bragg cross sections 26% lower at 293K (1Aa wavelength), but are too soft below 250K. Energies scaled by 0.937 fit the entropy at 298K but give 0.092Aa^2.
+The VDOS is that of phonons measured at 90K (Landolt-Boernstein, Schober and Dederichs 1981). It fits the evaluated entropy of Alcock et al. (1994) within 1% from 10 to 100K, but the phonons soften on heating: at 298K the entropy implies energies 6.5% lower, and the mean squared displacement at 293K, 0.081Aa^2, is 19% below the measured 0.100(3)Aa^2 (Butt et al. 1988). The force constants measured at 296K by Millington and Squires (1971) give 0.104Aa^2 and fit the entropy at 298K within 0.8%, with Bragg cross sections 26% lower at 293K (1Aa wavelength), but are too soft below 250K. They reproduce the phonons measured at 296K (rms 0.09THz), which the force constants fitted at 90K overestimate by 7%. Energies scaled by 0.937 fit the entropy at 298K but give 0.092Aa^2.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of Na_sg229.ncmat against measured total cross sections and
-# Debye-Waller factor, and evaluated heat capacities and entropies.
+# Validation of Na_sg229.ncmat against measured total cross sections,
+# Debye-Waller factor and phonon dispersion, and evaluated heat capacities
+# and entropies.
 
 [[datafile]]
 file = "Na_sg229_bvk296.ncmat"
 label = "force constants at 296 K"
-reason = "Phonon spectrum of the Born-von Karman force constants to fifth neighbours fitted by Millington and Squires 1971 to phonons of sodium measured by neutron scattering at 296 K, with the elastic constants as constraint (Table 1 of the publication, fourth neighbour yy taken as -58 dyn/cm, printed without sign). The only spectrum that agrees at room temperature with both the measured displacement and the evaluated entropy: mean squared displacement at 293 K 0.104 Aa^2 (measured 0.100(3) Aa^2, Na_sg229.ncmat 0.081 Aa^2) and phonon energies within 0.8% of those the entropy of Alcock et al. 1994 implies at 298 K (Na_sg229.ncmat 6.5% too high). Bragg cross sections 26%, 24% and 11% below those of Na_sg229.ncmat at 1, 2 and 4 Aa wavelength at 293 K, total cross sections within -1.3 to +0.8% below the Bragg cut-off. But too soft at low temperatures, where the phonons are stiffer: energies 4 to 7% too low from 30 to 200 K by the entropy, heat capacity 63% too high at 10 K and 27% at 20 K, Debye temperature at 0 K 126 K against 150 K from the evaluated Cp at 5 K."
+reason = "Phonon spectrum of the Born-von Karman force constants to fifth neighbours fitted by Millington and Squires 1971 to phonons of sodium measured by neutron scattering at 296 K, with the elastic constants as constraint (Table 1 of the publication, fourth neighbour yy taken as -58 dyn/cm, printed without sign). The only spectrum that agrees at room temperature with both the measured displacement and the evaluated entropy: mean squared displacement at 293 K 0.104 Aa^2 (measured 0.100(3) Aa^2, Na_sg229.ncmat 0.081 Aa^2) and phonon energies within 0.8% of those the entropy of Alcock et al. 1994 implies at 298 K (Na_sg229.ncmat 6.5% too high). Bragg cross sections 26%, 24% and 11% below those of Na_sg229.ncmat at 1, 2 and 4 Aa wavelength at 293 K, total cross sections within -1.3 to +0.8% below the Bragg cut-off. But too soft at low temperatures, where the phonons are stiffer: energies 4 to 7% too low from 30 to 200 K by the entropy, heat capacity 63% too high at 10 K and 27% at 20 K, Debye temperature at 0 K 126 K against 150 K from the evaluated Cp at 5 K. It reproduces the phonons measured at 296 K that it was fitted to (rms 0.086 THz, see the dispersion plot), with the printed +58 it would not."
 
 [[datafile]]
 file = "Na_sg229_scaled.ncmat"
 label = "phonon energies x0.937"
 extra = true
-reason = "The phonon spectrum of Na_sg229.ncmat (measured at 90 K) with all energies scaled by 0.937, to fit the entropy evaluated by Alcock et al. 1994 at 298 K (Na_sg229.ncmat 3.2% below it): mean squared displacement at 293 K 0.092 Aa^2 (Na_sg229.ncmat 0.081 Aa^2, measured 0.100(3) Aa^2), and Bragg cross sections 14% and 13% below those of Na_sg229.ncmat at 1 and 2 Aa wavelength at 293 K (11% and 5% at 80 K). But too soft below 200 K: phonon energies 5 to 6% too low at 50 to 100 K by the entropy, heat capacity 41% too high at 10 K. Scaled to the evaluated entropy at each temperature, the spectrum of Na_sg229.ncmat suggests Bragg cross sections at 1 Aa wavelength 11% above this spectrum at 80 K, while Na_sg229.ncmat is 16% too high at 298 K. Matching the measured displacement would need energies 10% lower."
+reason = "The phonon spectrum of Na_sg229.ncmat (measured at 90 K) with all energies scaled by 0.937, to fit the entropy evaluated by Alcock et al. 1994 at 298 K (Na_sg229.ncmat 3.2% below it): mean squared displacement at 293 K 0.092 Aa^2 (Na_sg229.ncmat 0.081 Aa^2, measured 0.100(3) Aa^2), and Bragg cross sections 14% and 13% below those of Na_sg229.ncmat at 1 and 2 Aa wavelength at 293 K (11% and 5% at 80 K). But too soft below 200 K: phonon energies 5 to 6% too low at 50 to 100 K by the entropy, heat capacity 41% too high at 10 K. Scaled to the evaluated entropy at each temperature, the spectrum of Na_sg229.ncmat suggests Bragg cross sections at 1 Aa wavelength 11% above this spectrum at 80 K, while Na_sg229.ncmat is 16% too high at 298 K. Matching the measured displacement would need energies 10% lower. The force constants fitted to phonons at 90 K, which reproduce the spectrum of Na_sg229.ncmat, fit the phonons measured at 296 K with their frequencies scaled by 0.937 (rms 0.073 THz)."
 
 [[plot]]
 kind = "total_xs"
@@ -71,6 +72,30 @@ xmax = 371
 [[plot.data]]
 literature = "butt1988_na"
 element = "Na"
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion at 296 K"
+directions = ["Gamma-H", "Gamma-N", "Gamma-P-H", "18 deg from [1,0,0] in (001)", "45 deg from [0,0,1] in (1-10)"]
+comment = "Phonons measured on single crystals at 296 K by Millington and Squires 1971 (neutron time of flight, digitised from their Figs. 2 to 6), against the branches of the force constants they fitted to them (Table 1, with the elastic constants as constraint, fourth neighbour yy taken as -58 dyn/cm): rms deviation 0.086 THz, frequencies 1.8% low on average. With the printed +58 the transverse frequencies would be 27 to 65% too high. The force constants fitted to the phonons of Woods et al. 1962 at 90 K (extra), which reproduce the phonon spectrum of Na_sg229.ncmat, give frequencies 7% above those measured at 296 K (best fit with them scaled by 0.938). xi is the length of the wave vector in units of 2pi/a, as printed: H at 1 along [xi,0,0] and at 1.732 along [xi,xi,xi] (P at 0.866), N at 0.707 along [xi,xi,0]. Along the two directions off the axes, 18 deg from [1,0,0] in the (001) plane and 45 deg from [0,0,1] in the (1-10) plane, only the two modes polarised in that plane are measured and drawn (the third has no cross section there)."
+
+[[plot.data]]
+literature = "millington1971_na"
+note = "digitised"
+
+[[plot.data]]
+literature = "millington1971_na_bvk296"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are named by polarisation, from the eigenvectors: on the axes L along the wave vector and T across it (along [xi,xi,0] T1 along [0,0,1] and T2 along [1,-1,0]), off the axes the upper (L) and lower (T) of the two modes polarised in the plane. The measured T points are matched to the nearer T branch."
+vdos_of_datafile = "Na_sg229_bvk296.ncmat"
+
+[[plot.data]]
+literature = "millington1971_na_bvk90"
+extra = true
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are named by polarisation, from the eigenvectors: on the axes L along the wave vector and T across it (along [xi,xi,0] T1 along [0,0,1] and T2 along [1,-1,0]), off the axes the upper (L) and lower (T) of the two modes polarised in the plane."
 
 [[plot]]
 kind = "vdos"
