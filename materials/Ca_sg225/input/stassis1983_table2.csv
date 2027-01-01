@@ -1,0 +1,38 @@
+# Stassis et al., Phys. Rev. B 27 (1983) 3303, Table II (p. 3306): atomic
+# force constants (dyn/cm) of an eight-neighbour Born-von Karman fit to the
+# phonons of Table I, with four axially symmetric constraints, and the
+# elastic constants of the fit (10^12 dyn/cm^2, no errors printed). The
+# first constraint is printed 8(5ZZ)=9(5YY)-5YX: it is 8(5ZZ)=9(5YY)-5XX,
+# which the printed values obey (-862.4 against -862.6). Neighbours 1 to 8
+# are at (110), (200), (211), (220), (310), (222), (321) and (400), in
+# units of a/2. Columns: constant, value, error, units, unsure.
+constant,value,err,units,unsure
+1XX,3865.4,67,dyn/cm,0
+1ZZ,-19.9,120.3,dyn/cm,0
+1XY,3918.6,117.6,dyn/cm,0
+2XX,-1043.2,109.7,dyn/cm,0
+2YY,71.6,66,dyn/cm,0
+3XX,327.0,77.3,dyn/cm,0
+3YY,-68.6,42.8,dyn/cm,0
+3YZ,169.3,57.1,dyn/cm,0
+3XZ,124.0,24.3,dyn/cm,0
+4XX,76.3,35.0,dyn/cm,0
+4ZZ,105.7,56.5,dyn/cm,0
+4XY,-210.6,122.5,dyn/cm,0
+5XX,-30.2,66.6,dyn/cm,0
+5YY,-99.2,34.1,dyn/cm,0
+5ZZ,-107.8,43.2,dyn/cm,0
+5XY,25.9,33.3,dyn/cm,0
+6XX,34.2,29.1,dyn/cm,0
+6YZ,89.1,64.9,dyn/cm,0
+7XX,-52.7,32.1,dyn/cm,0
+7YY,104.4,37.4,dyn/cm,0
+7ZZ,14.3,20.1,dyn/cm,0
+7YZ,-4.7,8.3,dyn/cm,0
+7XZ,-7.0,12.5,dyn/cm,0
+7XY,-14.0,18.6,dyn/cm,0
+8XX,-25.0,104.3,dyn/cm,0
+8YY,-42.6,63.8,dyn/cm,0
+c11,0.27801,,1e12 dyn/cm^2,0
+c44,0.16304,,1e12 dyn/cm^2,0
+c12,0.18225,,1e12 dyn/cm^2,0

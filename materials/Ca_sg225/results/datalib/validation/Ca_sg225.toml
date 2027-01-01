@@ -1,5 +1,5 @@
 summary = """
-Calcium in its fcc structure (alpha-Ca), stable from 0 to 716K, where it turns into bcc beta-Ca. The lattice parameter is that of Bernstein and Smith (1959), a=5.5884Aa at 26C, also adopted by Alcock et al. (1993). The site is cubic, so the displacements are isotropic. The VDOS curve is that of Stassis et al. (1983), calculated from force constants fitted to phonons measured at 295K, as published from 7.3meV, below which NCrystal extends it as E^2.
+Calcium in its fcc structure (alpha-Ca), stable from 0 to 716K, where it turns into bcc beta-Ca. The lattice parameter is that of Bernstein and Smith (1959), a=5.5884Aa at 26C, also adopted by Alcock et al. (1993). The site is cubic, so the displacements are isotropic. The VDOS curve is that of Stassis et al. (1983), calculated from force constants fitted to phonons measured at 295K (within 0.07THz rms), as published from 7.3meV, below which NCrystal extends it as E^2.
 
 That extension has more low energy modes than the force constants give: their own spectrum has a 6% smaller mean squared displacement at 293K. Up to 500K the evaluated entropy implies phonon energies within 4% of those of the curve, at 716K 8% lower, as the phonons soften on heating. Below 50K the heat capacity is too high (16% at 20K). The measured total cross sections of Ca metal are 24 to 59% above the file, probably from hydrogen in the sample.
 """
@@ -12,13 +12,13 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Ca_sg225_stassis_fc.ncmat"
 label = "force constants of Stassis et al. 1983"
-reason = "VDOS calculated from the force constants that Stassis et al. 1983 fitted to the phonons they measured at 295 K, from which the published curve of Ca_sg225.ncmat was made. It starts at 0, while the curve of Ca_sg225.ncmat starts at 7.3 meV and is extended below as E^2, with more low energy modes: mean squared displacement at 293 K 0.0240 Aa^2 (Ca_sg225.ncmat: 0.0254 Aa^2, -5.6%). Heat capacity +11.2% from the measured one at 10 K (Ca_sg225.ncmat: +26.0%). The entropy at 298.15 K implies phonon energies 1.8% above its own (Ca_sg225.ncmat: 2.3%)."
+reason = "VDOS calculated from the force constants that Stassis et al. 1983 fitted to the phonons they measured at 295 K (reproduced within 0.07 THz rms), from which the published curve of Ca_sg225.ncmat was made. It starts at 0, while the curve of Ca_sg225.ncmat starts at 7.3 meV and is extended below as E^2, with more low energy modes: mean squared displacement at 293 K 0.0240 Aa^2 (Ca_sg225.ncmat: 0.0254 Aa^2, -5.6%). Heat capacity +11.2% from the measured one at 10 K (Ca_sg225.ncmat: +26.0%). The entropy at 298.15 K implies phonon energies 1.8% above its own (Ca_sg225.ncmat: 2.3%)."
 extra = true
 
 [[datafile]]
 file = "Ca_sg225_heiroth_fc.ncmat"
 label = "force constants of Heiroth et al. 1986"
-reason = "VDOS calculated from the force constants that Heiroth et al. 1986 fitted to the phonons they measured on polycrystalline fcc Ca at 293 K. Mean squared displacement at 293 K 0.0240 Aa^2 (-5.5% from Ca_sg225.ncmat). The entropy at 298.15 K implies phonon energies 0.1% below its own (Ca_sg225.ncmat: 2.3% above), but its longitudinal phonon at the zone boundary X (5.04 THz) is above that of the force constants of Stassis et al. 1983 (4.63 THz), which were fitted to measurements on a single crystal."
+reason = "VDOS calculated from the force constants that Heiroth et al. 1986 fitted to the phonons they measured on polycrystalline fcc Ca at 293 K. Mean squared displacement at 293 K 0.0240 Aa^2 (-5.5% from Ca_sg225.ncmat). The entropy at 298.15 K implies phonon energies 0.1% below its own (Ca_sg225.ncmat: 2.3% above), but its longitudinal phonon at the zone boundary X (5.04 THz) is above that of the force constants of Stassis et al. 1983 (4.63 THz), which were fitted to measurements on a single crystal (4.52 THz measured). Against the 66 phonons measured there it gives 0.20 THz rms, those force constants 0.07 THz."
 extra = true
 
 [[plot]]
@@ -38,7 +38,7 @@ note = "derived from CaCO3"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "The values adopted by Alcock et al. 1993 from the calorimetry of calcium, less the electronic part gamma T (gamma = 1.99 mJ/(K^2 mol) from the same review). The harmonic Cv of Ca_sg225.ncmat is +26.0%, +15.9% and +7.1% from it at 10, 20 and 50 K, that of the force constants of Stassis et al. 1983 +11.2%, +11.1% and +6.8%, and of those of Heiroth et al. 1986 +12.3%, +5.7% and +4.0%: all from phonons measured at room temperature, they give too much heat capacity at low temperatures. From 100 K the three differ by at most 0.9%, and from 160 K Cp exceeds the harmonic Cv by more than that (1.0% at 160 K, 3.2% at 298.15 K, by thermal expansion and anharmonicity), so the plot ends there. NIST-JANAF table Ca-002 is shown on request."
+comment = "The values adopted by Alcock et al. 1993 from the calorimetry of calcium, less the electronic part gamma T (gamma = 1.99 mJ/(K^2 mol) from the same review). The harmonic Cv of Ca_sg225.ncmat is +26.0%, +15.9% and +7.1% from it at 10, 20 and 50 K, that of the force constants of Stassis et al. 1983 +11.2%, +11.1% and +6.8%, and of those of Heiroth et al. 1986 +12.3%, +5.7% and +4.0%: all from phonons measured at room temperature, they give too much heat capacity at low temperatures. From 100 K the three differ by at most 0.9%, and from 160 K Cp exceeds the harmonic Cv by more than that (1.0% at 160 K, 3.2% at 298.15 K, by thermal expansion and anharmonicity), so the plot ends there. At 298.15 K Cp - Cv = T V beta^2 K is 0.75 J/(K mol) (expansion of Bernstein and Smith 1959, bulk modulus of the elastic constants of Stassis et al. 1983), 3.0% of Cp - gamma T. NIST-JANAF table Ca-002 is shown on request."
 xmin = 2
 xmax = 160
 
@@ -76,4 +76,28 @@ gamma_reference = "10.1063/1.555935"
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "No measured phonon spectrum of fcc Ca was found: the published spectra are calculated from force constants fitted to phonons measured by neutron scattering. The phonons measured on a single crystal by Stassis et al. 1983 are not among the data used."
+no_data_reason = "No measured phonon spectrum of fcc Ca was found: the published spectra are calculated from force constants fitted to phonons measured by neutron scattering (see the phonon dispersion)."
+
+[[plot]]
+kind = "dispersion"
+title = "phonon dispersion"
+directions = ["Gamma-X", "Gamma-K-X", "Gamma-L", "X-W-X"]
+comment = "Measured by Stassis et al. 1983 on a single crystal at room temperature (295 K), triple axis, against the branches of the eight-neighbour force constants they fitted to these data (0.07 THz rms, chi^2 per point 1.1 with the printed errors): the source of the curve of Ca_sg225.ncmat (through a figure of the publication) and of Ca_sg225_stassis_fc.ncmat. The three-neighbour force constants fitted by Heiroth et al. 1986 to spectra of a polycrystal at 293 K (on request) give 0.20 THz rms (chi^2 per point 12.5), with the longitudinal phonon at X 5.04 THz against 4.52 THz measured."
+
+[[plot.data]]
+literature = "stassis1983_ca"
+
+[[plot.data]]
+literature = "stassis1983_ca_fc"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "Branches are labelled by their polarisation where symmetry fixes it (checked as eigenvectors of the dynamical matrix): L along the wave vector, T across it (two equal branches along Gamma-X and Gamma-L), T1 along [1,-1,0] and T2 along [0,0,1] for Gamma-K-X. Along X-W-X [0,xi,1] the branch polarised along [1,0,0] is T100, and the other two mix [0,1,0] and [0,0,1]: Lambda the lower and Pi the upper, the labels of Stassis et al. matched by the energies."
+vdos_of_datafile = "Ca_sg225_stassis_fc.ncmat"
+
+[[plot.data]]
+literature = "heiroth1986_ca_293k"
+line = true
+line_reason = "Each branch is computed from the force constants at steps of 0.01 in xi, smooth by construction."
+branch_reason = "As for the force constants of Stassis et al. 1983."
+vdos_of_datafile = "Ca_sg225_heiroth_fc.ncmat"
+extra = true

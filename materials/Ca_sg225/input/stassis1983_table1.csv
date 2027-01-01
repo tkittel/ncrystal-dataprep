@@ -1,0 +1,74 @@
+# Stassis, Zaretsky, Misemer, Skriver, Harmon and Nicklow, Phys. Rev. B 27
+# (1983) 3303, Table I (p. 3305): phonon frequencies (THz) of fcc Ca
+# measured by inelastic neutron scattering on a single crystal at room
+# temperature (295K in Figs. 1 and 3), with the errors printed. xi in units
+# of 2pi/a. The branches along [0xi1] are labelled Lambda and Pi as
+# printed. Columns: direction, xi, branch, frequency, error, unsure (0:
+# read without doubt).
+direction,xi,branch,nu_THz,err_THz,unsure
+[00xi],0.2,L,1.50,0.04,0
+[00xi],0.3,L,2.28,0.06,0
+[00xi],0.4,L,3.17,0.08,0
+[00xi],0.5,L,3.66,0.10,0
+[00xi],0.6,L,4.13,0.08,0
+[00xi],0.7,L,4.35,0.08,0
+[00xi],0.8,L,4.40,0.06,0
+[00xi],0.9,L,4.59,0.08,0
+[00xi],1.0,L,4.52,0.08,0
+[00xi],0.15,T,0.83,0.04,0
+[00xi],0.2,T,1.07,0.10,0
+[00xi],0.3,T,1.69,0.10,0
+[00xi],0.4,T,2.28,0.04,0
+[00xi],0.5,T,2.54,0.05,0
+[00xi],0.6,T,2.92,0.06,0
+[00xi],0.7,T,3.29,0.04,0
+[00xi],0.8,T,3.42,0.04,0
+[00xi],0.9,T,3.61,0.03,0
+[00xi],1.0,T,3.63,0.06,0
+[xixixi],0.1,L,1.60,0.08,0
+[xixixi],0.15,L,2.32,0.06,0
+[xixixi],0.2,L,2.90,0.10,0
+[xixixi],0.25,L,3.34,0.06,0
+[xixixi],0.3,L,3.90,0.14,0
+[xixixi],0.4,L,4.51,0.12,0
+[xixixi],0.5,L,4.61,0.08,0
+[xixixi],0.2,T,1.26,0.04,0
+[xixixi],0.3,T,1.81,0.05,0
+[xixixi],0.4,T,2.16,0.04,0
+[xixixi],0.5,T,2.36,0.06,0
+[xixi0],0.1,L,1.29,0.04,0
+[xixi0],0.15,L,1.78,0.04,0
+[xixi0],0.2,L,2.44,0.03,0
+[xixi0],0.3,L,3.22,0.04,0
+[xixi0],0.4,L,3.94,0.04,0
+[xixi0],0.5,L,4.14,0.10,0
+[xixi0],0.6,L,4.19,0.05,0
+[xixi0],0.7,L,4.04,0.04,0
+[xixi0],0.8,L,3.84,0.06,0
+[xixi0],0.9,L,3.68,0.06,0
+[xixi0],0.3,T2,2.42,0.09,0
+[xixi0],0.4,T2,2.91,0.03,0
+[xixi0],0.5,T2,3.50,0.07,0
+[xixi0],0.6,T2,4.14,0.04,0
+[xixi0],0.7,T2,4.39,0.04,0
+[xixi0],0.8,T2,4.61,0.03,0
+[xixi0],0.9,T2,4.70,0.03,0
+[xixi0],1.0,T2,4.62,0.04,0
+[xixi0],0.2,T1,0.80,0.04,0
+[xixi0],0.3,T1,1.15,0.04,0
+[xixi0],0.4,T1,1.64,0.04,0
+[xixi0],0.5,T1,2.01,0.08,0
+[xixi0],0.6,T1,2.63,0.03,0
+[xixi0],0.7,T1,3.02,0.03,0
+[xixi0],0.8,T1,3.14,0.10,0
+[xixi0],0.9,T1,3.30,0.08,0
+[xixi0],1.0,T1,3.63,0.06,0
+[0xi1],0.1,Lambda,3.64,0.06,0
+[0xi1],0.2,Lambda,3.50,0.06,0
+[0xi1],0.3,Lambda,3.29,0.06,0
+[0xi1],0.4,Lambda,3.09,0.06,0
+[0xi1],0.5,Lambda,2.89,0.09,0
+[0xi1],0.2,Pi,4.62,0.04,0
+[0xi1],0.4,Pi,4.42,0.06,0
+[0xi1],0.6,Pi,4.16,0.08,0
+[0xi1],0.8,Pi,3.79,0.03,0

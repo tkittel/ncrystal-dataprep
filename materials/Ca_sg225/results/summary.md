@@ -3,8 +3,8 @@ turns into bcc beta-Ca. The lattice parameter is that of Bernstein and
 Smith (1959), a=5.5884Aa at 26C, also adopted by Alcock et al. (1993). The
 site is cubic, so the displacements are isotropic. The VDOS curve is that
 of Stassis et al. (1983), calculated from force constants fitted to
-phonons measured at 295K, as published from 7.3meV, below which NCrystal
-extends it as E^2.
+phonons measured at 295K (within 0.07THz rms), as published from 7.3meV,
+below which NCrystal extends it as E^2.
 
 That extension has more low energy modes than the force constants give:
 their own spectrum has a 6% smaller mean squared displacement at 293K. Up

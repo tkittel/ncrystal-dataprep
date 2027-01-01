@@ -33,7 +33,9 @@ NCMAT v8
 # The mean squared displacement at 293K is 0.0240Aa^2. These force
 # constants put the longitudinal phonon at the zone boundary X at
 # 5.04THz, those fitted to the single crystal measurements of Stassis et
-# al. (Phys. Rev. B 27 (1983) 3303) at 4.63THz. Up to 400K the
+# al. (Phys. Rev. B 27 (1983) 3303) at 4.63THz (measured 4.52THz).
+# Against the 66 phonons measured there they give 0.20THz rms, the
+# force constants of Stassis et al. 0.07THz. Up to 400K the
 # measured entropies [1] imply phonon energies within 2% of those of the
 # curve. At 716K they are about 10% lower (anharmonicity and thermal
 # expansion).

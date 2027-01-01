@@ -30,6 +30,7 @@
 # (Ca_sg225_stassis_fc.ncmat, the proposed file) and from those fitted at
 # 293K by Heiroth et al. 1986 (Ca_sg225_heiroth_fc.ncmat).
 
+import csv
 import functools
 
 import NCrystal as NC
@@ -43,20 +44,34 @@ fn_heiroth = 'Ca_sg225_heiroth_fc.ncmat'
 a = 5.5884
 mass = 40.078
 
-# C. Stassis et al., Phys. Rev. B 27 (1983) 3303, Table II: atomic force
-# constants (dyn/cm) of an eight-neighbour fit to the phonons measured at
-# room temperature (295K). Neighbours in units a/2.
-stassis = [ ( ( 1, 1, 0 ), { 'xx' : 3865.4, 'zz' : -19.9, 'xy' : 3918.6 } ),
-            ( ( 2, 0, 0 ), { 'xx' : -1043.2, 'yy' : 71.6 } ),
-            ( ( 2, 1, 1 ), { 'xx' : 327.0, 'yy' : -68.6, 'yz' : 169.3,
-                             'xz' : 124.0 } ),
-            ( ( 2, 2, 0 ), { 'xx' : 76.3, 'zz' : 105.7, 'xy' : -210.6 } ),
-            ( ( 3, 1, 0 ), { 'xx' : -30.2, 'yy' : -99.2, 'zz' : -107.8,
-                             'xy' : 25.9 } ),
-            ( ( 2, 2, 2 ), { 'xx' : 34.2, 'yz' : 89.1 } ),
-            ( ( 3, 2, 1 ), { 'xx' : -52.7, 'yy' : 104.4, 'zz' : 14.3,
-                             'yz' : -4.7, 'xz' : -7.0, 'xy' : -14.0 } ),
-            ( ( 4, 0, 0 ), { 'xx' : -25.0, 'yy' : -42.6 } ) ]
+# Neighbour shells of fcc in units a/2, in the order of Table II of Stassis
+# et al. 1983 (input/stassis1983_table2.csv).
+neighbour = ( ( 1, 1, 0 ), ( 2, 0, 0 ), ( 2, 1, 1 ), ( 2, 2, 0 ), ( 3, 1, 0 ),
+              ( 2, 2, 2 ), ( 3, 2, 1 ), ( 4, 0, 0 ) )
+
+def table( name ):
+    # Rows of a CSV table in input/ (comment lines skipped), as dicts.
+    lines = ( matutils.subdir( 'input' ) / name ).read_text().splitlines()
+    return list( csv.DictReader( r for r in lines
+                                 if not r.startswith( '#' ) ) )
+
+def stassis():
+    # Force constants (N/m) of Table II of Stassis et al. 1983, fitted to the
+    # phonons measured at 295K: {neighbour: {component: value}}.
+    c = {}
+    for r in table( 'stassis1983_table2.csv' ):
+        if r['units'] == 'dyn/cm':
+            n, k = r['constant'][0], r['constant'][1:].lower()
+            c.setdefault( int( n ), {} )[k] = 1e-3 * float( r['value'] )
+    return c
+
+def stassis_elastic():
+    # Elastic constants (Pa) of Table II of Stassis et al. 1983: c11, c12,
+    # c44.
+    c = { r['constant'] : 1e11 * float( r['value'] )
+          for r in table( 'stassis1983_table2.csv' )
+          if r['units'] != 'dyn/cm' }
+    return c['c11'], c['c12'], c['c44']
 
 # M. Heiroth et al., Phys. Rev. B 34 (1986) 6681, Table II: axially
 # symmetric force constants (N/m) of three-neighbour fits to the phonons of
@@ -74,8 +89,8 @@ heiroth = { 100 : [ 4.472, 0.293, 4.180, -1.000, -0.112, 0.020, -0.042, 0.021,
 def shells( src ):
     # Shells of Stassis et al. ('stassis') or of Heiroth et al. at T (K).
     if src == 'stassis':
-        return [ bvk.shell( r, **{ k : 1e-3 * v for k, v in c.items() } )
-                 for r, c in stassis ]
+        return [ bvk.shell( neighbour[n - 1], **c )
+                 for n, c in sorted( stassis().items() ) ]
     c = heiroth[src]
     return [ bvk.shell( ( 1, 1, 0 ), xx = c[0], zz = c[1], xy = c[2] ),
              bvk.shell( ( 2, 0, 0 ), xx = c[3], yy = c[4] ),
@@ -91,6 +106,64 @@ def zone_boundary( src ):
     # Energies (THz) at X and L.
     q = np.array( [ [ 1, 0, 0 ], [ 0.5, 0.5, 0.5 ] ] )
     return bvk.energies( shells( src ), mass, q ) / 4.135667696
+
+# Directions of Table I of Stassis et al. 1983: start and direction (units
+# 2pi/a), end of xi, and branches with their polarisation (a vector, or the
+# lower or upper of the two branches that mix y and z along [0xi1]).
+directions = {
+    '[00xi]' : ( ( 0, 0, 0 ), ( 0, 0, 1 ), 1.0,
+                 ( ( 'L', ( 0, 0, 1 ) ), ( 'T', ( 1, 0, 0 ) ) ) ),
+    '[xixi0]' : ( ( 0, 0, 0 ), ( 1, 1, 0 ), 1.0,
+                  ( ( 'L', ( 1, 1, 0 ) ), ( 'T1', ( 1, -1, 0 ) ),
+                    ( 'T2', ( 0, 0, 1 ) ) ) ),
+    '[xixixi]' : ( ( 0, 0, 0 ), ( 1, 1, 1 ), 0.5,
+                   ( ( 'L', ( 1, 1, 1 ) ), ( 'T', ( 1, -1, 0 ) ) ) ),
+    '[0xi1]' : ( ( 0, 0, 1 ), ( 0, 1, 0 ), 1.0,
+                 ( ( 'Lambda', 'lower' ), ( 'Pi', 'upper' ),
+                   ( 'T100', ( 1, 0, 0 ) ) ) ) }
+
+def branches( src, name, xi ):
+    # Frequencies (THz) of the branches of a model along a direction at xi:
+    # {label: array}.
+    q0, v, _, pol = directions[name]
+    rs, phis = bvk.neighbours( shells( src ) )
+    q = np.asarray( q0, dtype = float ) + np.outer( xi, v )
+    w = 1.0 - np.cos( np.pi * q @ rs.T )
+    D = np.einsum( 'qn,nij->qij', w, phis ) / ( mass * bvk.AMU )
+    yz = np.linalg.eigvalsh( D[:, 1:, 1:] )
+    res = {}
+    for lbl, p in pol:
+        if isinstance( p, str ):
+            lam = yz[:, int( p == 'upper' )]
+        else:
+            e = np.array( p, dtype = float ) / np.linalg.norm( p )
+            De = D @ e
+            lam = De @ e
+            assert np.allclose( De, np.outer( lam, e ),
+                                atol = 1e-9 * abs( D ).max() )
+        res[lbl] = ( bvk.HBAR * np.sqrt( np.clip( lam, 0, None ) ) / bvk.MEV
+                     / 4.135667696 )
+    return res
+
+def measured():
+    # Phonons of Table I of Stassis et al. 1983: {(direction, branch): (xi,
+    # nu, err)} (THz).
+    res = {}
+    for r in table( 'stassis1983_table1.csv' ):
+        res.setdefault( ( r['direction'], r['branch'] ), [] ).append(
+            [ float( r[c] ) for c in ( 'xi', 'nu_THz', 'err_THz' ) ] )
+    return { k : tuple( np.array( v ).T ) for k, v in res.items() }
+
+def dispersion( src ):
+    # Model minus measured frequencies (THz) and the printed errors, per
+    # branch of Table I: {(direction, branch): (xi, difference, err)}.
+    return { k : ( x, branches( src, k[0], x )[k[1]] - y, dy )
+             for k, ( x, y, dy ) in measured().items() }
+
+def rms( src ):
+    # rms of the model minus measured frequencies (THz) over Table I.
+    d = np.concatenate( [ v[1] for v in dispersion( src ).values() ] )
+    return float( np.sqrt( ( d**2 ).mean() ) )
 
 header = """
 Calcium (alpha-Ca, fcc, cubic, SG-225 / Fm-3m)
@@ -152,14 +225,16 @@ eight-neighbour Born-von Karman fit to the phonons measured at 295K
    B. N. and Nicklow, R. M. [Physical Review B 27, 1983]
    DOI: https://dx.doi.org/10.1103/PhysRevB.27.3303
 
-It starts at 0. The curve of Ca_sg225.ncmat, from a figure of the same
-paper, starts at 7.3meV, and NCrystal extends it as E^2 below, with more
-modes than the force constants give: the mean squared displacement at
-293K is {msd}Aa^2 here, against {msd_file}Aa^2. The force constants fitted
-by Heiroth et al. (Phys. Rev. B 34 (1986) 6681) to the phonons measured at
-293K give the same within 0.5%. Up to 500K the measured entropies [1]
-imply phonon energies within 3% of those of the curve. At 716K they are
-about 8% lower (anharmonicity and thermal expansion).
+They reproduce the 66 phonons measured there (Table I) within
+{rms:.2f}THz rms. The curve starts at 0. That of Ca_sg225.ncmat, from a
+figure of the same paper, starts at 7.3meV, and NCrystal extends it as
+E^2 below, with more modes than the force constants give: the mean
+squared displacement at 293K is {msd}Aa^2 here, against {msd_file}Aa^2.
+The force constants fitted by Heiroth et al. (Phys. Rev. B 34 (1986)
+6681) to the phonons measured at 293K give the same within 0.5%. Up to
+500K the measured entropies [1] imply phonon energies within 3.2% of those
+of the curve. At 716K they are about 8% lower (anharmonicity and thermal
+expansion).
 """
 
 vdos_heiroth = """
@@ -175,7 +250,9 @@ Ca measured at 293K (Table II) of:
 The mean squared displacement at 293K is {msd}Aa^2. These force
 constants put the longitudinal phonon at the zone boundary X at
 {lx:.2f}THz, those fitted to the single crystal measurements of Stassis et
-al. (Phys. Rev. B 27 (1983) 3303) at {lx_stassis:.2f}THz. Up to 400K the
+al. (Phys. Rev. B 27 (1983) 3303) at {lx_stassis:.2f}THz (measured 4.52THz).
+Against the 66 phonons measured there they give {rms:.2f}THz rms, the
+force constants of Stassis et al. {rms_stassis:.2f}THz. Up to 400K the
 measured entropies [1] imply phonon energies within 2% of those of the
 curve. At 716K they are about 10% lower (anharmonicity and thermal
 expansion).
@@ -214,7 +291,8 @@ def main():
         msd = c.load( 'temp=293K' ).info.atominfos[0].msd
         comp = composer( text.format(
             msd = f'{msd:.4f}', msd_file = f'{msd_file:.4f}', lx = lx[src],
-            lx_stassis = lx['stassis'] ) )
+            lx_stassis = lx['stassis'], rms = rms( src ),
+            rms_stassis = rms( 'stassis' ) ) )
         comp.set_dyninfo_vdos( 'Ca', *curve )
         matutils.write_ncmat( comp, f, where = 'output' )
 

@@ -1,0 +1,87 @@
+{
+ "id": "stassis1983_ca",
+ "reference": {
+  "authors": ["C.Stassis", "J.Zaretsky", "D.K.Misemer", "H.L.Skriver", "B.N.Harmon", "R.M.Nicklow"],
+  "title": "Lattice dynamics of fcc Ca",
+  "publication": "Physical Review B 27 (1983) 3303-3307",
+  "year": 1983,
+  "doi": "10.1103/PhysRevB.27.3303"
+ },
+ "origin": "Phonon frequencies of fcc Ca measured by inelastic neutron scattering (triple axis) on a single crystal at room temperature (295 K in the figures), Table I of the publication, with the errors printed, along [0,0,xi], [xi,xi,0], [xi,xi,xi] and [0,xi,1] (Gamma-X, Gamma-K-X, Gamma-L and X-W-X), xi in units of 2 pi/a.",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-X",
+   "branch": "L",
+   "xi": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [1.5, 2.28, 3.17, 3.66, 4.13, 4.35, 4.4, 4.59, 4.52],
+   "frequency_err_THz": [0.04, 0.06, 0.08, 0.1, 0.08, 0.08, 0.06, 0.08, 0.08]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-X",
+   "branch": "T",
+   "xi": [0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [0.83, 1.07, 1.69, 2.28, 2.54, 2.92, 3.29, 3.42, 3.61, 3.63],
+   "frequency_err_THz": [0.04, 0.1, 0.1, 0.04, 0.05, 0.06, 0.04, 0.04, 0.03, 0.06]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-L",
+   "branch": "L",
+   "xi": [0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5],
+   "frequency_THz": [1.6, 2.32, 2.9, 3.34, 3.9, 4.51, 4.61],
+   "frequency_err_THz": [0.08, 0.06, 0.1, 0.06, 0.14, 0.12, 0.08]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-L",
+   "branch": "T",
+   "xi": [0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [1.26, 1.81, 2.16, 2.36],
+   "frequency_err_THz": [0.04, 0.05, 0.04, 0.06]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-X",
+   "branch": "L",
+   "xi": [0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+   "frequency_THz": [1.29, 1.78, 2.44, 3.22, 3.94, 4.14, 4.19, 4.04, 3.84, 3.68],
+   "frequency_err_THz": [0.04, 0.04, 0.03, 0.04, 0.04, 0.1, 0.05, 0.04, 0.06, 0.06]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-X",
+   "branch": "T2",
+   "xi": [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [2.42, 2.91, 3.5, 4.14, 4.39, 4.61, 4.7, 4.62],
+   "frequency_err_THz": [0.09, 0.03, 0.07, 0.04, 0.04, 0.03, 0.03, 0.04]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "Gamma-K-X",
+   "branch": "T1",
+   "xi": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+   "frequency_THz": [0.8, 1.15, 1.64, 2.01, 2.63, 3.02, 3.14, 3.3, 3.63],
+   "frequency_err_THz": [0.04, 0.04, 0.04, 0.08, 0.03, 0.03, 0.1, 0.08, 0.06]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "X-W-X",
+   "branch": "Lambda",
+   "xi": [0.1, 0.2, 0.3, 0.4, 0.5],
+   "frequency_THz": [3.64, 3.5, 3.29, 3.09, 2.89],
+   "frequency_err_THz": [0.06, 0.06, 0.06, 0.06, 0.09]
+  },
+  {
+   "temperature_K": 295.0,
+   "direction": "X-W-X",
+   "branch": "Pi",
+   "xi": [0.2, 0.4, 0.6, 0.8],
+   "frequency_THz": [4.62, 4.42, 4.16, 3.79],
+   "frequency_err_THz": [0.04, 0.06, 0.08, 0.03]
+  }
+ ]
+}

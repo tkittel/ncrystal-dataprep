@@ -17,10 +17,15 @@
   energy modes and makes the msd 6% too high. The header says so.
 - **Proposed** (`output/Ca_sg225_stassis_fc.ncmat`, not applied): the VDOS
   calculated from the force constants of Stassis et al. (Table II), msd
-  at 293.15K 0.0240 Aa^2 (-5.6%). The force constants of Heiroth et al.
-  1986 at 293K give the same msd within 0.2%
-  (`output/Ca_sg225_heiroth_fc.ncmat`). The measured entropies
-  agree with it within 3.2% in phonon energies up to 500K.
+  at 293.15K 0.0240 Aa^2 (-5.6%). The force constants reproduce the 66
+  phonons measured on a single crystal (Table I of the same paper) within
+  0.069 THz rms (chi^2 per point 1.15 with the printed errors). The force
+  constants of Heiroth et al. 1986 at 293K give the same msd within 0.2%
+  (`output/Ca_sg225_heiroth_fc.ncmat`), but 0.197 THz rms against those
+  phonons (chi^2 12.5). The measured entropies agree with the proposed
+  curve within 3.2% in phonon energies up to 500K. At 298.15K Cp - Cv
+  (0.75 J/(K mol), from the measured expansion) accounts for the 3.2% by
+  which Cp - gamma T exceeds the harmonic Cv of all curves.
 
 ## Review of the existing file
 
@@ -56,7 +61,10 @@ pure Ca). The VDOS reference had a DOI without address.
 
 - COD 9011033, 9008464, 9012731 (CC0), mp-45 (CC BY 4.0). B. T.
   Bernstein and J. F. Smith, Acta Cryst. 12 (1959) 419,
-  https://doi.org/10.1107/S0365110X59001268 (COD 9011033).
+  https://doi.org/10.1107/S0365110X59001268 (COD 9011033): also the
+  linear expansion of fcc Ca, 22.3(2)e-6 per K from 26 to 164-371C (Table
+  1, mean of five reflections, typed into `scripts/plots.py`), for Cp -
+  Cv.
 - C. B. Alcock, M. W. Chase and V. P. Itkin, "Thermodynamic properties of
   the group IIA elements", J. Phys. Chem. Ref. Data 22 (1993) 1,
   https://doi.org/10.1063/1.555935 (free reprint at
@@ -73,11 +81,19 @@ pure Ca). The VDOS reference had a DOI without address.
   and Shelley 1991). Values for fcc Ca typed into `scripts/plots.py`.
 - C. Stassis, J. Zaretsky, D. K. Misemer, H. L. Skriver, B. N. Harmon and
   R. M. Nicklow, Phys. Rev. B 27 (1983) 3303,
-  https://doi.org/10.1103/PhysRevB.27.3303: phonons of a single crystal
-  measured at 295K (Table I), force constants of an eight-neighbour
-  Born-von Karman fit (Table II, typed into `scripts/produce.py`, checked
-  against the page image), and the VDOS calculated from them (Fig. 3,
-  starting at 0, figure only).
+  https://doi.org/10.1103/PhysRevB.27.3303: phonon frequencies of a
+  single crystal measured at room temperature (295K in Figs. 1 and 3),
+  66 points with errors (Table I, p. 3305,
+  `input/stassis1983_table1.csv`), force constants of an eight-neighbour
+  Born-von Karman fit to them and its elastic constants (Table II, p.
+  3306, `input/stassis1983_table2.csv`), both transcribed and checked
+  against the page images, and the VDOS calculated from the force
+  constants (Fig. 3, starting at 0, figure only). The first constraint of
+  Table II is printed 8(5ZZ)=9(5YY)-5YX: it is 5XX, which the printed
+  values obey. The paper gives no lattice parameter: the printed elastic
+  constants follow from the force constants with a=5.581 Aa (they are
+  0.14% above those at a=5.5884 Aa). Debye temperature at 0K of their
+  VDOS 216.35K (p. 3307).
 - M. Heiroth, U. Buchenau, H. R. Schober and J. Evers, Phys. Rev. B 34
   (1986) 6681, https://doi.org/10.1103/PhysRevB.34.6681: phonons of
   polycrystalline fcc Ca measured at 100, 293, 680 and 705K, force
@@ -151,6 +167,79 @@ the same msd within 0.2%, but a mean energy 2% higher (X point L 5.04
 THz, above the single crystal data). Their 705K set shows the softening:
 mean energy 3.3% lower, msd at 705K 0.0684 Aa^2.
 
+Phonon dispersion: the branches of both sets of force constants against
+the 66 phonons of Table I of Stassis et al. (single crystal, 295K), with
+the polarisation of each branch checked as an eigenvector of the
+dynamical matrix (along [0xi1], Lambda and Pi are the lower and upper of
+the two branches mixing [010] and [001], matched by the energies):
+
+![Dispersion](results/plots/dispersion.svg)
+
+| Branch (points) | Stassis et al. rms [THz] | chi^2 | Heiroth et al. 293K rms [THz] | chi^2 |
+| --- | --- | --- | --- | --- |
+| [00xi] L (9) | 0.086 (2.4%) | 1.5 | 0.296 (7.6%) | 15.5 |
+| [00xi] T (10) | 0.054 (3.5%) | 1.2 | 0.081 (3.6%) | 3.5 |
+| [xixixi] L (7) | 0.055 (1.5%) | 0.3 | 0.107 (3.1%) | 2.0 |
+| [xixixi] T (4) | 0.026 (1.6%) | 0.3 | 0.033 (1.5%) | 0.3 |
+| [xixi0] L (10) | 0.042 (1.8%) | 1.1 | 0.108 (3.7%) | 6.5 |
+| [xixi0] T2 (8) | 0.071 (2.6%) | 1.6 | 0.205 (4.9%) | 31.2 |
+| [xixi0] T1 (9) | 0.110 (3.9%) | 1.8 | 0.221 (9.5%) | 15.3 |
+| [0xi1] Lambda (5) | 0.072 (2.3%) | 0.9 | 0.342 (11.4%) | 22.1 |
+| [0xi1] Pi (4) | 0.043 (1.0%) | 0.6 | 0.182 (4.0%) | 17.8 |
+| all (66) | 0.069 (2.6%), mean +0.4% | 1.15 | 0.197 (6.2%), mean +2.1% | 12.5 |
+
+chi^2 is per point, with the printed errors. The force constants of
+Stassis et al. are a fit to these data, so their agreement only shows
+that the VDOS calculated here rests on a model that matches them, with
+the largest misfit on the anomalous T1[xixi0] branch (3.30(8) THz
+measured at 0.9 against 3.55). Those of Heiroth et al. come from spectra
+of a polycrystal and are independent of these data: L[00xi] too low at
+mid zone (2.80 against 3.17(8) THz at 0.4) and too high near X (5.04
+against 4.52(8) THz), T1[xixi0] too high from 0.3 on (1.29 against
+1.15(4) THz), and Lambda too high at W (3.47 against 2.89(9) THz).
+Their 100 and 705K sets give 0.260 and 0.214 THz rms. The old curve (a
+figure) and mp-45 (DOS only) have no force constants to test.
+
+Elastic limit: the elastic constants of the force constants (from the
+Christoffel matrix at small q, at a=5.5884 Aa) against those printed in
+Table II, and the Debye temperature at 0K of their sound velocities:
+
+| Source | c11 [GPa] | c12 [GPa] | c44 [GPa] | c' [GPa] | theta(elastic) [K] |
+| --- | --- | --- | --- | --- | --- |
+| Stassis et al. Table II, printed | 27.801 | 18.225 | 16.304 | 4.788 | 235.5 |
+| Stassis et al. force constants | 27.766 | 18.200 | 16.281 | 4.783 | 235.4 |
+| Heiroth et al. 293K force constants | 24.973 | 18.155 | 13.997 | 3.409 | 210.1 |
+| Heiroth et al. 705K force constants | 25.417 | 20.947 | 10.160 | 2.235 | 177.4 |
+
+The printed constants are 0.14% above those of the force constants at
+a=5.5884 Aa, the same for all three, as with a=5.581 Aa (the paper
+states no lattice parameter). Sound velocities (printed constants): 3269 and
+4269 m/s along [100], 1772 (T1), 3269 and 5077 m/s along [110].
+
+Debye temperature at 0K of each curve: from the E^2 law through the
+first point of the curve (as NCrystal extends it below), from Cv/T^3 at
+1K of the whole curve, and from the elastic limit above:
+
+| Curve | first point [meV] | from E^2 start [K] | from Cv/T^3 at 1K [K] | elastic limit [K] |
+| --- | --- | --- | --- | --- |
+| old (file) | 7.291 | 207.1 | 207.1 | |
+| proposed (Stassis et al.) | 0.144 | 223.9 | 233.6 | 235.4 |
+| Heiroth et al. 293K | 0.156 | 215.4 | 210.2 | 210.1 |
+
+The first kept point of the curves from force constants is off the E^2
+trend of the elastic limit: for the proposed curve it carries 16% more
+modes than that trend (Debye temperature 223.9 against 235.4K), for
+that of Heiroth et al. 7% fewer (215.4 against 210.1K). The next points
+of the proposed curve scatter by up to 4% about the trend on the 64^3
+mesh. On a 128^3 mesh its first point gives 228.6K, the next ones agree
+with the elastic limit within 1.5%, and from the fourth on within 0.5%.
+This artefact changes the msd at 293.15K by less than 0.1% (0.02392 on
+the 64^3 mesh, 0.02394 on the 128^3 mesh) and lowers the Debye
+temperature from Cv/T^3 at 1K by 0.8%. Stassis et al. give 216.35K for
+their VDOS (p. 3307), below the elastic limit of their own constants,
+without saying how it was obtained. Calorimetry: 249.5K from Cp - gamma T of Alcock et al. 1993 at
+5K, 219 to 250K from the measurements quoted by Stassis et al.
+
 Curves compared (old, proposed, candidates, and the Materials Project
 phonons of mp-45, calculated for a cell 2.3% smaller):
 
@@ -165,9 +254,10 @@ phonons of mp-45, calculated for a cell 2.3% smaller):
 | mp-45 (DFT) | 14.17 | 0.02132 |
 
 Thermodynamics, as for K_sg229: Cv of the curves against Cp minus the
-electronic part gamma T of Alcock et al. 1993, and the mean shift of the
-phonon energies from the measured entropy (S changes by -3R per unit
-change of the mean ln(E) of the phonons):
+electronic part gamma T of Alcock et al. 1993 (open points: also minus Cp
+- Cv from 298.15K), and the mean shift of the phonon energies from the
+measured entropy (S changes by -3R per unit change of the mean ln(E) of
+the phonons):
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
@@ -178,6 +268,33 @@ change of the mean ln(E) of the phonons):
 | energies from entropy, old | +0.4% | +2.1% | +3.7% | +3.2% | +2.3% | +0.8% | -1.2% | -4.0% | -7.8% |
 | energies from entropy, proposed | +0.2% | +1.6% | +3.2% | +2.7% | +1.8% | +0.4% | -1.7% | -4.4% | -8.3% |
 | energies from entropy, Heiroth 293K | +0.1% | +0.8% | +1.6% | +0.9% | -0.1% | -1.6% | -3.7% | -6.4% | -10.3% |
+
+Cp - Cv = T V beta^2 K with beta = 3 alpha from the expansion of Bernstein
+and Smith 1959 (measured from 299 to 644K) and K = (c11 + 2 c12)/3 =
+21.4 GPa of Table II of Stassis et al. (taken for the isothermal one):
+0.75, 1.26 and 1.62 J/(K mol) at 298.15, 500 and 644K (1.80 at 716K,
+extrapolated). Below 298.15K it is not subtracted (the expansion was not
+measured there).
+Mean Cv/(Cp - gamma T - (Cp - Cv)) - 1 per range of the rows of Alcock et
+al.:
+
+| Curve | 5-20K | 20-50K | 50-100K | 100-200K | 200-298K | 298-500K | 500-716K |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| old (file) | +41.5% | +10.1% | +4.2% | -0.6% | -2.3% | -1.2% | -12.1% |
+| proposed (Stassis et al.) | +20.1% | +8.1% | +4.1% | -0.6% | -2.3% | -1.2% | -12.1% |
+| Heiroth et al. 293K | +28.1% | +3.8% | +2.3% | -1.2% | -2.5% | -1.3% | -12.1% |
+| Heiroth et al. 705K | +85.2% | +17.2% | +5.2% | -0.5% | -2.3% | -1.1% | -12.1% |
+| mp-45 (DFT) | +4.2% | -2.0% | +0.6% | -1.6% | -2.6% | -1.3% | -12.1% |
+
+At 298.15K the ratio is -0.2 to -0.4% for all curves: Cp - Cv accounts
+for the 3.2% by which Cp - gamma T exceeds the harmonic Cv. From 400K
+the deficit grows (proposed curve: -2.8%, -6.6% and -15.8% at 400, 500
+and 716K), the
+anharmonic softening also seen in the entropy. Below 100K the heat
+capacity ranks the curves by their low energy modes: mp-45 (calculated
+for a cell 2.3% smaller) is closest, but the entropy puts its phonon
+energies 2.3% too high at 298.15K (1.3% at 200K), and it has no
+force constants to test against the dispersion.
 
 At 298K the measured entropy implies phonon energies 1.8% above those of
 the proposed curve, about 1.5 times the uncertainty of the adopted
@@ -253,20 +370,23 @@ Delivered to ncrystal-datalib (`results/datalib/`, written by
 EXFOR data sets (with a comment on both), of the heat capacity (to the
 temperature where Cp - Cv exceeds the differences between the candidates,
 160K) and entropy (to 716K) against the adopted values of Alcock et al.
-1993 less gamma T, with NIST-JANAF Ca-002 on request, and of the phonon
-spectrum (no measured one exists), with the two curves from force
-constants (`output/Ca_sg225_stassis_fc.ncmat` and
+1993 less gamma T (the comment gives Cp - Cv at 298.15K), with
+NIST-JANAF Ca-002 on request, of the phonon spectrum (no measured one
+exists), and of the phonon dispersion (Table I of Stassis et al. 1983,
+with the branches of their force constants and, on request, those of
+Heiroth et al. 1986 at 293K, each tied to its data file), with the two
+curves from force constants (`output/Ca_sg225_stassis_fc.ncmat` and
 `output/Ca_sg225_heiroth_fc.ncmat`) as extra data files, and the summary
 of `results/summary.md`. Not shown: the B factors of Peng et al. 1996
-(calculated from the same spectrum, without zero-point motion), and the
-phonons measured by Stassis et al. 1983 (Table I, not transcribed), which
-would show the longitudinal phonon at X of the force constants of Heiroth
-et al. to be too high.
+(calculated from the same spectrum, without zero-point motion).
 
 ## Open issues
 
 - Proposal: VDOS from the force constants of Stassis et al. 1983 instead
   of the curve from 7.3 meV with its E^2 extension (msd at 293K -5.6%).
+  The force constants match the 66 phonons of Table I within 0.069 THz
+  rms, those of Heiroth et al. 1986 (the other candidate with the same
+  msd) within 0.197 THz.
 - Above 500K the curve is too stiff (8% at 716K, msd 18% too low). As for
   K and Rb, a decision for the maintainer: keep (done, with a note in the
   header) or scale to the entropy at a chosen temperature.
