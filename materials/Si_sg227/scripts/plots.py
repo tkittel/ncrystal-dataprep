@@ -55,9 +55,14 @@ DIRECTIONS = ( 'Gamma-X', 'Gamma-K-X', 'Gamma-L' )
 # Flensburg and Stewart (1999, p. 284 and 290): M. A. Spackman, Acta Cryst.
 # A42 (1986) 271 (X-rays, 0.005866(14) Aa^2, structure factors measured at
 # 293 to 298K) and Z. Baisheng et al., Acta Cryst. A46 (1990) 435 (neutron
-# powder diffraction, B 0.45(2) Aa^2 at 284K). Lattice dynamics of
-# Flensburg and Stewart: 0.005941(21) Aa^2 at 293K.
+# powder diffraction, B 0.45(2) Aa^2 at 284K). W. H. Hardy II, Debye-Waller
+# measurements in silicon, thesis, University of Illinois (1974), report
+# COO-1198-1075, https://doi.org/10.2172/4296998: B 0.470(4) Aa^2 at 298K
+# (p. 14, 95% confidence limits) from the X-ray structure factors of 2012
+# reflections of a single crystal. Lattice dynamics of Flensburg and
+# Stewart: 0.005941(21) Aa^2 at 293K.
 butt = ( 293.0, 0.45, 0.01 )
+hardy = ( 298.0, 0.470, 0.004 )
 spackman = ( 293.0, 0.005866, 0.000014 )
 baisheng = ( 284.0, 0.45, 0.02 )
 fs_msd = ( 293.0, 0.005941, 0.000021 )
@@ -152,14 +157,14 @@ def plot_dispersion():
         rms, mean = produce.ta_rms( k )
         d = produce.deviations( k )
         allv = np.array( [ x for _, _, x in d ] )
-        tax = { lbl : nu / f - 1 for ( lbl, q, nu, _ ), f in zip(
+        tax = { lbl : f / nu - 1 for ( lbl, q, nu, _ ), f in zip(
             produce.measured_phonons(), res[k]['at_measured'], strict = True )
             for f in [ min( f, key = lambda v: abs( v - nu ) ) ]
             if q == [ 1.0, 0.0, 0.0 ] and lbl == 'Delta5(A)' }
         print( f'dispersion {k}: TA rms {rms:.1f}% (mean {mean:+.1f}%), all'
                f' {len( allv )} points nu_meas/nu_calc-1 rms'
-               f' {100 * np.sqrt( ( allv**2 ).mean() ):.1f}%, TA(X) measured'
-               f' 4.51 THz, {100 * tax["Delta5(A)"]:+.1f}%, Gamma'
+               f' {100 * np.sqrt( ( allv**2 ).mean() ):.1f}%, TA(X) calculated/'
+               f'measured(4.51 THz)-1 {100 * tax["Delta5(A)"]:+.1f}%, Gamma'
                f' {res[k]["gamma_THz"]} THz (Raman {produce.raman})' )
 
 def msd_curve( f, T ):
@@ -181,7 +186,8 @@ def plot_msd():
     for ax in axs:
         for ( t, b, db ), mk, lbl in (
                 ( butt, 'o', 'Butt et al. 1988 (compilation)' ),
-                ( baisheng, 'v', 'Baisheng et al. 1990 (neutron powder)' ) ):
+                ( baisheng, 'v', 'Baisheng et al. 1990 (neutron powder)' ),
+                ( hardy, '^', 'Hardy 1974 (X-rays, 95% limits)' ) ):
             ax.errorbar( [ t ], [ b * B2U ], [ db * B2U ], fmt = mk, ms = 5,
                          mfc = 'none', color = 'k', capsize = 2,
                          label = compare.measured( lbl ) if ax is axs[0]
@@ -204,11 +210,12 @@ def plot_msd():
                 fontsize = 6 )
     plots.save( fig, 'msd.svg' )
     for lbl, f in files:
-        m = msd_curve( f, [ 20, 293.0 ] )
+        m = msd_curve( f, [ 20, 293.0, hardy[0] ] )
         db, ds = m[1] / ( butt[1] * B2U ) - 1, m[1] / spackman[1] - 1
         print( f'msd {lbl}: {m[1]:.5f} at 293K ({100 * db:+.1f}% against'
-               f' Butt, {100 * ds:+.1f}% against Spackman), {m[0]:.5f}'
-               ' at 20K' )
+               f' Butt, {100 * ds:+.1f}% against Spackman), {m[2]:.5f} at'
+               f' 298K ({100 * ( m[2] / ( hardy[1] * B2U ) - 1 ):+.1f}%'
+               f' against Hardy), {m[0]:.5f} at 20K' )
 
 def plot_heatcapacity():
     plt = plots.plt()

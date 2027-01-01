@@ -22,10 +22,16 @@
   (`scripts/bvk_diamond.py`). Against measurements: TA branches within
   1.2% rms of Nilsson and Nelin (1972) (all 41 points 1.2%), Raman 15.58
   against 15.595 THz, msd at 293K 0.00593 Aa^2 (+4% against Butt et al.,
-  +1% against Spackman, within the error of neutron powder diffraction),
-  S(298.15K)
-  18.82 J/(K mol) against 18.815(38), Cv -1.8 to +3.6% from Cp from 30 to
-  300K.
+  +1% against Spackman, +1.1% at 298K against the single crystal X-ray
+  value of Hardy (1974), within the error of neutron powder diffraction),
+  S(298.15K) 18.82 J/(K mol) against 18.815(38), Cv -1.8 to +3.6% from Cp
+  from 30 to 300K.
+- **No candidate agrees with all measurements within their
+  uncertainties.** The Cv of the proposal is above the measured Cp by more
+  than its stated accuracy (0.2% above 20K) from 22 to 138K, by up to 3.6%
+  at 41K, and its msd at 293K is 1.8 standard deviations above the value
+  of Butt et al. The other candidates are further off (Cv 33 to 40% high at
+  30K, msd 19 to 21% high). See Choice.
 - **What changes with the proposal** (against NCrystal 4.4.6): at 293K the
   coherent elastic (Bragg) cross section rises by 6% at 1 Aa and 13% at
   0.5 Aa (smaller Debye-Waller damping), the inelastic
@@ -39,16 +45,18 @@
   from 40 meV to 1 eV, the DFT curves fall up to 15% below (see
   Validation). The choice stays with the proposal.
 - **Not proposed**: phonondb and the Materials Project (mp-149), whose TA
-  branches are 9.4 and 9.5% below the measured ones (12 to 13% at X), with
-  msd 21% above Butt et al. and Cv 7% above Cp at 100K and 40% at 30K,
-  the same as the PBEsol curve of NCrystal 4.4.6 within 2%.
-- **New validation data**: Cp from 7.7 to 288K and S(298.15K) of Flubacher
-  et al. (1959), msd and B at room temperature (Butt et al. 1988, Spackman
-  1986 and Baisheng et al. 1990 as quoted by Flensburg and Stewart), the
-  measured dispersion (Nilsson and Nelin 1972, Tables I and II) with the
-  Raman frequency, and the branches of the three calculations, all from
-  tables or text, and the phonon spectra of Kim et al. (2015) at 100 to
-  1500K, digitised from a figure.
+  branches are 9.4 and 9.5% below the measured ones (11.7 and 11.0% at X),
+  with msd 21% above Butt et al. and Cv 7% above Cp at 100K and 40% at
+  30K. The PBEsol curve of NCrystal 4.4.6 is within 2% of phonondb in msd
+  (-1.6%) and mean phonon energy (-1.4%), not in Cv at 30K (-5%).
+- **New validation data**: Cp from 7.72 to 300.45K and S(298.15K) of
+  Flubacher et al. (1959), msd and B at room temperature (Butt et al. 1988,
+  Hardy 1974, Spackman 1986 and Baisheng et al. 1990 as quoted by
+  Flensburg and Stewart), the measured dispersion (Nilsson and Nelin 1972,
+  Tables I and II) with the Raman frequency, and the branches of the three
+  calculations, all from tables or text, and the phonon spectra of Kim et
+  al. (2015) at 100 to 1500K, extracted by `scripts/fetch.py` from the
+  vector graphics of a figure.
 
 ## Review of the existing file
 
@@ -80,7 +88,12 @@ quantified: see Dynamics.
   https://doi.org/10.1103/PhysRevB.6.3777 (Tables I and II, 300 and 80K),
   P. Flubacher, A. J. Leadbetter and J. A. Morrison, Phil. Mag. 4 (1959)
   273, https://doi.org/10.1080/14786435908233340 (Appendix I, Tables 2, 3
-  and 5), N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst.
+  and 5, stated accuracy 0.2% above 20K, 0.5% from 10 to 20K, p. 279),
+  W. H. Hardy II, Debye-Waller measurements in silicon, thesis, University
+  of Illinois (1974), report COO-1198-1075,
+  https://doi.org/10.2172/4296998 (B = 0.470(4) Aa^2 at 298K, 95%
+  confidence limits, from 2012 X-ray reflections of a single crystal,
+  p. 14), N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst.
   A44 (1988) 396, https://doi.org/10.1107/S0108767387011929 (Table 1), the
   values of M. A. Spackman, Acta Cryst. A42 (1986) 271,
   https://doi.org/10.1107/S0108767386099312, Zhang Baisheng et al., Acta
@@ -93,12 +106,18 @@ quantified: see Dynamics.
   Abernathy and B. Fultz, Phys. Rev. B 91 (2015) 014307,
   https://doi.org/10.1103/PhysRevB.91.014307, inelastic neutron scattering
   on a powder at 100, 200, 300 (refrigerator), 301, 600, 900 and 1000 to
-  1500K (furnace), in Fig. 1 only. Digitised by a script from the vector
-  graphics of the preprint (8 October 2014) into `input/kim2015_fig1.csv`
-  (two independent extractions, differences at most 0.036% of the peak of
-  each curve). Misprints: the abstract gives the mean isobaric Grueneisen
-  parameter as 6.95(67), Table I as 7.00(67), and "a kinetic energy cutoff
-  of 500 meV" (p. 2) is meant as 500 eV.
+  1500K (furnace), in Fig. 1 only. Extracted by `scripts/fetch.py` from
+  the vector graphics of Fig. 1 of the preprint of 8 October 2014 (the
+  submitted version, OSTI 1185765,
+  https://www.osti.gov/servlets/purl/1185765) into
+  `input/kim2015_fig1.csv`: every vertex of the 12 curves (every 1 meV),
+  energy and DOS from the major axis ticks (residuals 0.0001 meV and
+  4e-7 1/meV), the offset of each curve from its dashed baseline, the
+  temperatures from the labels. `fetch.digitised` traces raster images
+  only, and the figure holds none. An independent extraction of the same
+  figure agrees within 1e-6 1/meV. Misprints: the abstract gives the mean
+  isobaric Grueneisen parameter as 6.95(67), Table I as 7.00(67), and "a
+  kinetic energy cutoff of 500 meV" (p. 2) is meant as 500 eV.
 - Tables were transcribed from the publications (`input/*.csv`, with
   headers citing table and page). Values used here were checked against
   the page: the Flubacher Appendix (138.00 K 2.603, 213.38 K 3.924, 12.649
@@ -127,12 +146,23 @@ the script, which checks each shell against the symmetry of the site and
 the completeness of the shells). The result reproduces the paper:
 
 - equivalent Debye frequencies nu_D(n) of Table II within 0.03 to 0.10% for
-  n=-1 to 8 (0.25% for n=-2, which is sensitive to the sampling near
-  Gamma),
-- B(293K) 0.4669 Aa^2 (paper 0.4691(16)), msd 0.00591 Aa^2 on the mesh,
-  0.00593 Aa^2 from the VDOS curve in NCrystal (paper 0.005941(21)),
-- the derivatives dB/dP of Table III with the same signs and within 5 to
-  10% (32^3 mesh), apart from the small delta' (0.0048 against 0.0028).
+  n=-1 to 8, and +0.25% for n=-2,
+- B(293K) 0.4669 Aa^2 (paper 0.4691(16), -0.47%), msd 0.00591 Aa^2 on the
+  mesh, 0.00593 Aa^2 from the VDOS curve in NCrystal (paper
+  0.005941(21)),
+- the derivatives dB/dP of Table III with the same signs, 16 of the 21
+  within 0 to 6% (alpha -3%, beta -2%, mu -4%, delta 0%), but mu''''
+  -9%, gamma'''' +11%, nu' -15%, nu'''' +22% and the small delta' 0.0048
+  against 0.0028 (32^3 mesh).
+
+The residuals of nu_D(-2) and B do not come from the sampling: on a 64^3
+mesh with a finer sampling near Gamma (`bvk_diamond.mesh_energies` with
+n=64, k=8, m=8) nu_D(-2) is +0.22% and B 0.4672 Aa^2 (-0.41%, 1.2
+standard deviations of the paper), and the derivatives change by at most
+0.0004 Aa^2 m/N (n=64, k=8, m=4). They may come from the rounding of Table
+I to 0.01 N/m (about 0.0009 Aa^2 rms in B, from the derivatives of Table
+III) or from the numerics of the paper. For the data file they are
+negligible (0.4% in msd).
 
 The force constants then go to phonopy (conventional 3x3x3 supercell,
 frequencies within 2e-6 THz of the dynamical matrix), which makes the VDOS
@@ -159,20 +189,52 @@ against the measured 4.51 THz.
 
 The measured msd at room temperature: B=0.45(1) Aa^2 at 293K recommended by
 Butt et al. (msd 0.00570), 0.005866(14) Aa^2 from X-rays (Spackman, 293 to
-298K, a range which alone spreads the value by 0.000099 Aa^2), B=0.45(2)
-Aa^2 at 284K from neutron powder diffraction (Baisheng et al.). The
-proposal is within 4%, 1% and 1 standard deviation of them, the DFT curves
-15 to 21% above.
+298K, a range which alone spreads the value by 0.000099 Aa^2), B=0.470(4)
+Aa^2 at 298K from X-rays on a single crystal (Hardy, 95% limits, msd
+0.00595), B=0.45(2) Aa^2 at 284K from neutron powder diffraction (Baisheng
+et al.). The proposal is 4.1% (1.8 standard deviations), 1.1%, 1.1% (just
+outside the 95% limits) and 0.3 standard deviations above them, the DFT
+curves and the curve of NCrystal 4.4.6 15 to 21% above the first three. Hardy (p. 54) also quotes the Pendelloesung value
+of Aldred and Hart 1973 (Theta 532.1 +- 2 K at 293.2K, which he converts to
+B=0.4704(30) Aa^2 at 300K) and calls the Theta of 543K of Batterman and
+Chipman 1962, one of the sources of Butt et al., "definitely in error".
+
+Measured msd at other temperatures: none tabulated was found. Hardy gives
+B from 20 to 300K in figures only (Figs. IV-6 to IV-15, as equivalent
+Debye temperatures, the values below 100K unreliable by his own account,
+p. 54), and so do Zaluzec et al. 1994 (electron diffraction, OSTI report,
+Fig. 1). The temperature dependent measurements cited by Flensburg and
+Stewart (p. 290 and Fig. 3) are not held and not open: B. W. Batterman and
+D. R. Chipman, Phys. Rev. 127 (1962) 690,
+https://doi.org/10.1103/PhysRev.127.690 (X-ray powder intensities against
+temperature), D. T. Keating et al., Phys. Rev. B 4 (1971) 2472,
+https://doi.org/10.1103/PhysRevB.4.2472, J. B. Roberto et al., Phys. Rev.
+B 9 (1974) 2590, https://doi.org/10.1103/PhysRevB.9.2590, J. B. Hastings
+and B. W. Batterman, Phys. Rev. B 12 (1975) 5580,
+https://doi.org/10.1103/PhysRevB.12.5580 (neutron structure factors up to
+1523K), P. J. E. Aldred and M. Hart, Proc. R. Soc. London A 332 (1973)
+223 and 239, and J. Z. Tischler and B. W. Batterman, Phys. Rev. B 30
+(1984) 7060, https://doi.org/10.1103/PhysRevB.30.7060. They would show
+the rise of the msd with temperature and its anharmonic part, but not
+change the choice: near 293K the DFT curves are 17 to 21% above the
+values of Butt et al., Spackman and Hardy.
 
 ![heat capacity](results/plots/heatcapacity.svg)
 
-Measured Cp of Flubacher et al. (Cp-Cv is at most 0.004 cal/(K mol) at
-300K, Table 2, and Si has no electronic part). The proposal is -1.8 to
-+3.6% from it from 30 to 300K: its force constants describe the phonons at
-300K, and Nilsson and Nelin measured the TA phonons 1.1% stiffer at 80K
-(TA(X) 4.56 against 4.51 THz), enough for the 3% excess near 40K. Below
-20K the measured values scatter by up to 6% (as printed). The DFT curves
-and the curve of NCrystal 4.4.6 are 33 to 40% above at 30K.
+Measured Cp of Flubacher et al. (accurate to 0.2% above 20K and 0.5% from
+10 to 20K, p. 279, Cp-Cv is at most 0.004 cal/(K mol) at 300K, Table 2,
+and Si has no electronic part). The proposal is -1.8 to +3.6% from it from
+30 to 300K, outside that accuracy: Cv exceeds Cp by more than 0.2% from 22
+to 138K (+3.2% at 30K, +3.6% at 41K, +0.9% at 100K), and is 1.1 to 1.8%
+below it from 250 to 300K, where Cp-Cv is at most 0.08%. Its force
+constants describe the phonons at 300K, and Nilsson and Nelin measured the
+TA phonons 1.1% stiffer at 80K (TA(X) 4.56 against 4.51 THz), which is
+enough for the 3% excess near 40K (Cv at low temperature goes as the
+inverse cube of the TA frequencies). On heating, anharmonicity adds to the
+measured Cp, which no harmonic curve follows. Below 20K the measured values
+scatter by up to 6% (as printed). The DFT curves and the curve of NCrystal
+4.4.6 are above the measured Cp by more than 0.2% from 20K to 256K (DFT)
+and 300K (NCrystal 4.4.6), by 33 to 40% at 30K.
 
 ![thermo](results/plots/thermo.svg)
 
@@ -194,9 +256,9 @@ harmonic entropy of the measured spectrum:
 
 | T (K) | proposal | NCrystal 4.4.6 (Liu et al.) | phonondb | Materials Project |
 | --- | --- | --- | --- | --- |
-| 100 | -2.1%, 12.3%, -2.6% | +2.2%, 23.4%, +3.3% | +0.8%, 17.6%, +4.1% | +1.0%, 18.3%, +4.0% |
-| 200 | -1.9%, 12.2%, -1.9% | +2.4%, 23.0%, +3.4% | +1.0%, 17.2%, +3.1% | +1.2%, 17.9%, +3.2% |
-| 300 | -1.9%, 11.9%, -1.7% | +2.4%, 21.8%, +3.3% | +1.0%, 16.0%, +2.8% | +1.2%, 16.6%, +2.9% |
+| 100 | -2.1%, 12.3%, -2.6% | +2.2%, 23.4%, +3.3% | +0.8%, 17.6%, +4.1% | +1.0%, 18.3%, +4.1% |
+| 200 | -1.9%, 12.2%, -1.9% | +2.4%, 23.0%, +3.4% | +1.1%, 17.2%, +3.1% | +1.2%, 17.9%, +3.2% |
+| 300 | -1.9%, 11.9%, -1.7% | +2.4%, 21.8%, +3.3% | +1.1%, 16.0%, +2.8% | +1.2%, 16.6%, +2.9% |
 | 301 | -1.0%, 12.2%, -0.8% | +3.4%, 22.3%, +4.3% | +2.0%, 16.5%, +3.7% | +2.2%, 17.2%, +3.8% |
 | 600 | -2.0%, 15.2%, -1.7% | +2.4%, 17.7%, +3.2% | +1.0%, 13.6%, +2.5% | +1.1%, 13.8%, +2.6% |
 | 1000 | -3.5%, 20.8%, -3.3% | +0.8%, 13.6%, +1.5% | -0.6%, 15.0%, +0.8% | -0.4%, 14.7%, +0.9% |
@@ -213,7 +275,7 @@ against 16 to 18% for the DFT curves and 22 to 23% for Liu et al.), but
 its mean energy is about 2% higher and the entropy of the spectra asks for
 energies 1.7 to 2.6% lower. The spectra are softer than the calorimetry,
 though: their harmonic entropies are 7.0% (100K), 3.1% (200K) and 1.8%
-(300K) above NIST-JANAF, and that of the 300K spectrum at 298.15K, 19.156
+(300K) above NIST-JANAF, and that of the 300K spectrum at 298.15K, 19.155
 J/(K mol), is 1.8% above the 18.815(38) of Flubacher et al., which the
 proposal matches. From 600 to 1500K the entropies of the spectra agree with
 NIST-JANAF within 1% (+0.2%, -0.3%, -0.9%), as the paper says (Fig. 5).
@@ -229,12 +291,36 @@ less than the entropy of the calorimetry asks.
 
 ### Choice
 
-The proposal is the only candidate which agrees with all measurements of
-the phonons near room temperature: dispersion, msd, heat capacity and
-entropy. The DFT calculations of phonondb and the Materials Project put
-the TA branches 9 to 12% low. An own DFPT would be judged against the
-same measurements, which the fitted force constants already reproduce, so
-none was run.
+No candidate agrees with all measurements within their uncertainties, as
+step 5 of docs/process.md asks of a proposal. The heat capacity alone
+rules out every candidate: against the stated accuracy of Flubacher et al.
+(0.2% above 20K), the Cv of the proposal is +3.2% at 30K, +3.6% at 41K and
++0.9% at 100K, and -1.8% at 295K, those of phonondb and the Materials
+Project +39.5 and +39.8% at 30K and +6.9 and +7.0% at 100K, that of
+NCrystal 4.4.6 +32.9% and +7.7%. A harmonic Cv above the measured Cp is
+wrong whatever Cp - Cv is, so the excess of the proposal near 40K is a
+real error of at least 3%, from the stiffening of the TA phonons on
+cooling (1.1% at 80K) that a curve fitted to the phonons at 300K does not
+have. Its msd at 293K is 4.1% (1.8 standard deviations) above Butt et al.,
+1.1% above Spackman and, at 298K, 1.1% above Hardy (just outside his 95%
+limits).
+
+The proposal is still by far the closest: TA branches within 1.2% (DFT
+9.4 and 9.5% low, 11.0 to 11.7% at X), msd within 1 to 4% of the measured
+values (DFT 17 to 21% above), entropy at 298.15K equal to the measured one
+(DFT +4.7 and +4.8%), Cv errors of 4% at most from 30 to 300K (DFT up to
+40%). Curves spliced from different sources or adjusted by hand, the last
+resort of docs/process.md, are not made: the errors of the proposal are
+those of the temperature dependence of the phonons (stiffening on cooling,
+anharmonicity on heating), which no fixed VDOS removes at both ends.
+Whether to adopt the proposal with the errors stated is the question for
+the maintainer in `open.json`.
+
+There is no own DFPT calculation. It would be one more candidate, judged
+against the same measurements, and would show whether the 11 to 12%
+softness of the TA branches at X of phonondb and the Materials Project
+comes from the functional or from their settings. What it needs is listed
+with the questions in `open.json`.
 
 ## Validation
 
@@ -294,17 +380,17 @@ builds) as extra data files. Plots:
 - dispersion: Nilsson and Nelin at 300K (80K extra), Raman, branches
   of the proposal, phonondb and the Materials Project. The curve of
   NCrystal 4.4.6 has no branches (digitised VDOS).
-- msd: Butt et al., Spackman, Baisheng et al., Flensburg and Stewart
-  (calculated), all near room temperature: no measured msd at low or high
-  temperatures was found in the papers held.
-- heat_capacity: Flubacher et al. 7.7 to 288K (NIST-JANAF starts at 100K
+- msd: Butt et al., Spackman, Hardy, Baisheng et al., and Flensburg and
+  Stewart (calculated, on request), all near room temperature: no
+  tabulated msd at low or high temperatures was found (see Dynamics).
+- heat_capacity: Flubacher et al. 7.72 to 300.45K (NIST-JANAF starts at 100K
   and above room temperature Cp-Cv and anharmonicity dominate, so not
   shown).
 - entropy: Flubacher et al. at 298.15K and NIST-JANAF 100 to 1000K
   (calculated).
 - vdos: the spectra of Kim et al. 2015 at 100 and 300K (1000 and 1500K
-  on request), digitised, with a comment on their soft low-temperature
-  entropies.
+  on request), extracted from the vector graphics of the preprint, with a
+  comment on their soft low-temperature entropies.
 - total_xs: single crystals at 21 and 77K, single crystals at room
   temperature (868K extra), powders, above 1 eV. EXFOR 13759002
   (Harvey and Larson, 5910 points) is left out: too large for the
@@ -314,7 +400,8 @@ builds) as extra data files. Plots:
 
 ## Open issues
 
-- Adopt the proposed VDOS (a decision for the maintainer).
+- Adopt the proposed VDOS (a decision for the maintainer), although no
+  candidate meets the heat capacity within its accuracy (see Choice).
 - The measured epithermal cross sections are 1 to 11% above the free atom
   cross section of NCrystal (2.020 b from the bound coherent length 4.1491
   fm), 3% for the high resolution data of Larson et al.: worth a look at
@@ -322,3 +409,6 @@ builds) as extra data files. Plots:
 - The harmonic curve cannot follow the stiffening of the TA phonons on
   cooling (Cv up to 3.6% high at 30 to 50K) or the softening on heating
   (msd and entropy at high temperature).
+- No tabulated msd below or above room temperature (the papers that have
+  them are named in Dynamics, none held).
+- No own DFPT calculation (what it needs is in `open.json`).

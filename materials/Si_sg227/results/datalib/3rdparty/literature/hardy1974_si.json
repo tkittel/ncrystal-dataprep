@@ -1,0 +1,20 @@
+{
+ "id": "hardy1974_si",
+ "reference": {
+  "authors": ["W.H.Hardy II"],
+  "title": "Debye-Waller measurements in silicon",
+  "publication": "Thesis, University of Illinois at Urbana-Champaign, report COO-1198-1075 (1974)",
+  "year": 1974,
+  "doi": "10.2172/4296998"
+ },
+ "origin": "Debye-Waller factor B of silicon at 298 K, 0.470(4) Aa^2 (95% confidence limits), from the X-ray structure factors of 2012 reflections of a single crystal (p. 14). The same work gives B from 20 to 300 K only in figures, and finds the values below 100 K unreliable (p. 54).",
+ "terms": "publication-values",
+ "quantity": "debye_waller_b",
+ "series": [
+  {
+   "temperatures_K": [298.0],
+   "b_AA2": [0.47],
+   "b_err_AA2": [0.004]
+  }
+ ]
+}

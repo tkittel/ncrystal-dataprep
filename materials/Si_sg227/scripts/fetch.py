@@ -27,7 +27,8 @@
 # of the Materials Project (mp-149, pheasy), the heat capacity and
 # entropy of the NIST-JANAF tables, the total cross sections compared in
 # README.md from EXFOR, and tables of publications (transcribed as printed,
-# in CSV files), and the provenance of points digitised from a figure.
+# in CSV files), and the points of Fig. 1 of Kim et al. 2015, extracted
+# from the vector graphics of its preprint.
 
 from ncdataprep import fetch
 
@@ -410,17 +411,173 @@ EXFOR = [ '10943002', '10943003', '10943004', '13733004', '22007002',
           '22007003', '30528003', '30469002', '11145005', '11595002',
           '10779002', '41382007', '20857018' ]
 
+# Fig. 1 of Kim et al. 2015 in the preprint of 8 October 2014 (OSTI
+# 1185765, the submitted version): a vector graphic (the form XObject of the
+# included file si_arcs), each curve a polyline with a dashed baseline.
+KIM_URL = 'https://www.osti.gov/servlets/purl/1185765'
+KIM_HEADER = """\
+# Kim, Smith, Niedziela, Li, Abernathy and Fultz, Phys. Rev. B 91 (2015)
+# 014307, https://doi.org/10.1103/PhysRevB.91.014307, Fig. 1, taken from the
+# preprint of 8 October 2014 (p. 2, OSTI 1185765),
+# {url}:
+# phonon DOS of silicon powder (99.9999%) measured by inelastic neutron
+# scattering (ARCS, incident energy 97.5 meV) at 100, 200 and 300K in a
+# closed-cycle refrigerator and at 301, 600, 900 and 1000 to 1500K in a
+# furnace, with background, multiple and multiphonon scattering removed and
+# averaged over 10 1/Aa of momentum transfer (pp. 1 and 2), normalised to
+# unity by the authors. The energy resolution is not given.
+# Extracted by scripts/fetch.py from the vector graphics of the figure (all
+# vertices of each curve: every 1 meV from 0 to 71 meV and one at 80 meV
+# closing the zero tail), not by eye. Energy from the {nx} major ticks (0 to
+# 80 meV, residuals at most {rx:.1g} meV), DOS from the {ny} major ticks (0 to
+# 0.35 1/meV, residuals at most {ry:.1g} 1/meV), temperatures from the labels
+# of the curves. The offset of each curve (its dashed baseline, 0.030 1/meV
+# per curve) is removed, the values are not renormalised (trapezoid areas
+# {amin:.3f} to {amax:.3f}).
+# Columns: T_K (K), energy_meV (meV), dos_per_meV (1/meV).
+T_K,energy_meV,dos_per_meV
+"""
+
+def pdf_objects( pdf ):
+    # {number: bytes} of the objects of a PDF, those in object streams
+    # included.
+    import re
+    objs = { int( m.group( 1 ) ) : m.group( 2 ) for m in re.finditer(
+        rb'(\d+) 0 obj(.*?)endobj', pdf, re.S ) }
+    for v in list( objs.values() ):
+        if b'/ObjStm' in v[:300]:
+            h, d = pdf_stream( v )
+            n = int( re.search( rb'/N (\d+)', h ).group( 1 ) )
+            first = int( re.search( rb'/First (\d+)', h ).group( 1 ) )
+            nums = [ int( x ) for x in d[:first].split() ]
+            offs = [ *nums[1::2], len( d ) - first ]
+            for i in range( n ):
+                objs[nums[2 * i]] = d[first + offs[i]:first + offs[i + 1]]
+    return objs
+
+def pdf_stream( obj ):
+    # Dictionary and (inflated) stream of a PDF object.
+    import re
+    import zlib
+    m = re.search( rb'stream\r?\n', obj )
+    d = obj[m.end():]
+    d = d[:d.rfind( b'endstream' )]
+    if b'/FlateDecode' in obj[:m.start()]:
+        d = zlib.decompress( d )
+    return obj[:m.start()], d
+
+def stroked_paths( content ):
+    # Stroked polylines (line width, dashed, [(x, y)]) of a PDF content
+    # stream, and the texts shown with Tj or TJ, in order. Only m, l and h
+    # build the paths taken: those with curves (glyph outlines) are dropped,
+    # and no cm applies between paths (checked).
+    import re
+    tok = re.compile( rb'\((?:\\.|[^\\)])*\)|\[|\]|/[^\s/\[\]()]+'
+                      rb'|[-+]?(?:\d+\.?\d*|\.\d+)|[A-Za-z*\']+' )
+    stack, paths, texts = [], [], []
+    width, dashed, path, ok, arr = 1.0, False, [], True, None
+    cms = 0
+    for t in tok.findall( content ):
+        if t == b'[':
+            arr = []
+        elif t == b']':
+            stack.append( arr )
+            arr = None
+        elif arr is not None:
+            arr.append( t )
+        elif t[:1] in b'(/' or re.fullmatch( rb'[-+.\d]+', t ):
+            stack.append( t )
+        else:
+            op, args, stack = t, stack, []
+            if op == b'm':
+                path.append( [ ( float( args[0] ), float( args[1] ) ) ] )
+            elif op == b'l':
+                path[-1].append( ( float( args[0] ), float( args[1] ) ) )
+            elif op in ( b'c', b'v', b'y', b're' ):
+                ok = False
+            elif op == b'w':
+                width = float( args[0] )
+            elif op == b'd':
+                dashed = bool( args[0] )
+            elif op == b'cm':
+                cms += 1
+            elif op == b'BT':
+                cms = 0
+            elif op in ( b'S', b's' ):
+                assert cms <= 1, 'transformed path'
+                if ok:
+                    paths += [ ( width, dashed, p ) for p in path ]
+                path, ok = [], True
+            elif op in ( b'f', b'F', b'f*', b'B', b'B*', b'b', b'b*', b'n' ):
+                path, ok = [], True
+            elif op in ( b'Tj', b'TJ' ):
+                strs = args[0] if isinstance( args[0], list ) else args
+                texts.append( b''.join( s[1:-1] for s in strs
+                                        if s[:1] == b'(' ).decode() )
+    return paths, texts
+
+def kim_fig1():
+    # Rows (T in K, energy in meV, DOS in 1/meV) of Fig. 1 of Kim et al.
+    # 2015 from the vector graphics of the preprint, and the numbers of the
+    # header.
+    import re
+
+    import numpy as np
+    objs = pdf_objects( fetch.download( KIM_URL ) )
+    fig = [ v for v in objs.values()
+            if b'/PTEX.FileName (./si_arcs-eps-converted-to.pdf)' in v ]
+    assert len( fig ) == 1
+    paths, texts = stroked_paths( pdf_stream( fig[0] )[1] )
+    # the curves (thick polylines), each followed by its dashed baseline
+    i = [ k for k, ( w, d, p ) in enumerate( paths )
+          if w == 40 and not d and len( p ) > 50 ]
+    curves = [ paths[k][2] for k in i ]
+    assert all( paths[k + 1][1] and len( paths[k + 1][2] ) == 2 for k in i )
+    bases = [ paths[k + 1][2][0][1] for k in i ]
+    # major ticks: 40 units long, from the bottom (energy) or left (DOS)
+    # frame line
+    x0, y0 = curves[0][0]
+    def tick( p, dx, dy ):
+        return len( p ) == 2 and np.allclose( np.subtract( p[1], p[0] ),
+                                              ( dx, dy ) )
+    xt = sorted( { p[0][0] for w, d, p in paths
+                   if tick( p, 0, 40 ) and abs( p[0][1] - y0 ) < 1e-6 } )
+    yt = sorted( { p[0][1] for w, d, p in paths
+                   if tick( p, 40, 0 ) and abs( p[0][0] - x0 ) < 1e-6 } )
+    assert len( xt ) == 9 and len( yt ) == 8, ( xt, yt )
+    fx = np.polyfit( xt, np.arange( 0, 81, 10 ), 1 )
+    fy = np.polyfit( yt, np.arange( 8 ) * 0.05, 1 )
+    rx = np.abs( np.polyval( fx, xt ) - np.arange( 0, 81, 10 ) ).max()
+    ry = np.abs( np.polyval( fy, yt ) - np.arange( 8 ) * 0.05 ).max()
+    temps = [ int( m.group( 1 ) ) for t in texts
+              if ( m := re.fullmatch( r'\s*(\d+)\s*K\s*', t ) ) ]
+    assert len( curves ) == len( bases ) == len( temps ) == 12
+    # the labels go upwards, as the curves and their baselines:
+    assert all( abs( c[0][1] - b ) < 1e-6 for c, b in zip(
+        curves, bases, strict = True ) ) and bases == sorted( bases )
+    rows, areas = [], []
+    for t, c, b in zip( temps, curves, bases, strict = True ):
+        e = np.polyval( fx, [ x for x, _ in c ] )
+        g = fy[0] * ( np.array( [ y for _, y in c ] ) - b )
+        rows += [ ( t, ei, gi ) for ei, gi in zip( e, g, strict = True ) ]
+        areas.append( np.trapezoid( g, e ) )
+    return rows, { 'nx' : len( xt ), 'ny' : len( yt ), 'rx' : rx, 'ry' : ry,
+                   'amin' : min( areas ), 'amax' : max( areas ) }
+
 def digitised( p ):
-    # Points digitised once from a figure (see the header of the file).
+    # Points extracted from the vector graphics of a figure (see the header
+    # of the file).
     doi = '10.1103/PhysRevB.91.014307'
-    f = p.add( 'kim2015_fig1.csv', origin = 'D. S. Kim, H. L. Smith, J. L.'
-               ' Niedziela, C. W. Li, D. L. Abernathy and B. Fultz, Phys. Rev.'
-               ' B 91 (2015) 014307', url = f'https://doi.org/{doi}',
-               doi = doi, terms = 'publication-values',
-               retrieved = '2027-01-01', note = 'points digitised from Fig.'
-               ' 1 (vertices of the curves extracted from the vector graphics'
-               ' of the PDF by a script), see the header of the file' )
-    assert f.exists(), f
+    rows, h = kim_fig1()
+    p.add( 'kim2015_fig1.csv', origin = 'D. S. Kim, H. L. Smith, J. L.'
+           ' Niedziela, C. W. Li, D. L. Abernathy and B. Fultz, Phys. Rev. B 91'
+           ' (2015) 014307, preprint of 8 October 2014 (OSTI 1185765)',
+           url = KIM_URL, doi = doi, terms = 'publication-values',
+           note = 'points of Fig. 1, extracted from the vector graphics of'
+           ' the preprint by scripts/fetch.py, see the header of the file'
+           ).write_text( KIM_HEADER.format( url = KIM_URL, **h ) + ''.join(
+               f'{t},{round( e, 3 ) + 0.0:.3f},{round( g, 6 ) + 0.0:.6f}\n'
+               for t, e, g in rows ) )
 
 def main():
     p = fetch.Provenance()

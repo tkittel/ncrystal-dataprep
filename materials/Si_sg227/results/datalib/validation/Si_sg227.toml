@@ -1,7 +1,7 @@
 summary = """
-Silicon in its diamond structure (Wyckoff 1963, COD 9008565), stable up to 1685K. The VDOS comes from the force constants that Flensburg and Stewart 1999 fitted to the measured phonons, the Raman frequency and the elastic constants. Its transverse acoustic branches are within 1.2% (rms) of those measured by Nilsson and Nelin 1972. It gives the measured mean squared displacement at 293K within 4%, the measured entropy at 298K, the heat capacity within -2 to +4% from 30 to 300K, and the shape of the spectra of Kim et al. 2015 best.
+Silicon (diamond structure, Wyckoff 1963, COD 9008565), stable up to 1685K. The VDOS comes from the force constants that Flensburg and Stewart 1999 fitted to the measured phonons, the Raman frequency and the elastic constants. Its transverse acoustic branches are within 1.2% (rms) of those measured by Nilsson and Nelin 1972. It gives the measured mean squared displacement at 293K within 1 to 4%, the measured entropy at 298K and the heat capacity within -2 to +4% from 30 to 300K, more than the 0.2% error of the measurements (the phonons stiffen on cooling).
 
-DFT curves (phonondb mp-149, Materials Project, Liu et al. 2014) are too soft (branches 9% low): their displacement at 293K is 19 to 21% too large (Bragg cross section 6% lower at 1Aa), their heat capacity 33 to 40% too high at 30K. Raw single crystal cross sections from 12meV to 1eV are closer to them (the data file 5 to 9% below), but the same data are 8 to 11% above all curves above 5eV. Scaled to that level, the data file fits them within 4%.
+The DFT curves of phonondb mp-149 and the Materials Project (branches 9% low) and of Liu et al. 2014 are too soft: their displacement at 293K is 19 to 21% too large (Bragg cross section 6% lower at 1Aa), their heat capacity 33 to 40% too high at 30K. Raw single crystal cross sections from 12meV to 1eV are closer to them, but the same data are 8 to 11% above all curves above 5eV. Scaled to that level, the data file fits within 4%.
 """
 summary_ncrystal = "4.4.7"
 
@@ -12,12 +12,12 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Si_sg227_phonondb.ncmat"
 label = "phonondb mp-149 (PBEsol)"
-reason = "Phonon spectrum from the force constants of phonondb (PBEsol, mp-149): its transverse acoustic branches are 9% below the measured ones (rms), so the mean squared displacement at 293K is 21% above the measured one, the heat capacity 40% above it at 30K, and the entropy at 298K 4.7% high. The raw single crystal cross sections from 12meV to 0.3eV are closer to it, but only because the same measurements are 8 to 11% above all curves above 5eV (see the plots of single crystals)."
+reason = "Phonon spectrum from the force constants of phonondb (PBEsol, mp-149): its transverse acoustic branches are 9% below the measured ones (rms), so the mean squared displacement at 293K is 21% above the measured one, the heat capacity 40% above it at 30K, and the entropy at 298K 4.7% high. The raw single crystal cross sections from 12meV to 1eV are closer to it, but only because the same measurements are 8 to 11% above all curves above 5eV (see the plots of single crystals)."
 
 [[datafile]]
 file = "Si_sg227_liu.ncmat"
 label = "Liu et al. 2014 (PBEsol)"
-reason = "Phonon spectrum digitised from a PBEsol calculation of Liu et al. 2014 (one of the three volumes of their Figure 6): the same as phonondb within 2%, too soft at low energies, with a mean squared displacement at 293K 19% above the measured one, a heat capacity 8% above the measured one at 100K and 33% at 30K, and an entropy at 298K 5.3% high."
+reason = "Phonon spectrum digitised from a PBEsol calculation of Liu et al. 2014 (one of the three volumes of their Figure 6): within 2% of phonondb in mean squared displacement and mean phonon energy, too soft at low energies, with a mean squared displacement at 293K 19% above the measured one, a heat capacity 8% above the measured one at 100K and 33% at 30K, and an entropy at 298K 5.3% high."
 extra = true
 
 [[datafile]]
@@ -30,7 +30,7 @@ extra = true
 kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-K-X", "Gamma-L"]
-comment = "Measured by Nilsson and Nelin 1972 at 300 K and 80 K, and the Raman frequency of Parker et al. 1967, against the branches of the force constants behind Si_sg227.ncmat (Flensburg and Stewart 1999) and of the DFT calculations of phonondb and the Materials Project. xi is along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell. The transverse acoustic branches of Si_sg227.ncmat are within 1.2% (rms) of the measured ones, those of phonondb and the Materials Project 9 and 10% below them (12 to 13% at the X point), and their optical frequency at the zone centre is 2% below the Raman frequency. The phonon spectrum of Liu et al. 2014 is digitised from a published figure, without branches."
+comment = "Measured by Nilsson and Nelin 1972 at 300 K and 80 K, and the Raman frequency of Parker et al. 1967, against the branches of the force constants behind Si_sg227.ncmat (Flensburg and Stewart 1999) and of the DFT calculations of phonondb and the Materials Project. xi is along [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell. The transverse acoustic branches of Si_sg227.ncmat are within 1.2% (rms) of the measured ones, those of phonondb and the Materials Project 9 and 10% below them (11 to 12% at the X point), and their optical frequency at the zone centre is 2% below the Raman frequency. The phonon spectrum of Liu et al. 2014 is digitised from a published figure, without branches."
 
 [[plot.data]]
 literature = "nilsson1972_si"
@@ -61,7 +61,7 @@ vdos_of_datafile = "Si_sg227_mp.ncmat"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Room temperature values from diffraction: B recommended by Butt et al. 1988, X-rays (Spackman 1986, measured at 293 to 298 K, which alone spreads the value by 0.0001 Aa^2) and neutron powder diffraction (Baisheng et al. 1990), the last two as quoted by Flensburg and Stewart 1999, with the value of their lattice dynamics. At 293 K Si_sg227.ncmat gives 0.00593 Aa^2, 4% above the value of Butt et al. and 1% above that of Spackman, phonondb and the Materials Project 0.00688 Aa^2 (21% and 17% above), Liu et al. 2014 0.00677 Aa^2. With the larger displacements of these calculations the Bragg cross section at 293 K would be 6% lower at 1 Aa and 13% lower at 0.5 Aa."
+comment = "Room temperature values from diffraction: B recommended by Butt et al. 1988, X-rays of Spackman 1986 (measured at 293 to 298 K, which alone spreads the value by 0.0001 Aa^2) and of Hardy 1974 (a single crystal, 95% limits), neutron powder diffraction of Baisheng et al. 1990 (Spackman and Baisheng et al. as quoted by Flensburg and Stewart 1999), and on request the value of the lattice dynamics of Flensburg and Stewart. No tabulated measurements at other temperatures were found. At 293 K Si_sg227.ncmat gives 0.00593 Aa^2, 4% above the value of Butt et al. (1.8 standard deviations) and 1% above that of Spackman, at 298 K 1.1% above that of Hardy (just outside its 95% limits), phonondb and the Materials Project 0.00688 Aa^2 (21% and 17% above), Liu et al. 2014 0.00677 Aa^2. With the larger displacements of these calculations the Bragg cross section at 293 K would be 6% lower at 1 Aa and 13% lower at 0.5 Aa."
 xmin = 2
 xmax = 900
 
@@ -78,14 +78,19 @@ literature = "baisheng1990_si"
 element = "Si"
 
 [[plot.data]]
+literature = "hardy1974_si"
+element = "Si"
+
+[[plot.data]]
 literature = "flensburg1999_si"
 element = "Si"
+extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Measured by Flubacher et al. 1959 on pure silicon (Cp - Cv is at most 0.1% up to 300 K). Si_sg227.ncmat is -2 to +4% from the measured values from 30 to 300 K: its force constants describe the phonons at 300 K, and the transverse acoustic phonons are 1% stiffer at 80 K. phonondb and the Materials Project are 7% above the measured values at 100 K and 40% at 30 K, Liu et al. 2014 8 and 33%."
+comment = "Measured by Flubacher et al. 1959 on pure silicon, accurate to 0.2% above 20 K (Cp - Cv is at most 0.1% up to 300 K). Si_sg227.ncmat is -2 to +4% from the measured values from 30 to 300 K, outside that accuracy: its force constants describe the phonons at 300 K, and the transverse acoustic phonons are 1% stiffer at 80 K (Cv up to 4% high near 40 K), while on heating anharmonicity adds to the measured Cp (Cv 1 to 2% low at 250 to 300 K). No candidate meets the measured values within their accuracy. phonondb and the Materials Project are 7% above the measured values at 100 K and 40% at 30 K, Liu et al. 2014 8 and 33%."
 xmin = 5
 xmax = 310
 
@@ -113,7 +118,7 @@ gamma = [0, 0]
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-comment = "Phonon spectra measured by inelastic neutron scattering on a powder by Kim et al. 2015 (digitised from a figure, averaged over a wide range of momentum transfer as silicon scatters coherently, resolution not given), at 100 and 300 K, and on request at 1000 and 1500 K. The spectrum of Si_sg227.ncmat is the closest in shape at 100 to 300 K (rms difference 12% of the highest value, the DFT curves 16 to 23%), but 1.9 to 2.1% higher in mean energy (the DFT curves 0.8 to 2.4% lower). The measured spectra at 100 to 300 K are themselves too soft for the measured entropy: their harmonic entropies are 7.0% (100 K) to 1.8% (300 K) above those of NIST-JANAF, which Si_sg227.ncmat matches within 1% in phonon energy, while from 600 to 1500 K they agree within 1%. The measured dispersion, heat capacity and Debye-Waller factors are the stronger tests."
+comment = "Phonon spectra measured by inelastic neutron scattering on a powder by Kim et al. 2015 (from the vector graphics of a figure, averaged over a wide range of momentum transfer as silicon scatters coherently, resolution not given), at 100 and 300 K, and on request at 1000 and 1500 K. The spectrum of Si_sg227.ncmat is the closest in shape at 100 to 300 K (rms difference 12% of the highest value, the DFT curves 16 to 23%), but 1.9 to 2.1% higher in mean energy (the DFT curves 0.8 to 2.4% lower). The measured spectra at 100 to 300 K are themselves too soft for the measured entropy: their harmonic entropies are 7.0% (100 K) to 1.8% (300 K) above those of NIST-JANAF, which Si_sg227.ncmat matches within 1% in phonon energy, while from 600 to 1500 K they agree within 1%. The measured dispersion, heat capacity and Debye-Waller factors are the stronger tests."
 
 [[plot.data]]
 literature = "kim2015_si"

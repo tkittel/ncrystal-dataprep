@@ -70,10 +70,13 @@ def export_thermo():
     T, cp = produce.flubacher()
     compare.export_literature(
         'flubacher1959_si', FLUBACHER,
-        'Heat capacity of pure silicon (single crystal pieces, 5 to 10'
-        ' ohm cm) from 7.7 to 288 K by adiabatic calorimetry, Appendix I of'
-        ' the publication (converted from cal with 1 cal = 4.1840 J), sorted'
-        ' by temperature. The scatter below 20 K (up to 6%) is as printed.',
+        'Heat capacity of pure silicon (eleven single crystal slabs of about'
+        ' 100 ohm cm, broken into pieces of about 3 mm) from 7.72 to 300.45 K'
+        ' by adiabatic calorimetry, Appendix I of the publication (converted'
+        ' from cal with 1 cal = 4.1840 J), sorted by temperature. Stated'
+        ' accuracy 0.2% above 20 K, 0.5% from 10 to 20 K and 2% at the lowest'
+        ' temperatures (p. 279). The scatter below 20 K (up to 6%) is as'
+        ' printed.',
         'heat_capacity', [ { 'temperatures_K' : T.tolist(),
                              'cp_J_per_K_mol' : [ round( x, 5 )
                                                   for x in cp ] } ] )
@@ -119,6 +122,19 @@ def export_msd():
         ' quoted on p. 284 of the publication.', 'debye_waller_b',
         [ { 'temperatures_K' : [ t ], 'b_AA2' : [ b ],
             'b_err_AA2' : [ db ] } ] )
+    t, b, db = P.hardy
+    compare.export_literature(
+        'hardy1974_si', ref( [ 'W.H.Hardy II' ], 'Debye-Waller measurements'
+                             ' in silicon', 'Thesis, University of Illinois'
+                             ' at Urbana-Champaign, report COO-1198-1075'
+                             ' (1974)', 1974, '10.2172/4296998' ),
+        'Debye-Waller factor B of silicon at 298 K, 0.470(4) Aa^2 (95%'
+        ' confidence limits), from the X-ray structure factors of 2012'
+        ' reflections of a single crystal (p. 14). The same work gives B from'
+        ' 20 to 300 K only in figures, and finds the values below 100 K'
+        ' unreliable (p. 54).', 'debye_waller_b',
+        [ { 'temperatures_K' : [ t ], 'b_AA2' : [ b ],
+            'b_err_AA2' : [ db ] } ] )
     t, u, du = P.fs_msd
     compare.export_literature(
         'flensburg1999_si', FS, 'Mean squared displacement of silicon at'
@@ -142,7 +158,8 @@ def export_dispersion():
     compare.export_literature(
         'nilsson1972_si', NILSSON,
         'Phonon frequencies of a single crystal of silicon measured by'
-        ' inelastic neutron scattering (triple-axis spectrometer) at 300 K,'
+        ' inelastic neutron scattering (twin-crystal spectrometer at the R2'
+        ' reactor in Studsvik) at 300 K,'
         ' Tables I and II of the publication, and at 80 K, Table II, along'
         ' [xi,0,0], [xi,xi,0] and [xi,xi,xi] in reciprocal units of the'
         ' cubic cell (the reduced wave vector of the publication), one series'
@@ -217,16 +234,17 @@ the measured ones (rms), so the mean squared displacement at 293K is \
 {q['phonondb']['dmsd']}% above the measured one, the heat capacity \
 {q['phonondb']['cv30']}% above it at 30K, and the entropy at 298K \
 {q['phonondb']['s']}% high. The raw single crystal cross sections from 12meV \
-to 0.3eV are closer to it, but only because the same measurements are 8 to \
+to 1eV are closer to it, but only because the same measurements are 8 to \
 11% above all curves above 5eV (see the plots of single crystals)."
 
 [[datafile]]
 file = "{P.fn_liu}"
 label = "Liu et al. 2014 (PBEsol)"
 reason = "Phonon spectrum digitised from a PBEsol calculation of Liu et al. \
-2014 (one of the three volumes of their Figure 6): the same as phonondb \
-within 2%, too soft at low energies, with a mean squared displacement at \
-293K {q['liu']['dmsd']}% above the measured one, a heat capacity \
+2014 (one of the three volumes of their Figure 6): within 2% of phonondb in \
+mean squared displacement and mean phonon energy, too soft at low energies, \
+with a mean squared displacement at 293K {q['liu']['dmsd']}% above the \
+measured one, a heat capacity \
 {q['liu']['cv100']}% above the measured one at 100K and {q['liu']['cv30']}% \
 at 30K, and an entropy at 298K {q['liu']['s']}% high."
 extra = true
@@ -252,7 +270,7 @@ phonondb and the Materials Project. xi is along [xi,0,0], [xi,xi,0] and \
 [xi,xi,xi] in reciprocal units of the cubic cell. The transverse acoustic \
 branches of {fn} are within {q['bvk']['ta']}% (rms) of the measured ones, \
 those of phonondb and the Materials Project {q['phonondb']['ta']} and \
-{q['mp']['ta']}% below them (12 to 13% at the X point), and their optical \
+{q['mp']['ta']}% below them (11 to 12% at the X point), and their optical \
 frequency at the zone centre is 2% below the Raman frequency. The phonon \
 spectrum of Liu et al. 2014 is digitised from a published figure, without \
 branches."
@@ -287,12 +305,16 @@ kind = "msd"
 title = "displacements"
 cfg = [""]
 comment = "Room temperature values from diffraction: B recommended by Butt et \
-al. 1988, X-rays (Spackman 1986, measured at 293 to 298 K, which alone \
-spreads the value by 0.0001 Aa^2) and neutron powder diffraction (Baisheng et \
-al. 1990), the last two as quoted by Flensburg and Stewart 1999, with the \
-value of their lattice dynamics. At 293 K {fn} gives {q['bvk']['msd']} Aa^2, \
-{q['bvk']['dmsd']}% above the value of Butt et al. and {q['bvk']['dspk']}% \
-above that of Spackman, phonondb and the Materials Project \
+al. 1988, X-rays of Spackman 1986 (measured at 293 to 298 K, which alone \
+spreads the value by 0.0001 Aa^2) and of Hardy 1974 (a single crystal, 95% \
+limits), neutron powder diffraction of Baisheng et al. 1990 (Spackman and \
+Baisheng et al. as quoted by Flensburg and Stewart 1999), and on request the \
+value of the lattice dynamics of Flensburg and Stewart. No tabulated \
+measurements at other temperatures were found. At 293 K {fn} gives \
+{q['bvk']['msd']} Aa^2, {q['bvk']['dmsd']}% above the value of Butt et al. \
+(1.8 standard deviations) and {q['bvk']['dspk']}% above that of Spackman, at \
+298 K {q['bvk']['dhardy']}% above that of Hardy (just outside its 95% \
+limits), phonondb and the Materials Project \
 {q['phonondb']['msd']} Aa^2 ({q['phonondb']['dmsd']}% and \
 {q['phonondb']['dspk']}% above), Liu et al. 2014 {q['liu']['msd']} Aa^2. \
 With the larger displacements of these calculations the Bragg cross \
@@ -314,17 +336,26 @@ literature = "baisheng1990_si"
 element = "Si"
 
 [[plot.data]]
+literature = "hardy1974_si"
+element = "Si"
+
+[[plot.data]]
 literature = "flensburg1999_si"
 element = "Si"
+extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Measured by Flubacher et al. 1959 on pure silicon (Cp - Cv is at \
-most 0.1% up to 300 K). {fn} is {q['bvk']['cvlo']} to +{q['bvk']['cvhi']}% \
-from the measured values from 30 to 300 K: its force constants describe the \
-phonons at 300 K, and the transverse acoustic phonons are 1% stiffer at 80 K. \
+comment = "Measured by Flubacher et al. 1959 on pure silicon, accurate to \
+0.2% above 20 K (Cp - Cv is at most 0.1% up to 300 K). {fn} is \
+{q['bvk']['cvlo']} to +{q['bvk']['cvhi']}% from the measured values from 30 \
+to 300 K, outside that accuracy: its force constants describe the phonons at \
+300 K, and the transverse acoustic phonons are 1% stiffer at 80 K (Cv up to \
+4% high near 40 K), while on heating anharmonicity adds to the measured Cp \
+(Cv 1 to 2% low at 250 to 300 K). No candidate meets the measured values \
+within their accuracy. \
 phonondb and the Materials Project are {q['phonondb']['cv100']}% above the \
 measured values at 100 K and {q['phonondb']['cv30']}% at 30 K, Liu et al. \
 2014 {q['liu']['cv100']} and {q['liu']['cv30']}%."
@@ -364,8 +395,9 @@ kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
 comment = "Phonon spectra measured by inelastic neutron scattering on a powder \
-by Kim et al. 2015 (digitised from a figure, averaged over a wide range of \
-momentum transfer as silicon scatters coherently, resolution not given), at \
+by Kim et al. 2015 (from the vector graphics of a figure, averaged over a \
+wide range of momentum transfer as silicon scatters coherently, resolution \
+not given), at \
 100 and 300 K, and on request at 1000 and 1500 K. The spectrum of {fn} is the \
 closest in shape at 100 to 300 K (rms difference 12% of the highest value, the \
 DFT curves 16 to 23%), but 1.9 to 2.1% higher in mean energy (the DFT curves \
@@ -577,11 +609,12 @@ def export_kim():
         ' a closed-cycle refrigerator and at 1000 and 1500 K in a furnace,'
         ' corrected for background, multiple and multiphonon scattering and'
         ' averaged over 10 1/Aa of momentum transfer, normalised to unity.'
-        ' The resolution is not given. Extracted from the vector graphics of'
-        ' Fig. 1 of the publication (points every 1 meV), negative values'
-        ' set to zero.', 'dos', series,
+        ' The resolution is not given. Extracted by a script from the vector'
+        ' graphics of Fig. 1 of the preprint of 8 October 2014'
+        ' (https://www.osti.gov/servlets/purl/1185765, points every 1 meV),'
+        ' negative values set to zero.', 'dos', series,
         internal_note = 'Vertices of the curves from the PDF, see'
-        ' input/kim2015_fig1.csv.' )
+        ' input/kim2015_fig1.csv and scripts/fetch.py.' )
 
 def main():
     cs = produce.curves()
@@ -589,6 +622,9 @@ def main():
     for k in ( 'bvk', 'phonondb', 'mp' ):
         rms, _ = produce.ta_rms( k )
         q[k]['ta'] = f'{rms:.0f}' if k != 'bvk' else f'{rms:.1f}'
+    t, b, _ = P.hardy
+    d = produce.msd( P.out( fn ), t ) / ( b * P.B2U ) - 1
+    q['bvk']['dhardy'] = f'{100 * d:.1f}'
     compare.export_validation( fn, validation(
         q, xs_ratios(), bragg_change(), entropy_numbers() ) )
     for f in ( P.fn_liu, P.fn_pdb, P.fn_mp ):
