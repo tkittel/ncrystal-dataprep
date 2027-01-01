@@ -91,9 +91,23 @@ def lowndes():
     return out
 
 def butt():
+    # T (K), Bbar (Aa^2) and Theta (K) of Butt et al. 1993. Their Bbar is
+    # the Debye-model value of Theta (their eq. 3), not a measurement of its
+    # own, so its printed uncertainty is not used.
     r = read_csv( 'butt1993_table1.csv' )[0]
-    return float( r['T_K'] ), float( r['Bbar_AA2'] ), float(
-        r['Bbar_err_AA2'] )
+    return float( r['T_K'] ), float( r['Bbar_AA2'] ), float( r['Theta_K'] )
+
+def debye_bbar( th, t ):
+    # Mass-weighted mean temperature factor (Aa^2) of KF of the Debye model
+    # with Debye temperature th at t (eq. 3 of Butt et al. 1993, with the
+    # mean mass of K and F).
+    m = 1.66053906660e-27 * np.mean( [ NC.atomDB( el ).averageMassAMU()
+                                       for el in elements ] )
+    x = th / t
+    y = np.linspace( 1e-9, x, 20001 )
+    phi = np.trapezoid( y / np.expm1( y ), y ) / x
+    return float( 6 * 6.62607015e-34**2 * t / ( m * 1.380649e-23 * th**2 )
+                  * ( phi + x / 4 ) * 1e20 )
 
 def westrum():
     # T (K) and Cp (J/(K mol atoms)) of Table I of Westrum and Pitzer 1949
@@ -140,6 +154,24 @@ def msd_at( f, t ):
     info = NC.createInfo( f'{f};temp={t}K' )
     return { a.atomData.displayLabel() : a.msd for a in info.atominfos }
 
+def entropy_scaled( f ):
+    # The relative change x of all phonon energies of data file f for which
+    # its harmonic entropy at 298.15 K equals S(298.16 K) of Westrum and
+    # Pitzer (softening_file), and the mass-weighted mean temperature factor
+    # (Aa^2) at 293 K of the curves scaled by 1 + x.
+    s0, _ = westrum_entropy()
+    x = float( compare.softening_file( f, [ 298.15 ], [ s0 / 2 ] )[0] )
+    c = NC.NCMATComposer( str( f ) )
+    info = NC.createInfo( str( f ) )
+    for di in info.dyninfos:
+        e0, e1 = di.vdosOrigEgrid()
+        c.set_dyninfo_vdos( di.atomData.displayLabel(),
+                            ( ( 1 + x ) * e0, ( 1 + x ) * e1 ),
+                            di.vdosOrigDensity() )
+    info = NC.directMultiCreate( c.create_ncmat(), 'temp=293K' ).info
+    msd = { a.atomData.displayLabel() : a.msd for a in info.atominfos }
+    return x, 8 * np.pi**2 * mass_weighted( msd )
+
 def plot_structures( plt ):
     inp = matutils.subdir( 'input' )
     m = NC.load( f'{matutils.subdir( "results" ) / fn};temp=293.15K'
@@ -180,8 +212,8 @@ def plot_vdos( plt ):
 
 def plot_msd( plt ):
     # msd of K, F and their mass-weighted mean, against Bbar/(8 pi^2) of
-    # Butt et al. 1993 at 293 K.
-    tb, bb, eb = butt()
+    # Butt et al. 1993 at 293 K (the Debye-model value of their Theta).
+    tb, bb, _ = butt()
     T = np.linspace( 10, 600, 60 )
     vf = vdos_files()
     msd = [ [ msd_at( f, t ) for t in T ] for _, f in vf ]
@@ -198,9 +230,10 @@ def plot_msd( plt ):
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, 600 )
     s = 8 * np.pi**2
-    axs[2].errorbar( [ tb ], [ bb / s ], eb / s, fmt = 'o', ms = 3,
-                     color = 'k', label = compare.measured(
-                         'Bbar/(8 pi^2), Butt et al. 1993' ) )
+    axs[2].plot( [ tb ], [ bb / s ], 'o', ms = 3, color = 'k',
+                 mfc = 'none', label = compare.measured(
+                     'Bbar/(8 pi^2), Butt et al. 1993 (Debye value of their'
+                     ' Theta 316 K)' ) )
     axs[0].set_ylabel( 'msd [Aa^2]' )
     axs[0].set_ylim( 0, None )
     fig.legend( loc = 'outside lower center', ncols = 2, frameon = False,
@@ -280,6 +313,13 @@ def plot_xs( plt ):
         axs[1].plot( wl, xs[1] / xs[0] - 1, color = f'C{i}', lw = 1,
                      label = t )
         sel = wl < 6.0
+        sc = [ NC.load( f'{f};temp={t}' ).scatter.xsect( wl = wl )
+               for _, f in files()[:2] ]
+        r = sc[1] / sc[0] - 1
+        print( f'{t}: proposed/data file - 1 of the scattering cross section'
+               f' (no absorption): {np.min( r[sel] ):+.4f} to'
+               f' {np.max( r[sel] ):+.4f} below 6 Aa, {r[-1]:+.4f} at'
+               f' {wl[-1]:g} Aa' )
         print( f'{t}: proposed/data file - 1 of the total cross section:'
                f' {np.min( xs[1][sel] / xs[0][sel] - 1 ):+.4f} to'
                f' {np.max( xs[1][sel] / xs[0][sel] - 1 ):+.4f} below 6 Aa,'
@@ -483,7 +523,7 @@ def plot_dispersion( plt, b ):
     plots.save( fig, 'dispersion.svg' )
 
 def summary():
-    _, bb, eb = butt()
+    tb, bb, th = butt()
     ph = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json' )
                      .read_text() )
     for lbl, f in files():
@@ -493,8 +533,12 @@ def summary():
         print( f'{lbl}: density {info.density:.4f} g/cm3, msd at 293K'
                f' [Aa^2]: ' + ', '.join( f'{k} {v:.5f}'
                                          for k, v in msd.items() )
-               + f', Bbar {bm:.3f} Aa^2 ({100 * ( bm / bb - 1 ):+.1f}%,'
-               f' {( bm - bb ) / eb:+.1f} sigma)' )
+               + f', Bbar {bm:.3f} Aa^2 ({100 * ( bm / bb - 1 ):+.1f}%'
+               ' against Butt et al.)' )
+        x, bs = entropy_scaled( f )
+        print( f'  energies scaled by {100 * x:+.2f}% to match S(298.16 K)'
+               f' of Westrum and Pitzer: Bbar {bs:.3f} Aa^2'
+               f' ({100 * ( bs / bm - 1 ):+.1f}%)' )
         for el in elements:
             E, g = compare.full_vdos( f, el )
             print( f'  {el}: mean energy {1e3 * np.trapezoid( E * g, E ):.2f}'
@@ -513,9 +557,18 @@ def summary():
     for t, ( to, lo, tc, lc ) in lowndes().items():
         print( f'Lowndes and Martin {t:g} K: TO {tc:g} cm-1 = {to:.2f} meV,'
                f' LO (LST) {lc:.1f} cm-1 = {lo:.2f} meV' )
+    print( f'Butt et al.: Bbar {bb:.2f} Aa^2, Theta {th:g} K, Debye value'
+           f' of Theta at {tb:g} K: {debye_bbar( th, tb ):.3f} Aa^2' )
     s0, e0 = westrum_entropy()
     print( f'Westrum and Pitzer: S(298.16 K) {s0:.2f}({100 * e0:.0f}) J/(K'
            ' mol KF)' )
+    T, cp = westrum()
+    sel = T > 25
+    for k, ( _, f ) in enumerate( files() ):
+        d = compare.cv_file( f, T[sel] ) / cp[sel] - 1
+        i = int( np.argmax( d ) )
+        print( f'{short( k )}: largest Cv/Cp-1 above 25 K'
+               f' {100 * d[i]:+.1f}% at {T[sel][i]:g} K' )
     for k, w in enumerate( westrum_numbers() ):
         print( f'{short( k )}: Cv/Cp-1 by range ' + ', '.join(
             f'{lo}-{hi} K {100 * x:+.1f}%' for ( lo, hi ), x in zip(
@@ -566,9 +619,14 @@ def validation( b, disp ):
     s0, e0 = westrum_entropy()
     at = { t : T.index( t ) for t in ( 100, 298.15, 1000 ) }
     ks = ( at[100], at[298.15], at[1000] )
-    _, bb, eb = butt()
+    _, bb, th = butt()
     bm = [ 8 * np.pi**2 * mass_weighted( msd_at( f, 293 ) )
            for _, f in files() ]
+    es = [ entropy_scaled( f ) for _, f in files() ]
+    Tw, cpw = westrum()
+    sel = Tw > 25
+    dw = compare.cv_file( files()[1][1], Tw[sel] ) / cpw[sel] - 1
+    iw = int( np.argmax( dw ) )
     lw = lowndes()
     to290, lo290 = lw[290.0][:2]
     sh = json.loads( ( matutils.subdir( 'output' ) / 'shellmodel.json' )
@@ -590,16 +648,21 @@ def validation( b, disp ):
         f' Pitzer 1949 on average over {rng} K ({fn}:'
         f' {by_range( w[1]["ranges"] )}), so it is soft at low energies. Its'
         f' mass-weighted mean temperature factor at 293 K is {bm[2]:.3f}'
-        f' Aa^2 ({fn}: {bm[1]:.3f}), against {bb:.2f}({100 * eb:.0f}) Aa^2'
-        ' measured (Butt et al. 1993). Its harmonic entropy at 298.15 K is'
+        f' Aa^2 ({fn}: {bm[1]:.3f}). Its harmonic entropy at 298.15 K is'
         f' {sd[at[298.15]]:.2f} J/(K mol KF) ({fn}: {sp[at[298.15]]:.2f}),'
-        f' against {s0:.2f}({100 * e0:.0f}) measured.' )
+        f' against {s0:.2f}({100 * e0:.0f}) measured (Westrum and Pitzer'
+        f' 1949): its phonon energies must change by {100 * es[2][0]:+.1f}%'
+        f' to match it ({fn}: {100 * es[1][0]:+.1f}%), giving a temperature'
+        f' factor of {es[2][1]:.3f} Aa^2 ({fn}: {es[1][1]:.3f}). So near room'
+        ' temperature it does better, at low temperatures worse.' )
     cp_comment = (
         'Adiabatic calorimetry of Westrum and Pitzer 1949 (Table I, 16 to'
         ' 323 K, accuracy 0.2%, several per cent at the lowest temperatures),'
         ' and NIST-JANAF table F-017 (based on them, at 100, 200, 298.15 and'
         f' 300 K). The harmonic Cv of {fn} is {by_range( w[1]["ranges"] )}'
-        f' from Cp on average over {rng} K, that of {PDB}'
+        f' from Cp on average over {rng} K (at most'
+        f' {100 * dw[iw]:+.1f}% above 25 K, at {Tw[sel][iw]:.0f} K), that of'
+        f' {PDB}'
         f' {by_range( w[2]["ranges"] )}, that of {OCLIMAX}'
         f' {by_range( w[0]["ranges"] )}. A harmonic Cv can not exceed Cp:'
         ' all curves are somewhat soft at low energies, those of the shell'
@@ -621,19 +684,26 @@ def validation( b, disp ):
         f' ({100 * w[1]["s298"]:+.1f}%), that of {PDB}'
         f' {sd[at[298.15]]:.2f} ({100 * w[2]["s298"]:+.1f}%) and that of'
         f' {OCLIMAX} {sf[at[298.15]]:.2f} ({100 * w[0]["s298"]:+.1f}%).'
+        f' To match it, the phonon energies of {fn} must change by'
+        f' {100 * es[1][0]:+.1f}%, those of {PDB} by {100 * es[2][0]:+.1f}%.'
         ' The NIST-JANAF entropy implies phonon energies which differ from'
         f' those of {fn} by {signed( sps[k] for k in ks )} at 100, 298.15 and'
         ' 1000 K, positive where the measured entropy is lower. Thermal'
         ' expansion and anharmonic softening raise the measured entropy'
-        ' above a harmonic one towards high temperatures. The only measured'
-        ' displacements found are a mean over K and F, which a plot of mean'
-        ' squared displacements per element can not show: the mass-weighted'
-        ' mean temperature factor of KF at 293 K of Butt et al. 1993 is B ='
-        f' {bb:.2f}({100 * eb:.0f}) Aa^2, against {bm[1]:.3f} Aa^2 from the'
-        f' curves of {fn} ({100 * ( bm[1] / bb - 1 ):+.1f}%),'
-        f' {bm[2]:.3f} Aa^2 from {PDB} ({100 * ( bm[2] / bb - 1 ):+.1f}%)'
-        f' and {bm[0]:.3f} Aa^2 from the OCLIMAX curves'
-        f' ({100 * ( bm[0] / bb - 1 ):+.1f}%).' )
+        ' above a harmonic one towards high temperatures. The'
+        ' mass-weighted mean temperature factor of KF at 293 K (a mean over'
+        ' K and F, which a plot of mean squared displacements per element'
+        ' can not show) is'
+        f' {bm[1]:.3f} Aa^2 from the curves of {fn}, {bm[2]:.3f} Aa^2 from'
+        f' {PDB} and {bm[0]:.3f} Aa^2 from the OCLIMAX curves. With their'
+        ' phonon energies scaled to match the entropy at 298.15 K of'
+        f' Westrum and Pitzer, {fn} gives {es[1][1]:.3f} Aa^2 and {PDB}'
+        f' {es[2][1]:.3f} Aa^2. The B = {bb:.2f} Aa^2 of Butt et al. 1993 is,'
+        ' within 1%, the Debye-model value of their Debye temperature of'
+        f' {th:g} K ({debye_bbar( th, 293 ):.2f} Aa^2),'
+        ' taken from Beg et al. 1981 and from Buhrer 1970, whose only Debye'
+        ' temperatures are those of shell model IV. So it is not an'
+        ' independent check of these curves.' )
     msd2 = max( d['max_second_difference'] for k in ( 'shell', 'phonondb' )
                 for d in b[k].values() )
     line_reason = (

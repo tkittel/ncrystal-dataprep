@@ -24,10 +24,11 @@
 
 # Writes results/Ag_sg225.ncmat: the header rewritten, the data lines as in
 # the file of NCrystal 4.4.6 (cell of Wyckoff 1963, COD 9008459, and the VDOS
-# curve of Hart et al. 2017). For comparisons only (output/): the VDOS of
-# the fourth neighbour Born-von Karman model of silver at 296 K of
-# Kamitakahara and Brockhouse 1969, computed here. The eighth neighbour
-# model of Table 5 of Dutton et al. 1972 is compared in plots.py.
+# curve of Hart et al. 2017). Also the proposed data file output/Ag_sg225.ncmat
+# (the same cell): the VDOS of the fourth neighbour Born-von Karman model of
+# silver at 296 K of Kamitakahara and Brockhouse 1969, computed here (a new
+# VDOS is a decision for the maintainer, see docs/process.md). The eighth
+# neighbour model of Table 5 of Dutton et al. 1972 is compared in plots.py.
 
 import csv
 import functools
@@ -35,7 +36,6 @@ import functools
 from ncdataprep import bvk, matutils
 
 fn = 'Ag_sg225.ncmat'
-fn_bvk = 'Ag_sg225_bvk_kamitakahara1969.ncmat'
 mass = 107.87
 
 header = """
@@ -104,20 +104,38 @@ fourth neighbour Born-von Karman model of silver (Table 1) of:
 fitted there to the phonons they measured by neutron spectrometry at 296K.
 It fits the phonons measured at room temperature by Drexel (Z. Physik 255
 (1972) 281) with an rms deviation of 0.15THz. Against the heat capacities
-evaluated in [1], its harmonic heat capacity is 4 to 8% too high from 10
-to 30K (phonons at room temperature are softer than at low temperature).
-Its mean squared displacement at 293K, 0.0090Aa^2, is 10% below that of
-the measured Debye-Waller factor, B=0.79(2)Aa^2 [2] (0.0100(3)Aa^2).
+evaluated in [1], its harmonic heat capacity is 2 to 8% too high from 5
+to 30K (phonons at room temperature are softer than at low temperature),
+and its entropy is 0.2% high at 298K.
+
+Near q=0 the fit is stiffer than silver at room temperature: its shear
+constants C44=51.7GPa and (C11-C12)/2=16.5GPa are 12% and 9% above the
+adiabatic elastic constants at 300K (46.1 and 15.2GPa, Neighbours and
+Alers, Phys. Rev. 111 (1958) 707), close to those at 0K (51.1 and
+17.1GPa), while its C11=124.8GPa is 5% below that at 0K. So its Debye
+temperature at 0K, 225.7K, agrees with the calorimetric 226.6K in part by
+chance. Modes below 6meV give 28% of its mean squared displacement at
+293K: with their energies 5% lower it would be 3% higher.
+
+That displacement, 0.0090Aa^2, is 10% below that of the measured
+Debye-Waller factor, B=0.79(2)Aa^2 [2] (0.0100(3)Aa^2, the mean of five
+diffraction studies, whose typical error Sears and Shelley, Acta Cryst.
+A47 (1991) 441, put at 7%), and 3% below the 0.0093Aa^2 of the model of
+Sears and Shelley fitted to a phonon density of states from the measured
+dispersion.
 """
 
-def dutton_shells():
+def dutton_shells( yz7 = None ):
     # Force constant matrices (N/m) of silver, Table 5 of Dutton et al. 1972
     # (dyn/cm), matrices as under their Table 4 for the neighbour at a/2
-    # (h,k,l), h >= k >= l >= 0.
+    # (h,k,l), h >= k >= l >= 0. yz7 (dyn/cm) replaces 7YZ, printed 0 where
+    # constraint [3] of their Table 4, 3(7YZ) = 7XY, gives 44/3.
     f = matutils.subdir( 'input' ) / 'dutton1972_table5.csv'
     rows = csv.DictReader( r for r in f.read_text().splitlines()
                            if not r.startswith( '#' ) )
     c = { r['AFC'] : 1e-3 * float( r['Ag'] ) for r in rows }
+    if yz7 is not None:
+        c['7YZ'] = 1e-3 * yz7
     return [ bvk.shell( ( 1, 1, 0 ), xx = c['1XX'], xy = c['1XY'],
                         zz = c['1ZZ'] ),
              bvk.shell( ( 2, 0, 0 ), xx = c['2XX'], yy = c['2YY'] ),
@@ -162,7 +180,8 @@ def bvk_model( n = 64 ):
                               4 )
 
 def main():
-    # Only the header changes: the data lines stay as in the earlier file.
+    # results/: only the header changes, the data lines are those of the
+    # file of NCrystal 4.4.6.
     src = matutils.subdir( 'input' ) / fn
     matutils.write_ncmat_text( matutils.with_header( src, header ), fn )
     import NCrystal as NC
@@ -176,7 +195,7 @@ def main():
     c.set_cellsg_cubic( 4.0862, spacegroup = 225 )
     c.set_atomsites( [ ( 'Ag', 0, 0, 0 ) ] )
     c.set_dyninfo_vdos( 'Ag', ( E[0], E[-1] ), g )
-    matutils.write_ncmat( c, fn_bvk, where = 'output' )
+    matutils.write_ncmat( c, fn, where = 'output' )
 
 if __name__ == '__main__':
     main()

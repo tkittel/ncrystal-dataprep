@@ -259,6 +259,11 @@ def numbers():
             'dE_mono21' : compare.softening_file( f, at, sm ),
             's_desorbo' : sc / sd - 1,
             'dE_desorbo' : compare.softening_file( f, at, sd ),
+            # The same at 50 K, the lowest row of the entropy of DeSorbo.
+            's50' : compare.entropy_file( f, [ 50.0 ] )[0] / dS[50] - 1,
+            'dE50' : compare.softening_file( f, [ 50.0 ], [ dS[50] ] )[0],
+            'cv50' : compare.cv_file( f, [ 50.0 ] )[0] / ( CAL * desorbo_cp[
+                desorbo_T.index( 50 ) ] ) - 1,
             'theta0' : compare.theta0_e2( f ) }
     return out
 
@@ -448,7 +453,11 @@ def validation():
         f' {pct( sm / ( CAL * desorbo_S[-1] ) - 1 )} lower at 300 K: {fn} is'
         f' {pct( f["s_mono21"][i300] )} below that, the Materials Project'
         f' spectrum {pct( m["s_mono21"][i300] )} above. Below 150 K the'
-        ' entropy is less than 0.3 J/(K mol) and tests little.' )
+        ' entropy is less than 0.3 J/(K mol) and tests little: at 50 K'
+        f' {fn} is {pct( f["s50"] )} below that of DeSorbo, which would mean'
+        f' phonon energies {100 * abs( f["dE50"] ):.1f}% too high, while its'
+        f' Cv is {pct( f["cv50"] )} above his Cp there, which would mean them'
+        ' too low.' )
     return f"""\
 # Validation of {fn} against measured total cross sections,
 # displacements, heat capacity and entropy.

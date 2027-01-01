@@ -24,17 +24,29 @@
   (`output/NaCl_sg225_SodiumChloride.ncmat`). Its msd at
   293 K is -2% (Na) and -3% (Cl) from the values recommended by Butt et
   al. 1993 (file +9% and +13%), its entropy at 298.15 K -0.1% from Archer
-  1992 (file +0.8%), its heat capacity -1 to +11% from the measured one
-  below 20 K (file +42 to +69%), and its Debye temperature at 0 K 314 K,
-  as measured. It gives the 9 frequencies measured at Gamma, X and L at
-  300 K with an rms deviation of 2.0%. The validation page is written for
-  this proposed file as the data file.
+  1992 (file +0.8%). Its heat capacity matches the measured one below 6 K
+  (-1.2 to +1.4%), but from 8 to 40 K its harmonic Cv is +6.6 to +10.9%
+  above the measured Cp, 7 to 11 standard errors, which a harmonic Cv can
+  not be (file +42 to +69% below 20 K). Its Debye temperature at 0 K, 314
+  K, equals the calorimetric one by coincidence: fitted at 300 K, the
+  model has elastic constants which give 316 K, between the 306 K of
+  those at room temperature and the 322 K of those measured at 4.2 K. It gives the 9
+  frequencies measured at Gamma, X and L at 300 K, to which it was
+  fitted, with an rms deviation of 2.0%. The validation page is written
+  for this proposed file as the data file.
+- **No candidate passes all checks.** The shell model II and phonondb fail
+  the heat capacity below 40 K (Cv above Cp by up to 11% and 29%), the
+  shell model 2 of Raunio and Rolandson fails the msd at 293 K (-9% and
+  -6% from Butt et al.) and lies 5 to 7% below the heat capacity under 6
+  K. The shell model II is proposed as the best near room temperature,
+  where the material is mostly used.
 - Also judged: the phonondb entry mp-22862 (PBEsol, with Born charges,
   `output/NaCl_sg225_SodiumChloride_phonondb.ncmat`): msd +1% and +4%,
   entropy at 298.15 K -0.1%, equal at room temperature, but its transverse
   acoustic phonons are 6% below those measured at 80 K, so its heat
   capacity is +19 to +29% from the measured one below 20 K, and it gives
-  the frequencies at 300 K with 4.0% rms.
+  the frequencies at 300 K with 4.0% rms (the shell model II 2.0%, a fit
+  to them).
 - Alternative for cryogenic use: the shell model 2 of Raunio and Rolandson
   1970, fitted to the phonons measured at 80 K and recalculated from their
   parameters (`output/NaCl_sg225_SodiumChloride_raunio.ncmat`). Its heat capacity is
@@ -144,7 +156,7 @@ about half a grid step and broadened below 8 meV (OCLIMAX processing).
   doi:10.1098/rspa.1969.0021: TO frequency (178 and 164 cm^-1), eps0 and
   eps_inf at 2 and 290 K (Tables 1 to 3), and the Szigeti charge e*/e
   (Table 7: 0.76 at 2 K, 0.77 at 290 K). The Lyddane-Sachs-Teller
-  relation gives LO 271.4 and 261.1 cm^-1. The Szigeti charge gives the
+  relation gives LO 271.1 and 261.0 cm^-1. The Szigeti charge gives the
   Born charge e*(eps_inf+2)/3 = 1.102 (2 K) and 1.111 (290 K), against
   1.089 of phonondb.
 - R. E. Schmunk and D. R. Winder, J. Phys. Chem. Solids 31 (1970) 131,
@@ -154,8 +166,13 @@ about half a grid step and broadened below 8 meV (OCLIMAX processing).
   and III fitted to the dispersion at 300 K (Table 2), and the room
   temperature elastic constants they fitted to (averages of five sets,
   C11, C12, C44 = 4.94(5), 1.28(5), 1.280(11) x 1e11 dyn/cm^2, p. 136).
-  Their dispersion curves are in a figure only (not used). Model II was
-  fitted with reduced weight on the elastic constants (p. 136). Model III
+  Their dispersion curves are in a figure only (not used). The models
+  were fitted to the dispersion, the elastic constants and the high
+  frequency dielectric constant, model II with reduced weight on the
+  elastic constants (p. 136). The authors prefer model III (14
+  parameters), which also fits the elastic constants and from which they
+  calculate the frequency distribution, and state that models II and III
+  differ very little along the symmetry directions (p. 137). Model III
   needs the three extra parameters of Cochran et al. for PbTe, which
   `ncdataprep.rocksalt` does not take, so model II is the one
   recalculated.
@@ -211,12 +228,21 @@ Five candidates:
 | Cl | 0.02023 | 0.01853 | 0.01672 | 0.01787 | 0.01741 Aa^2 | 16.43 | 16.61 | 17.15 | 16.51 | 16.72 meV |
 
 (msd from NCrystal for the curves. phonopy gives 0.02164 and 0.01816 for
-phonondb on its 49^3 mesh, the NCrystal values of the curves are 2% higher
-from the E^2 extension below 2 meV.) The mean energies differ by 3% at
-most, but the low energies set the msd and the heat capacity below 40 K:
+phonondb on its Gamma-centred 49^3 mesh, 2% below the NCrystal values of
+the curves: the mesh sum leaves out Gamma and samples the small wave
+vectors around it, where the 1/E^2 weight is largest, too coarsely, so
+it converges from below (Na 0.02136, 0.02155, 0.02164 and 0.02172
+Aa^2 on 25^3, 37^3, 49^3 and 65^3 meshes, 0.0220 extrapolated linearly
+in 1/n from the last two, Cl 0.0185, within 0.4% of the curves).) The
+mean energies differ by 3% at most, but the low energies set the msd and the heat capacity below 40 K:
 the Debye temperature at 1 K is 266 K for the file, 295 K for phonondb,
 321 K for the Materials Project, 320 K for the shell model 2 and 314 K
-for the shell model II, against 314 K measured at 2.95 K. The elastic
+for the shell model II, against 314 K measured at 2.95 K. For the shell
+model II this is a coincidence: fitted at 300 K, with reduced weight on
+the elastic constants, its elastic constants (C11, C12, C44 = 51.4,
+11.6, 13.7 GPa) give 316 K, above the 306 K of the room temperature
+averages it was fitted to and below the 322 K of those at 4.2 K. The
+elastic
 constants of Fugate and Schuele give 322.0 K at 4.2 K and 320.7 K at
 77.3 K (Christoffel average over directions), 2.5% above the calorimetric
 value (their c11 and c12 at 4.2 K are 1.8% and 6% above those of Lewis et
@@ -244,7 +270,7 @@ and deviation):
 | | Gamma TO | Gamma LO | X LO | X TO | X LA | X TA | L LO | L LA | L TA | rms | mean |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | measured | 4.90(10) | 7.85(20) | 5.46(12) | 5.22(10) | 4.28(8) | 2.60(7) | 6.77(20) | 5.22(10) | 3.53(8) | | |
-| shell model II (proposed) | 4.95 | 7.70 | 5.36 | 5.10 | 4.26 | 2.54 | 6.53 | 5.22 | 3.46 | 2.0% | -1.5% |
+| shell model II (proposed, fitted) | 4.95 | 7.70 | 5.36 | 5.10 | 4.26 | 2.54 | 6.53 | 5.22 | 3.46 | 2.0% | -1.5% |
 | phonondb | 5.05 | 7.68 | 5.63 | 5.30 | 4.03 | 2.39 | 6.50 | 5.17 | 3.49 | 4.0% | -1.6% |
 | shell model 2 | 5.12 | 7.79 | 5.71 | 5.38 | 4.28 | 2.57 | 6.73 | 5.32 | 3.58 | 2.5% | +1.4% |
 | Materials Project | 5.03 | 7.66 | 5.59 | 5.28 | 4.09 | 2.46 | 6.52 | 5.13 | 3.46 | 3.1% | -1.5% |
@@ -313,8 +339,13 @@ Against NIST-JANAF the entropy implies phonon energies +5.5% (file),
 +3.9% (phonondb), +0.1% (shell model 2), +3.1% (Materials Project) and
 +3.4% (shell model II) from those of the curves at 100 K, +1.6%, +0.2%,
 -3.2%, -0.4% and +0.2% at 298.15 K. The proposed shell model II is too
-soft from 10 to 60 K (Cv up to +10%), as a model fitted at 300 K is
-expected to be, but less so than phonondb.
+soft from 8 to 60 K (Cv up to +11% above the measured Cp, 7 to 11
+standard errors from 8 to 40 K), as a model fitted at 300 K is expected
+to be, but less so than phonondb. A harmonic Cv above Cp is wrong
+whatever Cp - Cv is, so the shell model II fails this check. The shell
+model 2 passes it from 8 to 40 K (within 2.6%, at most 2.6 standard
+errors) but is 5 to 7% below Cp under 6 K and fails the msd at 293 K
+(Displacements). No candidate passes both.
 Above 300 K Cp exceeds the harmonic Cv of all candidates alike (thermal
 expansion of NaCl, Cp - Cv about 5% at 298 K).
 
@@ -341,8 +372,10 @@ Aa^2, phonondb 0.00765 and 0.00611, the shell model 2 0.00708 and
 ### Cross sections
 
 Total cross sections of the proposed file and the file of NCrystal 4.4.6
-differ by less than 0.1% from 1 to 10 Aa at 293 and 77 K (Cl absorption
-dominates). The Bragg cross section from 0.9 to 1.1 Aa is 13.6% higher
+differ by less than 0.1% from 1 to 10 Aa at 293 and 77 K, as the
+absorption of Cl dominates. The scattering cross section alone differs
+by -1.1% (at 6.5 Aa) to +0.5% (at 3.2 Aa) at 293 K, and by -0.4% to
++0.2% at 77 K. The Bragg cross section from 0.9 to 1.1 Aa is 13.6% higher
 at 293 K (5.1% at 77 K), from the smaller msd (phonondb +8.0%, shell
 model 2 +17.8%, Materials Project +11.8%).
 
@@ -399,10 +432,12 @@ B12: the equilibrium of the lattice gives B12 = -(2/3) alpha_M Z^2 - 2
 at r0), and B'' adds to it in the equations of motion. Checks:
 
 - with the erratum, models 1 and 2 give the 78 frequencies at 80 K with
-  standard errors of 0.035 and 0.036 x 1e13 rad/s, the published SE
-  being 0.035 and 0.034 (without the erratum 0.107 and 0.098),
-- model 3 gives 0.134 against the published 0.039, with or without the
-  erratum (its second neighbour constants, A = -0.058 and B = 0.009
+  standard errors of 0.037 and 0.039 x 1e13 rad/s, the published SE
+  being 0.035 and 0.034 (SE as defined on p. 2099, the sum of squares
+  divided by N - K, with K = 9 and 11 parameters), without the erratum
+  0.113 and 0.106,
+- model 3 gives 0.142 against the published 0.039 (0.146 without the
+  erratum: its second neighbour constants, A = -0.058 and B = 0.009
   e^2/2v, are small, so the exchange hardly changes it). Not traced, it
   does not affect model 2,
 - model 2: TO 5.117 and LO 7.789 THz at Gamma (measured at 80 K 5.173
@@ -419,8 +454,8 @@ Na-Na, which contradicts the sentence. `ncdataprep.rocksalt` and
 alpha1 = 0.18 and d1 = -0.031, the small polarisability of the cation),
 so the two cannot both hold here. The frequencies decide: with the large
 constant A = 0.56 e^2/2v on Na-Na (as printed) the standard errors of
-models 1 and 2 are 0.107 and 0.098, on Cl-Cl (erratum) 0.035 and 0.036,
-the published values. The exchange of the erratum therefore applies to
+models 1 and 2 are 0.113 and 0.106, on Cl-Cl (erratum) 0.037 and 0.039,
+close to the published 0.035 and 0.034. The exchange of the erratum therefore applies to
 the sentence on p. 2099 as well (model 1: Cl-Cl only, model 3: Na-Na
 only). This also fits the physics: the overlap of the large Cl ions at
 the second neighbour distance (3.99 Aa) is the expected second neighbour
@@ -438,9 +473,12 @@ Cowley et al. 1963 with A', B' between the positive ions (Na) and A'', B''
 between the negative ions (Cl), polarisabilities in units of v. With
 that assignment the script gives C11, C12, C44 = 5.14, 1.16, 1.37 x 1e11
 dyn/cm^2, the printed 5.149, 1.164, 1.371 (model I: 5.01, 1.16, 1.25
-against 5.021, 1.164, 1.250). With the ions exchanged the elastic
-constants are further off. B12 is printed (B = -0.971), so no
-equilibrium condition is applied. The cell is that of Fugate and Schuele
+against 5.021, 1.164, 1.250). Exchanging the second neighbour
+constants of the ions changes the elastic constants by at most 0.1%, so
+they do not decide the assignment. The zone boundary does: as printed,
+X LO 5.36 and L LA 5.22 THz, with the ions exchanged 5.98 and 4.60 THz,
+against 5.46(12) and 5.22(10) measured at 300 K (their Table 1). B12 is
+printed (B = -0.971), so no equilibrium condition is applied. The cell is that of Fugate and Schuele
 at 295 K. Mesh, broadening and E^2 extension as for model 2.
 
 ## Open issues

@@ -351,6 +351,9 @@ def validation():
         f' {pct( xs[( NEW, 20.0 )][4][1] )} (20 K) and'
         f' {pct( xs[( NEW, 293.0 )][4][1] )} (293 K) from the measured ones'
         ' on average.' )
+    def rng( d ):
+        v = [ 100 * d[t] for t in ( 100.0, 200.0, 298.15 ) ]
+        return f'{min( v ):.1f} to {max( v ):.1f}%'
     cp_comment = (
         'NIST-JANAF table H-056, based up to 300 K on the calorimetry of'
         ' Sinke and Hildenbrand (25 to 300 K, unpublished), and Cp from 298'
@@ -361,7 +364,9 @@ def validation():
         f' and 298.15 K, that of phonondb {pct( th[ALT]["cv"][100.0] )},'
         f' {pct( th[ALT]["cv"][200.0] )} and {pct( th[ALT]["cv"][298.15] )}.'
         ' A harmonic Cv should not exceed Cp, which points to phonon energies'
-        ' a little too low in both, more so in phonondb. At 298.15 K Cv is'
+        ' too low in both, more so in phonondb: by the entropy of NIST-JANAF'
+        f' at 100 to 298.15 K by {rng( th[NEW]["s"] )} in {fn} and'
+        f' {rng( th[ALT]["s"] )} in phonondb. At 298.15 K Cv is'
         f' {pct( th[NEW]["cvb"][298.15] )} ({fn}) and'
         f' {pct( th[ALT]["cvb"][298.15] )} (phonondb) from Cp of Bogdanovic'
         ' et al. 1999, so above about 300 K Cp exceeds Cv (thermal expansion,'

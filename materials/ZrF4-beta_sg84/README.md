@@ -191,8 +191,10 @@ directly. It tests the method: the Materials Project phonons of beta are
 their entropy implies phonon energies 3.8% too low at 298.15K. If the
 calculation of alpha errs alike, its lowest modes are too soft too, as
 the Zr msd suggests. The released curves are 51% above the Cp of beta at
-20K, although alpha has fewer low energy modes than beta in the
-calculation.
+20K and 15% at 30K, and the entropy of beta implies phonon energies 46%
+above theirs at 20K and 21% at 30K, although alpha has fewer low energy
+modes than beta in the calculation: their soft and imaginary modes give
+far too many low energy modes.
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 

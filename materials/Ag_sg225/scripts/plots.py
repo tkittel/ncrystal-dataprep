@@ -25,8 +25,10 @@
 # Plots for the README: Bragg cross sections of the structures compared,
 # heat capacity and entropy against the evaluation of Furukawa et al. 1968
 # (with the phonon energies the entropy implies), msd against the measured
-# Debye-Waller factor, and total cross sections against EXFOR. Also the
-# files for ncrystal-datalib: validation plots and data from publications.
+# Debye-Waller factor, and total cross sections against EXFOR, for the file
+# of NCrystal 4.4.6 (results/) and the proposed output/Ag_sg225.ncmat. Also
+# the files for ncrystal-datalib: validation plots (written for the proposed
+# file) and data from publications.
 
 import csv
 import itertools
@@ -65,8 +67,10 @@ butt = ( 0.79, 0.02 )
 
 # V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441, Table 1, Ag:
 # nu_m (THz), T_m (K), f_-2, f_2 of their model of the Debye-Waller factor,
-# fitted to a phonon density of states from measured dispersion.
+# fitted to a phonon density of states from measured dispersion. On p. 441
+# they put the typical error of the values compiled by Butt et al. at 7%.
 sears = ( 5.09, 244, 4.131, 0.458 )
+sears_err = 0.07
 
 exfor_sets = ( ( '11762003', 'Allen 1954' ), ( '11139004', 'Havens 1946' ),
                ( '31550002', 'Kim 2004' ), ( '11947002', 'Wood 1956' ),
@@ -76,11 +80,12 @@ def stdlib():
     return matutils.subdir( 'results' ) / fn
 
 def bvk_file():
-    return matutils.subdir( 'output' ) / produce.fn_bvk
+    # The proposed data file.
+    return matutils.subdir( 'output' ) / fn
 
 def bvk_label():
-    return compare.candidate( 'Born-von Karman, 4 neighbours, Kamitakahara'
-                              ' and Brockhouse 1969' )
+    return compare.proposed( 'Born-von Karman, 4 neighbours, Kamitakahara'
+                             ' and Brockhouse 1969' )
 
 def read_csv( name ):
     lines = [ ln for ln in ( matutils.subdir( 'input' ) / name ).read_text()
@@ -151,6 +156,8 @@ def bvk_numbers():
     models = [ ( f'Drexel lmax={k}', drexel_shells( f'lmax{k}' ) )
                for k in range( 1, 5 ) ]
     models.append( ( 'Dutton et al. Table 5', produce.dutton_shells() ) )
+    models.append( ( 'Dutton et al. Table 5, 7YZ 44/3',
+                     produce.dutton_shells( 44 / 3 ) ) )
     models.append( ( 'Kamitakahara and Brockhouse',
                      produce.kamitakahara_shells() ) )
     models.append( ( 'Kamitakahara and Brockhouse, 3YZ +0.005',
@@ -244,9 +251,28 @@ def low_t_numbers():
         print( f'{name}, slopes: Debye temperature {t:.1f} K, sound'
                ' velocities ' + ', '.join(
                    ' '.join( f'{w:.0f}' for w in u ) for u in v ) )
+        # Elastic constants of the slopes: C11 and C44 from L and T along
+        # [001], C' from the slow T along [110].
+        c11, c44, cp = ( rho * x**2 / 1e9 for x in ( v[0][2], v[0][0],
+                                                      v[1][0] ) )
+        print( f'  elastic constants of the slopes: C11 {c11:.1f}, C12'
+               f' {c11 - 2 * cp:.1f}, C44 {c44:.1f}, (C11-C12)/2 {cp:.2f} GPa' )
     print( f'Debye temperature at 0 K: calorimetric (Martin) {th[0]:g} K,'
            f' file {compare.theta0( *compare.full_vdos( stdlib() ) ):.1f}'
-           ' K' )
+           f' K, proposed file {compare.theta0_e2( bvk_file() ):.1f} K (E^2'
+           f' law below its first point), '
+           f'{compare.theta0( *compare.full_vdos( bvk_file() ) ):.1f} K'
+           ' (curve as extended)' )
+    # Share of the msd at 293.15 K of the modes below 6 meV in the model of
+    # Kamitakahara and Brockhouse, and the msd with their energies 5% lower.
+    E, w = produce.bvk_model()
+    e6 = np.where( E < 6, 0.95 * E, E )
+    m = bvk.msd( ( E, w ), mass, 293.15 )
+    lo = m - bvk.msd( ( np.where( E < 6, np.inf, E ), w ), mass, 293.15 )
+    d6 = bvk.msd( ( e6, w ), mass, 293.15 ) / m - 1
+    print( f'Kamitakahara and Brockhouse: modes below 6 meV give'
+           f' {100 * lo / m:.1f}% of the msd at 293.15 K, with their energies'
+           f' 5% lower the msd is {100 * d6:+.1f}%' )
     return out
 
 def plot_dispersion( plt ):
@@ -304,9 +330,16 @@ def thermo():
                                np.asarray( furukawa_S ) - g * T,
                                'Furukawa et al. 1968, less gamma T', 300 )
     dc, ds = dev[lbl]
-    for t, c, s in zip( T, dc, ds, strict = True ):
+    bc, bs = dev[bvk_label()]
+    for t, c, s, c2, s2 in zip( T, dc, ds, bc, bs, strict = True ):
         print( f'T={t:g}K: Cv/(Cp-gamma T)-1 {c:+.3f}, phonon energies from '
-               f'entropy {100 * s:+.1f}%' )
+               f'entropy {100 * s:+.1f}%, proposed file {c2:+.3f} and'
+               f' {100 * s2:+.1f}%' )
+    S = np.asarray( furukawa_S ) - g * T
+    print( 'proposed file, S/S-1: ' + ', '.join(
+        f'{t:g}K {x:+.4f}' for t, x in zip(
+            T, compare.entropy_file( bvk_file(), T ) / S - 1, strict = True )
+        if t >= 5 ) )
     return dict( zip( T, ds, strict = True ) )
 
 def scaled( s, t, cfg = '' ):
@@ -337,6 +370,14 @@ def effect( d ):
                                  zip( m.scatter.xsect( wl = wl ), ref,
                                       strict = True ) )
                + f', total at most {100 * dt:.2f}% different' )
+    for t in ( 77, 293.15 ):
+        wlt = np.geomspace( 0.3, 10, 50 )
+        r = compare.total_xs( review.load( bvk_file(), temp = t ), wlt
+                              ) / compare.total_xs( review.load(
+                                  stdlib(), temp = t ), wlt ) - 1
+        print( f'proposed file against the file, total cross sections at'
+               f' {t:g} K, 0.3 to 10 Aa: {100 * r.min():+.2f}% to'
+               f' {100 * r.max():+.2f}%' )
 
 def plot_msd():
     b = 8 * np.pi**2
@@ -348,9 +389,18 @@ def plot_msd():
                      [ ( 'model of Sears and Shelley 1991', 293,
                          { el : float( sears_msd( 293 ) ) } ) ],
                      tmax = 400 )
-    print( f'msd at 293K: file {review.msd_at( stdlib(), 293 )[el]:.5f}, '
-           f'Butt et al. {butt[0] / b:.5f}({butt[1] / b:.5f}), Sears and '
-           f'Shelley {sears_msd( 293 ):.5f} Aa^2' )
+    ms = float( sears_msd( 293 ) )
+    mb = butt[0] / b
+    print( f'msd at 293K: Butt et al. {mb:.5f}({butt[1] / b:.5f}), Sears and '
+           f'Shelley {ms:.5f} Aa^2' )
+    for name, f in ( ( 'file', stdlib() ), ( 'proposed file', bvk_file() ) ):
+        m = review.msd_at( f, 293 )[el]
+        print( f'  {name} {m:.5f} Aa^2: Butt et al.'
+               f' {100 * ( m / mb - 1 ):+.1f}%'
+               f' ({( m - mb ) / ( butt[1] / b ):+.1f} of their standard'
+               f' deviation, {( m - mb ) / ( sears_err * mb ):+.1f} of the 7%'
+               f' error of Sears and Shelley), Sears and Shelley'
+               f' {100 * ( m / ms - 1 ):+.1f}%' )
 
 def plot_exfor( plt ):
     m = review.load( stdlib() )
@@ -469,37 +519,36 @@ comments = {
     at 1 to 2 eV.""",
     'COMMENT_CP' : """The values selected by Furukawa et al. 1968 from the
     calorimetry of silver, less the electronic part. The phonon spectrum
-    of Ag_sg225.ncmat, a calculation at 0 K with the PBE functional at a
-    lattice parameter 1.8% above the measured one, is too soft: its
-    harmonic heat capacity exceeds the measured one by 27 to 34% from 5
-    to 25 K, 11% at 50 K and 3% at 100 K, which a harmonic heat capacity
-    can not do. Above, Cp exceeds the harmonic Cv by thermal expansion
-    and anharmonicity, so the entropy plot is the better test there. The
-    Born-von Karman model of Kamitakahara and Brockhouse 1969, fitted to
-    the dispersion measured at 296 K, is 2, 5, 8 and 6% above the measured
-    Cp at 5, 10, 20 and 30 K and 3% at 50 K. It is not proposed
-    for its displacements (below). The measured Cp of Martin 1966 from 3
-    to 30 K (as compiled by Smith and Fickett 1995) agrees with the
-    evaluation within 0.8% and confirms the excess of Ag_sg225.ncmat
-    (+54% at 3 K, +30 to 34% at 5 to 20 K). Its Debye temperature at 0
-    K, 226.6 K, agrees with 227.0 K from the elastic constants at 0 K, against
-    145.9 K of Ag_sg225.ncmat and 225.4 K of the model.""",
+    of Ag_sg225.ncmat is that of the force constants fitted by
+    Kamitakahara and Brockhouse 1969 to the dispersion measured at 296 K.
+    The phonons of silver stiffen on cooling, so its harmonic heat
+    capacity is 1.7, 4.5, 8.0, 6.3 and 2.7% above the measured Cp at 5,
+    10, 20, 30 and 50 K, which a harmonic heat capacity can not do. Above
+    100 K Cp exceeds the harmonic Cv by thermal expansion and anharmonicity
+    (by 3.4% at 298 K), so the entropy plot is the better test there. The
+    measured Cp of Martin 1966 from 3 to 30 K (as compiled by Smith and
+    Fickett 1995) agrees with the evaluation within 0.8%. Its Debye
+    temperature at 0 K, 226.6 K, agrees with 227.0 K from the elastic
+    constants at 0 K and with 225.7 K of Ag_sg225.ncmat, in part by
+    chance: near q = 0 the force constants have the shear constants of 0
+    K, 12% (C44) and 9% ((C11-C12)/2) above those at 300 K, and a C11 5%
+    below that at 0 K.""",
     'COMMENT_S' : """The entropy at a temperature tests the phonon
-    energies there. Ag_sg225.ncmat is above the evaluated entropy at all
-    temperatures: its phonon energies are too low by 9.6% at 50 K, 9.3%
-    at 100 K, 8.4% at 200 K and 7.2% at 298 K. With its energies scaled
-    by 1.072 (the entropy at 298 K), its Bragg cross sections at 293 K
-    would be 15%, 12% and 9% higher at 0.5, 0.8 and 1 Aa wavelength.""",
+    energies there (no Cp - Cv correction is needed). Ag_sg225.ncmat is
+    0.2% above the evaluated entropy at 298 K, 1.1% at 200 K, 2.6% at 100 K
+    and 4.9% at 50 K: it implies phonon energies too low by 0.4% at 298 K,
+    1.5% at 200 K and 2.1 to 2.5% from 20 to 100 K, as the phonons of
+    silver stiffen on cooling.""",
     'COMMENT_MSD' : """Butt et al. 1988 recommend B = 0.79(2) Aa^2 at
-    293 K from several diffraction studies, a mean squared displacement of
-    0.0100(3) Aa^2. Ag_sg225.ncmat gives 0.0109 Aa^2, 9% more, as
-    expected from its too soft phonon spectrum. Scaled to the evaluated
-    entropy at 298 K, the spectrum gives 0.0095 Aa^2 (5% below the
-    measurement), and a model fitted to the phonon density of states from
-    the measured dispersion (Sears and Shelley 1991) 0.0093 Aa^2. The
-    Born-von Karman model of Kamitakahara and Brockhouse 1969, fitted to
-    the measured dispersion, gives 0.0090 Aa^2, 10% below the
-    measurement.""",
+    293 K, the mean of five diffraction studies, a mean squared
+    displacement of 0.0100(3) Aa^2. Sears and Shelley 1991 put the typical
+    error of such values at 7%. Ag_sg225.ncmat gives 0.0090 Aa^2, 10%
+    below, 1.5 times that error, and 3% below the 0.0093 Aa^2 of the
+    model of Sears and Shelley fitted to a phonon density of states from
+    the measured dispersion. Its modes below 6 meV give 28% of its mean
+    squared displacement at 293 K, and near q = 0 they have the shear
+    stiffness of 0 K, 9 to 12% above that at 300 K: with their energies
+    5% lower the displacement would be 3% higher.""",
 }
 
 def ref( authors, title, publication, year, doi ):

@@ -1,7 +1,7 @@
 summary = """
 Silver in its fcc structure, stable from 0 to 1235K, with a=4.0862Aa (Wyckoff 1963, COD 9008459). The site is cubic, so displacements are isotropic.
 
-The VDOS is a calculation at 0K with the PBE functional (Hart et al. 2017), at a lattice parameter 1.8% above the measured one, and is too soft. Against the calorimetry evaluated by Furukawa et al. (1968) and of Martin (1966) its heat capacity is 27 to 34% too high from 5 to 25K (Debye temperature 146K, measured 227K), and its entropy implies phonon energies 7 to 9% too low from 100 to 298K. Its mean squared displacement at 293K, 0.0109Aa^2, is 9% above the measured 0.0100(3)Aa^2 (Butt et al. 1988). Force constants fitted to the measured dispersion (Kamitakahara and Brockhouse 1969) give a heat capacity within 8% from 5K and an entropy within 2.6% from 100 to 298K, but an msd of 0.0090Aa^2, 10% below the measurement. NCrystal models absorption as 1/v, so the Ag-109 resonance at 5.19eV is missing.
+The VDOS is computed from the force constants that Kamitakahara and Brockhouse (1969) fitted to the phonons measured at 296K. It fits the dispersion of Drexel (1972) within 0.15THz (rms) and the entropy evaluated by Furukawa et al. (1968) within 0.2% at 298K and 2.6% from 100K. The phonons stiffen on cooling, so its heat capacity is 2 to 8% above the measured one from 5 to 30K. Its mean squared displacement at 293K, 0.0090Aa^2, is 10% below 0.0100(3)Aa^2 (Butt et al. 1988, typical error of such data 7%) and 3% below the model of Sears and Shelley (1991). Near q=0 its shear constants are those of 0K, 9 to 12% above those at 300K. NCrystal models absorption as 1/v, so the Ag-109 resonance at 5.19eV is missing.
 """
 summary_ncrystal = "4.4.7"
 
@@ -35,7 +35,7 @@ exfor = "30852002"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "The values selected by Furukawa et al. 1968 from the calorimetry of silver, less the electronic part. The phonon spectrum of Ag_sg225.ncmat, a calculation at 0 K with the PBE functional at a lattice parameter 1.8% above the measured one, is too soft: its harmonic heat capacity exceeds the measured one by 27 to 34% from 5 to 25 K, 11% at 50 K and 3% at 100 K, which a harmonic heat capacity can not do. Above, Cp exceeds the harmonic Cv by thermal expansion and anharmonicity, so the entropy plot is the better test there. The Born-von Karman model of Kamitakahara and Brockhouse 1969, fitted to the dispersion measured at 296 K, is 2, 5, 8 and 6% above the measured Cp at 5, 10, 20 and 30 K and 3% at 50 K. It is not proposed for its displacements (below). The measured Cp of Martin 1966 from 3 to 30 K (as compiled by Smith and Fickett 1995) agrees with the evaluation within 0.8% and confirms the excess of Ag_sg225.ncmat (+54% at 3 K, +30 to 34% at 5 to 20 K). Its Debye temperature at 0 K, 226.6 K, agrees with 227.0 K from the elastic constants at 0 K, against 145.9 K of Ag_sg225.ncmat and 225.4 K of the model."
+comment = "The values selected by Furukawa et al. 1968 from the calorimetry of silver, less the electronic part. The phonon spectrum of Ag_sg225.ncmat is that of the force constants fitted by Kamitakahara and Brockhouse 1969 to the dispersion measured at 296 K. The phonons of silver stiffen on cooling, so its harmonic heat capacity is 1.7, 4.5, 8.0, 6.3 and 2.7% above the measured Cp at 5, 10, 20, 30 and 50 K, which a harmonic heat capacity can not do. Above 100 K Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (by 3.4% at 298 K), so the entropy plot is the better test there. The measured Cp of Martin 1966 from 3 to 30 K (as compiled by Smith and Fickett 1995) agrees with the evaluation within 0.8%. Its Debye temperature at 0 K, 226.6 K, agrees with 227.0 K from the elastic constants at 0 K and with 225.7 K of Ag_sg225.ncmat, in part by chance: near q = 0 the force constants have the shear constants of 0 K, 12% (C44) and 9% ((C11-C12)/2) above those at 300 K, and a C11 5% below that at 0 K."
 xmin = 2
 xmax = 300
 
@@ -53,7 +53,7 @@ gamma_reference = "10.6028/NBS.NSRDS.18"
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "The entropy at a temperature tests the phonon energies there. Ag_sg225.ncmat is above the evaluated entropy at all temperatures: its phonon energies are too low by 9.6% at 50 K, 9.3% at 100 K, 8.4% at 200 K and 7.2% at 298 K. With its energies scaled by 1.072 (the entropy at 298 K), its Bragg cross sections at 293 K would be 15%, 12% and 9% higher at 0.5, 0.8 and 1 Aa wavelength."
+comment = "The entropy at a temperature tests the phonon energies there (no Cp - Cv correction is needed). Ag_sg225.ncmat is 0.2% above the evaluated entropy at 298 K, 1.1% at 200 K, 2.6% at 100 K and 4.9% at 50 K: it implies phonon energies too low by 0.4% at 298 K, 1.5% at 200 K and 2.1 to 2.5% from 20 to 100 K, as the phonons of silver stiffen on cooling."
 xmin = 5
 xmax = 300
 
@@ -66,7 +66,7 @@ gamma_reference = "10.6028/NBS.NSRDS.18"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Butt et al. 1988 recommend B = 0.79(2) Aa^2 at 293 K from several diffraction studies, a mean squared displacement of 0.0100(3) Aa^2. Ag_sg225.ncmat gives 0.0109 Aa^2, 9% more, as expected from its too soft phonon spectrum. Scaled to the evaluated entropy at 298 K, the spectrum gives 0.0095 Aa^2 (5% below the measurement), and a model fitted to the phonon density of states from the measured dispersion (Sears and Shelley 1991) 0.0093 Aa^2. The Born-von Karman model of Kamitakahara and Brockhouse 1969, fitted to the measured dispersion, gives 0.0090 Aa^2, 10% below the measurement."
+comment = "Butt et al. 1988 recommend B = 0.79(2) Aa^2 at 293 K, the mean of five diffraction studies, a mean squared displacement of 0.0100(3) Aa^2. Sears and Shelley 1991 put the typical error of such values at 7%. Ag_sg225.ncmat gives 0.0090 Aa^2, 10% below, 1.5 times that error, and 3% below the 0.0093 Aa^2 of the model of Sears and Shelley fitted to a phonon density of states from the measured dispersion. Its modes below 6 meV give 28% of its mean squared displacement at 293 K, and near q = 0 they have the shear stiffness of 0 K, 9 to 12% above that at 300 K: with their energies 5% lower the displacement would be 3% higher."
 xmin = 2
 xmax = 1235
 

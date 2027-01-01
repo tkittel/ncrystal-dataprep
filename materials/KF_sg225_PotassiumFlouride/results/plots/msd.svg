@@ -1015,14 +1015,9 @@ L 447.31034 51.032353
 L 449.330619 48.625889 
 " clip-path="url(#pf15580fd0e)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1f77b4"/>
    </g>
-   <g id="LineCollection_1">
-    <path d="M 387.308051 127.484831 
-L 387.308051 125.212037 
-" clip-path="url(#pf15580fd0e)" style="fill: none; stroke: #000000; stroke-width: 1.5"/>
-   </g>
    <g id="line2d_46">
     <defs>
-     <path id="m0d8b32fc05" d="M 0 1.5 
+     <path id="m7a7478c941" d="M 0 1.5 
 C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
 C 1.341951 0.77937 1.5 0.397805 1.5 0 
 C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
@@ -1035,7 +1030,7 @@ z
 " style="stroke: #000000"/>
     </defs>
     <g clip-path="url(#pf15580fd0e)">
-     <use xlink:href="#m0d8b32fc05" x="387.308051" y="126.348434" style="stroke: #000000"/>
+     <use xlink:href="#m7a7478c941" x="387.308051" y="126.348434" style="fill-opacity: 0; stroke: #000000"/>
     </g>
    </g>
    <g id="patch_13">
@@ -1064,45 +1059,39 @@ L 449.330619 19.46274
   </g>
   <g id="legend_1">
    <g id="line2d_47">
-    <path d="M 53.990625 239.992969 
-L 59.990625 239.992969 
-L 65.990625 239.992969 
+    <path d="M 19.399219 239.992969 
+L 25.399219 239.992969 
+L 31.399219 239.992969 
 " style="fill: none; stroke: #8c8c8c; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="text_28">
-    <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="70.790625" y="242.092969" transform="rotate(-0 70.790625 242.092969)">NCrystal 4.4.6 stdlib: phonondb 2018, OCLIMAX (Ramic)</text>
+    <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="36.199219" y="242.092969" transform="rotate(-0 36.199219 242.092969)">NCrystal 4.4.6 stdlib: phonondb 2018, OCLIMAX (Ramic)</text>
    </g>
    <g id="line2d_48">
-    <path d="M 53.990625 250.252734 
-L 59.990625 250.252734 
-L 65.990625 250.252734 
+    <path d="M 19.399219 250.252734 
+L 25.399219 250.252734 
+L 31.399219 250.252734 
 " style="fill: none; stroke: #d62728; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
    <g id="text_29">
-    <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="70.790625" y="252.352734" transform="rotate(-0 70.790625 252.352734)">PROPOSED: shell model IV of Buhrer 1970</text>
+    <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="36.199219" y="252.352734" transform="rotate(-0 36.199219 252.352734)">PROPOSED: shell model IV of Buhrer 1970</text>
    </g>
    <g id="line2d_49">
-    <path d="M 242.273438 239.992969 
-L 248.273438 239.992969 
-L 254.273438 239.992969 
+    <path d="M 207.682031 239.992969 
+L 213.682031 239.992969 
+L 219.682031 239.992969 
 " style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #1f77b4"/>
    </g>
    <g id="text_30">
-    <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="259.073438" y="242.092969" transform="rotate(-0 259.073438 242.092969)">alternative: phonondb mp-463 (PBEsol, with LO-TO)</text>
+    <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="224.482031" y="242.092969" transform="rotate(-0 224.482031 242.092969)">alternative: phonondb mp-463 (PBEsol, with LO-TO)</text>
    </g>
-   <g id="LineCollection_2">
-    <path d="M 248.273438 253.252734 
-L 248.273438 247.252734 
-" style="fill: none; stroke: #000000; stroke-width: 1.5"/>
-   </g>
-   <g id="line2d_50"/>
-   <g id="line2d_51">
+   <g id="line2d_50">
     <g>
-     <use xlink:href="#m0d8b32fc05" x="248.273438" y="250.252734" style="stroke: #000000"/>
+     <use xlink:href="#m7a7478c941" x="213.682031" y="250.252734" style="fill-opacity: 0; stroke: #000000"/>
     </g>
    </g>
    <g id="text_31">
-    <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="259.073438" y="252.352734" transform="rotate(-0 259.073438 252.352734)">MEASURED: Bbar/(8 pi^2), Butt et al. 1993</text>
+    <text style="font-size: 6px; font-family: 'Inter', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="224.482031" y="252.352734" transform="rotate(-0 224.482031 252.352734)">MEASURED: Bbar/(8 pi^2), Butt et al. 1993 (Debye value of their Theta 316 K)</text>
    </g>
   </g>
  </g>

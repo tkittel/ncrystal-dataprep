@@ -65,7 +65,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "DeSorbo 1953, from his measured heat capacity, 50 to 300 K: C_sg227_Diamond.ncmat is 2.3% below it at 300 K, which corresponds to phonon energies 0.9% too high on average. The entropy integrated from the Cp of NBS Monograph 21 is 0.8% lower at 300 K: C_sg227_Diamond.ncmat is 1.5% below that, the Materials Project spectrum 1.9% above. Below 150 K the entropy is less than 0.3 J/(K mol) and tests little."
+comment = "DeSorbo 1953, from his measured heat capacity, 50 to 300 K: C_sg227_Diamond.ncmat is 2.3% below it at 300 K, which corresponds to phonon energies 0.9% too high on average. The entropy integrated from the Cp of NBS Monograph 21 is 0.8% lower at 300 K: C_sg227_Diamond.ncmat is 1.5% below that, the Materials Project spectrum 1.9% above. Below 150 K the entropy is less than 0.3 J/(K mol) and tests little: at 50 K C_sg227_Diamond.ncmat is 35.5% below that of DeSorbo, which would mean phonon energies 13.5% too high, while its Cv is 15.1% above his Cp there, which would mean them too low."
 xmin = 5
 xmax = 300
 

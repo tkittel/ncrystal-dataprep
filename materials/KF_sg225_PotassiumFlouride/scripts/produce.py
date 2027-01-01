@@ -90,8 +90,9 @@ The VDOS curves were calculated from shell model IV of [1] (in the form of
 [2], both ions polarisable, short range forces between first and second
 neighbours), fitted there to the phonon frequencies of KF measured at room
 temperature by inelastic neutron scattering (standard error
-{se:.2f}x10^12 rad/s), at a={a_model}Aa, on a shifted mesh of {n}^3 wave vectors
-(Gaussian broadening of 0.3meV).
+1.35x10^12 rad/s as published, {se:.2f}x10^12 rad/s as recomputed from the
+printed parameters), at a={a_model}Aa, on a shifted mesh of {n}^3 wave
+vectors (Gaussian broadening of 0.3meV).
 
 References:
  [1]: W. Buhrer, "Lattice dynamics of potassium fluoride", physica status

@@ -62,6 +62,11 @@ alcock_cp = [ 0.0794, 0.5866, 1.8561, 3.7721, 6.032, 8.351, 12.404, 15.384,
 alcock_S = [ 0.0290, 0.1987, 0.6519, 1.4350, 2.5147, 3.8209, 6.8022,
              10.051, 13.070, 15.933, 18.615, 21.116, 23.445, 27.644, 33.028,
              40.329, 46.243, 51.103 ]
+# The same, Table 3.1 (p. 425): adopted Debye temperature at 0 K (K), from
+# the calorimetry of four studies from 0.15 to 4 K, and Table 3.4 (p. 426):
+# uncertainty of the adopted S at 298.15 K (J/(K mol)).
+alcock_theta0 = ( 157, 2 )
+alcock_S298_err = 0.3
 
 # N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
 # (1988) 396, Table 1: recommended (measured) B of Na at 293K (Aa^2).
@@ -109,21 +114,26 @@ def files():
 def elastic( shells ):
     # Elastic constants C11, C12, C44 (1e11 dyn/cm^2) of force constants
     # (bvk shells, N/m), from the sound velocities of the long waves along
-    # [100] (C11, C44) and of the slow shear wave along [110], (C11-C12)/2,
-    # with the cell of Millington and Squires (4.29 Aa, their Table 2).
+    # [100], longitudinal (C11) and transverse (C44), and of the shear wave
+    # along [110] polarised along [1-10], (C11-C12)/2, with the cell of
+    # Millington and Squires (4.29 Aa, their Table 2). Modes are picked by
+    # polarisation, not by order: with the printed +58 the transverse waves
+    # along [100] are faster than the longitudinal one.
     a = 4.29
     rho = 2 * produce.mass * bvk.AMU / ( a * 1e-10 )**3
     rs, phis = bvk.neighbours( shells )
-    def rc2( h, i ):
-        # rho c^2 (Pa) of mode i at a small wave vector along h, negative
-        # for an unstable mode (bvk.energies does not allow those).
+    def rc2( h, p ):
+        # rho c^2 (Pa) of the mode polarised nearest to p at a small wave
+        # vector along h, negative for an unstable mode (bvk.energies does
+        # not allow those).
         q = 1e-3 * np.asarray( h, float )
         d = np.einsum( 'n,nij->ij', 1 - np.cos( np.pi * rs @ q ), phis )
-        w2 = np.linalg.eigvalsh( d / ( produce.mass * bvk.AMU ) )[i]
+        w2, v = np.linalg.eigh( d / ( produce.mass * bvk.AMU ) )
+        i = np.abs( np.asarray( p, float ) @ v ).argmax()
         k = 2 * np.pi * np.linalg.norm( q ) / ( a * 1e-10 )
-        return rho * w2 / k**2
-    c11, c44, cs = rc2( ( 1, 0, 0 ), 2 ), rc2( ( 1, 0, 0 ), 0 ), \
-        rc2( ( 1, 1, 0 ), 0 )
+        return rho * w2[i] / k**2
+    c11, c44, cs = rc2( ( 1, 0, 0 ), ( 1, 0, 0 ) ), \
+        rc2( ( 1, 0, 0 ), ( 0, 0, 1 ) ), rc2( ( 1, 1, 0 ), ( 1, -1, 0 ) )
     return np.array( [ c11, c11 - 2 * cs, c44 ] ) * 10 / 1e11
 
 def force_constants():
@@ -131,25 +141,31 @@ def force_constants():
     # Squires (and of the constrained one with the printed +58), the
     # Debye temperatures at 0K of the curves, and that of the Cp of Alcock
     # et al. at 5K (less gamma T).
-    for col in ( 'T296K_constrained', 'T296K_unconstrained', 'T90K' ):
-        c = elastic( produce.millington_shells( col ) )
-        print( f'Millington and Squires, {col}: C11, C12, C44 '
-               + ', '.join( f'{x:.3f}' for x in c ) + ' x1e11 dyn/cm2' )
     sh = produce.millington_shells()
     sh[3] = bvk.shell( ( 3, 1, 1 ), xx = 0.042, yy = 0.058, yz = -0.038,
                        xz = 0.008 )
-    print( 'constrained, 4yy +58 as printed: C11, C12, C44 '
-           + ', '.join( f'{x:.3f}' for x in elastic( sh ) ) )
+    for col, s in ( ( 'T296K_constrained', None ),
+                    ( 'T296K_constrained, 4yy +58 as printed', sh ),
+                    ( 'T296K_unconstrained', None ), ( 'T90K', None ) ):
+        c = elastic( s or produce.millington_shells( col ) )
+        print( f'Millington and Squires, {col}: C11, C12, C44 '
+               + ', '.join( f'{x:.3f}' for x in c ) + ' x1e11 dyn/cm2,'
+               f' C11-C12 {c[0] - c[1]:+.3f}, bulk modulus'
+               f' {( c[0] + 2 * c[1] ) / 3 * 10:.2f} GPa' )
     Ew = produce.millington_model( 64, 'T90K' )
     print( f'force constants at 90 K: Emax {Ew[0].max():.2f} meV, msd at'
            f' 293K {bvk.msd( Ew, produce.mass, 293.0 ):.4f} Aa^2' )
+    Ew = produce.millington_model( 64 )
+    print( f'force constants at 296 K: Emax {Ew[0].max():.2f} meV' )
     for lbl, f in files():
         E, g = compare.full_vdos( f )
         print( f'{lbl}: Debye temperature at 0K {compare.theta0( E, g ):.1f}'
                f' K, Emax {1e3 * E[-1]:.2f} meV' )
     t, c = alcock_T[0], alcock_cp[0] - alcock['gamma'] * alcock_T[0]
     print( f'Alcock et al. at {t} K (less gamma T): Debye temperature'
-           f' {compare.debye_from_t3( c / t**3 ):.1f} K' )
+           f' {compare.debye_from_t3( c / t**3 ):.1f} K, adopted from the'
+           f' calorimetry below 4 K (their Table 3.1) {alcock_theta0[0]:g}'
+           f'({alcock_theta0[1]:g}) K' )
 
 # Phonons measured at 296K by Millington and Squires 1971, digitised from
 # their Figs. 2 to 6 (input/, see its header). Per figure: the direction as
@@ -339,6 +355,13 @@ def thermo():
             if t in ( 10, 20, 30, 50, 100, 200, 250, 298.15 ):
                 print( f'  T={t:g}K: Cv/(Cp-gamma T)-1 {c:+.3f}, phonon '
                        f'energies from entropy {100 * s:+.1f}%' )
+    s298 = alcock_S[-1] - g * 298.15
+    for lbl, f in files():
+        x = compare.softening_file( f, [ 298.15 ] * 3, [
+            s298 - alcock_S298_err, s298, s298 + alcock_S298_err ] )
+        print( f'{lbl}: phonon energies from the entropy at 298.15 K'
+               f' {100 * x[1]:+.2f}% ({100 * x[2]:+.2f}% to'
+               f' {100 * x[0]:+.2f}% with S -+{alcock_S298_err:g} J/(K mol))' )
     Tj, cpj, Sj = compare.janaf( 'Na-002', tmin = 100, tmax = 300 )
     print( 'NIST-JANAF Na-002 against Alcock et al.: Cp ' + ', '.join(
         f'{t:g}K {c / np.interp( t, T, alcock_cp ) - 1:+.4f}'
@@ -377,8 +400,8 @@ def tradeoff():
     wl = np.array( [ 1.0, 2.0, 4.0 ] )
     for t in ( 50, 80, 150, 200, 250, 298.15 ):
         S = np.interp( t, alcock_T, alcock_S )
-        se = float( np.exp( compare.softening( E, g, [ t ], [ S ],
-                                               alcock['gamma'] )[0] ) )
+        se = 1 + float( compare.softening( E, g, [ t ], [ S ],
+                                           alcock['gamma'] )[0] )
         ms = { k : scaled( s, t, ';comp=bragg' ) for k, s in (
             ( 'file', 1.0 ), ( 'candidate', produce.scale ),
             ( 'entropy', se ) ) }
@@ -464,6 +487,7 @@ validation = """
 [[datafile]]
 file = "Na_sg229_bvk296.ncmat"
 label = "force constants at 296 K"
+extra = true
 reason = "Phonon spectrum of the Born-von Karman force constants to fifth \
 neighbours fitted by Millington and Squires 1971 to phonons of sodium \
 measured by neutron scattering at 296 K, with the elastic constants as \
@@ -472,13 +496,15 @@ dyn/cm, printed without sign). The only spectrum that agrees at room \
 temperature with both the measured displacement and the evaluated entropy: \
 mean squared displacement at 293 K 0.104 Aa^2 (measured 0.100(3) Aa^2, \
 Na_sg229.ncmat 0.081 Aa^2) and phonon energies within 0.8% of those the \
-entropy of Alcock et al. 1994 implies at 298 K (Na_sg229.ncmat 6.5% too \
-high). Bragg cross sections 26%, 24% and 11% below those of Na_sg229.ncmat \
-at 1, 2 and 4 Aa wavelength at 293 K, total cross sections within -1.3 to \
+entropy of Alcock et al. 1994 implies at 298 K (its uncertainty, 0.3 J/(K \
+mol), is 1.2% in energy, Na_sg229.ncmat 6.4% too high). Bragg cross \
+sections 26%, 24% and 11% below those of Na_sg229.ncmat at 1, 2 and 4 Aa \
+wavelength at 293 K, total cross sections within -1.3 to \
 +0.8% below the Bragg cut-off. But too soft at low temperatures, where the \
-phonons are stiffer: energies 4 to 7% too low from 30 to 200 K by the \
-entropy, heat capacity 63% too high at 10 K and 27% at 20 K, Debye \
-temperature at 0 K 126 K against 150 K from the evaluated Cp at 5 K. It \
+phonons are stiffer: energies 4.6% too low at 200 K and 8 to 13% from 30 to \
+100 K by the entropy, heat capacity 63% too high at 10 K, 27% at 20 K and \
+13% at 30 K, Debye temperature at 0 K 126 K, 20% below the 157(2) K adopted \
+by Alcock et al. 1994 from calorimetry between 0.15 and 4 K. It \
 reproduces the phonons measured at 296 K that it was fitted to (rms 0.086 \
 THz, see the dispersion plot), with the printed +58 it would not."
 
@@ -492,11 +518,12 @@ at 298 K (Na_sg229.ncmat 3.2% below it): mean squared displacement at 293 K \
 0.092 Aa^2 (Na_sg229.ncmat 0.081 Aa^2, measured 0.100(3) Aa^2), and Bragg \
 cross sections 14% and 13% below those of Na_sg229.ncmat at 1 and 2 Aa \
 wavelength at 293 K (11% and 5% at 80 K). But too soft below 200 K: phonon \
-energies 5 to 6% too low at 50 to 100 K by the entropy, heat capacity 41% \
-too high at 10 K. Scaled to the evaluated entropy at each temperature, the \
-spectrum of Na_sg229.ncmat suggests Bragg cross sections at 1 Aa wavelength \
-11% above this spectrum at 80 K, while Na_sg229.ncmat is 16% too high at \
-298 K. Matching the measured displacement would need energies 10% lower. \
+energies 6.6 to 7.5% too low at 50 to 100 K by the entropy, heat capacity \
+41% too high at 10 K. Scaled to the evaluated entropy at each temperature, \
+the spectrum of Na_sg229.ncmat suggests Bragg cross sections at 1 Aa \
+wavelength 11% above those of this spectrum at 80 K, while Na_sg229.ncmat \
+is 16% too high at 298 K. Matching the measured displacement would need \
+energies 10% lower. \
 The force constants fitted to phonons at 90 K, which reproduce the spectrum \
 of Na_sg229.ncmat, fit the phonons measured at 296 K with their frequencies \
 scaled by 0.937 (rms 0.073 THz)."
@@ -549,12 +576,13 @@ title = "entropy"
 cfg = [""]
 comment = "The entropy at a temperature tests the phonon energies there. \
 Na_sg229.ncmat, from phonons measured at 90 K, fits the evaluated entropy \
-within 0.1% in phonon energy at 100 K, but its energies are 2.8% too high at \
-200 K and 6.5% at 298 K: the phonons of sodium soften on heating. The \
-spectrum scaled by 0.937 fits at 298 K but is too soft below 200 K (energies \
-5.6% too low at 100 K). The spectrum of the force constants measured at \
-296 K fits within 0.8% at 298 K, and is too soft below (energies 4.4% too \
-low at 200 K, 6.6% at 100 K)."
+within 0.7% in phonon energy from 50 to 100 K, but its energies are 2.9% \
+too high at 200 K and 6.4% at 298 K: the phonons of sodium soften on \
+heating. The uncertainty of the entropy at 298 K, 0.3 J/(K mol), is 1.2% in \
+energy. The spectrum scaled by 0.937 fits at 298 K but is too soft below \
+200 K (energies 6.6% too low at 100 K). The spectrum of the force constants \
+measured at 296 K fits within 0.8% at 298 K, and is too soft below \
+(energies 4.6% too low at 200 K, 7.8% at 100 K)."
 xmin = 5
 xmax = 300
 
@@ -575,7 +603,8 @@ the cause). The spectrum scaled to the evaluated entropy at 298 K gives \
 0.092 Aa^2, and Bragg cross sections 14% lower at 1 Aa wavelength: still 8% \
 below the measurement. Scaled, matching it needs energies 10% lower. The \
 spectrum of the force constants measured at 296 K by Millington and Squires \
-1971 gives 0.104 Aa^2 (4% or 1.7 standard deviations above), with about the \
+1971 gives 0.104 Aa^2 (4% above, 1.7 times the bracket of the two \
+studies, which says little about their systematic errors), with about the \
 same mean phonon energy as the scaled spectrum (9.93 meV) but more weight at \
 low energies, which the displacement weighs by 1/E^2."
 xmin = 2

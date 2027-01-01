@@ -10,18 +10,23 @@
   header following `docs/ncmat_style.md`
   (`output/KF_sg225_PotassiumFlouride.ncmat`). Against the calorimetry of
   Westrum and Pitzer 1949 its harmonic Cv is +1.5%, +1.3% and +1.2% from
-  Cp on average over 16 to 25, 25 to 50 and 50 to 100 K (phonondb +7.3%,
-  +4.5% and +2.8%, file +30.1%, +12.7% and +4.5%), its mass-weighted
-  temperature factor at 293 K is +3.2% (1.9 sigma) from Butt et al. 1993
-  (phonondb +6.4%, file +17.4%), and its frequencies are off by rms 4.4%
-  from the 67 measured ones (phonondb 5.2%). No candidate is within the
-  uncertainties: Cv still exceeds Cp below 100 K. The validation page is
-  written for this proposed file as the data file.
-- **Alternative** (`output/KF_sg225_PotassiumFlouride_phonondb.ncmat`,
-  proposed before Buhrer 1970 and Westrum and Pitzer 1949 were read): the
-  curves of phonondb mp-463 with the LO-TO splitting. Its entropy at
-  298.15 K is closer (-0.25% against -1.14% from Westrum and Pitzer, both
-  within 2 sigma), its transverse sound velocities too.
+  Cp on average over 16 to 25, 25 to 50 and 50 to 100 K, at most +2.8%
+  (at 43 K) above 25 K (phonondb +7.3%, +4.5% and +2.8%, at most +5.5%,
+  file +30.1%, +12.7% and +4.5%), and its frequencies are off by rms 4.4%
+  from the 67 measured ones, a fit to them (phonondb 5.2%). Its harmonic
+  entropy at 298.15 K is -1.14% (-1.8 sigma) from that of Westrum and
+  Pitzer (phonondb -0.25%, file +1.06%): to match it, its phonon energies
+  must be 1.6% lower, which raises its mass-weighted temperature factor at
+  293 K by 3.2%, from 1.249 to 1.289 Aa^2 (phonondb: 0.35% lower, 1.287
+  to 1.296 Aa^2). No candidate passes all checks: every Cv exceeds Cp
+  below 100 K, and near room temperature the entropy favours phonondb.
+  The two differ little in cross sections (total within 0.2% at 293.15
+  K, coherent elastic +2.4% at 1 Aa). The validation page is written for
+  this proposed file as the data file.
+- **Alternative** (`output/KF_sg225_PotassiumFlouride_phonondb.ncmat`):
+  the curves of phonondb mp-463 with the LO-TO splitting. Closer near
+  room temperature (entropy, see above), and in the transverse sound
+  velocities, worse at low temperatures (Cv).
 - Header problems of the file, to fix with any change of it: dead phonondb
   address, a third author (Kolesnikov) wrongly given for the OCLIMAX paper,
   a line of 81 characters, the name of a tool which no longer exists, no
@@ -96,7 +101,7 @@ fixes all of them.
   inelastic neutron scattering (triple axis, constant Q, single crystal),
   67 values with errors along [00z], [zz0] and [zzz] (Table 2), the
   constants he used (Table 1: a0, c11, c12, c44 of Marshall and Miller
-  1968, dielectric constants) and the parameters of four models (Table 3),
+  1967, printed 1968 in his references, dielectric constants) and the parameters of four models (Table 3),
   in `input/buhrer1970_table*.csv`. Model IV, a shell model with both ions
   polarisable and second neighbour forces, fits best (standard error 1.35 x
   10^12 rad/s). His g(omega) and Debye temperatures are in figures only.
@@ -108,13 +113,17 @@ fixes all of them.
   in `input/lowndes1969_tables.csv`.
 - N. M. Butt, J. Bashir and M. Nasir Khan 1993, Table 1: the recommended
   temperature factor of KF at 293 K. Only the mass-weighted mean of those
-  of K and F is given, Bbar = 1.21(2) Aa^2 (and a Debye temperature of
-  316(3) K), from Beg et al. 1981 (concentration dependence of the Debye
-  temperature of KxRb1-xF, not read) and Buhrer 1970 (whose paper gives no
-  temperature factor, so presumably calculated from his model). The compilation takes values with and without correction
-  for thermal diffuse scattering, which lowers refined temperature factors
-  when left out. In `input/butt1993_table1.csv` (from an independent
-  transcription of the table).
+  of K and F is given, Bbar = 1.21(2) Aa^2, and a Debye temperature of
+  316(3) K, from Beg et al. 1981 (concentration dependence of the Debye
+  temperature of KxRb1-xF, not read) and Buhrer 1970, whose paper gives no
+  temperature factor and only the Debye temperatures of the heat capacity
+  of model IV (Fig. 3). Bbar is, within 1%, the Debye-model value of
+  Theta (their eq. 3 with the mean mass of K and F gives 1.20 Aa^2, and
+  the 3 K of Theta give the 0.02 Aa^2 of Bbar), so it is no measurement
+  of its own, and at least in part it comes from model IV. It is not an
+  independent check of the shell model, and its uncertainty is not used.
+  In `input/butt1993_table1.csv` (from an independent transcription of
+  the table).
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''`):
   `'\bKF\b'`, `'\bK-F\b'`, `'POTASSIUM.?FLUOR'`, `'19-K-CMP'`,
   `'9-F-CMP'`, all below 100 eV. Found: one Maxwellian-averaged K
@@ -182,7 +191,8 @@ would give -1.138), the polarisabilities in units of v = a0^3/4. With the
 modes named by their polarisation (along [zz0] T is the branch polarised
 along [001], in his (110) scattering plane) the model gives a standard
 error of 1.41 x 10^12 rad/s over the 67 measured frequencies, against
-the printed 1.35, so the model is reproduced. The VDOS per element and
+the printed 1.35, so the model is reproduced. The header of the proposed
+file gives both. The VDOS per element and
 msd come from a shifted 40^3 mesh (Gaussian broadening 0.3 meV,
 `output/vdos_shellmodel.txt`, `output/shellmodel.json`), cut below 2 meV
 in the data file (NCrystal extends it as E^2 there). The sums over the
@@ -262,29 +272,41 @@ shell model is -1.8 sigma, phonondb -0.4 sigma, the file +1.7 sigma. No
 thermal expansion of KF is held, so Cp - Cv is not subtracted. It grows
 with temperature, and above about 120 K Cp exceeds every harmonic Cv. A
 harmonic Cv can not exceed Cp: below 100 K all curves do, the shell model
-least (by 1.2 to 1.5%, beyond the 0.2% accuracy of the calorimetry from
-about 25 K). The shell model was fitted to frequencies measured at room
-temperature, which are lower than at low temperatures, so a small excess
-is expected. Its harmonic entropy at 298.15 K is lower than that of
-phonondb, where anharmonicity and thermal expansion raise the measured
-entropy:
+least (by 1.2 to 1.5% on average, at most +2.8% at 43 K above 25 K,
+beyond the 0.2% accuracy of the calorimetry from about 25 K, phonondb at
+most +5.5% at 43 K). Below 20 K the rows scatter by several per cent
+(shell model +8.9% at 16.05 K, 0.0% at 18.55 K). The shell model was
+fitted to frequencies measured at room temperature, which are lower than
+at low temperatures, so a small excess is expected.
+
+For the same reason its harmonic entropy should match the measured one
+near room temperature, where frequencies measured at that temperature
+already carry the effect of thermal expansion. It is 1.14% low instead:
+its phonon energies must be 1.6% lower to match S(298.16 K)
+(`compare.softening_file`), those of phonondb 0.35% lower. With all
+energies so scaled, the mass-weighted temperature factor at 293 K of the
+shell model rises by 3.2% (1.249 to 1.289 Aa^2), that of phonondb by 0.7%
+(1.287 to 1.296 Aa^2). So near room temperature the entropy favours
+phonondb, whose msd needs almost no change, while at low temperatures the
+heat capacity favours the shell model. The uncertainty of S(298.16 K),
+0.63%, corresponds to about 0.9% in the phonon energies, so the shell
+model is off by about 1.8 sigma there:
 
 ![Heat capacity, low temperatures](results/plots/heatcapacity_lowtemp.svg)
 
 ### Displacements
 
-The only measured displacements found are the mass-weighted mean
-temperature factor of Butt et al. 1993 at 293 K, Bbar = 1.21(2) Aa^2,
-against 1.249 Aa^2 from the shell model (+3.2%, 1.9 sigma), 1.287 Aa^2
-from phonondb (+6.4%, 3.9 sigma, phonopy extrapolated 1.283) and 1.421
-Aa^2 from the curves of the file (+17.4%, 10.5 sigma):
+No measured displacements of K or F were found. The mass-weighted mean
+temperature factor of Butt et al. 1993 at 293 K, Bbar = 1.21 Aa^2, is,
+within 1%, the Debye-model value of their Debye temperature of 316 K,
+from Beg et al. 1981 and from the heat capacity of model IV of Buhrer
+1970 (see Sources), so it does not test the shell model. Against it: 1.249
+Aa^2 from the shell model (+3.2%), 1.287 Aa^2 from phonondb (+6.4%,
+phonopy extrapolated 1.283) and 1.421 Aa^2 from the curves of the file
+(+17.4%). The entropy at 298.15 K implies 1.289 Aa^2 for the shell model
+and 1.296 Aa^2 for phonondb (see Heat capacity at low temperatures):
 
 ![msd](results/plots/msd.svg)
-
-All are higher. Neglected thermal diffuse scattering lowers refined
-temperature factors, and anharmonicity raises the true displacements over
-harmonic ones at 293 K, so the measurement does not decide between the
-shell model and slightly stiffer curves.
 
 ## Validation
 
@@ -301,14 +323,11 @@ the measured entropy over harmonic ones:
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
-A check made before Buhrer 1970 was read: the phonondb curves with all
-energies scaled by 1.02 gave Cv/Cp-1 of -0.1% at 100 K and Bbar = 1.238
-Aa^2. The shell model, a fit to measured frequencies, makes such a scale
-factor unnecessary.
-
 No measured total cross sections (see Sources). The proposed file against
-the file of NCrystal 4.4.6: the total cross section changes by -0.5% to
-+0.5% below 6 Aa and -0.3% at 10 Aa at 293.15K, the coherent elastic one
+the file of NCrystal 4.4.6: the total cross section, absorption included,
+changes by -0.5% to +0.5% below 6 Aa and -0.3% at 10 Aa at 293.15K, the
+scattering cross section alone by -2.9% to +0.7% below 6 Aa and -3.0% at
+10 Aa, the coherent elastic one
 by +10.4% at 1 Aa and +4.0% at 2 Aa (through the msd), Bragg edges do not
 move:
 
@@ -335,13 +354,19 @@ elements, which the msd plots of the website can not show: it is in the
 msd plot of the Dynamics section, and in the comment of the entropy plot.
 The Debye temperature of the elastic constants and the sound velocities
 are in the Dynamics section and the comment of the heat capacity plot.
+The entropy-implied changes of the phonon energies and temperature
+factors near room temperature are in the comment of the entropy plot.
 
 ## Open issues
 
 - The VDOS: keep the curves of the file, take those of shell model IV of
   Buhrer 1970 (proposed) or those of phonondb with the LO-TO splitting
-  (alternative). All three are soft at low energies against the heat
-  capacity below 100 K, the shell model least (`open.json`).
+  (alternative). No candidate passes all checks: all three are soft at
+  low energies against the heat capacity below 100 K, the shell model
+  least, and near room temperature the entropy favours phonondb
+  (`open.json`).
+- No measured displacements of K or F: the value of Butt et al. 1993 is
+  a Debye-model value, partly from model IV itself.
 - No thermal expansion or isothermal bulk modulus of KF is held, so
   Cp - Cv is not subtracted from the measured heat capacity.
 - The header problems listed in the Summary, if the VDOS is kept.
@@ -368,7 +393,7 @@ are in the Dynamics section and the comment of the heat capacity plot.
   Rev. 131 (1963) 1030, https://doi.org/10.1103/PhysRev.131.1030
 - B. J. Marshall and R. E. Miller, J. Appl. Phys. 38 (1967) 4749,
   https://doi.org/10.1063/1.1709213, as cited by Buhrer 1970 (Table 1,
-  not read).
+  not read, year misprinted 1968 in his reference 14).
 - J. T. Lewis, A. Lehoczky and C. V. Briscoe, Phys. Rev. 161 (1967) 877,
   https://doi.org/10.1103/PhysRev.161.877, not read.
 - A. Togo and I. Tanaka, Scr. Mater. 108 (2015) 1-5,

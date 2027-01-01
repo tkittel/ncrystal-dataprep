@@ -43,9 +43,10 @@ fn_bvk = 'Na_sg229_bvk296.ncmat'
 a = 4.2906
 mass = 22.98977
 
-# Energy scale of the candidate: exp of the mean change of ln(E) of the
-# phonons that the entropy of Alcock et al. at 298.15K implies (-6.5%, from
-# plots.py), rounded.
+# Energy scale of the candidate: the factor by which the energies of the
+# curve must be scaled for its entropy to equal that of Alcock et al. at
+# 298.15K (0.936, from plots.py), rounded (the scaled curve is within 0.1%
+# in energy).
 scale = 0.937
 
 header = """
@@ -95,7 +96,7 @@ vdos_old = """
 The VDOS curve at 90K was taken from:
 {ref}
 The entropies evaluated in [1] show that its phonon energies are right
-from 50 to 100K, but 2.8% too high at 200K and 6.5% at 298K
+from 50 to 100K, but 2.9% too high at 200K and 6.4% at 298K
 (anharmonicity and thermal expansion). The measured Debye-Waller factor
 at 293K, B=7.9(2)Aa^2 [2], gives a mean squared displacement of
 0.100(3)Aa^2, this curve 0.081Aa^2 (19% less). With its energies scaled
@@ -111,7 +112,7 @@ The VDOS curve is that at 90K of:
 {ref}
 with its energies scaled by {scale}, to fit the entropy at 298K evaluated
 in [1]. Below 200K it is too soft: at 50 to 100K the entropy implies
-energies 5 to 6% higher. Its mean squared displacement at 293K,
+energies 6.6 to 7.5% higher. Its mean squared displacement at 293K,
 0.092Aa^2, is 8% below that of the measured Debye-Waller factor,
 B=7.9(2)Aa^2 [2] (0.100(3)Aa^2).
 """
@@ -126,12 +127,16 @@ force constants to fifth neighbours of:
 
 fitted to phonons measured by neutron scattering at 296K, with the
 elastic constants as constraint (fourth neighbour yy taken as -58 dyn/cm,
-printed without sign). It fits the entropy evaluated in [1] within 1% in
-phonon energy at 298K (the 90K curve of the earlier file is 6.5% too
-high), but is too soft at lower temperatures (energies 4 to 7% too low
-from 30 to 200K, the phonons stiffen on cooling). Its mean squared
-displacement at 293K, {msd:.3f}Aa^2, is {dev:.0f}% above that of the
-measured Debye-Waller factor, B=7.9(2)Aa^2 [2] (0.100(3)Aa^2).
+printed without sign). It fits the entropy evaluated in [1] at 298K
+within 0.8% in phonon energy (the uncertainty of that entropy, 0.3J/(K
+mol), is 1.2% in energy, and the 90K curve of Na_sg229.ncmat of NCrystal
+4.4.6 is 6.4% too high), but is too soft at lower temperatures: energies
+4.6% too low at 200K and 8 to 13% from 30 to 100K by the entropy, heat
+capacity 63% above that of [1] at 10K and 13% at 30K, Debye temperature
+at 0K 126K against 157(2)K adopted in [1] (the phonons stiffen on
+cooling). Its mean squared displacement at 293K, {msd:.3f}Aa^2, is
+{dev:.0f}% above that of the measured Debye-Waller factor, B=7.9(2)Aa^2 [2]
+(0.100(3)Aa^2, from two X-ray studies).
 """
 
 def millington_shells( col = 'T296K_constrained' ):
@@ -176,7 +181,8 @@ def composer( vdos ):
     return comp
 
 def main():
-    # Only the header changes: the data lines stay as in the earlier file.
+    # results/: only the header changes, the data lines are those of the
+    # file of NCrystal 4.4.6.
     src = matutils.subdir( 'input' ) / fn
     h = header.replace( '{vdos}', vdos_old.format(
         ref = vdos_ref.strip( '\n' ) ).strip( '\n' ) )

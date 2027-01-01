@@ -1,7 +1,11 @@
 # Ag_sg225
 
-A quick fix (see `docs/process.md`): the header only. The data lines are
-those of Ag_sg225.ncmat of NCrystal 4.4.6 (`matutils.with_header`).
+A quick fix (see `docs/process.md`) of the header of
+`results/Ag_sg225.ncmat`, whose data lines are those of Ag_sg225.ncmat of
+NCrystal 4.4.6 (`matutils.with_header`). Proposed for a decision of the
+maintainer: `output/Ag_sg225.ncmat`, the same cell with the VDOS of the
+Born-von Karman model of Kamitakahara and Brockhouse 1969 (see Force
+constants). The validation page is written for that file.
 
 ## Summary
 
@@ -22,8 +26,19 @@ Changes of `results/Ag_sg225.ncmat` against Ag_sg225.ncmat of NCrystal
   Cross sections and Bragg edges are those of NCrystal 4.4.6, so no
   `nctest_reason`.
 
-Not changed: the VDOS curve, which is too soft by 7 to 9% in energy (see
-Dynamics). Re-evaluating it is outside a quick fix (see Open issues).
+Not changed in `results/`: the VDOS curve, which is too soft by 7 to 9%
+in energy (see Dynamics). Proposed in its place (`output/Ag_sg225.ncmat`,
+`open.json`): the VDOS of the force constants of Kamitakahara and
+Brockhouse 1969, although no candidate passes all checks:
+
+- it fits the phonons of Drexel 1972 within 0.147 THz (rms) and the
+  entropy within 0.2% at 298 K, 2.6% from 100 K and 4.9% from 50 K (the
+  file of NCrystal 4.4.6: 4 to 19%),
+- but its Cv is above the measured Cp by 1.7, 4.5, 8.0, 6.3 and 2.7% at
+  5, 10, 20, 30 and 50 K (phonons of room temperature), and its msd at
+  293 K, 0.00899 Aa^2, is 10.2% below Butt et al. 1988 (1.5 times the 7%
+  typical error that Sears and Shelley 1991 give for such values) and
+  2.9% below the model of Sears and Shelley.
 
 ## Review of the existing file
 
@@ -67,7 +82,9 @@ Dynamics). Re-evaluating it is outside a quick fix (see Open issues).
   B=0.79(2) Aa^2 at 293K (Table 1).
 - V. F. Sears and S. A. Shelley, Acta Cryst. A47 (1991) 441,
   https://doi.org/10.1107/S0108767391002970: model of the Debye-Waller
-  factor fitted to a phonon DOS from measured dispersion (Table 1).
+  factor fitted to a phonon DOS from measured dispersion (Table 1). On
+  p. 441 they put the average error of the values compiled by Butt et al.
+  at 7% (many above 10%), against the 2.5% bracket of Ag.
 - EXFOR 11762003 (Allen 1954), 11139004 (Havens 1946), 31550002 (Kim
   2004), 11947002 (Wood 1956), 30852002 (Shin 2018): total cross sections,
   as on the validation page of NCrystal 4.4.6 (EXFOR search of the triage).
@@ -85,7 +102,13 @@ Dynamics). Re-evaluating it is outside a quick fix (see Open issues).
   (1972) 2915, https://doi.org/10.1139/p72-385: force constants of an
   eighth neighbour Born-von Karman model of silver, Table 5, compared
   there with those of Pt, Pd, Cu and Ni (the paper does not say where
-  those of Ag come from). In `input/dutton1972_table5.csv`.
+  those of Ag come from). In `input/dutton1972_table5.csv`. Probable
+  misprint (checked on the page): 7YZ of Ag is printed 0, while
+  constraint [3] under Table 4, 3(7YZ) = 7XY, gives 44/3 with 7XY = 44
+  (Pt, Pd and Cu meet it within 1 dyn/cm, and the other constraints hold
+  for Ag). With 44/3 the rms is 0.147 THz as printed, Cv rises from +1.1%
+  to +2.7% at 5 K (Debye temperature 224.1 K against 225.7 K) and the
+  msd by 0.3%. Used as printed.
 - W. A. Kamitakahara and B. N. Brockhouse, Phys. Lett. A 29 (1969) 639,
   https://doi.org/10.1016/0375-9601(69)91142-6: phonons at 296 K (figure
   only, 68 points) and fourth neighbour force constants fitted to them,
@@ -120,8 +143,10 @@ Against Furukawa et al. (electronic part removed):
 A harmonic Cv above the measured Cp is wrong, and it is so up to 150K.
 The entropy implies energies 7 to 9% higher from 100 to 298K.
 
-msd at 293K: file 0.01089 Aa^2, Butt et al. 0.0100(3) Aa^2 (file 9%
-above, 3.5 standard deviations), Sears and Shelley 0.00926 Aa^2:
+msd at 293K: file 0.01089 Aa^2, Butt et al. 0.0100(3) Aa^2 (file 8.8%
+above, 1.3 times the 7% typical error of such values given by Sears and
+Shelley, 3.5 times the bracket), Sears and Shelley 0.00926 Aa^2 (file
+17.6% above), proposed file 0.00899 Aa^2:
 
 ![msd](results/plots/msd.svg)
 
@@ -137,15 +162,15 @@ energies of the curve scaled to the entropy at:
 Total cross sections change by at most 0.04% (absorption dominates). The
 scaled curves are 5 to 9% below the measured msd (0.0100 Aa^2): a single
 scale does not fit both the low temperature heat capacity and the room
-temperature msd, so a new curve (e.g. from the measured dispersion of
-Kamitakahara and Brockhouse 1969) needs a full pass.
+temperature msd, so a curve from the measured dispersion is compared
+below.
 
 ### Force constants fitted to the measured dispersion
 
 The models of Drexel 1972 (Table 2), of Table 5 of Dutton et al. 1972
 and of Kamitakahara and Brockhouse 1969 are computed with
-`ncdataprep.bvk` (64^3 mesh), the last also as the data file
-`output/Ag_sg225_bvk_kamitakahara1969.ncmat` (192^3 mesh, not adopted).
+`ncdataprep.bvk` (64^3 mesh), the last also as the proposed data file
+`output/Ag_sg225.ncmat` (192^3 mesh).
 Against the 51 phonons of Drexel (nearest branch), Furukawa et al. less
 gamma T, and Butt et al. (msd 0.0100(3) Aa^2 at 293 K):
 
@@ -182,9 +207,14 @@ Brockhouse fit the phonons best, and are far closer to the calorimetry
 than the file: their entropy agrees within 0 to 2.6% from 100 to 298 K,
 but their harmonic Cv is 4 to 8% above the measured Cp from 10 to 30 K,
 as expected of phonons measured at room temperature (softer than at low
-temperature). Their msd at 293 K is 10 to 11% below Butt et al. (about 4
-standard deviations), and 3% below the model of Sears and Shelley. No candidate agrees with all measurements, so none is
-proposed: the question is in `open.json`.
+temperature). Their msd at 293 K is 10 to 11% below Butt et al. (4.0
+times the 2.5% bracket, a spread of five studies, but 1.5 times the 7%
+typical error that Sears and Shelley give for such values), and 3% below
+the model of Sears and Shelley. Their entropy at 298 K is within 0.2%.
+No candidate passes all checks. The model of Kamitakahara and
+Brockhouse is proposed as the best (`output/Ag_sg225.ncmat`, 192^3 mesh:
+Cv +1.7, +4.5, +8.0, +6.3, +2.7% at 5, 10, 20, 30, 50 K, entropy +0.2%
+at 298 K, msd 0.00899 Aa^2), with the trade-off in `open.json`.
 
 ![Dispersion](results/plots/dispersion.svg)
 
@@ -215,10 +245,22 @@ velocities along [001], transverse and longitudinal, in m/s:
 | Dutton et al., Table 5 | 2224 | 3352 | 1258 | 3821 | 1645 | 3965 |
 | Kamitakahara and Brockhouse | 2218 | 3447 | 1253 | 3903 | 1639 | 4044 |
 
-So the models have the transverse sound waves of silver at low
-temperature, 4 to 6% above those at 300 K, and their excess of 4 to 8%
-from 10 to 30 K comes from softer phonons away from the zone centre. The file is 36% low in Debye temperature: its excess of Cv
-starts in the elastic limit.
+The transverse sound velocities of the models are those of silver at 0
+K, 4 to 6% above those at 300 K, although the models were fitted to
+phonons measured at room temperature. In elastic
+constants (slopes at q = 0.005), the model of Kamitakahara and
+Brockhouse has C11 124.8, C12 91.8, C44 51.7 GPa and (C11-C12)/2 16.49
+GPa, against 123.99, 93.67, 46.12 and 15.16 GPa at 300 K and 131.49,
+97.33, 51.09 and 17.08 GPa at 0 K: its shear constants are 12% (C44) and
+9% above those at 300 K, and its C11 5% below that at 0 K. This is a
+weakness of the fit near q = 0, and the agreement of its Debye
+temperature (225.7 K for `output/Ag_sg225.ncmat`, E^2 law below its
+first point) with the calorimetric 226.6 K is in part by chance. Modes
+below 6 meV give 27.6% of its msd at 293.15 K: with their energies 5%
+lower (about the 4 to 6% of the transverse sound velocities) the msd
+would be 3.0% higher. The excess of Cv of 4 to 8% from 10 to 30 K comes
+from softer phonons away from the zone centre. The file is 36% low in
+Debye temperature: its excess of Cv starts in the elastic limit.
 
 ## Validation
 
@@ -236,6 +278,10 @@ On the validation page (`results/datalib/`):
   compiled by Smith and Fickett 1995).
 - B of Butt et al. 1988 at 293K.
 
+The comments describe `output/Ag_sg225.ncmat` as the data file (as
+`docs/process.md` asks for a proposed VDOS). The comparison with the
+phonons of Drexel 1972 is in the README only (`results/plots/dispersion.svg`).
+
 Missing: measured msd at other temperatures, inelastic neutron spectra,
 and a tabulated dispersion at low temperature.
 
@@ -246,6 +292,8 @@ and a tabulated dispersion at low temperature.
 - The VDOS is too soft (above). The Born-von Karman model of
   Kamitakahara and Brockhouse 1969, fitted to the measured dispersion, is
   much closer to the calorimetry but gives an msd 10% below the measured
-  one (`open.json`). Until a decision the header says so with numbers.
+  one. It is proposed (`output/Ag_sg225.ncmat`), the decision is in
+  `open.json`. The header of `results/Ag_sg225.ncmat` states the
+  softness of the curve of NCrystal 4.4.6 with numbers.
 - The Ag-109 resonance (5.19 eV) is not modelled by NCrystal (as for Lu,
   see STATUS.md).

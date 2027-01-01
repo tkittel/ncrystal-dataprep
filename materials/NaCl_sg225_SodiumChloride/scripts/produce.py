@@ -146,10 +146,12 @@ References:
 vdos_schmunk = """\
 The VDOS curves were calculated from the shell model II of Schmunk and
 Winder [1] (parameters of their Table 2), fitted to the phonon dispersion
-of NaCl measured by inelastic neutron scattering at 300K, at the lattice
-constant at 295K of [2], on a {mesh}x{mesh}x{mesh} mesh of the Brillouin
-zone, with the E^2 law of sound waves below {emin:.1f}meV. The model gives
-the frequencies measured at Gamma, X and L at 300K [1] with an rms
+of NaCl measured by inelastic neutron scattering at 300K, to the elastic
+constants at room temperature (with reduced weight) and to the high
+frequency dielectric constant, at the lattice constant at 295K of [2], on
+a {mesh}x{mesh}x{mesh} mesh of the Brillouin zone, with the E^2 law of
+sound waves below {emin:.1f}meV. The model gives the frequencies measured
+at Gamma, X and L at 300K [1], to which it was fitted, with an rms
 deviation of {rms300:.1f}%. Their mean squared displacements at 293K are
 {msd_na:.4f}Aa^2 (Na) and {msd_cl:.4f}Aa^2 (Cl).
 

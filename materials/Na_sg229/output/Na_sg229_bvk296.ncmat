@@ -30,12 +30,16 @@ NCMAT v8
 #
 # fitted to phonons measured by neutron scattering at 296K, with the
 # elastic constants as constraint (fourth neighbour yy taken as -58 dyn/cm,
-# printed without sign). It fits the entropy evaluated in [1] within 1% in
-# phonon energy at 298K (the 90K curve of the earlier file is 6.5% too
-# high), but is too soft at lower temperatures (energies 4 to 7% too low
-# from 30 to 200K, the phonons stiffen on cooling). Its mean squared
-# displacement at 293K, 0.104Aa^2, is 4% above that of the
-# measured Debye-Waller factor, B=7.9(2)Aa^2 [2] (0.100(3)Aa^2).
+# printed without sign). It fits the entropy evaluated in [1] at 298K
+# within 0.8% in phonon energy (the uncertainty of that entropy, 0.3J/(K
+# mol), is 1.2% in energy, and the 90K curve of Na_sg229.ncmat of NCrystal
+# 4.4.6 is 6.4% too high), but is too soft at lower temperatures: energies
+# 4.6% too low at 200K and 8 to 13% from 30 to 100K by the entropy, heat
+# capacity 63% above that of [1] at 10K and 13% at 30K, Debye temperature
+# at 0K 126K against 157(2)K adopted in [1] (the phonons stiffen on
+# cooling). Its mean squared displacement at 293K, 0.104Aa^2, is
+# 4% above that of the measured Debye-Waller factor, B=7.9(2)Aa^2 [2]
+# (0.100(3)Aa^2, from two X-ray studies).
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #

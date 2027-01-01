@@ -483,7 +483,9 @@ def tables( p ):
     for fn, ( doi, origin, text ) in TABLES.items():
         p.add( fn, origin = origin, doi = doi, url = f'https://doi.org/{doi}',
                terms = 'publication-values',
-               note = 'values transcribed from the table' ).write_text( text )
+               note = 'values transcribed from the text'
+               if fn.endswith( '_text.csv' )
+               else 'values transcribed from the table' ).write_text( text )
 
 def phonondb_2018( p, name, note ):
     # The files of an entry of phonondb of 2018-04-17 (VASP inputs,

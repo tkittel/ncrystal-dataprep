@@ -214,7 +214,9 @@ l,Phi,lmax1,lmax1_err,lmax2,lmax2_err,lmax3,lmax3_err,lmax4,lmax4_err
 # 2915, Table 5 (p. 2922): atomic force constants (dyn/cm) of eighth
 # neighbour Born-von Karman models of Pt, Pd, Ag and Cu (sixth neighbour for
 # Ni), compared there. The paper does not state the origin of the constants
-# of Ag, Cu and Ni. Blank: not printed.
+# of Ag, Cu and Ni. Blank: not printed. Probable misprint: 7YZ of Ag is
+# printed 0, while constraint [3] under Table 4, 3(7YZ) = 7XY, gives 44/3
+# (Pt, Pd and Cu meet it within 1 dyn/cm).
 AFC,Pt,Pd,Ag,Cu,Ni
 1XX,26358,19337,10808,13160,17319
 1ZZ,-7040,-2832,-1815,-1489,-436

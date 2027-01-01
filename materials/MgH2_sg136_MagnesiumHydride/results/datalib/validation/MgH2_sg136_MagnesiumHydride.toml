@@ -30,7 +30,7 @@ divide_by = 3
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table H-056, based up to 300 K on the calorimetry of Sinke and Hildenbrand (25 to 300 K, unpublished), and Cp from 298 to 373 K of the fit of Bogdanovic et al. 1999 to the calorimetry of Wolf et al. The harmonic Cv of MgH2_sg136_MagnesiumHydride.ncmat is +1.0%, +1.2% and +0.6% from Cp of NIST-JANAF at 100, 200 and 298.15 K, that of phonondb +2.5%, +3.7% and +1.8%. A harmonic Cv should not exceed Cp, which points to phonon energies a little too low in both, more so in phonondb. At 298.15 K Cv is -2.9% (MgH2_sg136_MagnesiumHydride.ncmat) and -1.7% (phonondb) from Cp of Bogdanovic et al. 1999, so above about 300 K Cp exceeds Cv (thermal expansion, anharmonicity) by more than the two differ, and the plot ends at 380 K."
+comment = "NIST-JANAF table H-056, based up to 300 K on the calorimetry of Sinke and Hildenbrand (25 to 300 K, unpublished), and Cp from 298 to 373 K of the fit of Bogdanovic et al. 1999 to the calorimetry of Wolf et al. The harmonic Cv of MgH2_sg136_MagnesiumHydride.ncmat is +1.0%, +1.2% and +0.6% from Cp of NIST-JANAF at 100, 200 and 298.15 K, that of phonondb +2.5%, +3.7% and +1.8%. A harmonic Cv should not exceed Cp, which points to phonon energies too low in both, more so in phonondb: by the entropy of NIST-JANAF at 100 to 298.15 K by 2.0 to 3.0% in MgH2_sg136_MagnesiumHydride.ncmat and 3.7 to 4.5% in phonondb. At 298.15 K Cv is -2.9% (MgH2_sg136_MagnesiumHydride.ncmat) and -1.7% (phonondb) from Cp of Bogdanovic et al. 1999, so above about 300 K Cp exceeds Cv (thermal expansion, anharmonicity) by more than the two differ, and the plot ends at 380 K."
 xmin = 5
 xmax = 380
 

@@ -1,7 +1,7 @@
 summary = """
 Sodium chloride (halite, rock salt structure), stable up to the melting point at 1073.8K. The lattice parameter is a=5.6401Aa at 25C (Walker et al. 2004). The VDOS curves were calculated from the shell model II of Schmunk and Winder (1970), fitted to the phonons measured by neutron scattering at 300K.
 
-At 293K their mean squared displacements are -2% (Na) and -3% (Cl) from the values recommended by Butt et al. (1993), their entropy at 298.15K -0.1% from the evaluation of Archer (1992), and below 20K their heat capacity is -1% to +11% from the measured one. The PBEsol phonons of phonondb (mp-22862) give +19% to +29% there, +1% and +4% in the displacements, and the phonons at 300K with an rms deviation of 4.0% (shell model 2.0%). The shell model of Raunio and Rolandson (1970), fitted at 80K, gives -7% to +3% below 20K, but displacements -9% and -6%.
+At 293K their mean squared displacements are -2% (Na) and -3% (Cl) from the values recommended by Butt et al. (1993), and their entropy at 298.15K is -0.1% from the evaluation of Archer (1992). Their heat capacity matches the measured one below 6K, but from 8 to 40K it is +7% to +11% above it (7 to 11 standard errors), more than a harmonic heat capacity may be. The PBEsol phonons of phonondb (mp-22862) give +19% to +29% below 20K, and +1% and +4% in the displacements. The shell model of Raunio and Rolandson (1970), fitted at 80K, gives -7% to +3% below 20K, but displacements -9% and -6%. No curves match both ends.
 """
 summary_ncrystal = "4.4.7"
 
@@ -25,14 +25,14 @@ extra = true
 [[datafile]]
 file = "NaCl_sg225_SodiumChloride_phonondb.ncmat"
 label = "phonondb mp-22862 (PBEsol, LO-TO splitting)"
-reason = "VDOS from the PBEsol force constants of phonondb (mp-22862, A. Togo) with its Born charges, at its relaxed cell (a = 5.5996 Aa). It gives the frequencies measured at Gamma, X and L at 300 K by Schmunk and Winder with an rms deviation of 4.0% (NaCl_sg225_SodiumChloride.ncmat: 2.0%) and those at 80 K with 4.6% (NaCl_sg225_SodiumChloride.ncmat: 4.4%), with transverse acoustic modes -6.2% on average, so its heat capacity is +19% to +29% from that measured from 3 to 20 K (NaCl_sg225_SodiumChloride.ncmat: -1% to +11%). Its entropy is -0.1% from Archer 1992 at 298.15 K (NaCl_sg225_SodiumChloride.ncmat: -0.1%) and its mean squared displacements at 293 K are +1% (Na) and +4% (Cl) from the values recommended by Butt et al. 1993 (NaCl_sg225_SodiumChloride.ncmat: -2% and -3%)."
+reason = "VDOS from the PBEsol force constants of phonondb (mp-22862, A. Togo) with its Born charges, at its relaxed cell (a = 5.5996 Aa). It gives the frequencies measured at Gamma, X and L at 300 K by Schmunk and Winder with an rms deviation of 4.0% (NaCl_sg225_SodiumChloride.ncmat, fitted to them: 2.0%) and those at 80 K with 4.6% (NaCl_sg225_SodiumChloride.ncmat: 4.4%), with transverse acoustic modes -6.2% on average, so its heat capacity is +19% to +29% from that measured from 3 to 20 K (NaCl_sg225_SodiumChloride.ncmat: -1% to +11%). Its entropy is -0.1% from Archer 1992 at 298.15 K (NaCl_sg225_SodiumChloride.ncmat: -0.1%) and its mean squared displacements at 293 K are +1% (Na) and +4% (Cl) from the values recommended by Butt et al. 1993 (NaCl_sg225_SodiumChloride.ncmat: -2% and -3%)."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity below 40 K"
 cfg = [""]
-comment = "Morrison and Patterson 1956 (adiabatic calorimetry), as tabulated by Archer 1992 with the uncertainties assumed there. Their lowest point, at 2.95 K, implies a Debye temperature of 314 K, and the elastic constants measured at 4.2 K by Fugate and Schuele 1966 give 322 K. The curves of NaCl_sg225_SodiumChloride.ncmat give 314 K at 0 K: their heat capacity is +1% from the measured one at 3 K, +7% at 10 K and +10% at 30 K (fitted to the phonons at 300 K, they are too soft at intermediate frequencies at low temperatures). phonondb gives +22%, +28% and +15% (295 K at 0 K), as its transverse acoustic phonons are 6% below the frequencies measured at 80 K. The shell model of Raunio and Rolandson, fitted to those frequencies, gives -5%, 0% and +1%, the Materials Project -6%, +5% and +11%."
+comment = "Morrison and Patterson 1956 (adiabatic calorimetry), as tabulated by Archer 1992 with the uncertainties assumed there. Their lowest point, at 2.95 K, implies a Debye temperature of 314 K, and the elastic constants measured at 4.2 K by Fugate and Schuele 1966 give 322 K. The curves of NaCl_sg225_SodiumChloride.ncmat give 314 K at 0 K: their heat capacity is +1% from the measured one at 3 K, +7% at 10 K and +10% at 30 K. From 8 to 40 K it is +7% to +11% above Cp, 7 to 11 times its uncertainty, more than a harmonic Cv may be: fitted to the phonons at 300 K, the curves are too soft at intermediate frequencies at low temperatures. phonondb gives +22%, +28% and +15% (295 K at 0 K), as its transverse acoustic phonons are 6% below the frequencies measured at 80 K. The shell model of Raunio and Rolandson, fitted to those frequencies, gives -5%, 0% and +1%, the Materials Project -6%, +5% and +11%."
 xmin = 2
 xmax = 40
 

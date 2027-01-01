@@ -6,9 +6,10 @@ IV of Buhrer (1970), fitted to the phonon frequencies he measured at room
 temperature (rms 4.4%).
 
 Their harmonic Cv is 1.2 to 1.5% above the Cp of Westrum and Pitzer
-(1949) from 16 to 100K, and their mass-weighted temperature factor at
-293K is 3% above Butt et al. (1993). The phonondb curves (mp-463, PBEsol)
-are softer: Cv 3 to 7% above Cp below 100K, B 6% above. Curves made with
-OCLIMAX from the phonondb files of 2018, without the LO-TO splitting, are
-softer still: Cv 13 to 30% above Cp below 50K, B 17% above. No measured
-total cross sections of KF were found.
+(1949) from 16 to 100K (at most 2.8%, at 43K). Their entropy at 298K is
+1.1% low, so near room temperature their phonon energies are about 1.6%
+high and the msd about 3% low. The phonondb curves (mp-463, PBEsol) match
+that entropy (-0.3%) but are softer at low energies: Cv 3 to 7% above Cp
+below 100K. OCLIMAX curves from the phonondb files of 2018, without the
+LO-TO splitting, are softer still: Cv 13 to 30% above Cp below 50K. No
+measured displacements or total cross sections of KF were found.

@@ -47,9 +47,10 @@ import branches
 import NCrystal as NC
 import numpy as np
 import produce
+import shellmodel
 from produce import elements, fn, fn_mp, fn_raunio, janaf_table, phonondb_uuid
 
-from ncdataprep import compare, matutils, plots, review
+from ncdataprep import compare, matutils, plots, review, rocksalt
 
 OLD = compare.old( 'phonondb 2018 (no LO-TO splitting) and OCLIMAX' )
 PDB = compare.candidate( 'phonondb mp-22862 (PBEsol, LO-TO splitting)' )
@@ -269,6 +270,10 @@ def elastic_numbers():
            f' room temperature {out["theta"]["room"]:.1f}K; elastic'
            f' constants 4.2K {np.round( fugate( 4.2 )[0], 2 )}, 77.3K'
            f' {np.round( fugate( 77.3 )[0], 2 )} GPa' )
+    cm = shell()['schmunk2']['elastic_GPa']
+    tm = debye_limit( cm, schmunk_elastic()[1] )
+    print( f'shell model II of Schmunk and Winder: elastic constants {cm}'
+           f' GPa, Debye temperature {tm:.1f}K (density at 295K)' )
     for k, r in results().items():
         v = np.array( [ x[2] for x in r['sound'] ] )
         out['sound'][k] = { t : v / m - 1 for t, m in meas.items() }
@@ -398,6 +403,13 @@ def plot_xs():
                   for g in ( f, inp( fn ) ) ]
             print( f'{lbl} / NCrystal 4.4.6 at {t:g}K, Bragg 0.9-1.1Aa: '
                    f'{b[0] / b[1] - 1:+.1%}' )
+            ws = np.linspace( 1.0, 10.0, 901 )
+            r = NC.load( f'{f};temp={t}K' ).scatter.xsect( wl = ws ) / \
+                NC.load( f'{inp( fn )};temp={t}K' ).scatter.xsect( wl = ws ) - 1
+            i, j = int( np.argmin( r ) ), int( np.argmax( r ) )
+            print( f'{lbl} / NCrystal 4.4.6 at {t:g}K, scattering alone (no'
+                   f' absorption), 1-10Aa: {r[i]:+.1%} at {ws[i]:.1f}Aa to'
+                   f' {r[j]:+.1%} at {ws[j]:.1f}Aa' )
 
 def koester():
     # Total cross section of NaCl (b per NaCl) of Koester et al. 1979 at
@@ -562,6 +574,42 @@ def summary():
            f'{d["cell_a"]}, largest difference of the force constants to the'
            f' NIMS entry {d["max_abs_diff_force_constants"]:g} (largest '
            f'{d["max_abs_force_constant"]:.3f})' )
+
+def shell_checks():
+    # Printed: the standard errors of the shell models 1 to 3 of Raunio and
+    # Rolandson against the 78 frequencies at 80K, as they define them
+    # (p. 2099: divided by N - K, K = 9, 11, 9 parameters, 1e13 rad/s),
+    # with the erratum and with Table I as printed, and the shell model II
+    # of Schmunk and Winder with the second neighbour constants of the ions
+    # exchanged (elastic constants, X and L).
+    pts = [ p for p in branches.measured_points() if p['temperature'] == 80 ]
+    meas = np.array( [ p['f'] for p in pts ] )
+    def calc( p, h ):
+        f, v = rocksalt.modes( p, shellmodel.q_cart( p['a'], h ) )
+        return f[0], v[0]
+    def se( p, k ):
+        d = 2 * np.pi / 10 * ( np.array( branches.at_points(
+            lambda h: calc( p, h ), pts ) ) - meas )
+        return float( np.sqrt( np.sum( d**2 ) / ( len( d ) - k ) ) )
+    with_erratum = shellmodel.models()
+    erratum = dict( shellmodel.ERRATUM )
+    shellmodel.ERRATUM.clear()
+    printed = shellmodel.models()
+    shellmodel.ERRATUM.update( erratum )
+    for m, k in ( ( '1', 9 ), ( '2', 11 ), ( '3', 9 ) ):
+        print( f'shell model {m} of Raunio and Rolandson: standard error'
+               f' (N - K) {se( with_erratum[m], k ):.3f} with the erratum,'
+               f' {se( printed[m], k ):.3f} as printed (1e13 rad/s,'
+               f' {len( pts )} frequencies)' )
+    p = shellmodel.schmunk()
+    q = { **p, 'A1' : p['A2'], 'A2' : p['A1'], 'B1' : p['B2'],
+          'B2' : p['B1'] }
+    for lbl, x in ( ( 'as printed', p ), ( 'ions exchanged', q ) ):
+        f = { n : np.round( calc( x, np.array( h ) * ( 1 - 1e-4 ) )[0], 2 )
+              for n, h in ( ( 'X', ( 1, 0, 0 ) ), ( 'L', ( .5, .5, .5 ) ) ) }
+        print( f'shell model II of Schmunk and Winder, {lbl}: elastic'
+               f' constants {shellmodel.elastic( x )} GPa, X {f["X"]}, L'
+               f' {f["L"]} THz' )
 
 def ref( authors, title, publication, year, doi = None, url = None ):
     r = { 'authors' : authors, 'title' : title,
@@ -819,8 +867,8 @@ def numbers():
     # Numbers of the summary and of the comments of the validation plots,
     # for the candidates of files().
     f = files()
-    T, cp, _ = morrison()
-    cp = cp / 2
+    T, cp, sig = morrison()
+    cp, sig = cp / 2, sig / 2
     T4, cp4, S4 = archer()
     def at4( k, t ):
         i = int( np.argmin( np.abs( T4 - t ) ) )
@@ -837,6 +885,9 @@ def numbers():
     return {
         'T' : T,
         'cv' : { k : compare.cv_file( v, T ) / cp - 1 for k, v in f.items() },
+        # (Cv - Cp)/sigma at the points of Morrison and Patterson.
+        'z' : { k : ( compare.cv_file( v, T ) - cp ) / sig
+                for k, v in f.items() },
         'theta' : { k : theta( 1.0, compare.cv_file( v, [ 1.0 ] )[0] )
                     for k, v in f.items() },
         'theta_meas' : float( theta( T[0], cp[0] ) ),
@@ -854,6 +905,14 @@ def numbers():
         'd2' : { k : max( b['max_second_difference'] for b in v.values() )
                  for k, v in calc_bands().items() } }
 
+def excess( n, k, tmin = 8, tmax = 40 ):
+    # Smallest and largest Cv/Cp-1 and (Cv-Cp)/sigma of candidate k against
+    # Morrison and Patterson from tmin to tmax K: ((d, z) min, (d, z) max).
+    s = ( n['T'] >= tmin ) & ( n['T'] <= tmax )
+    d, z = n['cv'][k][s], n['z'][k][s]
+    return ( float( d.min() ), float( z.min() ) ), ( float( d.max() ),
+                                                     float( z.max() ) )
+
 def write_summary( n ):
     # results/summary.md, the summary of the page of the data file (the
     # proposed file, the shell model II of Schmunk and Winder).
@@ -864,7 +923,7 @@ def write_summary( n ):
     def db( k, el ):
         t, v = mm['Butt et al. 1993']
         return pct( msd[k][t][el] / v[el][0] - 1 )
-    sw = schmunk_numbers()
+    lo, hi = excess( n, 'sch' )
     pars = ( 'Sodium chloride (halite, rock salt structure), stable up to the'
              ' melting point at 1073.8K. The lattice parameter is a=5.6401Aa'
              ' at 25C (Walker et al. 2004). The VDOS curves were calculated'
@@ -872,18 +931,20 @@ def write_summary( n ):
              ' to the phonons measured by neutron scattering at 300K.',
              'At 293K their mean squared displacements are'
              f' {db( "sch", "Na" )} (Na) and {db( "sch", "Cl" )} (Cl) from'
-             ' the values recommended by Butt et al. (1993), their entropy'
-             f' at 298.15K {pct( n["archer"]["sch"][298.15][1], 1 )} from'
-             ' the evaluation of Archer (1992), and below 20K their heat'
-             f' capacity is {rng( "sch" )} from the measured one. The PBEsol'
-             f' phonons of phonondb (mp-22862) give {rng( "pdb" )} there,'
+             ' the values recommended by Butt et al. (1993), and their'
+             ' entropy at 298.15K is'
+             f' {pct( n["archer"]["sch"][298.15][1], 1 )} from the evaluation'
+             ' of Archer (1992). Their heat capacity matches'
+             ' the measured one below 6K, but from 8 to 40K it is'
+             f' {pct( lo[0] )} to {pct( hi[0] )} above it'
+             f' ({lo[1]:.0f} to {hi[1]:.0f} standard errors), more than a'
+             ' harmonic heat capacity may be. The PBEsol phonons of phonondb'
+             f' (mp-22862) give {rng( "pdb" )} below 20K, and'
              f' {db( "pdb", "Na" )} and {db( "pdb", "Cl" )} in the'
-             ' displacements, and the phonons at 300K with an rms deviation'
-             f' of {100 * sw["pdb"][0]:.1f}% (shell model'
-             f' {100 * sw["sch"][0]:.1f}%). The shell model of Raunio and'
-             f' Rolandson (1970), fitted at 80K, gives {rng( "rau" )} below'
-             f' 20K, but displacements {db( "rau", "Na" )} and'
-             f' {db( "rau", "Cl" )}.' )
+             ' displacements. The shell model of Raunio and Rolandson'
+             f' (1970), fitted at 80K, gives {rng( "rau" )} below 20K, but'
+             f' displacements {db( "rau", "Na" )} and {db( "rau", "Cl" )}.'
+             ' No curves match both ends.' )
     txt = '\n\n'.join( textwrap.fill( x, 75 ) for x in pars ) + '\n'
     f = matutils.subdir( 'results' ) / 'summary.md'
     f.write_text( txt )
@@ -937,6 +998,7 @@ Raunio and Rolandson \
     a_sch = shell()['schmunk2']['parameters']['a']
     sw = schmunk_numbers()
     el = elastic_numbers()
+    lo, hi = excess( n, 'sch' )
     return f'''\
 # Validation of {fn} against the heat
 # capacity measured from 3 K, the heat capacity and entropy evaluated by
@@ -984,8 +1046,8 @@ label = "phonondb mp-22862 (PBEsol, LO-TO splitting)"
 reason = "VDOS from the PBEsol force constants of phonondb (mp-22862, A. \
 Togo) with its Born charges, at its relaxed cell (a = {a_pdb:.4f} Aa). \
 It gives the frequencies measured at Gamma, X and L at 300 K by Schmunk \
-and Winder with an rms deviation of {100 * sw['pdb'][0]:.1f}% ({fn}: \
-{100 * sw['sch'][0]:.1f}%) and those at 80 K with \
+and Winder with an rms deviation of {100 * sw['pdb'][0]:.1f}% ({fn}, \
+fitted to them: {100 * sw['sch'][0]:.1f}%) and those at 80 K with \
 {100 * r80['pdb']:.1f}% ({fn}: {100 * r80['sch']:.1f}%), with transverse \
 acoustic modes {pct( br['pdb']['TA'], 1 )} on average, so its heat \
 capacity is {rng( 'pdb' )} from that measured from 3 to 20 K ({fn}: \
@@ -1009,8 +1071,10 @@ point, at 2.95 K, implies a Debye temperature of \
 Fugate and Schuele 1966 give {el['theta'][4.2]:.0f} K. The curves of {fn} \
 give {n['theta']['sch']:.0f} K at 0 K: their heat capacity is \
 {at( 'sch', 3 )} from the measured one at 3 K, {at( 'sch', 10 )} at 10 K \
-and {at( 'sch', 30 )} at 30 K (fitted to the phonons at 300 K, they are \
-too soft at intermediate frequencies at low temperatures). phonondb gives \
+and {at( 'sch', 30 )} at 30 K. From 8 to 40 K it is {pct( lo[0] )} to \
+{pct( hi[0] )} above Cp, {lo[1]:.0f} to {hi[1]:.0f} times its uncertainty, \
+more than a harmonic Cv may be: fitted to the phonons at 300 K, the curves \
+are too soft at intermediate frequencies at low temperatures. phonondb gives \
 {at( 'pdb', 3 )}, {at( 'pdb', 10 )} and {at( 'pdb', 30 )} \
 ({n['theta']['pdb']:.0f} K at 0 K), as its transverse acoustic phonons are \
 {pct( -br['pdb']['TA'] )[1:]} below the frequencies measured at 80 K. The \
@@ -1263,6 +1327,7 @@ def main():
     plot_epithermal()
     plot_elements()
     plot_dispersion()
+    shell_checks()
     schmunk_numbers()
     elastic_numbers()
     summary()

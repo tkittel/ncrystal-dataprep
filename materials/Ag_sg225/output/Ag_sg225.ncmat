@@ -27,10 +27,25 @@ NCMAT v8
 # fitted there to the phonons they measured by neutron spectrometry at 296K.
 # It fits the phonons measured at room temperature by Drexel (Z. Physik 255
 # (1972) 281) with an rms deviation of 0.15THz. Against the heat capacities
-# evaluated in [1], its harmonic heat capacity is 4 to 8% too high from 10
-# to 30K (phonons at room temperature are softer than at low temperature).
-# Its mean squared displacement at 293K, 0.0090Aa^2, is 10% below that of
-# the measured Debye-Waller factor, B=0.79(2)Aa^2 [2] (0.0100(3)Aa^2).
+# evaluated in [1], its harmonic heat capacity is 2 to 8% too high from 5
+# to 30K (phonons at room temperature are softer than at low temperature),
+# and its entropy is 0.2% high at 298K.
+#
+# Near q=0 the fit is stiffer than silver at room temperature: its shear
+# constants C44=51.7GPa and (C11-C12)/2=16.5GPa are 12% and 9% above the
+# adiabatic elastic constants at 300K (46.1 and 15.2GPa, Neighbours and
+# Alers, Phys. Rev. 111 (1958) 707), close to those at 0K (51.1 and
+# 17.1GPa), while its C11=124.8GPa is 5% below that at 0K. So its Debye
+# temperature at 0K, 225.7K, agrees with the calorimetric 226.6K in part by
+# chance. Modes below 6meV give 28% of its mean squared displacement at
+# 293K: with their energies 5% lower it would be 3% higher.
+#
+# That displacement, 0.0090Aa^2, is 10% below that of the measured
+# Debye-Waller factor, B=0.79(2)Aa^2 [2] (0.0100(3)Aa^2, the mean of five
+# diffraction studies, whose typical error Sears and Shelley, Acta Cryst.
+# A47 (1991) 441, put at 7%), and 3% below the 0.0093Aa^2 of the model of
+# Sears and Shelley fitted to a phonon density of states from the measured
+# dispersion.
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #
