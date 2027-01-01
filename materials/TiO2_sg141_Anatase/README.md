@@ -5,27 +5,32 @@
 - **Structure unchanged** (Horn, Schwerdtfeger and Meagher 1972, COD
   9008213, X-ray single crystal at 25C: a=3.7842, c=9.5146 Aa, O z=0.2081).
 - **uij added** for both sites (Ti anisotropy 0.12, O 1.13), shapes at
-  293K from phonondb (mp-390, PBEsol). They agree with the measured ones
-  (Howard et al. 1991). Mean difference of the Bragg cross sections to the
-  old file 0.51%.
+  293K from phonondb (mp-390, PBEsol). For O the shape is close to the
+  measured one (Howard et al. 1991, anisotropy 1.25), for Ti the measured
+  one is more elongated along c (0.31). The Ti shape comes partly from 4
+  slightly imaginary modes of phonondb: the stable Materials Project
+  phonons give U33 below U11. Mean difference of the Bragg cross sections
+  to the old file 0.51%.
 - **Header**: phase text corrected ("stable at room temperature,
   converting to rutile between 500-1000K" -> metastable at all
   temperatures, transforms to rutile above about 1200K when pure, from
   about 700K with impurities, NIST-JANAF), all authors and the locality
-  ("Legenbach" -> Lengenbach) of the reference fixed, COD 7206075 added
+  (Binntal, Wallis, as in the paper) of the reference fixed, COD 7206075 added
   to the compatible entries, dead phonondb address replaced, OCLIMAX
   authors fixed, a note that the VDOS curves are too soft.
 - **VDOS curves unchanged** (a new VDOS is a decision for the
   maintainer). They are too soft: their harmonic Cv is 27% above the Cp
   measured by Shomate 1947 from 52 to 70K and 4% from 250 to 300K, the
   entropy at 298.15K 10% above.
-  msd Ti 0.0064 and O 0.0080 Aa^2 at 293K against Ueq 0.0058 and 0.0072
-  (Howard 1991).
+  msd Ti 0.0065 and O 0.0080 Aa^2 at 295K against Ueq 0.0058(2) and
+  0.0072(2) (Howard 1991).
 - **Proposed** (`output/TiO2_sg141_Anatase.ncmat`, a decision for the
   maintainer): the curves of phonondb mp-390 (PBEsol, NIMS repository)
   computed with phonopy, with the same structure and uij. msd Ti 0.0055,
-  O 0.0075 Aa^2. Still too soft, by half as much: Cv 13% above Cp from 52
-  to 70K, 2% from 250 to 300K, entropy 5% above.
+  O 0.0076 Aa^2 at 295K (-1.1 and +1.9 esd). Still too soft, by half as
+  much: Cv 13% above Cp from 52 to 70K, 2% from 250 to 300K, entropy 5%
+  above, msd 5 to 29% above the X-ray values of Horn et al. 1972 from 573
+  to 1073K (NCrystal 4.4.6: 12 to 51%).
 
 ## Review of the existing file
 
@@ -52,14 +57,34 @@ temperatures. The transformation is slow and irreversible, above about
 ## Sources
 
 - COD 9008213: M. Horn, C. F. Schwerdtfeger, E. P. Meagher, Z. Kristallogr.
-  136, 273 (1972), natural crystal at 25C. Structure used. Uiso Ti
-  0.0049, O 0.0078 Aa^2.
+  136, 273 (1972), natural crystal at 25C. Structure used. The paper
+  (p. 274) gives the locality as Binntal, Wallis, Switzerland, with no
+  quarry: "Lengenbach quarry, Binnatal" is COD's. X-ray single crystal,
+  Mo Ka, 56 reflections, absorption and extinction corrected, at 25, 300,
+  600 and 800C (accurate to 5C, p. 275). Table 2 (p. 276) gives the
+  isotropic equivalents B of the anisotropic displacements with esds,
+  transcribed into `scripts/fetch.py` (`input/horn1972_table2.csv`): Ueq
+  = B/(8 pi^2) Ti 0.0049(8), 0.0081(7), 0.0131(8), 0.0168(10), O
+  0.0078(11), 0.0120(11), 0.0188(13), 0.0237(17) Aa^2 at 298 to 1073K.
+  Table 3 gives the same as rms along the principal axes.
 - COD 5000223: the same paper, at 300C.
 - COD 9015929: C. J. Howard, T. M. Sabine, F. Dickson, Acta Cryst. B 47,
   462 (1991), neutron powder. Its uij are in the order 11 12 13 22 23 33
   but labelled 11 22 33 12 13 23 (`UPSTREAM_ERRORS.md`). `plots.py`
-  relabels them (`review.cif_uij_relabelled`). Ueq Ti 0.0058, O 0.0072
-  Aa^2.
+  relabels them (`review.cif_uij_relabelled`) and checks that they equal
+  Table 4 of the paper (p. 466). Table 4 gives the esds, transcribed into
+  `scripts/fetch.py` (`input/howard1991_table4.csv`): Ti U11 5.2(3), U33
+  7.0(4), O U11 11.7(4), U22 2.7(3), U33 7.2(3) 1e-3 Aa^2, so Ueq Ti
+  0.0058(2), O 0.0072(2) Aa^2 (room temperature, 295K in Table 5).
+- J. K. Burdett, T. Hughbanks, G. J. Miller, J. W. Richardson, J. V. Smith,
+  J. Am. Chem. Soc. 109, 3639 (1987): neutron time-of-flight powder
+  diffraction at 15 and 295K, Table II(b) (p. 3641), transcribed into
+  `scripts/fetch.py` (`input/burdett1987_table2_anatase.csv`). Ueq of O
+  0.0035(1) Aa^2 at 15K and 0.0070(1) at 295K. Ti was constrained
+  isotropic (by mistake, Howard et al. 1991, Table 4 footnote), 0.0009(1)
+  at 15K and 0.0038(2) at 295K: left out, as a constrained value, and as
+  the 15K value is half the zero-point msd of either curve (0.0017 and
+  0.0019 Aa^2).
 - COD 7206075: M. Rezaee, S. M. Mousavi Khoie, K. H. Liu, CrystEngComm 13,
   5055 (2011), X-ray powder.
 - mp-390 (CC BY 4.0): CIF, and force constants (pheasy) with the Born
@@ -98,12 +123,20 @@ temperatures. The transformation is slow and irreversible, above about
 ![Structures compared](results/plots/structures.svg)
 
 **uij** (Aa^2, CIF convention, U11 U22 U33, off-diagonal zero), from
-phonopy at 293K, against Howard 1991 (relabelled):
+phonopy at 293K, against Howard 1991 (Table 4):
 
-| Site | phonondb | Howard 1991 | Anisotropy |
+| Site | phonondb | Howard 1991 | Anisotropy phonondb, Howard |
 | --- | --- | --- | --- |
-| Ti (4a, -4m2) | 0.00535 0.00535 0.00599 | 0.0052 0.0052 0.0070 | 0.12 |
-| O (8e, 2mm.) | 0.01258 0.00399 0.00616 | 0.0117 0.0027 0.0072 | 1.13 |
+| Ti (4a, -4m2) | 0.00535 0.00535 0.00599 | 0.0052(3) 0.0052(3) 0.0070(4) | 0.12, 0.31 |
+| O (8e, 2mm.) | 0.01258 0.00399 0.00616 | 0.0117(4) 0.0027(3) 0.0072(3) | 1.13, 1.25 |
+
+For O the shape is close to the measured one, though U22 scaled to the
+msd of the proposal at 295K is 0.0040, 48% above the measured 0.0027(3).
+For Ti the measured U33 exceeds U11 by more (anisotropy 0.31 against
+0.12), and the sign of the phonondb shape rests partly on its 4 imaginary
+modes: the stable Materials Project phonons of mp-390 give U11 = U22 =
+0.00558, U33 = 0.00519 Aa^2 (phonopy, 23x23x31, with the Born charges),
+the opposite sign. The measured sign supports that of phonondb.
 
 `compare.check_uij` (d>0.5 Aa, 970 hkl) agrees to 4e-14. With U11 and
 U22 of O swapped the deviation is 8.3.
@@ -112,8 +145,9 @@ U22 of O swapped the deviation is 8.3.
 
 | | old file | proposed | MP | measured |
 | --- | --- | --- | --- | --- |
-| msd Ti at 293K [Aa^2] | 0.0064 | 0.0055 | 0.0055 | 0.0058 (Howard), 0.0049 (Horn, Uiso) |
-| msd O at 293K [Aa^2] | 0.0080 | 0.0075 | 0.0074 | 0.0072 (Howard), 0.0078 (Horn, Uiso) |
+| msd Ti at 293K [Aa^2] | 0.0064 | 0.0055 | 0.0055 | |
+| msd O at 293K [Aa^2] | 0.0080 | 0.0075 | 0.0074 | |
+| share of the msd at 293K below the grid (E^2), Ti, O | 33%, 20% | 6%, 4% | | |
 | mean energy Ti, O [meV] | 33.9, 51.3 | 35.8, 52.6 | 35.9, 52.7 | |
 | S at 298.15K [J/(K mol atoms)] | 18.33 | 17.48 | 17.43 | 16.64(10) (Shomate), 16.64 (JANAF) |
 | phonon energies from S, 100-1000K | +5.2 to +11.8% | +0.9 to +5.4% | | |
@@ -125,7 +159,7 @@ measured points, per range, precision of Cp 0.3%):
 
 | Range [K] | 52-70 | 70-100 | 100-150 | 150-200 | 200-250 | 250-300 |
 | --- | --- | --- | --- | --- | --- | --- |
-| old file | +26.9% | +18.1% | +10.6% | +7.6% | +5.6% | +3.6% |
+| old file | +26.9% | +18.1% | +10.6% | +7.5% | +5.6% | +3.6% |
 | proposed | +13.1% | +8.4% | +5.0% | +4.2% | +3.3% | +2.0% |
 | MP (mp-390) | +12.3% | +7.8% | +4.6% | +3.9% | +3.1% | +1.9% |
 
@@ -135,10 +169,39 @@ measured points, per range, precision of Cp 0.3%):
 
 ![Heat capacity against Shomate 1947](results/plots/shomate.svg)
 
+Measured displacements (Ueq, Aa^2) against the msd of the curves at the
+same temperature (esds of the publications, in units of the last digit):
+
+| Source, T | Ti measured | old file | proposed | O measured | old file | proposed |
+| --- | --- | --- | --- | --- | --- | --- |
+| Burdett 1987, 15K | (0.0009, constrained) | 0.0019 | 0.0017 | 0.00347(8) | +0% | -3% (-1.3 esd) |
+| Howard 1991, 295K | 0.0058(2) | +12% (+2.8 esd) | -4% (-1.1 esd) | 0.0072(2) | +12% (+4.3 esd) | +5% (+1.9 esd) |
+| Burdett 1987, 295K | (0.0038, constrained) | | | 0.0070(1) | +14% (+8.1 esd) | +8% (+4.3 esd) |
+| Horn 1972, 298K | 0.0049(8) | +32% | +13% | 0.0078(11) | +4% | -2% |
+| Horn 1972, 573K | 0.0081(7) | +51% | +29% | 0.0120(11) | +20% | +13% |
+| Horn 1972, 873K | 0.0131(8) | +41% | +20% | 0.0188(13) | +16% | +8% |
+| Horn 1972, 1073K | 0.0168(10) | +35% (+6.0 esd) | +15% (+2.5 esd) | 0.0237(17) | +12% (+1.7 esd) | +5% (+0.7 esd) |
+
 ![msd](results/plots/msd.svg)
 
-The old curves (phonondb of 2018 and OCLIMAX) start at 9.7 meV (Ti) and
-12.7 meV (O), below which NCrystal extrapolates them as E^2. The curves of
+The proposal is nearer to every measured Ueq from room temperature up, by
+about a factor of two, and within 2 esd of the neutron values of Howard
+1991. At 15K both curves give the zero-point O msd of Burdett 1987
+(within 1.3 esd). The two neutron refinements at 295K differ by 2.4%
+for O (0.0072(2) and 0.0070(1)), and the Ti of Burdett 1987 is far below
+that of Howard 1991 (constrained isotropic). Horn 1972 (X-ray, 56
+reflections) gives lower Ti values than the neutron data at room
+temperature, but its rise from 298 to 1073K (Ti 0.0118, O 0.0159 Aa^2) is
+the only measurement of the temperature dependence: the proposal rises by
+0.0137 and 0.0172, NCrystal 4.4.6 by 0.0161 and 0.0185. Thermal expansion
+and anharmonicity usually raise the msd above the harmonic one at high
+temperature, so curves above the measured values at 1073K are too soft, as
+the heat capacity shows.
+
+The old curves (phonondb of 2018 and OCLIMAX) start at 9.75 meV (Ti) and
+12.75 meV (O), below which NCrystal extrapolates them as E^2: that part
+carries 33% (Ti) and 20% (O) of their msd at 293K, against 6% and 4% for
+the proposal (grid from 2 meV). The curves of
 the phonondb entry in the NIMS repository (and the MP curves, almost
 identical) are stiffer at low energies, and agree better with the Ueq of
 Howard and the measured entropy, but are still too soft.
@@ -167,10 +230,11 @@ Delivered to ncrystal-datalib (`results/datalib/`, written by
 capacity (to 500K, where Cp of NIST-JANAF exceeds Cv of both candidates
 by more than they differ) against Shomate 1947 and NIST-JANAF O-042, of
 the entropy (to 1200K) against Shomate 1947 at 298.16K and NIST-JANAF, of
-the msd (Ueq) and uij of Ti and O against Howard et al. 1991 (COD 9015929
-relabelled, room temperature taken as 295K, no uncertainties in the CIF,
-the X-ray Uiso of Horn et al. 1972 on request), and of the phonon spectra,
-and the summary of `results/summary.md`. The curves made with OCLIMAX are
+the msd (Ueq, to 1200K) of Ti and O against Howard et al. 1991 (Table 4
+with esds, 295K), Burdett et al. 1987 (O only, 15 and 295K) and Horn et
+al. 1972 (Table 2, 298 to 1073K), of the uij of Ti and O against Howard
+et al. 1991, and of the phonon spectra, and the summary of
+`results/summary.md`. The curves made with OCLIMAX are
 mentioned in the comments only. No heat capacities below 52K and no
 measured phonon spectra are in `input/`, so they are not shown.
 
@@ -179,10 +243,14 @@ measured phonon spectra are in `input/`, so they are not shown.
 - Decision: replace the VDOS curves by the phonondb ones
   (`output/TiO2_sg141_Anatase.ncmat`). Both are too soft against Shomate
   1947, the proposal by half as much.
-- Heat capacity of anatase below 52K (for the Debye temperature at 0K)
-  is not at hand.
-- The paper of Horn et al. 1972 was not read: the
-  header relies on COD for authors and sample.
+- Heat capacity of anatase below 52K is not at hand. Smith et al. 2009
+  (Am. Mineral. 94, 236, https://doi.org/10.2138/am.2009.3050) measured it
+  from 0.5K (abstract), and is requested: the candidates differ most there
+  (Cv at 20K 0.164 and 0.129 J/(K mol atoms) for the old and proposed
+  curves, 27% apart), and it would test the Debye temperature at 0K and
+  the 4% of Shomate's entropy extrapolated below 52K.
+- COD 9008213 gives the locality as "Lengenbach quarry, Binnatal", the
+  paper as Binntal, Wallis (a candidate for `UPSTREAM_ERRORS.md`).
 
 ## References
 
@@ -190,6 +258,9 @@ measured phonon spectra are in `input/`, so they are not shown.
   (1972), https://doi.org/10.1524/zkri.1972.136.3-4.273, COD 9008213.
 - C. J. Howard, T. M. Sabine, F. Dickson, Acta Cryst. B 47, 462 (1991),
   https://doi.org/10.1107/S010876819100335X, COD 9015929.
+- J. K. Burdett, T. Hughbanks, G. J. Miller, J. W. Richardson, J. V. Smith,
+  J. Am. Chem. Soc. 109, 3639 (1987),
+  https://doi.org/10.1021/ja00246a021
 - M. Rezaee, S. M. Mousavi Khoie, K. H. Liu, CrystEngComm 13, 5055 (2011),
   https://doi.org/10.1039/c1ce05185g, COD 7206075.
 - M. W. Chase, NIST-JANAF Thermochemical Tables, 4th ed. (1998), table

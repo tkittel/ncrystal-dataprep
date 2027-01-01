@@ -7,7 +7,7 @@
   "year": 1991,
   "doi": "10.1107/S010876819100335X"
  },
- "origin": "Anisotropic displacements U11 and U33 of Ti in anatase (U22 = U11, the others 0 by symmetry), in the setting I4_1/amd (origin choice 1) of the publication, from the Rietveld refinement of neutron powder diffraction at room temperature (taken as 295 K), as given in COD entry 9015929 (without uncertainties), whose uij columns are in the order U11, U12, U13, U22, U23, U33 but labelled U11, U22, U33, U12, U13, U23 (relabelled here).",
+ "origin": "Anisotropic displacements U11 and U33 of Ti in anatase (U22 = U11, the others 0 by symmetry), in the setting I4_1/amd (origin choice 1) of the publication, from the Rietveld refinement of neutron powder diffraction at room temperature (taken as 295 K, 295 K in Table 5), Table 4 of the publication, with its esds.",
  "terms": "publication-values",
  "quantity": "uij",
  "series": [
@@ -16,14 +16,16 @@
    "position": [0, 0, 0],
    "component": "U11",
    "temperatures_K": [295.0],
-   "uij_AA2": [0.0052]
+   "uij_AA2": [0.0052],
+   "uij_err_AA2": [0.0003]
   },
   {
    "site": "Ti",
    "position": [0, 0, 0],
    "component": "U33",
    "temperatures_K": [295.0],
-   "uij_AA2": [0.007]
+   "uij_AA2": [0.007],
+   "uij_err_AA2": [0.0004]
   }
  ]
 }

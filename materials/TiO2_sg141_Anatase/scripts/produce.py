@@ -48,8 +48,8 @@ Structure converted from:
 
    "Refinement of the structure of anatase at several temperatures"
    Horn, M., Schwerdtfeger, C. F. and Meagher, E. P. [Zeitschrift fur
-   Kristallographie 136, 1972] (natural crystal from the Lengenbach quarry,
-   Binnatal, Switzerland, at 25C)
+   Kristallographie 136, 1972] (natural crystal from Binntal, Wallis,
+   Switzerland, at 25C)
    DOI: https://dx.doi.org/10.1524/zkri.1972.136.3-4.273
    Crystallography Open Database entry 9008213
    https://www.crystallography.net/cod/9008213.html
@@ -60,9 +60,12 @@ COMPATIBLE
 
 DYNAMICS
 The shapes of the anisotropic displacements (uij) were calculated with
-Phonopy for 293K, from the PBEsol phonon calculation of mp-390 in the
-current version of phonondb [2]. Only the shapes are used, the magnitudes of
-the displacements follow from the VDOS curves.
+Phonopy for 293K, from the PBEsol phonon calculation of mp-390 of phonondb
+in the NIMS repository [2]. Only the shapes are used, the magnitudes of the
+displacements follow from the VDOS curves. The shape of Ti (U33 above U11,
+as measured by neutron diffraction) comes partly from 4 slightly imaginary
+modes of that calculation (to -0.23THz): the stable phonons of mp-390 of the
+Materials Project give U33 below U11.
 """
 
 refs_common = """\
@@ -74,11 +77,11 @@ References:
 dyn_old = """\
 The VDOS curves were calculated using Phonopy[1] input files from[2] and
 OCLIMAX[3] software by Kemal Ramic from ESS Spallation Physics group. They
-start at 9.7meV (Ti) and 12.7meV (O), below which NCrystal extrapolates them
-as E^2, and are too soft: the measured entropy [4] implies phonon energies
-{sd} higher at 298K, and the mean squared displacements at 293K are
+start at 9.75meV (Ti) and 12.75meV (O), below which NCrystal extrapolates
+them as E^2, and are too soft: the measured entropy [4] implies phonon
+energies {sd} higher at 298K, and the mean squared displacements at 293K are
 {mti}Aa^2 (Ti) and {mo}Aa^2 (O), while neutron diffraction [5] gives
-0.0058Aa^2 and 0.0072Aa^2.
+0.0058(2)Aa^2 and 0.0072(2)Aa^2.
 
 """ + refs_common + """\
  [2]: Kyoto University database of phonon calculations (phonondb), files
@@ -100,21 +103,24 @@ dyn_new = """\
 The VDOS curves were calculated with Phonopy[1] from the PBEsol phonon
 calculation of mp-390 in phonondb [2]. They are too soft at low energies:
 their harmonic heat capacity is {c0} above the heat capacity measured by
-Shomate [4] at 52.5K and {c1} at 295.8K, and the measured entropy [4]
+Shomate [3] at 52.5K and {c1} at 295.8K, and the measured entropy [3]
 implies phonon energies {sd} higher at 298K. The mean squared
 displacements at 293K are {mti}Aa^2 (Ti) and {mo}Aa^2 (O), while neutron
-diffraction [3] gives 0.0058Aa^2 and 0.0072Aa^2.
+diffraction [4] gives 0.0058(2)Aa^2 and 0.0072(2)Aa^2. From 573 to 1073K
+they are {h0} to {h1} higher than those of X-ray diffraction [5].
 
 """ + refs_common + """\
  [2]: Kyoto University database of phonon calculations (phonondb), TiO2
       (mp-390):
     https://mdr.nims.go.jp/datasets/a241b2c3-70d6-4e0a-9230-952b44c6acf1
- [3]: Howard, C. J., Sabine, T. M. and Dickson, F., "Structural and
-      thermal parameters for rutile and anatase", Acta Crystallographica B
-      47 (1991) 462, https://doi.org/10.1107/S010876819100335X
- [4]: Shomate, C. H., "Heat capacities at low temperatures of titanium
+ [3]: Shomate, C. H., "Heat capacities at low temperatures of titanium
       dioxide (rutile and anatase)", Journal of the American Chemical
       Society 69 (1947) 218, https://doi.org/10.1021/ja01194a008
+ [4]: Howard, C. J., Sabine, T. M. and Dickson, F., "Structural and
+      thermal parameters for rutile and anatase", Acta Crystallographica B
+      47 (1991) 462, https://doi.org/10.1107/S010876819100335X
+ [5]: Horn, M., Schwerdtfeger, C. F. and Meagher, E. P., Zeitschrift fur
+      Kristallographie 136 (1972) 273, Table 2
 """
 
 compatible = ( 'https://www.crystallography.net/cod/7206075.html',
@@ -169,6 +175,16 @@ def cv_shomate( c ):
                   for el, v in c.items() ) / ( x / 3 ) - 1
              for t, x in ( ( T[0], cp[0] ), ( T[-1], cp[-1] ) ) ]
 
+def horn_dev( comp ):
+    # Lowest and highest msd/Ueq-1 of the composer comp against Horn et al.
+    # 1972 (Table 2, Ueq = B/(8 pi^2)) from 300C up.
+    d = []
+    for r in rows( 'horn1972_table2.csv' )[1:]:
+        m = review.msd( comp, float( r[0] ) + 273.15 )
+        d += [ float( m[el] ) / ( float( r[k] ) / ( 8 * np.pi**2 ) ) - 1
+               for el, k in ( ( 'O', 3 ), ( 'Ti', 5 ) ) ]
+    return min( d ), max( d )
+
 def text( dyn ):
     return header.replace( 'COMPATIBLE', '\n'.join(
         f'   {u}' for u in compatible ) ).replace( 'DYNAMICS', dyn )
@@ -177,11 +193,14 @@ def main():
     jan = review.janaf_entropy( 'O-042', 3, 298.15 )
     for c, dyn, where, s298 in ( ( old(), dyn_old, 'results', jan ),
                                  ( curves(), dyn_new, 'output', None ) ):
-        m = review.msd( review.with_curves( composer( '' ), c ) )
+        bare = review.with_curves( composer( '' ), c )
+        m = review.msd( bare )
         c0, c1 = cv_shomate( c )
+        h0, h1 = horn_dev( bare )
         comp = review.with_curves( composer( text( dyn.format(
             mti = m['Ti'], mo = m['O'], c0 = f'{c0:.0%}', c1 = f'{c1:.0%}',
-            sd = f'{softening( c, s298 ):.0%}' ) ) ), c )
+            sd = f'{softening( c, s298 ):.0%}', h0 = f'{h0:.0%}',
+            h1 = f'{h1:.0%}' ) ) ), c )
         matutils.write_ncmat( comp, fn, where = where )
 
 if __name__ == '__main__':

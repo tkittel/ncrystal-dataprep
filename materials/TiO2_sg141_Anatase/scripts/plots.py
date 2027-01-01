@@ -24,11 +24,12 @@
 # Plots for the README: Bragg cross sections of the structures compared,
 # Ti-O distances, VDOS curves, heat capacity against the measurements of
 # Shomate 1947 (52 to 296 K), heat capacity and entropy against NIST-JANAF,
-# msd against the measured displacements, and total cross sections of the
-# old, delivered and proposed file. Also a check of the uij orientation with
-# independent structure factors, and the files for ncrystal-datalib, for the
-# proposed data file as final: validation plots, the data of Shomate 1947,
-# NIST-JANAF, Howard et al. 1991 and Horn et al. 1972.
+# msd against the measured displacements (15 to 1073 K), and total cross
+# sections of the old, delivered and proposed file. Also a check of the uij
+# orientation with independent structure factors, and the files for
+# ncrystal-datalib, for the proposed data file as final: validation plots,
+# the data of Shomate 1947, NIST-JANAF, Howard et al. 1991, Burdett et al.
+# 1987 and Horn et al. 1972.
 
 import json
 
@@ -51,12 +52,8 @@ shomate_unc = 0.003
 # Ranges (K) of the measured points of Shomate 1947 averaged.
 shomate_ranges = ( ( 52, 70 ), ( 70, 100 ), ( 100, 150 ), ( 150, 200 ),
                    ( 200, 250 ), ( 250, 300 ) )
-# Ueq (Aa^2) of the CIF files (Howard 1991 with its uij columns in the right
-# order, see UPSTREAM_ERRORS.md):
-measured = ( ( compare.measured( 'Howard 1991, neutron (Ueq)' ), 295,
-               { 'Ti' : 0.0058, 'O' : 0.0072 } ),
-             ( compare.measured( 'Horn 1972, X-ray (Uiso)' ), 298,
-               { 'Ti' : 0.00494, 'O' : 0.00776 } ) )
+# Room temperature of Howard et al. 1991 (295 K in its Table 5).
+T_HOWARD = 295.0
 
 def files():
     # (label, file, line style) of the data files.
@@ -198,10 +195,120 @@ def tensor( u ):
     return np.array( [ [ u[0], u[3], u[4] ], [ u[3], u[1], u[5] ],
                        [ u[4], u[5], u[2] ] ] )
 
+def table( name ):
+    # Rows of a CSV table of input/ as dicts, numbers as floats.
+    r = produce.rows( name )
+    hd = ( matutils.subdir( 'input' ) / name ).read_text().splitlines()
+    hd = next( ln for ln in hd if ln and not ln.startswith( '#' ) ).split( ',' )
+    return [ { k : ( v if k == 'site' else float( v ) )
+               for k, v in zip( hd, x, strict = True ) } for x in r ]
+
+def ueq( r, tied ):
+    # Ueq and its esd (Aa^2) of a row of U11, U22, U33 (1e-3 Aa^2) with esds,
+    # tied: U22 the same parameter as U11 (Ti), else independent esds.
+    u = ( r['U11'] + r['U22'] + r['U33'] ) / 3e3
+    e = ( ( 2 * r['U11_err'] )**2 + r['U33_err']**2 if tied else
+          r['U11_err']**2 + r['U22_err']**2 + r['U33_err']**2 )**0.5 / 3e3
+    return u, e
+
+def measured_msd():
+    # Measured Ueq (Aa^2): [(key, label, temperatures, {element: [(Ueq,
+    # esd)]})]. Ti of Burdett et al. 1987 left out: constrained isotropic
+    # (Howard et al. 1991, Table 4 footnote), and its 0.0009 Aa^2 at 15 K is
+    # half the zero-point msd of either curve.
+    h = { r['site'] : ueq( r, r['site'] == 'Ti' )
+          for r in table( 'howard1991_table4.csv' ) }
+    b = sorted( ( r for r in table( 'burdett1987_table2_anatase.csv' )
+                  if r['site'] == 'O' ), key = lambda r: r['T_K'] )
+    hn = table( 'horn1972_table2.csv' )
+    b2u = 1 / ( 8 * np.pi**2 )
+    return [ ( 'howard1991', 'Howard 1991 (neutron powder)', [ T_HOWARD ],
+               { e : [ h[e] ] for e in elements } ),
+             ( 'burdett1987', 'Burdett 1987 (neutron powder)',
+               [ r['T_K'] for r in b ],
+               { 'O' : [ ueq( r, False ) for r in b ] } ),
+             ( 'horn1972', 'Horn 1972 (X-ray single crystal)',
+               [ r['T_C'] + 273.15 for r in hn ],
+               { e : [ ( b2u * r[f'B_{e}'], b2u * r[f'B_{e}_err'] )
+                       for r in hn ] for e in elements } ) ]
+
+def plot_msd():
+    # msd of the curves against the measured Ueq (with esds), and the
+    # deviations printed at each measured temperature.
+    plt = plots.plt()
+    T = np.linspace( 5, 1200, 80 )
+    msd = { lbl : [ msd_at( f, t ) for t in T ] for lbl, f in dyn() }
+    ph = review.phonopy_results()['elements']
+    meas = measured_msd()
+    fig, axs = plt.subplots( 1, len( elements ), figsize = ( 6.4, 3.6 ),
+                             layout = 'constrained', sharey = True )
+    for ax, e in zip( axs, elements, strict = True ):
+        for ( lbl, m ), st in zip( msd.items(), compare.styles( msd ),
+                                   strict = True ):
+            ax.plot( T, [ v[e] for v in m ], label = lbl, **st )
+        ax.plot( [ 293 ], [ ph[e]['msd'] ], 'x', color = 'C0', ms = 5,
+                 label = compare.candidate( 'phonondb (phonopy)' ) )
+        for ( _, lbl, ts, u ), mk in zip( meas, 'osd', strict = True ):
+            if e in u:
+                ax.errorbar( ts, [ v for v, _ in u[e] ],
+                             yerr = [ x for _, x in u[e] ], fmt = mk, ms = 4,
+                             mfc = 'none', color = 'k', lw = 0.8,
+                             label = compare.measured( lbl ) )
+        ax.set_title( e, loc = 'left' )
+        ax.set_xlabel( 'Temperature [K]' )
+        ax.set_xlim( 0, T[-1] )
+    axs[0].set_ylabel( 'msd [Aa^2]' )
+    axs[0].set_ylim( 0, None )
+    axs[1].legend( frameon = False, fontsize = 5.5 )
+    plots.save( fig, 'msd.svg' )
+    for key, _, ts, u in meas:
+        for e, vs in u.items():
+            print( f'msd of {e}, {key}: ' + '; '.join(
+                f'{t:g}K {v:.5f}({x:.5f}): ' + ', '.join(
+                    f'{lbl.split( ": " )[-1][:12]} {msd_at( f, t )[e]:.5f}'
+                    f' ({msd_at( f, t )[e] / v - 1:+.1%},'
+                    f' {( msd_at( f, t )[e] - v ) / x:+.1f} esd)'
+                    for lbl, f in dyn() )
+                for t, ( v, x ) in zip( ts, vs, strict = True ) ) )
+
+def e2_share():
+    # Share of the msd at 293K (weight coth(E/2kT)/E) from the E^2 extension
+    # of the curves below the start of their grid.
+    for lbl, f in dyn():
+        info = NC.createInfo( str( f ) )
+        txt = []
+        for di in info.dyninfos:
+            e, e0 = di.atomData.displayLabel(), di.vdosOrigEgrid()[0]
+            E, g = compare.full_vdos( f, e )
+            w = E > 0
+            m = np.zeros_like( E )
+            x = E[w] / ( 2 * compare.KB * 293.15 )
+            m[w] = g[w] / E[w] / np.tanh( x )
+            lo = np.less_equal( E, e0 )
+            r = np.trapezoid( m[lo], E[lo] ) / np.trapezoid( m, E )
+            txt.append( f'{e} from {1e3 * e0:.2f} meV, {r:.1%}' )
+        print( f'{lbl}: share of the msd at 293K below the grid: '
+               + ', '.join( txt ) )
+
 def howard():
-    # {element: (uij, Ueq)} of Howard et al. 1991 (COD 9015929, with its uij
-    # columns relabelled, see UPSTREAM_ERRORS.md), at the positions of the
-    # data file, the tensors checked to be positive definite.
+    # {element: (uij, Ueq, esds of U11 U22 U33, esd of Ueq)} of Howard et al.
+    # 1991 (Table 4), at the positions of the data file, the tensors checked
+    # to be positive definite and equal to those of COD 9015929 with its uij
+    # columns relabelled (see UPSTREAM_ERRORS.md).
+    out = {}
+    for r in table( 'howard1991_table4.csv' ):
+        u = [ r[f'U{c}'] / 1e3 for c in ( '11', '22', '33' ) ] + [ 0.0 ] * 3
+        assert np.linalg.eigvalsh( tensor( u ) ).min() > 0
+        out[r['site']] = ( u, *ueq( r, r['site'] == 'Ti' )[:1],
+                           [ r[f'U{c}_err'] / 1e3 for c in ( '11', '22',
+                                                             '33' ) ],
+                           ueq( r, r['site'] == 'Ti' )[1] )
+    for el, u in howard_cod().items():
+        assert np.allclose( u, out[el][0], atol = 1e-6 )
+    return out
+
+def howard_cod():
+    # {element: uij} of COD 9015929 with its uij columns relabelled.
     lines = review.cif_uij_relabelled(
         matutils.subdir( 'input' ) / 'cod_9015929.cif' ).splitlines()
     i = lines.index( '_atom_site_aniso_label' )
@@ -212,10 +319,9 @@ def howard():
     out = {}
     while i < len( lines ) and lines[i].strip() and lines[i] != 'loop_':
         v = dict( zip( cols, lines[i].split(), strict = True ) )
-        u = [ float( v[f'U_{c}'] ) for c in ( '11', '22', '33', '12', '13',
-                                               '23' ) ]
-        assert np.linalg.eigvalsh( tensor( u ) ).min() > 0
-        out[v['label']] = ( u, sum( u[:3] ) / 3 )
+        out[v['label']] = [ float( v[f'U_{c}'] ) for c in ( '11', '22', '33',
+                                                             '12', '13',
+                                                             '23' ) ]
         i += 1
     return out
 
@@ -249,9 +355,8 @@ def validation():
                  if min( -x, -y ) > abs( x - y ) )
     f, fpd = ( f for _, f, _ in files()[1:] )
     h = howard()
-    tm = measured[0][1]
-    m, mpd = msd_at( f, tm ), msd_at( fpd, tm )
-    rel = lambda x, y: f'{100 * ( x / y - 1 ):+.0f}%' # noqa: E731
+    tm = T_HOWARD
+    meas = { k : ( ts, u ) for k, _, ts, u in measured_msd() }
     Ts, _, n, th = shomate_numbers()
     _, _, s298, u298 = produce.shomate()
     new, old = n[NEW], n[OLD]
@@ -286,16 +391,45 @@ def validation():
         f' implied phonon energies are {pct( spd[at[100]] )} and'
         f' {pct( spd[at[1000]] )} above those of {fn} at 100 and 1000 K'
         f' ({oclimax}: {pct( s[at[100]] )} and {pct( s[at[1000]] )}).' )
-    horn = measured[1][2]
-    msd_comment = { el : (
-        f'Ueq of {el} from the anisotropic displacements of Howard et al.'
-        ' 1991 (Rietveld refinement of neutron powder diffraction at room'
-        f' temperature, taken as {tm} K, uncertainties not in the CIF):'
-        f' {h[el][1]:.4f} Aa^2. {fn} gives {mpd[el]:.4f} Aa^2 at {tm} K'
-        f' ({rel( mpd[el], h[el][1] )}), {oclimax} {m[el]:.4f} Aa^2'
-        f' ({rel( m[el], h[el][1] )}). Shown on request: Uiso of Horn et'
-        ' al. 1972 (X-ray diffraction on a single crystal at 25 C),'
-        f' {horn[el]:.4f} Aa^2.' ) for el in elements }
+    def dev( g, el, t, v, x ):
+        # msd of data file g at t against Ueq v with esd x.
+        d = msd_at( g, t )[el]
+        return ( f'{d:.4f} ({100 * ( d / v - 1 ):+.0f}%,'
+                 f' {( d - v ) / x:+.1f} esd)' )
+    oc = 'the OCLIMAX curves'
+    def at_t( key, el, i, first = False ):
+        t, ( v, x ) = meas[key][0][i], meas[key][1][el][i]
+        return ( f'at {t:.0f} K {v:.4f}({round( 1e4 * x ):d}) Aa^2, {fn}'
+                 f' gives {dev( fpd, el, t, v, x )},'
+                 f' {oclimax + " (OCLIMAX curves)" if first else oc}'
+                 f' {dev( f, el, t, v, x )}' )
+    def horn_range( el, g ):
+        ts, u = meas['horn1972']
+        d = [ msd_at( g, t )[el] / v - 1 for t, ( v, _ ) in zip(
+            ts, u[el], strict = True ) ]
+        return f'{100 * min( d ):+.0f} to {100 * max( d ):+.0f}%'
+    def msd_text( el ):
+        ts = meas['horn1972'][0]
+        t = f'Ueq of {el} from the anisotropic displacements of Howard et' \
+            ' al. 1991 (Rietveld refinement of neutron powder diffraction,' \
+            f' room temperature taken as {tm:g} K, esds of Table 4): ' \
+            + at_t( 'howard1991', el, 0, True ) + '.'
+        if el == 'O':
+            t += ' Burdett et al. 1987 (neutron time-of-flight powder' \
+                ' diffraction): ' + at_t( 'burdett1987', el, 0 ) + ', and ' \
+                + at_t( 'burdett1987', el, 1 ) + '.'
+        t += ( ' Horn et al. 1972 (X-ray diffraction on a natural single'
+               f' crystal, Beq of Table 2, {ts[0]:.0f} to {ts[-1]:.0f} K):'
+               f' {fn} is {horn_range( el, fpd )} from the measured values,'
+               f' {oc} {horn_range( el, f )}, '
+               + at_t( 'horn1972', el, -1 ) + '.' )
+        if el == 'Ti':
+            t += ( ' Ti of Burdett et al. 1987 is left out: it was'
+                   ' constrained isotropic (Howard et al. 1991, Table 4), and'
+                   ' its 0.0009 Aa^2 at 15 K is half the zero-point msd of'
+                   ' either curve.' )
+        return t
+    msd_comment = { el : msd_text( el ) for el in elements }
     def uij_comment( el ):
         u, uf = h[el][0], file_uij( fpd, el, tm )
         an = lambda x: matutils.anisotropy( # noqa: E731
@@ -303,17 +437,28 @@ def validation():
         comps = ( 'U11 and U33', ( 0, 2 ) ) if el == 'Ti' else \
             ( 'U11, U22 and U33', ( 0, 1, 2 ) )
         return ( 'Howard et al. 1991 (neutron powder, room temperature,'
-                 f' taken as {tm} K, uncertainties not in the CIF). The'
+                 f' taken as {tm:g} K, esds of Table 4). The'
                  f' curves have the shape of the uij of {el} in {fn},'
                  ' scaled to the mean squared displacement of its phonon'
-                 f' spectrum. At {tm} K they give {comps[0]} of '
+                 f' spectrum. At {tm:g} K they give {comps[0]} of '
                  + ', '.join( f'{uf[k]:.4f}' for k in comps[1] )
                  + ' Aa^2, measured ' + ', '.join(
-                     f'{u[k]:.4f}' for k in comps[1] ) + ' Aa^2'
+                     f'{u[k]:.4f}({round( 1e4 * h[el][2][k] ):d})'
+                     for k in comps[1] ) + ' Aa^2'
                  + ( ' (U22 = U11, ' if el == 'Ti' else ' (' )
                  + 'the others 0 by symmetry). The anisotropy (largest minus'
                  ' smallest principal value, over their mean) is'
-                 f' {an( uf ):.2f} in the curves and {an( u ):.2f} measured.' )
+                 f' {an( uf ):.2f} in the curves and {an( u ):.2f} measured.'
+                 + ( ' The shape of Ti in the curves comes partly from 4'
+                     ' slightly imaginary modes of phonondb mp-390 (to -0.23'
+                     ' THz): the stable phonons of mp-390 of the Materials'
+                     ' Project give U33 below U11.' if el == 'Ti' else '' ) )
+    def burdett( el ):
+        return '' if el == 'Ti' else '''
+[[plot.data]]
+literature = "burdett1987_anatase_o"
+element = "O"
+'''
     plots_msd = ''.join( f'''\
 [[plot]]
 kind = "msd"
@@ -330,8 +475,7 @@ element = "{el}"
 [[plot.data]]
 literature = "horn1972_anatase_{el.lower()}"
 element = "{el}"
-extra = true
-
+{burdett( el )}
 ''' for el in elements )
     plots_uij = ''.join( f'''\
 [[plot]]
@@ -349,7 +493,8 @@ literature = "howard1991_anatase_uij_{el.lower()}"
     return f'''\
 # Validation of {fn} against the heat capacity and entropy
 # measured by Shomate 1947, those of NIST-JANAF and the displacements of Ti
-# and O from neutron diffraction on a powder.
+# and O from neutron diffraction on powders (15 and 295 K) and X-ray
+# diffraction on a single crystal (298 to 1073 K).
 
 [[plot]]
 kind = "heat_capacity"
@@ -450,21 +595,20 @@ def datalib():
                 ' thermal parameters for rutile and anatase', 'Acta'
                 ' Crystallographica B47 (1991) 462-468', 1991,
                 '10.1107/S010876819100335X' )
-    tm = measured[0][1]
+    tm = T_HOWARD
     how = ( ' from the Rietveld refinement of neutron powder diffraction at'
-            f' room temperature (taken as {tm} K), as given in COD entry'
-            ' 9015929 (without uncertainties), whose uij columns are in the'
-            ' order U11, U12, U13, U22, U23, U33 but labelled U11, U22, U33,'
-            ' U12, U13, U23 (relabelled here).' )
+            f' room temperature (taken as {tm:g} K, 295 K in Table 5), Table'
+            ' 4 of the publication, with its esds.' )
     pos = { s[0] : [ round( x % 1, 4 ) for x in s[1:4] ]
             for s in produce.site_list() }
-    for el, ( u, ueq ) in howard().items():
+    for el, ( u, ueq, uerr, ueq_err ) in howard().items():
         e = el.lower()
         compare.export_literature(
             f'howard1991_anatase_{e}', href, 'Mean squared displacement (Ueq,'
             f' the mean of U11, U22 and U33) of {el} in anatase' + how,
-            'msd', [ { 'temperatures_K' : [ float( tm ) ],
-                       'msd_AA2' : [ round( ueq, 5 ) ] } ] )
+            'msd', [ { 'temperatures_K' : [ tm ],
+                       'msd_AA2' : [ round( ueq, 5 ) ],
+                       'msd_err_AA2' : [ round( ueq_err, 5 ) ] } ] )
         comps = ( 'U11', 'U33' ) if el == 'Ti' else ( 'U11', 'U22', 'U33' )
         compare.export_literature(
             f'howard1991_anatase_uij_{e}', href, 'Anisotropic displacements'
@@ -474,22 +618,47 @@ def datalib():
             ' symmetry), in the setting I4_1/amd (origin choice 1) of the'
             ' publication,' + how, 'uij',
             [ { 'site' : el, 'position' : pos[el], 'component' : k,
-                'temperatures_K' : [ float( tm ) ],
-                'uij_AA2' : [ u[ ( 'U11', 'U22', 'U33' ).index( k ) ] ] }
-              for k in comps ] )
+                'temperatures_K' : [ tm ],
+                'uij_AA2' : [ round( u[i], 5 ) ],
+                'uij_err_AA2' : [ round( uerr[i], 5 ) ] }
+              for k, i in ( ( k, ( 'U11', 'U22', 'U33' ).index( k ) )
+                            for k in comps ) ] )
+    meas = { k : ( ts, u ) for k, _, ts, u in measured_msd() }
+    bref = ref( [ 'J.K.Burdett', 'T.Hughbanks', 'G.J.Miller',
+                  'J.W.Richardson', 'J.V.Smith' ], 'Structural-electronic'
+                ' relationships in inorganic solids: powder neutron'
+                ' diffraction studies of the rutile and anatase polymorphs of'
+                ' titanium dioxide at 15 and 295 K', 'Journal of the American'
+                ' Chemical Society 109 (1987) 3639-3646', 1987,
+                '10.1021/ja00246a021' )
+    ts, u = meas['burdett1987']
+    compare.export_literature(
+        'burdett1987_anatase_o', bref, 'Mean squared displacement (Ueq, the'
+        ' mean of U11, U22 and U33, esd from those of the three) of O in'
+        ' anatase, from the Rietveld refinement of neutron time-of-flight'
+        ' powder diffraction at 15 and 295 K, Table II(b) of the publication.'
+        ' Ti is left out: its displacements were constrained isotropic (as'
+        ' Howard et al. 1991 note), and its 0.0009 Aa^2 at 15 K is below any'
+        ' plausible zero-point motion.', 'msd',
+        [ { 'temperatures_K' : ts, 'msd_AA2' : [ round( v, 5 ) for v, _ in
+                                                 u['O'] ],
+            'msd_err_AA2' : [ round( x, 5 ) for _, x in u['O'] ] } ] )
     horef = ref( [ 'M.Horn', 'C.F.Schwerdtfeger', 'E.P.Meagher' ],
                  'Refinement of the structure of anatase at several'
                  ' temperatures', 'Zeitschrift fur Kristallographie 136'
                  ' (1972) 273-281', 1972, '10.1524/zkri.1972.136.3-4.273' )
-    tx, ux = measured[1][1:]
+    ts, u = meas['horn1972']
     for el in elements:
         compare.export_literature(
             f'horn1972_anatase_{el.lower()}', horef, 'Mean squared'
-            f' displacement (Uiso) of {el} in anatase, from the refinement'
-            ' of X-ray diffraction on a natural single crystal at 25 C, as'
-            ' given in COD entry 9008213 (without uncertainties).', 'msd',
-            [ { 'temperatures_K' : [ float( tx ) ],
-                'msd_AA2' : [ ux[el] ] } ] )
+            f' displacement of {el} in anatase, U = B / (8 pi^2) from the'
+            ' isotropic equivalents B of the anisotropic temperature factors'
+            ' with their esds (Table 2 of the publication), refinements of'
+            ' X-ray diffraction on a natural single crystal at 25, 300, 600'
+            ' and 800 C (temperatures accurate to 5 C).', 'msd',
+            [ { 'temperatures_K' : [ round( t, 2 ) for t in ts ],
+                'msd_AA2' : [ round( v, 5 ) for v, _ in u[el] ],
+                'msd_err_AA2' : [ round( x, 5 ) for _, x in u[el] ] } ] )
 
 def main():
     s = structures()
@@ -502,10 +671,8 @@ def main():
     plot_shomate()
     review.plot_thermo( dyn(), 'O-042', 3, 1200,
                         ( 100, 200, 298.15, 500, 1000 ) )
-    ph = review.phonopy_results()['elements']
-    review.plot_msd( dyn(), elements, measured, ( (
-        compare.candidate( 'phonondb (phonopy)' ), 293,
-        { e : v['msd'] for e, v in ph.items() } ), ) )
+    plot_msd()
+    e2_share()
     review.plot_xs( [ ( lbl, f, ls ) for lbl, f, ls in files() ],
                     ( 293.15, 77 ) )
     datalib()

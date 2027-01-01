@@ -1,0 +1,12 @@
+# Burdett, Hughbanks, Miller, Richardson and Smith, J. Am. Chem. Soc. 109
+# (1987) 3639, Table II(b) (p. 3641): anisotropic displacements (1e-3 Aa^2)
+# of anatase at 295 and 15 K, Rietveld refinement of neutron time-of-flight
+# powder diffraction, in the setting of the publication (O at 0,1/4,z, U11
+# and U22 of O swapped against Howard et al. 1991, Table 4 footnote).
+# Ti is constrained isotropic (U11 = U22 = U33, printed once), inadvertently
+# as Howard et al. 1991 note (Table 4 footnote). Off-diagonal terms 0.
+T_K,site,U11,U11_err,U22,U22_err,U33,U33_err
+295,Ti,3.8,0.2,3.8,0.2,3.8,0.2
+295,O,4.3,0.2,11.0,0.3,5.8,0.1
+15,Ti,0.9,0.1,0.9,0.1,0.9,0.1
+15,O,2.3,0.1,4.8,0.2,3.3,0.1

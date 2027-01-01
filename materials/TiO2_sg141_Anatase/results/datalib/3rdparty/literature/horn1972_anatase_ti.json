@@ -7,13 +7,14 @@
   "year": 1972,
   "doi": "10.1524/zkri.1972.136.3-4.273"
  },
- "origin": "Mean squared displacement (Uiso) of Ti in anatase, from the refinement of X-ray diffraction on a natural single crystal at 25 C, as given in COD entry 9008213 (without uncertainties).",
+ "origin": "Mean squared displacement of Ti in anatase, U = B / (8 pi^2) from the isotropic equivalents B of the anisotropic temperature factors with their esds (Table 2 of the publication), refinements of X-ray diffraction on a natural single crystal at 25, 300, 600 and 800 C (temperatures accurate to 5 C).",
  "terms": "publication-values",
  "quantity": "msd",
  "series": [
   {
-   "temperatures_K": [298.0],
-   "msd_AA2": [0.00494]
+   "temperatures_K": [298.15, 573.15, 873.15, 1073.15],
+   "msd_AA2": [0.00494, 0.00806, 0.01305, 0.01676],
+   "msd_err_AA2": [0.0008, 0.00073, 0.00076, 0.00099]
   }
  ]
 }

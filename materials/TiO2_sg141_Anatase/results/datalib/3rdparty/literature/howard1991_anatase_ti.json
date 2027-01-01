@@ -7,13 +7,14 @@
   "year": 1991,
   "doi": "10.1107/S010876819100335X"
  },
- "origin": "Mean squared displacement (Ueq, the mean of U11, U22 and U33) of Ti in anatase from the Rietveld refinement of neutron powder diffraction at room temperature (taken as 295 K), as given in COD entry 9015929 (without uncertainties), whose uij columns are in the order U11, U12, U13, U22, U23, U33 but labelled U11, U22, U33, U12, U13, U23 (relabelled here).",
+ "origin": "Mean squared displacement (Ueq, the mean of U11, U22 and U33) of Ti in anatase from the Rietveld refinement of neutron powder diffraction at room temperature (taken as 295 K, 295 K in Table 5), Table 4 of the publication, with its esds.",
  "terms": "publication-values",
  "quantity": "msd",
  "series": [
   {
    "temperatures_K": [295.0],
-   "msd_AA2": [0.0058]
+   "msd_AA2": [0.0058],
+   "msd_err_AA2": [0.00024]
   }
  ]
 }

@@ -26,7 +26,8 @@
 # structures compared (Horn et al. 1972 used), the phonons of phonondb and the
 # force constants of the Materials Project (VDOS curves and uij), the
 # NIST-JANAF table of anatase, and the values transcribed from tables of
-# Shomate 1947 (measured heat capacity and entropy).
+# Shomate 1947 (measured heat capacity and entropy), Howard et al. 1991,
+# Burdett et al. 1987 and Horn et al. 1972 (measured displacements).
 
 from ncdataprep import fetch
 
@@ -96,6 +97,51 @@ part,S_cal_per_K_mol,err_cal_per_K_mol
 0-52.00K extrapolated,0.50,
 52.00-298.16K measured,11.43,
 S298.16,11.93,0.07
+''' ),
+    'howard1991_table4.csv' : ( '10.1107/S010876819100335X', 'C. J. Howard,'
+                                ' T. M. Sabine, F. Dickson, Acta Cryst. B 47'
+                                ' (1991) 462', '''\
+# Howard, Sabine and Dickson, Acta Cryst. B 47 (1991) 462, Table 4 (p. 466),
+# column "Powder, present work": anisotropic displacements (1e-3 Aa^2) of
+# anatase at room temperature (295 K in Table 5), Rietveld refinement of
+# neutron powder diffraction, in the setting of the publication (origin at
+# -4m2, O at 0,0,z). U22 = U11 for Ti, off-diagonal terms 0 by symmetry.
+# The columns of Burdett et al. and Horn et al. of the table are left out
+# (taken from their own publications).
+site,U11,U11_err,U22,U22_err,U33,U33_err
+Ti,5.2,0.3,5.2,0.3,7.0,0.4
+O,11.7,0.4,2.7,0.3,7.2,0.3
+''' ),
+    'burdett1987_table2_anatase.csv' : ( '10.1021/ja00246a021', 'J. K.'
+                                         ' Burdett et al., J. Am. Chem. Soc.'
+                                         ' 109 (1987) 3639', '''\
+# Burdett, Hughbanks, Miller, Richardson and Smith, J. Am. Chem. Soc. 109
+# (1987) 3639, Table II(b) (p. 3641): anisotropic displacements (1e-3 Aa^2)
+# of anatase at 295 and 15 K, Rietveld refinement of neutron time-of-flight
+# powder diffraction, in the setting of the publication (O at 0,1/4,z, U11
+# and U22 of O swapped against Howard et al. 1991, Table 4 footnote).
+# Ti is constrained isotropic (U11 = U22 = U33, printed once), inadvertently
+# as Howard et al. 1991 note (Table 4 footnote). Off-diagonal terms 0.
+T_K,site,U11,U11_err,U22,U22_err,U33,U33_err
+295,Ti,3.8,0.2,3.8,0.2,3.8,0.2
+295,O,4.3,0.2,11.0,0.3,5.8,0.1
+15,Ti,0.9,0.1,0.9,0.1,0.9,0.1
+15,O,2.3,0.1,4.8,0.2,3.3,0.1
+''' ),
+    'horn1972_table2.csv' : ( '10.1524/zkri.1972.136.3-4.273', 'M. Horn,'
+                              ' C. F. Schwerdtfeger, E. P. Meagher, Z.'
+                              ' Kristallogr. 136 (1972) 273', '''\
+# Horn, Schwerdtfeger and Meagher, Z. Kristallogr. 136 (1972) 273, Table 2
+# (p. 276): O parameter z and isotropic equivalents B (Aa^2) of the
+# anisotropic temperature factors of O and Ti, X-ray diffraction on a natural
+# single crystal (Binntal, Wallis, Switzerland) at T (C, accurate to 5 C,
+# p. 275). The first row of the table (Cromer and Herrington 1955, room
+# temperature) is left out.
+T_C,z,z_err,B_O,B_O_err,B_Ti,B_Ti_err
+25,0.2081,0.0002,0.613,0.090,0.390,0.063
+300,0.2079,0.0002,0.951,0.090,0.636,0.058
+600,0.2078,0.0002,1.483,0.101,1.030,0.060
+800,0.2076,0.0003,1.870,0.137,1.323,0.078
 ''' ) }
 
 def tables( p ):
