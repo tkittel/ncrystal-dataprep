@@ -64,14 +64,24 @@ def full_curve( egrid, density ):
     g = np.concatenate( ( d[0] * ( lo / e0 )**2, d ) )
     return E, g / np.trapezoid( g, E )
 
+def _fine( E, g, T ):
+    # The VDOS curve (linear between its points, as in NCrystal) on its own
+    # points and a grid of step kT/20 up to 80kT, so that the Bose weights
+    # of integrals at temperature T are sampled finely at any T.
+    h = KB * T / 20
+    Ef = np.union1d( E, np.arange( E[0], min( E[-1], 80 * KB * T ), h ) )
+    return Ef, np.interp( Ef, E, g )
+
 def cv( E, g, T ):
     # Harmonic heat capacity per mole of atoms (J/(K mol)) of a VDOS.
+    E, g = _fine( E, g, T )
     x = E[1:] / ( KB * T )
     w = x**2 * np.exp( -x ) / ( -np.expm1( -x ) )**2
     return 3 * R * np.trapezoid( np.concatenate( ( [ 1.0 ], w ) ) * g, E )
 
 def entropy( E, g, T ):
     # Harmonic entropy per mol of atoms (J/(K mol)) of a VDOS.
+    E, g = _fine( E, g, T )
     x = E[1:] / ( KB * T )
     s = x / np.expm1( x ) - np.log( -np.expm1( -x ) )
     return 3 * R * np.trapezoid( np.concatenate( ( [ 0.0 ], s ) ) * g, E )
