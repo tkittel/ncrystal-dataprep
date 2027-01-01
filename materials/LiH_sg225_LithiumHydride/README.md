@@ -374,9 +374,9 @@ Low temperature heat capacity: with C12 unknown (Verble: no consistent
 value measured), the measured C11 and C44 of 7LiD give a Debye
 temperature at 0K of LiH of 1025 to 1122K for C12 from that of phonondb
 (1.81) to that of model I (-1.47), 1080K with model IV. The harmonic Cv
-of model IV gives 1154 and 1101K at 10 and 20K (1251 and 1334K at 5 and
-2K, too coarse a mesh), phonondb 1093 to 1143K from 2 to 20K. The file
-gives 694, 616 and 746K at 5, 10 and 20K: the noise of its first grid
+of model IV gives 1151 and 1100K at 10 and 20K (1247 and 1336K at 5 and
+2K, too coarse a mesh), phonondb 1095 to 1141K from 2 to 20K. The file
+gives 668, 613 and 746K at 5, 10 and 20K: the noise of its first grid
 points makes its Cv 3 to 6 times too large there.
 
 Summary of the test: model IV is the best of the three for the

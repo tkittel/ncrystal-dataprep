@@ -47,8 +47,8 @@ phonons measured at 9K by Cowley et al. 1966 (Table I) with an rms
 deviation of 0.023 THz, model A of Cowley et al. (Table II) with 0.029
 THz. Below 10K model A (`output/K_sg229_cowley.ncmat`, shown on request)
 is closest to the measured heat capacity (within 2.3% from 2 to 20K,
-Debye temperature at 0K 90.6K). The spectrum of Dolling and Meyer
-(`output/K_sg229_dolling.ncmat`, 94.4K, bulk modulus 10% above the
+Debye temperature at 0K 90.4K). The spectrum of Dolling and Meyer
+(`output/K_sg229_dolling.ncmat`, 94.2K, bulk modulus 10% above the
 measured one) is 6 to 13% low from 2 to 5K, and the curve of the file
 (106.5K) 10 to 30%. All three are as stiff at room temperature (msd at
 293.15K 0.130 to 0.140 Aa^2).
@@ -359,12 +359,12 @@ does not depend on the cell):
 | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 (Landolt-Boernstein) | 0.646 | 107.2K | 106.5K | |
 | x0.88 | 0.569 | 94.3K | 93.2K | |
-| model A, 192^3 mesh | 0.075 | 91.0K | 90.6K | 91.0K |
-| Dolling and Meyer, 192^3 mesh | 0.074 | 94.9K | 94.4K | 94.8K |
+| model A, 192^3 mesh | 0.075 | 91.0K | 90.4K | 91.0K |
+| Dolling and Meyer, 192^3 mesh | 0.074 | 94.9K | 94.2K | 94.8K |
 
 For both force constant models the E^2 law at the first point (the value
 of E^2 at the centre of its bin, on a mesh refined near q=0) is within
-0.1% of the elastic limit, and Cv/T^3 at 1K within 0.5%. The curve of NCrystal 4.4.6 gives a Debye
+0.1% of the elastic limit, and Cv/T^3 at 1K within 0.7%. The curve of NCrystal 4.4.6 gives a Debye
 temperature at 0K 12% above the elastic limit of the force constants it
 was calculated from (see above).
 
@@ -379,10 +379,10 @@ calorimetry, gamma 1.83 mJ/(K^2 mol)). Cp - Cv is below 0.2% of Cp up to
 | --- | --- | --- | --- | --- | --- | --- |
 | Schouten and Swenson 1974 | 88.5K | 86.1K | 84.5K | 82.7K | 87.0K | 93.2K |
 | Alcock et al. 1994 | | | | 82.2K | 87.2K | 92.9K |
-| NCrystal 4.4.6 | 99.6K | 92.8K | 88.1K | 85.7K | 88.2K | 93.6K |
+| NCrystal 4.4.6 | 99.5K | 92.7K | 88.1K | 85.6K | 88.2K | 93.6K |
 | model A | 89.2K | 86.5K | 83.9K | 82.6K | 87.0K | 92.8K |
 | Dolling and Meyer | 92.8K | 89.7K | 86.5K | 84.6K | 87.6K | 93.1K |
-| x0.88 | 85.8K | 79.7K | 76.2K | 74.8K | 79.1K | 83.7K |
+| x0.88 | 85.8K | 79.7K | 76.1K | 74.7K | 79.1K | 83.7K |
 
 The two tables agree within 0.6% from 10 to 290K, but the 5K row of Alcock
 et al. is 1.9% above that of Schouten and Swenson (smoothing). Schouten
@@ -396,26 +396,26 @@ Validation), against Alcock et al. and then against Schouten and Swenson:
 
 | Curve | 5K | 10-20K | 20-50K | 50-100K | 100-200K | 200-298.15K | 298.15K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NCrystal 4.4.6 | -11.6% | -2.1% | -0.7% | -0.9% | -1.9% | -4.4% | -6.7% |
-| model A | -1.5% | +0.4% | -0.3% | -0.8% | -1.9% | -4.4% | -6.7% |
+| NCrystal 4.4.6 | -11.5% | -2.1% | -0.7% | -0.9% | -1.9% | -4.4% | -6.7% |
+| model A | -1.4% | +0.4% | -0.3% | -0.8% | -1.9% | -4.4% | -6.7% |
 | Dolling and Meyer | -8.1% | -0.7% | -0.2% | -0.7% | -1.9% | -4.4% | -6.7% |
-| x0.88 | +32.9% | +25.8% | +9.6% | +1.7% | -1.3% | -4.2% | -6.6% |
+| x0.88 | +33.0% | +25.8% | +9.6% | +1.7% | -1.3% | -4.2% | -6.6% |
 | x0.898 | +24.8% | +21.1% | +8.0% | +1.3% | -1.4% | -4.3% | -6.6% |
 
 | Curve | 2K | 3K | 4K | 5-10K | 10-20K | 20-50K | 50-100K | 100-200K | 200-320K |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NCrystal 4.4.6 | -29.7% | -20.0% | -11.8% | -6.5% | -2.2% | -0.8% | -0.8% | -1.7% | -5.4% |
-| model A | -2.3% | -1.2% | +2.2% | +0.2% | +0.4% | -0.4% | -0.8% | -1.7% | -5.4% |
-| Dolling and Meyer | -13.2% | -11.5% | -6.7% | -4.0% | -0.8% | -0.3% | -0.7% | -1.7% | -5.4% |
-| x0.88 | +9.8% | +26.1% | +36.7% | +32.7% | +25.9% | +10.4% | +2.0% | -1.1% | -5.3% |
-| x0.898 | +2.2% | +17.3% | +27.6% | +25.7% | +21.1% | +8.7% | +1.6% | -1.2% | -5.3% |
+| NCrystal 4.4.6 | -29.6% | -19.8% | -11.7% | -6.5% | -2.2% | -0.8% | -0.8% | -1.7% | -5.4% |
+| model A | -2.1% | -1.1% | +2.2% | +0.2% | +0.4% | -0.4% | -0.8% | -1.7% | -5.4% |
+| Dolling and Meyer | -13.1% | -11.4% | -6.6% | -4.0% | -0.8% | -0.3% | -0.7% | -1.7% | -5.4% |
+| x0.88 | +10.0% | +26.3% | +36.8% | +32.8% | +25.9% | +10.4% | +2.0% | -1.1% | -5.3% |
+| x0.898 | +2.4% | +17.5% | +27.7% | +25.7% | +21.1% | +8.7% | +1.6% | -1.2% | -5.3% |
 
 Without Cp - Cv the curve of the file would be 1.1%, 2.2%, 5.0% and 10.5%
 low from 20 to 298.15K (the single value of Cp - Cv at 298.15K used
 before gave -7.0% there). Model A fits the lattice heat capacity of
 Schouten and Swenson from 2 to 20K within 2.3% (0.9% from 5K up), Dolling
 and Meyer are 6 to 13% low from 2 to 5K, the curve of the file 10 to 30%. The 4K row of Schouten and
-Swenson stands out for model A (+2.2%, the neighbours -1.2% and +0.4%):
+Swenson stands out for model A (+2.2%, the neighbours -1.1% and +0.4%):
 with 2.10e-1 instead of the printed 2.06e-1 J/(K mol), which its
 expansion and Grueneisen parameter would fit (see Sources), it is +0.3%.
 From 50K up all curves from phonons at 9K agree, and all are below the
@@ -441,7 +441,7 @@ temperature):
 
 | T [K] | 10 | 30 | 50 | 100 | 200 | 298.15 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Cv/(Cp-gamma T-(Cp-Cv))-1, NCrystal 4.4.6 | -2.9% | -0.6% | -0.7% | -1.2% | -2.8% | -6.7% |
+| Cv/(Cp-gamma T-(Cp-Cv))-1, NCrystal 4.4.6 | -2.8% | -0.6% | -0.7% | -1.2% | -2.8% | -6.7% |
 | energies from entropy, NCrystal 4.4.6 | -2.4% | -1.2% | -1.4% | -2.7% | -6.1% | -10.2% |
 | energies from entropy, x0.88 | +10.9% | +12.3% | +12.0% | +10.6% | +6.7% | +2.1% |
 | energies from entropy, x0.898 | +8.7% | +10.0% | +9.8% | +8.3% | +4.6% | 0.0% |
@@ -619,7 +619,7 @@ same (same VDOS):
 - Below 10K the curve of the file has too few low energy phonons (Cv 30%,
   20% and 12% below the lattice heat capacity of Schouten and Swenson 1974
   at 2, 3 and 4K). Model A of Cowley et al. (`output/K_sg229_cowley.ncmat`,
-  90.6K) fits from 2 to 20K within 2.3% and their phonons at 9K within
+  90.4K) fits from 2 to 20K within 2.3% and their phonons at 9K within
   0.029 THz rms. The force constants of Dolling and Meyer 1977 behind the
   curve of the file fit the phonons better (0.023 THz rms) but are 6 to
   13% low from 2 to 5K (their elastic constants give a bulk modulus 10%

@@ -187,11 +187,11 @@ Osborne and Flotow 1978 (from 10K, Cv/Cp - 1 below):
 | Cv/Cp - 1 | 11.9K | 19.6K | 30.2K | 48.5K | 98.9K | 201K | 301K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | file | +90% | +69% | +49% | +25% | +5.0% | -1.5% | -3.4% |
-| phonondb | +114% | +61% | +32% | +13% | -0.6% | -3.4% | -4.4% |
+| phonondb | +115% | +62% | +32% | +13% | -0.6% | -3.4% | -4.4% |
 
 From 11.82 to 13.75K, where the authors fit their T^3 law, the measured
 Cp gives an apparent Debye temperature of 654K, the file 530K and
-phonondb 514K. The entropy of the file is 81% and 38% above their
+phonondb 513K. The entropy of the file is 81% and 38% above their
 smoothed entropy (Table 2) at 20 and 50K (phonondb 93% and 26%): theirs
 implies phonon energies 21% and 12% above those of the file there
 (phonondb 28% and 8.6%). At 100 and 298.15K it implies energies 7.1% and

@@ -14,7 +14,7 @@
     (half their grid step). The six Raman active modes of Asawa 1968 are
     7.0% (phonondb) and 7.7% (NCrystal 4.4.6) too low on average. The msd
     at 293 K go down by 2.3% (La) and 1.9% (Br), the harmonic Cv at 20 K by
-    3.0%, at 298.15 K by 0.04%. No measurement tells the curves apart
+    2.9%, at 298.15 K by 0.04%. No measurement tells the curves apart
     more sharply (no heat capacity below 298 K, no phonon spectrum, no
     dispersion of LaBr3 was found).
   - uij of La and Br with the shapes of phonondb at 293 K (anisotropy
@@ -236,16 +236,16 @@ Candidates (`scripts/phonons.py`, phonopy, no imaginary modes in any):
 
 | | msd La, Br at 293 K [Aa^2] | mean energy La, Br [meV] | Cv at 10, 20, 100, 298.15 K [J/(K mol LaBr3)] | S at 298.15 K |
 | --- | --- | --- | --- | --- |
-| data file (NCrystal 4.4.6) | 0.01116, 0.01382 | 12.85, 13.27 | 1.335, 9.169, 81.48, 97.40 | 174.54 |
-| phonondb, with Born charges (proposed) | 0.01090, 0.01356 | 12.99, 13.38 | 1.288, 8.894, 81.21, 97.36 | 173.60 |
-| phonondb without Born charges | 0.01057, 0.01325 | 12.95, 13.37 | 1.232, 8.870, 81.25, 97.37 | 173.61 |
-| Materials Project (pheasy, with Born charges) | 0.01094, 0.01363 | 12.95, 13.33 | 1.295, 9.012, 81.32, 97.38 | 173.98 |
+| data file (NCrystal 4.4.6) | 0.01116, 0.01382 | 12.85, 13.27 | 1.335, 9.170, 81.48, 97.40 | 174.54 |
+| phonondb, with Born charges (proposed) | 0.01090, 0.01356 | 12.99, 13.38 | 1.294, 8.906, 81.21, 97.36 | 173.62 |
+| phonondb without Born charges | 0.01057, 0.01325 | 12.95, 13.37 | 1.240, 8.882, 81.25, 97.37 | 173.63 |
+| Materials Project (pheasy, with Born charges) | 0.01094, 0.01363 | 12.95, 13.33 | 1.302, 9.024, 81.32, 97.38 | 174.00 |
 
 The msd and Cv are those of the data files through NCrystal. phonopy msd
 on meshes of 13x13x23, 19x19x35 and 25x25x45 extrapolated in 1/mesh:
 phonondb La 0.01074, Br 0.01343, without Born charges 0.01042 and 0.01313,
 Materials Project 0.01078 and 0.01350 Aa^2. Mode sums of Cv agree with
-the curves within 1% (10 K: 1.276 phonondb). The LO modes of phonondb
+the curves within 1.4% (10 K: 1.276 phonondb). The LO modes of phonondb
 reach 187 cm-1 along c and 178 cm-1 along a (23.2 and 22.1 meV), those
 of the Materials Project 186 and 178 cm-1. Sound
 velocities (km/s): phonondb along a 1.64, 2.14, 3.03, along c 2.20, 2.20,

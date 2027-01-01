@@ -111,7 +111,7 @@ Heat capacity against Table 2 of Flubacher et al., as Cv/(Cp - (Cp - Cv))
 | T [K] | 2.5 | 5 | 10 | 20 | 50 | 100 | 200 | 300 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | kept (Nelin and Nilsson, 80K) | +0.198 | +0.135 | +0.037 | +0.012 | +0.002 | -0.005 | -0.011 | -0.016 |
-| Materials Project mp-32 | +0.818 | +0.786 | +0.681 | +0.380 | +0.100 | +0.043 | +0.006 | -0.008 |
+| Materials Project mp-32 | +0.818 | +0.787 | +0.681 | +0.380 | +0.100 | +0.043 | +0.006 | -0.008 |
 
 The kept curve is within 1.3% from 15 to 240K and 1.4 to 1.6% below from
 260 to 300K, consistent with the entropy (phonon energies 1.2% too high at

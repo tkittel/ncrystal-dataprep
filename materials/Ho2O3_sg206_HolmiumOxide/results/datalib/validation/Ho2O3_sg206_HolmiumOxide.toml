@@ -12,14 +12,14 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Ho2O3_sg206_HolmiumOxide_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-812, no Born charges) from which the curves of Ho2O3_sg206_HolmiumOxide.ncmat were made. Its harmonic Cv is 13.1% below the lattice part of Cp of Ho2O3 estimated from Justice et al. 1969 at 25 K (Ho2O3_sg206_HolmiumOxide.ncmat: 7.6%). Its mean squared displacements at 293 K, 0.00347 (Ho) and 0.00511 Aa^2 (O), are +8% and -6% from the Ueq measured by Maslen et al. 1996 (Ho2O3_sg206_HolmiumOxide.ncmat: +13% and -5%)."
+reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-812, no Born charges) from which the curves of Ho2O3_sg206_HolmiumOxide.ncmat were made. Its harmonic Cv is 13.0% below the lattice part of Cp of Ho2O3 estimated from Justice et al. 1969 at 25 K (Ho2O3_sg206_HolmiumOxide.ncmat: 7.5%). Its mean squared displacements at 293 K, 0.00347 (Ho) and 0.00511 Aa^2 (O), are +8% and -6% from the Ueq measured by Maslen et al. 1996 (Ho2O3_sg206_HolmiumOxide.ncmat: +13% and -5%)."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Lattice parts of the heat capacities of Dy2O3 and Er2O3 estimated by Justice et al. 1969, interpolated linearly in atomic number between the Cp measured for Gd2O3 and Lu2O3, as the measured Cp of Ho2O3 also has the part of the crystal-field levels of Ho3+, which the phonon spectra lack. Ho lies between Dy and Er in atomic number, so the lattice part of Ho2O3 is taken as their mean. The harmonic Cv of Ho2O3_sg206_HolmiumOxide.ncmat is -7.6%, +0.6%, -0.4% and -1.9% from their mean at 25, 50, 100 and 300 K, that of phonondb -13.1%, -2.0%, -1.4% and -2.1%. At 10 K they are 58.8% and 62.9% below their mean. From 300 K on, Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends there. No entropy is shown: the measured entropy of Ho2O3 at 298.15 K, 156.38 J/(K mol) (Konings et al. 2014), includes that of the crystal-field levels, while the harmonic entropy of Ho2O3_sg206_HolmiumOxide.ncmat is 112.1 J/(K mol)."
+comment = "Lattice parts of the heat capacities of Dy2O3 and Er2O3 estimated by Justice et al. 1969, interpolated linearly in atomic number between the Cp measured for Gd2O3 and Lu2O3, as the measured Cp of Ho2O3 also has the part of the crystal-field levels of Ho3+, which the phonon spectra lack. Ho lies between Dy and Er in atomic number, so the lattice part of Ho2O3 is taken as their mean. The harmonic Cv of Ho2O3_sg206_HolmiumOxide.ncmat is -7.5%, +0.6%, -0.4% and -1.9% from their mean at 25, 50, 100 and 300 K, that of phonondb -13.0%, -2.0%, -1.4% and -2.1%. At 10 K they are 58.8% and 62.7% below their mean. From 300 K on, Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends there. No entropy is shown: the measured entropy of Ho2O3 at 298.15 K, 156.38 J/(K mol) (Konings et al. 2014), includes that of the crystal-field levels, while the harmonic entropy of Ho2O3_sg206_HolmiumOxide.ncmat is 112.1 J/(K mol)."
 xmin = 5
 xmax = 300
 

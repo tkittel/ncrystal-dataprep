@@ -287,7 +287,7 @@ squared structure factors to 1e-13.
 
 Heat capacity (Popov et al. 2010, per mol Bi4Ge3O12): Cv/Cp - 1 at 60,
 80, 100, 150, 200 and 300 K is +0.6, +1.0, +0.7, +1.2, +0.7 and -0.0% for
-the proposed file, +5.8, +3.7, +2.2, +1.8, +1.0 and +0.1% for phonondb as
+the proposed file, +5.8, +3.7, +2.3, +1.8, +1.0 and +0.1% for phonondb as
 calculated, +8.2, +5.4, +3.4, +2.5, +1.4 and +0.3% for NCrystal 4.4.6. Cp
 - Cv from the expansion and the elastic constants is 0.13 to 0.15, 0.55
 to 0.65 and 1.10 to 1.31 J/(K mol) at 100, 200 and 300 K (0.3% at 300 K).

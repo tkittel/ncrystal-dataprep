@@ -22,9 +22,9 @@
   (`output/Mg2SiO4_sg62_MagnesiumSilicate.ncmat`): the same file with the
   curves of the phonondb entry on NIMS MDR (mp-2895, PBEsol). Against the
   measured heat capacity of Robie et al. 1982 the curves of the file are
-  +34.6%, +23.7% and +14.3% above Cp from 15 to 30, 30 to 60 and 60 to
-  100K, the phonondb curves +11.9%, +11.3% and +7.6%. Their Debye
-  temperature at 0K is 745K (file 680K, measured 768(15) K), and the
+  +34.7%, +23.7% and +14.3% above Cp from 15 to 30, 30 to 60 and 60 to
+  100K, the phonondb curves +12.0%, +11.3% and +7.6%. Their Debye
+  temperature at 0K is 745K (file 679K, measured 768(15) K), and the
   measured entropy implies phonon energies 2.5% above them at 298.15K
   (file 4.9%). The validation page is written for the proposed file.
 
@@ -145,7 +145,7 @@ off-diagonal uij of O gives deviations of up to 0.62.
 | Kirfel et al. 2005, Mg, Si, O [Aa^2] | | | | | 0.00489, 0.00325, 0.00492 |
 | mean energy Mg, Si, O [meV] | 38.8, 70.4, 60.1 | 39.6, 71.7, 61.0 | | | |
 | S at 298.15K [J/(K mol atoms)] | 14.26 | 13.86 | | 13.75 | 13.59 (JANAF), 13.44 (Robie 1982, R&H) |
-| Debye temperature at 0K [K] | 680 | 745 | | | 768(15) (Robie 1982, Cp 6.3-13.8K) |
+| Debye temperature at 0K [K] | 679 | 745 | | | 768(15) (Robie 1982, Cp 6.3-13.8K) |
 
 The measured values are the means of Ueq over all atoms of an element
 (Takeuchi: from the anisotropic displacements).
@@ -174,9 +174,9 @@ Cv/Cp-1 in each range (lowest to highest, number of points):
 
 | K | curves of the file | phonondb (proposed) |
 | --- | --- | --- |
-| 5-15 | +124.5% (+38.6 to +672.0%, 9) | +71.4% (+6.6 to +486.2%, 9) |
-| 15-30 | +34.6% (+29.3 to +58.9%, 8) | +11.9% (+7.1 to +27.6%, 8) |
-| 30-60 | +23.7% (+18.9 to +28.4%, 8) | +11.3% (+9.1 to +12.4%, 8) |
+| 5-15 | +124.5% (+38.6 to +672.1%, 9) | +72.1% (+7.0 to +489.2%, 9) |
+| 15-30 | +34.7% (+29.3 to +58.9%, 8) | +12.0% (+7.3 to +27.9%, 8) |
+| 30-60 | +23.7% (+18.9 to +28.4%, 8) | +11.3% (+9.2 to +12.5%, 8) |
 | 60-100 | +14.3% (+11.2 to +18.0%, 7) | +7.6% (+6.0 to +9.4%, 7) |
 | 100-200 | +6.6% (+4.0 to +10.5%, 20) | +3.6% (+2.1 to +5.7%, 20) |
 | 200-300 | +2.4% (+1.2 to +3.8%, 20) | +1.0% (+0.2 to +2.0%, 20) |
@@ -185,7 +185,7 @@ Cv/Cp-1 in each range (lowest to highest, number of points):
 The points below 15K scatter (calorimeter 88% of the total at 10K).
 Cp/T^3 of the points from 8.4 to 13.8K gives Debye temperatures of 757 to
 792K (768(15) K stated), the phonondb curves have 745K at 0K, the curves
-of the file 680K. With Table 5 the entropy implies phonon energies +6.5%,
+of the file 679K. With Table 5 the entropy implies phonon energies +6.5%,
 +5.5%, +4.9% above those of the file at 100, 200 and 298.15K, and +3.3%,
 +2.9%, +2.5% above those of phonondb. No thermal expansion and bulk
 modulus were sourced for Cp-Cv, which is small below 300K.

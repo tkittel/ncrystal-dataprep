@@ -217,11 +217,11 @@ Heat capacity and entropy against Hemingway et al. 1977 (per mol of atoms,
 | Candidate | 20K | 30K | 50K | 100K | 200K | 298.15K | dE/E from S, 298.15K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 | +102% | +51% | +31% | +10.6% | +2.8% | +0.4% | +5.5% |
-| Materials Project, Born charges (proposed) | +40% | +8.8% | +6.9% | +1.9% | -0.3% | -1.3% | +0.5% |
-| phonondb, Born charges | +44% | +17% | +13% | +4.1% | +0.3% | -1.1% | +1.6% |
-| Materials Project, no LO-TO term | +4.3% | -3.9% | +4.8% | +1.9% | -0.2% | -1.3% | +0.4% |
+| Materials Project, Born charges (proposed) | +41% | +8.9% | +6.9% | +1.9% | -0.3% | -1.3% | +0.5% |
+| phonondb, Born charges | +44% | +17% | +13% | +4.2% | +0.3% | -1.1% | +1.6% |
+| Materials Project, no LO-TO term | +4.5% | -3.8% | +4.8% | +1.9% | -0.2% | -1.3% | +0.4% |
 
-Against Robie and Hemingway 1994 at 50K the proposed file is +2.8%. Below
+Against Robie and Hemingway 1994 at 50K the proposed file is +2.9%. Below
 20K the measured Cp falls below the Debye heat capacity of the elastic
 constants (Debye temperature 744K: 0.189 against 0.169 J/(K mol MgCO3) at
 20K), so the 15 and 20K values are less reliable than the rest. With
@@ -344,8 +344,8 @@ Total cross sections of the file and the proposed one at 293.15 and 77K
 
 Choice: no candidate agrees with all measurements. The proposed curves
 (Materials Project with its Born charges, as the Materials Project uses
-them) are the best compromise: heat capacity within +1.9 to +8.8% from 30
-to 100K (+2.8% against the natural crystal at 50K), entropy within 0.5% at
+them) are the best compromise: heat capacity within +1.9 to +8.9% from 30
+to 100K (+2.9% against the natural crystal at 50K), entropy within 0.5% at
 room temperature,
 msd as close to the X-ray values as phonondb, but with the transverse
 sound waves along Gamma-A and Gamma-D 20 to 25% too slow. phonondb has the

@@ -12,7 +12,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "LaBr3_sg176_LanthanumBromide_mp.ncmat"
 label = "Materials Project phonons (pheasy)"
-reason = "Same structure and kind of calculation, but with the VDOS from the force constants and Born charges of the phonons of mp-23263 in the Materials Project (pheasy), and the same shapes of the displacements. Its six Raman active modes are -6.9% on average (-12.9% to -3.0%) from those measured by Asawa 1968 (LaBr3_sg176_LanthanumBromide.ncmat: -7.0% on average (-10.8% to -5.0%)). Its harmonic Cv is 9.01 J/(K mol LaBr3) at 20 K (LaBr3_sg176_LanthanumBromide.ncmat: 8.89), with no measurement at such temperatures to tell them apart, and its mean squared displacements at 293 K are 0.01094 (La) and 0.01363 Aa^2 (Br) (LaBr3_sg176_LanthanumBromide.ncmat: 0.01090 and 0.01356 Aa^2)."
+reason = "Same structure and kind of calculation, but with the VDOS from the force constants and Born charges of the phonons of mp-23263 in the Materials Project (pheasy), and the same shapes of the displacements. Its six Raman active modes are -6.9% on average (-12.9% to -3.0%) from those measured by Asawa 1968 (LaBr3_sg176_LanthanumBromide.ncmat: -7.0% on average (-10.8% to -5.0%)). Its harmonic Cv is 9.02 J/(K mol LaBr3) at 20 K (LaBr3_sg176_LanthanumBromide.ncmat: 8.91), with no measurement at such temperatures to tell them apart, and its mean squared displacements at 293 K are 0.01094 (La) and 0.01363 Aa^2 (Br) (LaBr3_sg176_LanthanumBromide.ncmat: 0.01090 and 0.01356 Aa^2)."
 extra = true
 
 [[plot]]

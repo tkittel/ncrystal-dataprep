@@ -12,14 +12,14 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "KBr_sg225_PotassiumBromide_shellmodel.ncmat"
 label = "shell model (fit at 90 K)"
-reason = "VDOS of a shell model (both ions polarisable, nine parameters) fitted to the phonon frequencies of KBr measured at 90 K by Woods et al. 1963 (rms deviation 1.8%) and to the high frequency dielectric constant at 2 K of Lowndes and Martin 1969. Its harmonic Cv is -0.3%, +1.4%, +2.2%, +0.9% and +0.0% from the Cv of Berg and Morrison 1957 at 5, 10, 20, 50 and 100 K (KBr_sg225_PotassiumBromide.ncmat: +20.6%, +20.6%, +14.6%, +6.3% and +1.7%). At room temperature the frequencies are lower than at 90 K: its mean squared displacements at 293 K are -9.0% (K) and -10.0% (Br) from Butt et al. 1976 (KBr_sg225_PotassiumBromide.ncmat: +1.6% and +0.3%)."
+reason = "VDOS of a shell model (both ions polarisable, nine parameters) fitted to the phonon frequencies of KBr measured at 90 K by Woods et al. 1963 (rms deviation 1.8%) and to the high frequency dielectric constant at 2 K of Lowndes and Martin 1969. Its harmonic Cv is -0.1%, +2.0%, +2.3%, +0.9% and +0.0% from the Cv of Berg and Morrison 1957 at 5, 10, 20, 50 and 100 K (KBr_sg225_PotassiumBromide.ncmat: +20.7%, +20.8%, +14.7%, +6.3% and +1.7%). At room temperature the frequencies are lower than at 90 K: its mean squared displacements at 293 K are -9.0% (K) and -10.0% (Br) from Butt et al. 1976 (KBr_sg225_PotassiumBromide.ncmat: +1.6% and +0.3%)."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Calorimetry of Berg and Morrison 1957 (adiabatic, accuracy 2% at 3 K, 0.5% from 10 to 20 K, 0.2% above) and NIST-JANAF table Br-015 (which takes their values below 272 K). Cv of the curves against the measured Cv (Cp less the Cp-Cv of the publication) at 5, 10, 20, 50 and 100 K: KBr_sg225_PotassiumBromide.ncmat +20.6%, +20.6%, +14.6%, +6.3% and +1.7%, shell model -0.3%, +1.4%, +2.2%, +0.9% and +0.0%. The phonon frequencies of phonondb (PBEsol) are 4.9% below those measured at 90 K on average, which raises Cv at low temperatures. The shell model, fitted to the measured frequencies, matches best there. Above 100 K Cp exceeds the harmonic Cv more and more (thermal expansion and anharmonicity)."
+comment = "Calorimetry of Berg and Morrison 1957 (adiabatic, accuracy 2% at 3 K, 0.5% from 10 to 20 K, 0.2% above) and NIST-JANAF table Br-015 (which takes their values below 272 K). Cv of the curves against the measured Cv (Cp less the Cp-Cv of the publication) at 5, 10, 20, 50 and 100 K: KBr_sg225_PotassiumBromide.ncmat +20.7%, +20.8%, +14.7%, +6.3% and +1.7%, shell model -0.1%, +2.0%, +2.3%, +0.9% and +0.0%. The phonon frequencies of phonondb (PBEsol) are 4.9% below those measured at 90 K on average, which raises Cv at low temperatures. The shell model, fitted to the measured frequencies, matches best there. Above 100 K Cp exceeds the harmonic Cv more and more (thermal expansion and anharmonicity)."
 xmin = 3
 xmax = 300
 
@@ -37,7 +37,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table Br-015 (melting point 1007 K). The entropy implies phonon energies which differ from those of KBr_sg225_PotassiumBromide.ncmat by +6.0%, +4.0% and +1.8% at 100, 200 and 298.15 K, and from those of the shell model by +0.2%, -1.7% and -3.8%, positive where the curves have the lower phonon energies. The measured entropy also holds thermal expansion and anharmonicity, which lower the phonon energies as the temperature rises."
+comment = "NIST-JANAF table Br-015 (melting point 1007 K). The entropy implies phonon energies which differ from those of KBr_sg225_PotassiumBromide.ncmat by +6.0%, +4.1% and +1.8% at 100, 200 and 298.15 K, and from those of the shell model by +0.2%, -1.7% and -3.8%, positive where the curves have the lower phonon energies. The measured entropy also holds thermal expansion and anharmonicity, which lower the phonon energies as the temperature rises."
 xmin = 5
 xmax = 1000
 

@@ -61,7 +61,7 @@ above the grid start of the file (same peaks at 33, 48 to 56 and 74 meV,
 mean energies Li 57.3 and 58.1 meV, O 46.6 and 47.5 meV): the same force
 constants, processed differently. The difference is below the grid start
 (24.7 meV), where NCrystal extends the curves of the file as E^2: their
-Debye temperature at 0 K is 851 K (from Cv at 2 K), against 969 K for the
+Debye temperature at 0 K is 851 K (from Cv at 2 K), against 970 K for the
 phonopy curves (same method) and 950 K from the elastic constants measured at 293 K.
 
 ## Sources
@@ -237,8 +237,8 @@ K and 0.3% at 97 K:
 | Cv / (Cp - (Cp-Cv)) - 1 | 41 K | 52 K | 74 K | 97 K | 127 K | 156 K | 204 K | 249 K | 299 K |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 | +10.1% | +3.0% | +5.9% | +2.6% | +0.8% | +0.7% | +0.5% | +1.0% | +1.3% |
-| phonondb (proposed) | -11.2% | -12.2% | -3.6% | -3.4% | -3.0% | -2.1% | -1.2% | -0.2% | +0.3% |
-| Materials Project | -9.9% | -10.7% | -1.8% | -1.9% | -1.8% | -1.1% | -0.6% | +0.2% | +0.7% |
+| phonondb (proposed) | -11.1% | -12.2% | -3.6% | -3.4% | -3.0% | -2.1% | -1.2% | -0.2% | +0.3% |
+| Materials Project | -9.9% | -10.6% | -1.8% | -1.9% | -1.8% | -1.1% | -0.6% | +0.2% | +0.7% |
 | shell model | -9.2% | -8.9% | +3.2% | +5.1% | +5.4% | +5.1% | +3.8% | +3.4% | +2.9% |
 
 The curves of NCrystal 4.4.6 are above the measured heat capacity from 33

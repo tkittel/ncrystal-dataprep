@@ -242,13 +242,13 @@ Heat capacity (White et al. 1988) and entropy (Gurvich et al. 1997):
   28.6K, +11% at 48K, +2.6% at 72K), which a harmonic Cv can not be: its
   lowest phonon energies are too low. It is within 8% of Cp from 53 to
   140K. The phonopy curves are above Cp only from 27 to 44K (+15% at
-  28.6K, +0.3% at 43.6K), closer than the file from 25 to 64K, and 4 to
+  28.6K, +0.4% at 43.6K), closer than the file from 25 to 64K, and 4 to
   12% below from 68 to 150K. The independent calorimetry of Stull et al.
   1970 (triage.json) agrees: the file +8% and phonopy -4% at 50K.
 - Both are 26 to 28% low above the transition at 227K: the reorientation
   and hopping of OH (and Cp-Cv) are not in a harmonic model.
-- Entropy at 100, 200 and 298.15K: file 25.26, 53.23, 72.56, phonopy
-  22.53, 49.59, 68.60, evaluated 24.07, 54.94, 81.25 J/(K mol).
+- Entropy at 100, 200 and 298.15K: file 25.27, 53.24, 72.58, phonopy
+  22.53, 49.60, 68.60, evaluated 24.07, 54.94, 81.25 J/(K mol).
 
 So the msd of the file is about 1.4 times that of phonopy on the same
 force constants, and within 8% of the measured values, but its heat

@@ -11,14 +11,14 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Lu2O3_sg206_LutetiumOxide_phonondb.ncmat"
 label = "phonondb (PBEsol)"
-reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-1427, no Born charges) from which the curves of Lu2O3_sg206_LutetiumOxide.ncmat were made. Its harmonic Cv is 18.8% below the Cp measured by Justice et al. 1969 at 20 K (Lu2O3_sg206_LutetiumOxide.ncmat: 4.7%), and its entropy at 298.15 K 1.6% below the measured one (Lu2O3_sg206_LutetiumOxide.ncmat: 0.3%). Its mean squared displacements at 293 K are 0.00321 (Lu) and 0.00471 Aa^2 (O), against 0.00358 and 0.00487 Aa^2 of Lu2O3_sg206_LutetiumOxide.ncmat. Both are below the X-ray Ueq of Guzik et al. 2014 at 298 K, phonondb more so."
+reason = "VDOS from the later version of the PBEsol phonon calculation of phonondb (mp-1427, no Born charges) from which the curves of Lu2O3_sg206_LutetiumOxide.ncmat were made. Its harmonic Cv is 18.6% below the Cp measured by Justice et al. 1969 at 20 K (Lu2O3_sg206_LutetiumOxide.ncmat: 4.7%), and its entropy at 298.15 K 1.6% below the measured one (Lu2O3_sg206_LutetiumOxide.ncmat: 0.3%). Its mean squared displacements at 293 K are 0.00321 (Lu) and 0.00471 Aa^2 (O), against 0.00358 and 0.00487 Aa^2 of Lu2O3_sg206_LutetiumOxide.ncmat. Both are below the X-ray Ueq of Guzik et al. 2014 at 298 K, phonondb more so."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Justice et al. 1969 (adiabatic calorimetry, smoothed values). Lu3+ has no crystal-field levels, so Cp is that of the lattice. The harmonic Cv of Lu2O3_sg206_LutetiumOxide.ncmat is -4.7%, -0.2%, +2.1%, +0.6% and -1.3% from Cp at 20, 25, 40, 100 and 298.15 K, that of phonondb -18.8%, -10.6%, -3.0%, -0.7% and -1.6%. At 10 K they are 44.1% and 63.0% below it. From 300 K on, Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends there."
+comment = "Justice et al. 1969 (adiabatic calorimetry, smoothed values). Lu3+ has no crystal-field levels, so Cp is that of the lattice. The harmonic Cv of Lu2O3_sg206_LutetiumOxide.ncmat is -4.7%, -0.2%, +2.1%, +0.6% and -1.3% from Cp at 20, 25, 40, 100 and 298.15 K, that of phonondb -18.6%, -10.5%, -3.0%, -0.7% and -1.6%. At 10 K they are 44.0% and 62.8% below it. From 300 K on, Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends there."
 xmin = 5
 xmax = 300
 

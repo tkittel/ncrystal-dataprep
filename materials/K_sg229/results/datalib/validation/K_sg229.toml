@@ -17,7 +17,7 @@ reason = "The phonon spectrum of K_sg229.ncmat with all energies scaled by 0.88,
 file = "K_sg229_cowley.ncmat"
 label = "force constants of Cowley et al. 1966"
 extra = true
-reason = "The phonon spectrum of the force constants (model A) that Cowley et al. 1966 fitted to the phonons they measured at 9 K, which they reproduce with an rms deviation of 0.029 THz (121 phonons). Debye temperature at 0 K 90.6 K (K_sg229.ncmat 106.5 K, whose curve starts at 0.65 meV): within 2.3% of the lattice heat capacity from 2 to 4 K tabulated by Schouten and Swenson 1974, where K_sg229.ncmat is 12 to 30% below. Like K_sg229.ncmat it describes the phonons at 9 K: mean squared displacement at 293 K 0.140 Aa^2 (K_sg229.ncmat 0.130 Aa^2, measured 0.167(4) Aa^2, Bednarz and Field 1982)."
+reason = "The phonon spectrum of the force constants (model A) that Cowley et al. 1966 fitted to the phonons they measured at 9 K, which they reproduce with an rms deviation of 0.029 THz (121 phonons). Debye temperature at 0 K 90.4 K (K_sg229.ncmat 106.5 K, whose curve starts at 0.65 meV): within 2.3% of the lattice heat capacity from 2 to 4 K tabulated by Schouten and Swenson 1974, where K_sg229.ncmat is 12 to 30% below. Like K_sg229.ncmat it describes the phonons at 9 K: mean squared displacement at 293 K 0.140 Aa^2 (K_sg229.ncmat 0.130 Aa^2, measured 0.167(4) Aa^2, Bednarz and Field 1982)."
 
 [[plot]]
 kind = "total_xs"
@@ -35,7 +35,7 @@ exfor = "11443003"
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "The values adopted by Alcock et al. 1994 from the calorimetry of potassium, less the electronic part, and the lattice heat capacities tabulated from 2 K by Schouten and Swenson 1974 from the same calorimetry. K_sg229.ncmat is within 3.2% from 10 to 100 K, but 12% below at 5 K and 30% at 2 K: its curve, which starts at 0.65 meV, has too few phonons of low energy (Debye temperature at 0 K 106.5 K). The force constants of Cowley et al. 1966 (on request, 90.6 K) are within 2.3% from 2 to 30 K. Those of Dolling and Meyer 1977, behind the curve of K_sg229.ncmat, give 94.4 K and are 7 to 13% below from 2 to 4 K (see the dispersion plot). Above 100 K, Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (Cp - Cv from Table I of Schouten and Swenson is 0.5 J/(K mol) at 100 K and 2.4 J/(K mol) at 298 K, 8% of Cp), so the heat capacity can not test the phonon spectra near room temperature: the entropy plot does."
+comment = "The values adopted by Alcock et al. 1994 from the calorimetry of potassium, less the electronic part, and the lattice heat capacities tabulated from 2 K by Schouten and Swenson 1974 from the same calorimetry. K_sg229.ncmat is within 3.2% from 10 to 100 K, but 12% below at 5 K and 30% at 2 K: its curve, which starts at 0.65 meV, has too few phonons of low energy (Debye temperature at 0 K 106.5 K). The force constants of Cowley et al. 1966 (on request, 90.4 K) are within 2.3% from 2 to 30 K. Those of Dolling and Meyer 1977, behind the curve of K_sg229.ncmat, give 94.2 K and are 7 to 13% below from 2 to 4 K (see the dispersion plot). Above 100 K, Cp exceeds the harmonic Cv by thermal expansion and anharmonicity (Cp - Cv from Table I of Schouten and Swenson is 0.5 J/(K mol) at 100 K and 2.4 J/(K mol) at 298 K, 8% of Cp), so the heat capacity can not test the phonon spectra near room temperature: the entropy plot does."
 xmin = 2
 xmax = 300
 

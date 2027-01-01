@@ -197,14 +197,14 @@ to 306K a harmonic Cv should be about 0.7% below Cp:
 | Range [K] | 4.3-8 | 8-20 | 20-30 | 30-50 | 50-70 | 70-100 | 100-150 | 150-200 | 200-250 | 250-306 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | old file | -12.6% | +30.7% | +37.5% | +34.0% | +23.4% | +13.3% | +8.8% | +4.7% | +1.7% | -0.7% |
-| proposed (phonondb) | -48.3% | -16.3% | +3.4% | +16.3% | +15.5% | +9.7% | +7.0% | +3.7% | +1.0% | -1.1% |
-| MP total DOS | -45.6% | -0.6% | +9.5% | +10.2% | +5.7% | +2.6% | +3.0% | +1.3% | -0.6% | -2.3% |
+| proposed (phonondb) | -48.1% | -16.0% | +3.5% | +16.4% | +15.5% | +9.7% | +7.0% | +3.7% | +1.0% | -1.1% |
+| MP total DOS | -43.5% | +0.2% | +9.8% | +10.2% | +5.7% | +2.6% | +3.0% | +1.3% | -0.6% | -2.3% |
 
 | | old file | proposed | MP total DOS | measured |
 | --- | --- | --- | --- | --- |
 | S at 298.15K [J/(K mol atoms)] | 12.11 (+4.8%) | 11.95 (+3.4%) | 11.64 (+0.7%) | 11.56(9) (Klemme), 11.51(6) (King) |
-| Debye temperature at 0K [K] | 744 | 902 | (histogram) | 802 to 820 (Cp/T^3, 8 to 30K) |
-| Debye temperature of Cv at 10, 20, 50K [K] | 743, 740, 733 | 874, 832, 755 | 821, 801, 778 | |
+| Debye temperature at 0K [K] | 743 | 902 | (histogram) | 802 to 820 (Cp/T^3, 8 to 30K) |
+| Debye temperature of Cv at 10, 20, 50K [K] | 743, 740, 733 | 872, 832, 755 | 818, 800, 777 | |
 
 ![Heat capacity against Klemme and Ahrens 2007 and King 1955](results/plots/klemme.svg)
 
@@ -307,7 +307,7 @@ from 12 to 20K, are below the 851K of the elastic constants, so the
 measured Cp from 8 to 20K is 12 to 19% above their T^3 law, and below 8K
 it lies above a T^3 law of 646K. Dispersion raises Cv/T^3 with
 temperature, but the proposal, whose own Debye temperature of Cv falls
-from 884K to 874K at 10K, shows how little it does at 10K. So the
+from 884K to 872K at 10K, shows how little it does at 10K. So the
 measured points below about 20K carry a part not from the phonons of a
 VDOS that has the measured sound velocities (the sample is a powder with
 an unmeasured degree of inversion), and the 16% by which the proposal is

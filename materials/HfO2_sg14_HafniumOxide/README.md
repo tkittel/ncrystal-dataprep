@@ -22,8 +22,8 @@
 - **VDOS of phonondb mp-352 proposed**
   (`output/HfO2_sg14_HafniumOxide.ncmat`): against the heat capacity
   measured by Zhou et al. 2011 (2 to 303K, NIST TRC ThermoML archive), the
-  harmonic Cv of the curves of NCrystal 4.4.6 is 27.5%, 11.7% and 3.5%
-  above Cp at 20, 50 and 100K, that of phonondb 3.0%, 2.2% and -0.2%
+  harmonic Cv of the curves of NCrystal 4.4.6 is 27.8%, 11.7% and 3.5%
+  above Cp at 20, 50 and 100K, that of phonondb 3.2%, 2.2% and -0.2%
   (uncertainties 1.6 to 2.0%). Entropy at 298.15K: phonondb -0.3%,
   NCrystal 4.4.6 +2.8% from Zhou et al. (56.15 J/(K mol)). The adiabatic
   calorimetry of Todd 1953 is 4 to 9% above the Cp of Zhou et al. from 52
@@ -198,11 +198,11 @@ Hemingway at 298.15K), per mol of atoms:
 
 | T [K] | Cv/Cp-1, phonondb | NCrystal 4.4.6 | MP | uncertainty | S/S-1, phonondb | NCrystal 4.4.6 | MP | uncertainty |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | -15.2% | +16.9% | -5.3% | 10.2% | -23.2% | +5.9% | -22.1% | 15.3% |
-| 10 | -5.3% | +26.5% | +2.6% | 9.8% | -11.6% | +20.2% | -3.3% | 14.3% |
-| 20 | +3.0% | +27.5% | +6.2% | 1.6% | -2.3% | +25.0% | +2.3% | 5.3% |
-| 30 | +3.5% | +20.8% | +5.2% | 2.2% | +2.5% | +24.7% | +5.4% | 2.8% |
-| 50 | +2.2% | +11.7% | +3.0% | 1.9% | +2.6% | +17.3% | +4.1% | 2.9% |
+| 5 | -15.3% | +16.9% | -1.2% | 10.2% | -23.5% | +5.9% | -13.2% | 15.3% |
+| 10 | -4.8% | +26.5% | +3.6% | 9.8% | -11.3% | +20.1% | -0.6% | 14.3% |
+| 20 | +3.2% | +27.8% | +6.5% | 1.6% | -2.0% | +25.2% | +3.1% | 5.3% |
+| 30 | +3.6% | +20.9% | +5.4% | 2.2% | +2.7% | +24.9% | +5.8% | 2.8% |
+| 50 | +2.2% | +11.7% | +3.0% | 1.9% | +2.7% | +17.3% | +4.2% | 2.9% |
 | 100 | -0.2% | +3.5% | +0.1% | 2.0% | +1.3% | +9.2% | +2.0% | 3.0% |
 | 150 | -0.6% | +1.5% | -0.5% | 2.0% | +0.5% | +5.9% | +0.9% | 3.0% |
 | 200 | -0.4% | +1.1% | -0.3% | 2.0% | +0.2% | +4.5% | +0.5% | 3.0% |
@@ -214,12 +214,12 @@ the measured points:
 
 | Range [K] | points | phonondb | NCrystal 4.4.6 | MP | mean uncertainty |
 | --- | --- | --- | --- | --- | --- |
-| 1.9-5 | 10 | -24.9% | +3.7% | -28.3% | 11.8% |
-| 5-10 | 7 | -10.7% | +21.8% | -0.8% | 10.0% |
-| 10-20 | 6 | -1.4% | +27.1% | +3.6% | 10.0% |
-| 20-30 | 4 | +3.4% | +24.7% | +5.8% | 2.0% |
-| 30-60 | 7 | +2.7% | +14.4% | +3.7% | 2.0% |
-| 60-100 | 4 | +0.6% | +6.0% | +1.0% | 2.0% |
+| 1.9-5 | 10 | -25.3% | +3.7% | -16.8% | 11.8% |
+| 5-10 | 7 | -10.3% | +21.7% | +1.5% | 10.0% |
+| 10-20 | 6 | -1.0% | +27.2% | +4.3% | 10.0% |
+| 20-30 | 4 | +3.5% | +25.0% | +6.1% | 2.0% |
+| 30-60 | 7 | +2.7% | +14.5% | +3.8% | 2.0% |
+| 60-100 | 4 | +0.6% | +6.0% | +1.1% | 2.0% |
 | 100-150 | 5 | -0.4% | +2.5% | -0.2% | 2.0% |
 | 150-200 | 5 | -0.3% | +1.5% | -0.2% | 2.0% |
 | 200-250 | 5 | -0.9% | +0.3% | -0.9% | 2.0% |
@@ -232,7 +232,7 @@ from there to 15 meV against 27% for phonondb (6.6% below 10 meV against
 5.2%).
 phonondb is slightly too soft (Cv 3% above Cp from 20 to 60K, just beyond
 the uncertainty), the Materials Project DOS more so (4 to 6%). Below 10K
-the Cv of phonondb and MP is below the measured Cp, which is allowed
+the Cv of phonondb (MP below 5K) is below the measured Cp, which is allowed
 (contributions other than phonons, e.g. a term linear in T, as Schliesser
 and Woodfield 2015 discuss for insulators) and tiny: below 0.06 J/(K mol
 HfO2).
@@ -275,7 +275,7 @@ is better:
   | --- | --- | --- | --- |
   | Todd 1953 | 3.72 (extrapolated) | 55.61 | 59.33(42) |
   | Zhou et al. 2011 | 3.26 | 52.89 | 56.15 |
-  | phonondb mp-352 (proposed) | 3.34 | 52.62 | 55.96 |
+  | phonondb mp-352 (proposed) | 3.34 | 52.61 | 55.96 |
   | NCrystal 4.4.6 | 3.81 | 53.89 | 57.70 |
   | Materials Project mp-352 | 3.39 | 52.69 | 56.08 |
 
@@ -318,7 +318,7 @@ harmonic Cv of the curves against Todd's Cp, per range of his points
 | T [K] | points | Todd / Zhou - 1 | uncertainty of Zhou | phonondb | NCrystal 4.4.6 | MP |
 | --- | --- | --- | --- | --- | --- | --- |
 | 52-70 | 4 | +8.8% (+8.5 to +9.9) | 1.9% | -6.2% | +1.0% | -5.6% |
-| 70-95 | 5 | +6.1% (+4.5 to +7.8) | 2.0% | -5.1% | -0.4% | -4.7% |
+| 70-95 | 5 | +6.1% (+4.5 to +7.8) | 2.0% | -5.1% | -0.3% | -4.7% |
 | 95-150 | 5 | +4.4% (+4.2 to +4.5) | 2.0% | -4.6% | -2.0% | -4.5% |
 | 150-200 | 5 | +5.2% (+4.9 to +5.4) | 2.0% | -5.3% | -3.7% | -5.3% |
 | 200-250 | 5 | +5.3% (+5.0 to +5.5) | 2.0% | -5.7% | -4.6% | -5.7% |

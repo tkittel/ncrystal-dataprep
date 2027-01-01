@@ -30,7 +30,7 @@
   melting point, dead phonondb address, OCLIMAX authors, DOIs, tool name).
 - **Alternative** (`output/KBr_sg225_PotassiumBromide_shellmodel.ncmat`,
   own calculation): a shell model fitted to the 90 K frequencies (rms
-  deviation 1.8%). Its Cv matches Berg and Morrison within 3.1% from 3 to
+  deviation 1.8%). Its Cv matches Berg and Morrison within 3.4% from 3 to
   100K and the JANAF entropy at 100K within 0.2%, but its msd at 293K are
   9 to 12% below the measured ones (the frequencies fall with rising
   temperature). Better for cryogenic use, worse at room temperature.
@@ -314,7 +314,7 @@ the curves by:
 | | 100K | 200K | 298.15K | 400K |
 | --- | --- | --- | --- | --- |
 | file | 8.7% | 6.5% | 4.2% | 1.9% |
-| phonondb | 6.0% | 4.0% | 1.8% | -0.5% |
+| phonondb | 6.0% | 4.1% | 1.8% | -0.5% |
 | shell model | 0.2% | -1.7% | -3.8% | -6.0% |
 
 The measured entropy holds the softening with rising temperature, which
@@ -329,13 +329,13 @@ their Cp-Cv, 1.5% of Cp at 100K), and the Debye temperatures from Cv:
 | | 3K | 5K | 10K | 20K | 50K | 100K |
 | --- | --- | --- | --- | --- | --- | --- |
 | Debye temperature, measured | 173.1 | 169.9 | 158.8 | 161.7 | 179.3 | 182.5 K |
-| file | +87.8% | +76.1% | +49.7% | +22.7% | +7.6% | +2.1% |
-| phonondb | +22.4% | +20.6% | +20.6% | +14.6% | +6.3% | +1.7% |
-| shell model | +1.8% | -0.3% | +1.4% | +2.2% | +0.9% | -0.0% |
+| file | +87.6% | +76.0% | +49.8% | +22.7% | +7.6% | +2.1% |
+| phonondb | +22.2% | +20.7% | +20.8% | +14.7% | +6.3% | +1.7% |
+| shell model | +1.1% | -0.1% | +2.0% | +2.3% | +0.9% | -0.0% |
 
 The accuracy of the measurements is 2% at 3K, 0.5% from 10 to 20K and
 0.2% above. The shell model, fitted only to the frequencies, reproduces
-the calorimetry within 3.1% from 3 to 100K. The file is far off at low
+the calorimetry within 3.4% from 3 to 100K. The file is far off at low
 temperatures:
 
 ![Heat capacity below room temperature](results/plots/heatcapacity_low.svg)

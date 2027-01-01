@@ -219,7 +219,7 @@ of atoms:
 | Cv/Cp - 1 | 15K | 20K | 30K | 50K | 70K | 100K | 150K | 200K | 298K |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | OCLIMAX | +72% | +31% | +19% | +7.9% | +5.3% | +3.5% | +1.0% | +0.2% | -1.3% |
-| phonopy (proposed) | +53% | +23% | +15% | +6.3% | +4.4% | +3.0% | +0.7% | +0.1% | -1.3% |
+| phonopy (proposed) | +54% | +23% | +15% | +6.3% | +4.4% | +3.0% | +0.7% | +0.1% | -1.3% |
 
 Both are above Cp below 200K, which a harmonic Cv can not be: the
 lowest phonon energies are too low, those of the OCLIMAX curves by more.
@@ -242,14 +242,14 @@ comparison to
 | at 70, 100, 200, 298K | -4.5%, -1.6%, -1.1%, -1.9% | +4.4%, +3.0%, +0.1%, -1.3% |
 | S at 298.15K against 70.12 J/(K mol) | -3.5% | +3.3% |
 | msd at 293K / Beq, Ga and Se | 0.71, 0.85 | 1.10, 1.12 |
-| theta0 of the curves, Ga and Se | 223K, 214K | 173K, 166K |
+| theta0 of the curves, Ga and Se | 221K, 212K | 173K, 166K |
 
 The model is too stiff by about as much as the DFT curves are too soft:
 the measured heat capacity, entropy and Beq lie between the two. Its
 Cv is 10 to 21% below Cp from 20 to 50K, where Cp - Cv is negligible,
 and it gives Bragg intensities 12% higher at d=1Aa than the Beq. Its
 Debye temperature at 0K (215.8K from the sound velocities of the model,
-214 to 223K from the curves) is above the 187K that Jandl et al. give
+212 to 221K from the curves) is above the 187K that Jandl et al. give
 for the model on their cell. The bond lengths of their Table I (Ga-Ga
 2.388, Ga-Se 2.473Aa) differ from those of this structure (2.444, 2.453Aa)
 and the model is fitted to low branches along two directions only, so it

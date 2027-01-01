@@ -277,8 +277,8 @@ Cv per mol of Lu2SiO5:
 
 | T [K] | NCrystal 4.4.6 | proposed | difference |
 | --- | --- | --- | --- |
-| 10 | 0.73 | 0.41 | +78% |
-| 20 | 5.08 | 3.81 | +33% |
+| 10 | 0.73 | 0.41 | +76% |
+| 20 | 5.09 | 3.82 | +33% |
 | 50 | 29.71 | 26.79 | +11% |
 | 100 | 66.93 | 63.90 | +4.7% |
 | 200 | 117.36 | 115.21 | +1.9% |
@@ -296,7 +296,7 @@ their DFT Poisson ratio (0.25), is 0.26, 0.71 and 1.60 J/(K mol) at 293,
 -0.6% for the proposed curves. The DSC is thus low by
 at least 5% near room temperature, and the candidates differ by only 1%
 there: it does not decide. Below 100K, where the candidates differ by 5 to
-78%, no measurement was found.
+76%, no measurement was found.
 
 **Choice**: the proposed curves agree with the neutron Ueq within their
 esds, the curves of NCrystal 4.4.6 do not (by 1.8 to 3.2 esd), and their

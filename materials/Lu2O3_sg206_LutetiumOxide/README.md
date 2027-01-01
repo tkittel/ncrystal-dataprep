@@ -248,7 +248,7 @@ crystal-field levels, so Cp and S are of the lattice. Justice et al. 1969
 measured them from 5 to 350K (Table II). Cv of the file against their Cp:
 -4.7% at 20K, -0.2% at 25K, +1.4% at 30K, +2.1% at 40-45K, +0.6% at 100K,
 -0.5% at 200K, -1.3% at 298.15K, -1.7% at 350K (Cp-Cv of about 1% is
-expected near 300K). phonondb: -18.8% at 20K, -6.5% at 30K, -1.5% at 50K,
+expected near 300K). phonondb: -18.6% at 20K, -6.5% at 30K, -1.5% at 50K,
 -0.7% at 100K, -1.6% at 298.15K, so it has too few low-energy modes. At
 298.15K the file gives S=109.68 J/(K mol) against 109.96 measured (-0.3%),
 phonondb 108.23 (-1.6%). At 1000K, Cv=122.05 against Cp=127.72 of Konings

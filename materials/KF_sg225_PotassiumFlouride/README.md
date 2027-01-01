@@ -9,15 +9,15 @@
   room temperature (own calculation, `scripts/shellmodel.py`), with a
   header following `docs/ncmat_style.md`
   (`output/KF_sg225_PotassiumFlouride.ncmat`). Against the calorimetry of
-  Westrum and Pitzer 1949 its harmonic Cv is +1.5%, +1.3% and +1.2% from
-  Cp on average over 16 to 25, 25 to 50 and 50 to 100 K, at most +2.8%
-  (at 43 K) above 25 K (phonondb +7.3%, +4.5% and +2.8%, at most +5.5%,
-  file +30.1%, +12.7% and +4.5%), and its frequencies are off by rms 4.4%
+  Westrum and Pitzer 1949 its harmonic Cv is +1.7%, +1.4% and +1.2% from
+  Cp on average over 16 to 25, 25 to 50 and 50 to 100 K, at most +2.9%
+  (at 43 K) above 25 K (phonondb +7.5%, +4.6% and +2.8%, at most +5.5%,
+  file +30.2%, +12.7% and +4.5%), and its frequencies are off by rms 4.4%
   from the 67 measured ones, a fit to them (phonondb 5.2%). Its harmonic
   entropy at 298.15 K is -1.14% (-1.8 sigma) from that of Westrum and
   Pitzer (phonondb -0.25%, file +1.06%): to match it, its phonon energies
   must be 1.6% lower, which raises its mass-weighted temperature factor at
-  293 K by 3.2%, from 1.249 to 1.289 Aa^2 (phonondb: 0.35% lower, 1.287
+  293 K by 3.2%, from 1.249 to 1.288 Aa^2 (phonondb: 0.35% lower, 1.287
   to 1.296 Aa^2). No candidate passes all checks: every Cv exceeds Cp
   below 100 K, and near room temperature the entropy favours phonondb.
   The two differ little in cross sections (total within 0.2% at 293.15
@@ -263,19 +263,19 @@ ln T, T^3 law below 16 K) and theta0:
 
 | | 16-25 K | 25-50 K | 50-100 K | 100-200 K | 200-323 K | S(25 K) | S(50 K) | S(100 K) | S(298.15 K) | theta0 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| file | +30.1% | +12.7% | +4.5% | -0.2% | -3.2% | +29.8% | +14.1% | +6.7% | +1.06% | 292 K |
-| shell model IV | +1.5% | +1.3% | +1.2% | -1.2% | -3.5% | +0.2% | +1.5% | +1.3% | -1.14% | 333 K |
-| phonondb | +7.3% | +4.5% | +2.8% | -0.6% | -3.3% | +6.0% | +4.9% | +3.2% | -0.25% | 326 K |
+| file | +30.2% | +12.7% | +4.5% | -0.2% | -3.2% | +29.8% | +14.1% | +6.7% | +1.06% | 292 K |
+| shell model IV | +1.7% | +1.4% | +1.2% | -1.2% | -3.5% | +0.4% | +1.6% | +1.3% | -1.14% | 333 K |
+| phonondb | +7.5% | +4.6% | +2.8% | -0.6% | -3.3% | +6.3% | +4.9% | +3.2% | -0.25% | 326 K |
 
 S(298.15 K) is against their S(298.16 K) = 66.57(42) J/(K mol KF): the
 shell model is -1.8 sigma, phonondb -0.4 sigma, the file +1.7 sigma. No
 thermal expansion of KF is held, so Cp - Cv is not subtracted. It grows
 with temperature, and above about 120 K Cp exceeds every harmonic Cv. A
 harmonic Cv can not exceed Cp: below 100 K all curves do, the shell model
-least (by 1.2 to 1.5% on average, at most +2.8% at 43 K above 25 K,
+least (by 1.2 to 1.7% on average, at most +2.9% at 43 K above 25 K,
 beyond the 0.2% accuracy of the calorimetry from about 25 K, phonondb at
-most +5.5% at 43 K). Below 20 K the rows scatter by several per cent
-(shell model +8.9% at 16.05 K, 0.0% at 18.55 K). The shell model was
+most +5.5% at 30 K). Below 20 K the rows scatter by several per cent
+(shell model +9.2% at 16.05 K, +0.2% at 18.55 K). The shell model was
 fitted to frequencies measured at room temperature, which are lower than
 at low temperatures, so a small excess is expected.
 
@@ -285,7 +285,7 @@ already carry the effect of thermal expansion. It is 1.14% low instead:
 its phonon energies must be 1.6% lower to match S(298.16 K)
 (`compare.softening_file`), those of phonondb 0.35% lower. With all
 energies so scaled, the mass-weighted temperature factor at 293 K of the
-shell model rises by 3.2% (1.249 to 1.289 Aa^2), that of phonondb by 0.7%
+shell model rises by 3.2% (1.249 to 1.288 Aa^2), that of phonondb by 0.7%
 (1.287 to 1.296 Aa^2). So near room temperature the entropy favours
 phonondb, whose msd needs almost no change, while at low temperatures the
 heat capacity favours the shell model. The uncertainty of S(298.16 K),
@@ -303,7 +303,7 @@ from Beg et al. 1981 and from the heat capacity of model IV of Buhrer
 1970 (see Sources), so it does not test the shell model. Against it: 1.249
 Aa^2 from the shell model (+3.2%), 1.287 Aa^2 from phonondb (+6.4%,
 phonopy extrapolated 1.283) and 1.421 Aa^2 from the curves of the file
-(+17.4%). The entropy at 298.15 K implies 1.289 Aa^2 for the shell model
+(+17.4%). The entropy at 298.15 K implies 1.288 Aa^2 for the shell model
 and 1.296 Aa^2 for phonondb (see Heat capacity at low temperatures):
 
 ![msd](results/plots/msd.svg)
