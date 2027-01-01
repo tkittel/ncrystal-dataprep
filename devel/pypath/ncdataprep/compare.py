@@ -173,7 +173,7 @@ def debye_from_sound( v, natoms ):
 def scaled_msd( f, T, s ):
     # msd (Aa^2) of a data file with a single element at temperatures T, with
     # the phonon energies (VDOS grid or Debye temperature) scaled by s (one
-    # factor per temperature, e.g. exp of the softening).
+    # factor per temperature, e.g. 1 + the softening).
     info = NC.createInfo( str( f ) )
     di = info.dyninfos[0]
     el = di.atomData.displayLabel()
@@ -415,11 +415,28 @@ def styles( labels ):
         i += lbl.startswith( 'alternative: ' )
     return out
 
+def softening_file( f, T, S ):
+    # Relative change of the phonon energies of a data file at temperatures
+    # T from measured entropies S (J/(K mol atoms)), as softening: the factor
+    # 1 + x by which all its energies must be scaled for its harmonic entropy
+    # to equal S.
+    info = NC.createInfo( str( f ) )
+    curves = [ ( d.fraction, full_vdos( f, d.atomData.displayLabel() ) )
+               for d in info.dyninfos ]
+    def ent( t ):
+        return sum( w * entropy( E, g, t ) for w, ( E, g ) in curves )
+    return np.array( [ brentq( lambda x, t = t, s = s:
+                               ent( t / ( 1 + x ) ) - s, -0.7, 2.0 )
+                       for t, s in zip( np.asarray( T, float ),
+                                        np.asarray( S, float ),
+                                        strict = True ) ] )
+
 def plot_thermo( files, T, cp, S, src, tplot, name = 'thermo.svg' ):
     # Cv of data files (list of (label,path)) against measured Cp, and the
-    # mean change of ln(E) of their phonons implied by the measured entropy S
-    # (as softening), all per mol of atoms at temperatures T, up to tplot.
-    # src: label of the measurements. Returns {label: (Cv/Cp-1, dlnE)}.
+    # relative change of the energies of their phonons implied by the
+    # measured entropy S (softening_file), all per mol of atoms at
+    # temperatures T, up to tplot. src: label of the measurements. Returns
+    # {label: (Cv/Cp-1, relative energy change)}.
     plt = plots.plt()
     T, cp, S = ( np.asarray( x, dtype = float ) for x in ( T, cp, S ) )
     Tc = np.linspace( 5, tplot, 300 )
@@ -429,7 +446,7 @@ def plot_thermo( files, T, cp, S, src, tplot, name = 'thermo.svg' ):
     for ( lbl, f ), st in zip( files, styles( [ lb for lb, _ in files ] ),
                                strict = True ):
         d = ( cv_file( f, T ) / cp - 1,
-              ( entropy_file( f, T ) - S ) / ( 3 * R ) )
+              softening_file( f, T, S ) )
         out[lbl] = d
         axs[0].plot( Tc, cv_file( f, Tc ), label = f'Cv, {lbl}', **st )
         axs[1].plot( T, d[0], marker = 'o', ms = 3, label = lbl, **st )
