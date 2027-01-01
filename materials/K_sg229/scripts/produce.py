@@ -27,8 +27,9 @@
 # NCrystal 4.4.6 (Landolt-Boernstein). Also candidates in output/ (not
 # proposed, shown on the validation page): that curve with its energies
 # scaled by the mean shift of the phonons measured at 299K by Buyers and
-# Cowley (1969), and the curve of the force constants fitted by Cowley et
-# al. (1966) to the phonons measured at 9K.
+# Cowley (1969), and the curves of the force constants fitted by Cowley et
+# al. (1966) and by Dolling and Meyer (1977, as listed by Landolt-Boernstein)
+# to phonons measured at 9K.
 
 import csv
 
@@ -40,6 +41,7 @@ from ncdataprep import bvk, compare, matutils
 fn = 'K_sg229.ncmat'
 fn_scaled = 'K_sg229_scaled.ncmat'
 fn_cowley = 'K_sg229_cowley.ncmat'
+fn_dolling = 'K_sg229_dolling.ncmat'
 a = 5.328
 mass = 39.098
 THZ = 4.135667696 # meV per THz
@@ -79,9 +81,26 @@ def cowley_shells():
                         1e-3 * float( r['tangential_dyn_per_cm'] ) )
              for n, r in zip( cowley_neighbours, rows, strict = True ) ]
 
-def cowley_model( n = 192 ):
-    # Mesh energies and weights of model A on an n^3 mesh.
-    return bvk.mesh_energies( cowley_shells(), mass, 'bcc', n, n // 8, 4 )
+def lb_shells( column ):
+    # Shells (N/m) of a column of Table 3 K of Landolt-Boernstein III/13a
+    # (input/): 'phi_77Do1_N_per_m' (Dolling and Meyer 1977) or
+    # 'phi_66Co1_N_per_m' (model A of Cowley et al., rounded).
+    f = matutils.subdir( 'input' ) / 'lb1981_table3k.csv'
+    with f.open() as fh:
+        rows = list( csv.DictReader( ln for ln in fh
+                                     if not ln.startswith( '#' ) ) )
+    comps = {}
+    for r in rows:
+        comps.setdefault( r['m'], {} )[r['ij']] = float( r[column] )
+    return [ bvk.shell( tuple( int( c ) for c in m ), **c )
+             for m, c in comps.items() ]
+
+def dolling_shells():
+    return lb_shells( 'phi_77Do1_N_per_m' )
+
+def mesh_model( shells, n = 192 ):
+    # Mesh energies and weights of a model on an n^3 mesh.
+    return bvk.mesh_energies( shells, mass, 'bcc', n, n // 8, 4 )
 
 # Table I of Cowley et al. (input/): the wave vectors of each direction as
 # printed (units 2pi/a, xi the printed zeta), the path of ncrystal-datalib
@@ -235,8 +254,8 @@ The VDOS curve is that of:
 measured at 9K by R. A. Cowley, A. D. B. Woods and G. Dolling, Phys. Rev.
 150 (1966) 487), with its energies scaled by {scale}, the mean ratio of the
 phonon energies measured at 299K and 9K [3]. The entropies of [1] imply
-phonon energies 2% higher than this curve at 298K and up to 10% higher at
-50 to 100K, where it is too soft. Its mean squared displacement at 293K,
+phonon energies 2% higher than this curve at 298K and up to 12% higher at
+10 to 100K, where it is too soft. Its mean squared displacement at 293K,
 0.168Aa^2, agrees with the Debye-Waller factor measured at 293K,
 B=13.2(3)Aa^2 [4] (0.167(4)Aa^2).
 """
@@ -259,6 +278,28 @@ and thermal expansion): their energies are about 10% lower by the
 entropies of [1], and 12% lower on average when measured at 299K [3]. The
 Debye-Waller factor measured at 293K, B=13.2(3)Aa^2 [4], gives a mean
 squared displacement of 0.167(4)Aa^2, the curve gives {msd:.3f}Aa^2.
+"""
+
+vdos_dolling = """
+The VDOS curve is calculated from the force constants of G. Dolling and
+J. Meyer, J. Phys. F 7 (1977) 775 (axially symmetric, five neighbour
+shells, Table 3 K of the compilation below), as listed in:
+
+   H. R. Schober and P. H. Dederichs, Landolt-Boernstein - Group III
+   Condensed Matter, Volume 13A (1981) 1
+   DOI: https://dx.doi.org/10.1007/b19988
+
+whose spectrum of these force constants (Table 5 K) is the source of the
+VDOS curve of K_sg229.ncmat. They reproduce the phonons measured by
+neutron scattering at 9K by R. A. Cowley, A. D. B. Woods and G. Dolling,
+Phys. Rev. 150 (1966) 487 (Table I) with an rms deviation of {rms:.3f}THz.
+The curve is a histogram of the phonon energies on a mesh of 192^3 wave
+vectors. Its Debye temperature at 0K is {th0:.1f}K ({the:.1f}K from the
+sound velocities of the model). At room temperature the phonons are softer
+(anharmonicity and thermal expansion): their energies are about 10% lower
+by the entropies of [1], and 12% lower on average when measured at 299K
+[3]. The Debye-Waller factor measured at 293K, B=13.2(3)Aa^2 [4], gives a
+mean squared displacement of 0.167(4)Aa^2, the curve gives {msd:.3f}Aa^2.
 """
 
 def composer( vdos ):
@@ -286,22 +327,61 @@ def main():
                            di.vdosOrigDensity() )
     matutils.write_ncmat( comp, fn_scaled, where = 'output' )
     q = np.array( [ [ 1, 0, 0 ], [ 0.5, 0.5, 0 ], [ 0.5, 0.5, 0.5 ] ] )
-    print( 'Cowley et al. model A: H, N, P at', ' '.join(
-        f'{v:.3f}' for v in bvk.energies( cowley_shells(), mass, q ).ravel()
-        / THZ ), 'THz' )
-    E, g = bvk.curve( cowley_model() )
-    def cowley_composer( msd ):
-        sh = cowley_shells()
-        comp = composer( vdos_cowley.format(
+    for lbl, sh in ( ( 'Cowley et al. model A', cowley_shells() ),
+                     ( 'Dolling and Meyer', dolling_shells() ) ):
+        print( f'{lbl}: H, N, P at', ' '.join(
+            f'{v:.3f}' for v in bvk.energies( sh, mass, q ).ravel() / THZ ),
+            'THz' )
+    d = max( float( np.abs( x - y ).max() ) for ( _, x ), ( _, y ) in zip(
+        lb_shells( 'phi_66Co1_N_per_m' ), cowley_shells(), strict = True ) )
+    print( 'Landolt-Boernstein Table 3 K, column 66Co1 against Table II of'
+           f' Cowley et al.: largest difference {d:.5f} N/m' )
+    bvk_file( cowley_shells(), vdos_cowley, fn_cowley )
+    table5k_check( bvk_file( dolling_shells(), vdos_dolling, fn_dolling ) )
+
+def table5k_check( Ew ):
+    # Printed: the histogram of the mesh energies and weights Ew of the force
+    # constants of Dolling and Meyer, in bins of 0.025 THz centred on the
+    # frequencies of Table 5 K of Landolt-Boernstein (input/), against that
+    # table: rms and largest difference (1/THz), below 2.1 THz and overall.
+    f = matutils.subdir( 'input' ) / 'lb1981_table5k.csv'
+    with f.open() as fh:
+        rows = list( csv.DictReader( ln for ln in fh
+                                     if not ln.startswith( '#' ) ) )
+    nu, g = ( np.array( [ float( r[k] ) for r in rows ] )
+              for k in ( 'nu_THz', 'g_per_THz' ) )
+    E, w = Ew
+    h, _ = np.histogram( E / THZ, np.append( nu, nu[-1] + 0.025 ) - 0.0125,
+                         weights = np.repeat( w[:, None] / 3, 3, 1 ) )
+    d = h / 0.025 - g
+    i = np.argmax( abs( d ) )
+    print( 'Dolling and Meyer against Table 5 K: rms below 2.1 THz'
+           f' {np.sqrt( ( d[nu < 2.1]**2 ).mean() ):.4f} (largest'
+           f' {abs( d[nu < 2.1] ).max():.4f}), overall'
+           f' {np.sqrt( ( d**2 ).mean() ):.4f} 1/THz, largest {d[i]:+.3f} at'
+           f' {nu[i]:.3f} THz ({g[i]:.3f}); mean frequency'
+           f' {( E.mean( axis = 1 ) * w ).sum() / THZ:.4f} THz (table'
+           f' {( nu * g ).sum() / g.sum():.4f})' )
+
+def bvk_file( sh, vdos, f ):
+    # Writes output/f with the VDOS curve of the force constants sh, with
+    # the header vdos (formatted with the rms deviation from Table I of
+    # Cowley et al., the Debye temperatures at 0K of the curve and of the
+    # sound velocities, and the msd at 293.15K). Returns the mesh energies
+    # and weights.
+    Ew = mesh_model( sh )
+    E, g = bvk.curve( Ew )
+    def comp( msd ):
+        c = composer( vdos.format(
             rms = dispersion_rms( sh ), th0 = compare.theta0(
                 *compare.full_curve( ( E[0], E[-1] ), g ) ),
             the = sound_theta0( sh ), msd = msd ) )
-        comp.set_dyninfo_vdos( 'K', ( E[0], E[-1] ), g )
-        return comp
-    msd = NC.directMultiCreate( cowley_composer( 0 ).create_ncmat(),
+        c.set_dyninfo_vdos( 'K', ( E[0], E[-1] ), g )
+        return c
+    msd = NC.directMultiCreate( comp( 0 ).create_ncmat(),
                                 'temp=293.15K' ).info.atominfos[0].msd
-    matutils.write_ncmat( cowley_composer( msd ), fn_cowley,
-                          where = 'output' )
+    matutils.write_ncmat( comp( msd ), f, where = 'output' )
+    return Ew
 
 if __name__ == '__main__':
     main()

@@ -1,0 +1,23 @@
+# Schober and Dederichs, Landolt-Boernstein III/13a (1981), Table 3 K (p.
+# 70): Born-von Karman force constants Phi^m_ij of potassium at 9K, in N/m,
+# of Dolling and Meyer 1977 (reference 77Do1 there: J. Phys. F 7, 775) and
+# of Cowley et al. 1966 (66Co1, model A), both axially symmetric models.
+# m is the neighbour at (m1,m2,m3) a/2, printed once per neighbour and
+# repeated here on every row. 311 xx is 0.0213 and 0.002 in the two
+# columns, as printed (each fits the axial symmetry of its column).
+# Columns: m, ij, Phi of 77Do1 and of 66Co1, unsure (0: read without
+# doubt).
+m,ij,phi_77Do1_N_per_m,phi_66Co1_N_per_m,unsure
+111,xx,0.7688,0.786,0
+111,xy,0.8805,0.895,0
+200,xx,0.4042,0.432,0
+200,yy,0.0296,0.029,0
+220,xx,-0.0418,-0.041,0
+220,zz,0.0038,0.012,0
+220,xy,-0.0455,-0.054,0
+311,xx,0.0213,0.002,0
+311,yy,-0.0029,-0.004,0
+311,yz,0.0030,0.001,0
+311,xz,0.0091,0.002,0
+222,xx,0.0091,0.006,0
+222,xy,0.0062,0.004,0

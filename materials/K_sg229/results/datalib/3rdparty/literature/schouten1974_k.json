@@ -1,0 +1,20 @@
+{
+ "id": "schouten1974_k",
+ "reference": {
+  "authors": ["D.R.Schouten", "C.A.Swenson"],
+  "title": "Linear-thermal-expansion measurements on potassium metal from 2 to 320 K",
+  "publication": "Physical Review B 10 (1974) 2175-2185",
+  "year": 1974,
+  "doi": "10.1103/PhysRevB.10.2175"
+ },
+ "origin": "Lattice heat capacity of potassium from 2 to 300 K, C_P less the electronic part 2.08e-3 T J/(K mol), smoothed values of Table I of the publication from the calorimetry of Filby and Martin 1965 and Krier et al. 1957. Shown as calculated, as an evaluation. The value at 4 K, 2.06e-1 J/(K mol), fits the expansion and Grueneisen parameter of the same row less well than the others (2.10e-1 would).",
+ "terms": "publication-values",
+ "quantity": "heat_capacity",
+ "calculated": true,
+ "series": [
+  {
+   "temperatures_K": [2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 13.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 50.0, 60.0, 70.0, 80.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 290.0, 300.0],
+   "cp_J_per_K_mol": [0.0224, 0.0821, 0.206, 0.429, 0.745, 1.145, 1.628, 2.171, 2.77, 3.41, 4.76, 6.17, 9.8, 12.88, 15.35, 17.3, 18.73, 20.78, 22.1, 22.98, 23.63, 24.45, 25.03, 25.48, 25.89, 26.21, 26.54, 26.91, 27.31, 27.73, 28.28, 28.6, 28.98]
+  }
+ ]
+}

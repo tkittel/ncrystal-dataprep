@@ -35,14 +35,19 @@ trade-off in numbers: it is better above about 200K, the kept curve below
 (see Dynamics). The choice is a decision for the maintainer
 (`open.json`).
 
-The 121 phonons measured at 9K by Cowley et al. 1966 (Table I) are fitted
-by their force constants (model A, Table II) with an rms deviation of
-0.029 THz. The spectrum of these force constants
-(`output/K_sg229_cowley.ncmat`, shown on request) is closer to the
-measured heat capacity below 10K than the curve of the file, which starts
-at 0.65 meV with too few low energy phonons (Debye temperature at 0K
-106.5K against 90.6K), but it is as stiff at room temperature (msd at
-293.15K 0.140 Aa^2).
+The curve of the file is the spectrum that Landolt-Boernstein (Table 5 K)
+calculated from the force constants of Dolling and Meyer 1977 (Table 3
+K), with its frequencies taken 0.0125 THz (half a step of the table, 0.05
+meV) too high, and starting at 0.65 meV. These force constants fit the 121
+phonons measured at 9K by Cowley et al. 1966 (Table I) with an rms
+deviation of 0.023 THz, model A of Cowley et al. (Table II) with 0.029
+THz. Below 10K model A (`output/K_sg229_cowley.ncmat`, shown on request)
+is closest to the measured heat capacity (within 2.3% from 2 to 20K,
+Debye temperature at 0K 90.6K). The spectrum of Dolling and Meyer
+(`output/K_sg229_dolling.ncmat`, 94.4K, bulk modulus 10% above the
+measured one) is 6 to 13% low from 2 to 5K, and the curve of the file
+(106.5K) 10 to 30%. All three are as stiff at room temperature (msd at
+293.15K 0.130 to 0.140 Aa^2).
 
 ## Review of the existing file
 
@@ -94,17 +99,34 @@ compatible, with the cell at 78K stated in the header.
   Phys. Rev. B 28 (1983) 5395, https://doi.org/10.1103/PhysRevB.28.5395:
   V0(297K) of K (and V0(295K) of Rb), checked against the page, and the
   isothermal bulk modulus of K at 297K and zero pressure, 29.63(4) kbar
-  (Table III), for Cp - Cv.
+  (Table III): with it Cp - Cv at 298.15K would be 2.28 J/(K mol), 4%
+  below that of Schouten and Swenson (below), whose B_S of 33.4 kbar at
+  300K corresponds to an isothermal 30.8 kbar.
 - L.-G. Liu, "Compression and polymorphism of potassium to 400 kbar", J.
   Phys. Chem. Solids 47 (1986) 1067,
   https://doi.org/10.1016/0022-3697(86)90073-9 (COD 9011970).
 - D. R. Schouten and C. A. Swenson, "Linear-thermal-expansion
   measurements on potassium metal from 2 to 320 K", Phys. Rev. B 10 (1974)
-  2175, https://doi.org/10.1103/PhysRevB.10.2175: molar volumes (Table I),
-  and the expansion coefficients at 290 and 300K (Table I), for Cp - Cv.
-  The molar volume at 9K, 43.213 cm3/mol (Table I), gives a=5.2356 Aa,
-  for the elastic constants of model A of Cowley et al. (Table III gives
-  5.2355(9) Aa at 0K).
+  2175, https://doi.org/10.1103/PhysRevB.10.2175: Table I (p. 2179, in
+  `input/`), smoothed values from 0 to 320K of the linear expansion
+  coefficient and molar volume measured there, the adiabatic bulk modulus
+  B_S and the lattice heat capacity C_P^lat = C_P - 2.08e-3 T J/(K mol)
+  from other work (C_P of Filby and Martin 1965 and Krier et al. 1957),
+  and the lattice Grueneisen parameter. Used for Cp - Cv at every
+  temperature, as in their eq. 6, Cv = Cp/(1 + beta^2 B_S V T/Cp) with beta
+  = 3 alpha and Cp = C_P^lat + 2.08e-3 T (Cp/Cv at 320K 1.0984, printed
+  1.0993, p. 2184), for the heat capacity from 2K, and for the molar
+  volumes (see Review). The molar volume at 9K, 43.213 cm3/mol, gives
+  a=5.2356 Aa, for the elastic constants of the force constant models
+  (Table III gives 5.2355(9) Aa at 0K). C_P^lat at 4K, printed 2.06e-1
+  J/(K mol), is probably a misprint for about 2.10e-1: the Grueneisen
+  parameter of its row, 3 (alpha - A(1) T) B_S V / C_P^lat with A(1) =
+  3.370e-9 K^-2 (p. 2180), comes out 1.048 against the printed 1.029, while
+  the rows from 5K up agree within 0.002 (2K -0.018, 3K -0.007), and 2.10e-1
+  would fit. The harmonic heat capacity of model A is also smooth there
+  only with 2.10e-1 (below). Kept as printed. Electronic part: 2.08
+  mJ/(K^2 mol) (Filby and Martin), against 1.83(15) adopted by Alcock et
+  al.
 - R. A. Cowley, A. D. B. Woods and G. Dolling, "Crystal dynamics of
   potassium. I. Pseudopotential analysis of phonon dispersion curves at
   0 K", Phys. Rev. 150 (1966) 487, https://doi.org/10.1103/PhysRev.150.487:
@@ -119,11 +141,12 @@ compatible, with the cell at 78K stated in the header.
   spectra, and related properties of metallic elements", Landolt-Boernstein
   III/13a (Springer, 1981) 1, https://doi.org/10.1007/b19988 (the VDOS
   reference of the file): for K (pp. 68-75) the phonons of Cowley et al.
-  1966 (Table 2 K), the force constants of Dolling and Meyer 1977 (J.
-  Phys. F 7, 775, not read) and of Cowley et al. (Table 3 K, p. 70), and
-  the spectrum at 9K "calculated from the Born-von Karman force constants
-  of Table 3 K [77Do1]", those of Dolling and Meyer (Table 5 K, p. 75, and
-  Fig. 4 K). Tables 3 K and 5 K are not in `input/` (see Open issues).
+  1966 (Table 2 K), the axially symmetric force constants at 9K of G.
+  Dolling and J. Meyer (J. Phys. F 7 (1977) 775, not read) and of Cowley
+  et al. (Table 3 K, p. 70, in N/m, in `input/`), and the spectrum at 9K
+  "calculated from the Born-von Karman force constants of Table 3 K
+  [77Do1]", those of Dolling and Meyer (Table 5 K, p. 75, in `input/`, and
+  Fig. 4 K), the source of the curve of the file (see Dynamics).
 - W. J. L. Buyers and R. A. Cowley, "Crystal dynamics of potassium. II.
   The anharmonic effects", Phys. Rev. 180 (1969) 755,
   https://doi.org/10.1103/PhysRev.180.755: phonons measured at 9, 92,
@@ -203,138 +226,220 @@ The site is cubic (m-3m): displacements are isotropic, no uij.
 
 ## Dynamics
 
-The VDOS curve is from Landolt-Boernstein III/13a (1981). There the
-spectrum of K at 9K (Table 5 K, steps of 0.025 THz) is calculated from
-the axially symmetric force constants of Dolling and Meyer 1977. The curve
-of the file is on another grid (131 points from 0.646 to 9.98 meV), so
-how it was taken from the book is not known. It agrees with model A of
-Cowley et al. 1966, force constants fitted to the phonons measured at 9K
-(their Table II, a Born-von Karman model with `ncdataprep.bvk` on a
-192^3 mesh, `output/K_sg229_cowley.ncmat`): mean phonon energy 6.43
-against 6.46 meV, cut-off 10.0 meV, the measured zone boundary phonons
-reproduced (H 2.208, N 0.531, 1.506, 2.418, P 1.801 THz against 2.21,
-0.53, 1.50, 2.40, 1.78 measured). The model has somewhat more low energy
-modes (msd at 293.15K +8%).
+The VDOS curve is from Landolt-Boernstein III/13a (1981): the spectrum of
+K at 9K (Table 5 K, p. 75, in `input/`, 96 values in steps of 0.025 THz)
+calculated there from the axially symmetric force constants of Dolling and
+Meyer 1977 (Table 3 K, p. 70, in `input/`). The curve of the file is on
+another grid (131 points from 0.646 to 9.98 meV). Against Table 5 K
+interpolated linearly at its energies and scaled by least squares
+(`table5k_check` in `scripts/plots.py`):
+
+| Table 5 K at | rms deviation | largest deviation |
+| --- | --- | --- |
+| the frequencies of the file | 3.0% | +18% (2.240 THz) |
+| the frequencies of the file less 0.0125 THz | 0.9% | -6.6% (2.397 THz) |
+
+(relative to the largest value of the table, 1.557/THz). So the curve is
+Table 5 K with its frequencies taken 0.0125 THz (half a step, 0.052 meV)
+too high, as if the tabulated frequencies were the lower edges of the
+bins. The force constants of Dolling and Meyer on a 192^3 mesh with
+`ncdataprep.bvk` (`output/K_sg229_dolling.ncmat`), in bins of 0.025 THz
+centred on the frequencies of the table, reproduce it within 0.0023/THz
+rms below 2.1 THz (largest 0.015/THz), and within 7% at the sharp peak at
+2.225 THz (1.446 against 1.557/THz): the table gives the spectrum at its
+frequencies, not at the edges. The shift makes the mean frequency of the
+file 0.3% higher (1.5625 against 1.5573 THz) and its msd at 293.15K 1.8%
+lower (0.1298 against 0.1322 Aa^2 for the table interpolated linearly from
+0). The file starts at 0.646 meV (0.156 THz), where the table goes down to
+0.025 THz, and its first points lie 34% and 31% below the table at the
+same frequencies (20% with the shift). NCrystal extends the curve as E^2
+below its first point: Debye temperature at 0K 107.2K by the E^2 law,
+where Table 5 K at that frequency gives 93.2K (99.4K with the shift) and
+the force constants 94.8K (their elastic limit, below). Neither error
+matters much at room temperature (the curve is too stiff there anyway, see
+below). The data file is not changed (quick fix): noted in Open issues.
+
+Sum rules: Table 5 K integrates to 1.0018 (sum of g times 0.025 THz). The
+column 66Co1 of Table 3 K is model A of Cowley et al. (their Table II,
+dyn/cm) in N/m, within 0.0006 N/m (rounding). The values of 311 xx,
+0.0213 N/m (77Do1) and 0.002 N/m (66Co1), are both as printed: each fits
+the axial symmetry of its column (xx = t + 9(r-t)/11 with t and r-t from
+yy, yz and xz).
+
+Candidates compared:
+
+- the Landolt-Boernstein curve of NCrystal 4.4.6 (kept).
+- that curve with its energies scaled by 0.88 (the mean shift measured at
+  299K by Buyers and Cowley 1969, rounded), `output/K_sg229_scaled.ncmat`,
+  shown as an extra data file on the validation page.
+- that curve scaled by 0.898, to match the entropy at 298.15K (an
+  empirical fix).
+- model A of Cowley et al. 1966 (force constants fitted to the phonons
+  measured at 9K and to the ultrasonic elastic constants, their Table II,
+  192^3 mesh), `output/K_sg229_cowley.ncmat`, an extra data file shown on
+  request.
+- the force constants of Dolling and Meyer 1977 behind the curve of the
+  file (Landolt-Boernstein Table 3 K, 192^3 mesh),
+  `output/K_sg229_dolling.ncmat`.
+
+Mean phonon energies 6.462 (file), 6.433 (model A) and 6.426 meV (Dolling
+and Meyer), cut-off 9.9 to 10.0 meV.
+
+![VDOS](results/plots/vdos.svg)
 
 ### Phonons at 9K
 
-Model A against the 121 phonons of Table I of Cowley et al. (calculated
-minus measured, branches by polarisation, see `produce.branch_energies`):
+Both force constant models against the 121 phonons of Table I of Cowley et
+al. (calculated minus measured, branches by polarisation, see
+`produce.branch_energies`):
 
 ![Dispersion](results/plots/dispersion.svg)
 
-| Branch | n | rms [THz] | rms | mean [THz] | chi^2/n | largest [THz] |
-| --- | --- | --- | --- | --- | --- | --- |
-| [00z] Delta1 | 18 | 0.051 | 4.7% | -0.023 | 2.43 | -0.106 (z=0.25) |
-| [00z] Delta5 | 17 | 0.016 | 1.1% | -0.010 | 0.29 | -0.042 (0.85) |
-| [zzz] Lambda3, F3 | 15 | 0.022 | 1.4% | +0.006 | 0.40 | +0.043 (0.75) |
-| [zzz] Lambda1 | 9 | 0.033 | 4.1% | -0.030 | 1.39 | -0.059 (0.05) |
-| [zzz] F1 | 14 | 0.015 | 1.0% | +0.001 | 0.21 | -0.034 (0.95) |
-| [1/2 1/2 z] D1 | 4 | 0.030 | 1.7% | +0.020 | 0.55 | +0.055 (0.4) |
-| [1/2 1/2 z] D3 | 4 | 0.024 | 1.1% | +0.017 | 0.22 | +0.043 (0.1) |
-| [1/2 1/2 z] D4 | 4 | 0.030 | 3.5% | -0.028 | 0.97 | -0.040 (0.1) |
-| [zz0] Sigma1 | 9 | 0.033 | 1.8% | +0.011 | 0.72 | +0.058 (0.35) |
-| [zz0] Sigma3 | 8 | 0.021 | 2.2% | -0.009 | 0.47 | -0.037 (0.25) |
-| [zz1] G1 | 10 | 0.026 | 1.4% | -0.007 | 0.31 | -0.048 (0.15) |
-| [zz1] G3 | 9 | 0.016 | 0.8% | +0.006 | 0.21 | +0.026 (0.1) |
-| all | 121 | 0.029 | 2.5% | | 0.76 | |
+| Branch | n | model A rms [THz] | mean | chi^2/n | Dolling and Meyer rms [THz] | mean | chi^2/n |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [00z] Delta1 | 18 | 0.051 (4.7%) | -0.023 | 2.43 | 0.035 (2.9%) | -0.019 | 1.10 |
+| [00z] Delta5 | 17 | 0.016 (1.1%) | -0.010 | 0.29 | 0.014 (1.0%) | -0.008 | 0.24 |
+| [zzz] Lambda3, F3 | 15 | 0.022 (1.4%) | +0.006 | 0.40 | 0.016 (1.1%) | +0.002 | 0.20 |
+| [zzz] Lambda1 | 9 | 0.033 (4.1%) | -0.030 | 1.39 | 0.028 (3.1%) | -0.023 | 0.74 |
+| [zzz] F1 | 14 | 0.015 (1.0%) | +0.001 | 0.21 | 0.014 (1.0%) | +0.002 | 0.20 |
+| [1/2 1/2 z] D1 | 4 | 0.030 (1.7%) | +0.020 | 0.55 | 0.028 (1.7%) | +0.020 | 0.50 |
+| [1/2 1/2 z] D3 | 4 | 0.024 (1.1%) | +0.017 | 0.22 | 0.016 (0.7%) | -0.005 | 0.10 |
+| [1/2 1/2 z] D4 | 4 | 0.030 (3.5%) | -0.028 | 0.97 | 0.015 (1.8%) | -0.014 | 0.25 |
+| [zz0] Sigma1 | 9 | 0.033 (1.8%) | +0.011 | 0.72 | 0.023 (1.1%) | +0.013 | 0.24 |
+| [zz0] Sigma3 | 8 | 0.021 (2.2%) | -0.009 | 0.47 | 0.020 (2.1%) | -0.006 | 0.44 |
+| [zz1] G1 | 10 | 0.026 (1.4%) | -0.007 | 0.31 | 0.028 (2.2%) | -0.011 | 0.49 |
+| [zz1] G3 | 9 | 0.016 (0.8%) | +0.006 | 0.21 | 0.017 (0.9%) | +0.009 | 0.26 |
+| all | 121 | 0.029 (2.5%) | | 0.76 | 0.023 (1.9%) | | 0.43 |
 
-The fit is within the printed errors except for the longitudinal branches
-near Gamma (Delta1 and Lambda1 low by up to 0.11 THz): model A was fitted
-to the measured elastic constants too, which differ from the initial
-slopes of the neutron data (8% for c11, p. 490). Its elastic constants at
-the cell of 9K (a=5.2356 Aa, Schouten and Swenson 1974): c11 4.149, c44
-2.863, c'=(c11-c12)/2 0.383 GPa. The ultrasonic values it was fitted to
-(Marquardt and Trivisonno 1965) were not read.
+Largest deviations: model A -0.106 THz (Delta1 at z=0.25), Dolling and
+Meyer -0.068 THz (the same phonon). Zone boundary frequencies: model A H
+2.208, N 0.531, 1.506 and 2.418, P 1.801 THz, Dolling and Meyer H 2.213, N
+0.553, 1.510 and 2.389, P 1.797 THz, measured H 2.21, N 0.53, 1.50 and
+2.40, P 1.785 THz (Table I, P from Lambda3 at z=0.5). Both fit within the printed errors,
+Dolling and Meyer better (chi^2 per point 0.43 against 0.76), mostly by the
+longitudinal branches near Gamma, which model A puts up to 0.11 THz low:
+model A was fitted to the ultrasonic elastic constants too, which differ
+from the initial slopes of the neutron data (8% for c11, p. 490).
 
-The force constants of Dolling and Meyer 1977, behind the curve of the
-file, are listed in Landolt-Boernstein (Table 3 K) but not in `input/`,
-so they are not tested against the phonons of Cowley et al. (see Open
-issues).
+Elastic constants at the cell of 9K (a=5.2356 Aa, from the molar volume of
+Schouten and Swenson 1974, Table I), from the slopes of the branches:
+
+| Model | c11 [GPa] | c44 | c'=(c11-c12)/2 | c12 | bulk modulus [kbar] |
+| --- | --- | --- | --- | --- | --- |
+| model A | 4.149 | 2.863 | 0.383 | 3.382 | 36.4 |
+| Dolling and Meyer | 4.691 | 2.869 | 0.450 | 3.792 | 40.9 |
+
+Schouten and Swenson adopt B_S = 37.3(5) kbar from 0 to 20K (Table I, "a
+mean of other determinations", p. 2184, from ultrasonic and piston
+displacement data). Model A is 2.4% below, Dolling and Meyer 10% above:
+their constants are stiffer for long waves (c11 +13%, c' +17%), so they
+give fewer phonons of low energy. The ultrasonic constants of Marquardt and
+Trivisonno 1965 were not read.
 
 Debye temperature at 0K, from the E^2 law at the first point of the curve
 of the data file, from Cv/T^3 at 1K (E^2 below the first point), and for
-model A from its sound velocities (the elastic limit, which does not
-depend on the cell):
+the force constants from their sound velocities (the elastic limit, which
+does not depend on the cell):
 
 | Curve | first point [meV] | E^2 at first point | Cv/T^3 at 1K | sound velocities |
 | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 (Landolt-Boernstein) | 0.646 | 107.2K | 106.5K | |
 | x0.88 | 0.569 | 94.3K | 93.2K | |
 | model A, 192^3 mesh | 0.075 | 90.1K | 90.6K | 91.0K |
+| Dolling and Meyer, 192^3 mesh | 0.074 | 93.1K | 94.4K | 94.8K |
 
-The first point of the model A curve lies 2% above the E^2 trend of the
-next points, which lowers the Debye temperature of the E^2 law by 1%
-against the elastic limit (with a 64^3 or 128^3 mesh the first point lies
-higher still: 85.6K and 87.8K). Cv/T^3 at 1K averages over more points
-and is within 0.4% of the elastic limit. The curve of NCrystal 4.4.6
-starts at 0.646 meV, and NCrystal extends it below as E^2 from its first
-point: a Debye temperature at 0K 18% above the elastic limit of model A.
+For both meshes the first point of the curve lies above the E^2 trend of
+the next points, which lowers the Debye temperature of the E^2 law by 1 to
+2% against the elastic limit (with a 64^3 or 128^3 mesh model A gives
+85.6K and 87.8K). Cv/T^3 at 1K averages over more points and is within
+0.5% of the elastic limit. The curve of NCrystal 4.4.6 gives a Debye
+temperature at 0K 12% above the elastic limit of the force constants it
+was calculated from (see above).
 
-Heat capacity at low temperatures as Debye temperatures, against Cp -
-gamma T of Alcock et al. 1994 (Table 4.5, from the calorimetry of Filby
-and Martin 1965 below 20K):
+Heat capacity at low temperatures as Debye temperatures, against the
+lattice heat capacity of Schouten and Swenson 1974 (Table I, C_P less
+2.08e-3 T J/(K mol), from the calorimetry of Filby and Martin 1965 below
+20K) and Cp - gamma T of Alcock et al. 1994 (Table 4.5, from the same
+calorimetry, gamma 1.83 mJ/(K^2 mol)). Cp - Cv is below 0.2% of Cp up to
+20K:
 
-| T [K] | 5 | 10 | 15 |
-| --- | --- | --- | --- |
-| Alcock et al. 1994 | 82.2K | 87.2K | 92.9K |
-| NCrystal 4.4.6 | 85.7K | 88.2K | 93.6K |
-| model A | 82.6K | 87.0K | 92.8K |
-| x0.88 | 74.8K | 79.1K | 83.7K |
+| T [K] | 2 | 3 | 4 | 5 | 10 | 15 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Schouten and Swenson 1974 | 88.5K | 86.1K | 84.5K | 82.7K | 87.0K | 93.2K |
+| Alcock et al. 1994 | | | | 82.2K | 87.2K | 92.9K |
+| NCrystal 4.4.6 | 99.6K | 92.8K | 88.1K | 85.7K | 88.2K | 93.6K |
+| model A | 89.2K | 86.5K | 83.9K | 82.6K | 87.0K | 92.8K |
+| Dolling and Meyer | 92.8K | 89.7K | 86.5K | 84.6K | 87.6K | 93.1K |
+| x0.88 | 85.8K | 79.7K | 76.2K | 74.8K | 79.1K | 83.7K |
 
-Mean of Cv/(Cp - gamma T) - 1 by range (Alcock et al., rows from the
-lower limit to below the upper one, 298.15K included in the last), and at
-298.15K with Cp - Cv (2.28 J/(K mol), see Validation) subtracted:
+The two tables agree within 0.6% from 10 to 290K, but the 5K row of Alcock
+et al. is 1.9% above that of Schouten and Swenson (smoothing). Schouten
+and Swenson subtract a larger electronic part (2.08 against 1.83
+mJ/(K^2 mol), 2% of the lattice heat capacity at 2K, 0.6% at 5K).
 
-| Curve | 5K | 10-20K | 20-50K | 50-100K | 100-200K | 200-298.15K | 298.15K less Cp-Cv |
+Mean of Cv/(Cp - gamma T - (Cp - Cv)) - 1 by range (rows from the lower
+limit to below the upper one, the last row included in the last range),
+with Cp - Cv from Table I of Schouten and Swenson at each row (see
+Validation), against Alcock et al. and then against Schouten and Swenson:
+
+| Curve | 5K | 10-20K | 20-50K | 50-100K | 100-200K | 200-298.15K | 298.15K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NCrystal 4.4.6 | -11.6% | -2.1% | -1.1% | -2.2% | -5.0% | -10.5% | -7.0% |
-| model A | -1.5% | +0.4% | -0.7% | -2.1% | -5.0% | -10.5% | -7.0% |
-| x0.88 | +32.9% | +25.8% | +9.1% | +0.4% | -4.4% | -10.3% | -6.9% |
-| x0.899 | +24.5% | +20.9% | +7.5% | -0.0% | -4.5% | -10.4% | -6.9% |
+| NCrystal 4.4.6 | -11.6% | -2.1% | -0.7% | -0.9% | -1.9% | -4.4% | -6.7% |
+| model A | -1.5% | +0.4% | -0.3% | -0.8% | -1.9% | -4.4% | -6.7% |
+| Dolling and Meyer | -8.1% | -0.7% | -0.2% | -0.7% | -1.9% | -4.4% | -6.7% |
+| x0.88 | +32.9% | +25.8% | +9.6% | +1.7% | -1.3% | -4.2% | -6.6% |
+| x0.898 | +24.8% | +21.1% | +8.0% | +1.3% | -1.4% | -4.3% | -6.6% |
 
-Model A fits the heat capacity from 5 to 50K within 1.5%, the curve of the
-file is 12% low at 5K. From 50K up the two agree, and all curves are
-below Cp - Cv at 298.15K: the phonons soften (below).
+| Curve | 2K | 3K | 4K | 5-10K | 10-20K | 20-50K | 50-100K | 100-200K | 200-320K |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| NCrystal 4.4.6 | -29.7% | -20.0% | -11.8% | -6.5% | -2.2% | -0.8% | -0.8% | -1.7% | -5.4% |
+| model A | -2.3% | -1.2% | +2.2% | +0.2% | +0.4% | -0.4% | -0.8% | -1.7% | -5.4% |
+| Dolling and Meyer | -13.2% | -11.5% | -6.7% | -4.0% | -0.8% | -0.3% | -0.7% | -1.7% | -5.4% |
+| x0.88 | +9.8% | +26.1% | +36.7% | +32.7% | +25.9% | +10.4% | +2.0% | -1.1% | -5.3% |
+| x0.898 | +2.2% | +17.3% | +27.6% | +25.7% | +21.1% | +8.7% | +1.6% | -1.2% | -5.3% |
+
+Without Cp - Cv the curve of the file would be 1.1%, 2.2%, 5.0% and 10.5%
+low from 20 to 298.15K (the single value of Cp - Cv at 298.15K used
+before gave -7.0% there). Model A fits the lattice heat capacity of
+Schouten and Swenson from 2 to 20K within 2.3% (0.9% from 5K up), Dolling
+and Meyer are 6 to 13% low from 2 to 5K, the curve of the file 10 to 30%. The 4K row of Schouten and
+Swenson stands out for model A (+2.2%, the neighbours -1.2% and +0.4%):
+with 2.10e-1 instead of the printed 2.06e-1 J/(K mol), which its
+expansion and Grueneisen parameter would fit (see Sources), it is +0.3%.
+From 50K up all curves from phonons at 9K agree, and all are below the
+measured Cv from 100K up (1 to 7% low): the phonons soften (below).
 
 At room temperature the phonons of K are softer (anharmonicity and
 thermal expansion). Buyers and Cowley 1969 measured 29 phonons at 299K:
 on average 12.4% below their energies at 9K (median 12.5%, from 1.9% for
-the lowest N phonon to 23.5%, most 8 to 20%). Curves compared (this quick
-fix keeps the first, see `docs/process.md`):
+the lowest N phonon to 23.5%, most 8 to 20%).
 
-- the Landolt-Boernstein curve of NCrystal 4.4.6 (kept).
-- that curve with its energies scaled by 0.88 (the mean measured shift,
-  rounded), in `output/K_sg229_scaled.ncmat`, shown as an extra data file
-  on the validation page.
-- that curve scaled by 0.899, to match the entropy at 298.15K (an
-  empirical fix).
-- model A of Cowley et al. (9K).
-
-![VDOS](results/plots/vdos.svg)
-
-The curves against the thermodynamic tables of Alcock et al. 1994: Cv
-against Cp minus the electronic part gamma T, and the entropy against the
-measured one (as S changes by -3R per unit change of the mean ln(E) of
-the phonons, the difference gives the mean shift of the phonon energies
-the measurements imply at each temperature, bottom panel):
+The curves against the thermodynamic tables of Alcock et al. 1994 and
+Schouten and Swenson 1974: Cv against Cp minus the electronic part gamma T
+and Cp - Cv (squares: Schouten and Swenson), and the entropy against the
+measured one (bottom panel: the factor by which all phonon energies of a
+curve must be scaled for its harmonic entropy to equal the measured one,
+`compare.softening`, the mean shift the measurements imply at each
+temperature):
 
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
 | T [K] | 10 | 30 | 50 | 100 | 200 | 298.15 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Cv/(Cp-gamma T)-1, NCrystal 4.4.6 | -2.9% | -1.0% | -1.5% | -3.2% | -7.4% | -14.3% |
-| energies from entropy, NCrystal 4.4.6 | -0.3% | -0.7% | -1.2% | -2.6% | -6.2% | -10.7% |
-| energies from entropy, x0.88 | +1.3% | +7.4% | +9.5% | +9.6% | +6.5% | +2.0% |
-| energies from entropy, x0.899 | +1.0% | +6.1% | +7.8% | +7.6% | +4.4% | -0.1% |
-| energies from entropy, Cowley et al. model A | 0.0% | -0.1% | -0.4% | -1.8% | -5.4% | -9.9% |
+| Cv/(Cp-gamma T-(Cp-Cv))-1, NCrystal 4.4.6 | -2.9% | -0.6% | -0.7% | -1.2% | -2.8% | -6.7% |
+| energies from entropy, NCrystal 4.4.6 | -2.4% | -1.2% | -1.4% | -2.7% | -6.1% | -10.2% |
+| energies from entropy, x0.88 | +10.9% | +12.3% | +12.0% | +10.6% | +6.7% | +2.1% |
+| energies from entropy, x0.898 | +8.7% | +10.0% | +9.8% | +8.3% | +4.6% | 0.0% |
+| energies from entropy, model A | +0.1% | -0.1% | -0.5% | -1.9% | -5.3% | -9.5% |
+| energies from entropy, Dolling and Meyer | -1.4% | -0.5% | -0.8% | -2.1% | -5.5% | -9.6% |
 
-The curve of NCrystal 4.4.6 and model A fit the measurements at low
-temperatures (as expected for 9K phonons, with model A even better,
-within 0.6% in Cv at 10K where the curve of the file is 3% low). At room
-temperature they are 10-11% too stiff. The x0.88 curve is 2% too soft at
+The curve of NCrystal 4.4.6 and both force constant models fit the
+measurements from 10 to 100K within 3% in energy (as expected for 9K
+phonons), model A within 2% (the curve of the file is 2.4% too stiff at
+10K by the entropy, where it lacks low energy phonons). At room
+temperature they are 10% too stiff. The x0.88 curve is 2% too soft at
 298K by the entropy (the shift of Buyers and Cowley is an unweighted mean
-of selected phonons), and 7-10% too soft from 30 to 200K.
+of selected phonons), and 7-12% too soft from 10 to 200K.
 
 msd against the Debye-Waller factor measured by Bednarz and Field 1982
 (B=13.2(3) Aa^2 at 293K), the mean of Butt et al. 1988 (B=12(2) Aa^2,
@@ -348,23 +453,24 @@ independent of the curve of the file):
 | --- | --- |
 | NCrystal 4.4.6 (kept) | 0.1298 |
 | x0.88 | 0.1676 |
-| x0.899 (entropy at 298.15K) | 0.1607 |
+| x0.898 (entropy at 298.15K) | 0.1609 |
 | model A of Cowley et al. | 0.1398 |
+| force constants of Dolling and Meyer | 0.1353 |
 | model of Sears and Shelley (293K) | 0.1349 |
 | measured, Bednarz and Field 1982 (B/8pi^2, harmonic) | 0.167(4) |
 | measured, Bednarz and Field 1982, anharmonic model 2 (crystals 1, 2) | 0.177, 0.189 |
 | mean of Butt et al. 1988 (not used) | 0.152(25) |
 
 At 293K the measurement decides: the kept curve is 22% below it (10
-standard deviations), model A of Cowley et al. 16%, the curve scaled to
-the entropy at 298.15K 4% (1.7 standard deviations), while the x0.88
-curve agrees within 0.3%. The anharmonic fits of Bednarz and Field give
+standard deviations), model A of Cowley et al. 16%, the force constants
+of Dolling and Meyer 19%, the curve scaled to the entropy at 298.15K 4%
+(1.7 standard deviations), while the x0.88 curve agrees within 0.3%. The anharmonic fits of Bednarz and Field give
 larger values still. So at room temperature the phonons are softer by
 about the mean shift Buyers and Cowley measured at 299K (12%), and the
 kept curve gives Bragg cross sections about 26% too high there (the
 difference to the x0.88 curve, below). Against a softer curve: a single
-scaled curve is too soft at low temperatures (the kept one is right
-there), and the shape of the 299K spectrum is not known (the shifts vary
+scaled curve is too soft at low temperatures (the kept one fits from 10
+to 100K), and the shape of the 299K spectrum is not known (the shifts vary
 from 2 to 24% between phonons). Bednarz and Field tabulate their results
 at 293K only. Re-evaluating the dynamics is outside a quick fix: the
 curve is kept (see Open issues).
@@ -379,12 +485,12 @@ cross section is what matters.
 
 | T [K] | 20 | 80 | 150 | 200 | 250 | 298.15 |
 | --- | --- | --- | --- | --- | --- | --- |
-| energies from the entropy | x0.995 | x0.980 | x0.958 | x0.940 | x0.921 | x0.899 |
-| msd, kept / x0.88 / from entropy [Aa^2] | 0.0131 / 0.0158 / 0.0132 | 0.0366 / 0.0469 / 0.0381 | 0.0670 / 0.0863 / 0.0729 | 0.0889 / 0.1146 / 0.1005 | 0.1109 / 0.1430 / 0.1308 | 0.1321 / 0.1704 / 0.1635 |
-| Bragg at 1 Aa, kept | +0.5% | +4.0% | +9.6% | +14.5% | +20.5% | +28.2% |
-| Bragg at 1 Aa, x0.88 | -12.7% | -19.5% | -16.7% | -13.7% | -9.8% | -4.8% |
-| Bragg at 2 Aa, kept | +0.2% | +2.3% | +7.8% | +13.2% | +19.7% | +27.7% |
-| Bragg at 2 Aa, x0.88 | -4.8% | -12.7% | -14.6% | -12.9% | -9.6% | -4.8% |
+| energies from the entropy | x0.987 | x0.979 | x0.957 | x0.939 | x0.920 | x0.898 |
+| msd, kept / x0.88 / from entropy [Aa^2] | 0.0131 / 0.0158 / 0.0133 | 0.0366 / 0.0469 / 0.0382 | 0.0670 / 0.0863 / 0.0730 | 0.0889 / 0.1146 / 0.1006 | 0.1109 / 0.1430 / 0.1309 | 0.1321 / 0.1704 / 0.1637 |
+| Bragg at 1 Aa, kept | +1.3% | +4.4% | +9.8% | +14.7% | +20.7% | +28.4% |
+| Bragg at 1 Aa, x0.88 | -12.0% | -19.2% | -16.5% | -13.5% | -9.7% | -4.7% |
+| Bragg at 2 Aa, kept | +0.5% | +2.5% | +8.0% | +13.3% | +19.8% | +27.8% |
+| Bragg at 2 Aa, x0.88 | -4.5% | -12.5% | -14.4% | -12.8% | -9.5% | -4.7% |
 
 The kept curve is better below about 200K, the x0.88 curve above, and
 NCrystal uses 293.15K by default. The estimate weighs the phonons by
@@ -408,35 +514,45 @@ On the validation page (`results/datalib/`):
 - heat capacity (Cp) and entropy adopted by Alcock et al. 1994 (Table
   4.5, 5 to 298.15K, an evaluation, shown as calculated, and named
   "evaluated" in the texts), with the
-  electronic part gamma=1.83(15) mJ/(K^2 mol) subtracted.
+  electronic part gamma=1.83(15) mJ/(K^2 mol) subtracted, and the lattice
+  heat capacity of Schouten and Swenson 1974 (Table I, 2 to 300K, also
+  shown as calculated, the 4K row with a note). The plot can not subtract
+  Cp - Cv: the comment gives it.
 - the Debye-Waller factor of Bednarz and Field 1982 at 293K (the mean
   of Butt et al. 1988 is left out, see Sources).
-- the VDOS (no measured spectrum).
+- the VDOS against its source, Table 5 K of Landolt-Boernstein (shown as
+  calculated, no measured spectrum found), with the shift of the curve
+  of the file in the comment.
 - the x0.88 curve as a data file shown by default, with the trade-off
   in numbers in the summary, its reason and the comments.
 - the phonons measured at 9K by Cowley et al. 1966 (Table I, 121
   frequencies) with the branches of their force constants (model A),
   tied to `output/K_sg229_cowley.ncmat`, which is a data file shown on
   request (closer to the heat capacity below 10K, as stiff at room
-  temperature). The heat capacity comment gives the Debye temperatures at
-  0K of both.
+  temperature), and the branches of the force constants of Dolling and
+  Meyer 1977, tied to the curve of the file (their spectrum). The heat
+  capacity comment gives the Debye temperatures at 0K of all three, the
+  dispersion comment the bulk moduli. `output/K_sg229_dolling.ncmat` is
+  not a data file on the page: it differs from the curve of the file only
+  by the shift and the low energy part, which the heat capacity plot and
+  its comment show.
 
 Missing: Bragg edge or diffraction data that test the cell (none found),
 total cross sections of a described sample, measured Debye-Waller
 factors below room temperature (Bednarz and Field tabulate 293K only), the
-phonons measured at 299K (Buyers and Cowley 1969, no force constants), the
-branches of the force constants of Dolling and Meyer 1977 behind the curve
-of the file (not in `input/`), and heat capacities below 5K (Schouten and
-Swenson 1974, Table I, from 2K, not in `input/`).
+phonons measured at 299K (Buyers and Cowley 1969, no force constants),
+and heat capacities below 2K (none found).
 
 ![EXFOR](results/plots/xs_exfor.svg)
 
 Heat capacity against NIST-JANAF (K-002, 100 to 300K): -3.8%, -8.8%,
 -11.7% and -15.9% at 100, 200, 250 and 298.15K (x0.88: -2.7%, -8.6%,
--11.5% and -15.8%). Cp - Cv of K is large (2.28 J/(K mol), 7.7% of Cp,
-at 298K from the expansion of Schouten and Swenson 1974 and the
-isothermal bulk modulus of Anderson and Swenson 1983, 2.963 GPa), so Cv
-cannot test the curves there (the entropy does):
+-11.5% and -15.8%). Cp - Cv of K is large, from Table I of Schouten and
+Swenson 1974 (eq. 6 there, see Sources): 0.17, 0.50, 1.24 and 2.37 J/(K
+mol) at 50, 100, 200 and 298.15K (8.0% of Cp at 298.15K), so Cv alone can
+not test the curves near room temperature (the entropy does). With Cp -
+Cv subtracted at every temperature the curves from phonons at 9K are 1 to
+7% below the measured Cv from 100 to 298.15K (Dynamics):
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
@@ -453,24 +569,31 @@ same (same VDOS):
   293K 22% below that measured by Bednarz and Field 1982). Options:
   keep it (done, with a note in the header), the curve scaled by 0.88
   (`output/K_sg229_scaled.ncmat`), the curve scaled to the entropy at
-  298.15K (0.899), or own DFT at the room temperature cell (which would miss
-  the intrinsic anharmonicity). Proposed: keep it in this quick fix, and
-  settle the room temperature VDOS of K, Rb and Na together in a full
+  298.15K (0.898), or own DFT at the room temperature cell (which would
+  miss the intrinsic anharmonicity). Proposed: keep it in this quick fix,
+  and settle the room temperature VDOS of K, Rb and Na together in a full
   pass (question in `open.json`, with the trade-off by temperature). With
   the measurement of Bednarz and Field, the x0.88 curve is recommended
   for the default temperature (see the question).
-- Below 10K the curve of the file has too few low energy phonons (Debye
-  temperature at 0K 106.5K, Cv 12% below the evaluated heat capacity at
-  5K). Model A of Cowley et al. (`output/K_sg229_cowley.ncmat`, 90.6K)
-  fits from 5 to 50K within 1.5% and their phonons at 9K within 0.029
-  THz rms. It is not proposed in this quick fix: it is as stiff as the
-  curve of the file at room temperature, where the file is mostly used.
-  It is the better base at 9K for a room temperature curve in the full
-  pass (question in `open.json`).
-- Not yet in `input/`: the force constants of Dolling and Meyer 1977 and
-  the spectrum calculated from them (Landolt-Boernstein III/13a, Tables 3
-  K and 5 K, pp. 70 and 75), to check the curve of the file and test
-  those force constants against the phonons of Cowley et al., and Table I
-  of Schouten and Swenson 1974 (p. 2179: expansion, molar volume, bulk
-  modulus and lattice heat capacity from 2 to 320K), for Cp - Cv at all
-  temperatures and the heat capacity below 5K.
+- The curve of the file is Table 5 K of Landolt-Boernstein with its
+  frequencies 0.0125 THz (half a step, 0.05 meV) too high, and starts at
+  0.65 meV with its first points 20% or more below the table: mean
+  frequency +0.3%, msd at 293.15K -1.8%, Debye temperature at 0K 107.2K by
+  the E^2 law where the force constants behind it give 94.8K. Not
+  corrected in this quick fix (it is well below the room temperature
+  error). Any replacement of the curve removes it.
+- Below 10K the curve of the file has too few low energy phonons (Cv 30%,
+  20% and 12% below the lattice heat capacity of Schouten and Swenson 1974
+  at 2, 3 and 4K). Model A of Cowley et al. (`output/K_sg229_cowley.ncmat`,
+  90.6K) fits from 2 to 20K within 2.3% and their phonons at 9K within
+  0.029 THz rms. The force constants of Dolling and Meyer 1977 behind the
+  curve of the file fit the phonons better (0.023 THz rms) but are 6 to
+  13% low from 2 to 5K (their elastic constants give a bulk modulus 10%
+  above the measured one). Neither is proposed in this quick fix: both are
+  as stiff as the curve of the file at room temperature, where the file is
+  mostly used. Model A is the better base at 9K for a room temperature
+  curve in the full pass (question in `open.json`).
+- Possible misprint in Table I of Schouten and Swenson 1974: C_P^lat at 4K
+  printed 2.06e-1 J/(K mol), about 2.10e-1 by the expansion and
+  Grueneisen parameter of its row and by model A (see Sources). Used as
+  printed (0.5K of Debye temperature at 4K).

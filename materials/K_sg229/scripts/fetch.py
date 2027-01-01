@@ -37,6 +37,13 @@ COWLEY = ( '10.1103/PhysRev.150.487',
            'R. A. Cowley, A. D. B. Woods and G. Dolling, Phys. Rev. 150 '
            '(1966) 487' )
 
+LB = ( '10.1007/b19988',
+       'H. R. Schober and P. H. Dederichs, Landolt-Boernstein III/13a '
+       '(Springer, 1981) 1' )
+
+SCHOUTEN = ( '10.1103/PhysRevB.10.2175',
+             'D. R. Schouten and C. A. Swenson, Phys. Rev. B 10 (1974) 2175' )
+
 TABLES = {
     'bednarz1982_table2.csv' : ( *BEDNARZ, '''\
 # Bednarz and Field, Acta Cryst. A38 (1982) 3, Table 2 (p. 7): parameters
@@ -237,6 +244,187 @@ neighbor_i,radial_dyn_per_cm,tangential_dyn_per_cm,alpha_dyn_per_cm,beta_dyn_per
 3,-95,12,-41,12,0
 4,3,-4,2,-4,0
 5,15,2,6,4,0
+''' ),
+    'lb1981_table3k.csv' : ( *LB, '''\
+# Schober and Dederichs, Landolt-Boernstein III/13a (1981), Table 3 K (p.
+# 70): Born-von Karman force constants Phi^m_ij of potassium at 9K, in N/m,
+# of Dolling and Meyer 1977 (reference 77Do1 there: J. Phys. F 7, 775) and
+# of Cowley et al. 1966 (66Co1, model A), both axially symmetric models.
+# m is the neighbour at (m1,m2,m3) a/2, printed once per neighbour and
+# repeated here on every row. 311 xx is 0.0213 and 0.002 in the two
+# columns, as printed (each fits the axial symmetry of its column).
+# Columns: m, ij, Phi of 77Do1 and of 66Co1, unsure (0: read without
+# doubt).
+m,ij,phi_77Do1_N_per_m,phi_66Co1_N_per_m,unsure
+111,xx,0.7688,0.786,0
+111,xy,0.8805,0.895,0
+200,xx,0.4042,0.432,0
+200,yy,0.0296,0.029,0
+220,xx,-0.0418,-0.041,0
+220,zz,0.0038,0.012,0
+220,xy,-0.0455,-0.054,0
+311,xx,0.0213,0.002,0
+311,yy,-0.0029,-0.004,0
+311,yz,0.0030,0.001,0
+311,xz,0.0091,0.002,0
+222,xx,0.0091,0.006,0
+222,xy,0.0062,0.004,0
+''' ),
+    'lb1981_table5k.csv' : ( *LB, '''\
+# Schober and Dederichs, Landolt-Boernstein III/13a (1981), Table 5 K (p.
+# 75): "Phonon spectrum at 9 K calculated from the Born-von Karman force
+# constants of Table 3 K [77Do1]", frequency nu in THz (steps of 0.025)
+# and g(nu) in 1/THz (printed in three blocks, given here in reading order,
+# the last value printed 0.0). The sum of g times 0.025 THz is 1.0018.
+# Columns: nu, g, unsure (0: read without doubt).
+nu_THz,g_per_THz,unsure
+0.025,0.000,0
+0.050,0.001,0
+0.075,0.002,0
+0.100,0.004,0
+0.125,0.006,0
+0.150,0.009,0
+0.175,0.013,0
+0.200,0.016,0
+0.225,0.020,0
+0.250,0.026,0
+0.275,0.032,0
+0.300,0.039,0
+0.325,0.046,0
+0.350,0.055,0
+0.375,0.065,0
+0.400,0.078,0
+0.425,0.090,0
+0.450,0.105,0
+0.475,0.124,0
+0.500,0.146,0
+0.525,0.172,0
+0.550,0.226,0
+0.575,0.259,0
+0.600,0.272,0
+0.625,0.285,0
+0.650,0.300,0
+0.675,0.314,0
+0.700,0.330,0
+0.725,0.346,0
+0.750,0.360,0
+0.775,0.379,0
+0.800,0.398,0
+0.825,0.417,0
+0.850,0.438,0
+0.875,0.461,0
+0.900,0.487,0
+0.925,0.511,0
+0.950,0.544,0
+0.975,0.575,0
+1.000,0.616,0
+1.025,0.541,0
+1.050,0.486,0
+1.075,0.457,0
+1.100,0.438,0
+1.125,0.424,0
+1.150,0.415,0
+1.175,0.410,0
+1.200,0.405,0
+1.225,0.403,0
+1.250,0.403,0
+1.275,0.404,0
+1.300,0.410,0
+1.325,0.415,0
+1.350,0.422,0
+1.375,0.436,0
+1.400,0.449,0
+1.425,0.467,0
+1.450,0.491,0
+1.475,0.525,0
+1.500,0.582,0
+1.525,0.660,0
+1.550,0.644,0
+1.575,0.628,0
+1.600,0.618,0
+1.625,0.608,0
+1.650,0.598,0
+1.675,0.587,0
+1.700,0.579,0
+1.725,0.568,0
+1.750,0.560,0
+1.775,0.549,0
+1.800,0.531,0
+1.825,0.515,0
+1.850,0.505,0
+1.875,0.499,0
+1.900,0.494,0
+1.925,0.493,0
+1.950,0.494,0
+1.975,0.501,0
+2.000,0.510,0
+2.025,0.526,0
+2.050,0.549,0
+2.075,0.584,0
+2.100,0.634,0
+2.125,0.718,0
+2.150,0.915,0
+2.175,1.018,0
+2.200,1.141,0
+2.225,1.557,0
+2.250,1.041,0
+2.275,0.827,0
+2.300,0.676,0
+2.325,0.541,0
+2.350,0.411,0
+2.375,0.244,0
+2.400,0.0,0
+''' ),
+    'schouten1974_table1.csv' : ( *SCHOUTEN, '''\
+# Schouten and Swenson, Phys. Rev. B 10 (1974) 2175, Table I (p. 2179):
+# smoothed thermodynamic functions of potassium at zero pressure, from 0 to
+# 320K: the linear thermal expansion coefficient alpha (1/K) and molar
+# volume V (cm^3/mol) measured there, the adiabatic bulk modulus B_S (kbar)
+# and lattice heat capacity C_P^lat = C_P - (2.08e-3 J/(K^2 mol)) T (J/(K
+# mol)) from other work (C_P of Filby and Martin 1965 and of Krier et al.
+# 1957), and the lattice Grueneisen parameter. Powers of ten of alpha and
+# C_P^lat are printed only where they change, and applied here to every
+# row. The 0K row prints errors: V 43.212(0.02), B_S 37.3(0.5), gamma
+# 0.90(0.02). C_P^lat at 4K, 2.06e-1, fits alpha and gamma less well than
+# the rows around it (about 2.10e-1 would), kept as printed. Columns: T,
+# alpha, V, B_S, C_P^lat, gamma, unsure (0: read without doubt).
+T_K,alpha_per_K,V_cm3_per_mol,BS_kbar,Cp_lat_J_per_K_mol,gamma_lat,unsure
+0,0,43.212,37.3,0,0.90,0
+2,4.899e-8,43.212,37.3,2.24e-2,0.930,0
+3,1.768e-7,43.212,37.3,8.21e-2,0.989,0
+4,4.601e-7,43.212,37.3,2.06e-1,1.029,0
+5,9.491e-7,43.212,37.3,4.29e-1,1.049,0
+6,1.645e-6,43.212,37.3,7.45e-1,1.055,0
+7,2.514e-6,43.212,37.3,1.145,1.052,0
+8,3.547e-6,43.213,37.3,1.628,1.046,0
+9,4.718e-6,43.213,37.3,2.171,1.044,0
+10,6.006e-6,43.214,37.3,2.77,1.043,0
+11,7.392e-6,43.215,37.3,3.41,1.043,0
+13,1.039e-5,43.217,37.3,4.76,1.051,0
+15,1.357e-5,43.220,37.3,6.17,1.059,0
+20,2.172e-5,43.232,37.3,9.80,1.069,0
+25,2.924e-5,43.249,37.3,12.88,1.095,0
+30,3.553e-5,43.269,37.2,15.35,1.114,0
+35,4.044e-5,43.294,37.2,17.30,1.126,0
+40,4.411e-5,43.322,37.2,18.73,1.135,0
+50,4.908e-5,43.382,37.1,20.78,1.137,0
+60,5.246e-5,43.449,37.0,22.10,1.140,0
+70,5.496e-5,43.519,36.9,22.98,1.147,0
+80,5.685e-5,43.592,36.8,23.63,1.152,0
+100,5.952e-5,43.745,36.5,24.45,1.159,0
+120,6.149e-5,43.904,36.2,25.03,1.163,0
+140,6.327e-5,44.069,35.8,25.48,1.166,0
+160,6.500e-5,44.239,35.5,25.89,1.173,0
+180,6.669e-5,44.414,35.1,26.21,1.179,0
+200,6.832e-5,44.594,34.8,26.54,1.188,0
+220,7.042e-5,44.779,34.4,26.91,1.196,0
+240,7.243e-5,44.971,34.1,27.31,1.207,0
+260,7.455e-5,45.170,33.9,27.73,1.220,0
+280,7.687e-5,45.376,33.6,28.28,1.228,0
+290,7.818e-5,45.481,33.5,28.60,1.234,0
+300,7.964e-5,45.589,33.4,28.98,1.239,0
+310,8.127e-5,45.699,33.3,29.46,1.243,0
+320,8.311e-5,45.812,33.2,30.09,1.244,0
 ''' ),
 }
 
