@@ -30,8 +30,9 @@
 # provenance of the heat capacities digitised once from the figures of
 # Nikitov et al. 2024 (see the headers of the files), and the tables of
 # Konings et al. 1998 (heat capacity), Sato and Taira 2021 (heat capacity),
-# Sato et al. 2025 (thermal expansion) and Nakatsuka et al. 1999 (cell and
-# Beq at 296 K), transcribed. NIST-JANAF has no
+# Sato et al. 2025 (thermal expansion), Goncharov et al. 2021 (elastic
+# constants) and Nakatsuka et al. 1999 (cell and Beq at 296 K),
+# transcribed. NIST-JANAF has no
 # table of Y3Al5O12, and EXFOR no measurements of it (see README.md).
 
 from ncdataprep import fetch
@@ -67,6 +68,12 @@ NAKATSUKA = ( '10.1107/S0108768198012567', (
     ' 266' ) )
 SATO2025 = ( '10.1364/OE.540655', (
     'Y. Sato, T. Taira and T. Takemasa, Opt. Express 33 (2025) 9479' ) )
+GONCHAROV = ( '10.1111/jace.17679', (
+    'V. G. Goncharov, N. Wei, M. L. Lau, S. M. Ennaceur, A. Migliori, H. Xu,'
+    ' M. Long and X. Guo, J. Am. Ceram. Soc. 104 (2021) 3478' ) )
+# Open copy of Goncharov et al. (accepted manuscript, Los Alamos report
+# LA-UR-20-24352), from which the tables were transcribed.
+URL = { GONCHAROV[0] : 'https://www.osti.gov/servlets/purl/1844148' }
 nakatsuka1 = ( """\
 # A. Nakatsuka, A. Yoshiasa, T. Yamanaka, 'Cation distribution and crystal
 # chemistry of Y3Al5-xGaxO12 (0<=x<=5) garnet solid solutions', Acta Cryst.
@@ -512,13 +519,32 @@ T_K,Cp_exp_J_per_g_K,Cp_calc_J_per_g_K,Cv_calc_J_per_g_K,ThetaD_calc_K
 a0,a1,a2,a3,Tmin_K,Tmax_K
 -1.43,4.25,-6.82,4.04,50,700
 ''' ),
+    'goncharov2021_tables2_3.csv' : ( *GONCHAROV, '''\
+# Goncharov et al., J. Am. Ceram. Soc. 104 (2021) 3478, Tables 2 and 3 of
+# the accepted manuscript (pp. 20-21, Los Alamos report LA-UR-20-24352):
+# elastic constants at room temperature by resonant ultrasound
+# spectroscopy of vacuum sintered transparent ceramics of Y(3-x)Ce(x)Al5O12,
+# fitted with a cubic tensor, the sound velocities V11 and V44 (Table 2),
+# and the bulk modulus B_H and the density (Table 3). Columns of 0.025 and
+# 0.1 at.% Ce, values as printed (GPa, m/s, g/cm^3), with their +-
+# uncertainty.
+quantity,Ce_0.025,Ce_0.025_unc,Ce_0.1,Ce_0.1_unc
+C11,320.68,1.95,325.55,1.86
+C12,110.61,0.67,110.48,0.63
+C44,108.02,0.66,110.70,0.63
+V11,8535.64,51.90,8549.86,48.91
+V44,4953.89,30.12,4985.66,28.52
+B_H,180.41,0.60,182.16,0.57
+rho,4.46,0.04,4.45,0.04
+''' ),
     'nakatsuka1999_table1.csv' : ( *NAKATSUKA, nakatsuka1 ),
     'nakatsuka1999_table2.csv' : ( *NAKATSUKA, nakatsuka2 ),
 }
 
 def tables( p ):
     for fn, ( doi, origin, text ) in TABLES.items():
-        p.add( fn, origin = origin, url = f'https://doi.org/{doi}',
+        p.add( fn, origin = origin,
+               url = URL.get( doi, f'https://doi.org/{doi}' ),
                terms = 'publication-values', doi = doi,
                note = 'values transcribed from the table' ).write_text( text )
 

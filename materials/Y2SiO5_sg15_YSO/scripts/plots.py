@@ -32,6 +32,7 @@
 # output/Y2SiO5_sg15_YSO.ncmat), data from publications and the data file
 # with the curves made with OCLIMAX.
 
+import csv
 import json
 
 import NCrystal as NC
@@ -45,9 +46,15 @@ mpid = 3520
 uuid = '941d3c98-49cb-4c0f-84f0-6d7b6292752b'
 elements = ( 'Y', 'Si', 'O' )
 fractions = { 'Y' : 2 / 8, 'Si' : 1 / 8, 'O' : 5 / 8 }
+def table( name ):
+    # Rows of a CSV table in input/ (comment lines skipped), as dicts.
+    lines = ( matutils.subdir( 'input' ) / name ).read_text().splitlines()
+    return list( csv.DictReader( r for r in lines
+                                 if not r.startswith( '#' ) ) )
+
 # Fit to the measured Cp of Sun et al. 2009 (Eq. 4, J/(K mol Y2SiO5)), and
 # the range of the measurements (K, the points are at about 470 to 1170K).
-sun_fit = ( 177.48, 29.68e-3, -59.2e5 )
+sun_fit = tuple( float( v ) for v in table( 'sun2009_eq4.csv' )[0].values() )
 sun_range = ( 473, 1173 )
 # Molar mass of Y2SiO5 [g/mol], for the specific heat of Serrano et al.
 molar_mass = 2 * 88.906 + 28.085 + 5 * 15.999
@@ -56,21 +63,27 @@ NEW = compare.proposed( 'phonondb mp-3520 (PBEsol), phonopy' )
 
 # N. I. Leonyuk et al., Cryst. Res. Technol. 34 (1999) 1175, Tables 4 and
 # 5: Cr:Y2SiO5 at room temperature (single crystal X-ray, B2/b, R=4.77%).
-# Cell and positions in B 1 1 2/b, converted to C 1 2/c 1 by (x, 1/2-z, y)
-# (a, -c, b and an origin shift), with y=0.03458 for Y1 (printed 0.3458,
-# which does not give the distances of their Table 6), and Beq (Aa^2, the
-# leading decimal points are missing in the table: 39 is 0.39, 7 is 0.7),
-# with the values as printed.
-leonyuk_cell = { 'a' : 14.371, 'b' : 6.710, 'c' : 10.388, 'alpha' : 90,
-                 'beta' : 122.17, 'gamma' : 90 }
-leonyuk = ( ( 'Y1', ( .46301, .03458, .7449 ), ( 0.39, 0.01 ), '39 (1)' ),
-            ( 'Y2', ( .35843, .16502, .3772 ), ( 0.42, 0.02 ), '42 (2)' ),
-            ( 'Si', ( .3185, .1925, .9102 ), ( 0.38, 0.05 ), '38 (5)' ),
-            ( 'O1', ( .4826, .1031, .4032 ), ( 0.36, 0.13 ), '36 (13)' ),
-            ( 'O2', ( .3806, .1801, .7150 ), ( 0.7, 0.2 ), '7 (2)' ),
-            ( 'O3', ( .2040, .1751, .8538 ), ( 0.6, 0.1 ), '6 (1)' ),
-            ( 'O4', ( .2996, .0636, .0662 ), ( 0.7, 0.1 ), '7 (1)' ),
-            ( 'O5', ( .0887, .1410, .4998 ), ( 0.8, 0.2 ), '8 (2)' ) )
+# Cell and positions in B 1 1 2/b (the positions converted to C 1 2/c 1 by
+# (x, 1/2-z, y) where used, which is a, -c, b and an origin shift), with
+# y=0.03458 for Y1 (printed .3458, which does not give the distances of
+# their Table 6), and Beq (Aa^2, the leading decimal points are missing in
+# the table: 39 is 0.39, 7 is 0.7), with the values as printed.
+def value( s ):
+    return float( s.split( '(' )[0] )
+
+_t4 = table( 'leonyuk1999_table4.csv' )[0]
+leonyuk_cell = { 'a' : value( _t4['a'] ), 'b' : value( _t4['c'] ),
+                 'c' : value( _t4['b'] ), 'alpha' : 90,
+                 'beta' : value( _t4['gamma'] ), 'gamma' : 90 }
+
+def leonyuk_site( r ):
+    y = 0.03458 if r['site'] == 'Y1' else float( r['y'] )
+    scale = 10**len( r['Beq'] )
+    return ( r['site'], ( float( r['x'] ), y, float( r['z'] ) ),
+             ( int( r['Beq'] ) / scale, int( r['Beq_err'] ) / scale ),
+             f"{r['Beq']} ({r['Beq_err']})" )
+
+leonyuk = tuple( leonyuk_site( r ) for r in table( 'leonyuk1999_table5.csv' ) )
 old_positions = ( ( 'Y', .036959, .255706, .467598 ),
                   ( 'Y', .1426405, .3819525, .837488 ),
                   ( 'Si', .181775, .090107, .305678 ),
@@ -380,9 +393,11 @@ comment = "The heat capacity of a Eu(0.1%):Y2SiO5 single crystal measured \
 by Serrano et al. 2026 with a relaxation calorimeter, traced from the vector \
 markers of their Fig. 2 (no table published). A harmonic Cv can not exceed \
 the measured Cp, but that of Y2SiO5_sg15_YSO.ncmat does up to 250 K, by 82% \
-at 10 K, 30% at 20 K, 8% at 44 K, 4% at 69 K and 1.5% at 250 K: its lowest \
-phonon energies are somewhat too low. The curves made \
-with OCLIMAX (on request) are further above."
+at 10 K, 30% at 20 K, 8% at 44 K, 4% at 69 K and 1.5% at 250 K. The \
+acoustic modes of the phonondb calculation are unstable near Gamma, and its \
+curves have too much weight below about 6 meV: their Debye temperature at 0 K \
+is 392 K, against 562 K from the T^3 term that Serrano et al. measured from \
+0.38 to 2.4 K. The curves made with OCLIMAX (on request) are further above."
 xmin = 2
 xmax = 260
 
@@ -416,8 +431,11 @@ cfg = [""]
 comment = "Beq of the sites of Cr-doped Y2SiO5 at room temperature from \
 single crystal X-ray diffraction (Leonyuk et al. 1999). \
 Y2SiO5_sg15_YSO.ncmat is 11% above for Y (0.0057 against 0.0051 Aa^2, mean \
-of the two sites) and equal for Si (0.0048 against 0.0048(6) Aa^2). The \
-curves made with OCLIMAX (on request) are 37 and 24% above."
+of the two sites) and equal for Si (0.0048 against 0.0048(6) Aa^2). Its \
+curves have too much weight below about 6 meV (see the heat capacity): scaled \
+down there to give the measured heat capacity at 5 K, they give 8 to 12% less \
+msd for Y and 9 to 13% less for Si. The curves made with OCLIMAX (on request) \
+are 37 and 24% above."
 xmin = 10
 xmax = 1500
 
@@ -442,7 +460,9 @@ cfg = [""]
 comment = "Beq of the five O sites of Cr-doped Y2SiO5 at room temperature \
 from single crystal X-ray diffraction (Leonyuk et al. 1999). The msd of \
 Y2SiO5_sg15_YSO.ncmat (0.0088 Aa^2) is 10% above their mean, 0.0080 Aa^2, \
-that of the curves made with OCLIMAX (on request) 34% above."
+that of the curves made with OCLIMAX (on request) 34% above. Scaled down \
+below about 6 meV to give the measured heat capacity at 5 K, the curves of \
+Y2SiO5_sg15_YSO.ncmat give 5.5 to 8% less msd for O."
 xmin = 10
 xmax = 1500
 
@@ -567,6 +587,115 @@ def summary():
                ', msd per axis ' + ' '.join( f'{v["U"]:.5f}'
                                              for v in s['axes'] ) )
 
+def dcutoff():
+    # Printed: dcutoff chosen by NCrystal and number of hkl families of the
+    # files of results/ and output/, against dcutoff=0.3 (embedded in the
+    # file of NCrystal 4.4.6), and the Bragg cross sections of the two.
+    wl = np.array( [ 0.3, 0.4, 0.5, 0.6, 0.8, 1.0 ] )
+    for d in ( 'results', 'output' ):
+        f = matutils.subdir( d ) / fn
+        xs = {}
+        for cfg in ( '', ';dcutoff=0.3' ):
+            hkl = list( NC.createInfo( f'{f}{cfg}' ).hklObjects() )
+            xs[cfg] = NC.createScatter( f'{f}{cfg};comp=bragg' ).xsect(
+                wl = wl )
+            print( f'{d}/{fn}{cfg or " (dcutoff of NCrystal)"}: smallest d'
+                   f' {min( h.d for h in hkl ):.3f} Aa, {len( hkl )} hkl'
+                   ' families' )
+        print( f'{d}/{fn}: Bragg with the dcutoff of NCrystal against'
+               ' dcutoff=0.3 at', ', '.join(
+                   f'{w:g} {100 * ( x / y - 1 ):+.1f}%' for w, x, y in zip(
+                       wl, xs[''], xs[';dcutoff=0.3'], strict = True ) ),
+               'Aa' )
+
+def acoustic():
+    # Printed: the lowest branch of the phonondb force constants at small
+    # wave vectors q (1/Aa, without 2pi) along b* and in 300 random
+    # directions (number with an imaginary branch).
+    import phonopy
+    ph = phonopy.load( matutils.subdir( 'input' )
+                       / 'phonondb_mp-3520_phonopy_params.yaml.xz',
+                       log_level = 0 )
+    prim, uc = ph.primitive.cell, ph.unitcell.cell
+    def lowest( qc ):
+        ph.run_qpoints( np.atleast_2d( qc ) @ prim.T )
+        return ph.qpoints.frequencies[:, 0]
+    bs = np.linalg.inv( uc ).T[1]
+    bs /= np.linalg.norm( bs )
+    qs = ( 0.002, 0.005, 0.01, 0.015, 0.02, 0.03 )
+    print( 'phonondb: supercell', ph.supercell_matrix.tolist(), 'with',
+           len( ph.supercell ), 'atoms, Born charges:', ph.nac_params
+           is not None, '. Lowest branch along b* at |q|', ', '.join(
+               f'{q} {f:.3f}' for q, f in zip(
+                   qs, lowest( np.outer( qs, bs ) ), strict = True ) ),
+           'THz' )
+    d = compare.random_directions( 300 )
+    print( 'phonondb: directions (of 300) with an imaginary branch at |q|',
+           ', '.join( f'{q} {int( ( lowest( q * d ) < 0 ).sum() )}'
+                      for q in qs ) )
+
+def soft_modes():
+    # Printed, for the proposed file: the parts of the msd at 293.15K from
+    # below the first point of the curves (E^2 law), 3 and 4 meV, its Debye
+    # temperature at 0K against that of the T^3 term of Serrano et al.
+    # (beta = 306 nJ/(g K^4), 0.38 to 2.4K, their p. 4), and an estimate of
+    # the effect of too much VDOS at low energy: all curves scaled below 4
+    # or 6 meV by the factor that gives the measured Cp at 5K (renormalised),
+    # with the change of the msd at 293.15K and Cv/Cp - 1.
+    from scipy.optimize import brentq
+    f = matutils.subdir( 'output' ) / fn
+    curves = { e : compare.full_vdos( f, e ) for e in elements }
+    def msd( E, g, emax = np.inf ):
+        # Relative msd at 293.15K (E > 0, linear g, fine grid).
+        Ef = np.linspace( E[1], E[-1], 100000 )
+        x = Ef / ( 2 * compare.KB * 293.15 )
+        w = np.interp( Ef, E, g ) * ( Ef < emax ) / Ef / np.tanh( x )
+        return np.trapezoid( w, Ef )
+    info = NC.createInfo( str( f ) )
+    e0 = info.dyninfos[0].vdosOrigEgrid()[0]
+    for e in elements:
+        m = msd( *curves[e] )
+        print( f'{e}: part of the msd at 293.15K below', ', '.join(
+            f'{1e3 * x:g} meV {msd( *curves[e], x ) / m:.3f}'
+            for x in ( e0, 0.003, 0.004 ) ) )
+    th = compare.debye_from_t3( 306e-9 * molar_mass, 8 )
+    E = np.union1d( np.union1d( curves['Y'][0], curves['Si'][0] ),
+                    curves['O'][0] )
+    g = sum( fractions[e] * np.interp( E, *curves[e] ) for e in elements )
+    print( f'Debye temperature at 0K: file {compare.theta0( E, g ):.0f}K,'
+           f' T^3 term of Serrano et al. {th:.0f}K. VDOS of the file at 1 meV'
+           f' {np.interp( 1e-3, E, g ) / ( 3e-6 / ( compare.KB * th )**3 ):.2f}'
+           ' times that of the T^3 term' )
+    Ts, cps = serrano()
+    o = np.argsort( Ts )
+    meas = lambda t: np.interp( t, Ts[o], cps[o] ) # noqa: E731
+    def scaled( s, ec ):
+        out = {}
+        for e, ( en, g ) in curves.items():
+            g2 = np.where( en < ec, s * g, g )
+            out[e] = ( en, g2 / np.trapezoid( g2, en ) )
+        return out
+    def ratio( cs, t ):
+        return 8 * sum( fractions[e] * compare.cv( *cs[e], t )
+                        for e in elements ) / meas( t ) - 1
+    print( 'proposed file: Cv/Cp(Serrano)-1 at', ', '.join(
+        f'{t}K {ratio( curves, t ):+.3f}' for t in ( 2, 5, 10, 20 ) ) )
+    Em, gm, _ = compare.mp_phonon_dos( mpid )
+    print( f'Materials Project mp-{mpid} (pheasy): Cv/Cp(Serrano)-1 at',
+           ', '.join( f'{t}K {8 * compare.cv( Em, gm, t ) / meas( t ) - 1:+.3f}'
+                      for t in ( 5, 10, 20 ) ) )
+    for ec in ( 0.004, 0.006 ):
+        s = brentq( lambda s, ec = ec: ratio( scaled( s, ec ), 5 ), 0.05, 1 )
+        cs = scaled( s, ec )
+        dm = { e : 100 * ( msd( *cs[e] ) / msd( *curves[e] ) - 1 )
+               for e in elements }
+        print( f'curves scaled by {s:.3f} below {1e3 * ec:g} meV: msd at'
+               ' 293.15K', ', '.join( f'{e} {v:+.1f}%'
+                                      for e, v in dm.items() ),
+               '. Cv/Cp(Serrano)-1 at', ', '.join(
+                   f'{t}K {ratio( cs, t ):+.3f}'
+                   for t in ( 2, 5, 10, 20, 44 ) ) )
+
 def main():
     plt = plots.plt()
     structs = structures()
@@ -580,6 +709,9 @@ def main():
     plot_xs( plt )
     datalib()
     summary()
+    dcutoff()
+    acoustic()
+    soft_modes()
 
 if __name__ == '__main__':
     main()

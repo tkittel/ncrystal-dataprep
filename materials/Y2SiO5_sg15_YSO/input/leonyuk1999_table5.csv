@@ -1,0 +1,14 @@
+# Leonyuk et al., Cryst. Res. Technol. 34 (1999) 1175, Table 5 (p. 1179):
+# fractional coordinates (B2/b) and Beq (Aa^2) of Cr:Y2SiO5, digits and
+# errors as printed. Two misprints, fixed by scripts/plots.py: y of Y(1)
+# is printed .3458 (.03458 gives the distances of their Table 6), and the
+# Beq column has lost its leading decimal points (39 for 0.39, 7 for 0.7).
+site,x,x_err,y,y_err,z,z_err,Beq,Beq_err
+Y1,.46301,7,.3458,8,.7449,1,39,1
+Y2,.35843,7,.16502,9,.3772,1,42,2
+Si,.3185,2,.1925,3,.9102,4,38,5
+O1,.4826,5,.1031,6,.4032,9,36,13
+O2,.3806,6,.1801,7,.7150,11,7,2
+O3,.2040,5,.1751,7,.8538,10,6,1
+O4,.2996,6,.0636,8,.0662,9,7,1
+O5,.0887,6,.1410,7,.4998,11,8,2

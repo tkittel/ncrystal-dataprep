@@ -16,7 +16,7 @@ NCMAT v8
 #    https://www.crystallography.net/cod/1542007.html
 #
 # (a=10.41Aa, b=6.721Aa, c=12.49Aa, beta=102.65 in the setting I2/a of that
-# entry). Its cell is within 0.2% in volume of the powder cell of undoped
+# entry). Its cell is 0.2% larger in volume than the powder cell of undoped
 # Y2SiO5 at 25C quoted by O'Bryan et al. [5]. The atomic positions are those
 # of the PBEsol calculation of mp-3520 in phonondb [2] (whose cell is 0.6%
 # smaller in volume) rather than those of that entry, which have three
@@ -35,11 +35,19 @@ NCMAT v8
 # (its DFT cell is 0.7% larger in volume than the one used here).
 #
 # The VDOS curves were calculated with Phonopy [1] from the PBEsol phonon
-# calculation of mp-3520 in phonondb [2]. Their mean squared displacements
-# at 293K are 11% (Y), 0% (Si) and 10% (O) above those of the X-ray
-# refinement [4]. Their heat capacity is above the one measured by Serrano
-# et al. [6] up to 250K (by 82% at 10K, 30% at 20K, 8% at 44K, 1.5% at
-# 250K): the lowest phonon energies are somewhat too low.
+# calculation of mp-3520 in phonondb [2] (supercell of 128 atoms, no Born
+# charges, so no LO-TO splitting). In that calculation the lowest acoustic
+# branch is imaginary near Gamma in about a third of all directions (along
+# b* up to a wave vector of 0.015 to 0.02/Aa, 2pi not included), and the
+# curves have too much weight below about 6meV: their Debye temperature at
+# 0K is 392K, against 562K from the T^3 term of the heat capacity measured
+# by Serrano et al. [6], and their heat capacity is above the measured one
+# up to 250K (by 82% at 10K, 30% at 20K, 8% at 44K, 1.5% at 250K). Their
+# mean squared displacements at 293K are 11% (Y), 0% (Si) and 10% (O)
+# above those of the X-ray refinement [4], and probably several per cent
+# too large: scaled down below 4 to 6meV to give the measured heat capacity
+# at 5K, the curves give 8 to 12% (Y), 9 to 13% (Si) and 5.5 to 8% (O)
+# less.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",

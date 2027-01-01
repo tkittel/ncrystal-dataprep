@@ -29,7 +29,11 @@ of NCrystal 4.4.6:
   positions are used, the agreement with Leonyuk et al. and their
   misprint, notes on the msd and heat capacity of the VDOS against
   measured ones, dead phonondb address and OCLIMAX authors fixed, seven
-  references.
+  references. The embedded `NCRYSTALMATCFG[dcutoff=0.3]` is left out
+  (`docs/ncmat_style.md`): NCrystal then takes dcutoff 0.144 Aa (71251
+  hkl families against 14888), so Bragg scattering rises by 4.5% at 0.4
+  Aa and 3.3% at 0.5 Aa, with no change at 0.6 Aa and above (proposed
+  file: 0.129 Aa, 97293 against 15067 families, +7.8% and +5.3%).
 - `results/`: VDOS curves unchanged (same numbers, reformatted by
   `NCMATComposer`). Cross sections per atom off the Bragg edges change
   little (same VDOS, denser cell).
@@ -38,7 +42,10 @@ of NCrystal 4.4.6:
   same phonondb calculation, whose msd at 293K are 0 to 11% above the
   X-ray values of Leonyuk et al. (`results/`: 24 to 37%), and whose heat
   capacity is closer to the measured one of Serrano et al. 2026 (30%
-  above at 20K, against 80%). See Dynamics and `open.json`.
+  above at 20K, against 80%). The acoustic modes of that calculation are
+  unstable near Gamma, and both sets of curves have too much weight below
+  about 6 meV: the msd of the proposed curves is probably several per
+  cent too large. See Dynamics and `open.json`.
 
 Diff of the data lines against NCrystal 4.4.6: `@CELL` (lengths 14.402
 6.721 10.410, beta 122.201, was a DFT cell of 890.0 Aa^3), `@ATOMSITES`
@@ -77,10 +84,10 @@ give a melting point of 2070C (2343K) for Y2SiO5. Sun et al. 2009 quote
 is metastable below about 1460K.
 
 The cell of Maksimov et al. (Kristallografiya, not read, temperature not
-stated in COD) agrees within 0.2% in volume with the powder cell O'Bryan
-et al. 1988 quote for undoped Y2SiO5 at 25C (a=14.3797, b=6.7180,
-c=10.4077 Aa, beta=122.19, from their ref. 1), and within 0.55% with
-Leonyuk et al. 1999 (Cr-doped, a=14.371(3), b=10.388(3), c=6.710(4) Aa,
+stated in COD) is 0.2% larger in volume than the powder cell O'Bryan et
+al. 1988 quote for undoped Y2SiO5 at 25C (a=14.3797, b=6.7180,
+c=10.4077 Aa, beta=122.19, from their ref. 1), and 0.56% larger than that
+of Leonyuk et al. 1999 (Cr-doped, a=14.371(3), b=10.388(3), c=6.710(4) Aa,
 gamma=122.17(4) in B2/b, V=848(1) Aa^3). It is kept.
 
 ## Sources
@@ -93,8 +100,8 @@ gamma=122.17(4) in B2/b, V=848(1) Aa^3). It is kept.
 - Z. Sun, M. Li, Y. Zhou, J. Eur. Ceram. Soc. 29, 551 (2009): Cp of a
   sintered polycrystal (98% dense, 3 mol% LiYO2 added), laser flash
   against graphite, about 470 to 1170K. The points are only in Fig. 4.
-  The fit Eq. (4), Cp = 177.48 + 29.68e-3 T - 59.2e5 T^-2 J/(mol K), is
-  compared. No uncertainties given.
+  The fit Eq. (4), Cp = 177.48 + 29.68e-3 T - 59.2e5 T^-2 J/(mol K)
+  (`input/sun2009_eq4.csv`), is compared. No uncertainties given.
 - H. Cong et al., J. Appl. Cryst. 42 (2009) 284,
   https://doi.org/10.1107/S0021889809004269 (read, a study of Lu2SiO5):
   its Table 5 lists Y2SiO5 values compiled from O'Bryan et al. 1988
@@ -121,8 +128,10 @@ gamma=122.17(4) in B2/b, V=848(1) Aa^3). It is kept.
   (read): single crystal X-ray refinement of Cr:Y2SiO5 at room
   temperature (MoKa, 1300 reflections, R=4.77%, absorption mu=283/cm on
   a sphere of r=0.15 mm), Tables 4 to 6 (cell, positions and Beq,
-  distances), typed into `scripts/plots.py` and checked against the page
-  image. Two misprints in Table 5 (UPSTREAM_ERRORS.md): y of Y1 is
+  distances), transcribed as printed into `input/leonyuk1999_table4.csv`
+  and `input/leonyuk1999_table5.csv` (written by `scripts/fetch.py`) and
+  checked against the page image. Two misprints in Table 5, fixed by
+  `scripts/plots.py` (UPSTREAM_ERRORS.md): y of Y1 is
   printed .3458, but .03458 gives the distances of Table 6 (all 16 of
   Y1, Y2 and Si within 0.001 Aa) and matches the DFT position within
   0.014 Aa. The Beq column lost its leading decimal points (39 for 0.39
@@ -131,8 +140,16 @@ gamma=122.17(4) in B2/b, V=848(1) Aa^3). It is kept.
   Growth 79 (1986) 308, https://doi.org/10.1016/0022-0248(86)90454-9
   (read): melting point 2070C (Table 1).
 - K. A. Denault et al., ACS Appl. Mater. Interfaces 7 (2015) 7264,
-  https://doi.org/10.1021/acsami.5b00445 (read): Y2SiO5 in the X1 form
-  (P2_1/c), so not used.
+  https://doi.org/10.1021/acsami.5b00445 (read, the accepted manuscript):
+  undoped Y2SiO5 refined in the X2 model (I2/a) from synchrotron X-ray
+  and neutron powder data at 300K and neutron data at 15K, and Cp from
+  1.8 to 20K. The cells, positions and Uiso are only in the supporting
+  information (not held), Cp only in Fig. 5. Printed are Debye
+  temperatures (Table 3): 500K from the Rietveld Uiso at 15K, 419K from
+  Cp fitted from 3 to 8K, which they call less reliable because of an
+  anomaly (a peak of Cp/T^3 at 3 to 6K), and 513K from DFT. Their
+  neutron Uiso would test the msd better than the X-ray Beq of Leonyuk
+  et al. (Cr-doped crystal, mu r = 4.2).
 - D. Serrano, T. Klein, C. Marcenat, P. Goldner, M. T. Hartman, B. Fang,
   Y. Le Coq and S. Seidelin, Phys. Rev. Applied 25 (2026) 044032,
   https://doi.org/10.1103/vj7j-jp9y (read, arXiv 2504.21422v3): specific
@@ -153,7 +170,10 @@ gamma=122.17(4) in B2/b, V=848(1) Aa^3). It is kept.
 - mp-3520 (CC BY 4.0), CIF and phonon DOS (pheasy).
 - phonondb mp-3520 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/941d3c98-49cb-4c0f-84f0-6d7b6292752b.
-  Mesh 15x15x9, 8 slightly imaginary modes (lowest -0.224 THz), ignored.
+  Supercell 1x2x1 of the conventional cell (128 atoms, 14.4 x 13.4 x
+  10.4 Aa), no Born charges (no LO-TO splitting). Its acoustic branches
+  are unstable near Gamma (see Dynamics). On the 15x15x9 mesh of the
+  msd, 8 modes are imaginary (lowest -0.224 THz) and left out.
 - phonondb of 2018-04-17, the files of mp-3520 as archived by the WMD
   group (https://github.com/WMD-group/phonondb, CC BY 4.0), from which
   the curves of NCrystal 4.4.6 were made.
@@ -249,13 +269,48 @@ Fig. 2, see Sources) and the fit of Sun et al. 2009 from 473 to 1173K:
 | OCLIMAX | +268% | +200% | +80% | +40% | +26% | +14% | +8.4% | +5.1% | +3.0% |
 | phonopy (proposed) | +120% | +82% | +30% | +13% | +8.3% | +4.4% | +2.8% | +1.7% | +1.5% |
 
-A harmonic Cv can not exceed Cp. Both sets of curves do below 250K, so
-their lowest phonon energies are too low, the OCLIMAX curves by more.
-Below about 20K the values depend on the few lowest points of the
-curves. Against the fit of Sun et al., both are 4% above
-Cp at 473K (Cp must exceed Cv, so the low end of the data is doubtful),
-within 0.2% at 673K, and 3 and 5.5% below at 873 and 1073K (Cp - Cv and
-anharmonicity), within 0.5% of each other.
+A harmonic Cv can not exceed Cp. Both sets of curves do below 250K, the
+OCLIMAX curves by more. Below about 20K the values depend on the lowest
+points of the curves and on the E^2 law below 2 meV, where the
+calculation is at fault (below). Against the fit of Sun et al., both
+are 4% above Cp at 473K (Cp must exceed Cv, so the low end of the data
+is doubtful), within 0.2% at 673K, and 3 and 5.5% below at 873 and 1073K
+(Cp - Cv and anharmonicity), within 0.5% of each other.
+
+**Low energy part.** The phonondb calculation (PBEsol, supercell 1x2x1
+of the conventional cell, 128 atoms) has unstable acoustic modes near
+Gamma (`scripts/plots.py`, phonopy on the force constants, which obey
+the acoustic sum rule): the lowest branch is imaginary at wave vectors
+up to 0.015 1/Aa (2pi not included) in 84 to 98 of 300 random
+directions, and in 30 at 0.02 1/Aa. Along b* it is -0.069 THz at 0.002
+1/Aa, -0.28 THz at 0.01 and -0.30 THz at 0.015, then 0.13 THz at 0.02
+and 0.86 THz at 0.03. The imaginary part is linear in the wave vector,
+so the elastic constants of the calculation are wrong, probably from the
+small supercell. The curves have too much weight at low energy:
+
+- Debye temperature at 0K of the proposed curves (E^2 law below their
+  first point, 2 meV) 392K, against 562K from the T^3 term of Serrano et
+  al. (beta = 306(5) nJ/(g K^4), fitted from 0.38 to 2.4K, their p. 4):
+  at 1 meV the VDOS is 2.95 times that of this T^3 law. Cv is 143% above
+  the measured Cp at 2K, 120% at 5K, 82% at 10K.
+- Part of the msd at 293K below 2 meV (E^2 law only): 8.1% (Y), 8.7%
+  (Si), 5.3% (O), below 4 meV 15%, 16% and 10%.
+- An estimate of the effect, not a fix: all curves scaled down below 4
+  or 6 meV (by 0.42 or 0.45, then renormalised) to give the measured Cp
+  at 5K. Below 4 meV, Cv is then 2% above Cp at 2K but still 36% above
+  at 10K and 24% at 20K, below 6 meV 10% at 2K, 7% at 10K, 13% at 20K
+  and 6% at 44K. The msd at 293K falls by 8 to 12% (Y), 9 to 13% (Si)
+  and 5.5 to 8% (O), so the proposed curves would be 2% below to 2%
+  above Leonyuk et al. for Y, 9 to 13% below for Si and 1 to 4% above
+  for O.
+
+So the msd of the proposed curves is probably several per cent too
+large, for the same reason as the heat capacity at low temperature. The
+total VDOS of the Materials Project (pheasy, coarse bins) is no better
+at low energy: Cv 257% above Cp at 5K, 139% at 10K, 49% at 20K. No
+curve held is free of this defect: it would take an own
+calculation with a larger supercell, or curves spliced to the measured
+T^3 law (question in `open.json`).
 
 So the phonopy curves are closer to both independent measurements (the
 X-ray displacements and the heat capacity) and are proposed:
@@ -291,7 +346,10 @@ Files of NCrystal 4.4.6 and the proposed file at 293.15 and 77K:
 
 - VDOS curves made with OCLIMAX (`results/`) or with phonopy (proposed),
   question in `open.json`. Both have a Cv above the measured Cp below
-  250K.
+  250K, and both come from a calculation with unstable acoustic modes
+  near Gamma (Dynamics).
+- The neutron Uiso of undoped Y2SiO5 at 300 and 15K of Denault et al.
+  2015 are in their supporting information, which is not held.
 - The heat capacity of Serrano et al. is traced from a figure (question
   in `open.json`). Their table could be asked from the authors.
 - The file name uses an acronym (see FILE_NAMES.md).

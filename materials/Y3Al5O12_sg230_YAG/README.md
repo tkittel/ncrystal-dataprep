@@ -19,7 +19,7 @@
   the maintainer): the curves of phonondb mp-3050 (PBEsol) instead of
   those of NCrystal 4.4.6 (phonondb of 2018 through OCLIMAX). Against the
   heat capacity of a single crystal of Nikitov et al. 2024 (read off their
-  figures, no table exists), their harmonic Cv is 8% above the measured C
+  figures, no table exists), their harmonic Cv is 9% above the measured C
   at 6 to 12 K and 14 to 16% at 20 to 45 K (NCrystal 4.4.6: 68% and 31 to
   44%, digitisation uncertainty 1%). The adiabatic calorimetry of Konings
   et al. 1998 (tables) agrees with those points within 1.5% from 40 to 67
@@ -107,6 +107,19 @@ g/cm3.
   their first-principles values scaled by 0.862 (Eq. (8), Table 6, p.
   9487, 50 to 700 K within 1%), used here for Cp - Cv. Their Cp is not
   measured (that of the calculation of Sato and Taira 2021).
+- V. G. Goncharov, N. Wei, M. L. Lau, S. M. Ennaceur, A. Migliori, H. Xu,
+  M. Long and X. Guo, J. Am. Ceram. Soc. 104 (2021) 3478,
+  https://doi.org/10.1111/jace.17679 (read, the accepted manuscript, Los
+  Alamos report LA-UR-20-24352, https://www.osti.gov/biblio/1844148):
+  elastic constants at room temperature by resonant ultrasound
+  spectroscopy of vacuum sintered transparent ceramics of
+  Y(3-x)Ce(x)Al5O12, fitted with a cubic tensor. Tables 2 and 3
+  (pp. 20-21) of the samples with 0.025 and 0.1 at.% Ce transcribed into
+  `input/goncharov2021_tables2_3.csv`. Used for the bulk modulus (Cp -
+  Cv) and the Debye temperature at 0K. Their own Debye temperature, 856 K
+  (Table 3), follows from their Eq. (10) as printed, with the weights of
+  the longitudinal and transverse velocities swapped: with 1/V11^3 +
+  2/V44^3 their velocities give 735 K.
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''
   --emax 0`): `'Y3AL5O12|YAG\b|GARNET|Y3AL|YTTRIUM.?AL'`,
   `'Y3|YTTRIUM.?ALUM|Y-AL|AL5|AL5O12'`, `'39-Y-CMP'`. None on YAG.
@@ -250,23 +263,23 @@ estimate of Cp - Cv subtracted from Cp):
 
 | T range | points | NCrystal 4.4.6 | phonondb mp-3050 (proposed) |
 | --- | --- | --- | --- |
-| 5-12 K | 12 | -42.1% | -62.4% |
-| 12-20 K | 20 | -15.2% | -39.4% |
-| 20-30 K | 24 | +23.5% | -1.5% |
-| 30-45 K | 14 | +27.9% | +11.1% |
-| 45-70 K | 24 | +20.1% | +10.1% |
-| 70-100 K | 25 | +12.9% (+13.1%) | +7.2% (+7.4%) |
-| 100-200 K | 42 | +6.7% (+7.2%) | +4.0% (+4.6%) |
-| 200-300 K | 64 | +2.6% (+3.9%) | +1.6% (+2.9%) |
+| 5-12 K | 12 | -42.1% | -62.2% |
+| 12-20 K | 20 | -15.1% | -39.2% |
+| 20-30 K | 24 | +23.6% | -1.4% |
+| 30-45 K | 14 | +28.0% | +11.1% |
+| 45-70 K | 24 | +20.1% | +10.2% |
+| 70-100 K | 25 | +12.9% (+13.0%) | +7.2% (+7.3%) |
+| 100-200 K | 42 | +6.7% (+6.9%) | +4.0% (+4.3%) |
+| 200-300 K | 64 | +2.6% (+3.2%) | +1.6% (+2.2%) |
 
 Against Table 3 of Konings et al. (smoothed):
 
 | T [K] | Cv/Cp - 1, NCrystal 4.4.6 | S/S - 1 | Cv/Cp - 1, phonondb | S/S - 1 |
 | --- | --- | --- | --- | --- |
-| 30 | +29.9% | +12.6% | +8.3% | -12.2% |
-| 50 | +22.6% | +23.2% | +10.9% | +5.9% |
-| 80 | +13.1% | +18.6% | +7.0% | +7.8% |
-| 100 | +9.0% | +15.6% | +4.6% | +7.1% |
+| 30 | +30.0% | +12.7% | +8.4% | -12.1% |
+| 50 | +22.6% | +23.2% | +10.9% | +6.0% |
+| 80 | +13.1% | +18.7% | +7.0% | +7.9% |
+| 100 | +9.0% | +15.7% | +4.6% | +7.1% |
 | 140 | +5.8% | +11.2% | +3.2% | +5.3% |
 | 200 | +4.5% | +8.5% | +2.9% | +4.3% |
 | 298.15 | +1.7% | +6.2% | +1.0% | +3.3% |
@@ -285,27 +298,38 @@ coefficient (to 18 K) gives a Debye temperature of 562 K, against 739 K
 from the single crystal of Nikitov et al., 727 K for phonondb and 623 K
 for NCrystal 4.4.6. Konings et al. give no uncertainty and call their runs
 2 to 10 highly reproducible (p. 204). Below 27 K the two measurements can
-not both be right, and the comparison of the curves rests on the single
-crystal there. Above, Sato and Taira 2021 agree with Konings et al. within
+not both be right. Measured elastic constants decide: those of Goncharov
+et al. 2021 (resonant ultrasound at room temperature on a vacuum
+sintered transparent ceramic with 0.025 at.% Ce, density 4.46(4) g/cm3,
+Table 2 of the accepted manuscript: c11 320.68, c12 110.61, c44 108.02
+GPa, `input/goncharov2021_tables2_3.csv`) give a Debye temperature at 0K
+of 726 K from the sound velocities in all directions (`scripts/plots.py`).
+That is close to Nikitov et al. (739 K) and phonondb (727 K), and far
+above the T^3 coefficient of Konings et al. (562 K). A ceramic slightly
+less dense than the crystal (4.5565 g/cm3), measured at room temperature,
+more likely gives too low elastic constants than too high ones. So the
+comparison of the curves rests on the single crystal of Nikitov et al.
+below 27 K. Above, Sato and Taira 2021 agree with Konings et al. within
 1.4% from 129 to 420 K, and Konings et al. with Sagi and Hayun 2016 at
 298.15 K (348.1 against 348.9).
 
-**Cp - Cv.** No measured bulk modulus of YAG is among the sources read.
-The estimate takes the Cp - Cv of the calculation of Sato and Taira 2021
-at 300 K (Table 3, 0.0094 J/(g K), 5.6 J/(K mol), 1.6% of Cp, and 0.02
-J/(g K) stated at 600 K) and scales it as T alpha^2 (constant bulk modulus,
-as Sato and Taira assume near room temperature) with the expansion of
-Sato et al. 2025: 0.22 J/(K mol) at 100 K (0.2%), 2.1 at 200 K (0.8%).
-It adds about 2.1 J/(K mol) to the measured entropy at 298.15 K. Their
-own calculated Cp - Cv falls much less towards low temperatures (2% at
-100 K) than T alpha^2 does, so it is not used below 300 K. As Cv is
-above Cp for both sets of curves from 30 to 420 K, the excess is a lower
-bound of the error whatever Cp - Cv is.
+**Cp - Cv** = T V beta^2 K, with beta = 3 alpha from the expansion of
+Sato et al. 2025 (Eq. (8), 50 to 700 K), V of the cell of the data file,
+and K = 180.41(60) GPa, the bulk modulus of Goncharov et al. 2021
+(Table 3, the ceramic with 0.025 at.% Ce, room temperature), used at all
+temperatures: 0.10 J/(K mol) at 100 K (0.1% of Cp), 0.92 at 200 K
+(0.4%) and 2.50 at 300 K (0.7%). It adds 0.93 J/(K mol) to the measured
+entropy at 298.15 K. K is adiabatic: the isothermal one is smaller by the
+factor Cv/Cp, by less than 1% up to 300 K, and that of the crystal is probably a
+little higher than that of the ceramic. The calculation of Sato and
+Taira 2021 gives 5.58 J/(K mol) at 300 K (Table 3), 2.2 times more. As
+Cv is above Cp for both sets of curves from 30 to 420 K, the excess is
+a lower bound of the error whatever Cp - Cv is.
 
 **Entropy.** At 298.15 K Konings et al. give 284.8(9) J/(K mol): the
 harmonic entropy of phonondb is 3.3% above it, that of NCrystal 4.4.6
-6.2% (with the estimate of Cp - Cv, the harmonic part of the measured
-entropy is about 282.7, so 4.1% and 7.0%). Table 3 rests below 30 K on
+6.2% (with Cp - Cv, the harmonic part of the measured entropy is about
+283.9, so 3.7% and 6.5%). Table 3 rests below 30 K on
 the high points of Konings et al. (S(30 K) = 1.656 J/(K mol), from the
 points of Nikitov et al. 1.24): this lowers S(298.15 K) by 0.4 J/(K mol),
 within its uncertainty.
@@ -354,14 +378,14 @@ uncertainty.
 ## Open issues
 
 - VDOS (decision for the maintainer, in `open.json`): the curves of
-  phonondb mp-3050 are proposed, but they are also too soft (8 to 16%
+  phonondb mp-3050 are proposed, but they are also too soft (9 to 16%
   above the measured heat capacity from 6 to 70 K, 4.0% from 100 to 200
   K, entropy at 298.15 K 3.3% high).
-- Below 27 K the two measurements of the heat capacity disagree (Konings
-  et al. 1998 up to 3.4 times above Nikitov et al. 2024). A third
-  measurement below 30 K, or a table of the values of Nikitov et al.,
-  would settle it.
-- No measured bulk modulus of YAG has been read (for Cp - Cv).
+- Below 27 K the points of Konings et al. 1998 lie up to 3.4 times above
+  those of Nikitov et al. 2024. The elastic constants of Goncharov et al.
+  2021 (Debye temperature at 0K 726 K) side with Nikitov et al., whose
+  values are only in figures: a table of them would remove the
+  digitisation.
 - The file name uses an acronym (FILE_NAMES.md).
 
 ## References
@@ -388,3 +412,6 @@ uncertainty.
   https://doi.org/10.1364/OME.416480
 - Y. Sato, T. Taira, T. Takemasa, Opt. Express 33, 9479 (2025),
   https://doi.org/10.1364/OE.540655
+- V. G. Goncharov, N. Wei, M. L. Lau, S. M. Ennaceur, A. Migliori, H. Xu,
+  M. Long, X. Guo, J. Am. Ceram. Soc. 104, 3478 (2021),
+  https://doi.org/10.1111/jace.17679

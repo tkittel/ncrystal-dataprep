@@ -329,24 +329,51 @@ def sato():
     cp = M * np.array( [ float( x[1] ) for x in v if x[1] != '-' ] )
     return T, cp, np.full_like( cp, 0.015 * M )
 
+def goncharov():
+    # Elastic constants, bulk modulus B_H (Pa) and density (kg/m^3) of the
+    # ceramic with 0.025 at.% Ce of Goncharov et al. 2021 (room temperature,
+    # resonant ultrasound), from input/goncharov2021_tables2_3.csv.
+    lines = [ x.split( ',' ) for x in ( matutils.subdir( 'input' )
+                                         / 'goncharov2021_tables2_3.csv' )
+              .read_text().splitlines() if x and not x.startswith( '#' ) ]
+    v = { x[0] : float( x[1] ) for x in lines[1:] }
+    return ( 1e9 * v['C11'], 1e9 * v['C12'], 1e9 * v['C44'] ), \
+        1e9 * v['B_H'], 1e3 * v['rho']
+
 def cp_minus_cv( T ):
-    # Estimate of Cp - Cv (J/(K mol Y3Al5O12)): that of the first-principles
-    # calculation of Sato and Taira 2021 at 300 K (Table 3, calc columns),
-    # scaled as T alpha^2 (constant bulk modulus) with the linear expansion
-    # alpha of Sato et al. 2025 (Eq. (8), Table 6, 50 to 700 K), zero below
-    # 50 K (where it is below 0.01%).
-    rows = [ x.split( ',' ) for x in ( matutils.subdir( 'input' )
-                                        / 'sato2021_table3.csv' )
-             .read_text().splitlines() if x and x[0].isdigit() ]
-    r300 = next( x for x in rows if x[0] == '300' )
-    d300 = M * ( float( r300[2] ) - float( r300[3] ) )
+    # Cp - Cv = T V beta^2 K (J/(K mol Y3Al5O12)), with beta = 3 alpha, the
+    # linear expansion alpha of Sato et al. 2025 (Eq. (8), Table 6, 50 to
+    # 700 K), the bulk modulus B_H of Goncharov et al. 2021 (room
+    # temperature, adiabatic) at all temperatures and V of the cell of the
+    # data file. Zero below 50 K (where it is below 0.01% of Cp).
     ( a0, a1, a2, a3, tmin, tmax ), = read_points( 'sato2025_table6.csv' ).T
     def alpha( t ):
         return 1e-6 * a0 + 1e-8 * a1 * t + 1e-11 * a2 * t**2 + 1e-14 * a3 * t**3
     T = np.asarray( T, dtype = float )
     tt = np.clip( T, tmin, tmax )
-    return np.where( tmin > T, 0.0,
-                     d300 * tt / 300 * ( alpha( tt ) / alpha( 300 ) )**2 )
+    d = 20 * compare.cp_minus_cv( matutils.subdir( 'results' ) / fn, tt,
+                                  3 * alpha( tt ), goncharov()[1] )
+    return np.where( tmin > T, 0.0, d )
+
+def elastic_debye():
+    # Printed: Debye temperature at 0K of the elastic constants of Goncharov
+    # et al. 2021 (sound velocities in all directions, at their density), and
+    # Cp - Cv of the calculation of Sato and Taira 2021 at 300 K.
+    c, bulk, rho = goncharov()
+    v = compare.christoffel( compare.elastic_cubic( *c ), rho,
+                             compare.sphere_directions( 20000 ) )
+    natoms = rho / ( 1e-3 * M ) * 6.02214076e23 * 20
+    th = compare.debye_from_sound( v, natoms )
+    print( f'Goncharov et al. 2021 (0.025 at.% Ce): Debye temperature at 0K'
+           f' of the elastic constants {th:.0f}'
+           f' K, (C11 + 2 C12)/3 {( c[0] + 2 * c[1] ) / 3e9:.2f} GPa, B_H'
+           f' {bulk / 1e9:.2f} GPa' )
+    rows = [ x.split( ',' ) for x in ( matutils.subdir( 'input' )
+                                        / 'sato2021_table3.csv' )
+             .read_text().splitlines() if x and x[0].isdigit() ]
+    r300 = next( x for x in rows if x[0] == '300' )
+    print( f'{SATO}: Cp - Cv of their calculation at 300 K'
+           f' {M * ( float( r300[2] ) - float( r300[3] ) ):.2f} J/(K mol)' )
 
 def konings_local( t ):
     # Cp of Konings et al. at temperatures t, from a quadratic fit of ln Cp
@@ -753,9 +780,10 @@ def validation():
         ' from it at 298.15 K, that of the curves made with OCLIMAX from the'
         f' 2018 version of phonondb {100 * s298[OLD]:+.1f}%. Cp - Cv adds an'
         f' estimated {quad_s( 298.15 ):.1f} J/(K mol) to the measured'
-        ' entropy at 298.15 K (from the Cp - Cv of the calculation of'
-        f' {SATO} and the thermal expansion of Sato et al. 2025), so both'
-        ' sets of curves have too much entropy: their phonons are too soft.'
+        ' entropy at 298.15 K (T V beta^2 K with the thermal expansion of'
+        ' Sato et al. 2025 and the bulk modulus of Goncharov et al. 2021),'
+        ' so both sets of curves have too much entropy: their phonons are'
+        ' too soft.'
         f' Below 30 K Table 3 rests on the points of {KONINGS} there, which'
         f' lie above those of {NIKITOV} (S at 30 K 1.656 J/(K mol), from the'
         f' points of {NIKITOV} {compare.entropy_of_cp( tn, cn )( 29.84 ):.2f}'
@@ -1130,6 +1158,7 @@ def main():
     heat_capacity_numbers()
     plot_konings( plt )
     print_konings()
+    elastic_debye()
     datalib()
     summary()
 

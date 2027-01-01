@@ -16,7 +16,7 @@ NCMAT v8
 #    https://www.crystallography.net/cod/1542007.html
 #
 # (a=10.41Aa, b=6.721Aa, c=12.49Aa, beta=102.65 in the setting I2/a of that
-# entry). Its cell is within 0.2% in volume of the powder cell of undoped
+# entry). Its cell is 0.2% larger in volume than the powder cell of undoped
 # Y2SiO5 at 25C quoted by O'Bryan et al. [5]. The atomic positions are those
 # of the PBEsol calculation of mp-3520 in phonondb [2] (whose cell is 0.6%
 # smaller in volume) rather than those of that entry, which have three
@@ -39,7 +39,8 @@ NCMAT v8
 # mean squared displacements at 293K are 37% (Y), 24% (Si) and 34% (O) above
 # those of the X-ray refinement [4], and their heat capacity is above the one
 # measured by Serrano et al. [6] up to 250K (by 200% at 10K, 80% at 20K, 26%
-# at 44K, 3% at 250K).
+# at 44K, 3% at 250K). In the calculation of [2] the lowest acoustic branch
+# is imaginary near Gamma in about a third of all directions.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",

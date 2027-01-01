@@ -43,7 +43,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropy of Table 3 of Konings et al. 1998, from their adiabatic calorimetry up to 300 K (with Cp = 0.219e-3 T^3 J/(K mol) below 10 K) and from drop calorimetry above. S(298.15 K) = 284.8(9) J/(K mol). The harmonic entropy of the data file is +3.3% from it at 298.15 K, that of the curves made with OCLIMAX from the 2018 version of phonondb +6.2%. Cp - Cv adds an estimated 2.1 J/(K mol) to the measured entropy at 298.15 K (from the Cp - Cv of the calculation of Sato and Taira 2021 and the thermal expansion of Sato et al. 2025), so both sets of curves have too much entropy: their phonons are too soft. Below 30 K Table 3 rests on the points of Konings et al. 1998 there, which lie above those of Nikitov et al. 2024 (S at 30 K 1.656 J/(K mol), from the points of Nikitov et al. 2024 1.24 at 29.84 K)."
+comment = "Entropy of Table 3 of Konings et al. 1998, from their adiabatic calorimetry up to 300 K (with Cp = 0.219e-3 T^3 J/(K mol) below 10 K) and from drop calorimetry above. S(298.15 K) = 284.8(9) J/(K mol). The harmonic entropy of the data file is +3.3% from it at 298.15 K, that of the curves made with OCLIMAX from the 2018 version of phonondb +6.2%. Cp - Cv adds an estimated 0.9 J/(K mol) to the measured entropy at 298.15 K (T V beta^2 K with the thermal expansion of Sato et al. 2025 and the bulk modulus of Goncharov et al. 2021), so both sets of curves have too much entropy: their phonons are too soft. Below 30 K Table 3 rests on the points of Konings et al. 1998 there, which lie above those of Nikitov et al. 2024 (S at 30 K 1.656 J/(K mol), from the points of Nikitov et al. 2024 1.24 at 29.84 K)."
 xmin = 5
 xmax = 900
 

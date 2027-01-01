@@ -1,7 +1,7 @@
 summary = """
-Yttrium oxyorthosilicate in its X2 form (C2/c), that of crystals grown from the melt, used in lasers and scintillators. The cell is that measured by Maksimov et al. (1970, COD 1542007), within 0.2% in volume of the powder cell quoted by O'Bryan et al. (1988). The positions are from DFT (phonondb, PBEsol), within 0.033Aa of the single crystal refinement of Leonyuk et al. (1999), as Maksimov et al. give only three decimals, and the shapes of the displacements (uij) belong to them. No neutron cross section of Y2SiO5 is known.
+Yttrium oxyorthosilicate in its X2 form (C2/c), grown from the melt for lasers and scintillators. The cell is that measured by Maksimov et al. (1970, COD 1542007), 0.2% larger in volume than the powder cell quoted by O'Bryan et al. (1988). The positions are from DFT (phonondb, PBEsol), within 0.033Aa of the single crystal refinement of Leonyuk et al. (1999), as Maksimov et al. give only three decimals, and the shapes of the displacements (uij) belong to them. No neutron cross section of Y2SiO5 is known.
 
-The VDOS curves were made with phonopy from the same calculation. Their displacements at 293K are 11% (Y), 0% (Si) and 10% (O) above the X-ray ones of Leonyuk et al. Their heat capacity is above that measured by Serrano et al. (2026, traced from a figure) up to 250K, by 30% at 20K and 8% at 44K: the lowest phonon energies are somewhat too low. OCLIMAX curves from the same calculation are further off (displacements 24 to 37% above, heat capacity 80% above at 20K).
+The VDOS curves were made with phonopy from that calculation, whose acoustic modes are unstable near Gamma. They have too much weight below about 6meV: their heat capacity is above that measured by Serrano et al. (2026, traced from a figure) up to 250K, by 30% at 20K and 8% at 44K. Their displacements at 293K, 11% (Y), 0% (Si) and 10% (O) above the X-ray ones of Leonyuk et al., are probably several per cent too large. OCLIMAX curves of the same calculation are further off.
 """
 summary_ncrystal = "4.4.7"
 
@@ -15,7 +15,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity up to 250 K"
 cfg = [""]
-comment = "The heat capacity of a Eu(0.1%):Y2SiO5 single crystal measured by Serrano et al. 2026 with a relaxation calorimeter, traced from the vector markers of their Fig. 2 (no table published). A harmonic Cv can not exceed the measured Cp, but that of Y2SiO5_sg15_YSO.ncmat does up to 250 K, by 82% at 10 K, 30% at 20 K, 8% at 44 K, 4% at 69 K and 1.5% at 250 K: its lowest phonon energies are somewhat too low. The curves made with OCLIMAX (on request) are further above."
+comment = "The heat capacity of a Eu(0.1%):Y2SiO5 single crystal measured by Serrano et al. 2026 with a relaxation calorimeter, traced from the vector markers of their Fig. 2 (no table published). A harmonic Cv can not exceed the measured Cp, but that of Y2SiO5_sg15_YSO.ncmat does up to 250 K, by 82% at 10 K, 30% at 20 K, 8% at 44 K, 4% at 69 K and 1.5% at 250 K. The acoustic modes of the phonondb calculation are unstable near Gamma, and its curves have too much weight below about 6 meV: their Debye temperature at 0 K is 392 K, against 562 K from the T^3 term that Serrano et al. measured from 0.38 to 2.4 K. The curves made with OCLIMAX (on request) are further above."
 xmin = 2
 xmax = 260
 
@@ -41,7 +41,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "mean squared displacements of Y and Si"
 cfg = [""]
-comment = "Beq of the sites of Cr-doped Y2SiO5 at room temperature from single crystal X-ray diffraction (Leonyuk et al. 1999). Y2SiO5_sg15_YSO.ncmat is 11% above for Y (0.0057 against 0.0051 Aa^2, mean of the two sites) and equal for Si (0.0048 against 0.0048(6) Aa^2). The curves made with OCLIMAX (on request) are 37 and 24% above."
+comment = "Beq of the sites of Cr-doped Y2SiO5 at room temperature from single crystal X-ray diffraction (Leonyuk et al. 1999). Y2SiO5_sg15_YSO.ncmat is 11% above for Y (0.0057 against 0.0051 Aa^2, mean of the two sites) and equal for Si (0.0048 against 0.0048(6) Aa^2). Its curves have too much weight below about 6 meV (see the heat capacity): scaled down there to give the measured heat capacity at 5 K, they give 8 to 12% less msd for Y and 9 to 13% less for Si. The curves made with OCLIMAX (on request) are 37 and 24% above."
 xmin = 10
 xmax = 1500
 
@@ -63,7 +63,7 @@ element = "Si"
 kind = "msd"
 title = "mean squared displacements of O"
 cfg = [""]
-comment = "Beq of the five O sites of Cr-doped Y2SiO5 at room temperature from single crystal X-ray diffraction (Leonyuk et al. 1999). The msd of Y2SiO5_sg15_YSO.ncmat (0.0088 Aa^2) is 10% above their mean, 0.0080 Aa^2, that of the curves made with OCLIMAX (on request) 34% above."
+comment = "Beq of the five O sites of Cr-doped Y2SiO5 at room temperature from single crystal X-ray diffraction (Leonyuk et al. 1999). The msd of Y2SiO5_sg15_YSO.ncmat (0.0088 Aa^2) is 10% above their mean, 0.0080 Aa^2, that of the curves made with OCLIMAX (on request) 34% above. Scaled down below about 6 meV to give the measured heat capacity at 5 K, the curves of Y2SiO5_sg15_YSO.ncmat give 5.5 to 8% less msd for O."
 xmin = 10
 xmax = 1500
 

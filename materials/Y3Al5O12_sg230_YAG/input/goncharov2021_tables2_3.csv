@@ -1,0 +1,16 @@
+# Goncharov et al., J. Am. Ceram. Soc. 104 (2021) 3478, Tables 2 and 3 of
+# the accepted manuscript (pp. 20-21, Los Alamos report LA-UR-20-24352):
+# elastic constants at room temperature by resonant ultrasound
+# spectroscopy of vacuum sintered transparent ceramics of Y(3-x)Ce(x)Al5O12,
+# fitted with a cubic tensor, the sound velocities V11 and V44 (Table 2),
+# and the bulk modulus B_H and the density (Table 3). Columns of 0.025 and
+# 0.1 at.% Ce, values as printed (GPa, m/s, g/cm^3), with their +-
+# uncertainty.
+quantity,Ce_0.025,Ce_0.025_unc,Ce_0.1,Ce_0.1_unc
+C11,320.68,1.95,325.55,1.86
+C12,110.61,0.67,110.48,0.63
+C44,108.02,0.66,110.70,0.63
+V11,8535.64,51.90,8549.86,48.91
+V44,4953.89,30.12,4985.66,28.52
+B_H,180.41,0.60,182.16,0.57
+rho,4.46,0.04,4.45,0.04
