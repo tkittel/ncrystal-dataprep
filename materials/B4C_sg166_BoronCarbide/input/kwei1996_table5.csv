@@ -5,7 +5,8 @@
 # printed in units of 0.01 Aa^2), with the errors printed. B1 and B2 are
 # the icosahedral 18h sites (Uiso), B3 the chain centre (3b) and C4 the
 # chain end (6c) (Ueq = Tr U/3). The text (p. 8036) gives the occupancy of
-# B3 as 1.01(2), the table 0.978(18) at 298 K.
+# B3 as 1.01(2), the table 0.978(18) at 298 K. The table footnote prints
+# "Units for the thermal parameters are 100 Aa2", used as 0.01 Aa^2.
 quantity,T_K,value,sd
 a,12,5.5973,0.0006
 c,12,12.0642,0.0013

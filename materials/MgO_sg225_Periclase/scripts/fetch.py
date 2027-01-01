@@ -309,7 +309,7 @@ barker = """\
 # 1e-5 nm^4). Those of MgO at 77K are taken from P. Thiyagarajan, R.
 # K. Crawford and D. F. R. Mildner, J. Appl. Cryst. 31 (1998) 841
 # (transmission of a single crystal, pulsed source), not held, so the
-# wavelengths of the measurement are not known. Table 2 (p. 1005): N, the
+# wavelengths of the measurement are not known. Table 2 (p. 1006): N, the
 # number of MgO per b m, and A_abs (1/(m nm)), the part of A from
 # absorption.
 material,T_K,A,Sigma_fa,B,D,N,A_abs

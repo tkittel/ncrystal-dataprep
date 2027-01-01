@@ -179,9 +179,10 @@ B4,0.337,,yes
     'cetas1969_table3.csv' : ( '10.1103/PhysRev.182.679', (
         'T. C. Cetas, J. C. Holste and C. A. Swenson, Phys. Rev. 182 '
         '(1969) 679' ), '''\
-# Cetas, Holste and Swenson, Phys. Rev. 182 (1969) 679, Table III,
-# column Bi: total heat capacity Cp of Bi as measured (mJ/(K mol)) and the
-# Debye temperature Theta (K) from Cp - a1 T = D(Theta/T), 1 to 3.8K.
+# Cetas, Holste and Swenson, Phys. Rev. 182 (1969) 679, Table III
+# (p. 681), column Bi: total heat capacity Cp of Bi as measured
+# (mJ/(K mol)) and the Debye temperature Theta (K) from
+# Cp - a1 T = D(Theta/T), 1 to 4.2K (T58 scale).
 T_K,cp_mJ_per_K_mol,theta_K
 1.0,1.117,120.5
 1.5,3.784,120.3

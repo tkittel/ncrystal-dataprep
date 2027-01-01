@@ -35,6 +35,8 @@ from ncdataprep import fetch
 KIHARA1990_TABLE1 = """\
 # K. Kihara, Eur. J. Mineral. 2 (1990) 63, Table 1 (p. 65): cell of the
 # natural quartz crystal (a, c in Aa, V in Aa^3) against the temperature.
+# Alpha quartz rows only (298 to 838 K): the 9 rows 848 to 1078 K (beta
+# quartz) of the table are left out.
 T_K,a_A,c_A,V_A3
 298,4.9137(8),5.4047(12),113.01(5)
 398,4.9209(4),5.4091(5),113.43(2)

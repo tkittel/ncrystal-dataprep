@@ -51,7 +51,7 @@ def phonondb_2018( p, name, note ):
            licence_stated_at = 'https://github.com/WMD-group/phonondb',
            note = note ).write_bytes( fetch.download( url ) )
 
-# H. Cong et al., J. Appl. Cryst. 42 (2009) 284, section 3.3: Cp of a
+# H. Cong et al., J. Appl. Cryst. 42 (2009) 284, section 3.6: Cp of a
 # Lu2SiO5 single crystal (100.96 mg, Netzsch DSC 204 F1, 5 K/min, N2)
 # from 293.15 to 673.15K, the fit of their Eq. 16 (J/(K mol), R^2 =
 # 0.99916) and the values given in the text.
@@ -85,7 +85,7 @@ def text_values( p ):
         'Zhang, Q. Lu, C. Jiang and R. I. Boughton, J. Appl. Cryst. 42 '
         '(2009) 284' ), url = f'https://doi.org/{doi}', doi = doi,
            terms = 'publication-values',
-           note = 'values and fit of the text (section 3.3, Eq. 16)'
+           note = 'values and fit of the text (section 3.6, Eq. 16)'
            ).write_text( json.dumps( cong, indent = 1 ) + '\n' )
     doi = '10.1016/j.jeurceramsoc.2015.01.001'
     origin = ( 'Z. Tian, L. Sun, J. Wang and J. Wang, J. Eur. Ceram. Soc. 35 '
