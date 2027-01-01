@@ -134,7 +134,7 @@ The curve has no force constants, so it is tested through its spectrum:
 | entropy at 673K (Table 9: 13.500) | 13.224 | 13.223 | 13.303 |
 | entropy at 853K (Table 9: 14.997) | 14.627 | 14.626 | 14.706 |
 | mean energy (meV) | 18.32 | 18.34 | 18.08 |
-| Debye temperature at 0K | 272.2K | 277.7K | 272.7K |
+| Debye temperature at 0K | 272.1K | 274.4K | 269.6K |
 | msd at 293.15K (Aa^2) | 0.005525 | 0.005562 | 0.005682 |
 | msd against Butt et al. 1988 | -3.1% | -2.4% | -0.3% |
 | Cv against C_h of Table 10, 20K | +1.1% | +4.0% | +5.7% |
@@ -152,8 +152,8 @@ Table 10 (C_h, from the spectrum at 296K, histogram) is below the spectrum
 of MP2 by 5% at 10 to 30K, so it is too coarse to test the curve below 50K.
 The Debye temperatures at 0K of the elastic constants of Table 1 (Christoffel
 equation, averaged over directions) are 271.4K at 120K and 269.2K at 296K,
-against 274.5(2.5)K of Furukawa et al. (from heat capacities), 272.2K of
-the curve and 277.7K of MP1.
+against 274.5(2.5)K of Furukawa et al. (from heat capacities), 272.1K of
+the curve and 274.4K of MP1.
 
 Against higher temperatures: the entropy of the spectra measured at 673 and
 853K (Table 9) is 2.0 and 2.5% above that of the curve, phonon energies
@@ -172,10 +172,10 @@ smallest and largest below):
 | curve, mean | -4.1% | -4.5% | -0.1% | +1.4% | +2.2% | +1.7% | +2.4% | -4.6% | +0.7% | +1.7% | +1.7% | +1.9% |
 | curve, range | -5.4 to -2.8% | -5.8 to -2.3% | -2.3 to +1.5% | +0.8 to +2.3% | +1.7 to +2.5% | +1.5 to +2.2% | +1.7 to +3.4% | | | | | |
 | curve, less Cp - Cv | -4.1% | -4.5% | -0.1% | +1.6% | +2.8% | +3.1% | +5.0% | | | | | |
-| MP1, mean | -2.9% | -0.9% | +1.5% | +1.5% | +2.1% | +1.6% | +2.4% | -1.1% | +1.2% | +1.8% | +1.7% | +1.8% |
-| MP1, range | -4.2 to -1.6% | -1.6 to +0.5% | +0.5 to +2.1% | +0.7 to +2.5% | +1.5 to +2.4% | +1.4 to +2.1% | +1.7 to +3.4% | | | | | |
-| MP2, mean | +1.0% | +1.0% | +3.7% | +4.0% | +3.6% | +2.2% | +2.6% | +0.8% | +3.7% | +3.6% | +2.8% | +2.8% |
-| MP2, range | +0.9 to +1.2% | -0.2 to +2.1% | +2.1 to +4.8% | +3.1 to +5.3% | +3.1 to +3.8% | +1.9 to +3.1% | +2.0 to +3.5% | | | | | |
+| MP1, mean | -2.8% | -0.8% | +1.5% | +1.5% | +2.1% | +1.6% | +2.4% | -1.0% | +1.2% | +1.8% | +1.7% | +1.8% |
+| MP1, range | -4.0 to -1.5% | -1.5 to +0.5% | +0.5 to +2.1% | +0.7 to +2.5% | +1.5 to +2.4% | +1.4 to +2.1% | +1.7 to +3.4% | | | | | |
+| MP2, mean | +1.2% | +1.1% | +3.7% | +4.0% | +3.6% | +2.2% | +2.6% | +0.8% | +3.7% | +3.6% | +2.8% | +2.8% |
+| MP2, range | +1.1 to +1.2% | -0.2 to +2.2% | +2.2 to +4.8% | +3.1 to +5.3% | +3.1 to +3.8% | +1.9 to +3.1% | +2.0 to +3.5% | | | | | |
 
 Cp - Cv is C_l - C_h of Table 10 of Miiller and Brockhouse (thermal
 expansion and anharmonicity): 0.34% of C_h at 60K, 0.83% at 100K, 1.9% at
@@ -194,7 +194,7 @@ Debye temperatures (K) from Cv:
   the E^2 extension below 11.28 meV has the right Debye temperature.
 - From 5 to 20K its Cv is 2 to 6% below Cp - gamma T, where gamma T is 79
   to 19% of Cp. The error of gamma (1%) moves this by 0.4 to 1.9% (at 10K
-  -6.3 to -4.6%, at 20K -2.5 to -2.1%). The Debye temperature of Cp - gamma
+  -6.2 to -4.6%, at 20K -2.5 to -2.1%). The Debye temperature of Cp - gamma
   T dips from 270K at 5K to 266K at 15K, that of the curve stays at 271 to
   272K: the curve is about 2% too stiff at 2 to 4 meV, or the electronic
   part is not gamma T there (spin fluctuations add a T^3 ln T term). A
@@ -211,7 +211,7 @@ Debye temperatures (K) from Cv:
   about half at 298K, as Miiller and Brockhouse derived, their Fig. 9,
   figure only), the excess does not show phonons too soft, and the heat
   capacity can not test the curve there.
-- MP1 has the right heat capacity at 10 to 20K (within 1.6%), 1.6 to 4.2%
+- MP1 has the right heat capacity at 10 to 20K (within 1.5%), 1.5 to 4.0%
   low at 5 to 10K, and is the curve above 30K (within 0.2%). MP2, the
   spectrum of 296K, is 2 to 5% above Cp - gamma T from 20 to 100K, where
   Cp - Cv is under 1%: too soft for low temperatures, as expected.

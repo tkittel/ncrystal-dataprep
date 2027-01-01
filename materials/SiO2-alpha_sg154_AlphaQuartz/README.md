@@ -223,16 +223,16 @@ At 293K unless stated, per atom:
 | Kihara / curve - 1 at 597K, Si and O | +6%, +6% | +3%, +1% | +1%, -1% |
 | Kihara / curve - 1 at 838K, Si and O | +23%, +37% | +19%, +30% | +16%, +28% |
 | apparent Debye temperature below 5K [K] | 401 | 491 to 499 | 407 to 420 |
-| Cv/Cp - 1, NBS Monograph 21, 10K | +115% | +46% | +80% |
-| same, 15K | +29% | +35% | +33% |
+| Cv/Cp - 1, NBS Monograph 21, 10K | +115% | +47% | +81% |
+| same, 15K | +29% | +36% | +34% |
 | same, 20K | +6.2% | +29% | +21% |
-| same, 30K | -4.2% | +19.5% | +12.4% |
+| same, 30K | -4.2% | +19.6% | +12.5% |
 | same, 50K | -4.7% | +11.8% | +7.9% |
 | same, 100K | -1.3% | +7.4% | +6.3% |
-| same, 200K | -1.2% | +3.3% | +2.9% |
+| same, 200K | -1.2% | +3.3% | +3.0% |
 | same, 300K | -2.0% | +1.0% | +0.8% |
 | Cv/Cp - 1, Hemingway, 340 to 597K | -1.8 to -4.6% | +0.2 to -3.6% | +0.1 to -3.6% |
-| S(298.15K) [J/(K mol SiO2)] (CODATA 41.46(20)) | 40.82 (-1.5%) | 43.72 (+5.5%) | 43.30 (+4.4%) |
+| S(298.15K) [J/(K mol SiO2)] (CODATA 41.46(20)) | 40.82 (-1.5%) | 43.73 (+5.5%) | 43.30 (+4.4%) |
 | dispersion, f/f_calc - 1, mean and rms (234 points) | | +2.9%, 5.9% | +1.5%, 5.2% |
 | lowest branch at A [THz] (measured 1.90) | | 1.37 | 1.81 |
 | lowest branch along Gamma-A, xi=0.1 to 0.4 | | -11 to -23% | imaginary at 0.1, -32% at 0.2, +17 to +19% |
@@ -340,7 +340,7 @@ measurements.
   -24% to +16% (Si) and -18% to +6% (O) around Kihara, so they do not
   decide either.
 - Heat capacity and entropy decide. A harmonic Cv can not exceed the
-  measured Cp. phonondb exceeds it by 46% at 10K, 29% at 20K, 12% at 50K,
+  measured Cp. phonondb exceeds it by 47% at 10K, 29% at 20K, 12% at 50K,
   6% at 120K and 1.0% at 300K (Cp - Cv 0.8% at 298K), and its entropy at
   298.15K is 5.5% high (uncertainty 0.5%). The Materials Project is +21%,
   +8% and +4.4%. Their lowest phonons are too soft (the lowest branch of

@@ -145,8 +145,8 @@ frequencies of their Table 8 (296 K):
 A seventh-neighbour model misses the Kohn anomalies, hence chi^2 above 1.
 The VDOS of the model on a 128^3 mesh (`output/vdos_powell.txt`) has a msd
 of 0.002786 Aa^2 at 293K (curve of the file 0.002783), a mean energy of
-24.31 meV (file 24.43) and a Debye temperature at 0K of 464.6K (file
-457.3K, from the E^2 law below its grid). Its Cv is within 1.3% of the
+24.31 meV (file 24.43) and a Debye temperature at 0K of 463.5K (file
+457.2K, from the E^2 law below its grid). Its Cv is within 1.3% of the
 lattice part of Desai from 60 to 298K (file 0.8%) and 3.2% (file 2.5%)
 from 25 to 50K, and its entropy implies phonon energies within 0.8% of
 its own from 50 to 298K (file 0.3%) and 2.1% at 20K (file 2.9%). The curve read off the figure of
@@ -160,7 +160,7 @@ equation, mean 1/v^3 over directions, at the cell of the file):
 | Featherston and Neighbours, 0K | 450.0 | 172.9 | 125.0 | 474.5 |
 | Featherston and Neighbours, 300K | 440.8 | 172.4 | 121.6 | 467.8 |
 | model of Powell et al. (slopes) | 466.4 | 161.3 | 109.8 | 464.8 |
-| curve of the file (E^2 law) | | | | 457.3 |
+| curve of the file (E^2 law) | | | | 457.2 |
 | Desai 1987, recommended | | | | 430(20) |
 
 Against the values at 300K, the model has c44 10% and c12 6% lower and
@@ -216,7 +216,7 @@ correlated errors of Cp, phonon energies implied): +9.9% (15%) at 10K,
 +0.2% (1.6%, +0.2%) at 200K, -0.2% (1.6%, -0.2%) at 298K. NIST-JANAF gives
 an entropy 0.08% higher at 298.15K.
 
-Debye temperature at 0K: 457.3K for the curve (from its E^2 part below the
+Debye temperature at 0K: 457.2K for the curve (from its E^2 part below the
 grid at 10.34 meV, an extrapolation), 430(20)K recommended by Desai: Cv
 17% lower in the T^3 limit (the Debye temperatures 1.4 standard
 deviations apart). The 21 measured values Desai lists (his Table 8) range from

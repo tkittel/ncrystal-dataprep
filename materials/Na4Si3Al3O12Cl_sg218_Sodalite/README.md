@@ -29,7 +29,7 @@
   larger. The heat capacity of an anhydrous natural sample (Komada et al.
   1995) decides it: the harmonic Cv of the curves of NCrystal 4.4.6 is
   +30% above the measured Cp from 15 to 30K and +11% from 60 to 120K,
-  that of the phonondb curves -2.5% and +3.0%, and the entropy at
+  that of the phonondb curves -2.3% and +3.0%, and the entropy at
   298.15K +6.5% and +1.2%. The measured displacements (neutron and X-ray,
   four room temperature refinements) lie on both sides of the two sets.
   msd at 293K from 0.0194/0.0077/0.0073/0.0128/0.0275 to
@@ -47,7 +47,7 @@
   24% above Komada et al. per formula): an upper bound of that of
   anhydrous sodalite. The harmonic Cv of the curves of NCrystal 4.4.6 is above it
   from 4.2 to 31K, by up to 23% at 8K (uncertainty 2%), which rules them
-  out at low energies. The proposed curves stay below it everywhere (-39%
+  out at low energies. The proposed curves stay below it everywhere (-38%
   at 10K, -22% at 20K, -13% at 100K), which the water allows but does not
   test.
 - No NIST-JANAF table, no EXFOR data.
@@ -313,19 +313,19 @@ against the smoothed values of Table 5:
 
 | T [K] | NCrystal 4.4.6 | proposed | MP mp-23145 (total) |
 | --- | --- | --- | --- |
-| 15-30 (13 points) | +29.8% (+22.9 to +37.6) | -2.5% (-7.1 to +0.3) | +3.0% (+1.2 to +5.8) |
-| 30-60 (13) | +18.3% (+15.0 to +22.9) | +2.2% (+1.1 to +3.4) | +0.9% (+0.4 to +1.7) |
+| 15-30 (13 points) | +30.2% (+23.1 to +38.2) | -2.3% (-6.8 to +0.4) | +3.5% (+1.3 to +6.6) |
+| 30-60 (13) | +18.3% (+15.0 to +23.1) | +2.2% (+1.2 to +3.4) | +0.9% (+0.4 to +1.9) |
 | 60-120 (23) | +11.0% (+7.5 to +14.0) | +3.0% (+2.3 to +3.7) | -0.1% (-0.9 to +0.6) |
 | 120-225 (23) | +4.4% (+2.3 to +7.3) | +1.1% (+0.1 to +2.5) | -1.7% (-2.4 to -0.8) |
 | 265-345 (51) | -0.7% (-2.0 to +0.4) | -2.1% (-3.2 to -1.3) | -3.4% (-4.2 to -2.9) |
 | 500 (Table 5) | -1.7% | -2.3% | -2.9% |
 | 1000 (Table 5) | -9.7% | -9.9% | -10.0% |
-| S at 20 (Table 5) | +35.5% | -11.9% | +9.5% |
-| S at 50 | +21.7% | +0.8% | +1.9% |
+| S at 20 (Table 5) | +36.0% | -11.6% | +15.1% |
+| S at 50 | +21.9% | +0.8% | +2.4% |
 | S at 298.15 | +6.5% | +1.2% | -1.2% |
 
 Debye temperatures from Cv at 15, 20, 25 and 30K: measured 388, 374,
-371, 378K, proposed 401, 377, 372, 376K, NCrystal 4.4.6 349, 341, 343,
+371, 378K, proposed 401, 377, 372, 376K, NCrystal 4.4.6 349, 340, 343,
 351K. Cp - Cv is not subtracted (no bulk modulus of sodalite among the
 sources), but it only lowers Cv/Cp - 1. So the curves of NCrystal 4.4.6
 have far too many low-energy modes (+30% in Cv at 15 to 30K), and the
@@ -365,13 +365,13 @@ from 15 to 300K (outside the anomaly of each).
 
 | T [K] | NCrystal 4.4.6 | proposed | MP mp-23145 (total) |
 | --- | --- | --- | --- |
-| 1.9 | -45% | -80% | +348% |
-| 4.0 | +1.7% | -63% | +148% |
-| 8.2 | +22% | -45% | +28% |
-| 9.7 | +21% | -39% | +10% |
-| 14.7 | +10% | -28% | -15% |
-| 20.3 | +5.6% | -22% | -17% |
-| 31.0 | +2.3% | -16% | -15% |
+| 1.9 | -45% | -80% | +350% |
+| 4.0 | +1.7% | -63% | +156% |
+| 8.2 | +22% | -45% | +30% |
+| 9.7 | +22% | -39% | +12% |
+| 14.7 | +11% | -28% | -14% |
+| 20.3 | +5.9% | -22% | -17% |
+| 31.0 | +2.4% | -16% | -15% |
 | 99.9 | -8.2% | -13% | -16% |
 | 302.8 | -17.5% | -18.7% | -19.8% |
 
@@ -380,7 +380,7 @@ above the measured Cp beyond its uncertainty from 4.2 to 31K, by up to
 23.4% at 8.0K: they have too much weight at the lowest energies (the E^2
 extension below their grid start at 4.5 meV of a smeared density, as
 found from the msd). The total DOS of the Materials Project is above it
-below 11K (by 348% at 1.9K), so it has spurious weight at the lowest
+below 11K (by 350% at 1.9K), so it has spurious weight at the lowest
 energies too. The proposed curves are below it at all temperatures. That
 the measured values lie 13-16% above them from 30 to 200K is no evidence
 against them: at 100K the difference, 55 J/(K mol) per formula unit, is
@@ -389,7 +389,7 @@ translations of a molecule alone. (The Debye temperature of 493K that the
 authors give for their T^3 term counts the 22 atoms of the water: with
 the 46 of sodalite it is 433K.) The entropy (Table
 13) tells the same: NCrystal 4.4.6 is above it from 8 to 50K (+14% at
-10K), the proposed curves below it everywhere (-29% at 20K, -15% at
+10K), the proposed curves below it everywhere (-28% at 20K, -15% at
 298.15K, measured 1012.3 J/(K mol) per formula unit with the water).
 Cp - Cv is negligible below 40K (it grows about as T^7 at low
 temperatures), and above 40K the unknown part of the water dominates it,

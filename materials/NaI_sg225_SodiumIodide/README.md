@@ -19,7 +19,7 @@
   dominates), without Bragg scattering by up to 3.7% (near 1.5 Aa).
 - The phonondb calculation itself (PBEsol, with Born charges) is too soft
   in its TA modes: C44 is 19% below the measured value and the TA mode at
-  X 13% below the frequency of Woods et al. 1963, so its Cv is still 29%
+  X 13% below the frequency of Woods et al. 1963, so its Cv is still 29 to 33%
   above the measured one at 3 to 10 K.
 - **Proposed, not applied**, an empirical correction (the shell model
   below, the only lattice dynamical candidate, misses the heat capacity
@@ -27,7 +27,7 @@
   phonondb curves with the LO-TO splitting and their energies below 7 meV
   scaled up by 8.4%, tapering to no change at 10 meV, fitted to the Cv of
   Berg and Morrison from 3 to 30 K (`output/NaI_sg225_SodiumIodide.ncmat`,
-  the same as `output/NaI_sg225_SodiumIodide_scaled.ncmat`): Cv within 1%
+  the same as `output/NaI_sg225_SodiumIodide_scaled.ncmat`): Cv within 2.6%
   from 3 to 270 K, msd at 295 K +0.1 and +0.6 sigma from Geeta Krishna et
   al., msd of I on average 6.7% below Kemerink et al. from 30 to 225 K
   (phonondb 6.9% above, both within the scatter of the points, but the
@@ -244,7 +244,7 @@ msd do not separate phonondb from the scaled curves, the heat capacity
 below 30 K does, by far. The shell model VI of Cowley et al. 1963 is the
 only candidate from a lattice dynamical model fitted to the measured
 dispersion. It is closest to the Moessbauer values and to the dispersion,
-but its Cv is 4.5% and 8.0% above the measured one at 5 and 10 K (limits
+but its Cv is 4.6% and 8.0% above the measured one at 5 and 10 K (limits
 of error 2% and 0.5%), where the scaled curves are fitted. So no single
 candidate agrees with all the measurements, and the scaled curves stay
 the proposal. The curves of the file are kept. Proposed, not applied: the
@@ -261,13 +261,13 @@ Debye temperatures, and Cv/Cv(measured) - 1:
 
 | T [K] | 3 | 5 | 10 | 20 | 30 | 100 | 270 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| file | +112% | +94% | +54% | +16% | +8.1% | +1.2% | +0.2% |
-| phonondb | +28% | +30% | +29% | +11% | +5.8% | +0.9% | +0.2% |
-| scaled phonondb | +0.9% | +0.5% | +0.6% | -0.9% | +0.4% | +0.5% | +0.1% |
-| shell model VI | +2.6% | +4.5% | +8.0% | +3.8% | +2.2% | +0.3% | +0.1% |
+| file | +112% | +95% | +54% | +16% | +8.1% | +1.2% | +0.2% |
+| phonondb | +29% | +33% | +30% | +11% | +5.8% | +0.9% | +0.2% |
+| scaled phonondb | +1.6% | +2.6% | +1.4% | -0.8% | +0.4% | +0.5% | +0.1% |
+| shell model VI | +2.6% | +4.6% | +8.0% | +3.8% | +2.2% | +0.3% | +0.1% |
 
 The Cv of the shell model gives a Debye temperature of 161.9 K at 2 K
-(scaled curves 161.1 K, phonondb 148.8 K, file 125.7 K, measured 163(1)
+(scaled curves 162.4 K, phonondb 149.9 K, file 125.8 K, measured 163(1)
 K as T -> 0). At 100 K Cowley et al. give 5.0665 cal/(g atom K) for their
 model VI against 5.0465 measured (+0.4%, Table VI), the recalculated
 model +0.3% (Cv of Berg and Morrison).

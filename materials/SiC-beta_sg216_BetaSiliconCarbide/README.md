@@ -179,8 +179,8 @@ Mean Cv/Cp-1 over the measured points:
 Entropy at 298.15K against Kelley's 16.53(17) J/(K mol SiC) (3.95(4)
 cal): file +4.4%, phonondb +3.8% (against NIST-JANAF for beta SiC,
 16.610: +3.9% and +3.3%). Debye temperatures from Cp at 54.3K: measured
-1023K, file 936K, phonondb 956K. At 0K (E^2 below the grids): file
-1081K, phonondb 1047K. No measured T^3 coefficient or elastic Debye
+1023K, file 936K, phonondb 955K. At 0K (E^2 below the grids): file
+1036K, phonondb 1047K. No measured T^3 coefficient or elastic Debye
 temperature of SiC is among the sources read.
 
 Both sets of curves have Cv above Cp at every measured point, so both

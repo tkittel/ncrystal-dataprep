@@ -291,7 +291,7 @@ Eastman and Rodebush (circles) and NIST-JANAF (squares):
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cardona et al. 2007 (text) | | | 210 (T to 0) | | minimum 135 (about 20K) | | about 230 |
 | file | -2.3% | -1.3% | 169 | 141 | 148 | 196 | 231 |
-| shell model | -0.9% | -1.0% | 189 | 135 | 142 | 191 | 229 |
+| shell model | -0.9% | -1.0% | 189 | 134 | 142 | 191 | 229 |
 | phonondb | -3.1% | -1.7% | 179 | 147 | 152 | 198 | 235 |
 | Materials Project | -4.9% | -2.4% | 166 | 143 | 150 | 203 | 242 |
 
@@ -397,7 +397,7 @@ recalculated, its VDOS is in a figure only.
   (proposed): a choice for the maintainer, the default (keep) was taken
   (see `open.json`). If taken, the validation page is written for it.
 - The heat capacity below 100K: NIST-JANAF (entropy 41.30 J/(K mol) at
-  100K) matches the file (41.24), the shell model gives 42.90. Cardona et
+  100K) matches the file (41.24), the shell model gives 42.92. Cardona et
   al. give a lowest Debye temperature of 135K (shell model 132K, file
   139K, phonondb 144K, Materials Project 141K, all near 12K), with their
   data only in figures. The table of Parkinson and Quarrington 1954

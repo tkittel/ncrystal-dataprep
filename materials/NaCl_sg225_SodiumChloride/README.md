@@ -25,7 +25,7 @@
   293 K is -2% (Na) and -3% (Cl) from the values recommended by Butt et
   al. 1993 (file +9% and +13%), its entropy at 298.15 K -0.1% from Archer
   1992 (file +0.8%). Its heat capacity matches the measured one below 6 K
-  (-1.2 to +1.4%), but from 8 to 40 K its harmonic Cv is +6.6 to +10.9%
+  (-1.3 to +1.4%), but from 8 to 40 K its harmonic Cv is +6.7 to +10.9%
   above the measured Cp, 7 to 11 standard errors, which a harmonic Cv can
   not be (file +42 to +69% below 20 K). Its Debye temperature at 0 K, 314
   K, equals the calorimetric one by coincidence: fitted at 300 K, the
@@ -35,16 +35,16 @@
   fitted, with an rms deviation of 2.0%. The validation page is written
   for this proposed file as the data file.
 - **No candidate passes all checks.** The shell model II and phonondb fail
-  the heat capacity below 40 K (Cv above Cp by up to 11% and 29%), the
+  the heat capacity below 40 K (Cv above Cp by up to 11% and 30%), the
   shell model 2 of Raunio and Rolandson fails the msd at 293 K (-9% and
   -6% from Butt et al.) and lies 5 to 7% below the heat capacity under 6
   K. The shell model II is proposed as the best near room temperature,
   where the material is mostly used.
 - Also judged: the phonondb entry mp-22862 (PBEsol, with Born charges,
   `output/NaCl_sg225_SodiumChloride_phonondb.ncmat`): msd +1% and +4%,
-  entropy at 298.15 K -0.1%, equal at room temperature, but its transverse
+  entropy at 298.15 K 0.0%, equal at room temperature, but its transverse
   acoustic phonons are 6% below those measured at 80 K, so its heat
-  capacity is +19 to +29% from the measured one below 20 K, and it gives
+  capacity is +19 to +30% from the measured one below 20 K, and it gives
   the frequencies at 300 K with 4.0% rms (the shell model II 2.0%, a fit
   to them).
 - Alternative for cryogenic use: the shell model 2 of Raunio and Rolandson
@@ -316,10 +316,10 @@ Debye temperature of 314 K at 2.95 K. Cp - Cv is negligible here.
 | Cv/Cp - 1 | 2.95 K | 4.76 K | 10.29 K | 15.30 K | 19.97 K | 30.08 K | 39.67 K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | file | +64.4% | +64.5% | +65.0% | +54.2% | +41.5% | +22.2% | +13.6% |
-| shell model II (proposed) | +0.5% | +1.0% | +7.3% | +9.2% | +9.8% | +9.7% | +8.7% |
-| phonondb | +21.7% | +21.7% | +27.5% | +26.7% | +22.6% | +14.6% | +10.1% |
-| shell model 2 | -5.4% | -4.9% | +0.4% | +1.3% | +1.3% | +1.1% | +1.0% |
-| Materials Project | -5.6% | -4.9% | +5.5% | +11.7% | +13.1% | +10.8% | +8.3% |
+| shell model II (proposed) | +0.4% | +1.0% | +7.4% | +9.3% | +9.8% | +9.7% | +8.7% |
+| phonondb | +20.7% | +21.5% | +28.2% | +27.1% | +22.9% | +14.6% | +10.1% |
+| shell model 2 | -5.5% | -4.9% | +0.5% | +1.3% | +1.3% | +1.1% | +1.0% |
+| Materials Project | -6.3% | -5.0% | +6.0% | +12.0% | +13.3% | +10.9% | +8.4% |
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
@@ -329,11 +329,11 @@ Against Archer 1992 (Table 4), Cv/Cp - 1 and S/S - 1:
 
 | | 20 K | 40 K | 60 K | 100 K | 200 K | 298.15 K | 1000 K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| file | +41.1%, +52.3% | +12.2%, +24.2% | +4.9%, +13.7% | +1.3%, +7.1% | -3.0%, +2.5% | -4.6%, +0.8% | -24.8%, -5.1% |
+| file | +41.2%, +52.3% | +12.2%, +24.2% | +4.9%, +13.7% | +1.3%, +7.1% | -3.0%, +2.5% | -4.6%, +0.8% | -24.8%, -5.1% |
 | shell model II (proposed) | +9.6%, +8.4% | +7.5%, +8.8% | +4.2%, +6.8% | +1.3%, +4.3% | -3.0%, +1.2% | -4.6%, -0.1% | -24.8%, -5.6% |
-| phonondb | +22.4%, +25.0% | +8.8%, +14.7% | +3.8%, +9.0% | +0.8%, +4.8% | -3.1%, +1.3% | -4.7%, -0.1% | -24.8%, -5.6% |
-| shell model 2 | +1.1%, +0.5% | -0.1%, +0.5% | -0.8%, -0.1% | -1.1%, -0.6% | -3.6%, -1.7% | -4.9%, -2.4% | -24.8%, -6.8% |
-| Materials Project | +12.8%, +10.0% | +7.1%, +9.7% | +3.2%, +6.6% | +0.7%, +3.7% | -3.1%, +0.8% | -4.7%, -0.5% | -24.8%, -5.8% |
+| phonondb | +22.6%, +25.4% | +8.8%, +14.8% | +3.8%, +9.1% | +0.8%, +4.8% | -3.1%, +1.3% | -4.7%, 0.0% | -24.8%, -5.6% |
+| shell model 2 | +1.1%, +0.6% | -0.1%, +0.5% | -0.8%, -0.1% | -1.1%, -0.6% | -3.6%, -1.7% | -4.9%, -2.4% | -24.8%, -6.8% |
+| Materials Project | +13.1%, +10.3% | +7.1%, +9.8% | +3.2%, +6.7% | +0.7%, +3.7% | -3.1%, +0.8% | -4.7%, -0.5% | -24.8%, -5.8% |
 
 Against NIST-JANAF the entropy implies phonon energies +5.5% (file),
 +3.9% (phonondb), +0.1% (shell model 2), +3.1% (Materials Project) and

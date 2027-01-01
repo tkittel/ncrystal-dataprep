@@ -224,9 +224,9 @@ files with the curves, from `scripts/plots.py`):
 | | Mg | O | H [classical] | measured/curves: Mg, O, D |
 | --- | --- | --- | --- | --- |
 | measured (Uiso, D) | 2.63 | 2.85 | 8.53 (one of three sites), 9.31 (as one site) | |
-| old file | 2.94 | 3.06 | 17.3 [18.5] | 0.89, 0.93, 0.49-0.50 |
+| old file | 2.94 | 3.06 | 17.3 [18.6] | 0.89, 0.93, 0.49-0.50 |
 | phonondb P-3m1 | 2.35 | 2.37 | 17.1 [18.3] | 1.12, 1.20, 0.50-0.51 |
-| phonondb C2 | 2.39 | 2.37 | 17.7 [18.9] | 1.10, 1.20, 0.48-0.49 |
+| phonondb C2 | 2.39 | 2.37 | 17.7 [19.0] | 1.10, 1.20, 0.48-0.49 |
 
 ![Rise of the msd from 313K](results/plots/msd_rise.svg)
 

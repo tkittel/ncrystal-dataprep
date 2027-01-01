@@ -30,16 +30,16 @@
   data file.
 - Alternative: the VDOS of the phonondb entry mp-22916 (PBEsol,
   with Born charges, `output/NaBr_sg225_SodiumBromide_phonondb.ncmat`):
-  +11 to +28% from the low temperature heat capacity, msd +17% (Na) and
+  +11 to +27% from the low temperature heat capacity, msd +17% (Na) and
   +1% (Br), measured frequencies with an rms deviation of 4.2% (transverse
   acoustic modes 4.9% low on average).
 - Also judged: the force constants of the Materials Project (mp-22916,
   pheasy, with Born charges, `output/NaBr_sg225_SodiumBromide_mp.ncmat`):
   shear waves 20% slower than the ultrasonic ones, rms 6% from the
-  measured frequencies, +14 to +69% from the low temperature heat
+  measured frequencies, +15 to +68% from the low temperature heat
   capacity, msd +21% (Na) and +8% (Br). It loses to the shell model and
   phonondb on all of these. Only the entropy at 298.15 K is closer
-  (phonon energies -0.3%, shell model -1.2%, phonondb -1.1%).
+  (phonon energies -0.2%, shell model -1.2%, phonondb -1.1%).
 
 ## Review of the existing file
 
@@ -189,8 +189,8 @@ temperatures and as Cv/Cp - 1:
 | --- | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 | +98% | +97% | +60% | +28% | 179 K |
 | shell model II | +6% | +6% | +3% | +4% | 221 K |
-| phonondb | +27% | +27% | +21% | +14% | 208 K |
-| Materials Project | +67% | +66% | +35% | +18% | 190 K |
+| phonondb | +26% | +27% | +22% | +14% | 208 K |
+| Materials Project | +66% | +65% | +36% | +18% | 190 K |
 
 The elastic constants measured at 4 K (Reid et al., Table V) give 224.4 K,
 as Birch et al. find (224.6 K). The shell model, fitted at 295 K, gives
@@ -205,7 +205,7 @@ Heat capacity and entropy against NIST-JANAF:
 The entropy implies phonon energies +5.1%, +3.1% and +1.1% from those of
 the file at 100, 200 and 298.15 K, +2.1%, +0.6% and -1.2% from those of the
 shell model, +2.6%, +0.8% and -1.1% from those of phonondb and +3.5%,
-+1.6% and -0.3% from those of the Materials Project. The
++1.6% and -0.2% from those of the Materials Project. The
 measurements of Gardner and Taylor 1964 from 7 to 300 K behind the table
 would test the range from 20 to 100 K, where the candidates differ most
 apart from the lowest temperatures (papers wanted).

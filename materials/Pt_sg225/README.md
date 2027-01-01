@@ -99,20 +99,20 @@ et al. 1988 (msd 0.00405(25) Aa^2 at 293 K):
 | rms, phonons at 90 K [THz] | | 0.060 | 0.039 | 0.030 | 0.059 |
 | rms, T1 branch [THz] | | 0.032 | 0.028 | 0.030 | 0.120 |
 | rms, 473 K [THz] | | 0.116 | 0.104 | 0.096 | 0.103 |
-| Cv/(Cp-gamma T)-1, 2 K | +2.3% | -2.8% | -4.1% | -3.2% | -0.6% |
-| 4 K | +2.4% | -1.3% | -1.8% | -0.9% | +1.4% |
+| Cv/(Cp-gamma T)-1, 2 K | +2.3% | -2.6% | -3.9% | -3.0% | -0.5% |
+| 4 K | +2.4% | -1.2% | -1.8% | -0.9% | +1.4% |
 | 10 K | +2.2% | +1.3% | +2.6% | +3.4% | +0.7% |
 | 20 K | +3.8% | +5.0% | +4.6% | +5.3% | -0.3% |
 | 25 K | +4.2% | +5.3% | +4.8% | +5.1% | +0.8% |
 | 50 K | +1.8% | +2.0% | +2.1% | +1.8% | +0.8% |
 | 100 K | +1.8% | +1.7% | +1.9% | +1.7% | +1.5% |
 | 298.15 K | +0.9% | +0.8% | +0.9% | +0.8% | +0.8% |
-| Debye temperature at 0 K [K] | 233.1 | 237.2 | 238.5 | 237.7 | 235.6 |
+| Debye temperature at 0 K [K] | 233.1 | 236.7 | 238.0 | 237.2 | 235.1 |
 | msd at 293.15 K [Aa^2] | 0.00440 | 0.00439 | 0.00439 | 0.00440 | 0.00432 |
 
 The file, digitised from the curve of the 6 neighbour model, and that
 model computed here differ below 10 K (Debye temperature at 0 K 233.1
-against 238.5 K): the digitised curve has more weight at the lowest
+against 238.0 K): the digitised curve has more weight at the lowest
 energies. Above 50 K all models and the file agree within 0.3% in Cv and give the
 same msd (8% above Butt et al., 1.4 standard deviations). At 10 to 25 K
 the models fitted to the measured T1 branch are 3 to 5% above the

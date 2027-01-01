@@ -178,7 +178,7 @@ Phonon energies implied by the entropy, relative to each curve:
 | NCrystal 4.4.6 (120K) | +5.3% | +3.4% | +1.1% | -2.0% | -5.7% | -6.9% |
 | 205K | +12.8% | +9.5% | +7.0% | +3.8% | -0.2% | -1.4% |
 | 205K extrapolated to 293K | +18.9% | +15.4% | +12.8% | +9.4% | +5.1% | +3.9% |
-| 120K curve scaled to the entropy at 298.15K | +13.0% | +11.0% | +8.6% | +5.3% | +1.2% | 0.0% |
+| 120K curve scaled to the entropy at 298.15K | +13.1% | +11.0% | +8.6% | +5.3% | +1.2% | 0.0% |
 
 The 120K curve is right near 150K, close to the temperature of its force
 constants. The 205K curve is not right at 205K by the entropy, but near

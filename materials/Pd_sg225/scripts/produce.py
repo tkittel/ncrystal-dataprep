@@ -180,13 +180,13 @@ References:
 # the msd at 293K against the measured one, the Debye temperature at 0K,
 # the heat capacity against Arblaster less gamma T (range of the rows).
 quoted = { 'MP1' : { 'T' : '120K', 'rms' : '1.5%', 'msd' : '0.00556',
-                     'dmsd' : '2.4% below', 'th0' : '278',
-                     'c520' : '4.2% below to 0.5% above',
+                     'dmsd' : '2.4% below', 'th0' : '274',
+                     'c520' : '4.0% below to 0.5% above',
                      'c2060' : '0.5 to 2.5% above' },
            'MP2' : { 'T' : '296K', 'rms' : '1.6%', 'msd' : '0.00568',
-                     'dmsd' : '0.3% below', 'th0' : '273',
-                     'c520' : '0.2% below to 2.1% above',
-                     'c2060' : '2.1 to 5.3% above' } }
+                     'dmsd' : '0.3% below', 'th0' : '270',
+                     'c520' : '0.2% below to 2.2% above',
+                     'c2060' : '2.2 to 5.3% above' } }
 
 def fill( text ):
     # Paragraphs refilled to 78 columns (80 in the data file).

@@ -145,7 +145,7 @@ mol of PbO divided by 2). Mean Cv/Cp - 1 over the points in each range
 Cp - Cv is small below 100K, so both curves have slightly too many low
 energy modes (1 to 1.5% in Cv), and they differ by 0.4%. From 150K Cv
 falls below Cp, as expected from thermal expansion. From 51 to 298.15K
-their entropy is -0.1% and -0.3% from that measured by King, but at
+their entropy is -0.1% and -0.4% from that measured by King, but at
 298.15K it is +3.1% and +2.8% from his total of 16.1(2) cal/(K mol), which
 holds 2.78 cal/(K mol) extrapolated below 51K with a Debye plus Einstein
 function. The difference lies below 51K, where no heat capacity is held

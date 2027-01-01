@@ -119,7 +119,7 @@ largest deviations along [zz1]):
 
 Against the curve of the file, the model has the same mean energy
 (18.02 meV), msd at 293K 0.00653 against 0.00664 Aa^2 (-1.7%, still
-+5.3% against Butt et al.), a Debye temperature at 0K of 265 against
++5.3% against Butt et al.), a Debye temperature at 0K of 262 against
 253K, mean Cv/(Cp - gamma T) - 1 of +3.2%, +4.8% and +6.6% at 30-50,
 50-100 and 200-300K (file +3.6%, +4.9%, +6.5%), phonon energies from the
 entropy less gamma T +7.6% at 298.15K (file +7.7%), and Bragg cross

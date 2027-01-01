@@ -35,7 +35,7 @@
   keeps the VDOS of NCrystal 4.4.6 until the maintainer decides).
 - Alternative: the VDOS of the shell model of Buyers 1967, which
   reproduces the measured frequencies best (LO top 52.3 meV), fits the
-  JANAF entropy best and the heat capacity below 20K within 1.2% on
+  JANAF entropy best and the heat capacity below 20K within 1.0% on
   average (Debye temperature 489K), but has msd 4-6% below the measured
   values (`output/NaF_sg225_SodiumFlouride_buyers.ncmat`). The file is
   45 to 48% above the heat capacity below 20K.
@@ -252,12 +252,12 @@ measured Cp is compared with Cv directly:
 | Cv/Cp - 1 | 2-5 K | 5-10 K | 10-20 K | Debye temperature at 0 K |
 | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 (OCLIMAX, grid from 13.5 meV) | +46.9% | +48.3% | +44.7% | 429 K |
-| phonondb (proposed) | +13.8% | +13.9% | +14.1% | 468 K |
-| shell model VI | -0.4% | -1.2% | -1.0% | 489 K |
+| phonondb (proposed) | +13.1% | +14.4% | +14.4% | 468 K |
+| shell model VI | -1.0% | -0.8% | -0.7% | 489 K |
 | measured | | | | 488(2) K |
 
 (Means over the measured points in each range, 12, 16 and 29 points.
-Single points: phonondb +11.7 to +16.3%, shell model -2.7 to +0.7%.)
+Single points: phonondb +11.9 to +16.8%, shell model -2.4 to +1.0%.)
 Only the shell model is within the scatter. phonondb has acoustic modes
 about 4.5% too slow (Cv scales as the inverse cube of the sound
 velocities), as its TA frequency at X (4.19 THz against 4.39(4)

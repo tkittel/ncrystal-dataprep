@@ -9,7 +9,7 @@ values recommended by Butt et al. (1993), and their entropy at 298.15K is
 -0.1% from the evaluation of Archer (1992). Their heat capacity matches the
 measured one below 6K, but from 8 to 40K it is +7% to +11% above it (7 to
 11 standard errors), more than a harmonic heat capacity may be. The PBEsol
-phonons of phonondb (mp-22862) give +19% to +29% below 20K, and +1% and +4%
+phonons of phonondb (mp-22862) give +19% to +30% below 20K, and +1% and +4%
 in the displacements. The shell model of Raunio and Rolandson (1970),
 fitted at 80K, gives -7% to +3% below 20K, but displacements -9% and -6%.
 No curves match both ends.

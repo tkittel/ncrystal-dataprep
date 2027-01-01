@@ -93,7 +93,7 @@ The same against Arblaster 2013 (Cp and S of Table 8, first range 5 to
 | gamma T | -25.9% | -7.6% | +7.8% | +4.4% | +2.1% | +2.5% | +4.0% | -1.9% | +4.3% | +2.7% | +2.9% |
 | gamma T/2.90 (from 20K) | | | -13.7% | -3.6% | -2.3% | -2.5% | -3.4% | | -9.2% | -4.0% | -3.2% |
 
-Single temperatures (gamma T): 5K -25.9%, 10K -14.9%, 15K -0.3%, 20K
+Single temperatures (gamma T): 5K -25.9%, 10K -14.9%, 15K -0.2%, 20K
 +7.1%, 25K +8.5%, 30K +6.8%. Entropy at 10K -19%, 15K -9.7%.
 
 ![Heat capacity and entropy](results/plots/heatcapacity.svg)
@@ -123,7 +123,7 @@ Against Arblaster 2013 (Cp - gamma T), with 5 to 15K:
   values: Cv 26% too low at 5K and 15% at 10K, Debye temperature of the
   curve 385K and 371K against 349K and 352K.
 - From 10 to 20K it agrees with the points of Gerstein et al. (-1.4%),
-  and with Arblaster from 15K (-0.3% at 15K). From 20 to 30K it is 7% above Cp -
+  and with Arblaster from 15K (-0.2% at 15K). From 20 to 30K it is 7% above Cp -
   gamma T, the full electronic part being expected there: a little too
   soft.
 - From 30 to 350K it lies between the two limits of the electronic part
@@ -184,15 +184,15 @@ Arblaster 2013 and Gerstein et al. less gamma T, as above:
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | measured | 345.3(1.0)K | | | | | | | | | | | |
 | file | 386K | -25.9% | -7.6% | +7.8% | +4.4% | +2.1% | +2.5% | +4.0% | -1.9% | +4.3% | +2.7% | +2.9% |
-| Table III, calculated | 352K | -1.5% | +8.7% | +13.2% | +6.1% | +2.6% | +2.6% | +4.1% | +10.4% | +6.9% | +3.7% | +3.3% |
+| Table III, calculated | 348K | -1.3% | +8.7% | +13.2% | +6.1% | +2.6% | +2.6% | +4.1% | +10.5% | +6.9% | +3.7% | +3.3% |
 | file, gamma T/2.90 | | | | -13.7% | -3.6% | -2.3% | -2.5% | -3.4% | | -9.2% | -4.0% | -3.2% |
 | calculated, gamma T/2.90 | | | | -9.4% | -2.0% | -1.8% | -2.4% | -3.3% | | -6.9% | -3.0% | -2.9% |
 
-Single temperatures (Arblaster, gamma T), calculated: 5K -1.5%, 10K
-+5.4%, 15K +11.9%, 20K +13.8%, 25K +12.6%, 30K +9.5%. Against the points
-of Gerstein et al. (gamma T): +0.5%, +11.5%, +11.7%, +4.5%, +2.3%, +2.5%,
+Single temperatures (Arblaster, gamma T), calculated: 5K -1.3%, 10K
++5.5%, 15K +11.9%, 20K +13.8%, 25K +12.6%, 30K +9.5%. Against the points
+of Gerstein et al. (gamma T): +0.7%, +11.5%, +11.8%, +4.5%, +2.3%, +2.5%,
 +4.5% over the ranges of the first table. Debye temperatures from Cv,
-calculated (Arblaster): 351K at 5K, 346K at 10K, 331K at 15K, 317K at
+calculated (Arblaster): 350K at 5K, 346K at 10K, 331K at 15K, 317K at
 20K, 307K at 30 and 40K, 311K at 60K, 315K at 100K (measured 349, 352,
 344, 331, 317, 314, 316, 325K).
 
@@ -201,7 +201,7 @@ B at 300K 0.777 Aa^2 (Saw et al. 0.68(2), +14.3%, 4.9 sd), at 295K 0.765
 Sears and Shelley 1991, fitted to the spectrum of the paper, 0.770 at
 300K.
 
-- The Debye temperature at 0K of the calculated curve is 352K, 1.9% above
+- The Debye temperature at 0K of the calculated curve is 348K, 0.7% above
   the 345.3(1.0)K of Tsang et al. and close to the 352.2K selected by
   Arblaster, and it fits below 10K, where the file is 15 to 26% low. This settles the origin of the fault of the file below 15K: its
   grid starts at 4.18 meV, and the E^2 law from there is too stiff.
@@ -265,16 +265,16 @@ Aa^2):
 
 | delta1, delta3 [N/m] | theta0 | B 295K | B 300K | Cv 5-10K | 10-20K | 20-30K | 30-60K | 60-100K | 100-200K | 200-298K | S 20K | S 50K | S 100K | S 298K |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0, 0 | 378K | 0.657 | 0.667 | -20.5% | -18.4% | -22.7% | -14.3% | -2.6% | +1.5% | +3.8% | -20.6% | -15.2% | -5.6% | -0.1% |
-| 9.91, 0 | 364K | 0.699 | 0.710 | -10.5% | -7.4% | -10.6% | -6.0% | -0.5% | +1.8% | +3.8% | -9.4% | -6.4% | -1.9% | +1.2% |
-| 0, -3.12 | 373K | 0.665 | 0.676 | -17.2% | -15.3% | -20.3% | -13.1% | -2.4% | +1.5% | +3.8% | -17.7% | -13.9% | -5.1% | +0.1% |
-| 9.91, -3.12 | 321K | 0.753 | 0.765 | +27.1% | +20.7% | +2.1% | -2.8% | -0.1% | +1.8% | +3.8% | +13.9% | -1.5% | -0.4% | +1.7% |
+| 0, 0 | 374K | 0.657 | 0.667 | -20.3% | -18.3% | -22.6% | -14.3% | -2.6% | +1.5% | +3.8% | -20.6% | -15.2% | -5.6% | -0.1% |
+| 9.91, 0 | 359K | 0.699 | 0.710 | -10.3% | -7.3% | -10.6% | -6.0% | -0.5% | +1.8% | +3.8% | -9.3% | -6.4% | -1.9% | +1.2% |
+| 0, -3.12 | 369K | 0.665 | 0.676 | -17.0% | -15.2% | -20.3% | -13.1% | -2.4% | +1.5% | +3.8% | -17.7% | -13.9% | -5.1% | +0.1% |
+| 9.91, -3.12 | 317K | 0.753 | 0.765 | +27.4% | +20.7% | +2.2% | -2.8% | -0.1% | +1.8% | +3.8% | +13.9% | -1.5% | -0.4% | +1.7% |
 | curve of the file | 386K | 0.734 | 0.745 | -25.9% | -7.6% | +7.8% | +4.4% | +2.1% | +2.5% | +4.0% | -1.9% | +4.3% | +2.7% | +2.9% |
 
 Measured: theta0 345.3(1.0)K (Tsang et al.), 352.2K (Arblaster). Below
 100K the result depends wholly on the two missing constants: with both
 zero Cv is 14 to 23% too low from 5 to 60K, with both axial 21 to 27% too
-high below 20K, and theta0 spans 321 to 378K, which brackets the measured
+high below 20K, and theta0 spans 317 to 374K, which brackets the measured
 value. Above 100K all agree within 0.3% (the electronic part decides
 there, see above). Choosing delta1 and delta3 to fit the heat capacity
 would be an adjustment, not the published model. They act through the
@@ -326,8 +326,8 @@ terms, not used for Sc).
   fixes that but is 5 to 14% too soft from 10 to 30K and gives B 14%
   above Saw et al. Question in `open.json`.
 - The Born-von Karman model of Wakabayashi et al. 1982 does not give a
-  VDOS without the delta1 and delta3 the paper leaves out (theta0 321 to
-  378K for plausible values): no candidate. Own DFT phonons remain the
+  VDOS without the delta1 and delta3 the paper leaves out (theta0 317 to
+  374K for plausible values): no candidate. Own DFT phonons remain the
   candidate to build.
 
 ## References

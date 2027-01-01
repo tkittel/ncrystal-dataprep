@@ -24,7 +24,7 @@
 - **Proposed** (`output/PbO-alpha_sg129_Litharge_phonondb.ncmat`, a
   decision for the maintainer): the curves of phonondb at NIMS, not
   scaled. Nearly the same curves above 2 meV, msd Pb 0.0178, O 0.0208 Aa^2, and entropy
-  closer to JANAF (3.0% instead of 6.4% in phonon energy at 298K). The
+  closer to JANAF (3.0% instead of 6.5% in phonon energy at 298K). The
   heat capacity measured by King 1958 from 53 to 296K confirms it: Cv of
   phonondb within 0.5% of Cp from 53 to 100K, the curves of NCrystal 4.4.6
   1 to 2% above (too soft).
@@ -136,7 +136,7 @@ The shapes agree with the neutron values. `compare.check_uij` (d>0.5 Aa,
 | S at 298.15K [J/(K mol atoms)] | 34.53 | 33.80 | 33.16 (JANAF), 32.64(42) (King) |
 | S(298.15K) - S(51K) [J/(K mol atoms)] | 27.25 | 27.01 | 27.43 (King) |
 | Debye temperature at 0K | 94K | 117K | |
-| phonon energies from S, 100/298/700K | +18.8/+6.4/-2.8% | +13.2/+3.0/-5.8% | |
+| phonon energies from S, 100/298/700K | +18.8/+6.5/-2.8% | +13.3/+3.0/-5.8% | |
 
 ![VDOS](results/plots/vdos.svg)
 

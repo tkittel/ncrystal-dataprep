@@ -500,9 +500,9 @@ reason = "Phonon spectrum of the eighth neighbour force constants MP1 that \
 Miiller and Brockhouse 1971 fitted to the phonons they measured at 120 K \
 (within 1.5% rms). Above about 20 K it is the spectrum of Pd_sg225.ncmat \
 (entropy within 0.03% at 120 and 296 K). Below, its heat capacity is closer \
-to the measured one (1.6 to 4.2% below at 5 to 10 K, within 1.6% at 10 to 20 \
+to the measured one (1.5 to 4.0% below at 5 to 10 K, within 1.5% at 10 to 20 \
 K, against 2.3 to 5.8% below for Pd_sg225.ncmat), with a Debye temperature \
-at 0 K of 278 K (274.5(2.5) K of Furukawa et al. 1974)."
+at 0 K of 274 K (274.5(2.5) K of Furukawa et al. 1974)."
 extra = true
 
 [[datafile]]
@@ -547,7 +547,7 @@ Debye temperature at 0 K of Pd_sg225.ncmat is 272 K. Its Cv is 2 to 6% below \
 Cp - gamma T from 5 to 20 K, where gamma T is 79 to 19% of Cp, within 2.3% \
 from 20 to 60 K, and 1.5 to 3.4% above from 60 to 298 K. The spectrum of the \
 force constants fitted at 120 K by Miiller and Brockhouse 1971 (on request) \
-is the same above 20 K, and closer below (within 1.6% at 10 to 20 K). That \
+is the same above 20 K, and closer below (within 1.5% at 10 to 20 K). That \
 of 296 K (on request) is 2 to 5% above from 20 to 100 K. Cp - Cv (0.3% at 60 \
 K, 2.9% at 300 K, from Table 10 of Miiller and Brockhouse) is not removed: \
 with it, and gamma T, the curve exceeds Cp by 2.9% at 100 K and 5.6% at 298 \

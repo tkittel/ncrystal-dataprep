@@ -29,7 +29,7 @@
   Sangster et al.) within 0.1%, those of the ultrasonic measurement of
   Yoneda 1990 within 1.4%, the LO
   frequencies of Sangster et al. within 0.9 THz (rms 0.43), Cv/Cp-1
-  against the measurements of Barron et al. (1959) of +4.1% at 10K, +4.0%
+  against the measurements of Barron et al. (1959) of +4.3% at 10K, +4.2%
   at 20K, +2.7% at 50K, +2.2% at 100K and +0.2% at 270K (the excess of
   room temperature phonons, see Choice), -1.0% against NIST-JANAF at
   298.15K, S(298.15K) +0.5%, msd at 293K Mg 0.00381 and O 0.00412 Aa^2
@@ -45,19 +45,19 @@
   al. (2008), is 5 to 17% above all candidates from 0.5 to 1.4 nm
   (`xs_cold.svg`), where the candidates differ by 2% at most.
 - **Materials Project** (mp-1265, pheasy, with Born charges,
-  `output/..._mp.ncmat`, extra file): Cv/Cp-1 +4.0% at 20K, +5.4% at 50K,
+  `output/..._mp.ncmat`, extra file): Cv/Cp-1 +4.2% at 20K, +5.4% at 50K,
   +3.4% at 100K, msd Mg 0.00394, O 0.00398 (ratio 1.01), C44 shear waves
   3.4% slow, LO within 1.2 THz of the measured ones.
 - **phonondb** (mp-1265, PBEsol, with Born charges,
   `output/..._phonondb.ncmat`, extra file): the same force constants as
   the curves of NCrystal 4.4.6, but without their OCLIMAX artefacts.
-  Cv/Cp-1 +12.2% at 20K, +14.0% at 50K, +7.8% at 100K, S(298.15K) +3.4%, msd 0.00409 and 0.00408 (ratio 1.00),
+  Cv/Cp-1 +12.4% at 20K, +14.1% at 50K, +7.8% at 100K, S(298.15K) +3.4%, msd 0.00409 and 0.00408 (ratio 1.00),
   C44 shear waves 4.5% slow.
 - Validation for ncrystal-datalib written (total_xs, heat_capacity,
   entropy, msd of Mg and O, vdos without data, dispersion).
 - The measured heat capacity of Barron, Berg and Morrison (1959), 9.8 to
   270K, confirms D: from 40 to 270K its Cv is within 2.9% of it (+2.7% at
-  50K, Materials Project +5.4%, phonondb +14.0%), and below 30K 4% high
+  50K, Materials Project +5.4%, phonondb +14.1%), and below 30K 4% high
   like the Materials Project, as expected for room temperature phonons
   (see Choice). Thiyagarajan et al. (1998) is not held: it would not
   decide between the candidates (see Sources).
@@ -280,19 +280,19 @@ Sangster et al. (rms and largest deviation of 18 points):
 | VDOS | Cv 20K | Cv 50K | Cv 100K | Cv 200K | Cv 298K | S 100K | S 298K | msd Mg/O | sound (Sangster) | sound (Yoneda) | LO rms/max (THz) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | NCrystal 4.4.6 | +137% | +43% | +13.0% | +3.4% | +0.7% | +25% | +6.1% | 0.00488/0.00487 | | | |
-| phonondb | +12.5% | +14.1% | +7.7% | +2.4% | +0.2% | +10.3% | +3.4% | 0.00409/0.00408 | -4.5% | -4.9% | 0.61/-1.36 |
-| Materials Project | +4.2% | +5.4% | +3.3% | +0.7% | -0.7% | +4.2% | +1.2% | 0.00394/0.00398 | +4.1% | +3.8% | 0.44/-1.16 |
-| shell A | +3.6% | -1.1% | +2.3% | +1.0% | -0.6% | +0.9% | +1.0% | 0.00363/0.00443 | +0.1% | -1.5% | 0.80/+2.13 |
-| shell B | +4.3% | +5.3% | +5.8% | +2.0% | -0.1% | +5.8% | +2.6% | 0.00388/0.00424 | +0.1% | -1.5% | 0.70/+1.44 |
-| shell C | +3.1% | -2.7% | -1.1% | -0.6% | -1.3% | -1.9% | -0.8% | 0.00363/0.00426 | +0.1% | -1.4% | 0.51/+1.21 |
-| **shell D** | +4.3% | +2.7% | +2.2% | +0.2% | -1.0% | +2.4% | +0.5% | 0.00385/0.00416 | -0.1% | -1.4% | 0.43/+0.93 |
-| shell E | +3.9% | +2.5% | +1.9% | +0.1% | -1.1% | +2.2% | +0.4% | 0.00383/0.00413 | -0.1% | -1.4% | 0.41/+0.90 |
-| shell F | -0.7% | +0.5% | +0.4% | -0.7% | -1.5% | +0.5% | -0.6% | 0.00387/0.00395 | +4.5% | +3.0% | 0.34/+0.82 |
-| shell G | +0.5% | +1.4% | +1.2% | -0.3% | -1.3% | +1.3% | -0.1% | 0.00389/0.00397 | +1.7% | +1.3% | 0.31/+0.66 |
+| phonondb | +12.7% | +14.1% | +7.8% | +2.4% | +0.2% | +10.3% | +3.4% | 0.00409/0.00408 | -4.5% | -4.9% | 0.61/-1.36 |
+| Materials Project | +4.4% | +5.4% | +3.3% | +0.7% | -0.7% | +4.2% | +1.2% | 0.00394/0.00398 | +4.1% | +3.8% | 0.44/-1.16 |
+| shell A | +3.8% | -1.1% | +2.3% | +1.0% | -0.6% | +0.9% | +1.0% | 0.00363/0.00443 | +0.1% | -1.5% | 0.80/+2.13 |
+| shell B | +4.5% | +5.3% | +5.8% | +2.0% | -0.1% | +5.8% | +2.6% | 0.00388/0.00424 | +0.1% | -1.5% | 0.70/+1.44 |
+| shell C | +3.3% | -2.7% | -1.0% | -0.6% | -1.3% | -1.9% | -0.8% | 0.00363/0.00426 | +0.1% | -1.4% | 0.51/+1.21 |
+| **shell D** | +4.4% | +2.7% | +2.2% | +0.2% | -1.0% | +2.4% | +0.5% | 0.00385/0.00416 | -0.1% | -1.4% | 0.43/+0.93 |
+| shell E | +4.1% | +2.6% | +1.9% | +0.1% | -1.1% | +2.2% | +0.4% | 0.00383/0.00413 | -0.1% | -1.4% | 0.41/+0.90 |
+| shell F | -0.5% | +0.5% | +0.5% | -0.7% | -1.5% | +0.5% | -0.6% | 0.00387/0.00395 | +4.5% | +3.0% | 0.34/+0.82 |
+| shell G | +0.6% | +1.5% | +1.2% | -0.3% | -1.3% | +1.3% | -0.1% | 0.00389/0.00397 | +1.7% | +1.3% | 0.31/+0.66 |
 
 Cv at 20 and 50K and the msd of the shell models are from the mesh sums
-(the proposed file, with E^2 below 3 meV, gives +4.0% at 20K for D, the
-extra files +4.0% and +12.2%), Cv of NCrystal 4.4.6 from its file. The
+(the proposed file, with E^2 below 3 meV, gives +4.2% at 20K for D, the
+extra files +4.2% and +12.4%), Cv of NCrystal 4.4.6 from its file. The
 msd of the shell models are at 300K (293K for the rest, through
 NCrystal). Measured msd at room temperature: Mg 0.00386
 (Zuo), 0.00400 and 0.00420 (Tsirelson, X-ray and electron), 0.00395
@@ -324,10 +324,10 @@ Cv/Cp-1:
 
 | VDOS | 4K | 10K | 20K | 30K | 50K | 70K | 90K | 100K | 200K | 270K | 300K | 320K |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NCrystal 4.4.6 | +462% | +313% | +136% | +84% | +43% | +21% | +7.8% | +6.4% | +3.2% | +1.4% | +0.3% | -0.1% |
-| **shell D** | +4.3% | +1.4% | +3.8% | +4.3% | +3.3% | -0.2% | -4.7% | -3.8% | 0.0% | -0.5% | -1.4% | -1.6% |
-| Materials Project | -2.7% | -0.1% | +3.8% | +5.3% | +6.0% | +1.9% | -3.4% | -2.6% | +0.5% | -0.2% | -1.1% | -1.3% |
-| phonondb | +4.3% | +6.8% | +12.1% | +14.7% | +14.7% | +8.3% | +1.3% | +1.5% | +2.1% | +0.8% | -0.3% | -0.6% |
+| NCrystal 4.4.6 | +470% | +313% | +136% | +84% | +43% | +21% | +7.8% | +6.4% | +3.2% | +1.4% | +0.3% | -0.1% |
+| **shell D** | +3.9% | +1.6% | +4.0% | +4.3% | +3.3% | -0.2% | -4.7% | -3.8% | 0.0% | -0.5% | -1.4% | -1.6% |
+| Materials Project | -3.0% | +0.4% | +4.0% | +5.4% | +6.1% | +1.9% | -3.3% | -2.6% | +0.5% | -0.2% | -1.1% | -1.3% |
+| phonondb | +4.0% | +7.3% | +12.2% | +14.8% | +14.8% | +8.3% | +1.3% | +1.5% | +2.1% | +0.8% | -0.3% | -0.6% |
 
 Gmelin's Cp agrees with Barron et al. within 1% from 15 to 50K and from
 200 to 270K (+2.6% at 10K), and his Debye temperature at 0K, 945(1)K,
@@ -354,9 +354,9 @@ cut-off, the candidates differ from each other by 1.7% at most at 293K
 - Shell model D: it is set by the measured elastic and dielectric
   constants, with two parameters fitted to the measured phonons, and it is the model Sangster et al. compare with
   the heat capacity of Barron et al. (Debye temperatures, their Fig. 4,
-  good agreement). Against Barron et al. it is +4.0% at 20K, +2.7% at
-  50K and +2.2% at 100K, the Materials Project +4.0%, +5.4% and +3.4%,
-  phonondb +12.2%, +14.0% and +7.8%. E is nearly identical to D. F and G
+  good agreement). Against Barron et al. it is +4.2% at 20K, +2.7% at
+  50K and +2.2% at 100K, the Materials Project +4.2%, +5.4% and +3.4%,
+  phonondb +12.4%, +14.1% and +7.8%. E is nearly identical to D. F and G
   are closer to the measured Cp (within 1.5% from 20 to 100K), but they are
   not fitted to the elastic constants. Against those of Table 4 of
   Sangster et al. their sound velocities are 4.5% and 1.7% too fast, but
@@ -364,8 +364,8 @@ cut-off, the candidates differ from each other by 1.7% at most at 293K
   studies within 1.2 GPa) F is 3.0% too fast and G within 1.3%, as close
   as D (1.4%, its longitudinal waves slow). So the elastic constants do
   not decide between D and G. G gives an O/Mg msd ratio of 1.02
-  (measured 1.09, D 1.08) and Cv 0.5% above Cp at 20K, below the 2.6%
-  expected of room temperature phonons (next point), D 4.0%, above it. A gives an O/Mg msd ratio of 1.22 (measured 1.09), B a too
+  (measured 1.09, D 1.08) and Cv 0.6% above Cp at 20K, below the 2.6%
+  expected of room temperature phonons (next point), D 4.2%, above it. A gives an O/Mg msd ratio of 1.22 (measured 1.09), B a too
   soft VDOS (+5.3% at 50K), and C Cv below the measured Cp from 40 to 100K
   (-2.7% at 50K), which harmonic room temperature phonons can not give.
 - Anharmonicity: the measured phonons and elastic constants are at room
@@ -375,8 +375,8 @@ cut-off, the candidates differ from each other by 1.7% at most at 293K
   Cp of Barron et al. and 949K from the elastic constants at 0K. The
   ultrasonic constants of Yoneda 1990 give 938.4K at room temperature. So
   a VDOS of room temperature phonons must give Cv 2.6% ((946/938)^3) to
-  3.9% ((946/934)^3) above the measured Cp below 30K. D gives +4.1% at 10K
-  and +4.0% at 30K, at the upper end, with the excess falling as the
+  3.9% ((946/934)^3) above the measured Cp below 30K. D gives +4.3% at 10K
+  and +4.1% at 30K, at the upper end, with the excess falling as the
   temperature rises (+2.2% at 100K, +0.2% at 270K). Barron et al. give 0.5% for the change of the Debye temperature
   by thermal expansion alone up to 270K, so most of the stiffening on
   cooling is explicit anharmonicity. Cp-Cv is 0.9% at 270K (Barron et al.,
