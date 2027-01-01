@@ -81,10 +81,12 @@ def softening( E, g, T, S, gamma = 0.0 ):
     # measured entropies S (J/(K mol atoms), electronic part gamma*T removed):
     # the factor 1 + f by which all its energies must be scaled for its
     # harmonic entropy to equal S (scaling E by 1 + f is T divided by 1 + f).
+    # NaN where S is not finite.
     T = np.asarray( T, dtype = float )
     sm = np.asarray( S ) - gamma * T
     return np.array( [ brentq( lambda f, t = t, s = s:
                                entropy( E, g, t / ( 1 + f ) ) - s, -0.7, 2.0 )
+                       if np.isfinite( s ) else np.nan
                        for t, s in zip( T, sm, strict = True ) ] )
 
 def debye_from_entropy( T, S, gamma = 0.0 ):
@@ -419,7 +421,7 @@ def softening_file( f, T, S ):
     # Relative change of the phonon energies of a data file at temperatures
     # T from measured entropies S (J/(K mol atoms)), as softening: the factor
     # 1 + x by which all its energies must be scaled for its harmonic entropy
-    # to equal S.
+    # to equal S. NaN where S is not finite.
     info = NC.createInfo( str( f ) )
     curves = [ ( d.fraction, full_vdos( f, d.atomData.displayLabel() ) )
                for d in info.dyninfos ]
@@ -427,6 +429,7 @@ def softening_file( f, T, S ):
         return sum( w * entropy( E, g, t ) for w, ( E, g ) in curves )
     return np.array( [ brentq( lambda x, t = t, s = s:
                                ent( t / ( 1 + x ) ) - s, -0.7, 2.0 )
+                       if np.isfinite( s ) else np.nan
                        for t, s in zip( np.asarray( T, float ),
                                         np.asarray( S, float ),
                                         strict = True ) ] )
