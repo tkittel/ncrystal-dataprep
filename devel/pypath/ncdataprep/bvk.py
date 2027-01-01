@@ -117,7 +117,10 @@ def mesh_energies( shells, mass, lattice, n = 64, k = 8, m = 4 ):
     # n^3 mesh of the Brillouin zone (a random point in each cell, fixed
     # seed, against aliasing with histogram bins), with the (2k)^3 cells
     # nearest to q=0 replaced by the centres of a mesh m times finer (low
-    # energies, and no q near 0).
+    # energies, and no q near 0). The smallest cube of these cells that holds
+    # all modes below a fortieth of the highest energy (the first bins of
+    # curve) is made finer again, to at least 32 cells from q=0 to its faces
+    # (else only a few shells of points fall in those bins).
     B = 2 * np.linalg.inv( PRIMITIVE[lattice] ).T
     return _mesh( lambda q: energies( shells, mass, q ), B, n, k, m )
 
@@ -132,8 +135,23 @@ def _mesh( f, B, n, k, m ):
                           Ff + 0.5 / ( n * m ) ) )
     w = np.concatenate( ( np.full( ( ~near ).sum(), 1.0 ),
                           np.full( len( Ff ), 1.0 / m**3 ) ) ) / n**3
-    E = np.concatenate( [ f( F[i:i+200000] @ B )
-                          for i in range( 0, len( F ), 200000 ) ] )
+    def ev( F ):
+        return np.concatenate( [ f( F[i:i+200000] @ B )
+                                 for i in range( 0, len( F ), 200000 ) ] )
+    E = ev( F )
+    # Half width (in fine cells) of the smallest cube about q=0 holding each
+    # fine cell.
+    nc = ( ~near ).sum()
+    c = np.full( len( F ), np.inf )
+    c[nc:] = np.round( np.abs( F[nc:] ).max( axis = 1 ) * n * m + 0.5 )
+    h = c[E.min( axis = 1 ) < E.max() / 40].max()
+    r = int( np.ceil( 32 / h ) )
+    if r > 1:
+        low = c <= h
+        Fs = ( F[low][:, None] + ( _grid( np.arange( r ) ) + 0.5 - 0.5 * r )
+               / ( n * m * r ) ).reshape( -1, 3 )
+        E = np.concatenate( ( E[~low], ev( Fs ) ) )
+        w = np.concatenate( ( w[~low], np.repeat( w[low] / r**3, r**3 ) ) )
     return E, w
 
 def vdos( Ew, de ):
@@ -159,8 +177,11 @@ def msd( Ew, mass, T ):
 
 def curve( Ew, npts = 200 ):
     # VDOS curve for a data file from mesh energies and weights Ew: bins of
-    # Emax/npts, without the first (NCrystal extends the curve as E^2).
+    # Emax/npts, without the first (NCrystal extends the curve as E^2 below
+    # the first point, so that point is the value of E^2 at the centre of its
+    # bin, 27/28 of the mean over the bin).
     x, g = vdos( Ew, Ew[0].max() * ( 1 + 1e-9 ) / npts )
+    g[1] *= 27 / 28
     return x[1:], g[1:]
 
 # hcp: the frame of Table II of Wakabayashi, Scherm and Smith, Phys. Rev. B 25
