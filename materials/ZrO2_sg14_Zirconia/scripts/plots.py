@@ -418,6 +418,23 @@ def print_xs():
                 f'{f};temp=293.15K{cfg}' ), wl ) for f in ( a, b ) )
             print( f'Total cross section at 293.15K, {what}, {lo}-{hi}Aa:'
                    f' proposed/quick fix-1 {xb.mean() / xa.mean() - 1:+.2%}' )
+    # Effect of the NCRYSTALMATCFG[dcutoff=0.2] of the file of NCrystal
+    # 4.4.6, left out of the quick fix: number of hkl families and changes
+    # of the coherent elastic and total scattering cross sections.
+    for c in ( '', ';dcutoff=0.2' ):
+        i = NC.createInfo( f'{a};temp=293.15K{c}' )
+        print( f'quick fix with dcutoff {i.hklDLower():g} Aa: {i.nHKL()} hkl'
+               ' families' )
+    for t in ( '293.15K', '20K' ):
+        for comp in ( ';comp=coh_elas', '' ):
+            for lo, hi in ( ( 0.2, 0.3 ), ( 0.3, 0.4 ), ( 0.4, 8.0 ) ):
+                wl = np.linspace( lo, hi, 201 )
+                x0, x1 = ( NC.load( f'{a};temp={t}{comp}{c}' ).scatter
+                           .xsect( wl = wl ) for c in ( ';dcutoff=0.2', '' ) )
+                r = x1 / x0 - 1
+                print( f'default dcutoff/dcutoff=0.2-1 at {t}, {lo}-{hi}Aa,'
+                       f' {"coherent elastic" if comp else "scattering"}:'
+                       f' {r.min():+.2%} to {r.max():+.2%}' )
 
 def summary():
     for lbl, f in files():
@@ -656,7 +673,7 @@ def validation():
     cp_comment = (
         f'{TOJO}: all measured points of pure monoclinic {name} (adiabatic'
         f' calorimetry, {Tt[0]:g} to {Tt[-1]:g} K, standard deviation 0.3% at'
-        ' 50 K and 0.1% above 100 K), and above 298.15 K NIST-JANAF (table'
+        ' 50 K and 0.1% above 100 K), and NIST-JANAF from 100 K (table'
         f' {janaf_table}, whose values below 298.15 K come from the'
         f' calorimetry of {KELLEY}, 54.3 to 295 K: the fit of Kelley quoted'
         ' there is ' + listed( [ pct( kelley_cp( [ t ] )[0]

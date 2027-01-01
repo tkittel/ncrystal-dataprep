@@ -12,10 +12,16 @@
   change by 0.34% on average.
 - **uij added** for all 3 sites (Zr anisotropy 0.14, O1 1.24, O2 0.24),
   shapes at 293K from the PBEsol calculation of phonondb (mp-2858).
-- **Header**: mineral name, phase range (to about 1440-1480K, was 1443K),
-  compatible entries (Suzuki-Muresan et al. 2010 added), dead phonondb
-  address, tool name and OCLIMAX authors fixed, note that the VDOS curves
-  are too soft at low energies.
+- **Header**: mineral name, phase range (to about 1440-1480K instead of
+  1443K), compatible entries (Suzuki-Muresan et al. 2010 added), dead
+  phonondb address, tool name and OCLIMAX authors fixed, note that the
+  VDOS curves are too soft at low energies.
+- **NCRYSTALMATCFG[dcutoff=0.2] left out** (`docs/ncmat_style.md`):
+  NCrystal chooses dcutoff itself (0.1 Aa for this file), 59138 hkl families
+  instead of 16470. The coherent elastic cross section rises by 2.4 to
+  2.6% at 0.2 to 0.3 Aa at 293.15 K (21 to 35% at 20 K), the scattering
+  cross section by at most 0.35% (6.4% at 20 K), and neither changes by
+  more than 0.02% from 0.4 Aa.
 - **VDOS of phonondb mp-2858 proposed**
   (`output/ZrO2_sg14_Zirconia.ncmat`): against the adiabatic calorimetry
   of pure monoclinic ZrO2 of Tojo et al. 1999 (14.3 to 300.9K), the
@@ -117,7 +123,12 @@ temperature of 1367K). The header of the proposed file says "about
   the computer listing.
 - Inelastic neutron scattering: Li et al. 2015 measured the phonon DOS
   of monoclinic ZrO2 from 300 to 1373K (open access), only in figures.
-  Not used.
+  Not used: Zr and O scatter almost only coherently (coherent 6.44 and
+  4.23 b, incoherent 0.02 and 0.0008 b, NCrystal atom data), so a powder
+  spectrum gives the DOS only in the incoherent approximation, weighted
+  by the cross sections over the masses, and is weak evidence next to the
+  calorimetry. Digitising its figures (`fetch.digitised`) would add
+  little.
 - EXFOR: searched (all processes, all energies) for
   `ZRO2|ZR-O2|ZIRCONI.?OX|ZIRCONIA|BADDELEYITE` (106 subentries) and
   `40-ZR-CMP` (one, resonances of 93Zr). The thermal total cross sections
@@ -186,8 +197,10 @@ An independent sum over the sites and uij (d>0.8 Aa, 521 hkl) agrees to
 | mean energy Zr, O [meV] | 27.8, 53.9 | 28.8, 54.8 | | | |
 | S at 298.15K [J/(K mol atoms)] | 17.68 | 17.12 | | 17.13 | 16.79 (JANAF) |
 
-The phonopy column uses a 17x15x15 mesh and is 2 to 3% low: converged it
-is 0.00297 (Zr) and 0.00539 (O) Aa^2, so the file is 11 to 12% above.
+The phonopy column uses a 17x15x15 mesh and is 2 to 3% below the
+phonondb curves, whose msd agree within 0.4% with the converged phonopy
+values of the triage (`triage.json`: 0.00297 and 0.00539 Aa^2, not
+recomputed in this folder). The file is 11% above the phonondb curves.
 
 The curves of NCrystal 4.4.6 (phonondb of 2018 and OCLIMAX, by K. Ramic,
 grid from 8.25 meV for Zr and 9.75 meV for O, with E^2 below) against
@@ -340,7 +353,12 @@ of Uiso (scattered, see Dynamics).
 - VDOS curves of NCrystal 4.4.6 or of phonondb mp-2858 (proposed): for
   the maintainer.
 - The phonon DOS measured by Li et al. 2015 (inelastic neutron
-  scattering, 300K up) is only shown in figures and is not used.
+  scattering, 300K up) is only shown in figures and is not used: with
+  coherent scatterers only it is weak evidence.
+- There is no own calculation (`open.json` says what it needs). With
+  phonondb still 5 to 9% too soft in Cv from 20 to 100 K, an own DFPT at
+  the measured cell or with a stiffer functional would be the next
+  candidate, judged against the calorimetry of Tojo et al. 1999.
 - At 77K and 20K NCrystal warns that the uij shape of O (O1:
   largest/smallest msd 3.32 at 293K) is only reproduced up to 2.93 and
   2.29 by the VDOS of NCrystal 4.4.6 (2.59 at 77K with phonondb): the

@@ -26,8 +26,9 @@
 # 9016714, neutron powder), VDOS curves of the file of NCrystal 4.4.6, and
 # shapes of the displacements (uij) from phonondb (scripts/phonons.py). Also
 # output/ZrO2_sg14_Zirconia.ncmat, the proposed data file, with the VDOS
-# curves of the later phonondb entry instead, which agree better with the
-# heat capacity measured by Kelley (1944).
+# curves of the phonondb entry of the NIMS Materials Data Repository
+# instead, which agree better with the heat capacity measured by Tojo et al.
+# (1999).
 
 import json
 import lzma
@@ -80,6 +81,14 @@ later version of phonondb [2]. Only the shapes are used, the magnitudes of
 the displacements follow from the VDOS curves.
 """
 
+# The same for the proposed file, whose reference [2] is the phonondb entry
+# of the NIMS Materials Data Repository only:
+tail_phonondb = """
+The shapes of the anisotropic displacements (uij) were calculated with
+Phonopy for 293K, from the same phonon calculation. Only the shapes are
+used, the magnitudes of the displacements follow from the VDOS curves.
+"""
+
 # The file of NCrystal 4.4.6, with the curves of Ramic:
 header = head + f"""
 The VDOS curves were calculated using Phonopy[1] input files from[2] and
@@ -115,7 +124,8 @@ PHONOPY,
  [2]: phonondb of A. Togo, ZrO2 (mp-2858):
     https://mdr.nims.go.jp/datasets/3e0ffbae-6aa5-4053-964b-f33279abc6db
  [3]: CPREF
-""".replace( 'PHONOPY', phonopy_ref ).replace( 'CPREF', cp_ref ) + tail
+""".replace( 'PHONOPY', phonopy_ref ).replace( 'CPREF', cp_ref ) \
+    + tail_phonondb
 
 compatible = ( 'https://www.crystallography.net/cod/1528984.html',
                'https://www.crystallography.net/cod/2300296.html',
