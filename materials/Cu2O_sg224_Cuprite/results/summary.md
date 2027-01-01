@@ -4,13 +4,12 @@ structure is the synchrotron X-ray refinement of Kirfel and Eichhorn
 Cu were calculated with Phonopy from the force constants of the Materials
 Project (mp-361), with the phonon energies below 20meV scaled up by 15%,
 tapering to no change at 40meV, to match the NIST-JANAF entropy at
-298.15K.
+298.15K: an empirical correction, not a fit to all measurements.
 
-Unscaled, the acoustic and low optic branches are 15 to 18% below those
-measured at room temperature (Beg and Shapiro 1976), and the heat
-capacity is about 35% above that measured from 15 to 30K (Hu and Johnston
-1951). Scaled, they are within 2 and 6%, the optic branches of 18 to
-30meV 5% too high, Cv within 5% of Cp from 15 to 100K, and the mean
-squared displacements at room temperature 19% (Cu) and 16% (O) above the
-X-ray values (57% and 51% unscaled). Sound waves of C44 stay half as fast
-as measured. Cu moves least along the O-Cu-O axis, as measured.
+Scaled, the acoustic and low optic branches are within 2 and 6% of those
+measured at room temperature (Beg and Shapiro 1976, unscaled 15 to 18%
+low), the optic branches of 18 to 30meV 6% too high. Cv is 7% below to
+5% above the Cp measured from 15 to 50K (Hu and Johnston 1951, unscaled
+35% above), above it from 19 to 43K. The mean squared displacements are
+28% (Cu) and 25% (O) above the X-ray values at 295K, 16% and 11% at
+100K. Sound waves of C44 stay half as fast as measured.

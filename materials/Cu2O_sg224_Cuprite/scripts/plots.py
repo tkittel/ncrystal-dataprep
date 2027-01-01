@@ -42,13 +42,20 @@ import NCrystal as NC
 import numpy as np
 import produce
 from produce import a, fn, fn_unscaled, fractions, hu, hu_ranges, uij_cu
+from scipy.optimize import brentq, minimize_scalar
 
 from ncdataprep import compare, matutils, phonons, plots
 
 janaf_table = 'Cu-019'
 elements = ( 'Cu', 'O' )
-# Kirfel and Eichhorn 1990 (COD 9007497), room temperature: Ueq (Aa^2).
+# Kirfel and Eichhorn 1990, Table 4 (p. 278): Ueq (Aa^2) of refinement JOIN
+# (synchrotron and tube data at 295 K, Table 2, as in COD 9007497) and of
+# RSH (their refinement of the tube data of Restori and Schwarzenbach at
+# 100 K: Cu U11 757(1), U12 -31(2), O Uiso 827(8) x1e-5 Aa^2).
 kirfel_ueq = { 'Cu' : 0.0190, 'O' : 0.0188 }
+kirfel100 = { 'Cu' : 0.00757, 'O' : 0.00827 }
+kirfel100_cu = ( 0.00757, -0.00031 ) # U11, U12 of Cu at 100 K
+T_KIRFEL = 295
 # Hallberg and Hanson 1970, elastic constants (GPa) by ultrasonic pulse echo
 # at 20 C (Table 1, p. 308, 1e12 dyn/cm2 = 100 GPa), and their low
 # temperature limits (abstract: Table 1 at -269 C), which Gupta et al. 2014
@@ -303,21 +310,29 @@ def plot_msd( plt ):
     T = np.linspace( 10, 1500, 60 )
     fig, axs = plt.subplots( 1, 2, figsize = ( 6.4, 3.0 ),
                              layout = 'constrained', sharey = True )
-    for ( lbl, f ), ls in zip( files(), ( '--', '-', ':' ), strict = True ):
+    for ( lbl, f ), st in zip( files(), compare.styles(
+            [ x for x, _ in files() ] ), strict = True ):
         m = [ msd_at( f, t ) for t in T ]
         for ax, e in zip( axs, elements, strict = True ):
-            ax.plot( T, [ v[e] for v in m ], ls, lw = 1, label = lbl )
-        m = msd_at( f, 293.15 )
-        print( f'{lbl}: msd at 293.15K ' + ', '.join(
+            ax.plot( T, [ v[e] for v in m ], label = lbl, **st )
+        m, m1 = msd_at( f, T_KIRFEL ), msd_at( f, 100 )
+        rise = { e : ( m[e] - m1[e] ) / ( kirfel_ueq[e] - kirfel100[e] )
+                 for e in elements }
+        print( f'{lbl}: msd at {T_KIRFEL} K ' + ', '.join(
             f'{e} {m[e]:.4f} ({m[e] / kirfel_ueq[e]:.2f} x Kirfel)'
+            for e in elements ) + ', at 100 K ' + ', '.join(
+            f'{e} {m1[e]:.5f} ({m1[e] / kirfel100[e]:.2f} x Kirfel)'
+            for e in elements ) + ', rise from 100 K ' + ', '.join(
+            f'{e} {m[e] - m1[e]:.4f} ({rise[e]:.2f} x Kirfel)'
             for e in elements ) )
     ph = phonopy_results()
     for ax, e in zip( axs, elements, strict = True ):
         for key, mk in ( ( 'phonondb', 'ks' ), ( 'mp', 'k^' ) ):
             ax.plot( [ 293 ], [ ph[key]['elements'][e]['msd'] ], mk, ms = 4,
                      label = f'{key} (phonopy)' )
-        ax.plot( [ 293 ], [ kirfel_ueq[e] ], 'ro', ms = 4,
-                 label = 'Ueq, Kirfel and Eichhorn 1990' )
+        ax.plot( [ 100, T_KIRFEL ], [ kirfel100[e], kirfel_ueq[e] ], 'ko',
+                 ms = 4, label = compare.measured( 'Ueq, Kirfel and Eichhorn'
+                                                   ' 1990' ) )
         ax.set_title( e, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, 1500 )
@@ -418,7 +433,10 @@ def validation():
     xmax = next( t for t, x, y in zip( T, c, cu, strict = True )
                  if min( -x, -y ) > abs( x - y ) )
     f, fu = ( f for _, f in files()[1:] )
-    m, mu = msd_at( f, 293 ), msd_at( fu, 293 )
+    m, mu = msd_at( f, T_KIRFEL ), msd_at( fu, T_KIRFEL )
+    m1, mu1 = msd_at( f, 100 ), msd_at( fu, 100 )
+    cx = produce.cv_excess( produce.with_curves( produce.composer( '' ),
+                                                 produce.scale() ) )
     k = kirfel()
     rel = lambda x, y: f'{100 * ( x / y - 1 ):+.0f}%' # noqa: E731
     ce = elastic( phonons.load_mp( matutils.subdir( 'input' )
@@ -427,13 +445,16 @@ def validation():
         'VDOS curves of the force constants of the Materials Project'
         f' (mp-361) from which those of {fn} were made, without the'
         ' scaling of the energies below 40 meV. Its mean squared'
-        f' displacements at 293 K, {mu["Cu"]:.4f} (Cu) and {mu["O"]:.4f}'
-        f' Aa^2 (O), are {rel( mu["Cu"], kirfel_ueq["Cu"] )} and'
-        f' {rel( mu["O"], kirfel_ueq["O"] )} from the Ueq measured by Kirfel'
-        f' and Eichhorn 1990 ({fn}: {rel( m["Cu"], kirfel_ueq["Cu"] )} and'
-        f' {rel( m["O"], kirfel_ueq["O"] )}), and the entropy of NIST-JANAF'
-        f' implies phonon energies {pct( su[at[298.15]] )} above its own at'
-        ' 298.15 K. The elastic constant C44 of the force constants,'
+        f' displacements at {T_KIRFEL} K, {mu["Cu"]:.4f} (Cu) and'
+        f' {mu["O"]:.4f} Aa^2 (O), are {rel( mu["Cu"], kirfel_ueq["Cu"] )}'
+        f' and {rel( mu["O"], kirfel_ueq["O"] )} from the Ueq measured by'
+        f' Kirfel and Eichhorn 1990 ({fn}: {rel( m["Cu"], kirfel_ueq["Cu"] )}'
+        f' and {rel( m["O"], kirfel_ueq["O"] )}), and the entropy of'
+        f' NIST-JANAF implies phonon energies {pct( su[at[298.15]] )} above'
+        ' its own at 298.15 K. Its harmonic Cv is'
+        f' {hr( 2 )} from the Cp measured by Hu and Johnston 1951 on average'
+        f' from 14 to 20, 20 to 30, 30 to 50 and 50 to 100 K ({fn}:'
+        f' {hr( 1 )}). The elastic constant C44 of the force constants,'
         f' {ce["C44"]:.1f} GPa, is far below the {hallberg["C44"]:.1f} GPa'
         ' measured by Hallberg and Hanson 1970 at 20 C: the transverse'
         ' acoustic modes are too soft. Against the phonon energies measured'
@@ -456,43 +477,55 @@ def validation():
         ' to 300 K (59 points, not used in the scaling). On average from 14'
         ' to 20, 20 to 30, 30 to 50 and 50 to 100 K the harmonic Cv of'
         f' {fn} is {hr( 1 )} from their Cp, that of the unscaled curves'
-        f' {hr( 2 )} and that of NCrystal 4.4.6 {hr( 0 )}. Cp - Cv is small'
-        ' below 100 K (it goes as the square of the expansion coefficient,'
-        ' whatever its sign), so the unscaled and old curves have far too'
-        ' many low energy modes, while the scaled ones are within 5% (from'
-        ' 8% below at 14.7 K to 5% above at 26 to 31 K). The entropy of Hu'
-        ' and Johnston at 298.16 K, 93.9(3) J/(K mol Cu2O), is'
-        f' {pct( 1 / sj - 1 )} above NIST-JANAF, against which the curves'
-        ' were scaled.' )
+        f' {hr( 2 )} and that of NCrystal 4.4.6 {hr( 0 )}. Cp - Cv is below'
+        ' 0.1% of Cp up to 100 K (with the volume expansion of at most'
+        ' 8e-6/K measured by Schafer and Kirfel 2002), so a harmonic Cv'
+        ' above Cp is an error: the unscaled and NCrystal 4.4.6 curves have'
+        f' far too many low energy modes, and the Cv of {fn}, from'
+        f' {pct( hn[1]["rows"].min() )} below Cp at 14.7 K, is above it from'
+        f' {cx[1]:g} to {cx[2]:g} K, by up to {pct( cx[0] )}. The entropy of'
+        ' Hu and Johnston at 298.16 K, 93.9(3) J/(K mol Cu2O), is'
+        f' {pct( 1 / sj - 1 )} above the NIST-JANAF evaluation, to which the'
+        ' curves were scaled.' )
     s_comment = (
-        f'NIST-JANAF table Cu-019 (Cu2O). The phonon energies of {fn} below'
-        ' 40 meV are scaled so that its entropy matches NIST-JANAF at 298.15'
-        ' K. The entropy then implies phonon energies'
+        f'NIST-JANAF table Cu-019 (Cu2O, an evaluation of calorimetry). The'
+        f' phonon energies of {fn} below 40 meV are scaled so that its'
+        ' entropy matches NIST-JANAF at 298.15 K. The entropy then implies'
+        ' phonon energies'
         f' {spct( s[at[100]] )}, {spct( s[at[500]] )} and'
         f' {spct( s[at[1000]] )} from those of {fn} at 100, 500 and 1000 K,'
         f' and {spct( su[at[100]] )}, {spct( su[at[298.15]] )} and'
         f' {spct( su[at[500]] )} from those of the unscaled Materials'
         ' Project curves at 100, 298.15 and 500 K.' )
+    def rise( a, b, el ):
+        return rel( a[el] - b[el], kirfel_ueq[el] - kirfel100[el] )
     def msd_comment( el ):
         return (
-            f'Ueq of {el} from the anisotropic displacements of Kirfel and'
-            ' Eichhorn 1990 (synchrotron X-ray diffraction on a single'
-            ' crystal at room temperature, taken as 293 K, uncertainties not'
-            f' in the CIF): {kirfel_ueq[el]:.4f} Aa^2. {fn} gives'
-            f' {m[el]:.4f} Aa^2 at 293 K ({rel( m[el], kirfel_ueq[el] )}),'
-            f' the unscaled Materials Project curves {mu[el]:.4f} Aa^2'
-            f' ({rel( mu[el], kirfel_ueq[el] )}).' )
+            f'Ueq of {el} from the anisotropic displacements refined by Kirfel'
+            ' and Eichhorn 1990 (X-ray diffraction on single crystals, Table'
+            f' 4): {kirfel_ueq[el]:.4f} Aa^2 at {T_KIRFEL} K (refinement'
+            ' JOIN of their synchrotron and tube data) and'
+            f' {kirfel100[el]:.5f} Aa^2 at 100 K (refinement RSH of the tube'
+            f' data of Restori and Schwarzenbach). Against these, {fn} gives'
+            f' {rel( m[el], kirfel_ueq[el] )} and'
+            f' {rel( m1[el], kirfel100[el] )}, the unscaled Materials Project'
+            f' curves {rel( mu[el], kirfel_ueq[el] )} and'
+            f' {rel( mu1[el], kirfel100[el] )}. The rise from 100 to'
+            f' {T_KIRFEL} K, set by the lowest phonon energies, is'
+            f' {rise( m, m1, el )} in {fn} and {rise( mu, mu1, el )} in the'
+            ' unscaled curves.' )
     u = k['Cu']
     uf = np.asarray( produce.uij_cu() ) * m['Cu'] / produce.uij_cu()[0]
     ax = lambda x: ( x[0] + 2 * x[3], x[0] - x[3] ) # noqa: E731
     an = lambda x: matutils.anisotropy( # noqa: E731
         np.linalg.eigvalsh( tensor( x ) ) )
     uij_comment = (
-        'Kirfel and Eichhorn 1990 (synchrotron X-ray diffraction on a'
-        ' single crystal at room temperature, taken as 293 K, uncertainties'
-        ' not in the CIF). The curves have the shape of the uij of Cu in'
+        'Kirfel and Eichhorn 1990 (X-ray diffraction on a single crystal at'
+        f' {T_KIRFEL} K, refinement JOIN of their synchrotron and tube data,'
+        ' Table 4: U11 0.01900(4), U12 -0.00084(1) Aa^2). The curves have'
+        ' the shape of the uij of Cu in'
         f' {fn}, scaled to the mean squared displacement of its phonon'
-        f' spectrum. At 293 K they give U11 and U12 of {uf[0]:.4f} and'
+        f' spectrum. At {T_KIRFEL} K they give U11 and U12 of {uf[0]:.4f} and'
         f' {uf[3]:.4f} Aa^2, measured {u[0]:.4f} and {u[3]:.4f} Aa^2'
         ' (U22 = U33 = U11, U13 = U23 = U12 by symmetry): displacements'
         f' of {ax( uf )[0]:.4f} Aa^2 along the O-Cu-O axis [111] and'
@@ -568,9 +601,11 @@ element = "{el}"
 
 ''' for el in elements )
     return f'''\
-# Validation of {fn} against the heat capacity and entropy
-# of NIST-JANAF and the displacements of Cu and O from synchrotron X-ray
-# diffraction on a single crystal.
+# Validation of {fn} against the heat capacity
+# measured by Hu and Johnston 1951 and the evaluation of NIST-JANAF, the
+# displacements of Cu and O from X-ray diffraction (Kirfel and Eichhorn
+# 1990), the phonon dispersion measured by Beg and Shapiro 1976 and the
+# elastic constants of Hallberg and Hanson 1970.
 
 [[datafile]]
 file = "{fn_unscaled}"
@@ -704,26 +739,33 @@ def datalib():
                 ' with synchrotron radiation. The electron density in Al2O3'
                 ' and Cu2O', 'Acta Crystallographica A46 (1990) 271-284',
                 1990, '10.1107/S0108767389012596' )
-    how = ( ' from the refinement of synchrotron X-ray diffraction on a'
-            ' single crystal at room temperature (taken as 293 K), as given'
-            ' in COD entry 9007497 (without uncertainties).' )
+    how = ( ' from Table 4 of the publication: refinement JOIN of their'
+            ' synchrotron and Mo tube data on a single crystal at 295 K'
+            ' (Table 2), as given in COD entry 9007497, and refinement RSH of'
+            ' the Mo tube data of Restori and Schwarzenbach at 100 K (harmonic'
+            ' multipole models, no uncertainty of Ueq given).' )
     for el, u in kirfel().items():
         compare.export_literature(
             f'kirfel1990_cu2o_{el.lower()}', kref, 'Mean squared'
             f' displacement (Ueq, the mean of U11, U22 and U33) of {el} in'
-            ' Cu2O' + how, 'msd', [ { 'temperatures_K' : [ 293.0 ],
-                                      'msd_AA2' : [ round( sum( u[:3] ) / 3,
-                                                           5 ) ] } ] )
+            ' Cu2O' + how, 'msd', [ { 'temperatures_K' : [ 100.0,
+                                                          float( T_KIRFEL ) ],
+                                      'msd_AA2' : [ kirfel100[el], round(
+                                          sum( u[:3] ) / 3, 5 ) ] } ] )
     u = kirfel()['Cu']
     compare.export_literature(
         'kirfel1990_cu2o_uij_cu', kref, 'Anisotropic displacements U11 and'
         ' U12 of Cu in Cu2O (U22 = U33 = U11 and U13 = U23 = U12 by'
-        ' symmetry), in the setting Pn-3m (origin choice 1) of the'
-        ' publication,' + how, 'uij',
+        ' symmetry), in the setting Pn-3m origin choice 1 (Cu at 1/4,1/4,1/4,'
+        ' the publication uses origin choice 2, which leaves the uij'
+        ' unchanged),' + how + ' Uncertainties printed: U11 0.01900(4) and'
+        ' U12 -0.00084(1) Aa^2 at 295 K, 0.00757(1) and -0.00031(2) Aa^2 at'
+        ' 100 K.', 'uij',
         [ { 'site' : 'Cu', 'position' : [ 0.25, 0.25, 0.25 ],
-            'component' : n, 'temperatures_K' : [ 293.0 ],
-            'uij_AA2' : [ x ] } for n, x in ( ( 'U11', u[0] ),
-                                               ( 'U12', u[3] ) ) ] )
+            'component' : n, 'temperatures_K' : [ 100.0, float( T_KIRFEL ) ],
+            'uij_AA2' : [ x100, x ] } for n, x100, x in (
+                ( 'U11', kirfel100_cu[0], u[0] ),
+                ( 'U12', kirfel100_cu[1], u[3] ) ) ] )
     export_dispersion()
 
 mp_ref = ref( [ 'A.Jain', 'S.P.Ong', 'G.Hautier', 'W.Chen', 'W.D.Richards',
@@ -840,6 +882,59 @@ def taper_check():
         print( f'taper {1e3 * produce.e1:g}-{1e3 * produce.e2:g} meV: scale '
                f'{s:.3f}, msd at 293K Cu {m["Cu"]:.4f}, O {m["O"]:.4f}' )
     produce.e1, produce.e2 = e
+
+def target_check():
+    # The scale factor of phonons.warp for other targets than the entropy of
+    # NIST-JANAF at 298.15 K: the entropy measured by Hu and Johnston at
+    # 298.16 K, a least-squares fit of Cv to their Cp from 20 to 100 K, and
+    # the smallest factor with Cv not above Cp at any of their points. For
+    # each: msd at 295 and 100 K against Kirfel and Eichhorn 1990, the
+    # largest and smallest Cv/Cp - 1 at the points of Hu and Johnston, and
+    # the entropy at 298.15 K against Hu and Johnston.
+    c = produce.curves()
+    Ts, _, Ss = produce.hu_smoothed()
+    s_hu = float( Ss[ list( Ts ).index( 298.16 ) ] )
+    T, _ = hu()
+    sel = ( T >= 20 ) & ( T < 100 )
+    def ratio( s ):
+        return produce.hu_ratio( produce.with_curves( produce.composer( '' ),
+                                                      s ) )[1]
+    fits = { 'NIST-JANAF S(298.15 K)' : produce.scale(),
+             'Hu and Johnston S(298.16 K)' : round( brentq(
+                 lambda s: produce.entropy( c, s, 298.15 ) - s_hu, 0.8, 1.6 ),
+                 3 ),
+             'Hu and Johnston Cp, 20 to 100 K' : round( minimize_scalar(
+                 lambda s: float( np.sum( ratio( s )[sel]**2 ) ),
+                 bounds = ( 1.0, 1.4 ), method = 'bounded',
+                 options = { 'xatol' : 1e-4 } ).x, 3 ),
+             'Cv not above Cp' : round( brentq(
+                 lambda s: ratio( s ).max(), 1.0, 1.4 ) + 0.0005, 3 ) }
+    for lbl, s in fits.items():
+        comp = produce.with_curves( produce.composer( '' ), s )
+        m, m100 = produce.msd( comp ), produce.msd( comp, 100 )
+        d = ratio( s )
+        print( f'{lbl}: scale {s:.3f}, msd at 295 K ' + ', '.join(
+            f'{e} {m[e]:.4f} ({m[e] / kirfel_ueq[e] - 1:+.0%})'
+            for e in elements ) + ', at 100 K ' + ', '.join(
+            f'{e} {m100[e]:.5f} ({m100[e] / kirfel100[e] - 1:+.0%})'
+            for e in elements ) + f', Cv/Cp-1 from {d.min():+.1%} at'
+            f' {T[d.argmin()]:g} K to {d.max():+.1%} at {T[d.argmax()]:g}'
+            f' K, S(298.15 K) {produce.entropy( c, s, 298.15 ) / s_hu - 1:+.1%}'
+            ' from Hu and Johnston' )
+    # All energies scaled alike (the taper above the highest energy), fitted
+    # to the entropy of NIST-JANAF at 298.15 K.
+    e = ( produce.e1, produce.e2 )
+    produce.e1, produce.e2 = 0.2, 0.3
+    s = produce.scale()
+    comp = produce.with_curves( produce.composer( '' ), s )
+    m = produce.msd( comp )
+    T9, cp9, _ = compare.janaf( janaf_table, tmin = 298.15, tmax = 298.15 )
+    cv = produce.cv_comp( comp, T9 )[0] / ( cp9[0] / 3 ) - 1
+    produce.e1, produce.e2 = e
+    print( f'all energies scaled alike: scale {s:.3f}, msd at 295 K ' +
+           ', '.join( f'{el} {m[el]:.4f} ({m[el] / kirfel_ueq[el] - 1:+.0%})'
+                      for el in elements )
+           + f', Cv/Cp(JANAF)-1 at 298.15 K {cv:+.1%}' )
 
 def elastic( ph ):
     # Elastic constants (GPa) of a cubic calculation from the acoustic slopes
@@ -1104,6 +1199,7 @@ def main():
     datalib()
     summary()
     taper_check()
+    target_check()
     elastic_check()
     plot_dispersion( plt )
     dispersion_numbers()

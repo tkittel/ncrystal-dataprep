@@ -7,7 +7,7 @@
   "year": 1990,
   "doi": "10.1107/S0108767389012596"
  },
- "origin": "Anisotropic displacements U11 and U12 of Cu in Cu2O (U22 = U33 = U11 and U13 = U23 = U12 by symmetry), in the setting Pn-3m (origin choice 1) of the publication, from the refinement of synchrotron X-ray diffraction on a single crystal at room temperature (taken as 293 K), as given in COD entry 9007497 (without uncertainties).",
+ "origin": "Anisotropic displacements U11 and U12 of Cu in Cu2O (U22 = U33 = U11 and U13 = U23 = U12 by symmetry), in the setting Pn-3m origin choice 1 (Cu at 1/4,1/4,1/4, the publication uses origin choice 2, which leaves the uij unchanged), from Table 4 of the publication: refinement JOIN of their synchrotron and Mo tube data on a single crystal at 295 K (Table 2), as given in COD entry 9007497, and refinement RSH of the Mo tube data of Restori and Schwarzenbach at 100 K (harmonic multipole models, no uncertainty of Ueq given). Uncertainties printed: U11 0.01900(4) and U12 -0.00084(1) Aa^2 at 295 K, 0.00757(1) and -0.00031(2) Aa^2 at 100 K.",
  "terms": "publication-values",
  "quantity": "uij",
  "series": [
@@ -15,15 +15,15 @@
    "site": "Cu",
    "position": [0.25, 0.25, 0.25],
    "component": "U11",
-   "temperatures_K": [293.0],
-   "uij_AA2": [0.019]
+   "temperatures_K": [100.0, 295.0],
+   "uij_AA2": [0.00757, 0.019]
   },
   {
    "site": "Cu",
    "position": [0.25, 0.25, 0.25],
    "component": "U12",
-   "temperatures_K": [293.0],
-   "uij_AA2": [-0.00084]
+   "temperatures_K": [100.0, 295.0],
+   "uij_AA2": [-0.00031, -0.00084]
   }
  ]
 }

@@ -38,7 +38,7 @@ NCMAT v8
 # first point (2.25meV) they agree with the phonon density of states of
 # phonondb, but that point is too high and NCrystal extends the curves below
 # it as E^2. So the mean squared displacements they give at 293K (Ga 0.0170,
-# Se 0.0161Aa^2) are about 16% above those of phonopy on the same force
+# Se 0.0161Aa^2) are about 18% above those of phonopy on the same force
 # constants, and 1.29 (Ga) and 1.31 (Se) times those of the Beq measured
 # by Benazeth et al. (Ga 0.0132, Se 0.0123Aa^2), which X-ray absorption may
 # have lowered. So Bragg intensities are 4% too low at d=2Aa and 14% at
@@ -49,7 +49,10 @@ NCMAT v8
 # The shapes of the anisotropic displacements (uij) were calculated with
 # phonopy [1] for 293K from the calculation of [2]: Ga and Se move about
 # 1.5 and 1.7 times more along c than normal to it. Only the shapes are
-# used, the magnitudes of the displacements follow from the VDOS curves.
+# used, the magnitudes of the displacements follow from the VDOS curves. The
+# shape of Se depends on the model: the Born-von Karman model of Jandl et al.
+# [6] gives 1.6 (Ga) and 1.0 (Se). They change Bragg cross sections by 0.3% on
+# average.
 #
 # References:
 #  [1]: Togo, A. and Tanaka, I., "First principles phonon calculations in
@@ -72,6 +75,9 @@ NCMAT v8
 #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 #       Chemical Theory and Computation 16 (2020) 5212,
 #       https://doi.org/10.1021/acs.jctc.0c00569
+#  [6]: Jandl, S., Brebner, J. L. and Powell, B. M., "Lattice dynamics of
+#       GaSe", Physical Review B 13 (1976) 686,
+#       https://doi.org/10.1103/PhysRevB.13.686
 #
 @CELL
   lengths 3.75 !! 15.995

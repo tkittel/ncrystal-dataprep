@@ -1,25 +1,27 @@
 summary = """
-Cuprite (Cu2O, cubic), stable up to the melting point at 1517K. The structure is the synchrotron X-ray refinement of Kirfel and Eichhorn (1990), a=4.2685Aa. The VDOS curves and the shape of the displacements of Cu were calculated with Phonopy from the force constants of the Materials Project (mp-361), with the phonon energies below 20meV scaled up by 15%, tapering to no change at 40meV, to match the NIST-JANAF entropy at 298.15K.
+Cuprite (Cu2O, cubic), stable up to the melting point at 1517K. The structure is the synchrotron X-ray refinement of Kirfel and Eichhorn (1990), a=4.2685Aa. The VDOS curves and the shape of the displacements of Cu were calculated with Phonopy from the force constants of the Materials Project (mp-361), with the phonon energies below 20meV scaled up by 15%, tapering to no change at 40meV, to match the NIST-JANAF entropy at 298.15K: an empirical correction, not a fit to all measurements.
 
-Unscaled, the acoustic and low optic branches are 15 to 18% below those measured at room temperature (Beg and Shapiro 1976), and the heat capacity is about 35% above that measured from 15 to 30K (Hu and Johnston 1951). Scaled, they are within 2 and 6%, the optic branches of 18 to 30meV 5% too high, Cv within 5% of Cp from 15 to 100K, and the mean squared displacements at room temperature 19% (Cu) and 16% (O) above the X-ray values (57% and 51% unscaled). Sound waves of C44 stay half as fast as measured. Cu moves least along the O-Cu-O axis, as measured.
+Scaled, the acoustic and low optic branches are within 2 and 6% of those measured at room temperature (Beg and Shapiro 1976, unscaled 15 to 18% low), the optic branches of 18 to 30meV 6% too high. Cv is 7% below to 5% above the Cp measured from 15 to 50K (Hu and Johnston 1951, unscaled 35% above), above it from 19 to 43K. The mean squared displacements are 28% (Cu) and 25% (O) above the X-ray values at 295K, 16% and 11% at 100K. Sound waves of C44 stay half as fast as measured.
 """
 summary_ncrystal = "4.4.7"
 
-# Validation of Cu2O_sg224_Cuprite.ncmat against the heat capacity and entropy
-# of NIST-JANAF and the displacements of Cu and O from synchrotron X-ray
-# diffraction on a single crystal.
+# Validation of Cu2O_sg224_Cuprite.ncmat against the heat capacity
+# measured by Hu and Johnston 1951 and the evaluation of NIST-JANAF, the
+# displacements of Cu and O from X-ray diffraction (Kirfel and Eichhorn
+# 1990), the phonon dispersion measured by Beg and Shapiro 1976 and the
+# elastic constants of Hallberg and Hanson 1970.
 
 [[datafile]]
 file = "Cu2O_sg224_Cuprite_unscaled.ncmat"
 label = "Materials Project, not scaled"
-reason = "VDOS curves of the force constants of the Materials Project (mp-361) from which those of Cu2O_sg224_Cuprite.ncmat were made, without the scaling of the energies below 40 meV. Its mean squared displacements at 293 K, 0.0298 (Cu) and 0.0284 Aa^2 (O), are +57% and +51% from the Ueq measured by Kirfel and Eichhorn 1990 (Cu2O_sg224_Cuprite.ncmat: +19% and +16%), and the entropy of NIST-JANAF implies phonon energies 11.1% above its own at 298.15 K. The elastic constant C44 of the force constants, 2.7 GPa, is far below the 12.1 GPa measured by Hallberg and Hanson 1970 at 20 C: the transverse acoustic modes are too soft. Against the phonon energies measured by Beg and Shapiro 1976 at room temperature, its acoustic branches are 14.7% low on average (rms 1.36 meV, Cu2O_sg224_Cuprite.ncmat 0.73 meV) and the optic branches from Gamma25 and Gamma12' 17.5% low (Cu2O_sg224_Cuprite.ncmat: 5.7% low)."
+reason = "VDOS curves of the force constants of the Materials Project (mp-361) from which those of Cu2O_sg224_Cuprite.ncmat were made, without the scaling of the energies below 40 meV. Its mean squared displacements at 295 K, 0.0324 (Cu) and 0.0306 Aa^2 (O), are +70% and +63% from the Ueq measured by Kirfel and Eichhorn 1990 (Cu2O_sg224_Cuprite.ncmat: +28% and +25%), and the entropy of NIST-JANAF implies phonon energies 11.4% above its own at 298.15 K. Its harmonic Cv is +35.3%, +37.3%, +22.2%, +8.4% from the Cp measured by Hu and Johnston 1951 on average from 14 to 20, 20 to 30, 30 to 50 and 50 to 100 K (Cu2O_sg224_Cuprite.ncmat: -2.7%, +4.5%, +2.1%, -0.7%). The elastic constant C44 of the force constants, 2.7 GPa, is far below the 12.1 GPa measured by Hallberg and Hanson 1970 at 20 C: the transverse acoustic modes are too soft. Against the phonon energies measured by Beg and Shapiro 1976 at room temperature, its acoustic branches are 14.7% low on average (rms 1.36 meV, Cu2O_sg224_Cuprite.ncmat 0.73 meV) and the optic branches from Gamma25 and Gamma12' 17.5% low (Cu2O_sg224_Cuprite.ncmat: 5.5% low)."
 extra = true
 
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "NIST-JANAF table Cu-019 (Cu2O, an evaluation of calorimetry). The harmonic Cv of Cu2O_sg224_Cuprite.ncmat is -0.5%, -1.8% and -2.4% from Cp at 100, 200 and 298.15 K, that of the unscaled Materials Project curves +3.7%, -0.7% and -1.9%. From 298.15 K Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends at 298.15 K. Hu and Johnston 1951 measured Cp by adiabatic calorimetry from 15 to 300 K (59 points, not used in the scaling). On average from 14 to 20, 20 to 30, 30 to 50 and 50 to 100 K the harmonic Cv of Cu2O_sg224_Cuprite.ncmat is -3.5%, +4.6%, +2.3%, -0.6% from their Cp, that of the unscaled curves +33.8%, +36.8%, +22.0%, +8.3% and that of NCrystal 4.4.6 +38.3%, +38.5%, +22.8%, +8.6%. Cp - Cv is small below 100 K (it goes as the square of the expansion coefficient, whatever its sign), so the unscaled and old curves have far too many low energy modes, while the scaled ones are within 5% (from 8% below at 14.7 K to 5% above at 26 to 31 K). The entropy of Hu and Johnston at 298.16 K, 93.9(3) J/(K mol Cu2O), is 1.6% above NIST-JANAF, against which the curves were scaled."
+comment = "NIST-JANAF table Cu-019 (Cu2O, an evaluation of calorimetry). The harmonic Cv of Cu2O_sg224_Cuprite.ncmat is -0.5%, -1.8% and -2.4% from Cp at 100, 200 and 298.15 K, that of the unscaled Materials Project curves +3.8%, -0.7% and -1.9%. From 298.15 K Cp exceeds the harmonic Cv of both by more than they differ (by thermal expansion and anharmonicity), so the plot ends at 298.15 K. Hu and Johnston 1951 measured Cp by adiabatic calorimetry from 15 to 300 K (59 points, not used in the scaling). On average from 14 to 20, 20 to 30, 30 to 50 and 50 to 100 K the harmonic Cv of Cu2O_sg224_Cuprite.ncmat is -2.7%, +4.5%, +2.1%, -0.7% from their Cp, that of the unscaled curves +35.3%, +37.3%, +22.2%, +8.4% and that of NCrystal 4.4.6 +38.3%, +38.5%, +22.8%, +8.6%. Cp - Cv is below 0.1% of Cp up to 100 K (with the volume expansion of at most 8e-6/K measured by Schafer and Kirfel 2002), so a harmonic Cv above Cp is an error: the unscaled and NCrystal 4.4.6 curves have far too many low energy modes, and the Cv of Cu2O_sg224_Cuprite.ncmat, from 6.9% below Cp at 14.7 K, is above it from 18.99 to 43.39 K, by up to 5.3%. The entropy of Hu and Johnston at 298.16 K, 93.9(3) J/(K mol Cu2O), is 1.6% above the NIST-JANAF evaluation, to which the curves were scaled."
 xmin = 10
 xmax = 298.15
 
@@ -37,7 +39,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "NIST-JANAF table Cu-019 (Cu2O). The phonon energies of Cu2O_sg224_Cuprite.ncmat below 40 meV are scaled so that its entropy matches NIST-JANAF at 298.15 K. The entropy then implies phonon energies +2.2%, -1.3% and -5.3% from those of Cu2O_sg224_Cuprite.ncmat at 100, 500 and 1000 K, and +17.3%, +11.1% and +8.5% from those of the unscaled Materials Project curves at 100, 298.15 and 500 K."
+comment = "NIST-JANAF table Cu-019 (Cu2O, an evaluation of calorimetry). The phonon energies of Cu2O_sg224_Cuprite.ncmat below 40 meV are scaled so that its entropy matches NIST-JANAF at 298.15 K. The entropy then implies phonon energies +2.2%, -1.3% and -5.3% from those of Cu2O_sg224_Cuprite.ncmat at 100, 500 and 1000 K, and +17.7%, +11.4% and +8.7% from those of the unscaled Materials Project curves at 100, 298.15 and 500 K."
 xmin = 5
 xmax = 1500
 
@@ -50,7 +52,7 @@ gamma = [0, 0]
 kind = "msd"
 title = "displacements of Cu"
 cfg = [""]
-comment = "Ueq of Cu from the anisotropic displacements of Kirfel and Eichhorn 1990 (synchrotron X-ray diffraction on a single crystal at room temperature, taken as 293 K, uncertainties not in the CIF): 0.0190 Aa^2. Cu2O_sg224_Cuprite.ncmat gives 0.0226 Aa^2 at 293 K (+19%), the unscaled Materials Project curves 0.0298 Aa^2 (+57%)."
+comment = "Ueq of Cu from the anisotropic displacements refined by Kirfel and Eichhorn 1990 (X-ray diffraction on single crystals, Table 4): 0.0190 Aa^2 at 295 K (refinement JOIN of their synchrotron and tube data) and 0.00757 Aa^2 at 100 K (refinement RSH of the tube data of Restori and Schwarzenbach). Against these, Cu2O_sg224_Cuprite.ncmat gives +28% and +16%, the unscaled Materials Project curves +70% and +52%. The rise from 100 to 295 K, set by the lowest phonon energies, is +36% in Cu2O_sg224_Cuprite.ncmat and +83% in the unscaled curves."
 xmin = 5
 xmax = 1500
 
@@ -62,7 +64,7 @@ element = "Cu"
 kind = "msd"
 title = "displacements of O"
 cfg = [""]
-comment = "Ueq of O from the anisotropic displacements of Kirfel and Eichhorn 1990 (synchrotron X-ray diffraction on a single crystal at room temperature, taken as 293 K, uncertainties not in the CIF): 0.0188 Aa^2. Cu2O_sg224_Cuprite.ncmat gives 0.0219 Aa^2 at 293 K (+16%), the unscaled Materials Project curves 0.0284 Aa^2 (+51%)."
+comment = "Ueq of O from the anisotropic displacements refined by Kirfel and Eichhorn 1990 (X-ray diffraction on single crystals, Table 4): 0.0188 Aa^2 at 295 K (refinement JOIN of their synchrotron and tube data) and 0.00827 Aa^2 at 100 K (refinement RSH of the tube data of Restori and Schwarzenbach). Against these, Cu2O_sg224_Cuprite.ncmat gives +25% and +11%, the unscaled Materials Project curves +63% and +41%. The rise from 100 to 295 K, set by the lowest phonon energies, is +36% in Cu2O_sg224_Cuprite.ncmat and +80% in the unscaled curves."
 xmin = 5
 xmax = 1500
 
@@ -74,7 +76,7 @@ element = "O"
 kind = "uij"
 title = "anisotropic displacements of Cu"
 cfg = [""]
-comment = "Kirfel and Eichhorn 1990 (synchrotron X-ray diffraction on a single crystal at room temperature, taken as 293 K, uncertainties not in the CIF). The curves have the shape of the uij of Cu in Cu2O_sg224_Cuprite.ncmat, scaled to the mean squared displacement of its phonon spectrum. At 293 K they give U11 and U12 of 0.0226 and -0.0010 Aa^2, measured 0.0190 and -0.0008 Aa^2 (U22 = U33 = U11, U13 = U23 = U12 by symmetry): displacements of 0.0206 Aa^2 along the O-Cu-O axis [111] and 0.0235 Aa^2 across, measured 0.0173 and 0.0198 Aa^2. The anisotropy (largest minus smallest principal value, over their mean) is 0.13 in the curves and 0.13 measured."
+comment = "Kirfel and Eichhorn 1990 (X-ray diffraction on a single crystal at 295 K, refinement JOIN of their synchrotron and tube data, Table 4: U11 0.01900(4), U12 -0.00084(1) Aa^2). The curves have the shape of the uij of Cu in Cu2O_sg224_Cuprite.ncmat, scaled to the mean squared displacement of its phonon spectrum. At 295 K they give U11 and U12 of 0.0244 and -0.0011 Aa^2, measured 0.0190 and -0.0008 Aa^2 (U22 = U33 = U11, U13 = U23 = U12 by symmetry): displacements of 0.0222 Aa^2 along the O-Cu-O axis [111] and 0.0254 Aa^2 across, measured 0.0173 and 0.0198 Aa^2. The anisotropy (largest minus smallest principal value, over their mean) is 0.13 in the curves and 0.13 measured."
 xmin = 5
 xmax = 1500
 
@@ -93,7 +95,7 @@ kind = "dispersion"
 title = "phonon dispersion"
 directions = ["Gamma-X", "Gamma-M", "Gamma-R"]
 direction_vectors = { "Gamma-X" = [0, 0, 1], "Gamma-M" = [1, 1, 0], "Gamma-R" = [1, 1, 1] }
-comment = "Phonon energies of a single crystal at room temperature (20 C) by inelastic neutron scattering (Beg and Shapiro 1976, Table I, the rows of [00z]TA beyond zeta 0.136 left out as misprinted), and sound velocities of the elastic constants measured at 20 C by Hallberg and Hanson 1970, against the branches of the force constants of the Materials Project (mp-361) with the map of energies of Cu2O_sg224_Cuprite.ncmat (below 20 meV scaled by 1.152, linearly to no change at 40 meV) and without it. Each measured branch against the calculated branch from the same group of modes at Gamma nearest in rms: the acoustic branches, the optic branches from Gamma25 and Gamma12' and those from the lower Gamma15 are 1.8% low, 5.7% low, 5.2% high on average in Cu2O_sg224_Cuprite.ncmat (rms 0.7, 1.2 and 3.2 meV), 14.7% low, 17.5% low, 5.1% low without the map (rms 1.4, 2.4 and 3.0 meV). The map raises the optic modes of 18 to 30 meV by 2 to 3 meV, too much for the branches rising from Gamma15 at 18 meV (measured above about 25 meV near the zone boundary these are uncertain, the publication says). Near Gamma the transverse acoustic modes stay too soft: the sound waves of C44 (along [001], and along [110] polarised along [001]) are 47% slower than measured in Cu2O_sg224_Cuprite.ncmat, 54% without the map, while the longitudinal waves are 19 to 25% and 4 to 8% faster."
+comment = "Phonon energies of a single crystal at room temperature (20 C) by inelastic neutron scattering (Beg and Shapiro 1976, Table I, the rows of [00z]TA beyond zeta 0.136 left out as misprinted), and sound velocities of the elastic constants measured at 20 C by Hallberg and Hanson 1970, against the branches of the force constants of the Materials Project (mp-361) with the map of energies of Cu2O_sg224_Cuprite.ncmat (below 20 meV scaled by 1.155, linearly to no change at 40 meV) and without it. Each measured branch against the calculated branch from the same group of modes at Gamma nearest in rms: the acoustic branches, the optic branches from Gamma25 and Gamma12' and those from the lower Gamma15 are 1.5% low, 5.5% low, 5.5% high on average in Cu2O_sg224_Cuprite.ncmat (rms 0.7, 1.1 and 3.2 meV), 14.7% low, 17.5% low, 5.1% low without the map (rms 1.4, 2.4 and 3.0 meV). The map raises the optic modes of 18 to 30 meV by 2 to 3 meV, too much for the branches rising from Gamma15 at 18 meV (measured above about 25 meV near the zone boundary these are uncertain, the publication says). Near Gamma the transverse acoustic modes stay too soft: the sound waves of C44 (along [001], and along [110] polarised along [001]) are 47% slower than measured in Cu2O_sg224_Cuprite.ncmat, 54% without the map, while the longitudinal waves are 20 to 25% and 4 to 8% faster."
 
 [[plot.data]]
 literature = "beg1976_cu2o"

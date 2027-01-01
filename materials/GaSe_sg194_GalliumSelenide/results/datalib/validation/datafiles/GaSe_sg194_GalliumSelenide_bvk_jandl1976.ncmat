@@ -1,0 +1,138 @@
+NCMAT v8
+#
+# Gallium selenide (beta-GaSe, hexagonal, SG-194 / P6_3/mmc)
+#
+# Crystals of the epsilon polytype of GaSe decompose at 1194K into a melt
+# and gamma-GaSe [3]. The layers of GaSe (Se-Ga-Ga-Se) stack in several
+# polytypes, of which the beta polytype (2H) is described. Most grown
+# crystals are reported to be of the epsilon polytype (P-6m2), with the same
+# layers stacked otherwise.
+# With the layers of this file, the Bragg cross sections of epsilon differ
+# from those of this file by 3% on average from 0.5 to 16.5Aa at 293K,
+# but many of its peaks are several times stronger or weaker (e.g. 13 against
+# 53 barn at d=3.25Aa, 45 against 4 at d=3.18Aa), so this file does not
+# describe the diffraction peaks of epsilon crystals.
+#
+# Structure converted from:
+#
+#    "Affinement sur monocristal de la structure du polytype 2H du
+#     seleniure de gallium GaSe forme beta"
+#    Benazeth, S., Nguyen-Huy Dung, Guittard, M. and Laruelle, P.
+#    [Acta Crystallographica C 44, 1988]
+#    DOI: https://dx.doi.org/10.1107/S0108270187010102
+#
+# Single crystal X-ray diffraction at 293K: Ga at z=0.1736 and Se at
+# z=0.60151 (Ga-Ga 2.444Aa, Ga-Se 2.453Aa within a layer).
+#
+# This crystal structure is also compatible with structure obtained from:
+#
+#    https://www.crystallography.net/cod/9008968.html
+#    https://www.materialsproject.org/materials/mp-1943
+#
+# The second is relaxed by DFT, with c 3.3% larger. Entry 1530863 of the
+# Crystallography Open Database (Tatarinova, Auleitner and Pinsker 1956,
+# electron diffraction) has Ga and Se swapped (Se-Se pairs at 2.32Aa).
+#
+# The VDOS curves were calculated from the axially symmetric Born-von Karman
+# model of Jandl et al. [5] (five bonds, force constants of Table II fitted to
+# the dispersion measured at 100K on a crystal of mostly the epsilon
+# polytype), applied to the bonds of this structure (mesh of 30x30x8 wave
+# vectors, finer near q=0). The mean squared displacements they give at 293K
+# (Ga 0.0093, Se 0.0105Aa^2) are 0.71 (Ga) and 0.85 (Se) times those of the
+# Beq measured by Benazeth et al. (Ga 0.0132, Se 0.0123Aa^2), and Bragg
+# intensities differ from those of the measured values by +3% at d=2Aa and
+# +12% at d=1Aa. Their heat capacity is below the one measured by Tyurin et
+# al. [4] (epsilon polytype) by up to 21% from 20 to 50K, and their entropy at
+# 298.15K 3.5% below. Their Debye temperature at 0K (212 to 221K) agrees with
+# the about 216K from the measured heat capacity at 15 and 20K.
+#
+# The shapes of the anisotropic displacements (uij) were calculated with
+# phonopy [1] for 293K from the calculation of [2]: Ga and Se move about
+# 1.5 and 1.7 times more along c than normal to it. Only the shapes are
+# used, the magnitudes of the displacements follow from the VDOS curves. The
+# shape of Se depends on the model: the Born-von Karman model of Jandl et al.
+# [5] gives 1.6 (Ga) and 1.0 (Se). They change Bragg cross sections by 0.3% on
+# average.
+#
+# References:
+#  [1]: Togo, A. and Tanaka, I., "First principles phonon calculations in
+#       materials science", Scripta Materialia 108 (2015) 1,
+#       https://doi.org/10.1016/j.scriptamat.2015.07.021
+#  [2]: phonondb of A. Togo, PBEsol calculation of GaSe (mp-1943), version
+#       of 2018-04-17, with the same force constants as:
+#      https://mdr.nims.go.jp/datasets/34b3f880-e8f4-4236-9073-ad313db19812
+#  [3]: Kosyakov, A. V., Nekrylov, I. N., Brezhnev, N. Yu., Malygina, E. N.
+#       and Zavrazhnov, A. Yu., "T-x diagram of the Ga-Se system from 48.0
+#       to 61.5 mol% Se by thermal analysis" (in Russian), Kondensirovannye
+#       Sredy i Mezhfaznye Granitsy 21 (2019) 519,
+#       https://doi.org/10.17308/kcmf.2019.21/2363
+#  [4]: Tyurin, A. V., Gavrichev, K. S., Khoroshilov, A. V. and Zlomanov, V.
+#       P., "Heat capacity and thermodynamic functions of GaSe from 300 to
+#       700 K", Inorganic Materials 50 (2014) 233,
+#       https://doi.org/10.1134/S0020168514030157 (smoothed values, below
+#       300K from adiabatic calorimetry of the same group, 2004)
+#  [5]: Jandl, S., Brebner, J. L. and Powell, B. M., "Lattice dynamics of
+#       GaSe", Physical Review B 13 (1976) 686,
+#       https://doi.org/10.1103/PhysRevB.13.686
+#
+@CELL
+  lengths 3.75 !! 15.995
+  angles 90 90 120
+@SPACEGROUP
+  194
+@ATOMSITES
+  Ga 1/3 2/3 .1736 uij 0.01225 0.01225 0.01868 0.006125 0 0
+  Se 1/3 2/3 .60151 uij 0.01107 0.01107 0.01869 0.005535 0 0
+@DYNINFO
+  element Ga
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.0002828105246939 0.037802340134085
+  vdos_density .0001037619 .0002914974 .0005133237 .0006894639 .001720694
+     .0009078416 .003526233 .004095252 .003599954 .004894952 .004870508 .01042838
+     .009613086 .012703 .009421398 .01497225 .01803744 .01458325 .01876085
+     .02227409 .02998322 .03025173 .02830606 .03086183 .02982551 .02950568
+     .03250938 .03586594 .03336318 .03709127 .03872439 .04096544 .03921702
+     .03960321 .04689775 .05043345 .0515329 .04740726 .05976102 .06567834
+     .07014242 .06637282 .09134882 .08053109 .09502997 .1013318 .1102134 .1551228
+     .1641853 .1360838 .1216971 .1189472 .1096135 .07448114 .07099142 .07320541
+     .06152023 .04902081 .05452457 .05855924 .05021823 .04144895 .05012655
+     .04899464 .05048203 .04042053 .04767469 .04295863 .0486688 .04391696
+     .04544521 .04384884 .04587983 .04828444 .05258394 .05150672 .05196477
+     .04462033 .04130952 .04324873 .04902216 .06575439 .06706621 .05999265
+     .04708974 .02780507 .0154673 .01433881 .01615657 .01343622 .01635374
+     .01735271 .01848717 .02001538 .02165529 .01607123 .005566761 .001476084 0r17
+     .006080168 .06537077 .08286093 .1284503 .1009681 .06572722 .06209779
+     .05794479 .04630112 .04956218 .03771551 .04426821 .03477177 .03795073
+     .0333483 .03580034 .03254965 .1640356 .3156433 .4394509 .2335342 .1492703
+     .1463475 .1759013 .2121851 .2635654 .7259607 .5972523 .2375425 0r10 .2095049
+     .30237 .4520695 .3062079 .1503217 .1286183 .1345446 .1663165 .1882293
+     .2266465 .3015102 .6774385 1 .1264052 0r17 .05601214 .3393578 .530204
+     .3065202 .2147983 .1829914 .1654518 .1306235 .1204488 .1124326 .1106894
+     .09380241 .09629323 .07819508 0
+@DYNINFO
+  element Se
+  fraction 1/2
+  type vdos
+  vdos_egrid 0.0002828105246939 0.037802340134085
+  vdos_density .0001347762 .0003785416 .0006664469 .0008949926 .002229616
+     .00117681 .004566216 .005290538 .004654095 .006310455 .006267572 .01344055
+     .01229766 .01621833 .01200145 .01910285 .02294573 .01846769 .02363214
+     .02791865 .03778604 .0376418 .03519717 .03811327 .03679584 .03632734
+     .03956506 .04406865 .04025653 .04516934 .04663767 .04824417 .04690804 .04563
+     .05647619 .05910389 .05951369 .05492169 .07374381 .08137029 .09075855
+     .08922371 .1168526 .1022949 .1182187 .1235214 .1283716 .1679173 .1784068
+     .157174 .1427666 .1450846 .1332356 .1309227 .1249013 .1373969 .1190567
+     .09580345 .1187258 .1232871 .1169817 .09446281 .1162516 .1233961 .1333839
+     .1023239 .129921 .1261411 .1421449 .1317241 .1491821 .141825 .1595418
+     .1785006 .1977924 .2082152 .2193832 .1994067 .1873335 .2018146 .2377915
+     .30547 .329858 .3246051 .2816538 .2079446 .162675 .1739917 .2186805 .2163514
+     .2990737 .3634747 .4699189 .6694577 1 .7975947 .2575505 .09352402 0r17
+     .0114034 .1188177 .142195 .2068533 .158183 .1000338 .0925022 .08390045
+     .06551262 .06845525 .05113543 .05865607 .04532326 .04836002 .04194406
+     .04414386 .03951888 .1543566 .2653325 .3288378 .1974464 .1445596 .1362178
+     .1399238 .1434062 .1466251 .4318132 .239773 .06088357 0r10 .05878792
+     .07675536 .0972084 .07318987 .05231362 .04880164 .04785295 .04817241
+     .04643298 .04748508 .05518989 .1511697 .1930795 .006236636 0r17 .0009227425
+     .006781226 .01346336 .009354066 .007615699 .007336352 .007402296 .006411224
+     .006384639 .006388724 .006716974 .006034635 .006519508 .005555404 0

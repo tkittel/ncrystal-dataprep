@@ -101,24 +101,30 @@ were calculated with Phonopy [1] for 293K, from the force constants of the
 Materials Project [2] (VASP and pheasy, with Born charges, at its relaxed
 cell a=4.231Aa). The calculated low energy phonons (the acoustic and lowest
 optical modes, mostly of Cu) are too soft, probably as the cell of the
-calculation is 0.9% smaller than the measured one, and these modes of Cu2O
-soften under pressure. Phonon energies below 20meV are therefore scaled up
-by a factor {scale:.3f}, tapering linearly to no change at 40meV, so that the
-curves reproduce the measured entropy at 298.15K [3]. From 100 to 500K
-the entropy is then within {sd} of [3] (instead of up to {sd0} too high),
-and the mean squared displacements at 293K are {m1c}Aa^2 (Cu) and
-{m1o}Aa^2 (O), instead of {m0c}Aa^2 and {m0o}Aa^2. X-ray diffraction [4]
-gives 0.0190Aa^2 and 0.0188Aa^2. The elastic constant C44 measured at
-20C (12.1GPa [5]) is also 4.6 times that of the force constants (2.7GPa),
-so the transverse acoustic modes of the calculation are too soft. The heat
-capacity measured from 15 to 300K [6], not used in the fit, confirms the
-scaling: the harmonic heat capacity of the curves is {hu1} from it on
-average from 20 to 50K and {hu2} from 50 to 100K, that of the unscaled
-curves {hu1u} and {hu2u}. So do the phonon energies measured at room
-temperature [7]: the acoustic branches and the optic branches of 10 to
-16meV are {da} and {do} from them on average (unscaled {dau} and {dou}).
-The scaling also raises the optic branches of 18 to 30meV by about {dg},
-to {dg1} above the measured ones on average.
+calculation is 0.9% smaller than the measured one, and the modes of Cu2O
+below 6.5meV soften under pressure [8]. Phonon energies below 20meV are
+therefore scaled up by a factor {scale:.3f}, tapering linearly to no change
+at 40meV, so that the curves reproduce the entropy at 298.15K of the
+NIST-JANAF evaluation [3]. This empirical correction does not agree with
+all measurements. From 100 to 500K the entropy is then within {sd} of [3]
+(instead of up to {sd0} too high). The mean squared displacements are
+{m1c}Aa^2 (Cu) and {m1o}Aa^2 (O) at 295K ({m0c}Aa^2 and {m0o}Aa^2
+unscaled), while X-ray diffraction [4] gives 0.0190Aa^2 and 0.0188Aa^2,
+and {m1c100}Aa^2 and {m1o100}Aa^2 at 100K, where [4] gives 0.00757Aa^2
+and 0.00827Aa^2 (its refinement of the data of Restori and
+Schwarzenbach). The elastic constant C44 measured at 20C (12.1GPa [5]) is
+4.6 times that of the force constants (2.7GPa), so the transverse
+acoustic modes of the calculation are too soft, and the scaling does not
+fix their slope at small wave vectors. Against the heat capacity
+measured from 15 to 300K [6], not used in the fit, the harmonic heat
+capacity of the curves is {hu1} on average from 20 to 50K and {hu2} from
+50 to 100K (unscaled {hu1u} and {hu2u}), but it exceeds the measured Cp
+by up to {cvmax} from {cvt0} to {cvt1}K, where Cp - Cv is far smaller.
+Against the phonon energies measured at room temperature [7] the acoustic
+branches and the optic branches of 10 to 16meV are {da} and {do} on
+average (unscaled {dau} and {dou}), while the scaling raises the optic
+branches of 18 to 30meV by about {dg}, to {dg1} above the measured ones
+on average.
 
 The site of Cu (-3m) has U12=U13=U23<0: its displacements are smaller
 along the O-Cu-O axis [111], as found in [4]. Only the shape of the uij
@@ -133,7 +139,8 @@ References:
  [3]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table Cu-019,
       https://doi.org/10.18434/T42S31
- [4]: The structure reference above.
+ [4]: The structure reference (Kirfel and Eichhorn 1990): Table 4,
+      refinements JOIN (295K) and RSH (100K)
  [5]: Hallberg, J. and Hanson, R. C., "The elastic constants of cuprous
       oxide", physica status solidi 42 (1970) 305,
       https://doi.org/10.1002/pssb.19700420131
@@ -144,6 +151,10 @@ References:
  [7]: Beg, M. M. and Shapiro, S. M., "Study of phonon dispersion relations
       in cuprous oxide by inelastic neutron scattering", Physical Review B
       13 (1976) 1728, https://doi.org/10.1103/PhysRevB.13.1728
+ [8]: Gupta, M. K., Mittal, R., Chaplot, S. L. and Rols, S., "Phonons,
+      nature of bonding, and their relation to anomalous thermal expansion
+      behavior of M2O (M = Au, Ag, Cu)", Journal of Applied Physics 115
+      (2014) 093507, https://doi.org/10.1063/1.4867437
 """
 
 # The header of results/ (the VDOS curves of NCrystal 4.4.6), from the
@@ -151,7 +162,7 @@ References:
 vdos_old = """
 The VDOS curves were calculated by K. Ramic (ESS Spallation Physics group)
 with OCLIMAX [3] from the Phonopy [1] files of phonondb [2]. They are much
-too soft at low energies: the mean squared displacements at 293K are
+too soft at low energies: the mean squared displacements at 295K are
 {mc}Aa^2 (Cu) and {mo}Aa^2 (O), while X-ray diffraction [4] gives
 0.0190Aa^2 and 0.0188Aa^2, and their harmonic heat capacity is {hu0} and
 {hu1} above that measured [5] on average from 14 to 20K and from 20 to
@@ -174,7 +185,7 @@ References:
       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
       Chemical Theory and Computation 16 (2020) 5212,
       https://doi.org/10.1021/acs.jctc.0c00569
- [4]: The structure reference above.
+ [4]: The structure reference (Kirfel and Eichhorn 1990)
  [5]: Hu, J.-H. and Johnston, H. L., "Low temperature heat capacities of
       inorganic solids. IX. Heat capacity and thermodynamic properties of
       cuprous oxide from 14 to 300 K", Journal of the American Chemical
@@ -196,16 +207,17 @@ vdos_unscaled = """
 The VDOS curves and the shape of the anisotropic displacements (uij) of Cu
 were calculated with Phonopy [1] for 293K, from the force constants of the
 Materials Project [2] (VASP and pheasy, with Born charges, at its relaxed
-cell a=4.231Aa). The mean squared displacements at 293K are {m0c}Aa^2 (Cu) and
-{m0o}Aa^2 (O), while X-ray diffraction [4] gives 0.0190Aa^2 and 0.0188Aa^2.
-From 100 to 500K the entropy is up to {sd0} higher than measured [3]. The
-elastic constant C44 measured at 20C (12.1GPa [5]) is 4.6 times that of
-the force constants (2.7GPa), so the transverse acoustic modes of the
-calculation are too soft. The harmonic heat capacity of the curves is
-{hu0} and {hu1} above that measured [6] on average from 14 to 20K and from
-20 to 50K. Its acoustic branches and optic branches of 10 to 16meV are
-{dau} and {dou} below the phonon energies measured at room temperature [7]
-on average.
+cell a=4.231Aa, 0.9% smaller than the measured one: the modes of Cu2O
+below 6.5meV soften under pressure [8]). The mean squared displacements at
+295K are {m0c}Aa^2 (Cu) and {m0o}Aa^2 (O), while X-ray diffraction [4]
+gives 0.0190Aa^2 and 0.0188Aa^2. From 100 to 500K the entropy is up to
+{sd0} higher than in the NIST-JANAF evaluation [3]. The elastic constant
+C44 measured at 20C (12.1GPa [5]) is 4.6 times that of the force
+constants (2.7GPa), so the transverse acoustic modes of the calculation
+are too soft. The harmonic heat capacity of the curves is {hu0} and {hu1}
+above that measured [6] on average from 14 to 20K and from 20 to 50K. Its
+acoustic branches and optic branches of 10 to 16meV are {dau} and {dou}
+below the phonon energies measured at room temperature [7] on average.
 """
 
 def unscaled_header():
@@ -227,14 +239,20 @@ def uij_cu():
 
 def curves():
     # VDOS curves of the Materials Project as in the data file: element ->
-    # (egrid, density).
+    # (egrid, density). They start at 1 meV: from 2 meV, the E^2 law NCrystal
+    # uses below the first point gives msd 7% (Cu) and 6% (O) below those
+    # Phonopy gives for the same force constants, as the acoustic modes below
+    # 2 meV lie above that law. From 1 meV the msd agree within 1% (README).
     f = matutils.subdir( 'output' ) / 'vdos_mp.txt'
     keys = f.read_text().splitlines()[2].split()[3:]
-    return { el : phonons.ncmat_vdos( f, keys.index( el ) + 1 )
+    return { el : phonons.ncmat_vdos( f, keys.index( el ) + 1, emin = 0.001 )
              for el in fractions }
 
 def warped( c, s ):
-    return phonons.warped( c, lambda E: phonons.warp( E, s, e1, e2 ) )
+    # Values below 1e-9 (tails of the smearing in the gap between the Cu and
+    # O bands) set to 0.
+    eg, g = phonons.warped( c, lambda E: phonons.warp( E, s, e1, e2 ) )
+    return eg, [ x if x >= 1e-9 else 0.0 for x in g ]
 
 def entropy( c, s, t ):
     # Entropy per mol of atoms of the curves c warped with s.
@@ -274,8 +292,10 @@ def with_curves( comp, s ):
         comp.set_dyninfo_vdos( el, *warped( c, s ) )
     return comp
 
-def msd( comp ):
-    info = comp.load( 'temp=293K;comp=bragg' ).info
+def msd( comp, t = 295 ):
+    # msd per element at t (K), by default the 295 K of the structure
+    # reference.
+    info = comp.load( f'temp={t}K;comp=bragg' ).info
     return { ai.atomData.displayLabel() : ai.msd for ai in info.atominfos }
 
 def with_old_curves( comp ):
@@ -286,17 +306,34 @@ def with_old_curves( comp ):
                                di.vdosOrigEgrid(), di.vdosOrigDensity() )
     return comp
 
-def hu_dev( comp ):
-    # Mean harmonic Cv/Cp - 1 of a composer against the points of Hu and
-    # Johnston in each of hu_ranges.
+def cv_comp( comp, T ):
+    # Harmonic Cv (J/(K mol atoms)) of a composer at temperatures T (K).
     info = comp.load( 'comp=bragg' ).info
     E_g = [ ( di.fraction, compare.full_curve( di.vdosOrigEgrid(),
                                                di.vdosOrigDensity() ) )
             for di in info.dyninfos ]
+    return np.array( [ sum( w * compare.cv( *eg, t ) for w, eg in E_g )
+                       for t in T ] )
+
+def hu_ratio( comp ):
+    # Harmonic Cv/Cp - 1 of a composer at the points of Hu and Johnston:
+    # their temperatures (K) and the ratios.
     T, cp = hu()
-    d = np.array( [ sum( w * compare.cv( *eg, t ) for w, eg in E_g )
-                    for t in T ] ) / cp - 1
+    return T, cv_comp( comp, T ) / cp - 1
+
+def hu_dev( comp ):
+    # Mean harmonic Cv/Cp - 1 of a composer against the points of Hu and
+    # Johnston in each of hu_ranges.
+    T, d = hu_ratio( comp )
     return [ float( d[k].mean() ) for k in compare.in_ranges( T, hu_ranges ) ]
+
+def cv_excess( comp ):
+    # Largest harmonic Cv/Cp - 1 of a composer at the points of Hu and
+    # Johnston, and the lowest and highest temperature (K) with Cv/Cp - 1
+    # above 1%.
+    T, d = hu_ratio( comp )
+    over = T[ d > 0.01 ]
+    return float( d.max() ), float( over.min() ), float( over.max() )
 
 def upc( x ):
     # A relative difference as a percentage, without sign.
@@ -306,6 +343,8 @@ def main():
     s = scale()
     m0 = msd( with_curves( composer( '' ), 1.0 ) )
     m1 = msd( with_curves( composer( '' ), s ) )
+    m100 = msd( with_curves( composer( '' ), s ), 100 )
+    cx = cv_excess( with_curves( composer( '' ), s ) )
     c = curves()
     sdev, sdev0 = ( max( abs( entropy( c, x, t ) / janaf_entropy( t ) - 1 )
                          for t in ( 100, 200, 298.15, 400, 500 ) )
@@ -335,6 +374,9 @@ def main():
         scale = s, sd = f'{sdev:.1%}', sd0 = f'{sdev0:.0%}',
         m0c = f'{m0["Cu"]:.4f}', m0o = f'{m0["O"]:.4f}',
         m1c = f'{m1["Cu"]:.4f}', m1o = f'{m1["O"]:.4f}',
+        m1c100 = f'{m100["Cu"]:.5f}', m1o100 = f'{m100["O"]:.5f}',
+        cvmax = f'{100 * cx[0]:.1f}%', cvt0 = f'{cx[1]:.0f}',
+        cvt1 = f'{cx[2]:.0f}',
         hu1 = f'{100 * h1[1]:+.1f}%', hu2 = f'{100 * h1[2]:+.1f}%',
         hu1u = f'{100 * hu_[1]:+.0f}%', hu2u = f'{100 * hu_[2]:+.0f}%' ) ),
         s )

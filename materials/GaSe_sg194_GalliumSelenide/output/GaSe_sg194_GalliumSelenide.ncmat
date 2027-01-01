@@ -40,13 +40,22 @@ NCMAT v8
 # which X-ray absorption may have lowered. So Bragg intensities are 1%
 # too low at d=2Aa and 5% at d=1Aa, if the measured values are right. Their
 # heat capacity is above the one measured by Tyurin et al. [4] (epsilon
-# polytype) below 200K, by 23% at 20K and 6% at 50K: the lowest phonon
-# energies are somewhat too low.
+# polytype) below 200K, by 23% at 20K and 6% at 50K, which a harmonic heat
+# capacity can not be: the lowest phonon energies are too low. Their Debye
+# temperature at 0K is 166 to 173K, against about 216K from the measured
+# heat capacity at 15 and 20K. The sound velocities along c of the
+# calculation (960 and 1708m/s) are a third below those of the Born-von
+# Karman model of Jandl et al. [5], fitted to the measured dispersion (1455
+# and 2502m/s): the layers are bound too weakly (PBEsol, c 2.3% above the
+# measured one, one cell along c in the supercell).
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
 # phonopy [1] for 293K from the calculation of [2]: Ga and Se move about
 # 1.5 and 1.7 times more along c than normal to it. Only the shapes are
-# used, the magnitudes of the displacements follow from the VDOS curves.
+# used, the magnitudes of the displacements follow from the VDOS curves. The
+# shape of Se depends on the model: the Born-von Karman model of Jandl et al.
+# [5] gives 1.6 (Ga) and 1.0 (Se). They change Bragg cross sections by 0.3% on
+# average.
 #
 # References:
 #  [1]: Togo, A. and Tanaka, I., "First principles phonon calculations in
@@ -65,6 +74,9 @@ NCMAT v8
 #       700 K", Inorganic Materials 50 (2014) 233,
 #       https://doi.org/10.1134/S0020168514030157 (smoothed values, below
 #       300K from adiabatic calorimetry of the same group, 2004)
+#  [5]: Jandl, S., Brebner, J. L. and Powell, B. M., "Lattice dynamics of
+#       GaSe", Physical Review B 13 (1976) 686,
+#       https://doi.org/10.1103/PhysRevB.13.686
 #
 @CELL
   lengths 3.75 !! 15.995

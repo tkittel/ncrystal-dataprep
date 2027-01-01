@@ -153,6 +153,32 @@ def ratios():
                + ', '.join( f'{h.hkl_label} {2 * h.d:.3f}'
                             for h in list( info.hklObjects() )[:4] ) + ' Aa' )
 
+def edge_changes():
+    # Total cross section per atom of results/ over that of NCrystal 4.4.6
+    # from 0.5 to 16.5Aa: largest change more than 0.03Aa from the Bragg
+    # edges of both files (below 15.9Aa, where the (002) edges are), below
+    # 6Aa, and overall (next to edges that move with c).
+    old = matutils.subdir( 'input' ) / fn
+    new = matutils.subdir( 'results' ) / fn
+    edges = np.array( sorted( { 2 * h.d for f in ( old, new )
+                                for h in NC.createInfo( str( f ) ).hklObjects()
+                                } ) )
+    wl = np.arange( 0.5, 16.5, 0.001 )
+    far = ( np.abs( wl[:, None] - edges[None, :] ).min( axis = 1 ) > 0.03 )
+    for t in ( 293.15, 20 ):
+        r = ( compare.total_xs( NC.load( f'{new};temp={t}K' ), wl )
+              / compare.total_xs( NC.load( f'{old};temp={t}K' ), wl ) - 1 )
+        out = []
+        for lbl, k in ( ( 'away from edges, 6-15.9Aa', far & ( wl >= 6 )
+                          & ( wl < 15.9 ) ),
+                        ( 'away from edges, below 6Aa', far & ( wl < 6 ) ),
+                        ( 'overall', wl > 0 ) ):
+            i = np.argmax( np.abs( r ) * k )
+            out.append( f'{lbl} {r[i]:+.2%} at {wl[i]:.3f}Aa' )
+        print( f'total cross section, results/ / NCrystal 4.4.6 - 1 at {t:g}K'
+               ', largest: ' + ', '.join( out ) + ', from 15.9 to 16.5Aa '
+               f'{r[wl >= 15.9].min():+.2%} to {r[wl >= 15.9].max():+.2%}' )
+
 def bragg_dw():
     # Bragg cross sections of the two VDOS candidates (with the same
     # structure) at 293.15K: the effect of their different msd.
@@ -167,10 +193,14 @@ def bragg_dw():
 
 def msd():
     m = { lbl : review.msd_at( f, 293.15 ) for lbl, f in dyn() }
+    ph = json.loads( ( matutils.subdir( 'output' ) / 'phonons.json'
+                       ).read_text() )['elements']
     for el, b in produce.measured_msd().items():
         print( f'{el}: msd at 293.15K ' + ', '.join(
             f'{lbl} {v[el]:.5f} ({v[el] / b:.3f})' for lbl, v in m.items() )
-            + f', Beq of Benazeth et al. {b:.5f} Aa^2' )
+            + f', Beq of Benazeth et al. {b:.5f} Aa^2; OCLIMAX over phonopy '
+            f'{m[OCL][el] / ph[el]["msd"] - 1:+.1%}, over the phonopy curves '
+            f'{m[OCL][el] / m[NEW][el] - 1:+.1%}' )
     review.plot_msd( list( dyn() ), ( 'Ga', 'Se' ), [
         ( compare.measured( 'Benazeth 1988, Beq (X-ray)' ), 293,
           produce.measured_msd() ) ], tmax = 700 )
@@ -186,7 +216,9 @@ def thermo():
                ', '.join( f'{t:g}K {c:+.3f} {100 * s:+.1f}%' for t, c, s
                           in zip( T, dc, ds, strict = True )
                           if t in ( 15, 20, 30, 50, 70, 100, 150, 200,
-                                    298.15, 500 ) ) )
+                                    298.15, 500 ) )
+               + '; Cv/Cp at 15K over that at 20K'
+               f' {( 1 + dc[0] ) / ( 1 + dc[1] ):.2f}' )
 
 def theta0():
     # Debye temperature at 0K of the curves (per element), against 187K of
@@ -196,13 +228,108 @@ def theta0():
             f'{el} {compare.theta0( *compare.full_vdos( f, el ) ):.1f}K'
             for el in ( 'Ga', 'Se' ) ) )
 
+def lattice():
+    a, c = produce.cell['a'], produce.cell['c']
+    return np.array( [ [ a, 0, 0 ], [ -a / 2, a * np.sqrt( 3 ) / 2, 0 ],
+                       [ 0, 0, c ] ] )
+
+def tyurin_debye():
+    # Debye temperatures of the T^3 law with the measured Cp at 15, 20 and
+    # 25K (per mol of atoms), and the exponent n of Cp ~ T^n below 15K that
+    # the table implies (S = Cp/n at 15K).
+    cp = dict( zip( tyurin_T, np.array( tyurin_cp ) / 2, strict = True ) )
+    c0 = 12 * np.pi**4 / 5 * 8.314462618
+    print( 'Tyurin et al.: Debye temperature of the T^3 law at ' + ', '.join(
+        f'{t}K {t * ( c0 / cp[t] )**( 1 / 3 ):.1f}K' for t in ( 15, 20, 25 ) )
+        + f'; Cp/S at 15K {tyurin_cp[0] / tyurin_S[0]:.2f}' )
+
+def phonondb():
+    from ncdataprep import phonons
+    return phonons.load( matutils.subdir( 'input' )
+                         / 'phonondb_mp-1943_phonopy_params.yaml.xz' )
+
+def sound():
+    # Sound velocities (m/s, slopes at |q| = 0.01/Aa) along c and along a of
+    # phonondb (with its Born charges) and of the model of Jandl et al.
+    # (0.003/Aa), and the cell of phonondb.
+    ph = phonondb()
+    cl = ph.primitive.cell
+    m, terms = produce.jandl_terms()
+    v = {}
+    for lbl, d in ( ( 'c', ( 0, 0, 1 ) ), ( 'a', ( 1, 0, 0 ) ) ):
+        k = 0.01
+        ph.run_qpoints( [ cl @ ( k * np.array( d, float ) ) / ( 2 * np.pi ) ] )
+        p = np.sort( np.abs( ph.qpoints.frequencies[0] ) )[:3] * 2e2 * np.pi / k
+        k = 0.003
+        j = ( np.sort( produce.jandl_modes( lattice() @ ( k * np.array(
+            d, float ) ) / ( 2 * np.pi ), m, terms )[0] )[:3]
+              * produce.MEV * 1e3 / produce.HBAR / ( k * 1e10 ) )
+        v[lbl] = ( p, j )
+        print( f'sound velocities along {lbl}: phonondb ' + ' '.join(
+            f'{x:.0f}' for x in p ) + f', {JANDL} ' + ' '.join(
+            f'{x:.0f}' for x in j ) + ' m/s, phonondb ' + ' '.join(
+            f'{x / y - 1:+.0%}' for x, y in zip( p, j, strict = True ) ) )
+    a, c = np.linalg.norm( cl[0] ), np.linalg.norm( cl[2] )
+    print( f'phonondb cell: a {a:.4f} c {c:.4f} Aa (c'
+           f' {c / produce.cell["c"] - 1:+.1%}), supercell'
+           f' {np.diag( ph.supercell_matrix ).tolist()}' )
+
+def thermal_u( E, v, w, masses, t = 293.0 ):
+    # Displacement tensors (Aa^2) at t of the atoms of masses (u) from mode
+    # energies E (eV, shape (q, modes)), eigenvectors v (q, 3N, modes) and
+    # weights w (q, modes) of the modes, summed over the modes.
+    om = np.maximum( E, 1e-9 ) * produce.MEV * 1e3 / produce.HBAR
+    f = w * produce.HBAR / ( 2 * om ) / np.tanh(
+        produce.HBAR * om / ( 2 * 1.380649e-23 * t ) )
+    return np.array( [ np.einsum( 'qam,qbm,qm->ab', v[:, 3*i:3*i+3],
+                                  v[:, 3*i:3*i+3].conj(), f ).real
+                       / ( mi * produce.AMU ) * 1e20
+                       for i, mi in enumerate( masses ) ] )
+
+def shapes():
+    # U33/U11 at 293K of Ga and Se from the model of Jandl et al. (shifted
+    # mesh of 36x36x10 wave vectors) and from phonondb (47x47x9, with its
+    # Born charges), and the shares of U11 and U33 from modes below 2meV.
+    def grid( n, shift ):
+        # Mesh of n wave vectors about q=0 (the Born charges term of
+        # phonopy need not be periodic), shifted by shift steps.
+        g = [ ( np.arange( k ) + shift ) / k for k in n ]
+        g = [ x - np.round( x ) for x in g ]
+        return np.stack( np.meshgrid( *g, indexing = 'ij' ),
+                         -1 ).reshape( -1, 3 )
+    m, terms = produce.jandl_terms()
+    q = grid( ( 36, 36, 10 ), 0.5 )
+    U = L = 0
+    for i in range( 0, len( q ), 4000 ):
+        E, v = produce.jandl_modes( q[i:i+4000], m, terms )
+        U = U + thermal_u( E, v, np.ones_like( E ), m ) / len( q )
+        L = L + thermal_u( E, v, 1.0 * ( E < 0.002 ), m ) / len( q )
+    res = { JANDL : { el : ( U[i], L[i] ) for el, i in ( ( 'Ga', 0 ),
+                                                         ( 'Se', 4 ) ) } }
+    ph = phonondb()
+    ph.run_qpoints( grid( ( 47, 47, 9 ), 0 ), with_eigenvectors = True )
+    f = ph.qpoints.frequencies
+    E = np.abs( f ) * 1e12 * 2 * np.pi * produce.HBAR / produce.MEV * 1e-3
+    ok = 1.0 * ( f > 0.05 )
+    v = ph.qpoints.eigenvectors
+    U = thermal_u( E, v, ok, ph.primitive.masses ) / len( f )
+    L = thermal_u( E, v, ok * ( E < 0.002 ), ph.primitive.masses ) / len( f )
+    sym = list( ph.primitive.symbols )
+    res['phonondb'] = { el : ( U[sym.index( el )], L[sym.index( el )] )
+                        for el in ( 'Ga', 'Se' ) }
+    for lbl, r in res.items():
+        print( f'{lbl}: displacements at 293K ' + ', '.join(
+            f'{el} U11 {u[0, 0]:.5f} U33 {u[2, 2]:.5f} U33/U11 '
+            f'{u[2, 2] / u[0, 0]:.2f} (below 2meV {lo[0, 0] / u[0, 0]:.0%} '
+            f'and {lo[2, 2] / u[2, 2]:.0%}, msd'
+            f' {np.trace( lo ) / np.trace( u ):.0%})'
+            for el, ( u, lo ) in r.items() ) )
+
 def jandl_sound():
     # Debye temperature at 0K of the sound velocities of the model of Jandl
     # et al. (slopes at |q| = 0.003/Aa, 3000 random directions) and the
     # velocities (m/s) along c.
-    a, c = produce.cell['a'], produce.cell['c']
-    lat = np.array( [ [ a, 0, 0 ], [ -a / 2, a * np.sqrt( 3 ) / 2, 0 ],
-                      [ 0, 0, c ] ] )
+    lat = lattice()
     m, terms = produce.jandl_terms()
     d = np.random.default_rng( 1 ).normal( size = ( 3000, 3 ) )
     d /= np.linalg.norm( d, axis = 1 )[:, None]
@@ -276,6 +403,7 @@ def datalib():
             's_J_per_K_mol' : list( tyurin_S ) } ], calculated = True )
     compare.export_validation( fn, validation )
     compare.export_datafile( produce.fn_oclimax )
+    compare.export_datafile( produce.fn_jandl )
 
 validation = """\
 [[datafile]]
@@ -291,6 +419,22 @@ displacements at 293 K 1.29 (Ga) and 1.31 (Se) times the measured ones \
 measured one at 20 K (GaSe_sg194_GalliumSelenide.ncmat: 23%)."
 extra = true
 
+[[datafile]]
+file = "GaSe_sg194_GalliumSelenide_bvk_jandl1976.ncmat"
+label = "Born-von Karman, Jandl et al. 1976"
+reason = "VDOS curves of the Born-von Karman model of Jandl et al. 1976 \
+(five bonds, force constants fitted to the phonon dispersion measured by \
+inelastic neutron scattering at 100 K), applied to the bonds of this \
+structure, independent of DFT. Its heat capacity is below the measured one \
+(21% at 20 K, 10% at 50 K), where that of GaSe_sg194_GalliumSelenide.ncmat \
+is above it (23% and 6%), its entropy at 298 K is 3.5% low (3.3% high), and \
+its Debye temperature at 0 K (212 to 221 K) agrees with the 216 to 222 K of \
+the T^3 law with the measured heat capacity at 15 and 20 K (166 to 173 K). \
+Its sound velocities along c are about 1.5 times those of the DFT \
+calculation. Its displacements at 293 K are 0.71 (Ga) and 0.86 (Se) times \
+the measured ones (1.10 and 1.12), which may be a lower bound."
+extra = true
+
 [[plot]]
 kind = "heat_capacity"
 title = "heat capacity"
@@ -299,9 +443,11 @@ comment = "Smoothed heat capacity of epsilon-GaSe (Tyurin et al. 2014, \
 adiabatic calorimetry below 300 K), whose layers are those of beta-GaSe, \
 stacked otherwise. A harmonic Cv can not exceed the measured Cp, but that of \
 GaSe_sg194_GalliumSelenide.ncmat does below about 200 K, by 23% at 20 K, 6% \
-at 50 K and 3% at 100 K: its lowest phonon energies are somewhat too low. \
-The curves made with OCLIMAX (on request) are further above (31%, 8% and \
-3.5%)."
+at 50 K and 3% at 100 K: its lowest phonon energies are too low, as the DFT \
+calculation binds the layers too weakly. The curves made with OCLIMAX (on \
+request) are further above (31%, 8% and 3.5%). The Born-von Karman model of \
+Jandl et al. (on request) is below (21%, 10% and 1.6%). None agrees with \
+the measurements below 100 K."
 xmin = 10
 xmax = 700
 
@@ -316,9 +462,11 @@ title = "entropy"
 cfg = [""]
 comment = "Entropy of epsilon-GaSe evaluated by Tyurin et al. 2014 from their \
 heat capacity. GaSe_sg194_GalliumSelenide.ncmat is 3.3% above it at \
-298 K, as if its phonon energies were 5% too low on average, the curves made \
-with OCLIMAX (on request) 4.4%. Above 400 K the measured heat capacity, by \
-calorimetry with 3% accuracy, rises well above the harmonic one."
+298 K, as if its phonon energies had to be raised by 5% on average, the \
+curves made with OCLIMAX (on request) 4.4% (7%), the Born-von Karman model \
+of Jandl et al. (on request) 3.5% below it (energies 5% lower). Above 400 K \
+the measured heat capacity, by calorimetry with 3% accuracy, rises well \
+above the harmonic one."
 xmin = 10
 xmax = 700
 
@@ -336,7 +484,8 @@ comment = "Beq of Ga and Se at 293 K from single crystal X-ray diffraction \
 lowered. GaSe_sg194_GalliumSelenide.ncmat gives 1.10 (Ga) and 1.12 (Se) \
 times these values, so Bragg intensities 1% too low at d = 2 Aa and 5% at \
 1 Aa, if the measured values are right. The curves made with OCLIMAX (on \
-request) give 1.29 and 1.31 times them (4% and 14% too low)."
+request) give 1.29 and 1.31 times them (4% and 14% too low), the \
+Born-von Karman model of Jandl et al. (on request) 0.71 and 0.86 times."
 xmin = 5
 xmax = 400
 
@@ -367,12 +516,16 @@ def main():
     review.plot_xs( list( files() ), ( 293.15, 20 ), wl = np.linspace(
         0.3, 10.0, 486 ) )
     ratios()
+    edge_changes()
     bragg_dw()
     vdos()
     msd()
     thermo()
+    tyurin_debye()
     theta0()
     jandl_sound()
+    sound()
+    shapes()
     review.summary( list( dyn() ), ( 'Ga', 'Se' ) )
     phonopy_summary()
     datalib()

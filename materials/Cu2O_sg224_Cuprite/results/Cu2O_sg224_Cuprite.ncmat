@@ -23,8 +23,8 @@ NCMAT v8
 #
 # The VDOS curves were calculated by K. Ramic (ESS Spallation Physics group)
 # with OCLIMAX [3] from the Phonopy [1] files of phonondb [2]. They are much
-# too soft at low energies: the mean squared displacements at 293K are
-# 0.0333Aa^2 (Cu) and 0.0354Aa^2 (O), while X-ray diffraction [4] gives
+# too soft at low energies: the mean squared displacements at 295K are
+# 0.0335Aa^2 (Cu) and 0.0356Aa^2 (O), while X-ray diffraction [4] gives
 # 0.0190Aa^2 and 0.0188Aa^2, and their harmonic heat capacity is 38% and
 # 29% above that measured [5] on average from 14 to 20K and from 20 to
 # 50K. Their entropy at 298.15K is 5% above the measured one [5].
@@ -49,7 +49,7 @@ NCMAT v8
 #       Neutron Scattering Cross-Section of Solids Using OCLIMAX", Journal of
 #       Chemical Theory and Computation 16 (2020) 5212,
 #       https://doi.org/10.1021/acs.jctc.0c00569
-#  [4]: The structure reference above.
+#  [4]: The structure reference (Kirfel and Eichhorn 1990)
 #  [5]: Hu, J.-H. and Johnston, H. L., "Low temperature heat capacities of
 #       inorganic solids. IX. Heat capacity and thermodynamic properties of
 #       cuprous oxide from 14 to 300 K", Journal of the American Chemical

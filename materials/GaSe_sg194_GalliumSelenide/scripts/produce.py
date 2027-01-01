@@ -28,10 +28,12 @@
 # displacements (uij) from phonondb (scripts/phonons.py), and the VDOS curves
 # of the data file of NCrystal 4.4.6 (made with OCLIMAX from phonondb).
 # Proposed is output/GaSe_sg194_GalliumSelenide.ncmat, the same with VDOS
-# curves made with phonopy from the same calculation, closer to the measured
-# displacements and heat capacity (README.md). The curves made with OCLIMAX
-# are also written as output/GaSe_sg194_GalliumSelenide_oclimax.ncmat, for
-# the validation page.
+# curves made with phonopy from the same calculation, closer than the curves
+# made with OCLIMAX to the measured displacements and heat capacity. No
+# candidate agrees with the measured heat capacity, and the choice against
+# the Born-von Karman model of Jandl et al. 1976 (output/, jandl_curves) is
+# open (README.md). The curves made with OCLIMAX are also written as
+# output/GaSe_sg194_GalliumSelenide_oclimax.ncmat, for the validation page.
 
 import csv
 import itertools
@@ -94,8 +96,14 @@ those of the Beq measured by Benazeth et al. (Ga {bga}, Se {bse}Aa^2),
 which X-ray absorption may have lowered. So Bragg intensities are {dw1}
 too low at d=2Aa and {dw2} at d=1Aa, if the measured values are right. Their
 heat capacity is above the one measured by Tyurin et al. [4] (epsilon
-polytype) below 200K, by 23% at 20K and 6% at 50K: the lowest phonon
-energies are somewhat too low.
+polytype) below 200K, by 23% at 20K and 6% at 50K, which a harmonic heat
+capacity can not be: the lowest phonon energies are too low. Their Debye
+temperature at 0K is 166 to 173K, against about 216K from the measured
+heat capacity at 15 and 20K. The sound velocities along c of the
+calculation (960 and 1708m/s) are a third below those of the Born-von
+Karman model of Jandl et al. [5], fitted to the measured dispersion (1455
+and 2502m/s): the layers are bound too weakly (PBEsol, c 2.3% above the
+measured one, one cell along c in the supercell).
 """
 
 vdos_oclimax = """
@@ -104,7 +112,7 @@ with OCLIMAX [5] from the phonopy [1] files of phonondb [2]. Above their
 first point (2.25meV) they agree with the phonon density of states of
 phonondb, but that point is too high and NCrystal extends the curves below
 it as E^2. So the mean squared displacements they give at 293K (Ga {mga},
-Se {mse}Aa^2) are about 16% above those of phonopy on the same force
+Se {mse}Aa^2) are about 18% above those of phonopy on the same force
 constants, and {rga} (Ga) and {rse} (Se) times those of the Beq measured
 by Benazeth et al. (Ga {bga}, Se {bse}Aa^2), which X-ray absorption may
 have lowered. So Bragg intensities are {dw1} too low at d=2Aa and {dw2} at
@@ -117,7 +125,10 @@ refs = """
 The shapes of the anisotropic displacements (uij) were calculated with
 phonopy [1] for 293K from the calculation of [2]: Ga and Se move about
 1.5 and 1.7 times more along c than normal to it. Only the shapes are
-used, the magnitudes of the displacements follow from the VDOS curves.
+used, the magnitudes of the displacements follow from the VDOS curves. The
+shape of Se depends on the model: the Born-von Karman model of Jandl et al.
+{jref} gives 1.6 (Ga) and 1.0 (Se). They change Bragg cross sections by 0.3% on
+average.
 
 References:
  [1]: Togo, A. and Tanaka, I., "First principles phonon calculations in
@@ -147,13 +158,14 @@ vectors, finer near q=0). The mean squared displacements they give at 293K
 (Ga {mga}, Se {mse}Aa^2) are {rga} (Ga) and {rse} (Se) times those of the
 Beq measured by Benazeth et al. (Ga {bga}, Se {bse}Aa^2), and Bragg
 intensities differ from those of the measured values by {dwr1} at d=2Aa and
-{dwr2} at d=1Aa. For comparison only (not adopted): its heat capacity is
-below the one measured by Tyurin et al. [4] (epsilon polytype) by up to 21%
-from 20 to 50K.
+{dwr2} at d=1Aa. Their heat capacity is below the one measured by Tyurin et
+al. [4] (epsilon polytype) by up to 21% from 20 to 50K, and their entropy at
+298.15K 3.5% below. Their Debye temperature at 0K (212 to 221K) agrees with
+the about 216K from the measured heat capacity at 15 and 20K.
 """
 
 ref_jandl = """\
- [5]: Jandl, S., Brebner, J. L. and Powell, B. M., "Lattice dynamics of
+ [{n}]: Jandl, S., Brebner, J. L. and Powell, B. M., "Lattice dynamics of
       GaSe", Physical Review B 13 (1976) 686,
       https://doi.org/10.1103/PhysRevB.13.686
 """
@@ -244,8 +256,10 @@ def text( vdos, curves ):
                             dwr1 = f'{-float( dw( 2.0 )[:-1] ):+.0f}%',
                             dwr2 = f'{-float( dw( 1.0 )[:-1] ):+.0f}%',
                             mesh = '30x30x8' )
-             + refs.format( oclimax = ref_oclimax if 'OCLIMAX' in vdos
-                            else ref_jandl if 'Jandl' in vdos else '' ) )
+             + refs.format(
+                 jref = '[6]' if 'OCLIMAX' in vdos else '[5]',
+                 oclimax = ref_oclimax + ref_jandl.format( n = 6 )
+                 if 'OCLIMAX' in vdos else ref_jandl.format( n = 5 ) ) )
 
 def jandl_tables():
     # Bonds (pair of elements, length in Aa) and force constants A and B

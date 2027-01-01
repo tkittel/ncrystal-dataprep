@@ -5,11 +5,11 @@ layer. COD 1530863 (Tatarinova et al. 1956) has Ga and Se swapped. Grown
 crystals are mostly epsilon, whose peaks, with the same layers, differ
 several times in strength: the data file does not suit them.
 
-The VDOS curves were made with phonopy from phonondb (PBEsol), and the
-anisotropic displacements from the same calculation. The displacements at
-293K are 1.1 times the Beq of Benazeth et al., so Bragg intensities are 5%
-too low at d=1Aa if those are right. The heat capacity is above the
-measured one (Tyurin et al., epsilon) below 200K, by 23% at 20K: the lowest
-phonon energies are somewhat too low. Curves made with OCLIMAX from the
-same calculation are further off. The force constants of Jandl et al.
-(1976) err the other way (21% below at 20K).
+The VDOS curves and the shapes of the displacements (that of Se depends on
+the model) were made with phonopy from phonondb (PBEsol). Their heat
+capacity is 23% above the measured one at 20K (Tyurin et al., epsilon),
+as the calculation binds the layers too weakly (sound velocities along c
+a third below a model fitted to neutron data). Their displacements at 293K
+are 1.1 times the measured Beq. Curves made with OCLIMAX from the same
+calculation are further off. The model of Jandl et al. (1976) errs the
+other way (21% below at 20K, displacements 0.7 to 0.9 times).

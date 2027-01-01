@@ -26,24 +26,30 @@ NCMAT v8
 # Materials Project [2] (VASP and pheasy, with Born charges, at its relaxed
 # cell a=4.231Aa). The calculated low energy phonons (the acoustic and lowest
 # optical modes, mostly of Cu) are too soft, probably as the cell of the
-# calculation is 0.9% smaller than the measured one, and these modes of Cu2O
-# soften under pressure. Phonon energies below 20meV are therefore scaled up
-# by a factor 1.152, tapering linearly to no change at 40meV, so that the
-# curves reproduce the measured entropy at 298.15K [3]. From 100 to 500K
-# the entropy is then within 2.3% of [3] (instead of up to 17% too high),
-# and the mean squared displacements at 293K are 0.0226Aa^2 (Cu) and
-# 0.0219Aa^2 (O), instead of 0.0298Aa^2 and 0.0284Aa^2. X-ray diffraction [4]
-# gives 0.0190Aa^2 and 0.0188Aa^2. The elastic constant C44 measured at
-# 20C (12.1GPa [5]) is also 4.6 times that of the force constants (2.7GPa),
-# so the transverse acoustic modes of the calculation are too soft. The heat
-# capacity measured from 15 to 300K [6], not used in the fit, confirms the
-# scaling: the harmonic heat capacity of the curves is +3.2% from it on
-# average from 20 to 50K and -0.6% from 50 to 100K, that of the unscaled
-# curves +28% and +8%. So do the phonon energies measured at room
-# temperature [7]: the acoustic branches and the optic branches of 10 to
-# 16meV are -2% and -6% from them on average (unscaled -15% and -18%).
-# The scaling also raises the optic branches of 18 to 30meV by about 2meV,
-# to 1meV above the measured ones on average.
+# calculation is 0.9% smaller than the measured one, and the modes of Cu2O
+# below 6.5meV soften under pressure [8]. Phonon energies below 20meV are
+# therefore scaled up by a factor 1.155, tapering linearly to no change
+# at 40meV, so that the curves reproduce the entropy at 298.15K of the
+# NIST-JANAF evaluation [3]. This empirical correction does not agree with
+# all measurements. From 100 to 500K the entropy is then within 2.3% of [3]
+# (instead of up to 17% too high). The mean squared displacements are
+# 0.0244Aa^2 (Cu) and 0.0235Aa^2 (O) at 295K (0.0324Aa^2 and 0.0306Aa^2
+# unscaled), while X-ray diffraction [4] gives 0.0190Aa^2 and 0.0188Aa^2,
+# and 0.00877Aa^2 and 0.00919Aa^2 at 100K, where [4] gives 0.00757Aa^2
+# and 0.00827Aa^2 (its refinement of the data of Restori and
+# Schwarzenbach). The elastic constant C44 measured at 20C (12.1GPa [5]) is
+# 4.6 times that of the force constants (2.7GPa), so the transverse
+# acoustic modes of the calculation are too soft, and the scaling does not
+# fix their slope at small wave vectors. Against the heat capacity
+# measured from 15 to 300K [6], not used in the fit, the harmonic heat
+# capacity of the curves is +3.0% on average from 20 to 50K and -0.7% from
+# 50 to 100K (unscaled +28% and +8%), but it exceeds the measured Cp
+# by up to 5.3% from 19 to 43K, where Cp - Cv is far smaller.
+# Against the phonon energies measured at room temperature [7] the acoustic
+# branches and the optic branches of 10 to 16meV are -1% and -5% on
+# average (unscaled -15% and -18%), while the scaling raises the optic
+# branches of 18 to 30meV by about 2meV, to 1meV above the measured ones
+# on average.
 #
 # The site of Cu (-3m) has U12=U13=U23<0: its displacements are smaller
 # along the O-Cu-O axis [111], as found in [4]. Only the shape of the uij
@@ -58,7 +64,8 @@ NCMAT v8
 #  [3]: M. W. Chase, "NIST-JANAF Thermochemical Tables, Fourth Edition",
 #       J. Phys. Chem. Ref. Data, Monograph 9 (1998), table Cu-019,
 #       https://doi.org/10.18434/T42S31
-#  [4]: The structure reference above.
+#  [4]: The structure reference (Kirfel and Eichhorn 1990): Table 4,
+#       refinements JOIN (295K) and RSH (100K)
 #  [5]: Hallberg, J. and Hanson, R. C., "The elastic constants of cuprous
 #       oxide", physica status solidi 42 (1970) 305,
 #       https://doi.org/10.1002/pssb.19700420131
@@ -69,6 +76,10 @@ NCMAT v8
 #  [7]: Beg, M. M. and Shapiro, S. M., "Study of phonon dispersion relations
 #       in cuprous oxide by inelastic neutron scattering", Physical Review B
 #       13 (1976) 1728, https://doi.org/10.1103/PhysRevB.13.1728
+#  [8]: Gupta, M. K., Mittal, R., Chaplot, S. L. and Rols, S., "Phonons,
+#       nature of bonding, and their relation to anomalous thermal expansion
+#       behavior of M2O (M = Au, Ag, Cu)", Journal of Applied Physics 115
+#       (2014) 093507, https://doi.org/10.1063/1.4867437
 #
 @CELL
   cubic 4.2685
@@ -81,49 +92,39 @@ NCMAT v8
   element Cu
   fraction 2/3
   type vdos
-  vdos_egrid 0.002304 0.084498146341463
-  vdos_density .044428 .059405 .078678 .10495 .12533 .13515 .14091 .14976 .16621
-     .17024 .14902 .12793 .11 .10641 .18581 .53433 .88309 1 .88988 .70376 .57319
-     .49417 .30504 .20793 .2366 .23735 .24662 .27914 .27562 .15855 .10179 .0784
-     .062927 .051054 .041064 .031715 .022503 .015532 .023074 .025008 .025877
-     .028584 .033785 .038298 .039004 .039292 .039481 .039541 .039446 .039163
-     .038662 .037911 .036869 .035511 .033781 .031593 .028866 .025463 .021164
-     .015578 .0083936 .0063052 .015115 .023569 .030897 .037544 .043706 .049482
-     .054975 .060228 .065252 .070081 .074555 .067708 .052257 .042945 .029175
-     .022994 .020326 .017876 .015586 .013402 .011272 .0091239 .0067773 .004014
-     .0013845 .00015219 1.1733e-06 2.6383e-10 1.3391e-15 1.3971e-22 2.8684e-31
-     1.1324e-41 8.485e-54 1.195e-67 3.1453e-83 1.5406e-100 1.3992e-119 2.3495e-140
-     7.2803e-163 4.1579e-187 4.3689e-213 8.439e-241 2.9939e-270 1.9497e-301 0r3
-     6.2613e-305 1.0012e-273 2.9537e-244 1.6096e-216 1.621e-190 3.0256e-166
-     1.0476e-143 6.7459e-123 8.1044e-104 1.8236e-86 7.7242e-71 6.2049e-57
-     9.5557e-45 2.8652e-34 1.7167e-25 2.1463e-18 6.0474e-13 4.449e-09 1.1863e-06
-     2.8313e-05 .00021847 .00072522 .0015257 .0025998 .0035994 .0042964 .0046496
-     .0045729 .0044895 .005365 .0065921 .0080434 .00979 .011947 .014787 .019188
-     .026622 .022313 .01012 .019459 .038572 .03026 .023543 .020705 .032994 .12647
-     .16364 .13972 .074613 .030183 .0063172 .003449 .002745 .0019854 .00094189
-     8.5733e-05 0
+  vdos_egrid 0.001155 0.08449906626506
+  vdos_density .016529 .028261 .04122 .055844 .073871 .097766 .12386 .13636
+     .1415 .14969 .16434 .17293 .16176 .13574 .11927 .097794 .13701 .4298 .78557 1
+     .97596 .77599 .60311 .54899 .37337 .24519 .22573 .24825 .24159 .27267 .30961
+     .19788 .12346 .087337 .069049 .055823 .045131 .035718 .025911 .018294 .020915
+     .025226 .02612 .027664 .032194 .038881 .039832 .040161 .040404 .040518
+     .040485 .040265 .03983 .039148 .038177 .036883 .035223 .033135 .030546
+     .027333 .023197 .017841 .010853 .0067389 .013028 .022129 .029903 .036924
+     .043427 .049546 .055309 .060825 .066126 .071205 .075975 .073394 .056106
+     .046034 .031265 .023992 .021216 .018675 .016307 .014055 .011868 .0096803
+     .0073393 .0045624 .0016596 .00018636 1.435e-06 0r37 2.2965e-09 6.2779e-07
+     1.8894e-05 .00019257 .0006935 .0014946 .002599 .0036419 .0043756 .0047636
+     .0046915 .0045533 .0054331 .0066813 .0081568 .0099311 .012118 .014976 .019331
+     .027386 .023306 .010083 .019294 .039726 .031162 .024185 .020999 .03179 .12873
+     .16792 .14403 .07698 .031176 .0064947 .0035362 .0028145 .0020365 .00096589
+     8.7771e-05 0
 @DYNINFO
   element O
   fraction 1/3
   type vdos
-  vdos_egrid 0.002304 0.084998157575758
-  vdos_density .013366 .0188 .026387 .037439 .046615 .051564 .054431 .057964
-     .06333 .060949 .047037 .033213 .022426 .012851 .0057523 .0064254 .0099662
-     .013252 .017503 .020802 .021279 .019798 .020989 .028574 .042262 .044462
-     .043081 .04413 .043817 .033333 .025648 .021338 .018075 .015351 .012914
-     .010529 .0081642 .0066363 .010222 .012088 .013519 .015874 .019611 .022777
-     .023356 .023566 .023653 .023617 .023449 .023143 .022682 .022055 .021253
-     .020254 .019051 .017594 .015854 .013781 .01127 .0081533 .004308 .003159
-     .0074145 .011302 .014453 .017094 .019302 .021109 .022575 .023695 .024431
-     .024783 .024716 .021182 .015496 .011832 .0074353 .005425 .0043943 .0034856
-     .0026839 .0019812 .0013744 .00086365 .00045638 .00017445 3.6276e-05
-     2.0642e-06 8.9773e-09 1.3414e-12 5.032e-18 4.1418e-25 7.005e-34 2.3507e-44
-     1.5309e-56 1.9103e-70 4.5263e-86 2.0256e-103 1.7025e-122 2.6781e-143
-     7.8591e-166 4.2914e-190 4.3474e-216 8.1508e-244 2.8246e-273 1.8052e-304 0r3
-     1.5349e-300 2.3153e-269 6.4254e-240 3.2828e-212 3.0909e-186 5.3673e-162
-     1.7209e-139 1.0198e-118 1.1196e-99 2.2817e-82 8.6637e-67 6.158e-53 8.2536e-41
-     2.1096e-30 1.0481e-21 1.0451e-14 2.2187e-09 1.1225e-05 .0018007 .026492
-     .13435 .27663 .45383 .68694 .75531 .73609 .67353 .46472 .14052 .074016
-     .083927 .096462 .11149 .13016 .15536 .19671 .27016 .21803 .085216 .14484
-     .27022 .21436 .16852 .14742 .21651 .76137 1 .87417 .48006 .19923 .043586
-     .024335 .019285 .01388 .0065523 .00059536 2.6489e-06 0
+  vdos_egrid 0.001155 0.084999071856287
+  vdos_density .0044174 .0078541 .01197 .017009 .023754 .033344 .04441 .050461
+     .053161 .056484 .061321 .061678 .052415 .036688 .025573 .015519 .0072746
+     .0061769 .0087389 .012146 .015854 .020115 .021851 .019812 .020361 .025935
+     .037245 .045129 .04301 .042866 .046017 .036494 .028105 .02261 .019012 .016136
+     .01364 .011328 .0088284 .0071257 .0089485 .011502 .012982 .014696 .017957
+     .022466 .023225 .02348 .023612 .023619 .0235 .02324 .022836 .022261 .021515
+     .020577 .019433 .018059 .016423 .014484 .012096 .0091505 .0054676 .0033146
+     .0062626 .010417 .013727 .016497 .018833 .02079 .022346 .023552 .024415
+     .024858 .024878 .022565 .016402 .012542 .007845 .0055862 .0045354 .0036094
+     .0027922 .0020749 .0014537 .00092816 .00050384 .00019984 4.2987e-05
+     2.4696e-06 1.0719e-08 0r36 1.1154e-09 5.6501e-06 .00094385 .019448 .12492
+     .2654 .43701 .68066 .75462 .73716 .68262 .48247 .14407 .07338 .083162 .095582
+     .11046 .12887 .15351 .1931 .27124 .22265 .08324 .14027 .27129 .2152 .16879
+     .146 .2038 .75467 1 .87885 .4832 .20084 .043707 .02433 .019284 .013891
+     .0065602 .00059518 2.6432e-06 0

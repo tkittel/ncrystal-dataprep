@@ -355,10 +355,19 @@ def vdos_files():
 @functools.cache
 def calculations():
     # The phonopy objects of phonondb and of the Materials Project.
+    return { k : load_calculation( k ) for k in ( 'phonondb', 'mp' ) }
+
+def load_calculation( key, nac = True ):
+    # The phonopy object of phonondb or of the Materials Project, with or
+    # without the non-analytic term of the Born charges.
     inp = matutils.subdir( 'input' )
-    return { 'phonondb' : phonons.load(
-                 inp / 'phonondb_mp-804_phonopy_params.yaml.xz' ),
-             'mp' : phonons.load_mp( inp / 'mp-804_force_constants.json.xz' ) }
+    if key == 'mp':
+        return phonons.load_mp( inp / 'mp-804_force_constants.json.xz',
+                                nac = nac )
+    ph = phonons.load( inp / 'phonondb_mp-804_phonopy_params.yaml.xz' )
+    if not nac:
+        ph.nac_params = None
+    return ph
 
 def plot_structures():
     inp = matutils.subdir( 'input' )
@@ -502,28 +511,43 @@ def deviations( key ):
 def velocities( ph, q = 0.02 ):
     # Sound velocities (m/s) of a calculation for the waves of sound, from
     # the acoustic frequencies at |q| = q/Aa (smaller wave vectors are
-    # affected by the non-analytic term in phonondb), the modes classified
-    # by their polarisation (along the wave vector, along c, or in the basal
-    # plane across the wave vector).
+    # affected by the non-analytic term in phonondb), along a* (Gamma-M)
+    # and c (Gamma-A), the modes classified by their polarisation (along the
+    # wave vector, along c, or in the basal plane across the wave vector).
     cell_ = ph.primitive.cell
     m = ph.primitive.masses
     out = {}
-    for d, dn in ( ( 0, 'Gamma-M' ), ( 2, 'Gamma-A' ) ):
-        k = np.zeros( 3 )
-        k[d] = q
-        ph.run_qpoints( [ cell_ @ k ], with_eigenvectors = True )
+    for d, dn in ( ( np.linalg.inv( cell_ )[:, 0], 'Gamma-M' ),
+                   ( np.array( [ 0.0, 0.0, 1.0 ] ), 'Gamma-A' ) ):
+        n = d / np.linalg.norm( d )
+        ph.run_qpoints( [ cell_ @ ( q * n ) ], with_eigenvectors = True )
         f, ev = ph.qpoints.frequencies[0], ph.qpoints.eigenvectors[0]
         for b in np.argsort( np.abs( f ) )[:3]:
-            pol = np.abs( ( np.sqrt( m )[:, None]
-                            * ev[:, b].reshape( -1, 3 ) ).sum( axis = 0 ) )
-            if pol[d] >= pol.max() - 1e-9:
-                key = 'c33' if d == 2 else 'c11'
-            elif d == 0 and pol[2] >= pol.max() - 1e-9:
+            u = ( np.sqrt( m )[:, None]
+                  * ev[:, b].reshape( -1, 3 ) ).sum( axis = 0 )
+            along, c_, un = abs( u @ n ), abs( u[2] ), np.linalg.norm( u )
+            if along >= max( c_, 0.5 * un ):
+                key = 'c33' if dn == 'Gamma-A' else 'c11'
+            elif dn == 'Gamma-M' and c_ >= 0.5 * un:
                 key = 'c44'
             else:
-                key = 'c66' if d == 0 else 'c44'
+                key = 'c66' if dn == 'Gamma-M' else 'c44'
             out[( dn, key )] = abs( f[b] ) * 1e12 / ( q * 1e10 )
     return [ out[( dn, k )] for dn, _, k in sound ]
+
+def nac_velocities():
+    # LA along c of both calculations with and without the non-analytic
+    # term (Born charges), at several wave vectors (1/Aa): it depends on how
+    # the dipole part is treated, more than any physical effect would
+    # (piezoelectric stiffening, below 1%).
+    i = [ k for _, _, k in sound ].index( 'c33' )
+    for key in ( 'phonondb', 'mp' ):
+        for nac in ( True, False ):
+            ph = load_calculation( key, nac )
+            print( f'{key}, {"with" if nac else "without"} Born charges: LA'
+                   ' along c ' + ', '.join(
+                       f'{velocities( ph, x )[i]:.0f} m/s at {x:g}/Aa'
+                       for x in ( 0.01, 0.02, 0.03 ) ) )
 
 def debye_polian():
     # Debye temperature (K) for T -> 0 from the elastic constants of Polian
@@ -625,6 +649,7 @@ def numbers():
     print( 'Polian et al. 1996, sound velocities: ' + ', '.join(
         f'{dn} {br} {v:.0f}({e:.0f})' for ( dn, br, _ ), ( v, e ) in zip(
             sound, pv, strict = True ) ) + ' m/s' )
+    nac_velocities()
     print( 'cells of the calculations (a, c):', cell_of( 'phonondb' ),
            cell_of( 'mp' ), 'data file', cell['a'], cell['c'] )
 
@@ -758,7 +783,9 @@ def validation():
         f' at Gamma {lo_text( lom )} ({lo_text( lo )}). Its sound velocities'
         f' differ from those of the elastic constants of Polian et al. 1996'
         f' by {signed( dvm )} (data file {signed( dvp )}), in the order of'
-        ' the phonon dispersion plot, and its Debye temperature for T -> 0'
+        ' the phonon dispersion plot (the LA wave along c changes by 12 to'
+        ' 14% in both calculations when their Born charges are left out, so'
+        ' it does not tell them apart), and its Debye temperature for T -> 0'
         f' is {th_m:.0f} K (data file {th_p:.0f} K, elastic constants'
         f' {th_e:.0f} K). Its harmonic Cv is above the Cp of {KREMER} (read'
         f' off their figure) by {over_text( fm )} (data file'
@@ -793,7 +820,9 @@ def validation():
         ' DSC above it is within 1.5 to 2%), the points scatter by 0.35%'
         ' (rms). The'
         f' harmonic Cv of the data file is above the measured Cp by'
-        f' {over_text( fp )}: its modes below about 20 meV are too soft.'
+        f' {over_text( fp )}, far beyond the digitisation and the scatter:'
+        ' its modes below about 20 meV are too soft, and it does not agree'
+        ' with these measurements (a harmonic Cv can not exceed Cp).'
         f' Curves made with OCLIMAX from the 2015 version of phonondb are'
         f' softer: {over_text( fo )}. The maximum of the measured Cp/T^3 is'
         f' at {kremer_smooth()[0][np.argmax( kremer_smooth()[1] )]:.1f} K,'
@@ -879,7 +908,13 @@ element = "{el}"
 
 """ for el in elements )
     no_data = ( 'The measured phonon spectra of GaN (inelastic neutron'
-                ' scattering on powder) are published in figures only.' )
+                ' scattering on powder) are published in figures only.'
+                f' {NIPKO}.'
+                ' The neutron-weighted DOS of the data file (broadened by 1.5'
+                f' meV) has {nipko_text( fp )}, that of the Materials Project'
+                f' {nipko_text( fm )}: both within 1 meV of each other, and up'
+                ' to 5 meV below the measured bands, as the frequencies of Ruf'
+                ' et al. are.' )
     return f"""\
 # Validation of {fn} against the heat
 # capacity (read off a figure) and the entropy from calorimetry, the
@@ -1123,6 +1158,36 @@ def branch_series( key ):
                'frequency_THz' : [ round( float( x ), 3 ) + 0.0 for x in br ] }
              for dn, b in all_bands()[key].items() for br in b['branches'] ]
 
+NIPKO = ( 'Nipko et al. 1998 (powder at 8 K) quote bands at about 23 and 39'
+          ' meV and at 75 and 86 meV, and a gap from 45 to 65 meV (abstract)' )
+
+@functools.cache
+def nipko_bands( f ):
+    # Band positions of the neutron-weighted DOS of a data file (broadened
+    # by 1.5 meV), to compare with those Nipko et al. 1998 quote for their
+    # spectrum (figure only): the largest value in each band (meV), and the
+    # gap where the DOS is below 2% of its largest value.
+    e = np.arange( 0.0, 100.0, 0.05 )
+    nw = compare.neutron_weighted(
+        { el : compare.full_vdos( f, el ) for el in fractions }, fractions, e,
+        1.5 )
+    peaks = []
+    for lo, hi in ( ( 15, 31 ), ( 31, 45 ), ( 65, 80 ), ( 80, 95 ) ):
+        sel = ( e >= lo ) & ( e < hi )
+        peaks.append( float( e[sel][ np.argmax( nw[sel] ) ] ) )
+    gap = e[ ( e > 35 ) & ( e < 75 ) & ( nw < 0.02 * nw.max() ) ]
+    return peaks, ( float( gap.min() ), float( gap.max() ) )
+
+def nipko_text( f ):
+    p, g = nipko_bands( f )
+    return ( 'band maxima at ' + ', '.join( f'{x:.1f}' for x in p )
+             + f' meV and a gap from {g[0]:.1f} to {g[1]:.1f} meV' )
+
+def nipko_check():
+    for lbl, f in vdos_files():
+        print( f'{lbl}: neutron-weighted DOS, {nipko_text( f )}' )
+    print( NIPKO )
+
 def main():
     plot_structures()
     plot_vdos()
@@ -1132,6 +1197,7 @@ def main():
     plot_heat_capacity()
     numbers()
     heat_capacity_numbers()
+    nipko_check()
     datalib()
 
 if __name__ == '__main__':

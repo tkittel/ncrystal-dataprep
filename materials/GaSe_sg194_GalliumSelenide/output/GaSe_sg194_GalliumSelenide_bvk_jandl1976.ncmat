@@ -41,14 +41,18 @@ NCMAT v8
 # (Ga 0.0093, Se 0.0105Aa^2) are 0.71 (Ga) and 0.85 (Se) times those of the
 # Beq measured by Benazeth et al. (Ga 0.0132, Se 0.0123Aa^2), and Bragg
 # intensities differ from those of the measured values by +3% at d=2Aa and
-# +12% at d=1Aa. For comparison only (not adopted): its heat capacity is
-# below the one measured by Tyurin et al. [4] (epsilon polytype) by up to 21%
-# from 20 to 50K.
+# +12% at d=1Aa. Their heat capacity is below the one measured by Tyurin et
+# al. [4] (epsilon polytype) by up to 21% from 20 to 50K, and their entropy at
+# 298.15K 3.5% below. Their Debye temperature at 0K (212 to 221K) agrees with
+# the about 216K from the measured heat capacity at 15 and 20K.
 #
 # The shapes of the anisotropic displacements (uij) were calculated with
 # phonopy [1] for 293K from the calculation of [2]: Ga and Se move about
 # 1.5 and 1.7 times more along c than normal to it. Only the shapes are
-# used, the magnitudes of the displacements follow from the VDOS curves.
+# used, the magnitudes of the displacements follow from the VDOS curves. The
+# shape of Se depends on the model: the Born-von Karman model of Jandl et al.
+# [5] gives 1.6 (Ga) and 1.0 (Se). They change Bragg cross sections by 0.3% on
+# average.
 #
 # References:
 #  [1]: Togo, A. and Tanaka, I., "First principles phonon calculations in
