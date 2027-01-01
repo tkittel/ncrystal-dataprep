@@ -25,16 +25,17 @@ NCMAT v8
 # Minkiewicz [3] fitted to the phonon branches they measured by inelastic
 # neutron scattering at room temperature (parameters of their Table 2), on a
 # mesh of 48^3 wave vectors. Its branches are 1.1meV (rms) from the measured
-# ones, and its sound velocities give a Debye temperature at 0K of 279K. The
-# curves as NCrystal extends them (E^2 below their first point) give 275K, the
-# heat capacity measured from 1.7 to 40K [7] 286.6K, and their harmonic heat
-# capacity is +9.7%, +5.0% and +1.4% from the measured one on average from 2
-# to 10K, from 10 to 20K and from 20 to 25K. The harmonic heat capacity of the
-# curves is +1.3% from that of NIST-JANAF [4] at 100K and -3.3% at 298.15K
-# (where thermal expansion adds a few per cent to the measured one), and their
-# entropy at 298.15K is -0.6% from it. Their mean squared displacements at
-# 293K are Ba 0.0081 and F 0.0135Aa^2, while the values recommended from
-# diffraction at room temperature [5] are 0.0081 and 0.0125Aa^2.
+# ones, and its sound velocities give a Debye temperature at 0K of 279K. As
+# NCrystal extends them (E^2 below their first point), the curves give a Debye
+# temperature at 0K of 275K, and the heat capacity measured from 1.7 to 40K
+# [7] gives 286.6K. Their harmonic heat capacity is +9.8%, +5.3% and +1.5%
+# from the measured one on average from 2 to 10K, from 10 to 20K and from 20
+# to 25K. The harmonic heat capacity of the curves is +1.3% from that of NIST-
+# JANAF [4] at 100K and -3.3% at 298.15K (where thermal expansion adds a few
+# per cent to the measured one), and their entropy at 298.15K is -0.6% from
+# it. Their mean squared displacements at 293K are Ba 0.0081 and F 0.0135Aa^2,
+# while the values recommended from diffraction at room temperature [5] are
+# 0.0081 and 0.0125Aa^2.
 #
 # Both sites are cubic (m-3m and -43m), so their displacements are isotropic
 # (no uij).

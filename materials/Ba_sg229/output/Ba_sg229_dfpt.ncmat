@@ -24,11 +24,13 @@ NCMAT v8
 # the PBE functional and an SG15 norm-conserving pseudopotential (50 Ry
 # cutoff, Marzari-Vanderbilt smearing of 0.01 Ry), for the relaxed cell
 # (a=5.0188Aa), with a 16x16x16 k-point mesh and force constants from a
-# 6x6x6 q-point grid. The mean squared displacement at 293K is 0.0331Aa^2.
-# Converged further, the soft phonon modes would be about 2% lower and the
-# mean squared displacement up to 4% larger. The phonon energies are on
-# average 4.5% above those measured at 295K by Mizuki et al. (Phys. Rev. B
-# 32 (1985) 666, https://doi.org/10.1103/PhysRevB.32.666).
+# 6x6x6 q-point grid. The mean squared displacement at 293K is 0.0331Aa^2,
+# against 0.0326Aa^2 from the mode sum of the calculation (the smoothing of
+# the curve adds 2%). Converged further, the soft phonon modes would be
+# about 2% lower and the mean squared displacement up to 4% larger. The
+# phonon energies are on average 4.5% above those measured at 295K by Mizuki
+# et al. (Phys. Rev. B 32 (1985) 666,
+# https://doi.org/10.1103/PhysRevB.32.666).
 #
 # The site is cubic (m-3m), so its displacements are isotropic (no uij).
 #

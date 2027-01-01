@@ -35,13 +35,15 @@
 import csv
 import functools
 import json
+import tarfile
+import tempfile
 import textwrap
 
 import NCrystal as NC
 import numpy as np
 from scipy.optimize import brentq
 
-from ncdataprep import bvk, matutils, phonons
+from ncdataprep import bvk, matutils, phonons, qe
 
 fn = 'Ba_sg229.ncmat'
 a = 5.025
@@ -184,7 +186,9 @@ Perturbation Theory (DFPT) as implemented in Quantum ESPRESSO {qe}, with
 the PBE functional and an SG15 norm-conserving pseudopotential ({ecut:g} Ry
 cutoff, Marzari-Vanderbilt smearing of {deg:g} Ry), for the relaxed cell
 (a={arel}Aa), with a {k} k-point mesh and force constants from a {q}
-q-point grid. The mean squared displacement at 293K is {msd}Aa^2.
+q-point grid. The mean squared displacement at 293K is {msd}Aa^2, against
+{msdsum}Aa^2 from the mode sum of the calculation (the smoothing of the
+curve adds {smooth}%).
 Converged further, the soft phonon modes would be about 2% lower and the
 mean squared displacement up to 4% larger. The phonon energies are on
 average 4.5% above those measured at 295K by Mizuki et al. (Phys. Rev. B
@@ -278,6 +282,38 @@ def dft_settings():
     return json.loads( ( matutils.subdir( 'output' ) / 'phonons.json'
                          ).read_text() )
 
+@functools.cache
+def dfpt_phonopy():
+    # Phonopy object of the own DFPT force constants (output/dfpt_fc.tar.xz,
+    # q-grid of scripts/dft.py).
+    with tempfile.TemporaryDirectory() as d:
+        with tarfile.open( matutils.subdir( 'output' ) / 'dfpt_fc.tar.xz' ) \
+                as t:
+            t.extractall( d, filter = 'data' )
+        return qe.phonopy_from_fc( d, dft_settings()['dft']['qgrid'] )
+
+HBAR2_2AMU = 1.054571817e-34**2 / ( 2 * 1.66053906660e-27 ) \
+    / 1.602176634e-19 * 1e20 # eV Aa^2
+
+@functools.cache
+def dfpt_modesum( T = 293.15, n = 161 ):
+    # msd (Aa^2) at T of the mode sum of the DFPT force constants on a
+    # Gamma-centred n^3 mesh (modes below 0.05 THz left out). The msd of
+    # output/phonons.json is that of the coarser mesh of phonons.analyse,
+    # 1.3% lower: from 101^3 to 161^3, with or without a shift of half a
+    # step, the sum stays within 0.4%.
+    ph = dfpt_phonopy()
+    ph.run_mesh( [ n ] * 3, is_mesh_symmetry = True,
+                 with_eigenvectors = False, is_gamma_center = True )
+    E = ph.mesh.frequencies * 4.135667696e-3 # eV
+    w = np.repeat( ph.mesh.weights, E.shape[1] )
+    E = E.ravel()
+    good = E > 0.05 * 4.135667696e-3
+    kT = 8.617333262e-5 * T
+    s = ( w[good] / E[good] / np.tanh( E[good] / ( 2 * kT ) ) ).sum() \
+        / ph.mesh.weights.sum()
+    return float( HBAR2_2AMU / mass * s / 3 )
+
 def fill( text ):
     # Paragraphs refilled to 74 columns, except indented ones (references).
     return '\n\n'.join( p if p.startswith( ' ' ) else textwrap.fill( p, 74 )
@@ -323,6 +359,8 @@ def main():
                                          list( di.vdosOrigDensity() ) ),
            **quoted['oli'] )
     dft = dft_settings()['dft']
+    msdsum = dfpt_modesum()
+    smooth = 100 * ( float( quoted['dfpt']['msd'] ) / msdsum - 1 )
     # From 0.5meV: with the default 2meV, the E^2 extension below the
     # grid makes the msd 3% larger (the curve bends below 2meV).
     egrid, dens = phonons.ncmat_vdos( matutils.subdir( 'output' )
@@ -333,7 +371,9 @@ def main():
            deg = float( dft['smearing'].split()[-2] ),
            arel = f"{dft['a_relaxed_aa']:.4f}",
            k = 'x'.join( map( str, dft['kgrid'] ) ),
-           q = 'x'.join( map( str, dft['qgrid'] ) ), **quoted['dfpt'] )
+           q = 'x'.join( map( str, dft['qgrid'] ) ), msdsum = f'{msdsum:.4f}',
+           smooth = f'{smooth:.0f}',
+           **quoted['dfpt'] )
 
 if __name__ == '__main__':
     main()

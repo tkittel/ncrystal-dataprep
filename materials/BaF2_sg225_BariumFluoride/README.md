@@ -27,22 +27,26 @@ page) and, if the curves are kept, a header alone
   made with phonopy from phonondb mp-1029 (PBEsol, with Born charges),
   with a header following docs/ncmat_style.md. Cv 0.3% below the Cp of
   NIST-JANAF at 100 K (NCrystal 4.4.6: 0.5% above), entropy at 100 K
-  +0.3% (+1.9%), msd at 293 K within 2.5% of the values recommended from
+  +0.2% (+1.9%), msd at 293 K within 2.2% of the values recommended from
   diffraction (Butt et al. 1993), sound velocities 1.4 to 2.6% above
   those of the elastic constants at room temperature and -2.2% to +1.4%
   from those extrapolated to 0 K (Gerlich 1964).
 - Heat capacity below 40 K (Collocott and Collins 1983, Debye temperature
   at 0 K 286.6(1.0) K, Dandekar et al. 1982 286 K): the proposed curves
-  give 281 K and Cv 4 to 10% above Cp from 2 to 25 K (too soft), those of
-  NCrystal 4.4.6 292 K and Cv 7% below Cp from 2 to 10 K (too stiff, from
-  the E^2 extension below 5.25 meV) and 3 to 9% above from 12 to 25 K.
-  Neither is better there, so the low temperature heat capacity does not
-  decide. It reverses the earlier argument from S(15 K) of NIST-JANAF,
-  which is 15% above the measured entropy.
+  give 281.8 K and Cv 4 to 10% above Cp from 2 to 25 K, those of
+  NCrystal 4.4.6 292 K and Cv 4 to 9% below Cp from 2 to 10 K (too stiff,
+  from the E^2 extension below 5.25 meV) and 3 to 9% above from 12 to
+  25 K. Below 5 K about 3 points of the 4 to 5% excess of the proposed
+  curves come from their E^2 extension (at their first point, 2 meV, they
+  are 3% above the E^2 law of the sound velocities of the same
+  calculation, 284.6 K) and about 2 from the calculation itself (284.6 K
+  against 286.6 K). Neither set of curves is better there, so the low
+  temperature heat capacity does not decide. S(15 K) of NIST-JANAF is 15%
+  above the measured entropy, so it does not test the curves.
 - Heat capacity from 14 to 300 K (Pitzer, Smith and Latimer 1938, the
   measurements behind NIST-JANAF): from 20 to 40 K the proposed curves are
   3.2% above Cp on average and those of NCrystal 4.4.6 7.1%, from 40 to
-  100 K -0.1% and +1.3%. Above 100 K all candidates are 1 to 3% below Cp,
+  100 K -0.2% and +1.3%. Above 100 K all candidates are 1 to 3% below Cp,
   as Cp - Cv requires. These points also show that the smoothed values of
   Collocott and Collins are too low from 28 to 35 K.
 - Two more candidates were made and lost: the force constants of the
@@ -53,9 +57,9 @@ page) and, if the curves are kept, a header alone
   Both are extra data files of the validation page. The Materials Project
   is as close to the measured branches (0.73 meV rms, proposed 0.69) and
   closer to the sound velocities (-3.1% to +0.3%), but its msd at 293 K
-  are 6.4% (Ba) and 4.4% (F) above the recommended values (proposed 2.5%
-  and 2.1%) and its entropy at 100 K 1.2% above NIST-JANAF (proposed
-  0.3%). The shell model is 1.15 meV (rms) from the branches and its msd
+  are 6.1% (Ba) and 4.1% (F) above the recommended values (proposed 2.2%
+  and 1.7%) and its entropy at 100 K 1.1% above NIST-JANAF (proposed
+  0.2%). The shell model is 1.15 meV (rms) from the branches and its msd
   of F 7.7% high.
 - **Header alone** (`output/BaF2_sg225_BariumFluoride_oclimax.ncmat`,
   data lines of NCrystal 4.4.6 kept as they are): see `open.json`.
@@ -222,8 +226,8 @@ Candidates (all at the measured cell a=6.2001 Aa in the data files):
    Born charges, grid from 5.25 meV.
 2. phonondb mp-1029 with Born charges, made with phonopy
    (`scripts/phonons.py`, mesh 45x45x45 for the msd, 101x101x101 for the
-   DOS, no imaginary modes), at its relaxed cell a=6.1778 Aa (0.4% below
-   the measured one). Proposed.
+   DOS on a grid of 0.25 meV, no imaginary modes), at its relaxed cell
+   a=6.1778 Aa (0.4% below the measured one). Proposed.
 3. Materials Project mp-1029 force constants (pheasy, with its Born
    charges, a=6.1775 Aa), the same way.
 4. The shell model of Hurrell and Minkiewicz 1970, own calculation (below).
@@ -233,19 +237,30 @@ Candidates (all at the measured cell a=6.2001 Aa in the data files):
 | msd at 293.15K [Aa^2] | Ba | F |
 | --- | --- | --- |
 | curves of NCrystal 4.4.6 (`results/`) | 0.00831 | 0.01258 |
-| phonondb, phonopy curves (proposed) | 0.00831 | 0.01280 |
+| phonondb, phonopy curves (proposed) | 0.00829 | 0.01276 |
 | phonondb, phonopy itself (45^3 mesh, 293K) | 0.00810 | 0.01262 |
 | phonondb, phonopy, 121^3 mesh | 0.00820 | 0.01271 |
-| Materials Project, phonopy curves | 0.00863 | 0.01310 |
+| Materials Project, phonopy curves | 0.00860 | 0.01306 |
 | shell model curves | 0.00814 | 0.01351 |
 | Butt et al. 1993, recommended at 293K | 0.00811(13) | 0.01254(13) |
 
 The msd of phonopy converges slowly with the mesh (41^3: Ba 0.00809,
-61^3: 0.00814, 81^3: 0.00817, 121^3: 0.00820 Aa^2), as 1/n towards about
-0.00826, so the 0.00831 of the proposed curves (E^2 below 2 meV) is within
-0.6% of the converged value. Mean energies: NCrystal 4.4.6 Ba 13.19, F
-27.02 meV, proposed 13.42, 27.20, Materials Project 13.39, 27.11, shell
-model 13.65, 26.42 meV.
+61^3: 0.00814, 81^3: 0.00817, 121^3: 0.00820 Aa^2, F 0.01260 to 0.01271),
+as 1/n towards about 0.00826 (Ba) and 0.01277 (F), so the msd of the
+proposed curves (E^2 below 2 meV) are within 0.4% of the converged
+values. Mean energies: NCrystal 4.4.6 Ba 13.19, F 27.02 meV, proposed
+13.42, 27.23, Materials Project 13.39, 27.14, shell model 13.65, 26.42
+meV.
+
+The curves of phonondb and the Materials Project are made on a grid of
+0.25 meV, where the smearing of `phonons.analyse` is 0.15 meV. On its
+default grid of 0.5 meV (smearing 0.25 meV, half a bin) the curves at 1.5
+to 2 meV are 4.4% above the E^2 law of the sound velocities of the same
+calculation (Debye temperature at 0 K 284.6 K), and their own E^2
+extension gives 280.6 K. On the finer grid they are 3.1% above it at
+2 meV (281.8 K), 2.7% with a smearing of 0.08 meV (part of the rise of
+g/E^2 up to 2 meV is dispersion of the acoustic branches). The msd at
+293 K change by less than 0.5%.
 
 With the Born charges the TO-LO splitting appears (phonondb at Gamma: TO
 23.10, Raman 30.69, LO along [100] 41.72 meV, measured 23.07(11),
@@ -282,26 +297,27 @@ msd at 300 K Ba 0.00811, F 0.01360 Aa^2. Runs in about 15 s.
 
 | against NIST-JANAF | 4.4.6 | proposed | MP | shell model |
 | --- | --- | --- | --- | --- |
-| Cv/Cp-1 at 100 K | +0.5% | -0.3% | -0.0% | +1.3% |
-| Cv/Cp-1 at 200 K | -2.5% | -2.7% | -2.7% | -2.1% |
-| Cv/Cp-1 at 298.15 K | -3.5% | -3.6% | -3.6% | -3.3% |
-| S/S-1 at 100 K | +1.9% | +0.3% | +1.2% | +1.3% |
-| S/S-1 at 298.15 K | -0.8% | -1.5% | -1.2% | -0.6% |
-| S(15 K) / 0.377 J/(K mol) - 1 | -12.0% | -5.6% | +2.7% | -6.5% |
-| S(15 K) / 0.3276 J/(K mol) - 1 (Collocott and Collins) | +1.1% | +8.6% | +18.1% | +7.5% |
+| Cv/Cp-1 at 100 K | +0.5% | -0.3% | -0.1% | +1.3% |
+| Cv/Cp-1 at 200 K | -2.5% | -2.8% | -2.7% | -2.1% |
+| Cv/Cp-1 at 298.15 K | -3.5% | -3.7% | -3.6% | -3.3% |
+| S/S-1 at 100 K | +1.9% | +0.2% | +1.1% | +1.3% |
+| S/S-1 at 298.15 K | -0.8% | -1.6% | -1.2% | -0.6% |
+| S(15 K) / 0.377 J/(K mol) - 1 | -12.0% | -5.9% | +2.4% | -6.1% |
+| S(15 K) / 0.3276 J/(K mol) - 1 (Collocott and Collins) | +1.1% | +8.2% | +17.7% | +7.9% |
 
 Cp-Cv at 298 K is about 2.5% of Cp (9 alpha^2 B V T with literature
 values of the expansion and bulk modulus, an estimate not in the scripts),
 so near room temperature all four are within about 1% of the measured
 heat capacity at constant volume. At 100 K, where Cp-Cv is a fraction of a
 per cent, only the proposed curves and those of the Materials Project
-(by 0.01%) have Cv below Cp, and the proposed entropy is closest. S(15 K)
+(by 0.1%) have Cv below Cp, and the proposed entropy is closest. These
+differences (0.8% in Cv between the proposed curves and those of NCrystal
+4.4.6) are small against the unknown
+uncertainty of the calorimetry of 1938, which prints none. S(15 K)
 of NIST-JANAF has one digit and is the Debye extrapolation of Pitzer et
 al. below 15 K (their Table V). It is 15% above the entropy of the heat
 capacity measured by Collocott and Collins from 2 K (0.3276 J/(K mol
-BaF2), the T^3 law below 2 K), so it does not test the curves. The
-earlier conclusion that the curves of NCrystal 4.4.6 are 12% too low at
-15 K rested on it and is withdrawn. Dandekar et al. (p. 2266) note that
+BaF2), the T^3 law below 2 K), so it does not test the curves. Dandekar et al. (p. 2266) note that
 the Cp of Pitzer et al. at 13.79 K, 0.25 cal/(K mol), implies a Debye
 temperature of 240 K: it is 30% above Collocott and Collins at that
 temperature. Gerlich (p. A1333) gives 169 K for the same point, which is
@@ -342,10 +358,10 @@ over the rows of Table 1 in each range (ends included):
 | VDOS | theta0 | Cv 2-5 K | 5-10 K | 10-20 K | 20-25 K | S 10 K | S 15 K | S 20 K |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | measured | 286.6(1.0) K | | | | | | | |
-| NCrystal 4.4.6 (`results/`) | 292.0 K | -6.7% | -7.5% | +4.9% | +8.1% | -7.2% | +1.1% | +5.2% |
-| proposed (phonondb) | 280.6 K | +6.3% | +5.8% | +7.5% | +4.3% | +6.1% | +8.6% | +7.1% |
-| Materials Project | 270.8 K | +18.2% | +17.0% | +15.1% | +8.1% | +17.3% | +18.1% | +14.4% |
-| shell model | 275.5 K | +11.9% | +8.2% | +5.0% | +1.4% | +8.4% | +7.5% | +4.6% |
+| NCrystal 4.4.6 (`results/`) | 292.0 K | -6.7% | -7.5% | +5.0% | +8.1% | -7.2% | +1.1% | +5.3% |
+| proposed (phonondb) | 281.8 K | +4.5% | +5.2% | +7.3% | +4.2% | +5.4% | +8.2% | +6.8% |
+| Materials Project | 271.7 K | +16.4% | +16.4% | +14.9% | +8.0% | +16.6% | +17.7% | +14.1% |
+| shell model | 275.5 K | +11.4% | +8.7% | +5.3% | +1.5% | +8.8% | +7.9% | +4.9% |
 
 Cp - Cv is negligible below 40 K (it goes as T beta^2, and the expansion
 coefficient beta falls like Cv), so a Cv above Cp means too many low
@@ -354,8 +370,11 @@ within the 0.5% of the measurements. The curves of NCrystal 4.4.6 start at
 5.25 meV: below 10 K their Cv comes from the E^2 extension below that
 point, whose Debye temperature (292 K) is 2% too high, and from 12 to 25 K
 they are 3 to 9% above Cp. The proposed curves are 4 to 10% above Cp from
-2 to 25 K, with a Debye temperature 2% too low (the sound velocities of
-phonondb give 285 K). The shell model is closest from 16 to 25 K, the Materials Project
+2 to 25 K, with a Debye temperature 1.7% too low. Of that, 1.0% is their
+E^2 extension from the first point (2 meV, where the curves are 3% above
+the E^2 law of the sound velocities of phonondb, 284.6 K), and 0.7% the
+calculation itself: below 5 K about 3 points of the excess of Cv come
+from the curves and 2 from the calculation. The shell model is closest from 16 to 25 K, the Materials Project
 is furthest everywhere. The proposed and the 4.4.6 curves are equally far
 from the measured Debye temperature, on opposite sides, and their order
 changes with the range, so the low temperature heat capacity does not
@@ -383,37 +402,41 @@ harmonic entropy at 298.15 K against theirs:
 The 13-20 K mean holds the point at 13.79 K, 30% above Collocott and
 Collins, where the curves are 15 to 18% below Cp (the Materials Project
 9%): without it all are above Cp on average there too. From 20 to 40 K all
-candidates are above Cp (too soft), the proposed curves by 6.6% at 23 K
+candidates are above Cp (too soft), the proposed curves by 6.5% at 23 K
 falling to -0.7% at 38 K, those of NCrystal 4.4.6 by 10.8% to 2.3%. From
 40 to 100 K, where Cp - Cv is still below 1%, the proposed curves are
-within 1% of Cp at every point, those of NCrystal 4.4.6 up to 2.5% above
+within 1.1% of Cp at every point, those of NCrystal 4.4.6 up to 2.5% above
 (1.5 to 2.5% from 41 to 60 K).
 From 100 K Cv falls below Cp as expected, by about the same for all
 candidates. The harmonic entropies at 298.15 K are 0.6 to 1.5% below the
-measured one, which also holds thermal expansion and anharmonicity. The
-new data favour the proposed curves from 20 to 100 K, but not by a margin
-that decides alone.
+measured one, which also holds thermal expansion and anharmonicity. These
+points favour the proposed curves from 20 to 100 K, but not by a margin
+that decides alone (no uncertainty of Cp is printed).
 
 ### Displacements
 
 ![msd](results/plots/msd.svg)
 
-At 293 K the proposed curves are +2.5% (Ba) and +2.1% (F) from the
-recommended values of Butt et al. (1993), and -3.2% and -3.5% from the
+At 293 K the proposed curves are +2.2% (Ba) and +1.7% (F) from the
+recommended values of Butt et al. (1993), and -3.5% and -3.9% from the
 neutron values of Cooper et al. (1968, Table 8, B(Ba) 0.678(5) and B(F)
 1.048(4) Aa^2 at 20 C), several standard deviations. The harmonic part of
 their refinement still holds the thermal expansion. Above 400 K the
 measured displacements grow faster than the harmonic ones (-15% for Ba
 and -23% for F at 869 K), from thermal expansion and anharmonicity (Cooper
-et al. discuss the anharmonic terms). The proposed curves are 8 to 29% above
+et al. discuss the anharmonic terms). The proposed curves are 7 to 28% above
 the X-ray powder data of Srinivasan and Girirajan (78 to 298 K) for Ba
-(the measured values are 7 to 22% smaller), and -3% to +11% from them for
+(the measured values are 7 to 22% smaller), and -3% to +10% from them for
 F. All candidates, including the shell model fitted to the measured
 phonons, are 5 to 33% above them for Ba. Their B(Ba) at 298 K (0.60 Aa^2) is 12% below that of Cooper et al.
 at 293 K (0.68 Aa^2) in the same table, so the X-ray B(Ba) look too low.
-The Materials Project curves are 6.4% (Ba) and 4.4% (F) above the
-recommended values (+0.5% and -1.3% from Cooper et al. at 293 K), the shell
-model 0.3% and 7.7%.
+The Materials Project curves are 6.1% (Ba) and 4.1% (F) above the
+recommended values (+0.2% and -1.6% from Cooper et al. at 293 K), the shell
+model 0.3% and 7.7%. The curves of NCrystal 4.4.6 are +2.4% and +0.3% from
+the recommended values and -3.3% and -5.2% from Cooper et al.: closer for
+F to Butt et al., further from Cooper et al., whose values differ from
+the recommended ones by 6%. The displacements do not tell the two sets of
+curves apart.
 
 ### Phonon branches
 
@@ -450,8 +473,8 @@ deviation elsewhere is 0.27 meV.
 
 ![Total cross sections](results/plots/xs.svg)
 
-Without Bragg scattering the proposed file scatters 0.30% more than
-NCrystal 4.4.6 at 293 K from 0.5 to 7.2 Aa and 0.11% less beyond, at 20 K
+Without Bragg scattering the proposed file scatters 0.22% more than
+NCrystal 4.4.6 at 293 K from 0.5 to 7.2 Aa and 0.13% less beyond, at 20 K
 the same within 0.02%.
 
 ![Total cross sections against Koester et al. 1985](results/plots/xs_koester.svg)
@@ -474,22 +497,24 @@ point does not test the VDOS curves.
 
 The validation page (`results/datalib/validation/BaF2_sg225_BariumFluoride.toml`)
 is written for the proposed file as final. Extra data files: the
-Materials Project and shell model curves. Plots: heat capacity and
-entropy (NIST-JANAF, shown as calculated, from 100 to 1200 K), heat
-capacity from 2 to 40 K (Collocott and Collins 1983, with the points of
-Pitzer et al. 1938 below 40 K) and from 5 to 1200 K with the points of
-Pitzer et al., msd of Ba and F (Srinivasan and Girirajan 1982, Cooper et
+Materials Project and shell model curves. Plots: heat capacity from 5 to
+200 K (NIST-JANAF and the points of Pitzer et al. 1938: beyond 200 K the
+candidates differ by less than 0.7%, less than Cp - Cv), heat capacity
+from 2 to 40 K (Collocott and Collins 1983, with the points of Pitzer et
+al. below 40 K), entropy from 100 to 300 K (NIST-JANAF, shown as
+calculated), msd of Ba and F (Srinivasan and Girirajan 1982, Cooper et
 al. 1968 with standard deviations, Butt et al. 1993 on request), VDOS
 (no measured spectrum),
 dispersion (Hurrell and Minkiewicz 1970, sound velocities of the elastic
-constants of Gerlich at room temperature, branches of phonondb, the
-Materials Project and the shell model) and total cross sections (Koester
+constants of Gerlich at room temperature, branches of phonondb with and
+without its Born charges, the Materials Project and the shell model) and total cross sections (Koester
 et al. 1985). The comments are computed by `scripts/plots.py`.
 
 ## Open issues
 
 - The X-ray B(Ba) of Srinivasan and Girirajan disagree with all
   candidates and with the neutron data (`open.json`).
-- All candidates miss the heat capacity measured below 25 K by 4 to 18%:
-  none has the measured Debye temperature at 0 K.
+- All candidates are off the heat capacity measured below 25 K, by up to
+  9% (NCrystal 4.4.6 and proposed) to 19% (Materials Project): none has
+  the measured Debye temperature at 0 K.
 - Decision: proposed curves or header alone (`open.json`).

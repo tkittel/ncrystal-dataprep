@@ -6,7 +6,7 @@ its branches are within 2.5% (rms) of the measured energies. No
 Debye-Waller factor or phonon spectrum of Ba has been measured, so the Bragg
 intensities rest on these phonons. Other fits to measured phonons give
 mean squared displacements within 6% at room temperature, a DFPT
-calculation (PBE) 10% less.
+calculation (PBE) 11% less.
 
 The phonons of Ba stiffen on cooling, which no single VDOS can follow:
 below 20K the heat capacity is 11 to 47% too high, while the Debye-Waller

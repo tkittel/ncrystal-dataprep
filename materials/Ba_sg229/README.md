@@ -31,13 +31,15 @@
   relaxed a=5.0188 Aa (5.000 Aa measured at 5K), no unstable modes,
   Debye temperature at 0K 113K (110.5(1.8)K from the heat capacity), and
   entropy at 298K within 0.1%. But its phonon energies are on average 4.5%
-  above those measured at 295K (8.9% rms), so its msd at 293.15K (0.0331
-  Aa^2, up to 4% more with converged settings) is 6 to 10% below the
-  proposal. Not proposed.
+  above those measured at 295K (8.9% rms), so its msd at 293.15K (0.0326
+  Aa^2 by the mode sum of the calculation, 0.0331 in its data file, up to
+  4% more with converged settings) is 7 to 11% below the proposal. Not
+  proposed.
 - Epithermal total cross sections of Ba from BaF2 crystals (Koester et
   al. 1985) agree with the element data of NCrystal at 1.26 and 5.19 eV
-  (within 1 standard deviation). At 18.8 and 132 eV they are 2 to 2.3
-  standard deviations higher (resonance scattering).
+  (within about 1 standard deviation, 1.0 at 5.19 eV). At 18.8 and 132
+  eV they are 2 to 2.3 standard deviations higher (resonance
+  scattering).
 - Inputs: the tables of the publications used are in `input/` (written by
   `scripts/fetch.py`, transcribed as printed and checked against the page
   images).
@@ -186,7 +188,9 @@ Bragg cross sections are relative to the proposal (polycrystal, neutron
 wavelength 1 and 2 Aa), the dispersion rms is over the 71 frequencies
 measured by Mizuki et al., the entropy is relative to the adopted one of
 Alcock et al. (electronic part gamma T removed, gamma=2.7 mJ/(K^2 mol))
-and Cv relative to their Cp - gamma T.
+and Cv relative to their Cp - gamma T. The DFPT row is that of its data
+file, whose msd is 1.7% above the mode sum of the calculation (0.0326
+Aa^2, Bragg cross sections +13.0% and +6.8%, see Own calculation).
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -256,9 +260,10 @@ Alcock et al. at 5K and 12% below Furukawa and Ishihara at 20K (within
 10%. All room temperature spectra have too much Cv at 5 to 20K, the
 100K model of Buchenau et al. the least. Above 100K the measured Cp
 exceeds any harmonic Cv by up to 9% at 298K. Cp - Cv from thermal
-expansion is only about 0.3 J/(K mol) there (mean expansion from the
-cells at 5 and 300K, bulk modulus 10 GPa): the remaining 2 J/(K mol) is
-not explained (anharmonicity or impurities):
+expansion is only 0.08 to 0.29 J/(K mol) there (mean expansion from the
+cell at 5K to that at room temperature, 5.013 or 5.025 Aa, bulk modulus
+10 GPa), uncertain by a factor of 2 or more: the remaining 2 J/(K mol)
+is not explained (anharmonicity or impurities):
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
@@ -271,7 +276,9 @@ Trade-offs:
   only single crystal dispersion. A systematic error of 2.5% in the phonon
   energies (the rms deviation of the fit) would change the msd by 5%, so
   all three are within the uncertainty of the dispersion data. The own
-  DFPT gives 0.0331 (Bragg cross sections 11% above the proposal at 1 Aa):
+  DFPT gives 0.0331 in its data file and 0.0326 by the mode sum of the
+  calculation (Bragg cross sections 11% and 13% above the proposal at 1
+  Aa):
   its phonons are 4.5% above the measured ones on average (over 71
   points), more than the median error of a point (3.2%). Converged
   settings would lower them by 1 to 2% and raise its msd by up to 4% (see
@@ -351,10 +358,16 @@ Ba_sg229 --full`:
 - Analysis: VDOS on a 141x141x141 mesh (`output/vdos_qe.txt`,
   `output/phonons.json`), used from 0.5 meV in the data file (from the
   default 2 meV, the E^2 extension below it makes the msd 3% larger).
+  Even so the msd of the data file at 293.15K is 1.7% above that of the
+  mode sum of the force constants on a 161x161x161 mesh (0.0326 Aa^2,
+  within 0.4% from 101^3 to 161^3), from the Gaussian smoothing of the
+  curve at the lowest energies. The msd in `output/phonons.json`
+  (0.0321 Aa^2) is that of the coarser mesh of the analysis.
 
 Results (numbers from `scripts/plots.py`, compared in Dynamics): msd
-0.0035, 0.0116 and 0.0331 Aa^2 at 20, 100 and 293.15K, 10% below the
-proposal at 293.15K. Elastic constants from the slopes of the branches:
+0.0035, 0.0116 and 0.0331 Aa^2 at 20, 100 and 293.15K (data file), 10%
+below the proposal at 293.15K, 11% by the mode sum (0.0326 Aa^2, Bragg
+cross sections 13.0% and 6.8% above the proposal at 1 and 2 Aa). Elastic constants from the slopes of the branches:
 c11=12.0, c44=11.9 and c'=3.62 GPa, so a bulk modulus of 7.2 GPa against
 8.6 GPa from the equation of state (only checked here at xi=0.3 and
 beyond, the interpolation near Gamma may cause the difference). Debye
@@ -366,7 +379,7 @@ average, worst in L[xi00] near Gamma (see Dynamics).
 
 The calculation is harmonic for a static lattice. Converged further, its
 phonons would be about 3% above the measured ones on average, and its
-msd at 293.15K 6 to 10% below the proposal, about the msd of the force
+msd at 293.15K 7 to 11% below the proposal, about the msd of the force
 constants of Buchenau et al. at 293K. It is not proposed: the proposal
 reproduces the dispersion measured at 295K, where Ba is used, while a
 harmonic calculation cannot follow the softening of Ba on heating.
@@ -379,9 +392,9 @@ without Bragg scattering, and relative to the proposal:
 ![Cross sections](results/plots/xs.svg)
 
 At eV energies: Koester et al. 1985 measured BaF2 single crystals and
-give the total cross section per Ba atom (F subtracted). The files are
--0.1 and +1.0 standard deviations from it at 1.26 and 5.19 eV, and the
-data are 2.0 and 2.3 standard deviations higher at 18.8 and 132 eV,
+give the total cross section per Ba atom (F subtracted). The data are
+-0.1 and +1.0 standard deviations from the files at 1.26 and 5.19 eV,
+and 2.0 and 2.3 standard deviations higher at 18.8 and 132 eV,
 where natural Ba has resonances. EXFOR has one set of total cross
 sections of Ba at thermal energies, Havens 1952 (subentry 11361007, 0.024
 to 0.96 eV, "read from curve for BNL-325", no sample details). The values

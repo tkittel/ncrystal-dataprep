@@ -24,8 +24,11 @@ NCMAT v8
 #
 # The anisotropic displacements (uij) are those of CaD2 measured by neutron
 # powder diffraction at 298K [2] [with H->D], transformed to the sites listed
-# (H1 has five Ca neighbours, H2 four). Only their shapes are used, the
-# magnitudes of the displacements follow from the VDOS curves.
+# (H1 has five Ca neighbours, H2 four). U13 of H2 is printed negative there
+# (1.8 standard deviations from zero), but positive at 9K in [2], in another
+# neutron refinement at 298K (COD 7200685) and in the calculations, so it is
+# taken positive. Only their shapes are used, the magnitudes of the
+# displacements follow from the VDOS curves.
 #
 # For comparisons only: VDOS curves calculated with Phonopy [3] from the PBEsol
 # phonon calculation of mp-23713 in phonondb [5] (with Born charges), made at
@@ -58,7 +61,7 @@ NCMAT v8
 @ATOMSITES
   Ca .26043 1/4 .39014 uij 0.00955 0.00816 0.01015 0 -0.00115 0
   H .029 1/4 .672 uij 0.02426 0.024 0.02444 0 0.00297 0
-  H .138 1/4 .072 uij 0.01919 0.01948 0.01759 0 -0.0007 0
+  H .138 1/4 .072 uij 0.01919 0.01948 0.01759 0 0.0007 0
 @DYNINFO
   element Ca
   fraction 1/3

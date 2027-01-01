@@ -307,18 +307,19 @@ This crystal structure is also compatible with structure obtained from:
 vdos_phonopy = """
 The VDOS curves were calculated with phonopy [1] from the PBEsol phonon
 calculation of mp-1029 (with Born charges) in phonondb [2], at its relaxed
-cell (a={cell:.4f}Aa). Its phonon branches are {rms:.1f}meV (rms) from those
-measured by inelastic neutron scattering at room temperature [3], and its
-sound velocities give a Debye temperature at 0K of {th:.0f}K. {thermo}
+cell (a={cell:.4f}Aa). The phonon branches of the calculation are
+{rms:.1f}meV (rms) from those measured by inelastic neutron scattering at
+room temperature [3], and its sound velocities give a Debye temperature at
+0K of {th:.0f}K. {first} {thermo}
 """
 
 vdos_mp = """
 The VDOS curves were calculated with phonopy [1] from the force constants of
 the Materials Project entry mp-1029 [2] (pheasy, with its Born charges), at
-its relaxed cell (a={cell:.4f}Aa). Its phonon branches are {rms:.1f}meV (rms)
-from those measured by inelastic neutron scattering at room temperature
-[3], and its sound velocities give a Debye temperature at 0K of {th:.0f}K.
-{thermo}
+its relaxed cell (a={cell:.4f}Aa). The phonon branches of the calculation
+are {rms:.1f}meV (rms) from those measured by inelastic neutron scattering
+at room temperature [3], and its sound velocities give a Debye temperature
+at 0K of {th:.0f}K. {first} {thermo}
 """
 
 vdos_sm = """
@@ -340,10 +341,11 @@ room temperature [3]. {thermo}
 """
 
 thermo_text = """
-The curves as NCrystal extends them (E^2 below their first point) give
-{th0:.0f}K, the heat capacity measured from 1.7 to 40K [7] {thm:.1f}K, and
-their harmonic heat capacity is {lt} from the measured one on average from
-2 to 10K, from 10 to 20K and from 20 to 25K.
+As NCrystal extends them (E^2 below their first point), the curves give a
+Debye temperature at 0K of {th0:.0f}K, and the heat capacity measured from
+1.7 to 40K [7] gives {thm:.1f}K. Their harmonic heat capacity is {lt} from
+the measured one on average from 2 to 10K, from 10 to 20K and from 20 to
+25K.
 The harmonic heat capacity of the curves is {cv100} from that of NIST-JANAF
 [4] at 100K and {cv298} at 298.15K (where thermal expansion adds a few per
 cent to the measured one), and their entropy at 298.15K is {s298} from it.
@@ -426,7 +428,11 @@ def text( vdos, curves, key ):
         cv100 = pct( r['cv100'] ), cv298 = pct( r['cv298'] ),
         s298 = pct( r['s298'] ), mba = m['Ba'], mf = m['F'],
         bba = f'{b["Ba"][0]:.4f}', bf = f'{b["F"][0]:.4f}' )
+    up = 100 * ( ( ph['debye0'] / lt['theta0'] )**3 - 1 )
+    first = ( f'At their first point (2meV) the curves are {up:.0f}% above'
+              ' the E^2 law of these sound velocities.' )
     body = vdos.format( cell = ph.get( 'cell', a ), th = ph['debye0'],
+                        first = first,
                         rms = branch_rms( key ), mesh = ph.get( 'mesh' ),
                         thermo = ' '.join( th.split() ) )
     oclimax = 'OCLIMAX' in vdos

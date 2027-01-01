@@ -171,8 +171,12 @@ def main():
             ( 'mp', phonons.load_mp( inp / 'mp-1029_force_constants.json.xz' ),
               'BaF2 from the force constants of mp-1029 (Materials Project,'
               ' pheasy)' ) ):
+        # VDOS on a grid of 0.25 meV: the smearing (half a bin by default)
+        # then falls to 0.15 meV, which otherwise raises the curves near
+        # their first point (2 meV) by 4% above the E^2 law of the sound
+        # velocities.
         r = phonons.analyse( ph, temperature = 293.0, sites = sites,
-                             length = 160.0 )
+                             length = 160.0, de = 0.00025 )
         r['cell'] = cubic_a( ph )
         r['gamma'] = gamma( ph )
         r['sound'] = sound( ph )

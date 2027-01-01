@@ -12,7 +12,7 @@
   Bartels 1973, not held). 5.523 Aa is close to the 5.5240 Aa that Zollweg
   extrapolates to 0K. Bragg cross sections change by 1.15% on average
   (0.5 to 6 Aa), total cross sections at 293K by at most 0.4% (0.5 to 8
-  Aa). This is a quick fix as for LiH and ZnO, and can be reverted by
+  Aa, away from the Bragg edges, which move by 0.29%). This is a quick fix as for LiH and ZnO, and can be reverted by
   setting `a` in `scripts/produce.py` back to 5.523 (see `open.json`).
 - **Header updated** in `results/`: phase range 0 to 2286K (NIST-JANAF,
   the file said 2196K), structure reference with title and journal,
@@ -34,8 +34,25 @@
   NCrystal 4.4.6 are 4.6% and 1.2% above it. Its weak points: its
   displacements at 293K are 15% (Ba) and 18% (O) below the X-ray values of
   Vidal-Valat et al. (1978), and its entropy at 298.15K is 3.5% below
-  NIST-JANAF, nearly all from below 50K, where the heat capacity measured
-  on a pressed powder is far above that of every calculation.
+  NIST-JANAF (2.5 to 2.9% with the entropy of thermal expansion), nearly
+  all from below 50K, where the heat capacity measured on a pressed
+  powder is far above that of every calculation.
+- **No candidate agrees with all measurements** within their
+  uncertainties, as docs/process.md asks of a proposal: the shell model
+  and the DFT calculations are 9 to 18% below the X-ray displacements
+  (2.5% uncertainty), the curves of NCrystal 4.4.6 6% above (Ba) and
+  below (O), and all are 11 to 42% below Gmelin's Cp at 10 to 20K
+  (accuracy 0.5%, the calculations 33 to 42%). The curves of NCrystal 4.4.6
+  and of the DFT calculations are also 3.1 to 6.2% above Cp from 50 to
+  100K, where a harmonic Cv must lie below it. The shell model is
+  proposed because it fits the phonons measured on single crystals and
+  Cp from 50 to 290K, and the two other measurements are set aside: the
+  low temperature Cp of the powder disagrees with the elastic constants
+  and the neutron phonons of single crystals (below), and the X-ray
+  displacement of Ba would need phonons 7.6% softer than the shell model,
+  which is on average 1.9% softer than the transverse acoustic phonons
+  measured by neutrons at the same temperature. Neither reason is a proof:
+  the maintainer decides (`open.json`).
 - **Debye temperature at 0K settled**: the 232(0.5)K of Gmelin (1969),
   from Cp of a pressed powder at 1.2 to 4.2K, disagrees with 291(24)K
   from the elastic constants of a single crystal at room temperature
@@ -136,9 +153,10 @@
   Ka) on a single crystal of BaO at 293K, B(Ba) = 0.79(2) and B(O) =
   1.19(3) Aa^2 corrected for thermal diffuse scattering (Table 2), a =
   5.539(3) Aa (Table 1), in `input/vidalvalat1978.csv`. Not corrected for
-  extinction (1 to 2% in the first reflections), strong absorption (mu =
+  extinction (1 to 2% in the first reflections, p. 596: an analysis with
+  it corrected gave no significant change), strong absorption (mu =
   214.8 1/cm), B varies by 5 to 7% with the cut-off of the reflections
-  used. R. K. Singh and S. P. Sanyal, phys. stat. sol. (b) 114 (1982) 637,
+  used, as random oscillations around constant values (p. 596). R. K. Singh and S. P. Sanyal, phys. stat. sol. (b) 114 (1982) 637,
   doi:10.1002/pssb.2221140241, is a calculation (three body shell model).
 - Elastic constants: V. H. Vetter, R. A. Bartels, J. Phys. Chem. Solids
   34 (1973) 1448, doi:10.1016/S0022-3697(73)80046-0, ultrasonic pulse
@@ -193,12 +211,17 @@ sites are m-3m, so no uij.
   significantly better). Their msd of Ba at 300K are 0.00842 and 0.00839
   Aa^2 against 0.00860 for the model kept (2% model spread), their
   TO(Gamma) 4.51 and 4.47 THz. VDOS on a Gamma-centred 100^3 mesh reduced
-  by the cubic symmetry, curves from 2 meV (VDOS/E^2 of Ba within 2%
-  from 1 to 2 meV). The spread of the msd at 293K over 40 parameter sets
-  drawn from the covariance of the fit is 1.2% (Ba) and 1.0% (O). The
-  Debye temperature of the elastic constants of the model is 294K, that
-  of the data file at 2K 286K: the 100^3 mesh gives a VDOS/E^2 near 2 meV
-  about 9% above the elastic limit (affects only Cv below about 5K).
+  by the cubic symmetry, gaussian of 0.3 meV, curves from 2 meV. The
+  spread of the msd at 293K over 40 parameter sets drawn from the
+  covariance of the fit is 1.2% (Ba) and 1.0% (O). The Debye temperature
+  of the elastic constants of the model is 294K, that of the data file at
+  2K 286K: at 2 meV the VDOS/E^2 of the curves is 8% above the elastic
+  limit. Most of it is dispersion of the acoustic branches: with a
+  140^3 mesh and a gaussian of 0.15 meV it is still 7% (288K). The msd at
+  293K of the mode sum of the model, extrapolated in 1/n from the meshes
+  40^3 to 140^3, is 0.00846 (Ba) and 0.01237 Aa^2 (O), so the curves
+  with their E^2 extension give 1.0% (Ba) and 0.1% (O) more, less than
+  the spread of the fit.
 - phonondb (`output/BaO_sg225_BariumOxide_phonondb.ncmat`): phonopy with
   the non-analytic term, 25^3 mesh, curves from 2 meV. msd at 293K with
   NCrystal Ba 0.00913, O 0.01356 Aa^2, phonopy dense mesh limit 0.00904
@@ -229,13 +252,14 @@ Vetter and Bartels (1973), rms of the measured phonons of Chang et al.
 | LO(Gamma) [THz] | - | 12.91 (-0.8%) | 11.71 (-10%) | 11.64 (-11%) | 13.02(3) |
 | phonons, rms [THz] | - | 0.13 | 0.55 | 0.63 | 99 phonons |
 | sound velocities | - | -4.0 to +5.0% | +7.7 to +13.3% | +2.1 to +13.5% | 2.38 to 4.32 km/s |
-| Cv/Cp-1, 10K | -11% | -43% | -37% | -35% | Gmelin |
-| Cv/Cp-1, 20K | -24% | -41% | -34% | -34% | |
+| Cv/Cp-1, 10K | -11% | -42% | -36% | -35% | Gmelin |
+| Cv/Cp-1, 20K | -24% | -40% | -33% | -34% | |
 | Cv/Cp-1, 50K | +6.2% | -3.1% | +3.1% | +3.7% | |
-| Cv/Cp-1, 100K | +4.6% | -0.0% | +3.3% | +3.8% | |
+| Cv/Cp-1, 100K | +4.6% | -0.1% | +3.3% | +3.8% | |
 | Cv/Cp-1, 200K | +1.2% | -0.7% | +0.6% | +0.8% | |
 | Cv/Cp-1, 290K | +0.4% | -0.6% | +0.1% | +0.2% | (Cp-Cv)/Cp 1.4% |
 | S/S-1, 298.15K | +1.5% | -3.5% | -0.4% | -0.1% | NIST-JANAF |
+| same, with S of Cp-Cv | +2.1 to +2.4% | -2.9 to -2.5% | +0.2 to +0.6% | +0.5 to +0.9% | |
 | S - S(Gmelin), 50K [J/(K mol)] | -0.64 | -2.06 | -1.36 | -1.33 | |
 | S - S(Gmelin), 290K [J/(K mol)] | +1.19 | -2.38 | -0.15 | +0.09 | 70.64 |
 | Theta at 2K [K] | 231 | 286 | 304 | 290 | 232(0.5) Gmelin, 291(24) elastic |
@@ -287,21 +311,37 @@ Vetter and Bartels (1973), rms of the measured phonons of Chang et al.
   calculations. NIST-JANAF takes its Cp below 300K from Gmelin, so it
   carries the same low temperature excess. The DFT calculations match
   NIST-JANAF at 298.15K because their Cv excess from 50 to 200K (too soft
-  optical modes) makes up for the deficit below 50K.
+  optical modes) makes up for the deficit below 50K. The harmonic entropy
+  lacks the entropy of the thermal expansion term Cp - Cv, 0.41 J/(K mol
+  BaO) at 298.15K with the expansion scaled with Cp (Grueneisen) and 0.69
+  with a constant expansion (an upper limit): with it, the shell model is
+  2.9 to 2.5% below NIST-JANAF, phonondb 0.5 to 0.9% above, the Materials
+  Project 0.2 to 0.6%. The table above compares harmonic entropies, the
+  heat capacity comparisons take Cp - Cv into account.
 - **Displacements**: all calculations are below the X-ray values, the
-  shell model most (-15% Ba, -18% O). Its spread over the fit (1.2%) and
-  the model variants (2%) do not cover this, nor does its 0.7 to 1.4%
-  stiffness against Cp above 100K. The X-ray B values vary by 5 to 7%
-  with the reflections used, are not corrected for extinction (which
-  would lower them) and come from a strongly absorbing crystal. This is
-  the main weak point of the proposal. No other measurement of the
+  shell model most (-15% Ba, -18% O). Its spread over the fit (1.2%), the
+  model variants (2%) and the processing of its curves (1.0% for Ba) do
+  not cover this, nor does its 0.7 to 1.4% stiffness against Cp above
+  100K. The X-ray B values vary by 5 to 7% with the reflections used
+  (random oscillations, p. 596), and come from a strongly absorbing
+  crystal. Extinction (1 to 2%) was not corrected, which if anything
+  lowers B, and Vidal-Valat et al. found no significant change with it
+  corrected, so it does not explain the gap. The neutron phonons do
+  argue against the X-ray value of Ba: the transverse acoustic phonons,
+  which carry most of its displacements, are measured 1.9% above the
+  shell model on average (33 phonons, TA[100] -10% to +5%, TA[111] -16%
+  to +4%, TA[110] -5% to +4%, model against measured, the largest
+  deviations nearest to the zone centre), while a Ba displacement 17%
+  above the shell model needs phonons 7.6% softer than it. This is the
+  main weak point of the proposal. No other measurement of the
   displacements in BaO was found (OpenAlex searches find only Vidal-Valat
   et al. and the calculation of Singh and Sanyal 1982).
 
 ![msd](results/plots/msd.svg)
 
 Total cross sections (`xs.svg`) against the file of NCrystal 4.4.6 at
-293K, 0.5 to 8 Aa: shell model -1.7% to +0.4% (-9.6% to -1.4% without
+293K, 0.5 to 8 Aa, on a grid of 0.1 Aa (away from the Bragg edges, which
+the cell fix moves by 0.29%): shell model -1.7% to +0.4% (-9.6% to -1.4% without
 Bragg scattering), phonondb -0.7% to 0.0% (-5.0% to -0.3%), Materials
 Project -0.8% to +0.1% (-6.4% to -0.6%). At 20K within 0.5% with Bragg
 scattering.

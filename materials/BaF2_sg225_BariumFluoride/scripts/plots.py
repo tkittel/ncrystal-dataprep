@@ -801,6 +801,19 @@ def export_dispersion():
         [ { 'direction' : d, 'xi' : b[d]['xi'], 'frequency_THz' : y }
           for d in directions for y in b[d]['branches'] ],
         calculated = True, terms = 'CC-BY-4.0', stated_at = phonondb_url )
+    bn = branches( 'phonondb_nonac' )
+    compare.export_literature(
+        'togo_phonondb_mp1029_baf2_nonac', togo_ref,
+        'Phonon branches of BaF2 calculated with phonopy from the force'
+        ' constants of phonondb (A. Togo, PBEsol), entry mp-1029,'
+        f' {phonondb_url}, without the non-analytic term of its Born'
+        ' charges (no splitting of the longitudinal and transverse optic'
+        ' modes, and wrong acoustic branches near Gamma),' + branch_text
+        + ' by the overlap of the eigenvectors at neighbouring wave vectors.',
+        'dispersion',
+        [ { 'direction' : d, 'xi' : bn[d]['xi'], 'frequency_THz' : y }
+          for d in directions for y in bn[d]['branches'] ],
+        calculated = True, terms = 'CC-BY-4.0', stated_at = phonondb_url )
     bm = branches( 'mp' )
     compare.export_literature(
         'materialsproject_mp1029_baf2', mp_ref,
@@ -854,7 +867,7 @@ title = "heat capacity"
 cfg = [""]
 comment = "{c_cp}"
 xmin = 5
-xmax = 1200
+xmax = 200
 
 [[plot.data]]
 literature = "janaf_ba019_baf2"
@@ -890,7 +903,7 @@ title = "entropy"
 cfg = [""]
 comment = "{c_s}"
 xmin = 100
-xmax = 1200
+xmax = 300
 
 [[plot.data]]
 literature = "janaf_ba019_baf2_entropy"
@@ -966,6 +979,12 @@ line_reason = "{line_reason}"
 vdos_of_cfg = ""
 
 [[plot.data]]
+literature = "togo_phonondb_mp1029_baf2_nonac"
+line = true
+line_reason = "{line_reason_nonac}"
+extra = true
+
+[[plot.data]]
 literature = "materialsproject_mp1029_baf2"
 line = true
 line_reason = "{line_reason_mp}"
@@ -1030,8 +1049,8 @@ def comments():
     _, sk, ek = koester()
     rms = { k : float( np.sqrt( np.mean( [ x[3]**2 for x in
                                            branch_deviations( k ) ] ) ) )
-            for k in keys }
-    ds = { k : sound_ratios( k ) for k in keys }
+            for k in ( *keys, 'phonondb_nonac' ) }
+    ds = { k : sound_ratios( k ) for k in ( *keys, 'phonondb_nonac' ) }
     lt = lowtemp_numbers()
     Tl, cpl = collocott()
     s15 = 3 * compare.entropy_of_cp( Tl, cpl )( 15.0 )
@@ -1051,6 +1070,9 @@ def comments():
 
     def rng( x, digits = 0 ):
         return f'{pc( min( x ), digits )} to {pc( max( x ), digits )}'
+
+    spread200 = 100 * ( max( r['cv'][200.0] for r in ( p, q, w ) )
+                        - min( r['cv'][200.0] for r in ( p, q, w ) ) )
 
     def thermo( r ):
         return ( f'heat capacity {pc( r["cv"][100.0], 1 )} from NIST-JANAF at'
@@ -1088,19 +1110,17 @@ def comments():
         f' {T14[0]:g} to {T14[-1]:g} K are also shown (no uncertainty'
         ' printed). On average from 20 to 40 and from 40 to 100 K the'
         f' harmonic Cv of BaF2_sg225_BariumFluoride.ncmat is {prng( NEW )}'
-        f' from their Cp, that of NCrystal 4.4.6 {prng( OLD )}, of the'
-        f' Materials Project {prng( MP )} and of the shell model'
-        f' {prng( SM )}: all are too soft below 40 K.'
+        f' from their Cp, that of the Materials Project {prng( MP )} and of'
+        f' the shell model {prng( SM )}: all are too soft below 40 K.'
         ' BaF2_sg225_BariumFluoride.ncmat is'
-        f' {pc( p["cv"][100.0], 1 )} from it at 100 K,'
-        f' {pc( p["cv"][200.0], 1 )} at 200 K and'
-        f' {pc( p["cv"][298.15], 1 )} at 298 K, where thermal expansion makes'
-        ' the measured Cp exceed the harmonic Cv. The curves of the Materials'
-        f' Project give {pc( q["cv"][100.0], 1 )}, {pc( q["cv"][200.0], 1 )}'
-        f' and {pc( q["cv"][298.15], 1 )}, those of the shell model'
-        f' {pc( w["cv"][100.0], 1 )}, {pc( w["cv"][200.0], 1 )} and'
-        f' {pc( w["cv"][298.15], 1 )}. Its sound velocities give a Debye'
-        f' temperature at 0 K of {ph["debye0"]:.0f} K.' )
+        f' {pc( p["cv"][100.0], 1 )} from NIST-JANAF at 100 K and'
+        f' {pc( p["cv"][200.0], 1 )} at 200 K, the curves of the Materials'
+        f' Project {pc( q["cv"][100.0], 1 )} and {pc( q["cv"][200.0], 1 )},'
+        f' those of the shell model {pc( w["cv"][100.0], 1 )} and'
+        f' {pc( w["cv"][200.0], 1 )}. The plot ends at 200 K: beyond, the'
+        f' candidates differ by less than {spread200:.1f}%, while thermal'
+        ' expansion makes the measured Cp exceed the harmonic Cv by more'
+        ' (about 2.5% at 298 K, an estimate).' )
     c_s = (
         'Entropy of NIST-JANAF (an evaluation, 96.40(42) J/(K mol BaF2) at'
         ' 298.15 K). BaF2_sg225_BariumFluoride.ncmat is'
@@ -1116,9 +1136,9 @@ def comments():
         f' {100 * ( 0.37656 / s15 - 1 ):.0f}% above the entropy'
         ' of the heat capacity measured by Collocott and Collins (1983) from'
         ' 1.7 K, from which BaF2_sg225_BariumFluoride.ncmat is'
-        f' {pc( lt[NEW]["s"][15], 1 )}. At high temperatures the measured'
+        f' {pc( lt[NEW]["s"][15], 1 )}. Towards room temperature the measured'
         ' entropy also holds thermal expansion and anharmonicity, which the'
-        ' harmonic curves lack.' )
+        ' harmonic curves lack, so the plot ends at 300 K.' )
 
     c_lt = (
         'Collocott and Collins 1983 (adiabatic heat pulse calorimetry of'
@@ -1128,14 +1148,17 @@ def comments():
         ' Dandekar et al. 1982 (3 to 25 K) found'
         f' {dk["Theta_D(0) from C/T^3"]:.0f} K. The curves of'
         ' BaF2_sg225_BariumFluoride.ncmat, as NCrystal extends them below'
-        f' their first point (as E^2), give {lt[NEW]["theta0"]:.0f} K, those'
-        f' of NCrystal 4.4.6 {lt[OLD]["theta0"]:.0f} K, of the Materials'
-        f' Project {lt[MP]["theta0"]:.0f} K and of the shell model'
+        f' their first point (as E^2), give {lt[NEW]["theta0"]:.1f} K, the'
+        f' sound velocities of the same calculation {ph["debye0"]:.1f} K (at'
+        ' 2 meV, the first point, the curves are'
+        f' {100 * ( ( ph["debye0"] / lt[NEW]["theta0"] )**3 - 1 ):.0f}%'
+        ' above its E^2 law), those of the'
+        f' Materials Project {lt[MP]["theta0"]:.0f} K and of the shell model'
         f' {lt[SM]["theta0"]:.0f} K. On average from 2 to 5, 5 to 10, 10 to 20'
         ' and 20 to 25 K the harmonic Cv of BaF2_sg225_BariumFluoride.ncmat'
-        f' is {lrng( NEW )} from Cp, that of NCrystal 4.4.6 {lrng( OLD )}, of'
-        f' the Materials Project {lrng( MP )} and of the shell model'
-        f' {lrng( SM )}. Cp - Cv is negligible here, so a Cv above Cp means'
+        f' is {lrng( NEW )} from Cp, that of the Materials Project'
+        f' {lrng( MP )} and of the shell model {lrng( SM )}. Cp - Cv is'
+        ' negligible here, so a Cv above Cp means'
         ' too many low energy modes, and a Cv below Cp too few. Beyond 25 K'
         ' the smoothed values are not smooth (their Debye temperature rises'
         ' from 270 K at 25 K to 295 K at 35 K and falls back to 287 K at 40'
@@ -1179,10 +1202,15 @@ def comments():
         f' Project (a = {mp["cell"]:.3f} Aa, with Born charges) and of the'
         ' shell model fitted to the measured energies by Hurrell and'
         ' Minkiewicz.'
-        f' With the nearest branch, phonondb is {rms["phonondb"]:.1f} meV'
-        f' (rms) from the measured energies, the Materials Project'
-        f' {rms["mp"]:.1f} meV and the shell model {rms["shellmodel"]:.1f}'
-        ' meV. The sound velocities of phonondb are'
+        ' Also shown: the branches of phonondb without its Born charges'
+        ' (no splitting of the longitudinal and transverse optic modes).'
+        f' With the nearest branch, phonondb is {rms["phonondb"]:.2f} meV'
+        f' (rms) from the measured energies, without its Born charges'
+        f' {rms["phonondb_nonac"]:.2f} meV (sound velocities'
+        f' {rng( ds["phonondb_nonac"], 0 )} from those of the elastic'
+        f' constants), the Materials Project {rms["mp"]:.2f} meV and the'
+        f' shell model {rms["shellmodel"]:.2f} meV. The sound velocities of'
+        ' phonondb are'
         f' {rng( ds["phonondb"], 1 )} from those of the elastic constants,'
         f' those of the Materials Project {rng( ds["mp"], 1 )} and those of'
         f' the shell model {rng( ds["shellmodel"], 1 )}. Against the'
@@ -1217,6 +1245,8 @@ def comments():
              'c_cp' : c_cp, 'c_s' : c_s, 'c_lt' : c_lt, 'c_ba' : c_msd( 'Ba' ),
              'c_f' : c_msd( 'F' ), 'c_disp' : c_disp, 'c_xs' : c_xs,
              'line_reason' : line_reason( 'phonondb', ' (phonopy)' ),
+             'line_reason_nonac' : line_reason( 'phonondb_nonac',
+                                                ' (phonopy)' ),
              'line_reason_mp' : line_reason( 'mp', ' (phonopy)' ),
              'line_reason_sm' : line_reason( 'shellmodel' ) }
 

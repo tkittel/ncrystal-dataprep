@@ -33,16 +33,22 @@
 # for ncrystal-datalib. Prints the numbers quoted in the README and the
 # headers.
 
-import functools
-import tarfile
-import tempfile
-
 import NCrystal as NC
 import numpy as np
 import produce
-from produce import fn, mass, peng_B, peng_T, table, theta_from_msd
+from produce import (
+    dfpt_modesum,
+    dfpt_phonopy,
+    fn,
+    mass,
+    peng_B,
+    peng_T,
+    table,
+    theta_from_msd,
+)
+from scipy.optimize import brentq
 
-from ncdataprep import bvk, compare, matutils, plots, qe
+from ncdataprep import bvk, compare, matutils, plots
 
 out = matutils.subdir( 'output' )
 exfor_havens = '11361007'
@@ -355,16 +361,6 @@ def bvk_branches( shells, name, xi ):
         res[lbl] = bvk.HBAR * np.sqrt( np.clip( lam, 0, None ) ) / bvk.MEV
     return res
 
-@functools.cache
-@functools.cache
-def dfpt_phonopy():
-    # Phonopy object of the own DFPT force constants (output/dfpt_fc.tar.xz,
-    # q-grid of scripts/dft.py).
-    with tempfile.TemporaryDirectory() as d:
-        with tarfile.open( out / 'dfpt_fc.tar.xz' ) as t:
-            t.extractall( d, filter = 'data' )
-        return qe.phonopy_from_fc( d, produce.dft_settings()['dft']['qgrid'] )
-
 def dfpt_branches( name, xi ):
     # As bvk_branches, for the own DFPT force constants: E^2 = e.D.e, the sum
     # over modes of |e.v|^2 E_mode^2, checked to be an eigenvalue (modes
@@ -532,12 +528,14 @@ def longitudinal_share():
 def cp_minus_cv():
     # Printed: Cp - Cv = 9 alpha^2 B V T at 298K, with the mean linear
     # expansion coefficient alpha from the cells at 5 and 300K (COD 9008528
-    # and 9008529, 5.000 and 5.025Aa), a bulk modulus B of 10GPa and the
-    # molar volume at 300K.
-    alpha = np.log( 5.025 / 5.000 ) / 295
-    V = 5.025e-10**3 / 2 * 6.02214076e23
-    print( f'Cp - Cv at 298K: {9 * alpha**2 * 10e9 * V * 298:.2f} J/(K mol)'
-           f' (alpha {alpha:.2e}/K)' )
+    # and 9008529, 5.000 and 5.025Aa, or COD 9012729 at 25C, 5.013Aa), a
+    # bulk modulus B of 10GPa and the molar volume at 300K.
+    for a1 in ( 5.025, 5.013 ):
+        alpha = np.log( a1 / 5.000 ) / 295
+        V = a1 * 1e-30 * a1**2 / 2 * 6.02214076e23
+        print( f'Cp - Cv at 298K with a={a1}Aa at room temperature:'
+               f' {9 * alpha**2 * 10e9 * V * 298:.2f} J/(K mol)'
+               f' (alpha {alpha:.2e}/K)' )
 
 def bragg():
     # Printed: Bragg cross sections of the candidates against the proposal
@@ -552,6 +550,26 @@ def bragg():
                    ' proposal', ' '.join(
                        f'{100 * ( x / y - 1 ):+.1f}%' for x, y in zip(
                            m.scatter.xsect( wl = wl ), r0, strict = True ) ) )
+
+def print_dfpt_modesum():
+    # Printed: msd at 293K of the mode sum of the DFPT calculation (phonopy,
+    # 161^3 mesh) against its data file, and the Bragg cross
+    # sections at 1 and 2Aa against the proposal of the data file at the
+    # temperature where its msd equals the mode sum (an estimate of those
+    # of the mode sum).
+    m0 = dfpt_modesum()
+    f = out / fn.replace( '.ncmat', '_dfpt.ncmat' )
+    def msd( t ):
+        return NC.createInfo( f'{f};temp={t}K' ).atominfos[0].msd
+    t = brentq( lambda x: msd( x ) - m0, 200.0, 293.15 )
+    wl = np.array( [ 1.0, 2.0 ] )
+    r = ( NC.load( f'{f};temp={t}K;comp=bragg' ).scatter.xsect( wl = wl )
+          / NC.load( f'{out / fn};temp=293.15K;comp=bragg' ).scatter.xsect(
+              wl = wl ) - 1 )
+    print( f'DFPT: msd of the mode sum at 293K {m0:.4f} Aa^2, data file'
+           f' {msd( 293.15 ):.4f} ({msd( 293.15 ) / m0 - 1:+.1%}), Bragg with'
+           f' the msd of the mode sum against the proposal at 1, 2Aa'
+           f' {r[0]:+.1%} {r[1]:+.1%}' )
 
 def plot_xs( plt ):
     # Total cross sections of the candidates at 293.15K, of polycrystals and
@@ -672,8 +690,10 @@ than at 5 K): entropy at 298 K within 0.1% of the measured one, and a \
 Debye temperature at 0 K of 113 K (110.5(1.8) K from the heat capacity), \
 but phonon energies on average 4.5% above those measured at 295 K (8.9% \
 rms, {fn} 2.5%), and so a mean squared displacement at 293 K 10% smaller \
-(Bragg peaks 11% stronger at 1 Aa). Settings converged further would \
-lower the phonon energies by 1 to 2%."
+(Bragg peaks 11% stronger at 1 Aa). By the mode sum of the calculation it \
+is 11% smaller (the smoothing of the curve adds 2%), with Bragg peaks \
+about 13% stronger. Settings converged further would lower the phonon \
+energies by 1 to 2%."
 
 [[datafile]]
 file = "Ba_sg229_buchenau.ncmat"
@@ -702,9 +722,10 @@ comment = "No total cross section of barium metal has been measured at \
 thermal energies: the only set in EXFOR (Havens 1952, subentry 11361007) \
 is 2.4 to 3.9 times the cross section of barium, from a sample which \
 cannot have been pure barium. Koester et al. 1985 measured single crystals \
-of BaF2 and give the cross section per Ba atom. {fn} is within one \
-standard deviation at 1.26 and 5.19 eV, and 2 to 2.3 below at 18.8 and \
-132 eV, where resonance scattering of barium adds to the cross section."
+of BaF2 and give the cross section per Ba atom. {fn} is within about one \
+standard deviation at 1.26 and 5.19 eV (0.1 and 1.0), and 2 to 2.3 below \
+at 18.8 and 132 eV, where resonance scattering of barium adds to the \
+cross section."
 xmin = 1e-4
 xmax = 200
 
@@ -721,7 +742,9 @@ of a phonon spectrum of room temperature is too high at low temperatures: \
 {fn} is 11% above the measured values at 20 K and 47% at 10 K. The \
 measurements differ by 12% at 20 K. Near room temperature the measured \
 Cp is 9% above Cv of all the phonon spectra, much more than the \
-difference of Cp and Cv from thermal expansion (about 1%)."
+difference of Cp and Cv from thermal expansion (0.3 to 1%, from the \
+expansion between the cells measured at 5 K and at room temperature, \
+uncertain by a factor of 2 or more)."
 xmin = 1.5
 xmax = 300
 
@@ -967,6 +990,7 @@ def main():
     longitudinal_share()
     cp_minus_cv()
     bragg()
+    print_dfpt_modesum()
     plot_xs( plt )
     plot_xs_epithermal( plt )
     datalib()

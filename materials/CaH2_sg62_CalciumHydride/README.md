@@ -157,10 +157,10 @@ after the operation (x+1/2, y, 1/2-z) of the space group, to H1 (U13
 changes sign). The labels of the file follow the CIF: H1 has five Ca
 neighbours (D2 of Wu et al., the lower H band), H2 four (D1, the upper
 band). Checks (`scripts/plots.py`): the structure factors of the file
-agree with an independent sum over its sites to 2e-13 (2.7 with U13 of
+agree with an independent sum over its sites to 2e-13 (3.5 with U13 of
 the other sign), and the sites of the file taken to the setting of Wu et
-al., with the uij as published, give the structure factors of the file
-to 1e-13.
+al., with the uij as published (U13 of D1 with the sign of the file, see
+below), give the structure factors of the file to 1e-13.
 
 uij in the setting of the file (U11, U22, U33, U13 in Aa^2, U12 = U23 =
 0), Ueq and anisotropy (largest minus smallest principal value over their
@@ -188,10 +188,13 @@ mean):
 The esd of Wu et al. are 0.0004 to 0.0006 Aa^2 (Uii) and 0.0003 to
 0.0004 Aa^2 (U13), so their anisotropies are significant (U13 of D2 at
 298 K is 7 esd). U13 of D1 is printed +0.161(30) at 9 K but -0.070(38) at
-298 K (perhaps a lost minus sign at 9 K, which the page does not decide),
-and the printed Uiso differ from the mean of their Uii by up to 0.00043
-Aa^2 (D2 at 9 K, about 2 esd). Only the values at 298 K are used for the
-uij, and the Uiso for the msd. The two neutron refinements at 298 K disagree beyond
+298 K (1.8 esd from zero). Verbraeken et al. at 298 K (+0.0013(6) in the
+setting of the file) and both calculations give it positive, as at 9 K,
+so the proposed file takes the value at 298 K with the positive sign
+(0.0007 Aa^2 for H2). The table above gives it as printed. The printed
+Uiso differ from the mean of their Uii by up to 0.00043 Aa^2 (D2 at 9 K,
+about 2 esd). Only the values at 298 K are used for the uij, and the
+Uiso for the msd. The two neutron refinements at 298 K disagree beyond
 their esd: Verbraeken et al. give much more anisotropic sites (with U22
 largest for Ca and H1, where Wu et al. have it smallest or equal), and a
 Ueq of Ca 22% below that of Wu et al. Their refinement has a CaO
@@ -201,7 +204,7 @@ H1 and on U22 being the smallest of Ca, and at 9 K on the shape of H2
 (U11 largest), but give H1 a smaller U11 and H2 a smaller U22 at 298 K.
 At 9 K the measured Ca has 0.0011 Aa^2 more than the calculations, mostly
 in U11 and U33: a static or systematic part. The uij change the coherent
-elastic cross section of the proposed file by only 0.09% rms (0.30% at
+elastic cross section of the proposed file by only 0.08% rms (0.27% at
 most) at 293.15 K and 0.06% rms at 20 K, against the same file without
 uij (the anisotropies are moderate, and H scatters mostly incoherently).
 

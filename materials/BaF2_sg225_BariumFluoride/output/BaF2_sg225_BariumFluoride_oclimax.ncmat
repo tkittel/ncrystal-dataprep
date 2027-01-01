@@ -26,16 +26,16 @@ NCMAT v8
 # Born charges of the calculation. They start at 5.25meV, and NCrystal extends
 # them below as E^2. Without Born charges, the phonon branches are 2.7meV
 # (rms) from those measured by inelastic neutron scattering at room
-# temperature [3]. The curves as NCrystal extends them (E^2 below their first
-# point) give 292K, the heat capacity measured from 1.7 to 40K [7] 286.6K, and
-# their harmonic heat capacity is -7.1%, +4.9% and +8.1% from the measured one
-# on average from 2 to 10K, from 10 to 20K and from 20 to 25K. The harmonic
-# heat capacity of the curves is +0.5% from that of NIST-JANAF [4] at 100K and
-# -3.5% at 298.15K (where thermal expansion adds a few per cent to the
-# measured one), and their entropy at 298.15K is -0.8% from it. Their mean
-# squared displacements at 293K are Ba 0.0083 and F 0.0126Aa^2, while the
-# values recommended from diffraction at room temperature [5] are 0.0081 and
-# 0.0125Aa^2.
+# temperature [3]. As NCrystal extends them (E^2 below their first point), the
+# curves give a Debye temperature at 0K of 292K, and the heat capacity
+# measured from 1.7 to 40K [7] gives 286.6K. Their harmonic heat capacity is
+# -7.0%, +5.0% and +8.1% from the measured one on average from 2 to 10K, from
+# 10 to 20K and from 20 to 25K. The harmonic heat capacity of the curves is
+# +0.5% from that of NIST-JANAF [4] at 100K and -3.5% at 298.15K (where
+# thermal expansion adds a few per cent to the measured one), and their
+# entropy at 298.15K is -0.8% from it. Their mean squared displacements at
+# 293K are Ba 0.0083 and F 0.0126Aa^2, while the values recommended from
+# diffraction at room temperature [5] are 0.0081 and 0.0125Aa^2.
 #
 # Both sites are cubic (m-3m and -43m), so their displacements are isotropic
 # (no uij).

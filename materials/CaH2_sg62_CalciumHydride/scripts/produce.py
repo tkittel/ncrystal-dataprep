@@ -49,6 +49,11 @@ hall = 292 # Pnma
 sites = { 'Ca' : ( 0.26043, 0.25, 0.39014 ), 'H1' : ( 0.029, 0.25, 0.672 ),
           'H2' : ( 0.138, 0.25, 0.072 ) }
 wu_sites = { 'Ca1' : 'Ca', 'D2' : 'H1', 'D1' : 'H2' }
+# U13 of D1 at 298K is printed -0.070(38)e-2 Aa^2 (1.8 esd from zero), while
+# Wu et al. at 9K (+0.161(30)e-2), Verbraeken et al. at 298K (COD 7200685,
+# +0.0013(6)) and both calculations give it positive, in the same setting.
+# The data file takes it with the sign of these (factor by label of Wu).
+u13_sign = { 'D1' : -1.0 }
 phonondb_url = ( 'https://mdr.nims.go.jp/datasets/90dc38af-e65c-4bf1-8988-'
                  '9376513af1a6' )
 col_range = ( 62.0, 146.0 ) # meV, the H bands in the spectrum of Colognesi
@@ -112,13 +117,15 @@ def to_file_setting( pos, u, target ):
     # orthorhombic: the operations are diagonal, so the uij stay CIF uij
     return q, [ Uq[0,0], Uq[1,1], Uq[2,2], Uq[0,1], Uq[0,2], Uq[1,2] ]
 
-def wu_uij( temp = 298.0, with_esd = False ):
+def wu_uij( temp = 298.0, with_esd = False, as_file = False ):
     # uij of Wu et al. 2007 at temp, in the setting of the data file, by
-    # label of the data file (and their esd).
+    # label of the data file (and their esd). With as_file, U13 with the
+    # signs of u13_sign, as in the data file.
     out = {}
     for s, r in wu()[1][temp].items():
-        u = [ r[k][0] for k in ( 'U11', 'U22', 'U33' ) ] + [ 0.0, r['U13'][0],
-                                                            0.0 ]
+        sg = u13_sign.get( s, 1.0 ) if as_file else 1.0
+        u = [ r[k][0] for k in ( 'U11', 'U22', 'U33' ) ] + [
+            0.0, sg * r['U13'][0], 0.0 ]
         p = ( r['x'][0], 0.25, r['z'][0] )
         lbl = wu_sites[s]
         _, uf = to_file_setting( p, u, sites[lbl] )
@@ -129,7 +136,7 @@ def wu_uij( temp = 298.0, with_esd = False ):
     return out
 
 def site_list( with_uij = True ):
-    u = wu_uij()
+    u = wu_uij( as_file = True )
     return [ ( element( lbl ), *p, *( [ u[lbl] ] if with_uij else [] ) )
              for lbl, p in sites.items() ]
 
@@ -254,8 +261,11 @@ This crystal structure is also compatible with structure obtained from:
 
 The anisotropic displacements (uij) are those of CaD2 measured by neutron
 powder diffraction at 298K [2] [with H->D], transformed to the sites listed
-(H1 has five Ca neighbours, H2 four). Only their shapes are used, the
-magnitudes of the displacements follow from the VDOS curves.
+(H1 has five Ca neighbours, H2 four). U13 of H2 is printed negative there
+(1.8 standard deviations from zero), but positive at 9K in [2], in another
+neutron refinement at 298K (COD 7200685) and in the calculations, so it is
+taken positive. Only their shapes are used, the magnitudes of the
+displacements follow from the VDOS curves.
 
 DYNAMICS
 

@@ -487,9 +487,11 @@ def export_msd():
             ' diffraction (Mo Ka) on a single crystal, Fourier refined,'
             ' corrected for thermal diffuse scattering, Table 2 of the'
             ' publication. Not corrected for extinction (1 to 2% in the'
-            ' first reflections) and with a strong absorption (214.8 1/cm),'
-            ' and B varies by 5 to 7% with the cut-off of the reflections'
-            ' used (text).', 'debye_waller_b',
+            ' first reflections, an analysis with it corrected gave no'
+            ' significant change) and with a strong absorption (214.8'
+            ' 1/cm), and B varies by 5 to 7% with the cut-off of the'
+            ' reflections used, as random oscillations (text, p. 596).',
+            'debye_waller_b',
             [ { 'temperatures_K' : [ 293.0 ], 'b_AA2' : [ b[el][0] ],
                 'b_err_AA2' : [ b[el][1] ] } ] )
 
@@ -684,6 +686,24 @@ def entropy_gmelin( t ):
     m = x <= t
     return float( np.trapezoid( y[m] / x[m], x[m] ) )
 
+def entropy_cpcv( t = 298.15 ):
+    # Entropy (J/(K mol BaO)) at t of the thermal expansion term Cp - Cv,
+    # integrated over T with Cp - Cv as produce.cp_minus_cv: with the
+    # expansion scaled with the Cp of Gmelin (Grueneisen) and constant (an
+    # upper limit).
+    T, cp = produce.gmelin()
+    k = produce.cp_minus_cv( T[-1] ) * cp[-1] / T[-1]
+    tt = np.linspace( 0.5, t, 3000 )
+    cc = np.interp( tt, T, cp )
+    return ( float( np.trapezoid( k * ( cc / cp[-1] )**2, tt ) ),
+             float( k * t ) )
+
+def ta_deviation():
+    # Mean deviation of the shell model from the transverse acoustic
+    # phonons of Chang et al. (calculated / measured - 1).
+    return float( np.mean( [ x[4] / x[3] - 1 for x in shell()['points']
+                             if x[1] in ( 'TA', 'TA1' ) ] ) )
+
 def entropy_deficit( k, t ):
     # Entropy of the candidate k minus that of the Cp of Gmelin at t.
     return ( 2 * compare.entropy_file( files()[k], [ t ] )[0]
@@ -755,6 +775,14 @@ def comments():
         ' between the calculations, so the plot ends there.' )
     d50, d290 = entropy_deficit( 'new', 50.0 ), entropy_deficit( 'new',
                                                                  290.0 )
+    dsc = entropy_cpcv()
+    sj = compare.janaf( janaf_table )[2]
+    s298 = sj[int( np.argmin( abs( compare.janaf( janaf_table )[0]
+                                   - 298.15 ) ) )]
+
+    def sc( k ):
+        return ( f'{pc( s[k][1] + dsc[0] / s298, 1 )} to'
+                 f' {pc( s[k][1] + dsc[1] / s298, 1 )}' )
     c_s = (
         f'Entropy of NIST-JANAF (from calorimetry). {fn} is'
         f' {pc( s["new"][0], 1 )} from it at 100 K, {pc( s["new"][1], 1 )}'
@@ -766,7 +794,13 @@ def comments():
         f' phonondb gives {pc( s["pdb"][0], 1 )}, {pc( s["pdb"][1], 1 )}'
         f' and {pc( s["pdb"][2], 1 )} from NIST-JANAF, the Materials Project'
         f' {pc( s["mp"][0], 1 )}, {pc( s["mp"][1], 1 )} and'
-        f' {pc( s["mp"][2], 1 )}. Above room temperature the harmonic'
+        f' {pc( s["mp"][2], 1 )}. The harmonic entropy lacks the part of'
+        ' thermal expansion, at 298.15 K'
+        f' {dsc[0]:.2f} to {dsc[1]:.2f} J/(K mol BaO) (expansion scaled with'
+        ' Cp, or constant): with it, the differences from NIST-JANAF at'
+        f' 298.15 K are {sc( "new" )} ({fn}), {sc( "pdb" )} (phonondb) and'
+        f' {sc( "mp" )} (Materials Project). Above room temperature the'
+        ' harmonic'
         ' entropy falls below NIST-JANAF, as the phonons soften with thermal'
         ' expansion.' )
     def c_msd( el, other = '' ):
@@ -777,15 +811,24 @@ def comments():
             f' {u:.4f} Aa^2). {fn} is {pc( ms["new"][el] )} from it, phonondb'
             f' {pc( ms["pdb"][el] )} and the Materials Project'
             f' {pc( ms["mp"][el] )}.' + other )
+    ta = ta_deviation()
+    soft = ( 1 + ms['new']['Ba'] )**0.5 - 1
     sp = sh['spread']
     sba = sp['Ba'][-1] / review.msd_at( files()['new'], 293 )['Ba']
     c_ba = c_msd( 'Ba', (
         ' Over the parameter sets of the shell model allowed by the'
         ' uncertainties of its fit, the displacements of Ba at 293 K vary by'
         f' {sba:.1%}'
-        ' (standard deviation). The X-ray values were not corrected for'
-        ' extinction, the crystal absorbs strongly, and B varies by 5 to 7%'
-        ' with the cut-off of the reflections used (Vidal-Valat et al.).' ) )
+        ' (standard deviation). B varies by 5 to 7% with the cut-off of the'
+        ' reflections used, as random oscillations around its mean'
+        ' (Vidal-Valat et al.). Extinction (1 to 2% in the first'
+        ' reflections) was not corrected, which lowers B if anything, and'
+        ' their analysis with it corrected gave no significant change. The'
+        ' transverse acoustic phonons measured by'
+        ' neutrons at room temperature (Chang et al. 1975), which carry'
+        f' most of the displacements of Ba, are {-100 * ta:.1f}% above those'
+        f' of the shell model on average, while the X-ray value of Ba'
+        f' needs phonons {-100 * soft:.1f}% softer than the shell model.' ) )
     c_o = c_msd( 'O' )
     dev = matched_deviation()
     c_disp = (

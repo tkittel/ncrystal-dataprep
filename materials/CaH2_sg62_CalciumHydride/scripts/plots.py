@@ -135,8 +135,8 @@ def check_uij():
     # of Wu et al. is right: the sites of the file taken to that setting by
     # (1/2-x, y, 1/2-z), each moved to the image nearest to the position of
     # the paper and given the uij of the paper as published, have the
-    # structure factors of the file.
-    from produce import _ops
+    # structure factors of the file (U13 of D1 with the sign of the file).
+    from produce import _ops, u13_sign
     f = files()['mp']
     review.check_uij( f, site_list(), hall, lambda _el, u: [
         u[0], u[1], u[2], u[3], -u[4], u[5] ], 'U13 with the other sign' )
@@ -152,7 +152,8 @@ def check_uij():
             ( v - target + 0.5 ) % 1 - 0.5 ) )
         assert np.linalg.norm( ( q - target + 0.5 ) % 1 - 0.5 ) < 0.02
         wsites.append( ( element( lbl ), tuple( q % 1 ), [
-            r['U11'][0], r['U22'][0], r['U33'][0], 0.0, r['U13'][0], 0.0 ] ) )
+            r['U11'][0], r['U22'][0], r['U33'][0], 0.0,
+            u13_sign.get( s, 1.0 ) * r['U13'][0], 0.0 ] ) )
     # the same cell, the structure rotated by 180 degrees about b, so |F|^2
     # of (h, k, l) and (-h, k, -l) agree, which are equal in Pnma
     dev, n = compare.check_uij( f, wsites, hall )
