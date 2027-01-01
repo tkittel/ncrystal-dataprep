@@ -1030,8 +1030,8 @@ cfg = [""]
 no_data_reason = "No phonon spectrum of lead has been measured as such: the \
 frequency distributions of Stedman et al. 1967, calculated from their \
 measured dispersion at 80 K, are given only as figures. By the formula they \
-give for the low-frequency part, 3.2% of the modes lie below 2.6 meV: 3.4% in \
-Pb_sg225.ncmat, scaled to room temperature, and 3.0% in the unscaled fit."
+give for the low-frequency part, 3.0% of the modes lie below 2.6 meV: 3.5% in \
+Pb_sg225.ncmat, scaled to room temperature, and 3.1% in the unscaled fit."
 
 [[plot]]
 kind = "dispersion"
@@ -1115,10 +1115,18 @@ def more_numbers( cs ):
             for f in ( ( em / E[pos] )**2, em / E[pos], ( E[pos] / em )**2 ) ]
     print( 'fit at 80K: <(nu_m/nu)^2> <nu_m/nu> <(nu/nu_m)^2> (nu_m 2.22'
            ' THz):', ' '.join( f'{m:.3f}' for m in mom ) )
+    # Low-frequency formula of Stedman et al. (p. 552), g = 1.33 w^2 +
+    # 39.6 w^7 with w in 1e13 rad/s, integrated to 2.6 meV.
+    w = 2.6 / ( 1e3 * RADS )
+    f0 = 1.33 * w**3 / 3 + 39.6 * w**8 / 8
+    print( 'low-frequency formula of Stedman et al.: modes below 2.6 meV'
+           f' {100 * f0:.2f}%' )
     for lbl, ( E, g ), *_ in cs[:3]:
-        low = E <= 2.6e-3
-        frac = np.trapezoid( g[low], E[low] ) / np.trapezoid( g, E )
-        print( f'{lbl}: modes below 2.6 meV {100 * frac:.1f}%' )
+        low = np.append( E[E < 2.6e-3], 2.6e-3 )
+        frac = np.trapezoid( np.interp( low, E, g ), low ) / np.trapezoid(
+            g, E )
+        print( f'{lbl}: modes below 2.6 meV {100 * frac:.2f}%,'
+               f' {100 * ( frac / f0 - 1 ):+.1f}% against the formula' )
     q, w, m = stedman_all()
     r = np.sort( bvk.energies( produce.shells( 'stedman' ), mass, q ),
                  axis = 1 )[:, ::-1] / w - 1

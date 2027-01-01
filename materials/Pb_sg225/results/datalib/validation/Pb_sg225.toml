@@ -136,7 +136,7 @@ element = "Pb"
 kind = "vdos"
 title = "phonon spectrum"
 cfg = [""]
-no_data_reason = "No phonon spectrum of lead has been measured as such: the frequency distributions of Stedman et al. 1967, calculated from their measured dispersion at 80 K, are given only as figures. By the formula they give for the low-frequency part, 3.2% of the modes lie below 2.6 meV: 3.4% in Pb_sg225.ncmat, scaled to room temperature, and 3.0% in the unscaled fit."
+no_data_reason = "No phonon spectrum of lead has been measured as such: the frequency distributions of Stedman et al. 1967, calculated from their measured dispersion at 80 K, are given only as figures. By the formula they give for the low-frequency part, 3.0% of the modes lie below 2.6 meV: 3.5% in Pb_sg225.ncmat, scaled to room temperature, and 3.1% in the unscaled fit."
 
 [[plot]]
 kind = "dispersion"

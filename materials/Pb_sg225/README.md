@@ -27,9 +27,10 @@
   measurements favour the proposal.
 - Above room temperature the measured msd rises much faster than any
   single VDOS allows (Lisher, and the gamma-ray data of Day, Mullen and
-  Shukla 1995, which agree on the rise within 2.2%): Lisher is 14% above
-  the proposal at 396K and 44% at 550K. Day et al. find the departure
-  from the quasi-harmonic model significant from about 420K.
+  Shukla 1995, which agree on the rise from 296 to 507K within 2.2%):
+  Lisher is 14% above the proposal at 396K and 44% at 550K. Day et al.
+  find the departure from the quasi-harmonic model significant from about
+  420K.
 - Bragg cross sections at 293.15K, against the proposal: NCrystal 4.4.6
   +14.3% at 1 Aa and +6.7% at 2 Aa, scaled to Butt et al. -11.2% and
   -6.0%. At 20K all candidates are within 2.1% at 1 Aa.
@@ -221,7 +222,8 @@ c11 58.3, c44 17.8 and c' 5.22 GPa, its Debye temperature at 0K from the
 sound velocities 104.2K (Stedman et al. 103.5K from their distribution).
 Its Cv is within 0.3% of the harmonic Cv of Stedman et al. (C_calc of
 Table III) above 30K, 2.2% above at 10K, and its weight below 2.6 meV
-(3.0% of the modes) is within 5% of their low-frequency formula (3.2%).
+(3.06% of the modes) is 1.2% above their low-frequency formula (p. 552,
+3.03%).
 
 The moments of the fit at 80K against Sears and Shelley 1991 (nu_m 2.22
 THz): <(nu_m/nu)^2> 4.19 against 4.439, <nu_m/nu> 1.81 against 1.836,
@@ -250,11 +252,13 @@ between it and a curve scaled to Butt et al. is settled.
 
 Above room temperature the measured msd rises much faster than a
 harmonic VDOS allows. Lisher is above the proposal by 2, 14, 25, 36 and
-44% at 296, 396, 445, 495 and 550K. The rise from 296 to 507K is 0.0366
-Aa^2 by Lisher and 0.0358 by the parameters of Day et al. (Table I),
-against 0.0195 of the proposal, and from 296 to 550K 0.0452 and 0.0443
-against 0.0235: the two independent measurements agree within 2.2%, and
-the anharmonic part is as large as the harmonic one at 550K. This
+44% at 296, 396, 445, 495 and 550K. The rise from 296 to 507K, the highest
+temperature of Day et al., is 0.0366 Aa^2 by Lisher (interpolated) and
+0.0358 by the parameters of Day et al. (Table I), against 0.0195 of the
+proposal: the two independent measurements agree within 2.2%. From 296 to
+550K Lisher gives 0.0452, the parameters of Day et al. extrapolated
+0.0443 and the proposal 0.0235: the anharmonic part is as large as the
+harmonic one at 550K. This
 supports the printed m2 of Day et al. (with m2 ten times smaller the rise
 to 507K would be 0.0265). Day et al. call the departure from their
 quasi-harmonic model significant from about 420K. The absolute values of
@@ -264,9 +268,10 @@ at 296K for Theta 93 and 73K. No single VDOS can follow this. Scaled to
 the msd at 550K the energies would have to drop by about 17% against the
 proposal, far beyond the entropy (2.1% low at 600K). The proposal is
 made for room temperature, where lead is mostly used. For hot lead the
-Bragg peaks come out too strong, by exp(Q^2 times the missing msd): at 1
-Aa by 23% at 396K and a factor 2.4 at 550K, at 2 Aa by 5% and 25% (2% and
-0.5% at 296K), and the inelastic part too weak.
+Bragg peaks come out too strong, by exp(Q^2 times the missing msd): for
+reflections with d = 1 Aa by 23% at 396K and a factor 2.4 at 550K, with
+d = 2 Aa by 5% and 25% (2% and 0.5% at 296K), and the inelastic part too
+weak.
 
 Heat capacity: `results/plots/heatcapacity.svg`. Above 100K Cp - Ce
 exceeds Cv by thermal expansion (Cp - Cv 1.71 J/(K mol) at 300K in Table
