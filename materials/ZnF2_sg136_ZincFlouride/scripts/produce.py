@@ -102,9 +102,13 @@ mean ratio of the measured Raman frequencies of the Eg, A1g and B2g modes
 150K [CP]. Unscaled, the calculated harmonic heat capacity is above the
 measured one by {c20u:.0%} at 20K and {c50u:.0%} at 50K. Scaled, it is
 within {cmax:.1%} of it from 15 to 150K, and its entropy at 298.16K is
-{s298:+.1%} from the measured one. The mean squared displacements at 293K
-are {mzn}Aa^2 (Zn) and {mf}Aa^2 (F), while X-ray diffraction gives
-0.0088 (Zn) and 0.0123Aa^2 (F) [OTS].
+{s298:+.1%} from the measured one. From 150 to 300K it is {chi0:.1%} to
+{chi1:.1%} below the measured heat capacity, more than Cp-Cv estimated
+with a calculated thermal expansion [GAN] ({ccv:.1%} of Cp at 299K). The
+measured infrared TO frequencies from 30 to 48meV [RAMAN] are matched
+within {iru:.1%} unscaled, and exceeded by {irs0:.1%} to {irs1:.1%} scaled.
+The mean squared displacements at 293K are {mzn}Aa^2 (Zn) and {mf}Aa^2
+(F), while X-ray diffraction gives 0.0088 (Zn) and 0.0123Aa^2 (F) [OTS].
 """
 
 dyn_pdb = """\
@@ -166,6 +170,11 @@ https://doi.org/10.1103/PhysRev.154.522""",
 Stout, J. W. and Catalano, E., "Heat capacity of zinc fluoride from 11
 to 300K. Thermodynamic functions of zinc fluoride ...", Journal of
 Chemical Physics 23 (1955) 2013, https://doi.org/10.1063/1.1740657""",
+    'GAN' : """\
+Gan, C. K., Al-Sharif, A. I., Al-Shorman, A. and Qteish, A., "A
+first-principles investigation of the linear thermal expansion
+coefficients of BeF2: giant thermal expansion", RSC Advances 12 (2022)
+26588, https://doi.org/10.1039/D2RA04860D""",
     'OTS' : """\
 O'Toole, N. J. and Streltsov, V. A., "Synchrotron X-ray analysis of
 the electron density in CoF2 and ZnF2", Acta Crystallographica B 57
@@ -176,6 +185,71 @@ def rows( f ):
     return list( csv.DictReader(
         line for line in ( matutils.subdir( 'input' ) / f ).read_text()
         .splitlines() if line and not line.startswith( '#' ) ) )
+
+def elastic():
+    return { r['Cij'] : 10.0 * float( r['value_1e11_dyn_per_cm2'] )
+             for r in rows( 'rimai1977_abstract.csv' ) }   # GPa
+
+# Volume expansion coefficient of ZnF2 at 300K (1/K), alpha_v = 2 alpha_a +
+# alpha_c calculated by Gan et al. (2022, arXiv 2209.10087 p. 7: Grueneisen
+# formalism, DFT).
+# No measured value in a table is held (Chatterji et al. 2011 give their
+# neutron diffraction data only in figures).
+BETA_300 = 20.0e-6
+
+def reuss():
+    # Reuss bulk modulus (GPa) of the elastic constants of Rimai (1977,
+    # abstract, adiabatic, room temperature): 1 / sum of the compliances
+    # S_ij, i, j = 1 to 3.
+    C = elastic()
+    m = np.zeros( ( 6, 6 ) )
+    m[0, 0] = m[1, 1] = C['C11']
+    m[2, 2] = C['C33']
+    m[0, 1] = m[1, 0] = C['C12']
+    m[0, 2] = m[2, 0] = m[1, 2] = m[2, 1] = C['C13']
+    m[3, 3] = m[4, 4] = C['C44']
+    m[5, 5] = C['C66']
+    return float( 1 / np.linalg.inv( m )[:3, :3].sum() )
+
+def cp_cv( f, temps = ( 203, 247, 299 ) ):
+    # (T, (Cp-Cv)/Cp) with the cell of data file f at the measured points
+    # nearest to temps, with BETA_300
+    # at all of them (an upper bound below 300K, as the expansion rises with
+    # temperature) and the Reuss bulk modulus (adiabatic, close to the
+    # isothermal one).
+    T, cp = stout_cp()
+    i = [ int( np.argmin( np.abs( T - t ) ) ) for t in temps ]
+    d = compare.cp_minus_cv( f, T[i], BETA_300, 1e9 * reuss() )
+    return T[i], d / ( cp[i] / 3 )
+
+def infrared():
+    # {'TO': [(mode, 1/cm)], 'LO': [...]} of ZnF2, Tables II and III of Porto
+    # et al. (1967), quoted from Barker (1964), Eu modes in rising order.
+    r = rows( 'porto1967_tables2_3.csv' )
+    return { k : sorted( ( ( x['symmetry'], float( x[f'{k}_invcm'] ) )
+                           for x in r ), key = lambda m: ( m[0], m[1] ) )
+             for k in ( 'TO', 'LO' ) }
+
+def ir_labels( k ):
+    # [(label, 1/cm)] of the modes of infrared()[k], the Eu modes numbered in
+    # rising order (e.g. 'Eu TO 1').
+    out, n = [], 0
+    for m, v in infrared()[k]:
+        n = n + 1 if m == 'Eu' else n
+        out.append( ( f'{m} {k} {n}' if m == 'Eu' else f'{m} {k}', v ) )
+    return out
+
+def ir_calc( key = 'phonondb' ):
+    # {'TO': [(mode, THz)], 'LO': [...]} of the calculation key at Gamma, in
+    # the order of infrared(): TO of Eu and A2u, LO of Eu (wave vector in
+    # the ab plane) and A2u (along c).
+    g = review.phonopy_results( key )['gamma']
+    to = sorted( ( m for m in g['modes'] if m[0] in ( 'Eu', 'A2u' ) ),
+                 key = lambda m: ( m[0], m[1] ) )
+    lo = sorted( [ ( 'A2u', f ) for f in g['lo']['c'] ]
+                 + [ ( 'Eu', f ) for f in g['lo']['a'] ],
+                 key = lambda m: ( m[0], m[1] ) )
+    return { 'TO' : to, 'LO' : lo }
 
 def stout_cp():
     # T (K) and Cp (J/(K mol ZnF2)) of the measured points of Stout and
@@ -281,6 +355,21 @@ def scales():
                          options = { 'xatol' : 1e-5 } )
     return round( float( r.x ), 3 ), shi
 
+def ir_to_devs( slo, shi ):
+    # (unscaled, scaled) calculated / measured - 1 of the infrared TO modes
+    # of ZnF2 measured at or above 30 meV (phonondb).
+    meas = infrared()['TO']
+    calc = ir_calc()['TO']
+    ev = 4.135667696e-3   # eV per THz
+    u, s = [], []
+    for ( m, v ), ( mc, f ) in zip( meas, calc, strict = True ):
+        assert m == mc
+        e = v * THZ_PER_INVCM * ev
+        if e >= 0.030:
+            u.append( f * ev / e - 1 )
+            s.append( float( mapping( slo, shi )( f * ev ) ) / e - 1 )
+    return u, s
+
 def cv_excess( c, temps ):
     # Cv/Cp-1 at the measured points nearest to temps.
     T, cp = stout_cp()
@@ -329,9 +418,16 @@ def main():
     T, cp = stout_cp()
     sel = ( T >= 15 ) & ( T <= 150 )
     c20u, c50u = cv_excess( c, ( 20, 50 ) )
+    hi = T >= 150
+    dhi = cv( cs, T[hi] ) / cp[hi] - 1
+    iru, irs = ir_to_devs( slo, shi )
     write( cs, dyn_fit, ( fn, ), slo = slo, shi = shi,
            e1 = 1e3 * e1, e2 = 1e3 * e2, c20u = c20u, c50u = c50u,
-           cmax = float( np.abs( cv( cs, T[sel] ) / cp[sel] - 1 ).max() ) )
+           cmax = float( np.abs( cv( cs, T[sel] ) / cp[sel] - 1 ).max() ),
+           chi0 = float( -dhi.max() ), chi1 = float( -dhi.min() ),
+           ccv = float( cp_cv( src, ( 299, ) )[1][0] ),
+           iru = max( abs( x ) for x in iru ), irs0 = min( irs ),
+           irs1 = max( irs ) )
     write( c, dyn_pdb, ( fn_pdb, ) )
     write( curves_mp(), dyn_mp, ( fn_mp, ) )
     write( review.old_curves( src ), dyn_old, ( fn_uij, ) )

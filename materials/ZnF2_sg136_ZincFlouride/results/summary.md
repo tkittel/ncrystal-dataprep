@@ -8,7 +8,7 @@ mp-1873 (DFT, PBEsol), with the phonon energies scaled by 1.076 below
 above 30meV, to fit the Raman frequencies. Unscaled, the heat capacity is
 24% too high at 20K, and with the Materials Project force constants 11 to
 14% too high from 19 to 53K. Scaled, it is within 2.4% of the measured one
-from 15 to 150K. The longitudinal sound velocities are then 10% too high,
-and the mean squared displacements at 293K are 22% (Zn) and 12% (F) below
-the X-ray values, while that of Zn at 4.2K is within 2.4% of the
-Moessbauer value.
+from 15 to 150K, but 1 to 2% low from 150 to 300K. The longitudinal sound
+velocities are then 10% too high, and the mean squared displacements at
+293K are 22% (Zn) and 12% (F) below the X-ray values, while that of Zn at
+4.2K is within 2.4% of the Moessbauer value.

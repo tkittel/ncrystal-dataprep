@@ -27,16 +27,28 @@
 # uij compared, VDOS curves (also per principal axis of the displacements),
 # heat capacity and entropy against Stout and Catalano (1955), msd against
 # X-ray diffraction and 67Zn Moessbauer spectroscopy, the frequencies at
-# Gamma and the sound velocities against Raman and elastic constants, and
-# total cross sections. Printed: the checks behind the README (uij, element
-# data against EXFOR, zone centre). Also the files for ncrystal-datalib.
+# Gamma and the sound velocities against Raman and infrared frequencies and
+# elastic constants, and total cross sections. Printed: the checks behind
+# the README (uij, element data against EXFOR, zone centre, Cp-Cv). Also
+# the files for ncrystal-datalib.
 
 import json
 
 import NCrystal as NC
 import numpy as np
 import produce
-from produce import fn, fn_mp, fn_pdb, fractions
+from produce import (
+    BETA_300,
+    elastic,
+    fn,
+    fn_mp,
+    fn_pdb,
+    fractions,
+    infrared,
+    ir_calc,
+    ir_labels,
+    reuss,
+)
 
 from ncdataprep import compare, matutils, plots, review
 
@@ -148,10 +160,6 @@ def print_steiner_rises():
                + f'; -Sc {sc:.2f}({100 * se:.0f}) um/s, candidates '
                + ', '.join( f'{dsod( f, t ):.2f}' for _, f in dyn() )
                + ' (in the order of dyn())' )
-
-def elastic():
-    return { r['Cij'] : 10.0 * float( r['value_1e11_dyn_per_cm2'] )
-             for r in produce.rows( 'rimai1977_abstract.csv' ) }   # GPa
 
 def density():
     return NC.createInfo( str( matutils.subdir( 'results' ) / fn ) ).density
@@ -339,6 +347,34 @@ def near( T, r, temps = CP_TEMPS ):
     return [ ( float( T[np.argmin( np.abs( T - t ) )] ),
                float( r[np.argmin( np.abs( T - t ) )] ) ) for t in temps ]
 
+def cp_cv( temps = ( 203, 247, 299 ) ):
+    # (T, (Cp-Cv)/Cp) at the measured points nearest to temps (produce.cp_cv).
+    return produce.cp_cv( out( fn ), temps )
+
+def cv_est( f ):
+    # (Cv/Cp-1, Cv/(Cp-(Cp-Cv))-1) of data file f at the points of cp_cv().
+    T, r = cp_cv()
+    Tm, d = cv_dev( f )
+    x = [ float( d[np.argmin( np.abs( Tm - t ) )] ) for t in T ]
+    return x, [ ( 1 + v ) / ( 1 - c ) - 1 for v, c in zip( x, r,
+                                                          strict = True ) ]
+
+def print_cp_cv():
+    # Cp-Cv, and Cv/(Cp - (Cp-Cv)) - 1 of the candidates.
+    T, r = cp_cv()
+    v = 1e6 * compare.molar_volume( out( fn ) )
+    print( f'Cp-Cv with beta {BETA_300:.3g}/K, Reuss bulk modulus'
+           f' {reuss():.1f} GPa, V {v:.3f}'
+           ' cm3/(mol atoms): ' + ', '.join(
+               f'{t:g}K {100 * x:.2f}% of Cp' for t, x in zip( T, r,
+                                                          strict = True ) ) )
+    for lbl, f in dyn():
+        x, y = cv_est( f )
+        print( f'{lbl}: Cv/Cp-1 ' + ', '.join(
+            f'{t:g}K {100 * v:+.1f}%' for t, v in zip( T, x, strict = True ) )
+               + '; Cv/(Cp-(Cp-Cv))-1 ' + ', '.join(
+                   f'{100 * v:+.1f}%' for v in y ) )
+
 def plot_heatcapacity():
     # Cv of the candidates against Cp of Stout and Catalano (Table I), per
     # mol of atoms, and Cv/Cp-1 with the stated accuracy.
@@ -428,6 +464,29 @@ def raman():
     return { r['symmetry'] : float( r['ZnF2'] )
              for r in produce.rows( 'porto1967_table1.csv' ) }
 
+def ir_devs( key ):
+    # {'TO': [calculated / measured - 1], 'LO': [...]} in the order of
+    # infrared(), key 'pdb', 'fit' (scaled phonondb) or 'mp'.
+    meas = infrared()
+    calc = ir_calc( 'mp' if key == 'mp' else 'phonondb' )
+    res = {}
+    for k in ( 'TO', 'LO' ):
+        assert [ m for m, _ in meas[k] ] == [ m for m, _ in calc[k] ]
+        res[k] = [ ( float( scaled_freq( f ) ) if key == 'fit' else f )
+                   / ( v * produce.THZ_PER_INVCM ) - 1 for ( _, v ), ( _, f )
+                   in zip( meas[k], calc[k], strict = True ) ]
+    return res
+
+def ir_range( key, k, high = None ):
+    # (min, max) of ir_devs(key)[k], of the modes measured at or above 30
+    # meV (high True), below it (False) or all (None).
+    d = ir_devs( key )[k]
+    e = [ 1e3 * EV_PER_THZ * v * produce.THZ_PER_INVCM
+          for _, v in infrared()[k] ]
+    x = [ v for v, y in zip( d, e, strict = True )
+          if high is None or ( y >= 30 ) == high ]
+    return min( x ), max( x )
+
 def zone_centre():
     # Raman frequencies against phonondb and the scaled curves, and sound
     # velocities against the elastic constants, printed.
@@ -448,6 +507,16 @@ def zone_centre():
                                                in g['gamma']['modes'] )
            + '; LO ' + str( g['gamma']['lo'] ) + f'; scaling: low {SLO},'
            f' high {SHI}' )
+    meas = infrared()
+    dev = { k : ir_devs( k ) for k in ( 'pdb', 'fit', 'mp' ) }
+    for k in ( 'TO', 'LO' ):
+        for i, ( m, v ) in enumerate( meas[k] ):
+            f = ir_calc()[k][i][1]
+            e = 1e3 * EV_PER_THZ * v * produce.THZ_PER_INVCM
+            print( f'infrared {k} {m}: {v:g} 1/cm ({e:.1f} meV); phonondb'
+                   f' {f / produce.THZ_PER_INVCM:.1f} 1/cm'
+                   f' ({dev["pdb"][k][i]:+.1%}), scaled'
+                   f' {dev["fit"][k][i]:+.1%}, mp {dev["mp"][k][i]:+.1%}' )
     pdb = { ( d, p ) : v for d, p, v in g['sound'] }
     mps = { ( d, p ) : v for d, p, v in gm['sound'] }
     for d, p, _, v in sound_meas():
@@ -458,6 +527,10 @@ def zone_centre():
                f' mp {cm:.3f} ({cm / v - 1:+.1%})' )
     C, rho = elastic(), density()
     print( f'density {rho:.4f} g/cm3, elastic constants (GPa) {C}' )
+    for key in ( 'pdb', 'fit', 'mp' ):
+        t, lo = sound_devs( key )
+        print( f'sound velocities, {key}: mean absolute deviation'
+               f' {np.mean( np.abs( t + lo ) ):.1%} (all 8)' )
 
 def calc_bands():
     # {key: bands} of phonondb, of its scaled version and of the Materials
@@ -484,6 +557,7 @@ def plot_dispersion():
     lbls = tuple( lb for lb, _ in dyn() )
     sts = dict( zip( lbls, compare.styles( lbls ), strict = True ) )
     ram = raman()
+    ir = infrared()
     sv = sound_meas()
     cellp = { 'Gamma-M' : np.sqrt( 2 ) / 4.7048, 'Gamma-X' : 1 / 4.7048,
               'Gamma-Z' : 1 / 3.1338 }   # |q| (1/Aa, no 2 pi) at xi=1
@@ -500,6 +574,12 @@ def plot_dispersion():
                                        for v in ram.values() ], 'ks',
                  mfc = 'none', ms = 5,
                  label = compare.measured( 'Raman, Porto et al. 1967' ) )
+        for k, mk in ( ( 'TO', '^' ), ( 'LO', 'v' ) ):
+            ax.plot( [ 0.005 ] * len( ir[k] ), [ v * produce.THZ_PER_INVCM
+                                                 for _, v in ir[k] ],
+                     'k' + mk, mfc = 'none', ms = 4,
+                     label = compare.measured( f'infrared {k}, Barker 1964' )
+                     if ax is axs[0] else None )
         for i, ( _, _, _, v ) in enumerate( x for x in sv if x[2] == dn ):
             x = np.array( [ 0, 0.12 ] )
             ax.plot( x, v * 1e3 * x * cellp[dn] * 1e10 / 1e12, 'k-', lw = 1.2,
@@ -566,7 +646,8 @@ def nums():
                        float( r[T >= 150].max() ) ),
             's298' : 3 * compare.entropy_file( f, [ 298.16 ] )[0]
             / produce.stout_s298()[0] - 1,
-            'm293' : review.msd_at( f, 293 ), 'm4' : review.msd_at( f, 4.2 ) }
+            'm293' : review.msd_at( f, 293 ), 'm4' : review.msd_at( f, 4.2 ),
+            'cvest' : cv_est( f )[1] }
     return res
 
 def model_uij( t ):
@@ -625,11 +706,16 @@ def validation():
     rs = { k : float( scaled_freq( calc[k] ) ) / ( v * produce.THZ_PER_INVCM )
            - 1 for k, v in ram.items() }
     p, s, mp = n['pdb'], n['fit'], n['mp']
+    Tcv, ccv = cp_cv()
     cmp_ = dict( review.phonopy_results( 'mp' )['gamma']['modes'] )
     rm = { k : cmp_[k] / ( v * produce.THZ_PER_INVCM ) - 1
            for k, v in ram.items() }
     def m( key, el, t = 293 ):
         return n[key][f'm{t}'][el]
+    def irr( key, k, high = None ):
+        lo, hi = ir_range( key, k, high )
+        return ( f'{pct( lo, 1 )}' if lo == hi
+                 else f'{pct( lo, 1 )} to {pct( hi, 1 )}' )
     reason_mp = (
         'VDOS from the force constants of the Materials Project (mp-1873,'
         ' pheasy, with Born charges). Its sound velocities are'
@@ -668,7 +754,14 @@ def validation():
         f' {pct( m( "fit", "Zn" ) / o["Zn"][1] - 1 )} and'
         f' {pct( m( "fit", "F" ) / o["F"][1] - 1 )} for {fn}), that of Zn at'
         f' 4.2 K {pct( m( "pdb", "Zn", 4 ) / st - 1, 1 )} from the Mössbauer'
-        f' value ({fn}: {pct( m( "fit", "Zn", 4 ) / st - 1, 1 )}).' )
+        f' value ({fn}: {pct( m( "fit", "Zn", 4 ) / st - 1, 1 )}). Its'
+        ' infrared TO frequencies from 30 to 48 meV are'
+        f' {irr( "pdb", "TO", True )} from the measured ones ({fn}:'
+        f' {irr( "fit", "TO", True )}). Against the measured heat capacity'
+        ' minus an estimated Cp-Cv its Cv is'
+        f' {pct( p["cvest"][2], 1 )} at {Tcv[2]:.0f} K ({fn}:'
+        f' {pct( s["cvest"][2], 1 )}), but {pct( p["cvest"][0], 1 )} at'
+        f' {Tcv[0]:.0f} K.' )
     cp_comment = (
         'Adiabatic calorimetry of Stout and Catalano on 269 g of crushed'
         ' crystals, 11 to 299 K (stated accuracy of the smoothed values 3% at'
@@ -687,9 +780,18 @@ def validation():
         f' {100 * p["cvn"][100]:.1f}% at 100 K, which a harmonic Cv cannot'
         ' be, and with the force constants of the Materials Project (extra'
         f' curve) by {100 * mp["cvmid"][0]:.0f} to'
-        f' {100 * mp["cvmid"][1]:.0f}% from 19 to 53 K. Cp-Cv is not known'
-        ' for ZnF2 (the measured thermal expansion, negative below 75 K, is'
-        ' only given in figures).' )
+        f' {100 * mp["cvmid"][1]:.0f}% from 19 to 53 K. Cp-Cv, from the'
+        ' volume expansion calculated by Gan et al. 2022'
+        f' ({1e6 * BETA_300:.1f}e-6/K at 300 K, no measured value in a table'
+        ' is held) and the Reuss bulk modulus of the elastic constants of'
+        f' Rimai ({reuss():.0f} GPa), is {100 * ccv[2]:.1f}% of Cp at'
+        f' {Tcv[2]:.0f} K and at most {100 * ccv[0]:.1f}% at {Tcv[0]:.0f} K.'
+        f' Against Cp-(Cp-Cv), the Cv of {fn} is {pct( s["cvest"][0], 1 )}'
+        f' at {Tcv[0]:.0f} K and {pct( s["cvest"][2], 1 )} at'
+        f' {Tcv[2]:.0f} K, lower than the stated accuracy allows, and that of'
+        f' phonondb {pct( p["cvest"][0], 1 )} and {pct( p["cvest"][2], 1 )}:'
+        ' above Cp at 203 K. Cp-Cv grows as the square of the expansion,'
+        ' whose calculated value may be low.' )
     S0, dS = produce.stout_s298()
     s_comment = (
         'Entropy from the measured heat capacity of Stout and Catalano'
@@ -785,8 +887,20 @@ def validation():
         f' {pct( rr["B2g"], 1 )}, sound velocities {sv_text( "pdb" )}. The'
         ' force constants of the Materials Project (mp-1873, pheasy, with'
         ' Born charges) give Raman frequencies within 1.5% of those of'
-        f' phonondb and sound velocities {sv_text( "mp" )}.' )
+        f' phonondb and sound velocities {sv_text( "mp" )}. Also at the zone'
+        ' centre: the infrared TO and LO frequencies of Barker (1964), as'
+        ' quoted by Porto et al. (Tables II and III, temperature not'
+        ' stated). The three TO modes from 30 to 48 meV are'
+        f' {irr( "fit", "TO", True )} from them with the scaling and'
+        f' {irr( "pdb", "TO", True )} without it (so they do not share the'
+        ' 3% deficit of the Raman modes), the lowest TO mode (21 meV)'
+        f' {irr( "fit", "TO", False )} and {irr( "pdb", "TO", False )}, the'
+        f' LO modes {irr( "fit", "LO" )} and {irr( "pdb", "LO" )}. The'
+        ' Materials Project is within 0.6% of phonondb for all of them.' )
     vectors = ', '.join( f'"{d}" = {v}' for d, v in dir_vectors.items() )
+    assert all( abs( ( 1 + a ) / ( 1 + b ) - 1 ) < 0.006
+                for k in ( 'TO', 'LO' ) for a, b in zip(
+                    ir_devs( 'mp' )[k], ir_devs( 'pdb' )[k], strict = True ) )
     return f'''\
 # Validation of {fn} against the heat capacity and
 # entropy of Stout and Catalano, the displacements from X-ray diffraction
@@ -910,6 +1024,9 @@ comment = {q( disp_comment )}
 
 [[plot.data]]
 literature = "porto1967_znf2"
+
+[[plot.data]]
+literature = "porto1967_znf2_ir"
 
 [[plot.data]]
 literature = "rimai1977_znf2_sound"
@@ -1093,6 +1210,17 @@ def datalib():
                           'branch' : k, 'method' : 'Raman', 'xi' : [ 0.0 ],
                           'wavenumber_invcm' : [ v ] }
                         for k, v in raman().items() ] )
+    compare.export_literature(
+        'porto1967_znf2_ir', PORTO,
+        'Frequencies of the infrared-active transverse (TO) and longitudinal'
+        ' (LO) optical phonons of ZnF2 at the zone centre, Tables II and III'
+        ' of the publication, quoted there from A. S. Barker, Jr., Physical'
+        ' Review 136 (1964) A1290 (temperature not stated), one series per'
+        ' mode. The LO frequencies of the Eu modes are for wave vectors in'
+        ' the (001) plane, that of the A2u mode along [001].', 'dispersion',
+        [ { 'direction' : 'Gamma', 'branch' : lbl, 'method' : 'IR',
+            'xi' : [ 0.0 ], 'wavenumber_invcm' : [ v ] }
+          for k in ( 'TO', 'LO' ) for lbl, v in ir_labels( k ) ] )
     rho = density()
     compare.export_literature(
         'rimai1977_znf2_sound', RIMAI,
@@ -1148,6 +1276,7 @@ def main():
     plot_vdos()
     plot_vdos_axes()
     plot_heatcapacity()
+    print_cp_cv()
     plot_thermo()
     plot_msd()
     plot_xs()

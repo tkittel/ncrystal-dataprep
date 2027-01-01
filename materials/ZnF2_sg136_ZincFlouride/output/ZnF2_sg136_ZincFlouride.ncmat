@@ -27,12 +27,16 @@ NCMAT v8
 # capacity measured from 11 to 150K [4]. Unscaled, the calculated harmonic
 # heat capacity is above the measured one by 24% at 20K and 12% at 50K.
 # Scaled, it is within 2.4% of it from 15 to 150K, and its entropy at 298.16K
-# is -0.9% from the measured one. The mean squared displacements at 293K are
+# is -0.9% from the measured one. From 150 to 300K it is 1.0% to 2.0% below
+# the measured heat capacity, more than Cp-Cv estimated with a calculated
+# thermal expansion [5] (0.4% of Cp at 299K). The measured infrared TO
+# frequencies from 30 to 48meV [3] are matched within 2.3% unscaled, and
+# exceeded by 2.2% to 5.7% scaled. The mean squared displacements at 293K are
 # 0.0068Aa^2 (Zn) and 0.0108Aa^2 (F), while X-ray diffraction gives 0.0088
-# (Zn) and 0.0123Aa^2 (F) [5].
+# (Zn) and 0.0123Aa^2 (F) [6].
 #
 # The shapes of the anisotropic displacements (uij) are those measured by
-# synchrotron X-ray diffraction on a single crystal at 293K [5]. Only the
+# synchrotron X-ray diffraction on a single crystal at 293K [6]. Only the
 # shapes are used, the magnitudes of the displacements follow from the VDOS
 # curves.
 #
@@ -48,7 +52,11 @@ NCMAT v8
 #  [4]: Stout, J. W. and Catalano, E., "Heat capacity of zinc fluoride from 11
 #       to 300K. Thermodynamic functions of zinc fluoride ...", Journal of
 #       Chemical Physics 23 (1955) 2013, https://doi.org/10.1063/1.1740657
-#  [5]: O'Toole, N. J. and Streltsov, V. A., "Synchrotron X-ray analysis of
+#  [5]: Gan, C. K., Al-Sharif, A. I., Al-Shorman, A. and Qteish, A., "A
+#       first-principles investigation of the linear thermal expansion
+#       coefficients of BeF2: giant thermal expansion", RSC Advances 12 (2022)
+#       26588, https://doi.org/10.1039/D2RA04860D
+#  [6]: O'Toole, N. J. and Streltsov, V. A., "Synchrotron X-ray analysis of
 #       the electron density in CoF2 and ZnF2", Acta Crystallographica B 57
 #       (2001) 128, https://doi.org/10.1107/S0108768100017353
 #

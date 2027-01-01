@@ -1,0 +1,71 @@
+{
+ "id": "porto1967_znf2_ir",
+ "reference": {
+  "authors": ["S.P.S.Porto", "P.A.Fleury", "T.C.Damen"],
+  "title": "Raman spectra of TiO2, MgF2, ZnF2, FeF2, and MnF2",
+  "publication": "Physical Review 154 (1967) 522-526",
+  "year": 1967,
+  "doi": "10.1103/PhysRev.154.522"
+ },
+ "origin": "Frequencies of the infrared-active transverse (TO) and longitudinal (LO) optical phonons of ZnF2 at the zone centre, Tables II and III of the publication, quoted there from A. S. Barker, Jr., Physical Review 136 (1964) A1290 (temperature not stated), one series per mode. The LO frequencies of the Eu modes are for wave vectors in the (001) plane, that of the A2u mode along [001].",
+ "terms": "publication-values",
+ "quantity": "dispersion",
+ "series": [
+  {
+   "direction": "Gamma",
+   "branch": "A2u TO",
+   "method": "IR",
+   "xi": [0.0],
+   "wavenumber_invcm": [294.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "Eu TO 1",
+   "method": "IR",
+   "xi": [0.0],
+   "wavenumber_invcm": [173.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "Eu TO 2",
+   "method": "IR",
+   "xi": [0.0],
+   "wavenumber_invcm": [244.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "Eu TO 3",
+   "method": "IR",
+   "xi": [0.0],
+   "wavenumber_invcm": [380.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "A2u LO",
+   "method": "IR",
+   "xi": [0.0],
+   "wavenumber_invcm": [488.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "Eu LO 1",
+   "method": "IR",
+   "xi": [0.0],
+   "wavenumber_invcm": [227.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "Eu LO 2",
+   "method": "IR",
+   "xi": [0.0],
+   "wavenumber_invcm": [264.0]
+  },
+  {
+   "direction": "Gamma",
+   "branch": "Eu LO 3",
+   "method": "IR",
+   "xi": [0.0],
+   "wavenumber_invcm": [498.0]
+  }
+ ]
+}

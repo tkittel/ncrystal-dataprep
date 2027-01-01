@@ -16,7 +16,9 @@
     capacity of Stout and Catalano 1955 up to 150 K), linear in between.
     An empirical correction, the last resort of `docs/process.md`: no
     single candidate agrees with the calorimetry. It also moves the msd at
-    293 K further from the only X-ray Ueq (see Choice).
+    293 K further from the only X-ray Ueq, the Cv from 150 to 300 K
+    further below Cp minus an estimated Cp-Cv, and the infrared TO modes
+    from 30 to 48 meV above the measured ones (see Choice).
   - Header following `docs/ncmat_style.md`.
 - The curves of the file are too soft: their harmonic Cv is 32% above the
   measured Cp at 20 K, 16% at 50 K and 6.3% at 100 K, and their entropy at
@@ -118,7 +120,11 @@ and 5.19 eV with free Mg plus 2 F.
 - S. P. S. Porto, P. A. Fleury and T. C. Damen 1967, Table I: Raman
   frequencies of ZnF2 at room temperature, B1g 70, Eg 253, A1g 350, B2g
   522 cm-1 (`input/porto1967_table1.csv`, from an independent
-  transcription, checked against the page).
+  transcription, checked against the page). Tables II and III (p. 523):
+  infrared TO (Eu 173, 244, 380, A2u 294 cm-1) and LO frequencies (Eu
+  227, 264, 498, A2u 488 cm-1) of ZnF2, quoted from A. S. Barker, Jr.,
+  Phys. Rev. 136 (1964) A1290 (not read, temperature not stated by Porto
+  et al.), in `input/porto1967_tables2_3.csv`.
 - D. S. Rimai 1977: elastic constants of ZnF2 from 4.2 to 300 K, the room
   temperature values as given in the abstract (C11 125.5, C12 91.8, C13
   83.0, C33 192.2, C44 39.5, C66 80.7 GPa), in
@@ -145,19 +151,30 @@ and 5.19 eV with free Mg plus 2 F.
 - T. Chatterji, M. Zbiri and T. C. Hansen 2011 (arXiv 1104.3529): neutron
   powder diffraction from 1.8 to 320 K, negative thermal expansion below
   75 K, lattice parameters and expansion coefficients only in figures (not
-  digitised), so Cp-Cv is not known. No displacements.
+  digitised). No displacements.
+- C. K. Gan, A. I. Al-Sharif, A. Al-Shorman and A. Qteish, RSC Adv. 12
+  (2022) 26588 (arXiv 2209.10087, the preprint read): expansion of ZnF2
+  calculated with DFT (Grueneisen formalism), alpha_a 5.6, alpha_c 8.9,
+  alpha_v 20.0e-6/K at 300 K (p. 7, text). Their Fig. 4 shows the
+  measured alpha_v of Chatterji et al. above the calculated one from about
+  60 to 140 K, so the calculated value at 300 K may be low. Used for
+  Cp-Cv (below).
+- K. V. Krishna Rao and S. V. Nagender Naidu, Proc. Indian Acad. Sci. A
+  58 (1963) 296, https://doi.org/10.1007/BF03046391: X-ray thermal
+  expansion of ZnF2 (not held, no free copy found, requested in
+  `open.json`).
 - EXFOR search (`ncdataprep exfor`, EXFOR of 2026-09-08, `--process ''`):
   `'\bZNF2\b'`, `'ZN-?F2'`, `'ZINC.?FLUOR'`, `'30-ZN-CMP'`: nothing.
   `'9-F-CMP'`: Teflon, fluoropolymers and MgF2 only. No total cross
   sections of ZnF2, so no cross section plot on the validation page.
 - Searched (OpenAlex, Crossref) without finding open access tables:
-  inelastic neutron spectra or measured dispersion of ZnF2 (none found at
-  all), infrared spectra (Balkanski et al. 1966, Giordano and Benoit
-  1988), lattice dynamics models (Benoit and Giordano 1988), Raman
-  frequencies against temperature (Giordano and Sauvajol
-  1988), the elastic constants below room temperature (Rimai 1977). Iishi
-  1969 (Mineral. J. 6, 77, open access) has a zone centre force field
-  only.
+  inelastic neutron spectra or measured dispersion of ZnF2 (none found
+  at all), infrared spectra against temperature (Balkanski et al. 1966,
+  Giordano and Benoit 1988), lattice dynamics models (Benoit and
+  Giordano 1988), Raman frequencies against temperature (Giordano and
+  Sauvajol 1988), the elastic constants below room temperature (Rimai
+  1977). Iishi 1969 (Mineral. J. 6, 77, open access) has a zone centre
+  force field only.
 
 ## Structure
 
@@ -261,11 +278,34 @@ VDOS of phonondb per principal axis of each site (in
 | Raman B1g / Eg / A1g / B2g | | -17.4 / -3.2 / -3.6 / -2.9% | -11.1 / +0.0 / -0.4 / +0.3% | -17.4 / -3.0 / -4.0 / -2.8% | 70, 253, 350, 522 cm-1 |
 | sound velocities, TA | | -7.1 to +0.2% | -0.1 to +7.8% | +3.0 to +8.6% | elastic constants, 293 K |
 | sound velocities, LA | | +1.8 to +2.4% | +9.5 to +10.2% | +2.5 (C11), +2.4, +4.4% | |
+| sound velocities, mean absolute deviation (all 8) | | 3.5% | 5.6% | 3.8% | |
+| infrared TO, 30 to 48 meV | | -1.1 to +2.3% | +2.2 to +5.7% | -0.8 to +2.3% | Eu 244, 380, A2u 294 cm-1 (Barker 1964) |
+| infrared TO, lowest Eu | | -7.6% | -1.8% | -7.0% | Eu 173 cm-1 |
+| infrared LO | | -5.3 to -0.7% | -2.2 to +2.6% | -5.1 to -0.7% | Eu 227, 264, 498, A2u 488 cm-1 |
+| Cv/(Cp-(Cp-Cv))-1 at 203 K | +1.4% | +0.9% | -0.9% | +0.9% | Cp-Cv at most 0.31% of Cp, 0.2% |
+| at 299.4 K | -0.4% | -0.7% | -1.6% | -0.7% | Cp-Cv 0.39% of Cp, 0.5% |
 
 The TA velocities are along [001] and [100] (C44), [100] polarised
 [010] (C66, +0.2% and +7.8%) and [110] polarised [1-10] ((C11-C12)/2,
 -2.9% and +4.5%, Materials Project +3.7% and +8.6%). The Cv of the
-Materials Project rises from 9% above Cp at 14.7 K to 13% at 30 K.
+Materials Project rises from 9% above Cp at 14.7 K to 13% at 30 K. The
+LO frequencies of the Eu modes are compared with the calculated ones for
+wave vectors in the (001) plane, that of A2u along [001].
+
+**Cp-Cv** (`print_cp_cv` in `scripts/plots.py`): T V beta^2 K_T with the
+volume per mol of atoms of the file (6.962 cm3), the calculated volume
+expansion of Gan et al. at 300 K (20.0e-6/K, no measured value in a
+table is held) and the Reuss bulk modulus of the elastic constants of
+Rimai (103.8 GPa, adiabatic, a little above the isothermal one) gives
+0.39% of Cp at 299.4 K. With the same expansion at 203 and 247 K (an
+upper bound, as it rises with temperature) 0.31% and 0.35%. Cp-Cv grows
+as beta^2: 1.5 times the calculated expansion would give 0.9% at 299.4
+K. Against Cp-(Cp-Cv), the scaled curves are 0.9 to 1.6% low from 203 to
+299 K (accuracy 0.2% at 200 K, 0.5% at 300 K), phonondb and the
+Materials Project are +0.9% at 203 K (above Cp itself by 0.6%, which no
+harmonic Cv may be) and -0.7% at 299 K. So above 150 K the heat capacity
+favours softer curves than the scaled ones, below 150 K stiffer ones
+than phonondb.
 
 ![Heat capacity](results/plots/heatcapacity.svg)
 
@@ -278,7 +318,10 @@ positive where the measured entropy is lower) are above those of the file by
 4.0 and 3.4%, and match the scaled curves within 1.0%. The calorimetry thus
 says that both the file and phonondb are too soft, most at low energies (the
 Cv excess peaks near 16 K), and so do the TA sound velocities of phonondb
-(5.7 to 7.1% slow for C44) and the Raman frequencies.
+(5.7 to 7.1% slow for C44) and the Raman g modes. The LA velocities of
+phonondb (+1.8 to +2.4%) and its infrared TO modes from 30 to 48 meV
+(-1.1 to +2.3%) do not need a stiffening, and the scaled curves are 0.9
+to 1.6% below Cp minus Cp-Cv from 203 to 299 K (see Cp-Cv above).
 
 ![msd](results/plots/msd.svg)
 
@@ -310,6 +353,12 @@ against the heat capacity.
 
 ### Scaled phonondb curves
 
+The basis of the two factors: the heat capacity up to 150 K and the Raman
+g modes. The infrared TO modes from 30 to 48 meV do not share the 3%
+deficit of the g modes (-1.1 to +2.3% unscaled), and the scaling puts them
+2.2 to 5.7% above the measured ones, while it brings the LO modes closer
+(-2.2 to +2.6% against -5.3 to -0.7%).
+
 The phonon energies E of the phonondb curves are mapped to f(E) =
 1.033 E' with E' = E (1 + (1.076/1.033 - 1) w), w = 1 below 15 meV, 0
 above 30 meV and linear in between (`phonons.warp`), and the curves
@@ -339,33 +388,49 @@ to +17% at 11 K), so these first points may be high.
 
 The measurements disagree with each other within a harmonic picture:
 
-- For stiffer curves: the heat capacity (0.2% accurate from 40 to 200 K,
-  with Cv of the file and of phonondb above Cp by 2 to 30% below 150 K,
-  which no harmonic model may do), the entropy at 298.16 K, the Raman
-  frequencies, the TA sound velocities and the Zn displacement at 4.2 K
-  from 67Zn Moessbauer spectroscopy (absolute, single crystals).
-- For softer curves: the X-ray Ueq of O'Toole and Streltsov at 293 K, 22%
-  (Zn) and 12% (F) above the msd of the scaled curves, and 11% (Zn) above
-  even phonondb, and the rise of the msd of Zn and the second order
-  Doppler shift from 4.2 to 55.3 K (67Zn Moessbauer, relative values, see
-  above). The entropy at 298.16 K, which measures the phonon
-  energies at room temperature, allows only 1.0% of softening against
-  the scaled curves (about 2.0% in msd). Either the room temperature
-  X-ray Ueq is too high (one measurement, the older one of Baur and Khan
-  being lower), or the low energy modes which dominate the msd soften
-  much more on warming than the entropy shows.
+- For stiffer curves: the heat capacity below 150 K (0.2% accurate from
+  40 to 200 K, with Cv of the file and of phonondb above Cp by 2 to 30%
+  below 150 K, and phonondb still 0.6% above it at 203 K, which no
+  harmonic model may do), the entropy at 298.16 K (phonondb +3.4%, the
+  scaled curves -0.9%), the Raman g modes, the infrared LO modes, the TA
+  sound velocities of phonondb (up to 7.1% slow) and the Zn displacement
+  at 4.2 K from 67Zn Moessbauer spectroscopy (absolute, single
+  crystals).
+- For softer curves: the X-ray Ueq of O'Toole and Streltsov at 293 K,
+  22% (Zn) and 12% (F) above the msd of the scaled curves, and 11% (Zn)
+  above even phonondb, the rise of the msd of Zn and the second order
+  Doppler shift from 4.2 to 55.3 K (67Zn Moessbauer, relative values,
+  see above), the heat capacity from 150 to 300 K (the scaled curves 0.9
+  to 1.6% below Cp minus the estimated Cp-Cv, unscaled phonondb -0.7% at
+  299 K), the infrared TO modes from 30 to 48 meV (scaled 2.2 to 5.7%
+  high, unscaled within 2.3%), and the elastic constants as a whole (LA
+  velocities scaled 9.5 to 10.2% fast, mean absolute deviation of the 8
+  velocities 5.6% scaled against 3.5% for phonondb). The entropy at
+  298.16 K, which measures the phonon energies at room temperature,
+  allows only 1.0% of softening against the scaled curves (about 2.0% in
+  msd). Either the room temperature X-ray Ueq is too high (one
+  measurement, the older one of Baur and Khan being lower), or the low
+  energy modes which dominate the msd soften much more on warming than
+  the entropy shows.
 
 The Materials Project force constants are no way out: closer to the X-ray
 Ueq (Zn -17%, F -4%), but with Cv 11 to 14% above Cp from 19 to 53 K and
 S +2.9%.
 
-Proposed: the scaled phonondb curves, as the only candidate that agrees
-with the calorimetry, with the conflict stated in the header and on the
-validation page. The total cross sections at 293.15 K change by less than
-0.5% between 1 and 4 Aa (3.905 to 3.907, 4.089 to 4.109, 3.614 to 3.600
-barn/atom at 1, 1.8 and 4 Aa), so the choice matters mostly for the
-Debye-Waller factors at short wavelengths and for the inelastic spectrum
-at low temperatures. A decision for the maintainer (`open.json`).
+So near room temperature, where the file is mostly used, the measurements
+point to softer curves than the scaled ones, and below 150 K to stiffer
+ones than phonondb. Neither candidate agrees with all of them.
+
+Proposed: the scaled phonondb curves, as the only candidate whose harmonic
+Cv is within 2.4% of Cp from 15 to 150 K (at most 0.7% above it, near 50
+K), against 2 to 30% above it for the others, with the conflict stated in
+the header and on the validation page. Unscaled phonondb is the close
+alternative for room temperature. The total cross sections at 293.15 K
+change by less than 0.5% between 1 and 4 Aa (3.905 to 3.907, 4.089 to
+4.109, 3.614 to 3.600 barn/atom at 1, 1.8 and 4 Aa), so the choice matters
+mostly for the Debye-Waller factors at short wavelengths and for the
+inelastic spectrum at low temperatures. A decision for the maintainer
+(`open.json`).
 
 ![Total cross sections](results/plots/xs.svg)
 
@@ -390,15 +455,16 @@ on the page (they are in the plots of this README).
   at 293 K, and U11 and U12 of Baur and Khan (extra, U33 not refined).
   Per-axis VDOS and the phonondb uij shapes are only in this README.
 - Phonon spectrum: no measurement found (`no_data_reason`).
-- Dispersion: Raman frequencies at Gamma (Porto et al.), sound velocities
-  from the elastic constants (Rimai), and the branches of the scaled
-  phonondb (of the data file), of phonondb and of the Materials Project
-  (extra). No measured dispersion was
-  found.
+- Dispersion: Raman frequencies at Gamma (Porto et al.), infrared TO and
+  LO frequencies at Gamma (Barker 1964, as quoted by Porto et al.),
+  sound velocities from the elastic constants (Rimai), and the branches
+  of the scaled phonondb (of the data file), of phonondb and of the
+  Materials Project (extra). No measured dispersion was found.
 - No total cross section plot: none in EXFOR for ZnF2.
 
 Missing: any inelastic neutron data, a measured dispersion, displacements
-at other temperatures than 293 K (apart from Zn at 4 K), Cp-Cv.
+at other temperatures than 293 K (apart from Zn at 4 K), a measured
+thermal expansion in tables (Cp-Cv is estimated from a calculated one).
 
 ## Upstream errors
 
@@ -412,8 +478,10 @@ at other temperatures than 293 K (apart from Zn at 4 K), Cp-Cv.
   Project, or take the scaled phonondb (proposed). See `open.json`.
 - The uij: measured shapes (proposed) or those of phonondb.
 - Papers: Benoit and Giordano 1988 (the shell model of ZnF2, which may
-  beat the scaled curves), requested in `open.json`. Steiner et al. 1994
-  (read) give its Lamb-Moessbauer factors but not its parameters.
+  beat the scaled curves) and Krishna Rao and Nagender Naidu 1963 (the
+  measured thermal expansion, for Cp-Cv), requested in `open.json`.
+  Steiner et al. 1994 (read) give its Lamb-Moessbauer factors but not
+  its parameters.
 - The relative Moessbauer data from 4.2 to 55.3 K favour softer Zn modes
   than the heat capacity allows.
 - The header problems listed in the Summary, if nothing else changes.
@@ -436,6 +504,12 @@ at other temperatures than 293 K (apart from Zn at 4 K), Cp-Cv.
   Kalvius, D. W. Mitchell, N. Sahoo, H. H. Klauss, T. P. Das, R. S.
   Feigelson and G. Schmidt, Phys. Rev. B 50 (1994) 13355,
   https://doi.org/10.1103/PhysRevB.50.13355
+- A. S. Barker, Jr., Phys. Rev. 136 (1964) A1290,
+  https://doi.org/10.1103/PhysRev.136.A1290 (as quoted by Porto et al.).
+- C. K. Gan, A. I. Al-Sharif, A. Al-Shorman and A. Qteish, RSC Adv. 12
+  (2022) 26588, https://doi.org/10.1039/D2RA04860D
+- K. V. Krishna Rao and S. V. Nagender Naidu, Proc. Indian Acad. Sci. A
+  58 (1963) 296, https://doi.org/10.1007/BF03046391 (not read).
 - C. Benoit and J. Giordano, J. Phys. C 21 (1988) 5209,
   https://doi.org/10.1088/0022-3719/21/29/016 (not read).
 - T. Chatterji, M. Zbiri and T. C. Hansen, Appl. Phys. Lett. 98 (2011)
