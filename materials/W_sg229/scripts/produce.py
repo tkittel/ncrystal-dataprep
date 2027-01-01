@@ -25,8 +25,8 @@
 # the VDOS curve of NCrystal 4.4.6 (digitised from Crocombette et al.
 # 2015), with the header brought up to date. Also output/, for
 # comparisons: the proposed file (W_sg229.ncmat), with the VDOS of the
-# force constants that Larose and Brockhouse (1976) fitted to the phonons
-# measured at 22C and the elastic constants (their fit C b), the VDOS of
+# force constants that Larose and Brockhouse (1976) fitted to measured
+# phonons and the elastic constants (their fit C b), the VDOS of
 # the force constants of Chen and Brockhouse 1964 (W_sg229_chen.ncmat), of
 # the Materials Project phonons of mp-91 (W_sg229_mp.ncmat,
 # scripts/phonons.py), and the curve of NCrystal 4.4.6 with a header for
@@ -86,8 +86,8 @@ https://doi.org/10.1063/1.555728"""
 dyn_larose = f"""
 The VDOS curve was calculated for NCrystal from the force constants of
 the third-neighbour Born-von Karman model that was fitted to the phonon
-dispersion measured at 22C by Chen and Brockhouse (1964) and Larose and
-Brockhouse, and to the elastic constants (Table 2, fit C b) of:
+dispersion measured at 22C by Larose and Brockhouse and that of the thesis
+of S. H. Chen (1964), and to the elastic constants (Table 2, fit C b) of:
 
 {ref_larose}
 
@@ -213,7 +213,7 @@ quoted = { 'larose' : { 'msd' : '0.00210', 'b' : '0.166', 's298' : '0.9',
                         'mb968' : '4.8' },
            'chen' : { 'msd' : '0.00199', 'c10' : '17' },
            'mp' : { 'msd' : '0.00210', 'amp' : '3.1556', 'damp' : '0.3',
-                    's298' : '1.7' },
+                    's298' : '1.6' },
            'old' : { 'msd' : '0.00277', 'b' : '0.219', 'x' : '32',
                      'xmb' : '29', 'bmb' : '0.172' } }
 

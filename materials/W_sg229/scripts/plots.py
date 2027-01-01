@@ -643,7 +643,7 @@ extra = true
 file = "W_sg229_mp.ncmat"
 label = "Materials Project mp-91"
 reason = "Phonons from DFT (Materials Project, pheasy): mean squared \
-displacement at 293 K within 0.1% of W_sg229.ncmat, but L phonons along \
+displacement at 293 K within 0.2% of W_sg229.ncmat, but L phonons along \
 [xi,0,0] 7 to 14% below those measured near H, and heat capacity 10% above \
 the recommended one at 30 K and 16% below at 10 K."
 extra = true
@@ -709,8 +709,8 @@ title = "entropy"
 cfg = [""]
 comment = "The entropy at a temperature tests the phonon energies there. \
 W_sg229.ncmat is 3.2% above NIST-JANAF at 100 K, 0.9% at 298 K and 0.8% below \
-at 1000 K: the Debye temperatures from the entropy fall from 323 K at 100 K \
-to 307 K at 1000 K, as the phonons soften on heating."
+at 1000 K. The Debye temperatures from the entropy of NIST-JANAF fall from \
+323 K at 100 K to 307 K at 1000 K, as the phonons soften on heating."
 xmin = 20
 xmax = 1000
 
@@ -945,8 +945,9 @@ def datalib():
         'larose1976_w_bvk', larose_ref,
         'Phonon branches of tungsten calculated from the third-neighbour'
         ' Born-von Karman model fitted by Larose and Brockhouse to the phonon'
-        ' frequencies they measured at 22 C, those of Chen and Brockhouse'
-        ' 1964 and the elastic constants of Featherston and Neighbours 1963'
+        ' frequencies they measured at 22 C, those of the thesis of S. H.'
+        ' Chen (McMaster University, 1964) and the elastic constants of'
+        ' Featherston and Neighbours 1963'
         ' (force constants of fit C b of their Table 2), along [xi,0,0],'
         ' [xi,xi,0] and [xi,xi,xi] in reciprocal units of the cubic cell, at'
         ' steps of 0.01 in xi.', 'dispersion',

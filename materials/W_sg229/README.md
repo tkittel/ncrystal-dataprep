@@ -12,7 +12,7 @@
   of all spectra fitted to the measured phonons.
 - **Proposed, not applied:** the VDOS of the third-neighbour force
   constants that Larose and Brockhouse 1976 fitted to the phonons of W
-  measured at 22C (their own and those of Chen and Brockhouse 1964) and to
+  (their own, measured at 22C, and those of the thesis of Chen 1964) and to
   the elastic constants (fit C b of their Table 2, `output/W_sg229.ncmat`).
   msd at 293.15K 0.00210 Aa^2 (B=0.166 Aa^2). Against the msd from the
   Mossbauer recoilless fraction of 183W of Bullard et al. 1991 (80 to
@@ -36,7 +36,7 @@
   al. 1947 and Schmunk et al. 1960 agree within their scatter (6 to 8%)
   below 0.1 eV.
 - The Materials Project phonons of mp-91 match the msd of the proposal
-  (within 0.1%) only by compensation: their L branch along [xi,0,0] is 7
+  (within 0.2%) only by compensation: their L branch along [xi,0,0] is 7
   to 14% below the measured one near H and at 3 THz, their T branch there
   is too stiff, and their elastic constants are far off (c11 345 GPa,
   against 522 GPa of the force constants fitted to the elastic constants).
@@ -70,7 +70,7 @@ Numbers of the review (scripts/plots.py):
 | largest phonon energy [meV] | 22.6 | 27.4 | 27.5 (force constants of the measured dispersion) |
 | msd at 293K [Aa^2] | 0.00277 | 0.00210 | 0.002176(19) at 297K (Bullard et al. 1991), 0.00228(13) (Butt et al. 1988), 0.00204 (Sears and Shelley 1991, calculated) |
 | entropy at 100K, 298.15K | +35%, +14% | +3.2%, +0.9% | NIST-JANAF W-002 |
-| Cv at 20K, 100K | +61%, +16% | +4.3%, +1.7% | White and Collocott 1984 |
+| Cv at 20K, 100K | +61%, +16% | +4.4%, +1.7% | White and Collocott 1984 |
 | Bragg at 293K, 1 Aa and 0.6 Aa | -5.1%, -11.6% | | relative to the proposal |
 
 Other problems of the header: title not in the form of
@@ -179,9 +179,9 @@ from `scripts/plots.py`, at 293.15K unless stated):
 
 | | msd [Aa^2] | Bragg at 0.6, 1 Aa | [0,0,xi]L near H | S(298K) | Cv at 10K, 20K, 30K |
 | --- | --- | --- | --- | --- | --- |
-| proposed: fit C b of Larose and Brockhouse 1976 | 0.00210 | | +0.8% | +0.9% | -3.0%, +4.3%, +5.2% |
+| proposed: fit C b of Larose and Brockhouse 1976 | 0.00210 | | +0.8% | +0.9% | -2.9%, +4.4%, +5.2% |
 | fit A (Chen and Brockhouse 1964) | 0.00199 | +2.2%, +0.9% | +2.7% | -0.6% | -17%, -8.4%, -4.1% |
-| Materials Project mp-91 (pheasy) | 0.00210 | -0.1%, 0.0% | -10.7% | +1.7% | -16%, +4.1%, +10% |
+| Materials Project mp-91 (pheasy) | 0.00210 | -0.1%, 0.0% | -10.7% | +1.6% | -16%, +4.1%, +10% |
 | Crocombette et al. 2015 (`results/`) | 0.00277 | -11.6%, -5.1% | | +14% | +16%, +61%, +77% |
 
 Bragg cross sections are relative to the proposal (polycrystal), the
@@ -226,7 +226,8 @@ xi=0.191. Fit A is 2.7% above near H. The Materials Project phonons are
 xi=0.98) and put 3.00 THz at xi=0.222. Their elastic constants (from the
 slopes of the branches) are c11=345, c44=254 and c'=149 GPa, against 522,
 174 and 163 GPa for fit C b: the long wavelength phonons of mp-91 are
-wrong, and their msd matches only by compensation.
+wrong, and their msd matches only by compensation (listed in
+UPSTREAM_ERRORS.md).
 
 ![Dispersion](results/plots/dispersion.svg)
 
