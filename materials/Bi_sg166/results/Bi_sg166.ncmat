@@ -24,12 +24,14 @@ NCMAT v8
 #    https://www.materialsproject.org/materials/mp-23152
 #
 # The VDOS curve is that of [2], an average of the phonon spectra compiled by
-# W. Kress (Physik Daten 26-1, Fachinformationszentrum Karlsruhe, 1987). It is
-# linear in E below 2meV and twice the Debye limit of the measured heat
-# capacity there (Debye temperature 120K at 0K [3]), so its heat capacity is
-# 31% above the measured one at 5K and 83% at 2K, and the mean squared
-# displacement is 0.0223Aa^2 at 298K and 0.0076Aa^2 at 100K, against
-# 0.01890(12) and 0.00636(14)Aa^2 from single crystal X-ray diffraction [1].
+# W. Kress (Physik Daten 26-1, Fachinformationszentrum Karlsruhe, 1987). Below
+# 2meV it lies above the Debye limit of the measured heat capacity (Debye
+# temperature 120K at 0K [3]): linear in E from 0.2 to 0.8meV (5.2 to 1.3
+# times that limit), and 1.8 to 2.0 times the limit from 1.4 to 2meV, so its
+# heat capacity is 32% above the measured one at 5K and 87% at 2K, and the
+# mean squared displacement is 0.0223Aa^2 at 298K and 0.0076Aa^2 at 100K,
+# against 0.01890(12) and 0.00636(14)Aa^2 from single crystal X-ray
+# diffraction [1].
 #
 # The shape of the anisotropic displacements (uij) is from the single crystal
 # X-ray refinement of [1] at 298K (U33/U11 = 0.845). Only the shape is used,
@@ -45,9 +47,10 @@ NCMAT v8
 # polycrystals measured at 300K [4] is 0.54 to 0.98b from 9.2 to 21.8Aa,
 # against 0.79 to 1.42b from NCrystal, so the calculated inelastic part is 2.0
 # times the measured one (1.7 at 100K, 1.9 at 500K). All VDOS curves compared,
-# including the force constants of [5] and a Debye model, give the same within
-# 6%: the excess comes from the approximation, not from the VDOS. For Bi
-# filters of cold neutrons, use measured cross sections.
+# including the force constants of [5] and a Debye model, give ratios within
+# 10% of each other at 300K (13% at 100K): the excess comes from the
+# approximation, not from the VDOS. For Bi filters of cold neutrons, use
+# measured cross sections.
 #
 # References:
 #  [1]: "From a volatile molecular precursor to twin-free single crystals

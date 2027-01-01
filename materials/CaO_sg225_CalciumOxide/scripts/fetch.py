@@ -205,13 +205,15 @@ MgO,180.8,,-21.8,,10.25,,-8.38,,1.59,,inf,,942.0,,0,,-3.04,,0,,1.73,
 """
 
 vidalvalat = """\
-# C. Vidal-Valat, J.-P. Vidal and K. Kurki-Suonio, Acta Cryst. A34 (1978)
+# G. Vidal-Valat, J. P. Vidal and K. Kurki-Suonio, Acta Cryst. A34 (1978)
 # 594: X-ray diffraction (Mo Ka) on single crystals at 293 K, data
 # corrected for thermal diffuse scattering and anomalous dispersion, no
 # extinction correction (at most 1-2%). Table 1 (p. 595): cell parameter
 # (Aa). Table 2 (p. 596): Fourier-refined Debye-Waller factors B+ (cation)
 # and B- (oxygen) in Aa^2. MgO: data of Sanger (1969), reanalysed, no
-# uncertainties printed.
+# uncertainties printed. Repeating the refinement with cut-offs from 0.6 to
+# 1.1 1/Aa in sin(theta)/lambda changed the B by +-5 to 7% (p. 596), "the
+# inaccuracy of the B values due to random errors".
 compound,a_AA,da_AA,Bplus_AA2,dBplus_AA2,Bminus_AA2,dBminus_AA2
 MgO,4.2147,0.0002,0.420,,0.343,
 CaO,4.819,0.001,0.35,0.01,0.44,0.01
@@ -247,7 +249,7 @@ def tables( p ):
             ( 'saunderson1971_table2.csv', saunderson2, saunderson ),
             ( 'saunderson1971_table3.csv', saunderson3, saunderson ),
             ( 'vidalvalat1978.csv', vidalvalat,
-              ( 'C. Vidal-Valat, J.-P. Vidal and K. Kurki-Suonio, Acta '
+              ( 'G. Vidal-Valat, J. P. Vidal and K. Kurki-Suonio, Acta '
                 'Cryst. A34 (1978) 594', '10.1107/S0567739478001254' ) ),
             ( 'butt1993_table1_cao.csv', butt,
               ( 'N. M. Butt, J. Bashir and M. Nasir Khan, Acta Cryst. A49'

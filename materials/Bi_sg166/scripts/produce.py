@@ -155,9 +155,9 @@ cross section of polycrystals measured at 300K [HUGHES] is {h300}b from
 9.2 to 21.8Aa, against {n300}b from NCrystal, so the calculated inelastic
 part is {r300} times the measured one ({r100} at 100K, {r500} at 500K). All
 VDOS curves compared, including the force constants of [SMITH] and a Debye
-model, give the same within 6%: the excess comes from the approximation,
-not from the VDOS. For Bi filters of cold neutrons, use measured cross
-sections.
+model, give ratios within 10% of each other at 300K (13% at 100K): the
+excess comes from the approximation, not from the VDOS. For Bi filters of
+cold neutrons, use measured cross sections.
 
 References:
 REFERENCES"""
@@ -198,9 +198,11 @@ references = {
 dyn_keinert = """\
 WRAP The VDOS curve is that of [KEINERT], an average of the phonon spectra
 compiled by W. Kress (Physik Daten 26-1, Fachinformationszentrum Karlsruhe,
-1987). It is linear in E below 2meV and twice the Debye limit of the
-measured heat capacity there (Debye temperature 120K at 0K [CETAS]), so its
-heat capacity is {c5}% above the measured one at 5K and {c2}% at 2K, and
+1987). Below 2meV it lies above the Debye limit of the measured heat
+capacity (Debye temperature 120K at 0K [CETAS]): linear in E from 0.2 to
+0.8meV (5.2 to 1.3 times that limit), and 1.8 to 2.0 times the limit from
+1.4 to 2meV, so its heat capacity is {c5}% above the measured one at 5K
+and {c2}% at 2K, and
 the mean squared displacement is {m298}Aa^2 at 298K and {m100}Aa^2 at 100K,
 against 0.01890(12) and 0.00636(14)Aa^2 from single crystal X-ray
 diffraction [WEI].
@@ -209,12 +211,15 @@ diffraction [WEI].
 dyn_proposed = """\
 WRAP The VDOS curve above 3.0meV is that of [KEINERT], an average of the
 phonon spectra compiled by W. Kress (Physik Daten 26-1, Fachinformationszentrum
-Karlsruhe, 1987). Below 2.1meV it follows E^2, as the heat capacity measured
-from 1 to 2K requires (Debye temperature 120K at 0K [CETAS]), and a straight
-line joins the two parts between 2.1 and 3.0meV. The point 2.1meV gives the
-best fit to the heat capacity measured from 1 to 30K [CETAS] (within
-{crms}% rms, {cmax}% at most). The curve of [KEINERT] alone is linear in E
-below 2meV and twice the E^2 limit there, which puts the heat capacity
+Karlsruhe, 1987). Below 2.1meV it follows the E^2 law of the Debye
+temperature at 0K from the heat capacity measured at 1 to 2K (120K [CETAS]),
+and a straight line joins the two parts between 2.1 and 3.0meV. The point
+2.1meV gives the best fit to the heat capacity measured from 1 to 30K
+[CETAS]: {crms}% rms, from {cmin} to {cmax}% (at 1K, where linear
+interpolation between the points of the 0.2meV grid adds 4%), against a
+stated accuracy of 0.5%. The curve of [KEINERT] alone lies above the E^2
+limit below 2meV (linear in E from 0.2 to 0.8meV, 1.8 to 2.0 times the
+limit from 1.4 to 2meV), which puts the heat capacity
 {c5k}% above the measured one at 5K and the mean squared displacement
 {m298k}% above the measured one at 298K. With the E^2 limit, the mean
 squared displacement is {m298}Aa^2 at 298K and {m100}Aa^2 at 100K, against
@@ -275,11 +280,12 @@ def text( dyn, **kw ):
 quoted = {
     'xs' : { 'h300' : '0.54 to 0.98' },
     'keinert' : { 'n300' : '0.79 to 1.42', 'r300' : '2.0', 'r100' : '1.7',
-                  'r500' : '1.9', 'c5' : '31', 'c2' : '83',
+                  'r500' : '1.9', 'c5' : '32', 'c2' : '87',
                   'm298' : '0.0223', 'm100' : '0.0076' },
     'proposed' : { 'n300' : '0.76 to 1.40', 'r300' : '2.0', 'r100' : '1.6',
-                   'r500' : '1.8', 'crms' : '1.9', 'cmax' : '5',
-                   'c5k' : '31', 'm298k' : '18', 'm298' : '0.0186',
+                   'r500' : '1.8', 'crms' : '2.2', 'cmin' : '-3.6',
+                   'cmax' : '+7.8', 'c5k' : '32', 'm298k' : '18',
+                   'm298' : '0.0186',
                    'm100' : '0.0064', 'amax' : '4' },
     'debye' : { 'n300' : '0.79 to 1.47', 'r300' : '2.1', 'r100' : '1.8',
                 'r500' : '2.0', 'm100' : '0.0065', 'c2' : '46' },

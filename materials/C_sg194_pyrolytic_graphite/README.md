@@ -15,10 +15,13 @@
   the VDOS of an own DFPT calculation (Quantum ESPRESSO, LDA, PAW
   pseudopotential made for LDA, `scripts/dft.py`, see Own calculation).
   **No candidate agrees with the measurements within their
-  uncertainties**, this one included: its Cv is above the measured Cp by 5
-  to 14% at 24 to 70 K (Cv can not exceed Cp), and its msd at 293 K is 16%
-  above the X-ray Ueq (its own U33 44% high, from its bending branch near
-  Gamma, which the 12x12x2 q-grid does not fix). It is proposed as the
+  uncertainties**, this one included: its Cv is above the measured Cp at
+  21 to 94 K, by 5 to 14% at 24 to 70 K (Cv can not exceed Cp), its msd at
+  293 K is 16% above the X-ray Ueq (its own U33 44% high, from its bending
+  branch near Gamma, which the 12x12x2 q-grid does not fix), and the rise
+  of its msd from 300 K to 1150, 1750 and 2150 K is 24 to 48% above the
+  upper ends of the rise measured by Ludsteck 1972, where ENDF/B-VIII.0 is
+  at or just above them. It is proposed as the
   least bad: closest in Cv below 23 K, with ENDF/B-VIII.0 at 100 to 300 K
   (-1 to +6% against -4 to +3%) and in the rise of the cross section below
   the Bragg cut-off from 300 to 1020 K. Its intensities of the 002 to 008
@@ -100,8 +103,9 @@ Read for this material:
   25 to 1850 °C. Only changes of the msd between temperatures, as
   effective Debye temperatures (Table 1). The inelastic background under
   the reflections was interpolated from the wings (his Fig. 5), so the
-  thermal diffuse scattering peaked at the reflections is not removed,
-  which lowers the measured rise. 002 and 004 disagree above 1750 K.
+  thermal diffuse scattering peaked at the reflections is not removed
+  (TDS only partly removed), which lowers the measured rise by an unknown
+  amount. 002 and 004 disagree above 1750 K.
 - Nicklow, Wakabayashi and Smith, Phys. Rev. B 5 (1972) 4951,
   doi:10.1103/PhysRevB.5.4951 (all, with the appendix): phonons of
   pyrolytic graphite (c axes within 0.4°, a axes random) along [001] and
@@ -271,7 +275,11 @@ Disorder of the samples:
   Nicklow et al. at 293 K (0.0148, phonopy, dynamics only), which follows
   the measured phonons along c and the bending branch, so the static part
   is small. No TDS correction, which lowers
-  U slightly. The neutron U33 (0.016 to 0.017) is higher, at an unstated
+  U slightly. Chen and Trucano 1978 (Discussion, p. 981) note that the
+  Hartree-Fock core scattering factors of the refinement led to high
+  thermal parameters for diamond (Stewart 1973) and that graphite shows a
+  small discrepancy in the same direction, so the X-ray values are more
+  likely high than low. The neutron U33 (0.016 to 0.017) is higher, at an unstated
   temperature.
 - Ludsteck: extruded Iso-AMT (nuclear) graphite, nearly isotropic.
 - Nicklow et al.: pyrolytic graphite (turbostratic in the basal plane).
@@ -395,7 +403,8 @@ Against the measurements:
 
 Measured elastic constants: Seldin by sound velocity, in Table III of
 Nicklow et al. Measured modes: Fig. 6 of Nicklow et al. (digitised). The
-DFPT gives C44 and the shear modes within 4% (TA at A 12% low), the
+DFPT gives C44 within 1%, the shear modes 4% low at Gamma and 12% low
+at A, the
 compression modes 5 to 7% low and C33 15% low. In-plane it follows C11,
 C66 and the measured in-plane branches. The bending branch (TA_perp, in
 the basal plane, polarised along c) is within 6% of the measured one from
@@ -416,9 +425,9 @@ removed, all points), msd against the X-ray Ueq at 293 K (0.00677 Å²):
 | | msd 293 K | Cv/Cp-1: 13-23 K | 24-56 K | 60-94 K | 100-300 K | 300 K |
 |---|---|---|---|---|---|---|
 | ENDF/B-VIII.0 (`results/`) | 0.00587 | -42 to -28% | -25 to -7% | -6 to -3% | -4 to +3% | +0.8% |
-| DFPT (proposed) | 0.00785 | -16 to +3% | +5 to +14% | +2 to +11% | -1 to +6% | -0.2% |
-| Nicklow model | 0.00661 | -26 to -8% | -3 to +7% | -1 to +8% | -15 to +1% | -13.7% |
-| mp-48 | 0.00985 | +40 to +68% | +26 to +70% | +9 to +28% | +1 to +11% | +1.4% |
+| DFPT (proposed) | 0.00785 | -16 to +4% | +5 to +14% | +2 to +11% | -1 to +6% | -0.2% |
+| Nicklow model | 0.00661 | -26 to -7% | -3 to +7% | -1 to +8% | -15 to +1% | -13.7% |
+| mp-48 | 0.00985 | +40 to +69% | +26 to +70% | +9 to +28% | +1 to +11% | +1.4% |
 
 The points of DeSorbo and Tyler scatter by about 2% from point to
 point above 60 K (e.g. ENDF/B-VIII.0 +2.6% at 184 K, +0.3% at 190 K),
@@ -430,10 +439,10 @@ K, 0.4%), S/S-1 at 50, 100, 200 and 298 K:
 
 | | 50 K | 100 K | 200 K | 298 K |
 |---|---|---|---|---|
-| ENDF/B-VIII.0 | -23.5% | -9.9% | -3.2% | -1.2% |
+| ENDF/B-VIII.0 | -23.3% | -9.8% | -3.2% | -1.2% |
 | DFPT | +3.1% | +4.6% | +2.2% | +1.4% |
-| Nicklow model | -5.0% | +0.2% | -5.5% | -9.2% |
-| mp-48 | +43.9% | +24.1% | +10.6% | +6.8% |
+| Nicklow model | -4.9% | +0.3% | -5.5% | -9.2% |
+| mp-48 | +44.0% | +24.1% | +10.6% | +6.8% |
 | measured VDOS (Al-Qasir et al.) | +20.3% | +14.4% | +7.0% | +4.7% |
 
 Above 300 K (Cv against NIST-JANAF Cp, which includes Cp - Cv, about
@@ -476,10 +485,30 @@ branch near Gamma. Had that branch the measured energies, U33 would be
 about 0.015 Å² (an estimate: the Nicklow model below xi = 0.1, the DFPT
 above). The DFPT U33/U11 is 2.9 at 20 K, 7.5 at 293 K and 9.7 at 1000 K
 (file: 4.5). The rise of U33 from 300 to 1150 K
-measured by Ludsteck, 0.022 (0.017 to 0.028) Å², is below all: Nicklow
-0.039, mp-48 0.062, DFPT 0.055 per axis. His method lowers the rise
-(TDS), so this is weak evidence. U11 rises about as in the calculations
-(0.0054 measured, DFPT 0.0049, Nicklow 0.0041).
+measured by Ludsteck, 0.022 (0.017 to 0.028) Å², is below all phonopy
+values per axis: Nicklow 0.039, mp-48 0.062, DFPT 0.055. U11 rises by
+0.0054 (0.0039 to 0.0066), phonopy DFPT 0.0049, Nicklow 0.0041.
+
+What the data files give (NCrystal, the shape of the file, Ueq =
+(2 U11 + U33)/3 from Ludsteck's U11 and U33, range from his error
+bounds), the rise of Ueq from 300 K in Å²:
+
+| | 1150 K | 1750 K | 2150 K | dU11 to 1150 K |
+|---|---|---|---|---|
+| measured (Ludsteck) | 0.0110 (0.0081 to 0.0137) | 0.0190 (0.0158 to 0.0228) | 0.0292 (0.0239 to 0.0347) | 0.0054 (0.0039 to 0.0066) |
+| ENDF/B-VIII.0 | 0.0138 | 0.0239 | 0.0307 | 0.0062 |
+| DFPT (proposed) | 0.0196 | 0.0338 | 0.0432 | 0.0088 |
+| Nicklow model | 0.0161 | 0.0278 | 0.0356 | 0.0073 |
+| mp-48 | 0.0254 | 0.0437 | 0.0559 | 0.0114 |
+
+ENDF/B-VIII.0 is at or just above the upper ends (+1% and +5% at 1150
+and 1750 K, within at 2150 K), the DFPT 43%, 48% and 24% above them, the
+Nicklow model 18%, 22% and 3% above. Ludsteck interpolated the background
+under each reflection from its wings (his Fig. 5), so the thermal
+diffuse scattering peaked at the reflections remains (TDS only partly
+removed), which lowers the measured rise by an unknown amount. For the
+DFPT file to agree at 1150 K, the measured rise (0.0110) would have to be
+44% too low (its upper end 30%).
 
 Convergence of these numbers (`sites` and `msd_axes` of
 `output/phonons.json`, 67x67x21 mesh, modes from 0.01 THz): on 95x95x31
@@ -495,9 +524,9 @@ bending modes do not follow.
 
 - Low temperatures (filters at 77 K, cold sources): the DFPT is closest
   below 23 K, the Nicklow model at 24 to 100 K. The DFPT is above Cp at
-  24 to 70 K by 5 to 14%: its compression modes are 5 to 7% low (first
-  VDOS peak 14.5 against 15.3 meV measured), and its bending branch near
-  Gamma is too low. ENDF/B-VIII.0 has that peak at 20 meV, far too stiff.
+  21 to 94 K, by 5 to 14% at 24 to 70 K: its compression modes are 5 to
+  7% low (first VDOS peak 14.5 against 15.3 meV measured), and its
+  bending branch near Gamma is too low. ENDF/B-VIII.0 has that peak at 20 meV, far too stiff.
 - Room temperature (crystals, Bragg scattering): msd at 293 K DFPT +16%,
   Nicklow -2%, ENDF/B-VIII.0 -13%. With the shape of the file, U33 is
   0.0162 (DFPT), 0.0137 (Nicklow) and 0.0121 Å² (ENDF/B-VIII.0) against
@@ -509,6 +538,9 @@ bending modes do not follow.
 - High temperatures (reactor): Cv of the DFPT, ENDF/B-VIII.0 and mp-48
   within 1% at 500 to 2000 K, and the inelastic cross section below the
   cut-off of the DFPT and ENDF/B-VIII.0 follows Palevsky up to 1020 K.
+  The rise of the msd from 300 K (Ludsteck, up to 2150 K) is at the upper
+  end of the measured one with ENDF/B-VIII.0 and 24 to 48% above it with
+  the DFPT.
 - Low energies: all VDOS rise slower than E² below 5 meV (bending
   modes), as the T² law of Cp at 13 to 54 K implies. The curves start at
   0.5 meV (DFPT, Nicklow, mp-48) and 1 meV (ENDF/B-VIII.0).
@@ -519,12 +551,24 @@ above the Bragg cut-off all candidates agree within 1.3%, and below it the
 DFPT and ENDF/B-VIII.0 follow the rise with temperature (Palevsky), the
 Nicklow model does not. In the Bragg intensities of 00l (through the
 msd) the DFPT (+16% msd, 1 to 12% low) and ENDF/B-VIII.0 (-13%, 1 to 11%
-high) err by as much in opposite directions, and the Nicklow model is
-best. The DFPT is closest in Cv below 23 K, with ENDF/B-VIII.0 at 100 to
-300 K and in the entropy above 100 K, and it equals ENDF/B-VIII.0 at high
-temperatures. Against it: U33 44% high (its bending branch near Gamma),
-and Cv up to 14% above Cp at 24 to 70 K. ENDF/B-VIII.0 is 7 to 42% low
-in Cv below 60 K. The Nicklow model is best in msd and at 24 to 100 K,
+high) err by about as much in opposite directions, and the Nicklow model
+is best. But the X-ray Ueq is more likely high than low (core scattering
+factors, Structure), which favours the lower msd, and the DFPT physics
+is further off than its file: its phonopy Ueq (0.0085 Å²) is 26% above
+the X-ray value, the file 16% only because NCrystal extends the curve
+below 0.5 meV as E². The DFPT is closest in Cv below 23 K, with
+ENDF/B-VIII.0 at 100 to 300 K and in the entropy above 100 K, and it
+equals ENDF/B-VIII.0 in Cv at high temperatures. Against it: U33 44%
+high (its bending branch near Gamma), Cv above Cp at 21 to 94 K (up to
+14%), and a rise of the msd from 300 K to 1150 to 2150 K 24 to 48% above
+the upper ends of Ludsteck's, where ENDF/B-VIII.0 is at or just above
+them (Ludsteck's TDS correction is partial, but the DFPT would need his
+rise 44% too low at 1150 K). ENDF/B-VIII.0 is 7 to 42% low in Cv below
+60 K. So both the DFPT and ENDF/B-VIII.0 are shown wrong, and the DFPT
+is not clearly less wrong for neutron use at high temperatures, the
+range of reactor graphite. docs/process.md keeps the curves of the file
+unless shown wrong or clearly worse: which way this goes is for the
+maintainer (`open.json`). The Nicklow model is best in msd and at 24 to 100 K,
 but its in-plane modes are far too stiff (Cv 12 to 15% low at 200 to
 300 K, inelastic cross section rising too slowly with temperature).
 
@@ -588,7 +632,8 @@ the review. Against the plots of ncrystal-datalib for the file of NCrystal
   as calculated (its S(298 K) rests on DeSorbo and Tyler). Plots in
   `results/plots/entropy.svg`.
 - msd: the X-ray Ueq at 293 K, and on request Ludsteck's rise from 300 K
-  added to it at 1150, 1750 and 2150 K (too low: TDS not removed).
+  added to it at 1150, 1750 and 2150 K (likely too low: TDS only partly
+  removed).
 - vdos: the measured VDOS of PGA (Al-Qasir et al. 2021, digitised).
 - dispersion: the measured phonons of Nicklow et al. (digitised), with
   labels of the branches, the DFPT branches tied to the data file, the

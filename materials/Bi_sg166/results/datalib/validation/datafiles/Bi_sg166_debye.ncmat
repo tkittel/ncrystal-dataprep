@@ -43,9 +43,10 @@ NCMAT v8
 # polycrystals measured at 300K [3] is 0.54 to 0.98b from 9.2 to 21.8Aa,
 # against 0.79 to 1.47b from NCrystal, so the calculated inelastic part is 2.1
 # times the measured one (1.8 at 100K, 2.0 at 500K). All VDOS curves compared,
-# including the force constants of [4] and a Debye model, give the same within
-# 6%: the excess comes from the approximation, not from the VDOS. For Bi
-# filters of cold neutrons, use measured cross sections.
+# including the force constants of [4] and a Debye model, give ratios within
+# 10% of each other at 300K (13% at 100K): the excess comes from the
+# approximation, not from the VDOS. For Bi filters of cold neutrons, use
+# measured cross sections.
 #
 # References:
 #  [1]: "From a volatile molecular precursor to twin-free single crystals

@@ -1,7 +1,7 @@
 summary = """
-Graphite (hexagonal, SG-194), ideal AB stacking, for oriented pyrolytic crystals (monochromators, filters) and, with a lower density set by the user, polycrystalline reactor graphite up to about 2000K. The structure is the neutron refinement of Trucano and Chen (1975, COD 9011577), with anisotropic displacements of the shape of the X-ray refinement at 293K (U33/U11 = 4.5 at all temperatures).
+Graphite (hexagonal, SG-194), ideal AB stacking, for oriented pyrolytic crystals (monochromators, filters) and, with a lower density set by the user, polycrystalline reactor graphite up to about 2000K. Structure: neutron refinement of Trucano and Chen (1975, COD 9011577), uij of the shape of the X-ray refinement at 293K (U33/U11 = 4.5 at all temperatures).
 
-The VDOS is from a DFPT calculation (Quantum ESPRESSO, LDA) made for NCrystal. None of the phonon spectra compared fits all measurements: this one is within -1 to +6% of the measured heat capacity at 100 to 300K but 5 to 14% high at 24 to 70K, and its mean squared displacement is 16% above the measured one at 293K (along c, from bending modes near Gamma that are too soft), so the 00l Bragg intensities are up to 12% low.
+The VDOS is from a DFPT calculation (Quantum ESPRESSO, LDA) made for NCrystal. None of the phonon spectra compared fits all measurements. This one is within -1 to +6% of the measured heat capacity at 100 to 300K but above it at 21 to 94K (up to 14%). Its msd is 16% above the measured one at 293K, and its rise to 1150-2150K 24 to 48% above the upper end of the measured rise (bending modes near Gamma too soft). ENDF/B-VIII.0 is 28 to 42% low in heat capacity at 13 to 23K and 13% low in msd at 293K, with a rise at the upper end of the measured one. The force model of Nicklow et al. 1972 is 14% low in heat capacity at 300K.
 """
 summary_ncrystal = "4.4.7"
 
@@ -100,7 +100,7 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "A harmonic heat capacity (Cv) can not exceed the measured Cp: where it does, the phonon energies are too low. Below 50K Cv comes from the interlayer and bending modes, which set the displacements along c. The measurements are on polycrystalline Acheson graphite (DeSorbo and Tyler) and on an ultra-pure graphite near room temperature (Picard et al., 1.5% higher: graphites differ by about that much). C_sg194_pyrolytic_graphite.ncmat is up to 16% below Cp at 13 to 20K, 5 to 14% above it at 24 to 70K (its compression modes are 5 to 7% low) and within -1 to +6% at 100 to 300K."
+comment = "A harmonic heat capacity (Cv) can not exceed the measured Cp: where it does, the phonon energies are too low. Below 50K Cv comes from the interlayer and bending modes, which set the displacements along c. The measurements are on polycrystalline Acheson graphite (DeSorbo and Tyler) and on an ultra-pure graphite near room temperature (Picard et al., 1.5% higher: graphites differ by about that much). C_sg194_pyrolytic_graphite.ncmat is up to 16% below Cp at 13 to 20K, above it at 21 to 94K (by 5 to 14% at 24 to 70K, as its compression modes are 5 to 7% low) and within -1 to +6% at 100 to 300K."
 xmin = 10
 xmax = 300
 
@@ -175,7 +175,7 @@ gamma_reference = "10.1103/PhysRevB.5.4951"
 kind = "msd"
 title = "displacements"
 cfg = [""]
-comment = "Ueq of the X-ray refinement at 293K, and on request the rise measured by neutron diffraction up to 2150K (Ludsteck) added to it, which is too low as thermal diffuse scattering was not removed. Graphite is very anisotropic (measured U33 about 4.5 times U11 at 293K): this plot shows only Ueq, U11 and U33 are in the plot of anisotropic displacements. C_sg194_pyrolytic_graphite.ncmat is 16% above Ueq at 293K: the phonons of its calculation give too large displacements along c (U33 0.020 against 0.014 Aa^2), as its bending modes near Gamma are too low."
+comment = "Ueq of the X-ray refinement at 293K, and on request the rise measured by neutron diffraction up to 2150K (Ludsteck) added to it. Ludsteck subtracted a background interpolated from the wings of each reflection, so thermal diffuse scattering is only partly removed, which lowers the measured rise by an unknown amount. Chen and Trucano 1978 note that the core scattering factors of the X-ray refinement tend to give too large displacements, so its Ueq may be an upper estimate. Graphite is very anisotropic (measured U33 about 4.5 times U11 at 293K): this plot shows only Ueq, U11 and U33 are in the plot of anisotropic displacements. C_sg194_pyrolytic_graphite.ncmat is 16% above Ueq at 293K: the phonons of its calculation give too large displacements along c (U33 0.020 against 0.014 Aa^2), as its bending modes near Gamma are too low. Its rise from 300K to 1150, 1750 and 2150K (0.0196, 0.0338, 0.0432 Aa^2) is 24 to 48% above the upper ends of the measured rise (0.0137, 0.0228, 0.0347 Aa^2), where the VDOS of ENDF/B-VIII.0 gives 0.0138, 0.0239 and 0.0307 Aa^2."
 xmin = 5
 xmax = 2200
 

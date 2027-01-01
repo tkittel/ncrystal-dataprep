@@ -62,9 +62,15 @@ Review findings, checked:
 - Phase range wrong: confirmed. Aragonite is the high pressure form of
   CaCO3. At ambient pressure it is metastable (Robie and Hemingway 1995
   tabulate it from 298.15 to 1000K as such) and turns into calcite on
-  heating. The temperature depends on sample and heating rate. The
-  statement of the review (741K, from Antao and Hassan 2010) was not
-  checked, so the header says "above about 700K".
+  heating. The temperature depends on sample and heating rate: Antao and
+  Hassan, Can. Mineral. 48 (2010) 1225, https://doi.org/10.3749/canmin.48.5.1225
+  (abstract, p. 1225), heating a mineral sample (the one of the
+  structure) at 8 C/min, find the conversion starting at about 420 C
+  (693 K), in bulk at 468 C (741 K) and complete by 500 C. They quote
+  (p. 1226) 450 C (723 K) for synthetic aragonite and for aragonite from
+  Morocco, and 280 and 360 C (553 and 633 K) for powdered and uncrushed
+  biogenic aragonite. The header says "above about 700K (the rate depends
+  on the sample)".
 
 ## Sources
 
@@ -102,7 +108,8 @@ Review findings, checked:
   (lowest -1.92 THz, the lowest branch along a* and b*).
 - phonondb mp-4626 (A. Togo, PBEsol, CC BY 4.0):
   https://mdr.nims.go.jp/datasets/9c201aca-fba6-4c53-9a09-7cca8c931937.
-  108 imaginary modes (lowest -0.98 THz, along c*, supercell 2x2x1).
+  108 imaginary modes (lowest -0.98 THz, at 0.36 along b* of the Pmcn
+  cell, c* of its phonopy cell, supercell 2x2x1).
 - R. A. Robie, B. S. Hemingway, U.S. Geol. Surv. Bull. 2131 (1995), p.
   267: Cp and S of aragonite from 298.15 to 1000K (S298 = 87.99 J/(K mol),
   from Staveley and Linford 1969). Typed into `produce.py`. No JANAF
@@ -212,7 +219,7 @@ wave vectors, checked against phonopy on 15x17x11 to 1e-8 Aa^2): the
 shapes of the Materials Project on 15x17x11, 21x25x15, 29x33x21 and
 57x65x41 differ from those on 43x49x31 by 0.08, 0.035, 0.031 and 0.027,
 with cut-offs of 0.2 and 0.5 THz (43x49x31) by 0.04 and 0.06. Over all
-these meshes and cut-offs they stay 0.20 to 0.22 from the refinements on
+these meshes and cut-offs they stay 0.19 to 0.21 from the refinements on
 average and 0.06 to 0.11 from Bevan et al. (anisotropy Ca 0.18 to 0.36,
 O1 0.70 to 0.88). The Ueq of phonopy (not used) are up to 8% lower on
 15x17x11 than on 43x49x31, and within 1% on 57x65x41. The shapes of
@@ -290,8 +297,15 @@ plot kind of ncrystal-datalib can show.
 - All curves are too soft below 5 meV (heat capacity at 30-70K). A
   scaling of the low energies like that of other materials, fitted to the
   heat capacity of Staveley and Linford, would be a further proposal.
-- The temperature of the conversion to calcite (Antao and Hassan 2010)
-  was not read.
+- NCrystal gives O1 and O2 one Ueq (one VDOS per element): 0.0133 Aa^2
+  at 293K with the proposed curves. The phonons of the Materials Project
+  give O1 14% above O2 (0.01546 and 0.01360 Aa^2, phonopy, 43x49x31), the
+  refinements of Bevan et al. 2002 and Jarosch and Heger 1986 8% (0.0124
+  and 0.0115, 0.0108 and 0.0100 Aa^2).
+- Both force constant sets are unstable in the lowest acoustic branch,
+  which sets Cv and msd at low temperature. An own calculation of the
+  20-atom cell with a stable lowest branch would be the next candidate
+  (`open.json`).
 - A plot kind for uij shapes (principal values and axes per site against
   measured ones) would let the website show the comparison of Structure.
 

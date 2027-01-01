@@ -291,6 +291,15 @@ def plot_xs():
             print( f'{lbl} / NCrystal 4.4.6 at {t:g}K: ' + ', '.join(
                 f'{w:g}Aa {x - 1:+.1%}' for w, x in zip( wl, r,
                                                          strict = True ) ) )
+        # Scattering alone beyond the Bragg cut-off (5.55 Aa), where only
+        # inelastic (and incoherent elastic) scattering remains.
+        wc = np.array( [ 6.0, 8.0, 10.0 ] )
+        sref = NC.load( f'{inp( fn )};temp={t}K' ).scatter.xsect( wl = wc )
+        for lbl, f in dyn()[1:]:
+            r = NC.load( f'{f};temp={t}K' ).scatter.xsect( wl = wc ) / sref
+            print( f'{lbl} / NCrystal 4.4.6 at {t:g}K, scattering only: '
+                   + ', '.join( f'{w:g}Aa {x - 1:+.1%}' for w, x in zip(
+                       wc, r, strict = True ) ) )
         el = [ NC.load( f'{f};temp={t}K;comp=coh_elas' ).scatter.xsect(
             wl = [ 1.0, 2.0 ] ) for f in ( inp( fn ), out( fn ) ) ]
         print( f'{t:g}K: proposed/file - 1 of the coherent elastic cross'
@@ -593,8 +602,9 @@ def validation():
     T4 = ( 20, 60, 100, 200 )
     Tg, cpg = gmelin()
     sel = ( Tg >= 60 ) & ( Tg <= 300 )
-    cv_range = np.abs( compare.cv_file( files()['new'], Tg[sel] )
-                       / ( cpg[sel] / 2 ) - 1 ).max()
+    rn = compare.cv_file( files()['new'], Tg[sel] ) / ( cpg[sel] / 2 ) - 1
+    cv_range = np.abs( rn ).max()
+    above = Tg[sel][rn > 0.008]
     alts = ( 'pdb', 'mp', 'shell1' )
     spread = ( max( cv[k][300] for k in ( 'new', *alts ) )
                - min( cv[k][300] for k in ( 'new', *alts ) ) )
@@ -645,7 +655,10 @@ def validation():
         f' {fn}, from the shell model II of Saunderson and Peckham 1971'
         ' fitted to the phonons measured at 293 K, is within'
         f' {100 * cv_range:.1f}% of it from 60 to 300 K'
-        f' ({cvs( "new", ( 60, 100, 200 ) )}), but'
+        f' ({cvs( "new", ( 60, 100, 200 ) )}), but above it by more than'
+        f' the uncertainty from {above.min():.0f} to {above.max():.0f} K'
+        f' (up to {100 * rn.max():+.1f}%), which a harmonic Cv can not'
+        ' be, and'
         f' {cvs( "new", ( 10, 20 ) )}: the transverse sound waves of the'
         f' model are {100 * n["c44"]["new"]:.0f}% faster than those of the'
         ' measured elastic constants. phonondb gives'
@@ -671,7 +684,9 @@ def validation():
         return (
             f'X-ray diffraction on a single crystal at 293 K, corrected for'
             ' thermal diffuse scattering (Vidal-Valat et al.):'
-            f' {v[el][0]:.4f}({10000 * v[el][1]:.0f}) Aa^2. {fn} gives'
+            f' {v[el][0]:.4f}({10000 * v[el][1]:.0f}) Aa^2, but repeating'
+            ' the refinement with other cut-offs moved the B by 5 to 7%,'
+            f' more than the quoted errors. {fn} gives'
             f' {m( "new", el )} Aa^2 at 293 K ({dm( "new", el )}), phonondb'
             f' {m( "pdb", el )} ({dm( "pdb", el )}), the Materials Project'
             f' {m( "mp", el )} ({dm( "mp", el )}) and the shell model I'

@@ -658,8 +658,9 @@ inelastic scattering in the incoherent approximation, and there it gives \
 and Palevsky 1953 at 300 K from 9.2 to 21.8 Aa (0.76 to 1.40 b against \
 0.54 to 0.98 b), 1.6 times at 100 K and 1.8 times at 500 K. All the VDOS \
 curves compared (the curve of Keinert et al. 1992 alone, a Debye model, \
-the force constants of Smith 1967) give the same within 6%, so the excess \
-comes from the approximation, not from the VDOS. The sample of Hughes and \
+the force constants of Smith 1967) give ratios within 10% of each other at \
+300 K (13% at 100 K), so the excess comes from the approximation, not \
+from the VDOS. The sample of Hughes and \
 Palevsky did not scatter as a powder: at the edge of the 012 reflection \
 (6.6 Aa), where the curve of a polycrystal rises by 7.4 b, their cross \
 section rises by only 0.15 b at 300 K (0.35 b at 100 K), so it was a \
@@ -728,7 +729,7 @@ note = "single crystal"
 kind = "total_xs"
 title = "epithermal neutrons"
 cfg = [""]
-comment = "Above 0.3 eV the cross section is 2.1 and 2.3% below the precise \
+comment = "Above 0.3 eV the cross section is 2.0 and 2.3% below the precise \
 measurements of Waschkowski and Koester 1976 at 1.26 and 5.19 eV (9.257 \
 and 9.283 b, against 9.07 b), as are those of Koester et al. 1988 and 1995 \
 (EXFOR 22104004, 22716006, not in the plot as their extra columns are not \
@@ -769,13 +770,16 @@ extra = true
 kind = "heat_capacity"
 title = "heat capacity"
 cfg = [""]
-comment = "Below 2.1 meV the VDOS of {fn} follows E^2, as the heat \
-capacity measured from 1 to 2 K requires (Debye temperature 120 K at \
-0 K). Above 3.0 meV it is the curve of Keinert et al. 1992, which near \
+comment = "Below 2.1 meV the VDOS of {fn} follows the E^2 law of the \
+Debye temperature at 0 K from the heat capacity measured at 1 to 2 K \
+(120 K). Above 3.0 meV it is the curve of Keinert et al. 1992, which near \
 2 meV is twice that limit, and a straight line joins the two. The point \
-2.1 meV gives the best fit to the heat capacities from 1 to 30 K: within \
-5% there (1.9% rms). The curve of Keinert et al. alone, linear in E below 2 \
-meV, gives 83% too much at 2 K and 31% at 5 K. From 60 to 298 K {fn} is within \
+2.1 meV gives the best fit to the heat capacities from 1 to 30 K: 2.2% rms, \
+from -3.6 to +7.8%, against a stated accuracy of 0.5%. The largest \
+deviation is at 1 K, where linear interpolation between the points of the \
+0.2 meV grid of the file adds 4%. The curve of Keinert et al. alone, linear \
+in E from 0.2 to 0.8 meV and about twice the E^2 limit from 1.4 to 2 meV, \
+gives 87% too much at 2 K and 32% at 5 K. From 60 to 298 K {fn} is within \
 4% of Anderson 1930 (whose values scatter by about 2%), and Cp - Cv is about \
 1% at 298 K."
 xmin = 1

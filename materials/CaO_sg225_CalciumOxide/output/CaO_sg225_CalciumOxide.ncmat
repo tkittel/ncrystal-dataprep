@@ -37,12 +37,15 @@ NCMAT v8
 # scattering at 293K and to the elastic and dielectric constants. It gives
 # their measured frequencies with an rms deviation of 0.28THz. Below 2meV the
 # curves follow the E^2 law of sound waves. Their harmonic heat capacity
-# differs from the measured one [2] by -2.2% at 60K, +1.8% at 100K and +1.1%
-# at 200K, and their entropy from that of NIST-JANAF [3] by +0.5% at 298.15K.
-# The curves describe the phonons at room temperature: the transverse sound
-# waves of the model are 14% faster than those of the measured elastic
-# constants, so below 40K its heat capacity is too low (-36% at 20K). Their
-# mean squared displacements at 293K are 0.0045 (Ca) and 0.0054Aa^2 (O).
+# differs from the measured one [2] by -2.2% at 60K, +1.8% at 100K, +2.6% at
+# 130K and +1.1% at 200K. It lies above the measured one by more than its
+# uncertainty (0.8%) from 90 to 220K, which a harmonic heat capacity can not,
+# so the curves do not agree with the measurements within their uncertainties.
+# Their entropy differs from that of NIST-JANAF [3] by +0.5% at 298.15K. The
+# curves describe the phonons at room temperature: the transverse sound waves
+# of the model are 14% faster than those of the measured elastic constants, so
+# below 40K its heat capacity is too low (-35% at 20K). Their mean squared
+# displacements at 293K are 0.0045 (Ca) and 0.0054Aa^2 (O).
 #
 # X-ray diffraction on a single crystal at 293K, corrected for thermal diffuse
 # scattering, gives mean squared displacements of 0.0044 (Ca) and 0.0056Aa^2

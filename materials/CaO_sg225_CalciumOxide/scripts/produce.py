@@ -106,8 +106,12 @@ neutron scattering at 293K and to the elastic and dielectric constants. It
 gives their measured frequencies with an rms deviation of {rms:.2f}THz.
 Below {emin:g}meV the curves follow the E^2 law of sound waves. Their
 harmonic heat capacity differs from the measured one [GM] by {c60:+.1%} at
-60K, {c100:+.1%} at 100K and {c200:+.1%} at 200K, and their entropy from
-that of NIST-JANAF [JANAF] by {s298:+.1%} at 298.15K. The curves describe
+60K, {c100:+.1%} at 100K, {cmax:+.1%} at {tmax:.0f}K and {c200:+.1%} at
+200K. It lies above the measured one by more than its uncertainty (0.8%)
+from {tlo:.0f} to {thi:.0f}K, which a harmonic heat capacity can not, so
+the curves do not agree with the measurements within their uncertainties.
+Their entropy differs from that of NIST-JANAF [JANAF] by {s298:+.1%} at
+298.15K. The curves describe
 the phonons at room temperature: the transverse sound waves of the model
 are {c44:.0%} faster than those of the measured elastic constants, so
 below 40K its heat capacity is too low ({c20:+.0%} at 20K). Their mean
@@ -204,6 +208,17 @@ def gmelin_ratio( f, t ):
     # Harmonic Cv of data file f over Cp of Gmelin at t - 1.
     T, cp = gmelin()
     return 2 * compare.cv_file( f, [ t ] )[0] / cp[t == T][0] - 1
+
+def cv_excess( f ):
+    # Largest Cv/Cp(Gmelin) - 1 of data file f from 60 to 300K, its
+    # temperature, and the range where it exceeds the 0.8% uncertainty.
+    T = gmelin()[0]
+    T = T[( T >= 60 ) & ( T <= 300 )]
+    r = np.array( [ gmelin_ratio( f, t ) for t in T ] )
+    above = T[r > 0.008]
+    return { 'cmax' : r.max(), 'tmax' : T[r.argmax()],
+             'tlo' : above.min() if len( above ) else 0,
+             'thi' : above.max() if len( above ) else 0 }
 
 def janaf_ratio( f, t, col ):
     # Harmonic Cv (col 1) or entropy (col 2) of data file f over NIST-JANAF
@@ -304,7 +319,7 @@ def write( curves, dyn, filenames, ecut = 0.002, **kw ):
         c20 = gmelin_ratio( f, 20 ), c60 = gmelin_ratio( f, 60 ),
         c100 = gmelin_ratio( f, 100 ), c200 = gmelin_ratio( f, 200 ),
         s298 = janaf_ratio( f, 298.15, 2 ), mca = m['Ca'], mo = m['O'],
-        vca = v['Ca'][0], vo = v['O'][0], **kw )
+        vca = v['Ca'][0], vo = v['O'][0], **cv_excess( f ), **kw )
     comp = composer( text( txt ), curves, ecut )
     for x in filenames:
         matutils.write_ncmat( comp, x, where = 'output' )

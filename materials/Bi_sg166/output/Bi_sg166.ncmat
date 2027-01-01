@@ -25,21 +25,24 @@ NCMAT v8
 #
 # The VDOS curve above 3.0meV is that of [2], an average of the phonon spectra
 # compiled by W. Kress (Physik Daten 26-1, Fachinformationszentrum Karlsruhe,
-# 1987). Below 2.1meV it follows E^2, as the heat capacity measured from 1 to
-# 2K requires (Debye temperature 120K at 0K [3]), and a straight line joins
-# the two parts between 2.1 and 3.0meV. The point 2.1meV gives the best fit to
-# the heat capacity measured from 1 to 30K [3] (within 1.9% rms, 5% at most).
-# The curve of [2] alone is linear in E below 2meV and twice the E^2 limit
-# there, which puts the heat capacity 31% above the measured one at 5K and the
-# mean squared displacement 18% above the measured one at 298K. With the E^2
-# limit, the mean squared displacement is 0.0186Aa^2 at 298K and 0.0064Aa^2 at
-# 100K, against 0.01890(12) and 0.00636(14)Aa^2 from single crystal X-ray
-# diffraction [1], which were not used to make the curve. The harmonic heat
-# capacity is within 4% of that measured from 60 to 298K [4] (Cp - Cv is about
-# 1%). The force constant models of [5], fitted to the phonons measured along
-# the trigonal axis [6], are 13 to 15% (rms) from the phonons measured in all
-# three directions (14 to 19% in the two other directions), with mean squared
-# displacements 29 to 34% above the measured ones.
+# 1987). Below 2.1meV it follows the E^2 law of the Debye temperature at 0K
+# from the heat capacity measured at 1 to 2K (120K [3]), and a straight line
+# joins the two parts between 2.1 and 3.0meV. The point 2.1meV gives the best
+# fit to the heat capacity measured from 1 to 30K [3]: 2.2% rms, from -3.6 to
+# +7.8% (at 1K, where linear interpolation between the points of the 0.2meV
+# grid adds 4%), against a stated accuracy of 0.5%. The curve of [2] alone
+# lies above the E^2 limit below 2meV (linear in E from 0.2 to 0.8meV, 1.8 to
+# 2.0 times the limit from 1.4 to 2meV), which puts the heat capacity 32%
+# above the measured one at 5K and the mean squared displacement 18% above the
+# measured one at 298K. With the E^2 limit, the mean squared displacement is
+# 0.0186Aa^2 at 298K and 0.0064Aa^2 at 100K, against 0.01890(12) and
+# 0.00636(14)Aa^2 from single crystal X-ray diffraction [1], which were not
+# used to make the curve. The harmonic heat capacity is within 4% of that
+# measured from 60 to 298K [4] (Cp - Cv is about 1%). The force constant
+# models of [5], fitted to the phonons measured along the trigonal axis [6],
+# are 13 to 15% (rms) from the phonons measured in all three directions (14 to
+# 19% in the two other directions), with mean squared displacements 29 to 34%
+# above the measured ones.
 #
 # The shape of the anisotropic displacements (uij) is from the single crystal
 # X-ray refinement of [1] at 298K (U33/U11 = 0.845). Only the shape is used,
@@ -55,9 +58,10 @@ NCMAT v8
 # polycrystals measured at 300K [7] is 0.54 to 0.98b from 9.2 to 21.8Aa,
 # against 0.76 to 1.40b from NCrystal, so the calculated inelastic part is 2.0
 # times the measured one (1.6 at 100K, 1.8 at 500K). All VDOS curves compared,
-# including the force constants of [5] and a Debye model, give the same within
-# 6%: the excess comes from the approximation, not from the VDOS. For Bi
-# filters of cold neutrons, use measured cross sections.
+# including the force constants of [5] and a Debye model, give ratios within
+# 10% of each other at 300K (13% at 100K): the excess comes from the
+# approximation, not from the VDOS. For Bi filters of cold neutrons, use
+# measured cross sections.
 #
 # References:
 #  [1]: "From a volatile molecular precursor to twin-free single crystals

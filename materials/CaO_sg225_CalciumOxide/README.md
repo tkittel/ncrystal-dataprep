@@ -11,11 +11,18 @@
   It gives the measured phonons with an rms deviation of 0.28 THz, Cv
   within 2.6% of the measured Cp (Gmelin 1969) from 60 to 300K, the
   entropy of NIST-JANAF at 298.15K within 0.5%, and the displacements of
-  Vidal-Valat et al. 1978 (X-ray, single crystal, 293K) within 2.3%. The
+  Vidal-Valat et al. 1978 (X-ray, single crystal, 293K) within 2.3%.
+  **No candidate agrees with the measurements within their
+  uncertainties**, this one included: its Cv is above the measured Cp
+  by more than its uncertainty (0.8%) from 90 to 220K (up to +2.6% at
+  130K), which a harmonic Cv can not be, and 35 to 42% below it at 4 to
+  20K. It also gives 9.0 to 9.7% less scattering than the file beyond
+  the Bragg cut-off at 293K (6 to 10 Aa), 6 to 7% less than any other
+  candidate, with no measurement to check it. The
   curves of the file are 14 to 31% above the measured Cp from 40 to 100K,
   +8.2% in entropy at 298.15K and +27% (Ca) and +14% (O) in msd. The weak
   point of the shell model II: transverse sound waves 11 to 14% faster than those of the
-  ultrasonic elastic constants, so Cv is 36 to 42% too low below 20K.
+  ultrasonic elastic constants, so Cv is 35 to 42% too low below 20K.
 - Alternatives compared (validation page, extra data files): phonondb
   mp-2605 with Born charges, the Materials Project mp-2605 force constants
   and the shell model I of the same paper. phonondb and the shell model I
@@ -150,7 +157,7 @@ decided in `elements/Ca`), which lowers the scattering of CaO by about
   the eight points below 5.0 THz were left out of the fit (second order
   resolution effects shift them up) and replaced by the elastic
   constants.
-- G. Vidal-Valat, J.-P. Vidal and K. Kurki-Suonio, Acta Cryst. A34
+- G. Vidal-Valat, J. P. Vidal and K. Kurki-Suonio, Acta Cryst. A34
   (1978) 594: X-ray diffraction on a single crystal of CaO at room
   temperature (293K), corrected for thermal diffuse scattering:
   temperature factors B+ = 0.35(1) Aa^2 (Ca) and B- = 0.44(1) Aa^2 (O)
@@ -238,7 +245,7 @@ the fit, which lie above the elastic constants line (see the dispersion
 plot). TO and LO at Gamma: 9.04 and 16.64 THz (measured: TO 8.8(4) THz at
 zeta = 0, LO 16.40(25) and 16.3(5) THz at zeta = 0.2).
 
-The VDOS curves of both models have VDOS/E^2 constant within 2% from 2
+The VDOS curves of both models have VDOS/E^2 constant within 3% from 2
 to 4.5 meV on the 100^3 mesh, so they start at 2 meV and NCrystal extends
 them as E^2 below. msd at 293K from the curves: model II Ca 0.00451, O
 0.00545 Aa^2, model I Ca 0.00511, O 0.00616 Aa^2.
@@ -278,16 +285,24 @@ follows Gmelin below 300K), per mol of atoms:
 | Cv/Cp-1 | 10 K | 20 K | 40 K | 60 K | 100 K | 200 K | 300 K |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | NCrystal 4.4.6 | +18.6% | +19.5% | +30.6% | +21.5% | +14.1% | +5.2% | +0.5% |
-| shell model II | -42.2% | -35.6% | -8.1% | -2.2% | +1.8% | +1.1% | -1.4% |
-| shell model I | -18.9% | -10.3% | +19.2% | +16.0% | +10.6% | +3.9% | -0.2% |
-| phonondb | -21.3% | -13.9% | +10.8% | +12.0% | +11.0% | +4.3% | +0.0% |
-| Materials Project | -33.7% | -23.2% | +8.2% | +11.1% | +10.3% | +4.0% | -0.1% |
+| shell model II | -41.9% | -35.5% | -8.1% | -2.2% | +1.8% | +1.1% | -1.4% |
+| shell model I | -18.5% | -10.1% | +19.3% | +16.0% | +10.6% | +3.9% | -0.2% |
+| phonondb | -20.9% | -13.8% | +10.8% | +12.0% | +11.0% | +4.3% | +0.0% |
+| Materials Project | -33.4% | -23.1% | +8.3% | +11.1% | +10.3% | +4.0% | -0.1% |
+
+The shell model II is above the measured Cp from 90 to 250K, by more
+than the uncertainty of Gmelin (below 0.8%) from 90 to 220K: +2.0% (90
+K), +1.8% (100 K), +2.2% (110 K), +2.4% (120 K), +2.6% (130 K), +1.9%
+(140 K), +1.7% (150 K), +1.1% (200 K). A harmonic Cv above the measured
+Cp is wrong, so it does not agree with the measurements within their
+uncertainties, nor does any other candidate (they are 10 to 16% above Cp
+at 60 to 100K).
 
 Apparent Debye temperatures: Gmelin gives 605(2) K at 0 K (and 554 to
 587 K from 60 to 250K from the table), the measured elastic constants
 give 644 K (Christoffel equation, room temperature values). At 2K the
-curves give 561 K (NCrystal 4.4.6), 713 K (shell model II), 636 K (shell
-model I), 642 K (phonondb) and 685 K (Materials Project). The measured Cp
+curves give 561 K (NCrystal 4.4.6), 714 K (shell model II), 637 K (shell
+model I), 643 K (phonondb) and 685 K (Materials Project). The measured Cp
 at 4 to 8K is thus about 20% above what the sound waves of the elastic
 constants give. A contribution of the sintered sample (CaO takes up
 water and CO2) is possible, but was not checked.
@@ -299,10 +314,12 @@ CaO), 1.2% of Cp at 298.15K, close to the spread of the candidates there
 (1.4% without the NCrystal 4.4.6 curves), so the validation plot ends at
 300K.
 
-Entropy against NIST-JANAF, and the mean change of the phonon energies
-that gives the measured entropy (`thermo.svg`): at 100, 298.15 and 1000K
-NCrystal 4.4.6 +7.8%, +7.8%, +0.7%, shell model II -0.8%, +0.5%, -5.9%,
-phonondb +4.4%, +5.5%, -1.3%. The harmonic entropy at 298.15K is +8.2%
+The mean change of the phonon energies of each curve that gives the
+entropy of NIST-JANAF (`thermo.svg`): at 100, 298.15 and 1000K NCrystal
+4.4.6 +7.8%, +7.8%, +0.7%, shell model II -0.8%, +0.5%, -5.9%, phonondb
++4.4%, +5.5%, -1.3%. The harmonic entropy itself is +19.0%, -1.9%,
++10.9% and +9.7% from NIST-JANAF at 100K (file, shell model II,
+phonondb, Materials Project). The harmonic entropy at 298.15K is +8.2%
 (file), +0.5% (shell model II), +5.9% (phonondb), +5.4% (Materials
 Project) from NIST-JANAF.
 
@@ -311,15 +328,27 @@ Project) from NIST-JANAF.
 ### Displacements
 
 Vidal-Valat et al. 1978 (X-ray, single crystal, TDS corrected, 293K):
-U(Ca) = 0.00443(13), U(O) = 0.00557(13) Aa^2. At 293K:
+U(Ca) = 0.00443(13), U(O) = 0.00557(13) Aa^2, from B = 0.35(1) and
+0.44(1) Aa^2 (Table 2). On the same page (p. 596) they repeat the
+refinement with cut-offs from 0.6 to 1.1 1/Aa in sin(theta)/lambda and
+find the B moving by +-5 to 7%, "the inaccuracy of the B values due to
+random errors", larger than the quoted errors. The crystals were grown
+by arc fusion and quenched to make them mosaic, with "a large number of
+lattice defects" (p. 595), and no extinction correction was applied (a
+test correction changed the first reflections by 1 to 2%, pp. 595 to
+596). sigma below is the quoted error, sigma(6%) 6% of the value. At
+293K:
 
 | | Ca | O |
 | --- | --- | --- |
-| NCrystal 4.4.6 | 0.00562 (+26.8%, +9.4 sigma) | 0.00636 (+14.1%, +6.2 sigma) |
-| shell model II | 0.00451 (+1.7%, +0.6 sigma) | 0.00545 (-2.3%, -1.0 sigma) |
-| shell model I | 0.00511 (+15.3%) | 0.00616 (+10.4%) |
-| phonondb | 0.00502 (+13.2%) | 0.00605 (+8.5%) |
-| Materials Project | 0.00491 (+10.8%) | 0.00590 (+5.9%) |
+| NCrystal 4.4.6 | 0.00562 (+26.8%, +9.4 sigma, +4.5 sigma(6%)) | 0.00636 (+14.1%, +6.2 sigma, +2.3 sigma(6%)) |
+| shell model II | 0.00451 (+1.7%, +0.6 sigma, +0.3 sigma(6%)) | 0.00545 (-2.3%, -1.0 sigma, -0.4 sigma(6%)) |
+| shell model I | 0.00511 (+15.3%, +2.5 sigma(6%)) | 0.00616 (+10.4%, +1.7 sigma(6%)) |
+| phonondb | 0.00502 (+13.2%, +2.2 sigma(6%)) | 0.00605 (+8.5%, +1.4 sigma(6%)) |
+| Materials Project | 0.00491 (+10.8%, +1.8 sigma(6%)) | 0.00590 (+5.9%, +1.0 sigma(6%)) |
+
+So the data favour the shell model II, but with the spread of 5 to 7%
+the others are 1.0 to 2.5 sigma(6%) off, and the file 2.3 to 4.5.
 
 ![msd](results/plots/msd.svg)
 
@@ -338,14 +367,24 @@ and other lattice dynamics) were found otherwise.
 No measured total cross sections of CaO were found (see Sources). The
 proposed curves change the total cross section of the file by -0.1%,
 +0.2%, -0.4% and -2.7% at 1, 2, 4 and 6 Aa at 293K (within 0.3% at 77K),
-and the coherent elastic one by +7.1% (1 Aa) and +2.1% (2 Aa) at 293K:
+and the coherent elastic one by +7.1% (1 Aa) and +2.1% (2 Aa) at 293K.
+Beyond the Bragg cut-off (5.55 Aa) absorption grows as 1/v and hides the
+change of the scattering: the scattering cross section alone of the
+proposed file is 9.7%, 9.2% and 9.0% below that of the file at 6, 8 and
+10 Aa at 293K (7.5 to 8.6% at 77K), where phonondb is 2.7 to 3.1%, the
+Materials Project 3.5 to 4.1% and the shell model I 2.4 to 2.7% below.
+So the shell model II gives 6 to 7% less cold-neutron scattering than
+every other candidate, from its fewer low-energy phonons (transverse
+sound waves 11 to 14% fast, Cv 35 to 42% low below 20K) and its smaller
+msd. No measured cross section decides it:
 
 ![Total cross sections](results/plots/xs.svg)
 
 ## Open issues
 
-- The VDOS (open.json): shell model II proposed, phonondb the main
-  alternative. A shell model refitted to Table 1 with the elastic
+- The VDOS (open.json): no candidate agrees with the measurements within
+  their uncertainties. Shell model II proposed as the closest, phonondb
+  the main alternative. A shell model refitted to Table 1 with the elastic
   constants enforced (or a Born-von Karman fit) could combine the right
   sound waves with the measured optical branches, not made.
 - The header update if the curves are kept (open.json).

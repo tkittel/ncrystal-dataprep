@@ -10,10 +10,11 @@ changes:
   Debye limit of the heat capacity measured by Cetas et al. 1969 (Debye
   temperature 120 K at 0 K) up to 2.1 meV, joined by a straight line to the
   curve at 3.0 meV. 2.1 meV is fitted to the heat capacity measured from 1
-  to 30 K (1.9% rms). The mean squared displacement (msd) then agrees with
+  to 30 K (2.2% rms, from -3.6 to +7.8%, against the stated accuracy of
+  0.5%). The mean squared displacement (msd) then agrees with
   the single crystal X-ray Ueq of Wei et al. 2019 within 1.6% (298 K) and
   0.8% (100 K), without having been fitted to it. The curve of NCrystal
-  4.4.6 gives 18 and 20% too much, and its heat capacity is 83% too high at
+  4.4.6 gives 18 and 20% too much, and its heat capacity is 87% too high at
   2 K. Above 3.0 meV the curve keeps its shape (scaled by 1.009 so that
   the whole has unit area).
 - uij added, shape from Wei et al. 2019 at 298 K (U33/U11 = 0.845).
@@ -31,7 +32,8 @@ VDOS curve of NCrystal 4.4.6, until the VDOS is decided.
 The main limit of the file for its main use is not the VDOS: below the
 Bragg cut-off (7.9 Aa) NCrystal's incoherent approximation gives 2.0 times
 the inelastic cross section measured on polycrystals at 300 K (1.6 at
-100 K, 1.8 at 500 K), and all VDOS candidates give the same within 6%.
+100 K, 1.8 at 500 K), and all VDOS candidates give ratios within 10% of
+each other at 300 K (1.96 to 2.15, 13% at 100 K).
 
 ## Review of the existing file
 
@@ -42,9 +44,13 @@ the inelastic cross section measured on polycrystals at 300 K (1.6 at
   Their table of effective temperatures (77, 293.6, 500 K: 88.87, 296.85,
   501.91 K) matches what NCrystal gives for the file (88.85, 296.85,
   501.91 K), so the file has their curve.
-- The curve is linear in E from 0.2 meV, and twice the Debye limit of the
-  measured heat capacity between 1.4 and 2 meV. Its heat capacity is
-  +205% (1 K), +83% (2 K), +42% (4 K), +31% (5 K), +11% (8 K), +5% (10 K)
+- Below 2 meV the curve lies above the Debye limit of the measured heat
+  capacity: linear in E from 0.2 to 0.8 meV (5.2, 2.6, 1.7 and 1.3 times
+  the limit at 0.2, 0.4, 0.6 and 0.8 meV), then rising faster than E^2,
+  to 1.5 times the limit at 1.0 meV and 1.8 to 2.0 times from 1.4 to
+  2 meV. The linear part gives the excess msd, the factor of about 2 near
+  2 meV the excess heat capacity at 2 to 8 K. Its heat capacity is
+  +207% (1 K), +87% (2 K), +43% (4 K), +32% (5 K), +11% (8 K), +5% (10 K)
   against Cetas et al. 1969, and within 1% from 15 to 30 K.
 - msd at 100 and 298 K: 0.00764 and 0.02227 Aa^2, against the Ueq
   0.00636(14) and 0.01890(12) of Wei et al. 2019 (+20%, +18%).
@@ -148,8 +154,8 @@ part below the Bragg cut-off against Hughes and Palevsky 1953 at 300 K):
 
 | VDOS | msd 100 K | msd 298 K | Cv 2 K | Cv 5 K | Cv 20 K | below cut-off |
 |------|-----------|-----------|--------|--------|---------|---------------|
-| Keinert et al. 1992 (NCrystal 4.4.6) | +20.1% | +17.8% | +83% | +31% | 0% | 2.02 |
-| proposed: Keinert et al. with Debye limit below 2.1 meV | +0.8% | -1.6% | -3% | +2% | -2% | 1.96 |
+| Keinert et al. 1992 (NCrystal 4.4.6) | +20.1% | +17.8% | +87% | +32% | 0% | 2.02 |
+| proposed: Keinert et al. with Debye limit below 2.1 meV | +0.8% | -1.6% | 0% | +3% | -2% | 1.96 |
 | Debye model of 105.0 K (fitted to the msd at 298 K) | +2.3% | -0.1% | +46% | -11% | +14% | 2.08 |
 | Smith 1967, 4NN axially symmetric model | +31.1% | +28.9% | +100% | +52% | +16% | 2.15 |
 | Smith 1967, 2NN Born-von Karman model | +34.3% | +32.0% | +109% | +62% | +19% | (no file) |
@@ -159,13 +165,23 @@ part below the Bragg cut-off against Hughes and Palevsky 1953 at 300 K):
   e_a, a straight line to the curve of Keinert et al. at e_b = 3.0 meV,
   and that curve above, scaled so that the whole has unit area (by
   1.009). e_a was scanned from 1.0 to 2.9 meV against the 38 heat
-  capacities of Cetas et al. (1 to 30 K): 2.1 meV gives 1.9% rms (4.9% at
-  most), 2.0 and 2.2 meV give 2.3 and 3.2%. e_b from 2.4 to 3.4 meV changes
+  capacities of Cetas et al. (1 to 30 K): 2.1 meV gives 2.2% rms (7.8% at
+  most, at 1 K), 2.0 and 2.2 meV give 2.9 and 3.1%. The heat capacity
+  is NCrystal's, with the curve linear between the points of the 0.2 meV
+  grid: at 1 K (kT 0.086 meV) this raises it by 4.3% above that of an
+  exact E^2 law, and the file gives an equivalent Debye temperature of
+  118.3 K at 1 K and 119.0 K at 2 K. Against Cetas et al. the proposed
+  curve is +7.8% (1 K), +4.4% (1.5 K), 0.0% (2 K), -3.6% (3 K), +3.4%
+  (6 K), -2.1% (13 to 16 K) and -0.1% (30 K). So its Cv lies above the
+  measured Cp, beyond the stated accuracy of 0.5%, at 1 to 1.5 K and
+  4 to 8 K. At 1 K the electronic term matters: with gamma 7 or
+  51 uJ/(K^2 mol) (Table VI) instead of 29, the deviation is +5.7 or
+  +10.1%. e_b from 2.4 to 3.4 meV changes
   the msd at 298 K by less than 0.2%. 120 K is the Debye temperature at
   0 K of Phillips and Taylor as quoted in Table VI of Cetas et al. (120.4,
   120.6 K) and of their Table III at 1 K (120.5 K). Their own fit from 1.1
   to 2 K gives 123.4 K, with which the heat capacity at 1 to 2 K would be
-  7 to 10% lower.
+  8% lower.
 - The msd was not used to make the curve, so its agreement with Wei et
   al. (within 1.6%) is an independent test. The Debye model of 105.0 K is
   fitted to it and agrees as well, but fails the heat capacity (+54% at
@@ -208,7 +224,7 @@ part below the Bragg cut-off against Hughes and Palevsky 1953 at 300 K):
   expected from the softening of the phonons with temperature (about 5%
   from 2 to 300 K, Mao et al. 2025, -3R x 0.05 = -1.2 J/(K mol) at most at
   298 K). S(30 K) from Cp/T of Cetas et al. is 7.727 J/(K mol), against
-  7.644 (proposed, -1.1%) and 7.897 (Keinert et al. alone, +2.2%).
+  7.646 (proposed, -1.0%) and 7.900 (Keinert et al. alone, +2.2%).
 - Trade-offs: a single harmonic VDOS can not follow the softening of about
   5% from 2 to 300 K (Mao et al. 2025). The low-energy end is fixed at
   0 K (heat capacity at 1 to 30 K), the rest is a room temperature
@@ -253,7 +269,8 @@ Total cross sections (`scripts/plots.py`, input EXFOR files):
   297 K) below 1.3 meV 0.55 to 0.70 b against 0.71 to 0.87 b (same limit),
   above 2 meV peaks from Bragg reflections of the crystals. At 77 K
   (12675003) the lowest values, 0.30 to 0.35 b from 1.2 to 2.1 meV, are
-  15 to 35% above the curve. Grabcev et al. 1979 (EXFOR 30528008): at
+  15 to 35% above the curve, and from 0.57 to 6.9 meV measured/calculated
+  is 1.80 on average (NCrystal 4.4.6: 1.63). Grabcev et al. 1979 (EXFOR 30528008): at
   297 K measured/calculated 0.89 to 1.70 (proposed) and 0.83 to 1.47
   (Keinert et al. alone) from 2.3 to 84 meV, scattered by Bragg peaks,
   at 80 K 1.18 to 1.59 (0.99 to 1.34). With its smaller msd the proposed
@@ -261,9 +278,9 @@ Total cross sections (`scripts/plots.py`, input EXFOR files):
   excess at 80 K is residual Bragg scattering or coherent effects is not
   decided by these data. EXFOR 30528008 holds both temperatures in one
   subentry, which ncrystal-datalib can not show yet.
-- Epithermal: NCrystal gives 9.07 b from 0.3 to 10 eV, 2.1% and 2.3%
+- Epithermal: NCrystal gives 9.07 b from 0.3 to 10 eV, 2.0% and 2.3%
   below Waschkowski and Koester 1976 (EXFOR 20603008) at 1.26 and
-  5.19 eV, and 2.4% below Koester et al. 1988 at 18.8 eV (EXFOR 22104004).
+  5.19 eV, and 2.3% below Koester et al. 1988 at 18.8 eV (EXFOR 22104004).
   NCrystal's coherent scattering length 8.532 fm is measured at zero
   momentum transfer and includes the neutron-electron scattering, which
   the free cross section at eV energies lacks: 2 Z |b_ne| / b = 2 x 83 x

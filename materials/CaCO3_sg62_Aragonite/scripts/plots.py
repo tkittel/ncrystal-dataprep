@@ -381,6 +381,18 @@ def thermo_numbers():
                       compare.softening_file( f, T, S ) ) )
     return list( T ), out
 
+def o1_over_o2():
+    # Ueq of O1 over that of O2, minus 1: the Materials Project (phonopy, the
+    # mesh of the uij) and the refinements of Bevan et al. and Jarosch and
+    # Heger.
+    meas = uij_compare.measured()
+    u = { 'Materials Project' :
+          uij_compare.calculated()[0]['Materials Project'],
+          'Bevan 2002' : meas['Bevan 2002'],
+          uij_compare.NEUTRON : meas[uij_compare.NEUTRON] }
+    return { k : float( np.trace( v['O1'] ) / np.trace( v['O2'] ) - 1 )
+             for k, v in u.items() }
+
 def uij_comment():
     # The shapes of the uij against the refinements (scripts/uij_compare.py),
     # for the comments of the msd plots, which can not show them.
@@ -459,11 +471,18 @@ def validation():
         f' {pct( sr[at[100]] )} at 100 K, that of phonondb'
         f' {pct( srpd[at[30]] )} and {pct( srpd[at[100]] )}, as they have too'
         ' many modes below about 5 meV. The entropy implies phonon energies'
-        f' {pct( s[at[298.15]] )} above those of {fn} at 298.15 K and'
-        f' {pct( s[at[1000]] )} at 1000 K (phonondb'
-        f' {pct( spd[at[298.15]] )} and {100 * spd[at[1000]]:+.1f}%).' )
+        f' {100 * s[at[298.15]]:+.1f}% from those of {fn} at 298.15 K and'
+        f' {100 * s[at[1000]]:+.1f}% at 1000 K (phonondb'
+        f' {100 * spd[at[298.15]]:+.1f}% and {100 * spd[at[1000]]:+.1f}%).' )
     avg = { 'Ca' : '', 'C' : '', 'O' : ', averaged over its sites by'
             ' multiplicity (4c and 8d)' }
+    o12 = o1_over_o2()
+    same = { 'Ca' : '', 'C' : '', 'O' : (
+        ' NCrystal gives O1 and O2 the same Ueq (one VDOS per element),'
+        ' while the phonons of the Materials Project give O1'
+        f' {o12["Materials Project"]:.0%} above O2, and the refinements of'
+        f' Bevan et al. 2002 and Jarosch and Heger 1986'
+        f' {o12["Bevan 2002"]:.0%} and {o12[uij_compare.NEUTRON]:.0%}.' ) }
     msd_comment = { e : (
         f'Ueq of {e}{avg[e]}, from the anisotropic displacements of three'
         ' X-ray refinements at room temperature (without uncertainties in the'
@@ -477,7 +496,8 @@ def validation():
         f' {m[e]:.4f} Aa^2 at 293 K ({vs( m, e )}), phonondb {mpd[e]:.4f}'
         f' Aa^2 ({vs( mpd, e )}). Pokroy et al. 2007 (COD 4001361 and'
         ' 4001363) are left out: a study of biogenic aragonite, whose COD'
-        ' entries do not say which sample they are.' + uij_comment() )
+        ' entries do not say which sample they are.' + same[e]
+        + uij_comment() )
         for e in elements }
     ids = { 'Antao 2009' : 'antao2009_aragonite',
             'Dal Negro 1971' : 'dalnegro1971_aragonite',

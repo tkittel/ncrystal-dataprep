@@ -29,13 +29,13 @@ NCMAT v8
 # PAW pseudopotential made for LDA with the recipe of pslibrary 1.0.0 [2] (60
 # Ry cutoff), a k-point mesh of 12x12x4, force constants from a q-point grid
 # of 12x12x2, and Phonopy [3]. How it was done: [4]. Against the phonons
-# measured by Nicklow et al. [5]: interlayer shear modes within 4% (12% low at
-# A), compression modes 5 to 7% low, in-plane branches close, but the bending
-# branch too low near Gamma (by 11 to 37% below xi=0.1, 13% at the first point
-# of the q-point grid, xi=1/12), which raises the displacements along c. Its
-# harmonic heat capacity differs from the measured one [6] by -3% at 20K, +13%
-# at 30K, +11% at 60K, +1.1% at 100K and -0.2% at 300K. Its mean squared
-# displacement at 293K is 0.0078Aa^2 (Ueq of [7]: 0.0068Aa^2).
+# measured by Nicklow et al. [5]: interlayer shear modes 4% low at Gamma and
+# 12% low at A, compression modes 5 to 7% low, in-plane branches close, but
+# the bending branch too low near Gamma (by 11 to 37% below xi=0.1, 13% at the
+# first point of the q-point grid, xi=1/12), which raises the displacements
+# along c. Its harmonic heat capacity differs from the measured one [6] by -3%
+# at 20K, +14% at 30K, +11% at 60K, +1.1% at 100K and -0.2% at 300K. Its mean
+# squared displacement at 293K is 0.0078Aa^2 (Ueq of [7]: 0.0068Aa^2).
 #
 # The anisotropic displacements (uij) have the shape of those of the X-ray
 # charge density refinement at 293K with extinction corrections of Chen,

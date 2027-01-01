@@ -591,6 +591,19 @@ def summary():
         print( line )
     u = produce.uij_measured()['C1']
     r = u[2] / u[0]
+    for t1, t2, d33, l33, h33, d11, l11, h11 in ludsteck():
+        if t1 == 300:
+            print( f'Ludsteck 300-{t2:g}K: dUeq {( 2 * d11 + d33 ) / 3:.4f}'
+                   f' ({( 2 * l11 + l33 ) / 3:.4f}-'
+                   f'{( 2 * h11 + h33 ) / 3:.4f})' )
+    for lbl, f in dyn():
+        m = { t : review.msd_at( f, t )['C'] for t in ( 300, 1150, 1750,
+                                                        2150 ) }
+        print( f'{lbl}: rise of Ueq (dU11 with the shape of the file) from'
+               ' 300K to 1150, 1750, 2150K: ' + ', '.join(
+                   f'{m[t] - m[300]:.4f}'
+                   f' ({3 * ( m[t] - m[300] ) / ( 2 + r ):.4f})'
+                   for t in ( 1150, 1750, 2150 ) ) )
     for lbl, f in dyn():
         m = [ review.msd_at( f, t )['C'] for t in ( 300, 1150, 2150 ) ]
         print( f'{lbl}: U33 with the shape of the file at 300, 1150, 2150K: '
@@ -755,9 +768,9 @@ the interlayer and bending modes, which set the displacements along c. \
 The measurements are on polycrystalline Acheson graphite (DeSorbo and \
 Tyler) and on an ultra-pure graphite near room temperature (Picard et \
 al., 1.5% higher: graphites differ by about that much). {fn} is \
-up to 16% below Cp at 13 to 20K, 5 to 14% above it at 24 to 70K (its \
-compression modes are 5 to 7% low) and within -1 to +6% at 100 to \
-300K."
+up to 16% below Cp at 13 to 20K, above it at 21 to 94K (by 5 to 14% at 24 \
+to 70K, as its compression modes are 5 to 7% low) and within -1 to +6% \
+at 100 to 300K."
 xmin = 10
 xmax = 300
 
@@ -849,13 +862,20 @@ kind = "msd"
 title = "displacements"
 cfg = [""]
 comment = "Ueq of the X-ray refinement at 293K, and on request the rise \
-measured by neutron diffraction up to 2150K (Ludsteck) added to it, which \
-is too low as thermal diffuse scattering was not removed. Graphite is \
+measured by neutron diffraction up to 2150K (Ludsteck) added to it. \
+Ludsteck subtracted a background interpolated from the wings of each \
+reflection, so thermal diffuse scattering is only partly removed, which \
+lowers the measured rise by an unknown amount. Chen and Trucano 1978 note \
+that the core scattering factors of the X-ray refinement tend to give too \
+large displacements, so its Ueq may be an upper estimate. Graphite is \
 very anisotropic (measured U33 about 4.5 times U11 at 293K): this plot \
 shows only Ueq, U11 and U33 are in the plot of anisotropic displacements. \
 C_sg194_pyrolytic_graphite.ncmat is 16% above Ueq at 293K: the phonons of \
 its calculation give too large displacements along c (U33 0.020 against \
-0.014 Aa^2), as its bending modes near Gamma are too low."
+0.014 Aa^2), as its bending modes near Gamma are too low. Its rise from \
+300K to 1150, 1750 and 2150K (0.0196, 0.0338, 0.0432 Aa^2) is 24 to 48% \
+above the upper ends of the measured rise (0.0137, 0.0228, 0.0347 Aa^2), \
+where the VDOS of ENDF/B-VIII.0 gives 0.0138, 0.0239 and 0.0307 Aa^2."
 xmin = 5
 xmax = 2200
 
@@ -1217,7 +1237,10 @@ def datalib():
         ' Cryst. A33 (1977) 823, Mo K-alpha, natural single crystal, 293 K,'
         ' no correction for thermal diffuse scattering), as given in Table 1'
         ' of the publication at "300 K" (U11 0.0030 and 0.0033, U33 0.0140'
-        ' Aa2). Left out: the refinement without extinction corrections (U33'
+        ' Aa2). The publication notes (Discussion) that the Hartree-Fock core'
+        ' scattering factors of the refinement tend to give too large'
+        ' displacements, as found for diamond. Left out: the refinement'
+        ' without extinction corrections (U33'
         ' 1 to 2% lower), the neutron refinement of Trucano and Chen 1975'
         ' (U11 fixed, temperature not stated), and values derived from Debye'
         ' temperatures.',
@@ -1367,8 +1390,10 @@ def datalib_more():
         ' by neutron diffraction (002, 004 and 110 reflections), (2 dU11 +'
         ' dU33)/3, from the effective Debye temperatures of Table 1 of the'
         ' publication (with its Debye model), uncertainties from their'
-        ' extremes. The thermal diffuse scattering under the reflections is'
-        ' not removed, which lowers the measured rise by an unknown amount.',
+        ' extremes. The background under each reflection was interpolated'
+        ' from its wings, so the thermal diffuse scattering peaked at the'
+        ' reflections is not removed, which lowers the measured rise by an'
+        ' unknown amount.',
         'msd', [ { 'temperatures_K' : [ r[1] for r in rows ],
                    'msd_AA2' : r4( [ x + ( 2 * r[5] + r[2] ) / 3
                                      for r in rows ] ),

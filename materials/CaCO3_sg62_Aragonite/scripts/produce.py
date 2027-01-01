@@ -30,6 +30,7 @@
 # candidate shown on the validation page.
 
 import json
+import re
 import textwrap
 
 import NCrystal as NC
@@ -248,11 +249,18 @@ def shapes():
         f' phonondb for mp-4626 by {d["phonondb"]}.', 74,
         break_on_hyphens = False, break_long_words = False )
 
+def renumbered( t ):
+    # References numbered 1, 2, ... in the order of their numbers, leaving
+    # out those not in the text t.
+    nums = sorted( { int( x ) for x in re.findall( r'\[(\d)\]', t ) } )
+    new = { n : i for i, n in enumerate( nums, 1 ) }
+    return re.sub( r'\[(\d)\]', lambda m: f'[{new[int( m[1] )]}]', t )
+
 def text( dyn ):
-    return header.replace( 'SHAPES', shapes() ).replace(
+    return renumbered( header.replace( 'SHAPES', shapes() ).replace(
         'COMPATIBLE', '\n'.join(
         f'   {u}' for u in compatible ) ).replace( 'DYNAMICS', dyn ).replace(
-            '[MP]', '[5]' )
+            '[MP]', '[5]' ) )
 
 def main():
     p = phonopy_results()
