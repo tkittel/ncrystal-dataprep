@@ -1327,8 +1327,7 @@ def datalib():
         f' (https://trc.nist.gov/ThermoML/{doi}.json), with the expanded'
         ' uncertainties (95%) evaluated there.', 'heat_capacity',
         [ { 'temperatures_K' : T, 'cp_J_per_K_mol' : cp,
-            'cp_err_J_per_K_mol' : u } ],
-        stated_at = 'https://www.nist.gov/open/license' )
+            'cp_err_J_per_K_mol' : u } ] )
     T, _, S = furukawa()
     keep = T >= 15
     compare.export_literature(

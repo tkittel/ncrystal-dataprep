@@ -33,7 +33,7 @@ from scipy.integrate import cumulative_trapezoid
 from scipy.interpolate import PchipInterpolator
 from scipy.optimize import brentq
 
-from . import matutils, paths, plots
+from . import checks, matutils, paths, plots
 
 R = 8.314462618 # J/(K mol)
 KB = 8.617333262e-5 # eV/K
@@ -543,7 +543,11 @@ def export_literature( ident, reference, origin, quantity, series, *,
     # reference (authors, title, publication, year, doi or url), what was
     # measured or calculated and how (origin), quantity and series (values
     # as published, in the units of the quantity). stated_at: where the
-    # terms are stated (licence_stated_at, needed e.g. for CC-BY).
+    # licence is stated (licence_stated_at), given exactly when the terms
+    # are a licence (checks.LICENCES), as ncrystal-datalib requires.
+    if ( terms in checks.LICENCES ) != bool( stated_at ):
+        raise ValueError( f'{ident}: stated_at is needed for a licence as'
+                          f' terms, and only then (terms {terms!r})' )
     obj = { 'id' : ident, 'reference' : reference, 'origin' : origin,
             'terms' : terms }
     if stated_at:

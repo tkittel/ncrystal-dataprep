@@ -9,7 +9,6 @@
  },
  "origin": "Heat capacity Cp of sphalerite (cubic ZnS, 99.99%) per mol of ZnS, measured by vacuum adiabatic calorimetry, from the ThermoML file of the publication in the ThermoML archive of NIST TRC (https://trc.nist.gov/ThermoML/10.1016/j.tca.2016.08.006.json), with the expanded uncertainties (95%) evaluated there. The measured points (data set 1) from 19.61 to 312.85 K. The three points below 19 K (13.23, 16.01 and 17.97 K) are left out: they are 48, 27 and 10% below the smoothed values of the publication (data set 2), which do not follow them.",
  "terms": "publication-values",
- "licence_stated_at": "https://www.nist.gov/open/license",
  "quantity": "heat_capacity",
  "series": [
   {

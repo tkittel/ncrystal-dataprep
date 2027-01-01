@@ -1032,8 +1032,6 @@ def export_heat_capacity():
         ' no uncertainty of the measurement.', 'heat_capacity',
         [ { 'temperatures_K' : t, 'cp_J_per_K_mol' : [
             float( f'{x:.4g}' ) for x in c ] } ],
-        stated_at = ( 'https://link.springer.com/article/10.1134/'
-                      'S1063771024601559' ),
         internal_note = 'Digitised by a script from the raster images of the'
         ' figures in the PDF (marker centres, axes from the vector tick marks'
         ' of the pages), see input/nikitov2024_fig3.csv and'
@@ -1054,8 +1052,7 @@ def export_heat_capacity():
         '10.1016/j.jct.2015.09.035.json, data set 2): smoothed values of a'
         ' fit, with the expanded uncertainties evaluated there.',
         'heat_capacity', [ { 'temperatures_K' : ts, 'cp_J_per_K_mol' : cs,
-                             'cp_err_J_per_K_mol' : us } ],
-        stated_at = 'https://www.nist.gov/open/license' )
+                             'cp_err_J_per_K_mol' : us } ] )
 
 def export_konings_sato():
     ref = { 'authors' : [ 'R.J.M.Konings', 'R.R.van der Laan',

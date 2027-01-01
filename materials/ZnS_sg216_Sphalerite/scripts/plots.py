@@ -941,8 +941,7 @@ def datalib():
         ' the publication (data set 2), which do not follow them.',
         'heat_capacity', [ { 'temperatures_K' : T[sel],
                              'cp_J_per_K_mol' : cp[sel],
-                             'cp_err_J_per_K_mol' : u[sel] } ],
-        stated_at = 'https://www.nist.gov/open/license' )
+                             'cp_err_J_per_K_mol' : u[sel] } ] )
     Ts, S, us = gurevich_s()
     compare.export_literature(
         'gurevich2016_zns_entropy', ref, 'Entropy' + src + ' The smoothed'
@@ -950,8 +949,7 @@ def datalib():
         ' (13 to 313 K), with the extrapolation of the publication below'
         ' 13 K.', 'entropy', [ { 'temperatures_K' : Ts,
                                  's_J_per_K_mol' : S,
-                                 's_err_J_per_K_mol' : us } ],
-        stated_at = 'https://www.nist.gov/open/license' )
+                                 's_err_J_per_K_mol' : us } ] )
     ref = { 'authors' : [ 'R.A.Robie', 'B.S.Hemingway' ], 'title' :
             'Thermodynamic properties of minerals and related substances at'
             ' 298.15 K and 1 bar (10^5 pascals) pressure and at higher'

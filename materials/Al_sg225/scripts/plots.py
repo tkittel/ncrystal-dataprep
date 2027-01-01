@@ -1207,8 +1207,7 @@ def datalib():
                              'cp_J_per_K_mol' : [ float( f'{x:.5g}' )
                                                   for x in c[keep] ],
                              'cp_err_J_per_K_mol' : [ float( f'{x:.2g}' )
-                                                      for x in u[keep] ] } ],
-        stated_at = 'https://www.nist.gov/open/license' )
+                                                      for x in u[keep] ] } ] )
     compare.export_literature(
         'butt1988_al', ref( [ 'N.M.Butt', 'J.Bashir', 'B.T.M.Willis',
                               'G.Heger' ], 'Compilation of temperature factors'

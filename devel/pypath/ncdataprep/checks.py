@@ -29,9 +29,10 @@ import subprocess
 from . import materials, ncsetup, paths, tools
 
 # Terms under which files from others are kept in input/ (as in the
-# ncrystal-datalib repository). Adding to this is a deliberate decision.
-TERMS = { 'CC0-1.0', 'CC-BY-4.0', 'CC-BY-SA-4.0', 'MIT', 'Apache-2.0',
-          'publication-values', 'personal-communication' }
+# ncrystal-datalib repository), of which the licences need a
+# licence_stated_at. Adding to these is a deliberate decision.
+LICENCES = { 'CC0-1.0', 'CC-BY-4.0', 'CC-BY-SA-4.0', 'MIT', 'Apache-2.0' }
+TERMS = LICENCES | { 'publication-values', 'personal-communication' }
 _prov_fields = { 'origin', 'url', 'terms' }
 _prov_optional = { 'doi', 'licence_stated_at', 'retrieved', 'note' }
 _max_material_bytes = 10_000_000

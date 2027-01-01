@@ -9,7 +9,6 @@
  },
  "origin": "Heat capacity Cp of aluminium (commercial, purity 99% as estimated by NIST TRC), measured by relaxation calorimetry (data set 2), from the ThermoML file of the publication in the ThermoML archive of NIST TRC (https://trc.nist.gov/ThermoML/10.1016/j.jct.2019.05.009.json), with the expanded uncertainties (95%) evaluated there, including the electronic part. Only the 57 values from 8.2341 K, where the uncertainty of Cp - gamma T is below 10%: below, the electronic part dominates. Cp rounded to the 5 significant figures given there, uncertainties to 2.",
  "terms": "publication-values",
- "licence_stated_at": "https://www.nist.gov/open/license",
  "quantity": "heat_capacity",
  "series": [
   {

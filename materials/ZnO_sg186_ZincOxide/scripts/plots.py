@@ -483,8 +483,7 @@ def datalib():
         'ma2013_zno', mref, 'Heat capacity Cp' + src + ' All measured'
         f' points (data set 1), from {T[0]:g} to {T[-1]:g} K.',
         'heat_capacity', [ { 'temperatures_K' : T, 'cp_J_per_K_mol' : cp,
-                             'cp_err_J_per_K_mol' : u } ],
-        stated_at = 'https://www.nist.gov/open/license' )
+                             'cp_err_J_per_K_mol' : u } ] )
     Ts, S, us = ma_s()
     compare.export_literature(
         'ma2013_zno_entropy', mref, 'Entropy' + src + ' The smoothed values'
@@ -492,8 +491,7 @@ def datalib():
         ' 303 K): below, they are below 0.001 J/(K mol) with relative'
         ' uncertainties up to 100%.', 'entropy',
         [ { 'temperatures_K' : Ts, 's_J_per_K_mol' : S,
-            's_err_J_per_K_mol' : us } ],
-        stated_at = 'https://www.nist.gov/open/license' )
+            's_err_J_per_K_mol' : us } ] )
     rref = ref( [ 'R.A.Robie', 'B.S.Hemingway' ], 'Thermodynamic properties'
                 ' of minerals and related substances at 298.15 K and 1 bar'
                 ' (10^5 pascals) pressure and at higher temperatures', 'U.S.'

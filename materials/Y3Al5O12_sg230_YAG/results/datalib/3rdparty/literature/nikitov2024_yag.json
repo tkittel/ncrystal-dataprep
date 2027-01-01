@@ -9,7 +9,6 @@
  },
  "origin": "Heat capacity of a single crystal of pure Y3Al5O12 (x = 0, grown by the Bridgman method, a plate 0.3 mm thick) per mol of Y3Al5O12, measured by relaxation calorimetry (PPMS). Read off the figures of the publication (open access, CC BY 4.0), which gives no table: C from 3.15 to 10.74 K from the lower panel of Fig. 3, and C/T^3 from 11.93 to 67.41 K from Fig. 4, multiplied by T^3. The uncertainty of the digitisation is about 1% from Fig. 4 and 0.0002 J/(K mol) from Fig. 3 (1% at 6 K, 5% at 3 K). The publication gives no uncertainty of the measurement.",
  "terms": "publication-values",
- "licence_stated_at": "https://link.springer.com/article/10.1134/S1063771024601559",
  "internal_note": "Digitised by a script from the raster images of the figures in the PDF (marker centres, axes from the vector tick marks of the pages), see input/nikitov2024_fig3.csv and input/nikitov2024_fig4.csv of the Y3Al5O12_sg230_YAG material.",
  "quantity": "heat_capacity",
  "series": [

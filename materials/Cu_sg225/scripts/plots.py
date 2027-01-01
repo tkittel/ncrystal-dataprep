@@ -863,7 +863,6 @@ def datalib():
         ' electronic part. An evaluation, so shown as calculated.',
         'entropy', [ { 'temperatures_K' : T.tolist(),
                        's_J_per_K_mol' : S.tolist() } ], calculated = True )
-    nist = 'https://www.nist.gov/open/license'
     src = lambda doi: ( # noqa: E731
         ' from the ThermoML file of the publication in the ThermoML archive'
         ' of NIST TRC'
@@ -889,7 +888,7 @@ def datalib():
         ' equation (Osborne et al. 1967, as given by White and Collocott'
         ' 1984), which other measurements (Bissengaliyeva et al. 2011, Dai'
         ' et al. 2016) follow within about 2%.', 'heat_capacity',
-        ser( STE ), stated_at = nist )
+        ser( STE ) )
     doi = '10.1021/je100658y'
     bref = ref( [ 'M.R.Bissengaliyeva', 'D.B.Gogol', 'S.T.Taymasova',
                   'N.S.Bekturganov' ], 'Measurement of heat capacity by'
@@ -901,15 +900,14 @@ def datalib():
     compare.export_literature(
         'bissengaliyeva2011_cu', bref, 'Heat capacity Cp of copper'
         ' (99.995%), measured by vacuum adiabatic calorimetry from 4.34 to'
-        ' 323.56 K (data set 1),' + src( doi ), 'heat_capacity', ser( BIS ),
-        stated_at = nist )
+        ' 323.56 K (data set 1),' + src( doi ), 'heat_capacity', ser( BIS ) )
     tb, Sb, ub = compare.thermoml( 'bissengaliyeva2011', 4 )
     compare.export_literature(
         'bissengaliyeva2011_cu_entropy', bref, 'Entropy of copper'
         ' (99.995%), the smoothed values of the publication (data set 4)'
         ' from its adiabatic calorimetry, 5 to 320 K,' + src( doi ),
         'entropy', [ { 'temperatures_K' : tb, 's_J_per_K_mol' : Sb,
-                       's_err_J_per_K_mol' : ub } ], stated_at = nist )
+                       's_err_J_per_K_mol' : ub } ] )
     doi = '10.1016/j.jct.2015.08.031'
     compare.export_literature(
         'dai2016_cu', ref( [ 'R.Dai', 'S.Zhang', 'N.Yin', 'Z.-C.Tan',
@@ -920,7 +918,7 @@ def datalib():
                            2016, doi ),
         'Heat capacity Cp of copper (99.9999%), measured by relaxation'
         ' calorimetry from 1.93 to 398.65 K (data set 6),' + src( doi ),
-        'heat_capacity', ser( DAI ), stated_at = nist )
+        'heat_capacity', ser( DAI ) )
     compare.export_literature(
         'butt1988_cu', ref( [ 'N.M.Butt', 'J.Bashir', 'B.T.M.Willis',
                               'G.Heger' ], 'Compilation of temperature'
