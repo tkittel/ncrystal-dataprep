@@ -164,7 +164,7 @@ measured shape with a common Ueq (measured 0.01617 and 0.01863 Aa^2 at
 | msd N at 293K [Aa^2] | 0.0091 | 0.0080 | 0.00936(7) (Schulz, 20C), 0.0083(7) (Kawada, 20C) |
 | mean energy Li, N [meV] | 49.6, 48.3 | 50.5, 49.3 | |
 | S at 298.15K [J/(K mol atoms)] | 15.91 | 15.39 | 15.65 (JANAF) |
-| phonon energies from S, 100/298/500K | +1.5/+1.0/-1.4% | +0.6/-1.0/-3.7% | |
+| phonon energies from S, 100/298/500K | +7.1/+1.5/-1.5% | +3.0/-1.4/-4.1% | |
 
 ![VDOS](results/plots/vdos.svg)
 
@@ -177,7 +177,7 @@ and 22% too large at -120, -40 and 20C (phonondb 20%, 25% and 25%), the N
 msd 5%, 2% and 3% too small (phonondb 14%, 13% and 15%).
 
 All three sets of curves are close. They reproduce the measured entropy
-within 2% in phonon energy from 100 to 500K and Cv/Cp within 5% from 100
+within 7.1% in phonon energy from 100 to 500K and Cv/Cp within 5% from 100
 to 300K. Above, Cp rises far above Cv (-0.32 at 1000K: Li3N is a fast Li
 ion conductor). Below 100K they are far off: against the measured Cp of
 Osborne and Flotow 1978 (from 10K, Cv/Cp - 1 below):

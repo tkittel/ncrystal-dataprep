@@ -301,8 +301,8 @@ CaO), 1.2% of Cp at 298.15K, close to the spread of the candidates there
 
 Entropy against NIST-JANAF, and the mean change of the phonon energies
 that gives the measured entropy (`thermo.svg`): at 100, 298.15 and 1000K
-NCrystal 4.4.6 +2.4%, +6.3%, +0.7%, shell model II -0.2%, +0.4%, -6.0%,
-phonondb +1.4%, +4.5%, -1.3%. The harmonic entropy at 298.15K is +8.2%
+NCrystal 4.4.6 +7.8%, +7.8%, +0.7%, shell model II -0.8%, +0.5%, -5.9%,
+phonondb +4.4%, +5.5%, -1.3%. The harmonic entropy at 298.15K is +8.2%
 (file), +0.5% (shell model II), +5.9% (phonondb), +5.4% (Materials
 Project) from NIST-JANAF.
 

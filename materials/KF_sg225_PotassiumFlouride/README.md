@@ -291,9 +291,9 @@ shell model and slightly stiffer curves.
 Heat capacity against NIST-JANAF (divided by 2), at 100, 200 and 298.15 K:
 the shell model is +0.5%, -2.6% and -3.9% off, phonondb +1.5%, -2.3% and
 -3.7%, the file +2.3%, -2.1% and -3.6%. The mean phonon energies that give
-the entropy of NIST-JANAF differ from those of the curves by +0.4%, -0.2%
-and -1.5% (shell model), +1.2%, +0.9% and -0.3% (phonondb) and +2.6%,
-+2.6% and +1.5% (file) at the same temperatures. At 298.15 K the harmonic
+the entropy of NIST-JANAF differ from those of the curves by +0.6%, -0.2%
+and -1.6% (shell model), +1.9%, +1.0% and -0.3% (phonondb) and +4.2%,
++3.0% and +1.6% (file) at the same temperatures. At 298.15 K the harmonic
 entropy is 65.81 J/(K mol KF) for the shell model, 66.40 for phonondb and
 67.27 for the file, against 66.547 +- 0.21 (NIST-JANAF) and 66.57(42)
 (Westrum and Pitzer). At higher temperatures anharmonic softening raises

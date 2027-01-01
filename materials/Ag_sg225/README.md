@@ -22,7 +22,7 @@ Changes of `results/Ag_sg225.ncmat` against Ag_sg225.ncmat of NCrystal
   Cross sections and Bragg edges are those of NCrystal 4.4.6, so no
   `nctest_reason`.
 
-Not changed: the VDOS curve, which is too soft by 7 to 8% in energy (see
+Not changed: the VDOS curve, which is too soft by 7 to 9% in energy (see
 Dynamics). Re-evaluating it is outside a quick fix (see Open issues).
 
 ## Review of the existing file
@@ -115,10 +115,10 @@ Against Furukawa et al. (electronic part removed):
 | T [K] | 5 | 10 | 20 | 30 | 50 | 100 | 200 | 298.15 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cv/(Cp-gamma T)-1 | +29.1% | +31.0% | +31.4% | +22.4% | +10.8% | +3.0% | -1.2% | -3.0% |
-| phonon energies from entropy | +0.0% | +0.1% | +0.7% | +2.0% | +4.5% | +7.2% | +7.6% | +6.8% |
+| phonon energies from entropy | +17.5% | +9.6% | +9.4% | +9.7% | +9.6% | +9.3% | +8.4% | +7.2% |
 
 A harmonic Cv above the measured Cp is wrong, and it is so up to 150K.
-The entropy implies energies 7 to 8% higher from 100 to 298K.
+The entropy implies energies 7 to 9% higher from 100 to 298K.
 
 msd at 293K: file 0.01089 Aa^2, Butt et al. 0.0100(3) Aa^2 (file 9%
 above, 3.5 standard deviations), Sears and Shelley 0.00926 Aa^2:
@@ -130,16 +130,15 @@ energies of the curve scaled to the entropy at:
 
 | entropy at | 50K | 100K | 200K | 298.15K |
 | --- | --- | --- | --- | --- |
-| energy scale | 1.046 | 1.075 | 1.079 | 1.070 |
-| msd at 293.15K [Aa^2] | 0.00997 | 0.00945 | 0.00937 | 0.00953 |
-| Bragg at 0.5 / 0.8 / 1 / 2 Aa, 293.15K | +9.4 / +7.5 / +5.6 / +1.8% | +15.6 / +12.1 / +8.9 / +2.8% | +16.6 / +12.9 / +9.5 / +2.9% | +14.6 / +11.4 / +8.4 / +2.6% |
+| energy scale | 1.096 | 1.093 | 1.084 | 1.072 |
+| msd at 293.15K [Aa^2] | 0.00910 | 0.00915 | 0.00929 | 0.00950 |
+| Bragg at 0.5 / 0.8 / 1 / 2 Aa, 293.15K | +20.1 / +15.5 / +11.3 / +3.4% | +19.4 / +15.0 / +10.9 / +3.3% | +17.6 / +13.6 / +10.0 / +3.1% | +15.0 / +11.7 / +8.6 / +2.7% |
 
-Total cross sections change by at most 0.03% (absorption dominates). The
-scaled curve at 50K matches the measured msd (0.0100 Aa^2), those at 100
-to 298K are 5 to 6% below it: a single scale does not fit both the low
-temperature heat capacity and the room temperature msd, so a new curve
-(e.g. from the measured dispersion of Kamitakahara and Brockhouse 1969)
-needs a full pass.
+Total cross sections change by at most 0.04% (absorption dominates). The
+scaled curves are 5 to 9% below the measured msd (0.0100 Aa^2): a single
+scale does not fit both the low temperature heat capacity and the room
+temperature msd, so a new curve (e.g. from the measured dispersion of
+Kamitakahara and Brockhouse 1969) needs a full pass.
 
 ### Force constants fitted to the measured dispersion
 

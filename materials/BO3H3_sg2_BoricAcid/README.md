@@ -35,7 +35,7 @@ BO3H3_sg2_BoricAcid.ncmat of NCrystal 4.4.6:
   0.053, D 0.060 Aa^2 (Craven and Sabine). So Bragg cross sections at
   293K are 2.1 (1 Aa) to 1.26 (3 Aa) times too high. The calorimetry of
   Johnston and Kerr (1950) gives Cv 11 to 13% below Cp from 100 to 300K
-  and 30% below at 20K, and phonon energies 3% (100K) to 7% (298K) lower
+  and 30% below at 20K, and phonon energies 14% (100K) to 15% (298K) lower
   from the entropy. There is no other phonon calculation (no phonondb
   entry, no Materials Project phonons for mp-23791 or for the 3T polymorph
   mp-759069).
@@ -208,8 +208,8 @@ O 0.0128, COD 7134159 B 0.0146, O 0.0181, Craven B 0.0410, O 0.0528, D
   difference grows with temperature, as the layers move apart.
 - Against the calorimetry of Johnston and Kerr (Table II), Cv is 30%
   below Cp at 17 and 25K, 17% at 50K, 12% at 100K, 11% at 200K and 13%
-  at 298K. Their entropy implies phonon energies 3.0% (100K), 5.1%
-  (200K) and 7.0% (298K) lower than those of the curves. Above 100K part
+  at 298K. Their entropy implies phonon energies 14.4% (100K), 15.0%
+  (200K) and 14.9% (298K) lower than those of the curves. Above 100K part
   of the deficit is Cp-Cv, large here with the strong expansion. Below
   50K Cp-Cv is negligible, so the curves lack low energy modes (Cv at T
   comes mostly from phonons below a few kT), unless the excess of 20 to

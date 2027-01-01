@@ -245,8 +245,8 @@ Heat capacity: Cv per mol of atoms against Cp of NIST-JANAF (divided by
 phonondb curves -1.7%, -3.3% and -4.3%, the shell model +2.3%, -2.1% and
 -3.8%. Above, the difference grows with Cp-Cv and anharmonicity. The
 mean phonon energies that give the JANAF entropy differ from those of the
-curves by +0.7%, +0.4% and -0.4% (file), -0.2%, -1.1% and -2.2%
-(phonondb) and +0.3%, +0.1% and -0.7% (shell model). The file and the
+curves by +2.8%, +0.6% and -0.5% (file), -1.0%, -1.8% and -2.7%
+(phonondb) and +1.2%, +0.1% and -0.9% (shell model). The file and the
 shell model fit equally well, phonondb is a little too stiff:
 
 ![Heat capacity](results/plots/heatcapacity.svg)

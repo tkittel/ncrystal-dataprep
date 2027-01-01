@@ -288,8 +288,8 @@ match the measured entropy, positive when the curves are too soft:
 
 | | Cv/Cp-1 at 100K | 200K | 298K | phonon energies from S at 200K | 298K | 500K |
 | --- | --- | --- | --- | --- | --- | --- |
-| file | -0.055 | -0.042 | -0.032 | -0.9% | -1.6% | -2.9% |
-| phonondb | -0.140 | -0.067 | -0.046 | -2.5% | -3.6% | -5.2% |
+| file | -0.055 | -0.042 | -0.032 | -2.5% | -2.9% | -3.7% |
+| phonondb | -0.140 | -0.067 | -0.046 | -6.6% | -6.3% | -6.5% |
 
 The thermodynamic data prefer the file (more weight in the acoustic band),
 the diffraction msd prefer phonondb. Cp-Cv and anharmonicity grow
@@ -353,7 +353,7 @@ the file and phonondb (see the VDOS plot):
 | --- | --- | --- | --- | --- |
 | Cv/Cp-1, 100K | -0.055 | -0.140 | +0.013 | |
 | Cv/Cp-1, 200K / 298K | -0.042 / -0.032 | -0.067 / -0.046 | -0.008 / -0.007 | |
-| phonon energies from S, 298K / 500K | -1.6% / -2.9% | -3.6% / -5.2% | -0.3% / -0.9% | |
+| phonon energies from S, 298K / 500K | -2.9% / -3.7% | -6.3% / -6.5% | -0.5% / -1.1% | |
 | msd H 20K | 0.0207 | 0.0201 | 0.0210 | 0.0207(3) (INS) |
 | kinetic / Einstein energy of H, 20K [meV] | 80.4 / 108.5 | 81.5 / 110.0 | 77.7 / 104.8 | 80(1) / 109.2(9) |
 | msd H 93 / 160 / 293K | +15.5 / +16.8 / +20.8% | +8.4 / +6.4 / +4.4% | +13.3 / +11.2 / +9.5% | Vidal |

@@ -15,7 +15,7 @@
   intensities below d=1 Aa are 13% too low at 293K (7 to 11% at 77K).
   Their harmonic Cv is 76%, 50%, 23% and 8% above the Cv measured by Berg
   and Morrison 1957 at 5, 10, 20 and 50K. The NIST-JANAF entropy implies
-  phonon energies 7.2% (100K) and 4.1% (298.15K) above those of the
+  phonon energies 8.7% (100K) and 4.2% (298.15K) above those of the
   curves. Total cross sections are not affected (within 0.25%).
 - **Proposed, not applied**: the curves of phonondb entry mp-23251 (NIMS
   Materials Data Repository) with the LO-TO splitting (`output/KBr_sg225_PotassiumBromide.ncmat`, same
@@ -313,9 +313,9 @@ the curves by:
 
 | | 100K | 200K | 298.15K | 400K |
 | --- | --- | --- | --- | --- |
-| file | 7.2% | 6.1% | 4.1% | 1.9% |
-| phonondb | 5.0% | 3.8% | 1.8% | -0.5% |
-| shell model | 0.2% | -1.7% | -3.8% | -6.1% |
+| file | 8.7% | 6.5% | 4.2% | 1.9% |
+| phonondb | 6.0% | 4.0% | 1.8% | -0.5% |
+| shell model | 0.2% | -1.7% | -3.8% | -6.0% |
 
 The measured entropy holds the softening with rising temperature, which
 makes the shell model (90K frequencies) too stiff above 100K and the file

@@ -66,13 +66,13 @@ software from Figure 6 of:
 
 It is a calculation at 0K (density functional theory, PBE functional),
 at a=4.1594Aa, 1.8% above the measured cell. Its phonon energies are too
-low: by the heat capacities and entropies evaluated in [1], by 4.5% at
-50K and 7 to 8% from 100 to 298K, and its harmonic heat capacity exceeds
+low: by the heat capacities and entropies evaluated in [1], by 9.6% at
+50K and 7 to 9% from 100 to 298K, and its harmonic heat capacity exceeds
 the measured one by 27 to 34% from 5 to 25K and by 11% at 50K. Its mean
 squared displacement at 293K, 0.0109Aa^2, is 9% above that of the
 measured Debye-Waller factor, B=0.79(2)Aa^2 [2] (0.0100(3)Aa^2). With its
-energies scaled by 1.070 to fit the entropy at 298K it gives 0.0095Aa^2,
-and Bragg cross sections at 293K 15%, 11% and 8% higher at 0.5, 0.8 and
+energies scaled by 1.072 to fit the entropy at 298K it gives 0.0095Aa^2,
+and Bragg cross sections at 293K 15%, 12% and 9% higher at 0.5, 0.8 and
 1Aa wavelength. Total cross sections change by less than 0.1% (absorption
 dominates).
 

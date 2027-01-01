@@ -325,7 +325,7 @@ def effect( d ):
     ref = review.load( stdlib(), ';comp=bragg' ).scatter.xsect( wl = wl )
     tot = review.load( stdlib() )
     for t in ( 50, 100, 200, 298.15 ):
-        s = float( np.exp( d[t] ) )
+        s = 1 + float( d[t] )
         m = scaled( s, 293.15, ';comp=bragg' )
         mt = scaled( s, 293.15 )
         wlt = np.geomspace( 0.3, 10, 50 )
@@ -486,10 +486,10 @@ comments = {
     145.9 K of Ag_sg225.ncmat and 225.0 K of the model.""",
     'COMMENT_S' : """The entropy at a temperature tests the phonon
     energies there. Ag_sg225.ncmat is above the evaluated entropy at all
-    temperatures: its phonon energies are too low by 4.5% at 50 K, 7.2%
-    at 100 K, 7.6% at 200 K and 6.8% at 298 K. With its energies scaled
-    by 1.070 (the entropy at 298 K), its Bragg cross sections at 293 K
-    would be 15%, 11% and 8% higher at 0.5, 0.8 and 1 Aa wavelength.""",
+    temperatures: its phonon energies are too low by 9.6% at 50 K, 9.3%
+    at 100 K, 8.4% at 200 K and 7.2% at 298 K. With its energies scaled
+    by 1.072 (the entropy at 298 K), its Bragg cross sections at 293 K
+    would be 15%, 12% and 9% higher at 0.5, 0.8 and 1 Aa wavelength.""",
     'COMMENT_MSD' : """Butt et al. 1988 recommend B = 0.79(2) Aa^2 at
     293 K from several diffraction studies, a mean squared displacement of
     0.0100(3) Aa^2. Ag_sg225.ncmat gives 0.0109 Aa^2, 9% more, as

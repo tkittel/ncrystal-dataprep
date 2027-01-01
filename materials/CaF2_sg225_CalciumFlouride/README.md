@@ -197,8 +197,8 @@ Heat capacity and entropy against NIST-JANAF:
 Entropy at 298.16K: Todd 68.87(33) J/(K mol CaF2), NCrystal 4.4.6 70.64
 (+2.6%), proposed 69.54 (+1.0%), Materials Project 69.33 (+0.7%). As
 phonon energies from the entropy:
-+2.3%, +3.2% and +2.8% at 100, 200 and 298K for NCrystal 4.4.6, +1.4%,
-+1.9% and +1.3% for the proposed curves, +1.3%, +1.7% and +1.0% for
++6.2%, +4.4% and +3.2% at 100, 200 and 298K for NCrystal 4.4.6, +3.7%,
++2.6% and +1.5% for the proposed curves, +3.3%, +2.2% and +1.2% for
 those of the Materials Project (too low by that much). Above
 500K the harmonic entropy falls below NIST-JANAF (anharmonicity and the
 approach to the superionic transition).

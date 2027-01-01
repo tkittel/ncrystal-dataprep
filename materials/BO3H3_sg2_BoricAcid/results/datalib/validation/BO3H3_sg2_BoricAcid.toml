@@ -71,7 +71,7 @@ gamma = [0, 0]
 kind = "entropy"
 title = "entropy"
 cfg = [""]
-comment = "Entropy from the calorimetry of Johnston and Kerr 1950, 17 to 300 K. The entropy of BO3H3_sg2_BoricAcid.ncmat is below it at all temperatures: the measured entropy implies phonon energies 3% (100 K) to 7% (298 K) lower than those of BO3H3_sg2_BoricAcid.ncmat."
+comment = "Entropy from the calorimetry of Johnston and Kerr 1950, 17 to 300 K. The entropy of BO3H3_sg2_BoricAcid.ncmat is below it at all temperatures: the measured entropy implies phonon energies 14% (100 K) to 15% (298 K) lower than those of BO3H3_sg2_BoricAcid.ncmat."
 xmin = 10
 xmax = 310
 
