@@ -59,7 +59,10 @@ def full_curve( egrid, density ):
     e0, e1 = egrid
     d = np.asarray( density )
     eg = np.linspace( e0, e1, len( d ) )
-    lo = np.linspace( 0.0, e0, 50, endpoint = False )
+    # Geometric steps below emin, so that the chords of the E^2 law stay
+    # within about 1e-4 of it down to 1e-4 emin.
+    lo = np.concatenate( ( [ 0.0 ], e0 * np.geomspace( 1e-4, 1.0, 400,
+                                                       endpoint = False ) ) )
     E = np.concatenate( ( lo, eg ) )
     g = np.concatenate( ( d[0] * ( lo / e0 )**2, d ) )
     return E, g / np.trapezoid( g, E )
