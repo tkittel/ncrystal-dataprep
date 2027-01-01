@@ -132,7 +132,7 @@ of:
 The model reproduces the 94 measured frequencies of their Table I with an
 rms deviation of 2.5%. Its mean squared displacement at 293K, 0.00474Aa^2,
 agrees with the 0.0047(1)Aa^2 measured by diffraction (B=0.37(1)Aa^2 [1]).
-Its Debye temperature at 0K is 449K, against 440K from the measured heat
+Its Debye temperature at 0K is 452K, against 440K from the measured heat
 capacity [2]. Its harmonic heat capacity agrees with the measured one less
 the electronic part [2] from 15 to 20K, is 4 to 6% above it from 30 to 70K
 (too soft, as the magnetic heat capacity, not removed, adds to the measured
@@ -159,7 +159,7 @@ Its mean squared displacement at 293K, 0.00466Aa^2, agrees with the
 0.0047(1)Aa^2 measured by diffraction (B=0.37(1)Aa^2 [1]). It reproduces
 the phonon frequencies measured at 296K by Birgeneau et al. (Phys. Rev.
 136 (1964) A1359, 94 points) with an rms deviation of 2.6%. Its Debye
-temperature at 0K is 457K, against 440K from the measured heat capacity
+temperature at 0K is 459K, against 440K from the measured heat capacity
 [2]. Its harmonic heat capacity is 4% below the measured one less the
 electronic part [2] at 15 and 20K, 2.6 to 3.9% above it from 30 to 70K and
 1.9% at 100K (too soft, as the magnetic heat capacity, not removed, adds

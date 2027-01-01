@@ -231,8 +231,9 @@ evaluated 70.12 J/(K mol), as if the phonon energies were 4.7 and 6.1%
 too low on average.
 
 The force constants of Jandl et al. 1976, applied to the bonds of this
-structure (`scripts/produce.py`, 30x30x8 mesh, no imaginary modes), are
-a candidate independent of DFT, written for comparison to
+structure (`scripts/produce.py`, 30x30x8 mesh, finer near q=0, no
+imaginary modes), are a candidate independent of DFT, written for
+comparison to
 `output/GaSe_sg194_GalliumSelenide_bvk_jandl1976.ncmat`:
 
 | | Born-von Karman, Jandl et al. | phonopy (proposed) |
@@ -240,15 +241,15 @@ a candidate independent of DFT, written for comparison to
 | Cv/Cp - 1 at 20, 30, 50K | -21%, -17%, -10% | +23%, +15%, +6.3% |
 | at 70, 100, 200, 298K | -4.5%, -1.6%, -1.1%, -1.9% | +4.4%, +3.0%, +0.1%, -1.3% |
 | S at 298.15K against 70.12 J/(K mol) | -3.5% | +3.3% |
-| msd at 293K / Beq, Ga and Se | 0.70, 0.85 | 1.10, 1.12 |
-| theta0 of the curves, Ga and Se | 228K, 219K | 173K, 166K |
+| msd at 293K / Beq, Ga and Se | 0.71, 0.85 | 1.10, 1.12 |
+| theta0 of the curves, Ga and Se | 223K, 214K | 173K, 166K |
 
 The model is too stiff by about as much as the DFT curves are too soft:
 the measured heat capacity, entropy and Beq lie between the two. Its
 Cv is 10 to 21% below Cp from 20 to 50K, where Cp - Cv is negligible,
 and it gives Bragg intensities 12% higher at d=1Aa than the Beq. Its
 Debye temperature at 0K (215.8K from the sound velocities of the model,
-220 to 228K from the curves) is above the 187K that Jandl et al. give
+214 to 223K from the curves) is above the 187K that Jandl et al. give
 for the model on their cell. The bond lengths of their Table I (Ga-Ga
 2.388, Ga-Se 2.473Aa) differ from those of this structure (2.444, 2.453Aa)
 and the model is fitted to low branches along two directions only, so it

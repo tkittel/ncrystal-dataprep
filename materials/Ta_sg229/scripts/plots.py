@@ -877,7 +877,7 @@ phonon frequencies at H and N and the elastic constants of Katahara et al. \
 from the measured dispersion by 9.4% (root mean square, 19% along [xi,xi,xi] \
 L) and its heat capacity is 26% below the measured one from 10 to 30 K. Its \
 mean squared displacement at 293 K agrees with the B of Butt et al. 1988 (2.2% \
-below), 9.6% below that of Ta_sg229.ncmat (Bragg cross section 3.0% above at \
+below), 9.6% below that of Ta_sg229.ncmat (Bragg cross section 3.1% above at \
 1 Aa wavelength)."
 
 [[datafile]]
@@ -888,7 +888,7 @@ MACE-OMAT-0 at the measured cell: zone boundary frequencies within 5% of the \
 measured ones, but transverse acoustic branches far too soft (c44 = 33 GPa \
 against 82 GPa measured at 300 K, the dispersion of Woods 1964 is 10.9% \
 above it, root mean square), so the mean squared displacement at 293 K is 31% \
-above that of Ta_sg229.ncmat (Bragg cross section 9.0% below at 1 Aa \
+above that of Ta_sg229.ncmat (Bragg cross section 8.9% below at 1 Aa \
 wavelength) and the heat capacity 29% above the measured one from 10 to 30 K. \
 The seven other potentials tried give mean squared displacements 37 to 155% \
 above the one of Butt et al. 1988."
@@ -966,7 +966,7 @@ comment = "Corruccini and Gniewek 1960 smoothed the measurements of Kelley \
 gamma = 5.7 mJ/(K^2 mol) and a Debye temperature at 0 K of 250 K. \
 Ta_sg229.ncmat, from force constants fitted to the dispersion measured at 296 \
 K, is 7% below Cp - gamma T from 4 to 10 K, 10% from 10 to 30 K and within 2% \
-from 30 to 300 K (Debye temperature at 0 K 258 K). The third-neighbour fit \
+from 30 to 300 K (Debye temperature at 0 K 256 K). The third-neighbour fit \
 (on request) is 26% below from 10 to 30 K, the machine-learned potential \
 MACE-OMAT-0 (on request) 29% above. NIST-JANAF is an evaluation of \
 calorimetry, 1.7% below Corruccini and Gniewek at 100 K, with gamma = 5.84 \
@@ -1021,10 +1021,10 @@ kind = "msd"
 title = "displacements"
 cfg = [""]
 comment = "B = 0.32(1) Aa^2 at 293 K, recommended by Butt et al. 1988 from \
-one X-ray diffraction study, is 8.0% below Ta_sg229.ncmat (2.6 standard \
+one X-ray diffraction study, is 8.1% below Ta_sg229.ncmat (2.6 standard \
 deviations). The dispersion measured by Woods 1964 at 296 K does not support \
 it: the two force constant models of Woods and that of Ta_sg229.ncmat, all \
-fitted to it, give 0.00435 to 0.00439 Aa^2 (B = 0.343 to 0.347 Aa^2). The \
+fitted to it, give 0.00436 to 0.00439 Aa^2 (B = 0.344 to 0.347 Aa^2). The \
 model of Sears and Shelley 1991, from moments that they give for the phonon \
 spectrum of Woods, is 8% below too: those moments give an <E^-2> 8% above \
 the one of the force constants of Woods as printed. The third-neighbour fit \

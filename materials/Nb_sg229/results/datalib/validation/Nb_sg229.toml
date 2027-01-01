@@ -1,7 +1,7 @@
 summary = """
 Niobium in its bcc structure (Wyckoff 1963, COD 9008546, a=3.3004Aa), stable from 0 to 2745K. The VDOS is the spectrum at 296K that Schober and Dederichs (Landolt-Boernstein III/13a) calculated from force constants fitted to the phonons measured by Nakagawa and Woods 1963.
 
-Its msd at 293K exceeds the measured B=0.49(2)Aa^2 by 7%, and its heat capacity exceeds the evaluated Cp less the electronic part (Arblaster 2017) by 5 to 8% from 40 to 298K. The force constants Powell et al. (1977) fitted to the phonons measured at 296K (within 2.9% rms) give nearly the same spectrum (msd 1.6% lower), so the gaps point to the electronic part above 40K and to the measured B rather than to the phonons at room temperature. Phonons 3.6% stiffer would match B and raise the Bragg cross section by 3.0% at 1Aa wavelength, the total by less than 0.3%.
+Its msd at 293K exceeds the measured B=0.49(2)Aa^2 by 7%, and its heat capacity exceeds the evaluated Cp less the electronic part (Arblaster 2017) by 5 to 8% from 40 to 298K. The force constants Powell et al. (1977) fitted to the phonons measured at 296K (within 2.9% rms) give nearly the same spectrum (msd 1.7% lower), so the gaps point to the electronic part above 40K and to the measured B rather than to the phonons at room temperature. Phonons 3.6% stiffer would match B and raise the Bragg cross section by 3.0% at 1Aa wavelength, the total by less than 0.3%.
 """
 summary_ncrystal = "4.4.7"
 
@@ -12,7 +12,7 @@ summary_ncrystal = "4.4.7"
 [[datafile]]
 file = "Nb_sg229_bvk_powell1977.ncmat"
 label = "force constants of Powell et al. 1977"
-reason = "VDOS calculated from the seventh neighbour force constants that Powell et al. 1977 fitted to the phonons of niobium measured at 296 K (220 frequencies within 2.9% rms). It is nearly the curve of Nb_sg229.ncmat: same mean energy (18.0 meV), mean squared displacement at 293 K 1.6% lower (B 0.516 against 0.524 Aa^2), heat capacity 1.3% lower at 20 K and within 0.5% from 30 to 298 K, Bragg cross sections at 293 K 0.7% higher at 1 Aa."
+reason = "VDOS calculated from the seventh neighbour force constants that Powell et al. 1977 fitted to the phonons of niobium measured at 296 K (220 frequencies within 2.9% rms). It is nearly the curve of Nb_sg229.ncmat: same mean energy (18.0 meV), mean squared displacement at 293 K 1.7% lower (B 0.516 against 0.524 Aa^2), heat capacity 1.3% lower at 20 K and within 0.5% from 30 to 298 K, Bragg cross sections at 293 K 0.7% higher at 1 Aa."
 extra = true
 
 [[plot]]

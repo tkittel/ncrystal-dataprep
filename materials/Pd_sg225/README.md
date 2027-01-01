@@ -134,8 +134,8 @@ The curve has no force constants, so it is tested through its spectrum:
 | entropy at 673K (Table 9: 13.500) | 13.224 | 13.223 | 13.303 |
 | entropy at 853K (Table 9: 14.997) | 14.627 | 14.626 | 14.706 |
 | mean energy (meV) | 18.32 | 18.34 | 18.08 |
-| Debye temperature at 0K | 272.2K | 276.8K | 272.1K |
-| msd at 293.15K (Aa^2) | 0.005525 | 0.005564 | 0.005684 |
+| Debye temperature at 0K | 272.2K | 277.7K | 272.7K |
+| msd at 293.15K (Aa^2) | 0.005525 | 0.005562 | 0.005682 |
 | msd against Butt et al. 1988 | -3.1% | -2.4% | -0.3% |
 | Cv against C_h of Table 10, 20K | +1.1% | +4.0% | +5.7% |
 | Cv against C_h of Table 10, 100K | +0.4% | +0.3% | +1.3% |
@@ -153,7 +153,7 @@ of MP2 by 5% at 10 to 30K, so it is too coarse to test the curve below 50K.
 The Debye temperatures at 0K of the elastic constants of Table 1 (Christoffel
 equation, averaged over directions) are 271.4K at 120K and 269.2K at 296K,
 against 274.5(2.5)K of Furukawa et al. (from heat capacities), 272.2K of
-the curve and 276.8K of MP1.
+the curve and 277.7K of MP1.
 
 Against higher temperatures: the entropy of the spectra measured at 673 and
 853K (Table 9) is 2.0 and 2.5% above that of the curve, phonon energies
@@ -172,7 +172,7 @@ smallest and largest below):
 | curve, mean | -4.1% | -4.5% | -0.1% | +1.4% | +2.2% | +1.7% | +2.4% | -4.6% | +0.7% | +1.7% | +1.7% | +1.9% |
 | curve, range | -5.4 to -2.8% | -5.8 to -2.3% | -2.3 to +1.5% | +0.8 to +2.3% | +1.7 to +2.5% | +1.5 to +2.2% | +1.7 to +3.4% | | | | | |
 | curve, less Cp - Cv | -4.1% | -4.5% | -0.1% | +1.6% | +2.8% | +3.1% | +5.0% | | | | | |
-| MP1, mean | -2.9% | -0.9% | +1.5% | +1.5% | +2.1% | +1.6% | +2.4% | -1.0% | +1.2% | +1.8% | +1.7% | +1.8% |
+| MP1, mean | -2.9% | -0.9% | +1.5% | +1.5% | +2.1% | +1.6% | +2.4% | -1.1% | +1.2% | +1.8% | +1.7% | +1.8% |
 | MP1, range | -4.2 to -1.6% | -1.6 to +0.5% | +0.5 to +2.1% | +0.7 to +2.5% | +1.5 to +2.4% | +1.4 to +2.1% | +1.7 to +3.4% | | | | | |
 | MP2, mean | +1.0% | +1.0% | +3.7% | +4.0% | +3.6% | +2.2% | +2.6% | +0.8% | +3.7% | +3.6% | +2.8% | +2.8% |
 | MP2, range | +0.9 to +1.2% | -0.2 to +2.1% | +2.1 to +4.8% | +3.1 to +5.3% | +3.1 to +3.8% | +1.9 to +3.1% | +2.0 to +3.5% | | | | | |

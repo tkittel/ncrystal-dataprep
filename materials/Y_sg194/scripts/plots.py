@@ -596,7 +596,7 @@ Arblaster there), less the electronic part. Tsang et al. 1985 found gamma = \
 taken from gamma/1.74 to gamma. Cetas et al. are shown less their own \
 electronic coefficients (8.180 and 8.748 mJ/(K^2 mol)). Y_sg194.ncmat \
 (force constants fitted to the dispersion at 295 K) has a Debye temperature \
-at 0 K of 245 K, as the 244.4(5) K of Tsang et al. 1985, and is within 1% \
+at 0 K of 246 K, as the 244.4(5) K of Tsang et al. 1985, and is within 1% \
 of Cp - gamma T of Arblaster at 5 K, but 10.5 and 13.2% above it at 10 and \
 15 K and 5.1% from 20 to 30 K (1.8% with gamma T/1.74), which a harmonic \
 Cv can not be. The VDOS of NCrystal 4.4.6, the spectrum of the same model \

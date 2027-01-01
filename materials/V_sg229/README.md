@@ -155,8 +155,8 @@ The spectrum of the model against the curve (`vdos.svg`):
 | mean energy | 23.10 meV | 23.28 meV |
 | highest energy | 49.32 meV | 32.47 meV (measured 32.68 at H) |
 | modes above 33.5 meV | 2.5% | 0 |
-| Debye temperature at 0K | 353K (E^2 law) | 385K (E^2 law at 0.244 meV), 376K (elastic limit) |
-| msd at 293.15K | 0.00696 Aa^2 (Butt et al. -0.0 sigma) | 0.00626 (-10.1%, -1.8 sigma) |
+| Debye temperature at 0K | 353K (E^2 law) | 377K (E^2 law at 0.244 meV), 376K (elastic limit) |
+| msd at 293.15K | 0.00696 Aa^2 (Butt et al. -0.0 sigma) | 0.00627 (-9.9%, -1.8 sigma) |
 | Cv/(Cp - gamma T) - 1 at 50, 100, 298K | +30.0%, +14.1%, +8.0% | +20.3%, +12.9%, +8.0% |
 | energies from S at 100, 200, 298K | +2.9%, +2.1%, +0.4% | -0.2%, -0.1%, -1.7% |
 | energies from S - gamma T at 100, 200, 298K | +10.6%, +12.0%, +13.8% | +7.1%, +9.5%, +11.4% |

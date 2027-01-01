@@ -143,12 +143,13 @@ The VDOS curves were calculated from the axially symmetric Born-von Karman
 model of Jandl et al. [5] (five bonds, force constants of Table II fitted to
 the dispersion measured at 100K on a crystal of mostly the epsilon
 polytype), applied to the bonds of this structure (mesh of {mesh} wave
-vectors). The mean squared displacements they give at 293K (Ga {mga}, Se
-{mse}Aa^2) are {rga} (Ga) and {rse} (Se) times those of the Beq measured by
-Benazeth et al. (Ga {bga}, Se {bse}Aa^2), and Bragg intensities differ
-from those of the measured values by {dwr1} at d=2Aa and {dwr2} at d=1Aa. For
-comparison only (not adopted): its heat capacity is below the one measured
-by Tyurin et al. [4] (epsilon polytype) by up to 21% from 20 to 50K.
+vectors, finer near q=0). The mean squared displacements they give at 293K
+(Ga {mga}, Se {mse}Aa^2) are {rga} (Ga) and {rse} (Se) times those of the
+Beq measured by Benazeth et al. (Ga {bga}, Se {bse}Aa^2), and Bragg
+intensities differ from those of the measured values by {dwr1} at d=2Aa and
+{dwr2} at d=1Aa. For comparison only (not adopted): its heat capacity is
+below the one measured by Tyurin et al. [4] (epsilon polytype) by up to 21%
+from 20 to 50K.
 """
 
 ref_jandl = """\
@@ -307,34 +308,66 @@ def jandl_terms():
     return m, terms
 
 def jandl_modes( q, m, terms ):
-    # Mode energies (eV) and eigenvectors at q (reciprocal lattice units).
-    D = np.zeros( ( 24, 24 ), complex )
+    # Mode energies (eV) and eigenvectors at q (reciprocal lattice units),
+    # one wave vector or an array of them.
+    q = np.asarray( q, dtype = float )
+    Q = q.reshape( -1, 3 )
+    D = np.zeros( ( len( Q ), 24, 24 ), complex )
     for i, j, dr, phi in terms:
-        D[3*i:3*i+3, 3*j:3*j+3] += phi * np.exp(
-            2j * np.pi * q @ dr ) / np.sqrt( m[i] * m[j] )
-        D[3*i:3*i+3, 3*i:3*i+3] -= phi / m[i]
+        D[:, 3*i:3*i+3, 3*j:3*j+3] += phi * ( np.exp(
+            2j * np.pi * Q @ dr ) / np.sqrt( m[i] * m[j] ) )[:, None, None]
+        D[:, 3*i:3*i+3, 3*i:3*i+3] -= phi / m[i]
     w2, v = np.linalg.eigh( D )
-    return np.sqrt( np.abs( w2 ) / AMU ) * HBAR / MEV * 1e-3, v
+    E = np.sqrt( np.abs( w2 ) / AMU ) * HBAR / MEV * 1e-3
+    return ( E, v ) if q.ndim > 1 else ( E[0], v[0] )
 
 def jandl_mesh( n = ( 30, 30, 8 ) ):
-    # Mode energies (eV) and the weights of Ga and Se in each mode on a
-    # shifted mesh of n wave vectors.
+    # Mode energies (eV), and the weights of Ga and Se in each mode times
+    # that of its wave vector, on a shifted mesh of n wave vectors. The
+    # smallest box of its cells about q=0 that holds all modes below a
+    # fortieth of the highest energy (the first bins of jandl_curves) is
+    # sampled again, at least 32 times finer from q=0 to its faces on each
+    # axis (else only a few wave vectors fall in those bins).
     atoms = jandl_atoms()
     m, terms = jandl_terms()
     rows = { el : [ 3 * a + x for a, ( e, _ ) in enumerate( atoms )
                     if e == el for x in range( 3 ) ] for el in benazeth }
-    E, w = [], { el : [] for el in benazeth }
-    for idx in itertools.product( *( range( x ) for x in n ) ):
-        e, v = jandl_modes( ( np.array( idx ) + 0.5 ) / np.array( n ), m,
-                            terms )
-        E.append( e )
-        for el in benazeth:
-            w[el].append( ( np.abs( v[rows[el]] )**2 ).sum( axis = 0 ) )
-    return np.array( E ), { el : np.array( x ) for el, x in w.items() }
+    n = np.array( n )
+
+    def grid( k ):
+        # Centres of a mesh of k cells in [-0.5, 0.5).
+        return np.stack( np.meshgrid( *( ( np.arange( x ) + 0.5 ) / x - 0.5
+                                         for x in k ), indexing = 'ij' ),
+                         -1 ).reshape( -1, 3 )
+
+    def modes( F ):
+        E, w = [], { el : [] for el in rows }
+        for i in range( 0, len( F ), 20000 ):
+            e, v = jandl_modes( F[i:i+20000], m, terms )
+            E.append( e )
+            for el, r in rows.items():
+                w[el].append( ( np.abs( v[:, r] )**2 ).sum( axis = 1 ) )
+        return np.concatenate( E ), { el : np.concatenate( x )
+                                      for el, x in w.items() }
+
+    F = grid( n )
+    E, w = modes( F )
+    # Cells from q=0 to each cell along each axis (1 next to q=0).
+    c = np.round( np.abs( F ) * n + 0.5 )
+    h = c[E.min( axis = 1 ) < E.max() / 40].max( axis = 0 )
+    r = np.ceil( 32 / h ).astype( int )
+    low = np.all( c <= h, axis = 1 )
+    Es, ws = modes( ( F[low][:, None] + grid( r ) / n ).reshape( -1, 3 ) )
+    wq = np.concatenate( ( np.ones( ( ~low ).sum() ),
+                           np.full( len( Es ), 1 / r.prod() ) ) )[:, None]
+    return np.concatenate( ( E[~low], Es ) ), {
+        el : np.concatenate( ( w[el][~low], ws[el] ) ) * wq for el in rows }
 
 def jandl_curves( npts = 200 ):
     # VDOS curves of the model: histograms with bins of Emax/npts, without
-    # the first (NCrystal extends the curves as E^2).
+    # the first (NCrystal extends the curves as E^2 below the first point,
+    # so that point is the value of E^2 at the centre of its bin, 27/28 of
+    # the mean over the bin).
     E, w = jandl_mesh()
     de = E.max() * ( 1 + 1e-9 ) / npts
     edges = np.arange( 0.0, E.max() + de, de )
@@ -342,6 +375,7 @@ def jandl_curves( npts = 200 ):
     res = {}
     for el, we in w.items():
         h, _ = np.histogram( E, edges, weights = we )
+        h[1] *= 27 / 28
         res[el] = ( tuple( x[1:] ), list( h[1:] / h[1:].max() ) )
     return res
 

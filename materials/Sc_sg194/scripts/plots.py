@@ -644,10 +644,10 @@ reason = "The VDOS calculated from the force constants that Wakabayashi et \
 al. 1971 fitted to the dispersion at 295 K (Table III), the model from \
 which the curve of Sc_sg194.ncmat (Landolt-Boernstein) comes. It is within \
 3.6% (rms) of the 132 frequencies measured, and its Debye temperature at 0 \
-K is 350 K against 345.3(1.0) K measured (Sc_sg194.ncmat 386 K), but its \
+K is 352 K against 345.3(1.0) K measured (Sc_sg194.ncmat 386 K), but its \
 heat capacity is 5 to 14% above that of Arblaster 2013 less gamma T from \
 10 to 30 K (Sc_sg194.ncmat 15% below to 9% above), and its B at 300 K is \
-0.778 Aa^2, 14% above the neutron value of Saw et al. 1983 (Sc_sg194.ncmat \
+0.777 Aa^2, 14% above the neutron value of Saw et al. 1983 (Sc_sg194.ncmat \
 10%)."
 extra = true
 
@@ -702,7 +702,7 @@ selected heat capacity of Arblaster 2013 (an evaluation, from the \
 measurements of Swenson 1996 below 110 K and Gerstein et al.), which \
 agrees with the smoothed values of Gerstein et al. within 0.6% from 15 to \
 298 K. The VDOS calculated from the force constants of Wakabayashi et al. \
-1971 (extra data file) has a Debye temperature at 0 K of 350 K and is \
+1971 (extra data file) has a Debye temperature at 0 K of 352 K and is \
 within 1.5% of Arblaster 2013 less gamma T at 5 K, but 5 to 14% above it \
 from 10 to 30 K."
 xmin = 5

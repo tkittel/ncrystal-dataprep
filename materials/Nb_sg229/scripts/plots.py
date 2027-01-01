@@ -439,7 +439,7 @@ label = "force constants of Powell et al. 1977"
 reason = "VDOS calculated from the seventh neighbour force constants that \
 Powell et al. 1977 fitted to the phonons of niobium measured at 296 K (220 \
 frequencies within RMS_ALL% rms). It is nearly the curve of Nb_sg229.ncmat: \
-same mean energy (18.0 meV), mean squared displacement at 293 K 1.6% lower \
+same mean energy (18.0 meV), mean squared displacement at 293 K 1.7% lower \
 (B 0.516 against 0.524 Aa^2), heat capacity 1.3% lower at 20 K and within \
 0.5% from 30 to 298 K, Bragg cross sections at 293 K 0.7% higher at 1 Aa."
 extra = true

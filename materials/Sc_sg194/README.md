@@ -184,24 +184,24 @@ Arblaster 2013 and Gerstein et al. less gamma T, as above:
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | measured | 345.3(1.0)K | | | | | | | | | | | |
 | file | 386K | -25.9% | -7.6% | +7.8% | +4.4% | +2.1% | +2.5% | +4.0% | -1.9% | +4.3% | +2.7% | +2.9% |
-| Table III, calculated | 350K | -1.5% | +8.7% | +13.2% | +6.1% | +2.6% | +2.6% | +4.1% | +10.4% | +6.9% | +3.7% | +3.3% |
+| Table III, calculated | 352K | -1.5% | +8.7% | +13.2% | +6.1% | +2.6% | +2.6% | +4.1% | +10.4% | +6.9% | +3.7% | +3.3% |
 | file, gamma T/2.90 | | | | -13.7% | -3.6% | -2.3% | -2.5% | -3.4% | | -9.2% | -4.0% | -3.2% |
 | calculated, gamma T/2.90 | | | | -9.4% | -2.0% | -1.8% | -2.4% | -3.3% | | -6.9% | -3.0% | -2.9% |
 
 Single temperatures (Arblaster, gamma T), calculated: 5K -1.5%, 10K
 +5.4%, 15K +11.9%, 20K +13.8%, 25K +12.6%, 30K +9.5%. Against the points
-of Gerstein et al. (gamma T): +0.6%, +11.5%, +11.7%, +4.5%, +2.3%, +2.5%,
+of Gerstein et al. (gamma T): +0.5%, +11.5%, +11.7%, +4.5%, +2.3%, +2.5%,
 +4.5% over the ranges of the first table. Debye temperatures from Cv,
-calculated (Arblaster): 350K at 5K, 346K at 10K, 331K at 15K, 317K at
+calculated (Arblaster): 351K at 5K, 346K at 10K, 331K at 15K, 317K at
 20K, 307K at 30 and 40K, 311K at 60K, 315K at 100K (measured 349, 352,
 344, 331, 317, 314, 316, 325K).
 
-B at 300K 0.778 Aa^2 (Saw et al. 0.68(2), +14.4%, 4.9 sd), at 295K 0.765
-(Gopi Krishna and Sirdeshmukh 0.72(1), +6.3%), file 0.745 and 0.734.
+B at 300K 0.777 Aa^2 (Saw et al. 0.68(2), +14.3%, 4.9 sd), at 295K 0.765
+(Gopi Krishna and Sirdeshmukh 0.72(1), +6.2%), file 0.745 and 0.734.
 Sears and Shelley 1991, fitted to the spectrum of the paper, 0.770 at
 300K.
 
-- The calculated curve has the measured Debye temperature at 0K (350K
+- The calculated curve has the measured Debye temperature at 0K (352K
   against 345.3(1.0)K) and fits below 10K, where the file is 15 to 26%
   low. This settles the origin of the fault of the file below 15K: its
   grid starts at 4.18 meV, and the E^2 law from there is too stiff.
@@ -265,10 +265,10 @@ Aa^2):
 
 | delta1, delta3 [N/m] | theta0 | B 295K | B 300K | Cv 5-10K | 10-20K | 20-30K | 30-60K | 60-100K | 100-200K | 200-298K | S 20K | S 50K | S 100K | S 298K |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0, 0 | 378K | 0.656 | 0.666 | -20.5% | -18.4% | -22.7% | -14.3% | -2.6% | +1.5% | +3.8% | -20.6% | -15.2% | -5.6% | -0.1% |
-| 9.91, 0 | 366K | 0.698 | 0.709 | -10.5% | -7.4% | -10.6% | -6.0% | -0.5% | +1.8% | +3.8% | -9.4% | -6.4% | -1.9% | +1.2% |
-| 0, -3.12 | 370K | 0.664 | 0.675 | -17.2% | -15.3% | -20.3% | -13.1% | -2.4% | +1.5% | +3.8% | -17.7% | -13.9% | -5.1% | +0.1% |
-| 9.91, -3.12 | 321K | 0.751 | 0.763 | +27.2% | +20.7% | +2.1% | -2.8% | -0.1% | +1.8% | +3.8% | +13.9% | -1.5% | -0.4% | +1.7% |
+| 0, 0 | 378K | 0.657 | 0.667 | -20.5% | -18.4% | -22.7% | -14.3% | -2.6% | +1.5% | +3.8% | -20.6% | -15.2% | -5.6% | -0.1% |
+| 9.91, 0 | 364K | 0.699 | 0.710 | -10.5% | -7.4% | -10.6% | -6.0% | -0.5% | +1.8% | +3.8% | -9.4% | -6.4% | -1.9% | +1.2% |
+| 0, -3.12 | 373K | 0.665 | 0.676 | -17.2% | -15.3% | -20.3% | -13.1% | -2.4% | +1.5% | +3.8% | -17.7% | -13.9% | -5.1% | +0.1% |
+| 9.91, -3.12 | 321K | 0.753 | 0.765 | +27.1% | +20.7% | +2.1% | -2.8% | -0.1% | +1.8% | +3.8% | +13.9% | -1.5% | -0.4% | +1.7% |
 | curve of the file | 386K | 0.734 | 0.745 | -25.9% | -7.6% | +7.8% | +4.4% | +2.1% | +2.5% | +4.0% | -1.9% | +4.3% | +2.7% | +2.9% |
 
 Measured: theta0 345.3(1.0)K (Tsang et al.), 352.2K (Arblaster). Below

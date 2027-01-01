@@ -18,13 +18,13 @@ tantalum) and for windows.
   reproduces the frequencies with a root mean square deviation of 2.3%
   (chi^2 per mode 0.94). Heat capacity against Corruccini and Gniewek 1960
   (NBS Monograph 21) less gamma T: 7% below from 4 to 10K, 10% below from
-  10 to 30K, within 2% from 30 to 300K, Debye temperature at 0K 258K
+  10 to 30K, within 2% from 30 to 300K, Debye temperature at 0K 256K
   against 250K. Entropy 0.6% above the integrated one at 298K, 1.8% above
   NIST-JANAF.
-- **Displacements**: msd at 293.15K 0.00438 Aa^2 (B=0.346 Aa^2), 8.0% above
+- **Displacements**: msd at 293.15K 0.00438 Aa^2 (B=0.346 Aa^2), 8.1% above
   B=0.32(1) Aa^2 of Butt et al. 1988 (2.6 standard deviations, one X-ray
   study). The measured dispersion does not support that B: the two models
-  of Woods and this one, all fitted to it, give 0.00435 to 0.00439 Aa^2.
+  of Woods and this one, all fitted to it, give 0.00436 to 0.00439 Aa^2.
   Said in the header. With the msd of Butt et al. the Bragg cross section
   at 1 Aa would be 2.4% higher.
 - **Absorption** as 1/v (NCrystal, 20.6 barn at 2200 m/s). The resonances
@@ -242,9 +242,9 @@ low temperatures:
 
 | VDOS | nu_m (THz) | f_-2 | f_-1 | f_2 | alpha | <E^-2> | <E^-1> |
 |---|---|---|---|---|---|---|---|
-| fit to Woods and elastic constants (proposed) | 5.11 | 3.295 | 1.611 | 0.513 | 2.57 | +8.0% | +2.6% |
-| Woods, general model as printed | 5.08 | 3.258 | 1.598 | 0.515 | 2.88 | +8.2% | +2.4% |
-| third-neighbour fit | 5.07 | 2.930 | 1.517 | 0.558 | 2.50 | -2.5% | -2.6% |
+| fit to Woods and elastic constants (proposed) | 5.11 | 3.299 | 1.611 | 0.513 | 2.64 | +8.1% | +2.6% |
+| Woods, general model as printed | 5.08 | 3.257 | 1.598 | 0.515 | 2.87 | +8.2% | +2.4% |
+| third-neighbour fit | 5.07 | 2.930 | 1.517 | 0.558 | 2.51 | -2.4% | -2.6% |
 | MACE-OMAT-0 | 5.09 | 4.271 | 1.738 | 0.470 | 6.59 | +41% | +11% |
 | SevenNet-MF-ompa, OMat24 head | 4.90 | 3.930 | 1.679 | 0.507 | 4.96 | +40% | +12% |
 | SevenNet-MF-ompa, MPA head | 4.85 | 4.070 | 1.693 | 0.509 | 5.52 | +48% | +14% |
@@ -266,15 +266,15 @@ section at 293.15K and 1 Aa against the proposal:
 
 | VDOS | msd (Aa^2) | against Butt et al. | Bragg at 1 Aa |
 |---|---|---|---|
-| fit to Woods and elastic constants (proposed) | 0.00438 | +8.0% (+2.6 sigma) | |
+| fit to Woods and elastic constants (proposed) | 0.00438 | +8.1% (+2.6 sigma) | |
 | Woods, general model as printed | 0.00439 | +8.3% (+2.6 sigma) | -0.1% |
-| Woods, axially symmetric model as printed | 0.00435 | +7.4% | |
-| third-neighbour fit | 0.00396 | -2.2% (-0.7 sigma) | +3.0% |
-| MACE-OMAT-0 | 0.00572 | +41% | -9.0% |
-| SevenNet-MF-ompa, OMat24 head | 0.00568 | +40% | -8.8% |
+| Woods, axially symmetric model as printed | 0.00436 | +7.5% | |
+| third-neighbour fit | 0.00396 | -2.2% (-0.7 sigma) | +3.1% |
+| MACE-OMAT-0 | 0.00572 | +41% | -8.9% |
+| SevenNet-MF-ompa, OMat24 head | 0.00568 | +40% | -8.7% |
 | other potentials | 0.0056 to 0.0103 | +37 to +155% | |
 
-All three models fitted to the measured dispersion give 0.00435 to
+All three models fitted to the measured dispersion give 0.00436 to
 0.00439 Aa^2, whatever their range and elastic constants: the dispersion
 fixes the msd within 1%. Butt et al. recommend B=0.32(1) Aa^2 from one
 X-ray study (Behr et al. 1983), 8% below. With their msd the Bragg cross
@@ -292,8 +292,8 @@ at 1K (of the curve as NCrystal extends it, E^2 below the grid):
 | VDOS | theta0 | Cv 4-10K | 10-30K | 30-60K | 60-100K | 100-200K | 200-300K | S 20K | S 50K | S 100K | S 298K |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | measured | 250K | | | | | | | | | | |
-| fit to Woods and elastic constants (proposed) | 258K | -7.3% | -10.1% | -1.6% | +0.4% | +1.0% | +2.0% | -11.4% | -3.0% | -0.7% | +0.6% |
-| Woods, general model as printed | 247K | -1.3% | -11.8% | -1.9% | +0.6% | +1.1% | +2.0% | -13.2% | -3.6% | -0.7% | +0.6% |
+| fit to Woods and elastic constants (proposed) | 256K | -7.3% | -10.1% | -1.6% | +0.4% | +1.0% | +2.0% | -11.4% | -3.0% | -0.7% | +0.6% |
+| Woods, general model as printed | 248K | -1.3% | -11.8% | -1.9% | +0.6% | +1.1% | +2.0% | -13.2% | -3.6% | -0.7% | +0.6% |
 | third-neighbour fit | 259K | -13.7% | -25.8% | -11.5% | -2.9% | -0.1% | +1.7% | -27.3% | -14.3% | -6.7% | -2.3% |
 | MACE-OMAT-0 | 185K | +115% | +29.4% | +10.1% | +4.5% | +2.3% | +2.4% | +33.2% | +12.8% | +7.4% | +4.3% |
 | SevenNet-MF-ompa, OMat24 head | 196K | +101% | +33.6% | +10.8% | +4.6% | +2.3% | +2.4% | +37.4% | +13.9% | +7.8% | +4.5% |
@@ -306,7 +306,7 @@ one, below 15K it lacks low energy modes. The theta0 of the elastic
 constants at 0K (264K, Featherston and Neighbours) is above the
 calorimetric 250K too (their Table VII gives 261.9K against 231 to 255K
 from calorimetry). The general model of Woods as printed has the right
-theta0 (247K) only through its too small c44. The rows from 4 to 8K
+theta0 (248K) only through its too small c44. The rows from 4 to 8K
 scatter by about 6% in the lattice part, from the three digits of the
 table. The third-neighbour fit is far too stiff below 60K, the potentials
 too soft.
@@ -358,7 +358,7 @@ heat capacity from 10 to 100K and to the integrated entropy (within 0.7%
 from 100 to 298K). It replaces the third-neighbour fit, which agrees with
 the B of Butt et al. but departs by 9.4% from the measured dispersion and
 by 26% from the heat capacity from 10 to 30K. The msd of the proposal is
-8.0% above that B (2.6 standard deviations), but any model of the measured
+8.1% above that B (2.6 standard deviations), but any model of the measured
 dispersion gives it within 1%, so the single X-ray value is the outlier.
 Below 15K the proposal still lacks low energy modes (Cv 7% low from 4 to
 10K, 10% from 10 to 30K).

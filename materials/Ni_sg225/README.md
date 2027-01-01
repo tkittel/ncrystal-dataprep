@@ -177,7 +177,7 @@ nearest branch of the model at its q, (measured - model)/measured:
 The larger deviations of [00z]L and [0zz]T2 are at small q, where the
 authors say the model and the measured points disagree slightly with the
 sound velocities (p. A1361). Model (b) fits slightly worse and gives
-nearly the same VDOS (msd at 293.15K 0.004761 against 0.004738 Aa^2), so
+nearly the same VDOS (msd at 293.15K 0.004765 against 0.004737 Aa^2), so
 only (a) is used. The maximum frequency of model (a), 8.89 THz (36.76
 meV), matches [zzz]L at L (8.88(17) THz). The curve
 of NCrystal 4.4.6 extends to 40.1 meV, beyond any measured phonon.
@@ -186,10 +186,10 @@ Elastic limit, against the elastic constants of their Table III (296K):
 sound velocities along [001] 3700 m/s (T) and 5254 m/s (L), model (a)
 3659 and 5329, along [111] 2856 and 6219, model 2843 and 6246. Debye
 temperature at 0K (average over directions): elastic constants 453.1K,
-slopes of model (a) 451.8K, curve of model (a) 449K (E^2 below the first
+slopes of model (a) 451.8K, curve of model (a) 452K (E^2 below the first
 point, as in NCrystal).
 
-msd at 293.15K: model (a) 0.004738 Aa^2 (B = 0.374 Aa^2), against
+msd at 293.15K: model (a) 0.004737 Aa^2 (B = 0.374 Aa^2), against
 0.00469(13) of Butt et al. 1988 (+1.0%, 0.4 standard deviations). Mean
 phonon energy 24.81 meV, against 24.53 meV of the curve of NCrystal 4.4.6.
 
@@ -215,8 +215,8 @@ The 10K set fits the phonons measured at 296K as well as model (a) does
 (rms 2.6% against 2.5%), 0.4% stiffer on average, as expected from the
 1.5% fall of the mean phonon energy from 10 to 300K (Table I). The 300K
 set is 1.9% softer than the measured phonons at the same temperature: the
-sets of Table II scatter (msd at 293.15K 0.004653, 0.004963, 0.005137,
-0.005575 and 0.005626 Aa^2 for the sets at 10, 300, 575, 875 and 1275K,
+sets of Table II scatter (msd at 293.15K 0.004656, 0.004967, 0.005142,
+0.005580 and 0.005631 Aa^2 for the sets at 10, 300, 575, 875 and 1275K,
 64^3 mesh), as Kresch et al. say (only the first-neighbour longitudinal
 constant falls monotonically). Maximum energy of the 10K set 36.5 meV.
 
@@ -225,9 +225,9 @@ constants of Birgeneau et al. (296K, none at low temperature held): along
 [001] 3643 (T) and 5316 m/s (L), against 3700 and 5254, along [111] 2882
 and 6179, against 2856 and 6219, within 1.6%. Debye temperature at 0K of
 the slopes 458.7K, elastic constants 453.1K (at 296K: elastic constants
-rise on cooling), curve 457K.
+rise on cooling), curve 459K.
 
-msd at 293.15K: 0.004661 Aa^2 (B = 0.368 Aa^2), against 0.00469(13) of Butt
+msd at 293.15K: 0.004660 Aa^2 (B = 0.368 Aa^2), against 0.00469(13) of Butt
 et al. 1988 (-0.6%, 0.2 standard deviations). Mean phonon energy 24.93 meV.
 
 ### Heat capacity
@@ -247,8 +247,8 @@ NCrystal):
 | measured | 440K | | | | | | | | | | |
 | NCrystal 4.4.6 (Kresch et al. 2007) | 401K | +26.0% | +23.9% | +15.6% | +6.4% | +1.8% | -2.0% | +27.9% | +16.1% | +8.0% | +2.0% |
 | energies x1.05 | 421K | +8.7% | +5.9% | +0.5% | -2.0% | -1.7% | -3.1% | +10.1% | +0.7% | -1.4% | -2.0% |
-| Birgeneau et al. 1964, model (a) | 449K | -6.5% | +1.5% | +5.9% | +3.8% | +1.0% | -2.2% | -2.7% | +5.0% | +3.9% | +0.6% |
-| Kresch et al. 2007, Table II, 10K | 457K | -10.4% | -2.3% | +3.4% | +2.8% | +0.7% | -2.3% | -6.7% | +2.4% | +2.7% | +0.2% |
+| Birgeneau et al. 1964, model (a) | 452K | -6.5% | +1.5% | +5.9% | +3.8% | +1.0% | -2.2% | -2.7% | +5.0% | +3.9% | +0.6% |
+| Kresch et al. 2007, Table II, 10K | 459K | -10.4% | -2.3% | +3.4% | +2.8% | +0.7% | -2.3% | -6.7% | +2.4% | +2.7% | +0.2% |
 
 Model (a) at single temperatures: 10K -13.2%, 15K +0.3%, 20K -0.5%, 25K
 +3.5%, 30K +5.9%, 40K +6.1%, 50K +5.7%, 70K +3.9%, 100K +2.4%, 160K +0.4%,
@@ -312,7 +312,7 @@ gamma T: its phonons are still too soft there, by 2 to 6% in Cv at least,
 as expected from phonons measured at 296K (the authors expected their
 Debye temperature at 0K to be about 10K too low). Its excess is 1.7 to
 2.6 times smaller than that of the curve of NCrystal 4.4.6 from 30 to
-100K, and it removes the excess from 10 to 25K. Its theta0, 449K, lies between 441K and 468K
+100K, and it removes the excess from 10 to 25K. Its theta0, 452K, lies between 441K and 468K
 (calorimetry without and with the magnetic allowance, as quoted by
 Birgeneau et al.).
 
@@ -327,7 +327,7 @@ magnetic part only adds to the measured Cp. Below 25K it is 4% below Cp -
 gamma T at 15 and 20K (model (a) within 0.5%), beyond the accuracy of 1%
 and the two digits of Cp there (1 to 2%). There a harmonic Cv may lie
 below Cp - gamma T, as the spin waves add to Cp, by an amount not known
-here, and its theta0, 457K, lies between 441K and 468K (calorimetry
+here, and its theta0, 459K, lies between 441K and 468K (calorimetry
 without and with the magnetic allowance, as quoted by Birgeneau et al.).
 Its entropy is the closest to the measured one from 50 to 298K (+2.4% at
 50K, +0.2% at 298K).

@@ -157,7 +157,7 @@ proposed one is closer in every range and at every temperature.
 ![Heat capacity and entropy](results/plots/thermo.svg)
 
 msd at 293K: file 0.01027 Aa^2, proposed 0.00920 (mesh sum of the model
-0.00918), Sears and Shelley 0.00916, Peng et al. 0.00924 Aa^2. No measured
+0.00919), Sears and Shelley 0.00916, Peng et al. 0.00924 Aa^2. No measured
 Debye-Waller factor of Th was found (not in Butt et al. 1988).
 
 ![msd](results/plots/msd.svg)

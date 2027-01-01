@@ -31,7 +31,7 @@
   the proposal at 396K and 44% at 550K. Day et al. find the departure
   from the quasi-harmonic model significant from about 420K.
 - Bragg cross sections at 293.15K, against the proposal: NCrystal 4.4.6
-  +14.4% at 1 Aa and +6.8% at 2 Aa, scaled to Butt et al. -11.2% and
+  +14.3% at 1 Aa and +6.7% at 2 Aa, scaled to Butt et al. -11.2% and
   -6.0%. At 20K all candidates are within 2.1% at 1 Aa.
 - Total cross sections hardly separate the candidates: in polycrystals
   Bragg and inelastic scattering compensate (within 0.1% from 30 to 100
@@ -64,11 +64,11 @@ fit to Stedman et al.
 | | NCrystal 4.4.6 | Gilat 1965 force constants | fit at 80K | proposal | scaled to Butt et al. | reference |
 | --- | --- | --- | --- | --- | --- | --- |
 | msd at 20K [Aa^2] | 0.00243 | 0.00240 | 0.00256 | 0.00268 | 0.00293 | |
-| msd at 80K [Aa^2] | 0.00668 | 0.00657 | 0.00717 | 0.00765 | 0.00859 | |
-| msd at 293.15K [Aa^2] | 0.02367 | 0.02326 | 0.02544 | 0.02721 | 0.03065 | 0.0306(9) (Butt et al. 1988), 0.0268 (Sears and Shelley 1991, calculated) |
+| msd at 80K [Aa^2] | 0.00668 | 0.00657 | 0.00716 | 0.00765 | 0.00858 | |
+| msd at 293.15K [Aa^2] | 0.02367 | 0.02326 | 0.02544 | 0.02720 | 0.03064 | 0.0306(9) (Butt et al. 1988), 0.0268 (Sears and Shelley 1991, calculated) |
 | msd at 296K against Lisher 1976 | -14.6% | -16.1% | -8.2% | -1.9% | +10.5% | 0.0280(6) (neutron powder diffraction) |
 | msd at 396K, 550K against Lisher 1976 | -24%, -40% | -25%, -41% | -18%, -35% | -12%, -30% | -1%, -22% | 0.0419, 0.0732 |
-| Bragg at 293.15K, 1 Aa, against the proposal | +14.4% | +16.2% | +6.7% | | -11.2% | |
+| Bragg at 293.15K, 1 Aa, against the proposal | +14.3% | +16.2% | +6.7% | | -11.2% | |
 | total without Bragg at 293.15K and 4 Aa, against the proposal | -9.2% | -10.3% | -4.5% | | +8.6% | |
 | entropy at 298.15K [J/(K mol)] | 62.39 (-3.0%) | 62.45 (-2.9%) | 63.44 (-1.3%) | 64.27 (0.0%) | 65.75 (+2.3%) | 64.29 (NIST-JANAF minus 0.50 electronic) |
 | entropy at 100K, against NIST-JANAF | -2.7% | -2.5% | +0.1% | +2.3% | +6.2% | NIST-JANAF |
@@ -235,7 +235,7 @@ why. Not confirmed as a misprint: their value may come from a reading of
 the figures of Stedman et al.
 
 msd: `results/plots/msd.svg`. At 296K Lisher 1976 gives 0.0280(6) Aa^2
-(B 2.21(5) Aa^2): the proposal (0.02747) is 1.9% below, within his stated
+(B 2.21(5) Aa^2): the proposal (0.02746) is 1.9% below, within his stated
 accuracy (2.3%), the fit at 80K 8.2% below, NCrystal 4.4.6 14.6% below,
 the model of Sears and Shelley 3.4% below, and the curve scaled to Butt et
 al. 10.5% above. Butt et al. (0.0306(9) at 293K) is 9.5% above Lisher.

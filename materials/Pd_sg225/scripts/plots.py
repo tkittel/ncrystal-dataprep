@@ -502,7 +502,7 @@ Miiller and Brockhouse 1971 fitted to the phonons they measured at 120 K \
 (entropy within 0.03% at 120 and 296 K). Below, its heat capacity is closer \
 to the measured one (1.6 to 4.2% below at 5 to 10 K, within 1.6% at 10 to 20 \
 K, against 2.3 to 5.8% below for Pd_sg225.ncmat), with a Debye temperature \
-at 0 K of 277 K (274.5(2.5) K of Furukawa et al. 1974)."
+at 0 K of 278 K (274.5(2.5) K of Furukawa et al. 1974)."
 extra = true
 
 [[datafile]]

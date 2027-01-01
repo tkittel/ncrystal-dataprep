@@ -409,9 +409,9 @@ def write( dyn, name, set_dyn, where = 'output', **kw ):
 # Numbers quoted in the headers (printed by scripts/plots.py).
 quoted = {
     'refit' : { 'nmodes' : '53', 'rms' : '2.3', 'chi2' : '0.94',
-                'cv4' : '7', 'cv10' : '10', 'cv30' : '2', 'th0' : '258',
+                'cv4' : '7', 'cv10' : '10', 'cv30' : '2', 'th0' : '256',
                 'th0m' : '250', 'msd' : '0.00438', 'b' : '0.346',
-                'butt' : '8.0', 'msd_range' : '0.00435 to 0.00439',
+                'butt' : '8.1', 'msd_range' : '0.00436 to 0.00439',
                 's298' : '1.8% above' },
     'woods' : { 'c11' : '258.0', 'c12' : '160.2', 'c44' : '74.2',
                 'msd' : '0.00439', 'b' : '0.347' },

@@ -498,7 +498,7 @@ is within 3.1% (rms) of the 79 frequencies measured at 295 K, but its \
 sound velocities are about 10% off those of the measured elastic \
 constants, and it is up to 15% above Cp - gamma T of Corruccini and Gniewek \
 1960 below 100 K, 10% on average from 30 to 60 K (Debye temperature at 0 \
-K 406 K against 420 K). The \
+K 407 K against 420 K). The \
 digitised curve fits better from 25 to 100 K and worse below 20 K. msd at \
 293 K 0.00703 Aa^2, 5% above Ti_sg194.ncmat."
 extra = true

@@ -118,8 +118,8 @@ largest deviations along [zz1]):
 ![Dispersion](results/plots/dispersion.svg)
 
 Against the curve of the file, the model has the same mean energy
-(18.02 meV), msd at 293K 0.00654 against 0.00664 Aa^2 (-1.6%, still
-+5.3% against Butt et al.), a Debye temperature at 0K of 264 against
+(18.02 meV), msd at 293K 0.00653 against 0.00664 Aa^2 (-1.7%, still
++5.3% against Butt et al.), a Debye temperature at 0K of 265 against
 253K, mean Cv/(Cp - gamma T) - 1 of +3.2%, +4.8% and +6.6% at 30-50,
 50-100 and 200-300K (file +3.6%, +4.9%, +6.5%), phonon energies from the
 entropy less gamma T +7.6% at 298.15K (file +7.7%), and Bragg cross
@@ -159,7 +159,7 @@ transcribed).
 
 - The VDOS seemed a few % too soft (msd +7%, Cv - Cp + gamma T). The
   fit of Powell et al. 1977 to the measured dispersion gives nearly the
-  same curve (msd -1.6%), so a stiffer curve has no support in the
+  same curve (msd -1.7%), so a stiffer curve has no support in the
   measured phonons at room temperature. Earlier decided with the
   maintainer: kept, on the shortlist for a further round (after Ni). Keep
   the curve or take the model: question in `open.json`.

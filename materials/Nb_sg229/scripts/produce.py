@@ -79,7 +79,7 @@ heating. Phonons 3.6% stiffer, which match the measured B, would raise the
 Bragg cross section by 3.0% at 1Aa wavelength (5.9% at 0.6Aa), but change the
 total cross section by less than 0.3%. The seventh neighbour force constants
 fitted to the phonons measured at 296K [4] (220 frequencies within 2.9% rms)
-give nearly the same curve: same mean energy (18.0meV), msd at 293K 1.6%
+give nearly the same curve: same mean energy (18.0meV), msd at 293K 1.7%
 lower, heat capacity 1.3% lower at 20K and within 0.5% from 30 to 298K. So
 the measured phonons do not support a stiffer curve at room temperature.
 
@@ -110,7 +110,7 @@ inelastic neutron scattering at 296K, Table 9 (column Nb) of:
    https://doi.org/10.1139/p77-204
 
 The 220 phonon frequencies of their Table 1 are within 2.9% (rms) of the
-model. Its mean squared displacement at 293K is 0.00654Aa^2 (B=0.516Aa^2),
+model. Its mean squared displacement at 293K is 0.00653Aa^2 (B=0.516Aa^2),
 against the measured B=0.49(2)Aa^2 [3].
 """
 

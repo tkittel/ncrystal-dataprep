@@ -198,8 +198,8 @@ scaling of the 120K curve, with the shape of measured phonons:
 | msd at 293.15K [Aa^2] | |
 | --- | --- |
 | NCrystal 4.4.6 (kept) | 0.1761 |
-| 205K | 0.2132 |
-| 205K extrapolated to 293K | 0.2368 |
+| 205K | 0.2128 |
+| 205K extrapolated to 293K | 0.2364 |
 | 120K curve scaled to the entropy at 298.15K | 0.2030 |
 | model of Sears and Shelley 1991 (from the 120K distribution) | 0.1680 |
 
@@ -252,11 +252,11 @@ Alcock et al. serves as an estimate of the phonons there.
 | T [K] | 20 | 80 | 150 | 200 | 250 | 298.15 |
 | --- | --- | --- | --- | --- | --- | --- |
 | energies from the entropy | x1.046 | x1.024 | x1.000 | x0.980 | x0.958 | x0.931 |
-| msd, kept / 205K / from entropy [Aa^2] | 0.0142 / 0.0167 / 0.0131 | 0.0486 / 0.0588 / 0.0464 | 0.0904 / 0.1094 / 0.0903 | 0.1203 / 0.1457 / 0.1251 | 0.1503 / 0.1820 / 0.1636 | 0.1791 / 0.2170 / 0.2065 |
+| msd, kept / 205K / from entropy [Aa^2] | 0.0142 / 0.0167 / 0.0131 | 0.0486 / 0.0587 / 0.0464 | 0.0904 / 0.1092 / 0.0903 | 0.1203 / 0.1454 / 0.1251 | 0.1503 / 0.1817 / 0.1636 | 0.1791 / 0.2166 / 0.2065 |
 | Bragg at 1 Aa, kept | -5.4% | -4.8% | -0.1% | +4.5% | +10.3% | +18.4% |
-| Bragg at 1 Aa, 205K | -16.8% | -21.9% | -18.9% | -15.8% | -11.7% | -5.9% |
+| Bragg at 1 Aa, 205K | -16.7% | -21.8% | -18.8% | -15.6% | -11.5% | -5.6% |
 | Bragg at 2 Aa, kept | -1.9% | -3.2% | -0.1% | +4.3% | +10.2% | +18.3% |
-| Bragg at 2 Aa, 205K | -6.3% | -15.9% | -17.6% | -15.4% | -11.6% | -5.8% |
+| Bragg at 2 Aa, 205K | -6.3% | -15.8% | -17.4% | -15.2% | -11.5% | -5.6% |
 
 The kept curve is better below about 270K, the 205K curve near room
 temperature. No measured msd of Rb tests this.

@@ -71,7 +71,7 @@ Numbers of the review (scripts/plots.py):
 | msd at 293K [Aa^2] | 0.00277 | 0.00210 | 0.002176(19) at 297K (Bullard et al. 1991), 0.00228(13) (Butt et al. 1988), 0.00204 (Sears and Shelley 1991, calculated) |
 | entropy at 100K, 298.15K | +35%, +14% | +3.2%, +0.9% | NIST-JANAF W-002 |
 | Cv at 20K, 100K | +61%, +16% | +4.3%, +1.7% | White and Collocott 1984 |
-| Bragg at 293K, 1 Aa and 0.6 Aa | -5.0%, -11.6% | | relative to the proposal |
+| Bragg at 293K, 1 Aa and 0.6 Aa | -5.1%, -11.6% | | relative to the proposal |
 
 Other problems of the header: title not in the form of
 `docs/ncmat_style.md`, no phase range, no Materials Project entry, lines
@@ -182,7 +182,7 @@ from `scripts/plots.py`, at 293.15K unless stated):
 | proposed: fit C b of Larose and Brockhouse 1976 | 0.00210 | | +0.8% | +0.9% | -3.0%, +4.3%, +5.2% |
 | fit A (Chen and Brockhouse 1964) | 0.00199 | +2.2%, +0.9% | +2.7% | -0.6% | -17%, -8.4%, -4.1% |
 | Materials Project mp-91 (pheasy) | 0.00210 | -0.1%, 0.0% | -10.7% | +1.7% | -16%, +4.1%, +10% |
-| Crocombette et al. 2015 (`results/`) | 0.00277 | -11.6%, -5.0% | | +14% | +16%, +61%, +77% |
+| Crocombette et al. 2015 (`results/`) | 0.00277 | -11.6%, -5.1% | | +14% | +16%, +61%, +77% |
 
 Bragg cross sections are relative to the proposal (polycrystal), the
 dispersion column the mean deviation from the eight L frequencies of Fig.
@@ -192,8 +192,8 @@ electronic part gamma T removed. At 20K the Bragg cross sections of all
 candidates are within 0.3% of the proposal at 0.6 Aa (that of `results/`
 2.4%).
 
-The other fits of Table 2: fit Ba (msd 0.00200, S(298K) +0.1%, Cv at 10K
--18%), Bb (0.00208, +0.7%, -2.9%), Ca (0.00206, +0.7%, -9.2%). Fits
+The other fits of Table 2: fit Ba (msd 0.00201, S(298K) +0.1%, Cv at 10K
+-18%), Bb (0.00208, +0.7%, -2.9%), Ca (0.00207, +0.7%, -9.2%). Fits
 without the elastic constants (A, Ba, Ca) have too little heat capacity
 below 20K: their sound velocities are too high, Debye temperatures at 0K
 of 401 to 414K against 383K from the T^3 term of Triplett et al. Those
@@ -236,12 +236,12 @@ candidates (curve / measured):
 | T [K] | 80 | 297 | 373 | 469 | 572 | 669 | 770 | 869 | 968 | 1067 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | measured msd [1e-3 Aa^2] | 0.821 | 2.176 | 2.657 | 3.360 | 4.079 | 4.803 | 5.550 | 6.332 | 7.033 | 7.942 |
-| proposed (fit C b) | 0.968 | 0.977 | 0.992 | 0.979 | 0.978 | 0.969 | 0.964 | 0.952 | 0.954 | 0.931 |
+| proposed (fit C b) | 0.968 | 0.977 | 0.992 | 0.978 | 0.978 | 0.969 | 0.964 | 0.952 | 0.954 | 0.931 |
 | fit A (Chen and Brockhouse) | 0.929 | 0.924 | 0.938 | 0.924 | 0.924 | 0.915 | 0.910 | 0.899 | 0.901 | 0.879 |
 | Materials Project mp-91 | 0.969 | 0.978 | 0.994 | 0.980 | 0.980 | 0.971 | 0.965 | 0.954 | 0.956 | 0.932 |
 | Crocombette et al. 2015 | 1.201 | 1.288 | 1.312 | 1.296 | 1.298 | 1.286 | 1.280 | 1.265 | 1.268 | 1.237 |
 
-(621K: proposal 0.973.) This settles the question raised by Butt et al.
+(621K: proposal 0.972.) This settles the question raised by Butt et al.
 1988 (proposal 8% below their B=0.18(1) Aa^2 at 293K): Bullard et al.
 give B=0.172 Aa^2 at 297K (about 0.170 at 293K), 2.4% above the proposal and 6% below Butt et al., within the error of Butt et
 al. Sears and Shelley note that the B compiled by Butt et al. have an

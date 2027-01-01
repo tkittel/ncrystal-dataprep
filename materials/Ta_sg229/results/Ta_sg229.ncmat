@@ -39,13 +39,13 @@ NCMAT v8
 # (chi^2 per mode 0.94). Against the heat capacity of the normal state of R.
 # J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), less gamma T,
 # its Cv is 7% below from 4 to 10K, 10% below from 10 to 30K and within 2%
-# from 30 to 300K, its Debye temperature at 0K 258K against 250K measured.
-# The mean squared displacement at 293K is 0.00438Aa^2 (B=0.346Aa^2), 8.0%
+# from 30 to 300K, its Debye temperature at 0K 256K against 250K measured.
+# The mean squared displacement at 293K is 0.00438Aa^2 (B=0.346Aa^2), 8.1%
 # above the B=0.32(1)Aa^2 measured by X-ray diffraction and recommended by
 # N. M. Butt, J. Bashir, B. T. M. Willis and G. Heger, Acta Cryst. A44
 # (1988) 396, https://doi.org/10.1107/S0108767387011929, which the measured
 # dispersion does not support: the two models of Woods and this one give
-# 0.00435 to 0.00439Aa^2. The entropy is 1.8% above that of NIST-JANAF (an
+# 0.00436 to 0.00439Aa^2. The entropy is 1.8% above that of NIST-JANAF (an
 # evaluation) at 298K. Harmonic phonons of universal machine-learned
 # potentials (e.g. MACE-OMAT-0) give 30% more msd: their transverse acoustic
 # branches are far too soft (c44 below half the measured one).
@@ -70,11 +70,11 @@ NCMAT v8
   fraction 1
   type vdos
   vdos_egrid 0.00015898209942009 0.021250607289152
-  vdos_density .006092356 .02047969 .03833498 .06284499 .09644667 .1340787
-     .1763034 .2276198 .280717 .3524662 .418826 .4955428 .5701039 .6710027 .768621
-     .866333 .9815722 1.092969 1.226954 1.345989 1.507249 1.636547 1.799682
-     1.966284 2.118171 2.301083 2.497585 2.694743 2.891573 3.100072 3.338142
-     3.579446 3.772199 4.058634 4.35819 4.592464 4.820647 5.123905 5.334841
+  vdos_density .007068084 .01982725 .03878751 .06369587 .09369706 .13521 .175689
+     .2279442 .2802623 .3531106 .4184511 .4958504 .5708676 .6697058 .7689065
+     .8662414 .9816388 1.093149 1.227052 1.346475 1.507496 1.636308 1.799546
+     1.96613 2.11809 2.301057 2.497513 2.694804 2.891578 3.100121 3.338237
+     3.579422 3.772202 4.058634 4.35819 4.592464 4.820647 5.123905 5.334841
      5.831509 6.107399 6.412485 6.731069 7.117137 7.385716 7.734105 8.270701
      8.61834 9.014952 9.446291 9.88016 10.13412 10.77068 11.31032 11.68575
      12.11376 12.68278 13.12968 13.64383 14.13197 14.85012 15.1963 15.81449
