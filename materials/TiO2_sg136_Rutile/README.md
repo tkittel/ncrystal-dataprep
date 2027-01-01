@@ -20,8 +20,10 @@
   entropy implies phonon energies 12-29% higher.
 - **Proposed** (`output/TiO2_sg136_Rutile.ncmat`, a decision for the
   maintainer): VDOS curves and uij shapes of the own DFPT calculation
-  (Quantum ESPRESSO, LDA, see Own calculation), not fitted to any
-  measurement. Polycrystal Bragg cross sections at 293K within 2.0% of
+  (Quantum ESPRESSO, LDA, see Own calculation). LDA was chosen over
+  PBEsol because its softest TA mode is closer to the measured one (at
+  (1/2,1/2,1/4), 9.14 meV at 20K), with no other adjustment. That
+  agreement is partly by chance (see Own calculation). Polycrystal Bragg cross sections at 293K within 2.0% of
   those with the mean measured msd (0.5 to 1.8 Aa), msd of O 0.0051 Aa^2
   (measured 0.0046 to 0.0054), sound velocities 1 to 8% above those from
   the measured elastic constants (two transverse modes 15 and 29%), Cv
@@ -29,8 +31,9 @@
   and 1.5% from 250 to 300K (Cv can not exceed Cp), energies at the zone centre of the Raman-active modes within 6%.
   Its weak point: msd of Ti 0.0073 Aa^2, 20% above Howard et al. and
   Swope et al. at room temperature and up to 31% above Seki et al. from
-  520 to 1280K, as its transverse acoustic (TA) energies are 10 to 23% below
-  those measured at 300K (anharmonic modes, see Dynamics).
+  520 to 1280K, as its transverse acoustic (TA) energies are 10% (X) and
+  21% (Z) below those measured at 300K, up to 27% along M-A (anharmonic
+  modes, see Dynamics).
 - **Other candidates** (`output/`): phonondb with the TA energies scaled
   up by 1.50 (`TiO2_sg136_Rutile_tascaled.ncmat`: fits the Ti msd and the
   entropy, but O msd 2 to 25% low, Bragg at 0.5 Aa 9.5% high, sound
@@ -169,13 +172,14 @@ Review findings, checked:
 - B. Wehinger, A. Bosak, P. T. Jochym, Phys. Rev. B 93, 014303 (2016):
   inelastic X-ray scattering of the TA modes, 20 to 295K. Fig. 1 (vector
   drawing, read from the PDF) replots all points of Traylor et al. at 300K
-  (350 points, within 0.6% of Table V at X and M) and adds IXS at 295K
-  along Gamma-Z and M-A (`input/wehinger2016_fig1.csv`). Fig. 5 (raster)
+  (335 points, within 0.6% of Table V at X and M) and adds 15 IXS points at
+  295K along Gamma-Z and M-A (`input/wehinger2016_fig1.csv`). Fig. 5 (raster)
   gives the TA energies at Z, (1/2,1/2,1/4) and (0,1/4,0) against
   temperature and along Gamma-Z at 100 and 20K
   (`input/wehinger2016_fig5.csv`). Both digitised by a script, not by eye.
   At 20K: 12.99 meV (Z), 9.14 (1/2,1/2,1/4), 8.46 (0,1/4,0). Their LDA
-  DFPT gives 9.9 and 4.5 meV at the first two (p. 2).
+  DFPT (CASTEP, relaxed cell a = 4.574, c = 2.944 Aa, p. 2, 0.9% below the
+  volume at 15K) gives about 9.9 and 4.5 meV at the first two (Fig. 5a).
 - Not used: E. P. Meagher and G. A. Lager 1979 at high temperature (COD
   9004142-4): O at 25C is 50% above the other studies. de Ligny et al.
   2002 (Cp 10 to 380K), Dugdale et al. 1954 (Cp 12 to 290K) and Restori et
@@ -239,7 +243,7 @@ measurements, in the order of their weight in simulations:
 | Cv/Cp-1 200, 298K | +7.2%, +4.4% | +1.6%, +1.4% | +2.4%, +2.2% | +4.7%, +3.1% | +7.2%, +4.9% | -0.7%, -1.1% expected |
 | S/S(JANAF)-1 100, 298K | +47%, +17% | +7.7%, +3.5% | -10%, 0% (fitted) | +28%, +10% | +8%, +8% | |
 | S/S(Shomate)-1 298.15K | +16.8% | +3.6% | +0.1% | +10.5% | +8.3% | 50.25(21) J/(K mol) |
-| Debye temperature at 0K, of Cv at 52.5K [K] | 322, 438 | 824, 489 | 667, 534 | 445, 461 | 724, 489 | not measured, 498 (Cp) |
+| Debye temperature at 0K, of Cv at 52.5K [K] | 322, 438 | 824, 489 | 667, 534 | 445, 461 | 724, 489 | 766 (elastic constants, room temperature), 498 (Cp) |
 | TA at 20K: Z, P, D [meV] | | 12.1, 8.6, 8.7 | 15.7, 0.8, 8.9 | 10.5, 0.6, 5.9 | not analysed | 12.99, 9.14, 8.46 |
 | TA at 300K: X, Z [meV] | | 11.5, 12.1 | 12.4, 15.7 | 8.3, 10.5 | 13.0, 13.7 | 12.75, 15.29 |
 | rho v^2 [100], [110], [001] [GPa] | | 125/250/297, 78/125/469, 130/130/546 | 263/528/627, 261/280/874, 262/262/1161 | 117/235/278, 116/124/389, 116/116/516 | not analysed | 124/189/266, 46/124/408, 124/124/470 |
@@ -283,27 +287,38 @@ No candidate agrees with all measurements within their uncertainties:
   80K). Shomate extends the check down to 52K, where the excess of the
   proposed file is largest, and confirms the ranking. The measured
   entropy (Shomate, equal to NIST-JANAF within 0.1%) changes nothing.
-  Shomate gives no data below 52K, so the Debye temperature at 0K
-  (proposed 825K) is not checked.
+  Shomate gives no data below 52K. The elastic constants at room
+  temperature (Wachtman et al. 1962, density 4.250 g/cm3) give a Debye
+  temperature of 766K (Christoffel equation, averaged over directions),
+  against 824K for the proposed file (8% higher, so Cv about 20% low as T
+  goes to 0), 667K for x1.5, 445K for phonondb and 724K for the MD. The TA
+  modes stiffen with temperature (Dispersion), so 766K is probably an upper
+  estimate for 0K.
 - Dispersion: the soft TA branch along Gamma-Z and M-A (minimum at
-  (1/2,1/2,1/4)) is anharmonic: 9.1 meV at 20K, 11.3 at 295K. The DFPT
+  (1/2,1/2,1/4)) is anharmonic: 9.1 meV at 20K, 11.0 at 295K. The DFPT
   (LDA) has 8.6 meV there (7.8 by direct DFPT, see Own calculation),
   harmonic PBEsol (phonondb) an almost unstable 0.6 meV, and the x1.5
   file keeps that dip (0.8 meV). At the zone boundary the DFPT is 10% (X)
-  and 21% (Z) below the energies measured at 300K, 7% below at Z at 20K.
+  and 21% (Z) below the energies tabulated at 300K (Traylor et al., Table
+  V), 7% below at Z at 20K. Against the IXS points at 295K (read off a
+  figure) it is 7 to 22% low along Gamma-Z and 15 to 27% along M-A.
 - Sound velocities: the DFPT is 1 to 8% above those from the elastic
   constants, except the transverse modes polarised in the plane, 15%
   (along [100]) and 29% (along [110], the soft mode with rho v^2 =
   (C11-C12)/2), unscaled phonondb within 5% except those two (12 and
   58%). The x1.5 scaling makes all of them 1.45 to 2.4 times too fast.
 
-Proposed: the own DFPT. It has no fit to any measurement, is the closest
+Proposed: the own DFPT. Its only adjustment is the choice of LDA over
+PBEsol by the measured soft TA mode at (1/2,1/2,1/4). It is the closest
 candidate for the Bragg intensities and the sound velocities, within the
 measurements for the msd of O, and within 6% of the expected Cv from 52
 to 300K (the x1.5 file 13% low from 52 to 70K). Its cost: the msd of Ti 20% high at
-room temperature (and up to 31% from 520 to 1280K), the TA energies 10 to 23% low
-at 300K, and the first peak of the neutron-weighted DOS 2 meV below the
-measured one (Validation). The x1.5 file fits the Ti msd and the
+room temperature (and up to 31% from 520 to 1280K), the TA energies 10%
+(X) and 21% (Z) low at 300K, and the first peak of the neutron-weighted
+DOS 2 meV below the measured one (Validation). Its agreement at the soft
+mode is partly by chance (Own calculation): a converged calculation at a
+less compressed cell would probably put that mode lower, and then the Ti
+msd and the Cv excess would grow. The x1.5 file fits the Ti msd and the
 entropy, but by an adjustment of one factor and one taper, at the cost
 of O (Bragg at 0.5 Aa 9.5% high), and with elastic constants twice the
 measured ones. The MD needs no fit and gets the Ti msd, but its O msd
@@ -352,8 +367,9 @@ between e1 and e2, and unchanged above e2. Only e2 is fitted, to the
 JANAF entropy at 298.15K: 43.8 meV. All other checks are then
 independent: msd of Ti and O within 2% of Howard's Ueq, entropy within
 1.2% in phonon energy from 200 to 1000K (5.1% at 100K, 2.3% at 1500K,
-where Cp is anharmonic), Cv/Cp-1 between -0.03 and +0.03 up to 1000K (old file: +0.19
-at 100K). The mapped TA energies at X and Z are 12.4 and 15.7 meV
+where Cp is anharmonic), Cv/Cp-1 between -0.03 and +0.03 from 100 to
+1000K (old file: +0.19 at 100K), but 17.7% below the Cp of Shomate at
+52.5K and 9.7% at 66K (too stiff there). The mapped TA energies at X and Z are 12.4 and 15.7 meV
 (measured 12.75 and 15.29).
 
 The mapping is crude: it compresses the modes between 16.5 and 43.8 meV
@@ -479,7 +495,20 @@ from which `produce.py` writes the proposed file.
   Relaxed LDA cell: a = 4.5510, c = 2.9202 Aa, O at x = 0.3039 (measured
   at 15K: 4.5867, 2.9541 Aa,
   Burdett et al., volume 2.7% smaller, as usual for LDA). PBEsol: 4.5917,
-  2.9399 Aa.
+  2.9399 Aa (volume 0.3% smaller).
+- The choice is the only adjustment to a measurement, and the agreement
+  at (1/2,1/2,1/4) is partly by chance. The curves give 8.57 meV there,
+  0.80 meV above the direct DFPT (7.78, see the q-grid check below), and
+  a 6x6x9 k-grid gives 6.82 (below). The LDA DFPT of Wehinger et al.
+  (CASTEP, norm-conserving pseudopotentials, cell a = 4.574, c = 2.944 Aa,
+  0.9% below the volume at 15K) gives about 4.5 meV there (their Fig. 5a),
+  and PBEsol here (0.3% below) 2.8 meV. Across these calculations the
+  mode softens as the cell approaches the measured one (they differ also
+  in code and functional, so this is indicative only), and Wehinger et al.
+  find a double well at 1% expansion. The cell of the proposed curves is
+  the most compressed of the three, which stiffens this mode. A converged
+  calculation at a larger cell would probably put it lower, and the Ti msd
+  and the Cv excess would then grow.
 - Convergence of the soft mode at (1/2,1/2,1/4) (LDA): 65/520 Ry changes
   the energies by at most 0.016 meV. A 6x6x9 k-grid lowers the TA energy
   from 7.78 to 6.82 meV, and changes the other modes there by at most
@@ -662,8 +691,9 @@ ncrystal-datalib.
   25% low, sound velocities far too fast), or keep those of NCrystal
   4.4.6.
 - No candidate matches all measurements. The TA modes are anharmonic,
-  and no harmonic calculation gets them: the DFPT is 10 to 23% too soft
-  at 300K, so its Ti msd is 20 to 31% too large. The MD with a
+  and no harmonic calculation gets them: the DFPT is 10% (X) and 21% (Z)
+  too soft at 300K, up to 27% along M-A, so its Ti msd is 20 to 31% too
+  large. The MD with a
   machine-learned potential (Dynamics) gets the TA band and the Ti msd
   right without a fit, but its optical modes are 4% too soft (entropy, O
   msd). MD with a potential closer to DFT for the optical modes, or DFPT
@@ -672,7 +702,11 @@ ncrystal-datalib.
 - The softest DFPT mode, at (1/2,1/2,1/4), is not converged in the k-grid
   (6.8 meV with 6x6x9 against 7.8 with 4x4x6), and the q-grid
   interpolation puts it at 8.6 meV: the proposed curves are 10% stiffer
-  there than the DFPT itself, by chance closer to the measurement.
+  there than the DFPT itself, by chance closer to the measurement. The
+  relaxed LDA cell is 2.7% smaller than the measured one, and an LDA
+  calculation at a cell 0.9% smaller gives about 4.5 meV (Wehinger et al.):
+  LDA was chosen over PBEsol by this mode, so the agreement there is not
+  independent evidence.
 - The dispersion of Traylor et al. 1971 is only in figures (Figs. 5, 6),
   so the TA modes are checked at X, Z and M only. Their tables (said to
   be available from the authors) were never published.

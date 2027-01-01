@@ -11,14 +11,19 @@
     Born charges, as calculated with phonopy, instead of the curves made
     with OCLIMAX from the 2018 version of the same entry. The curves of the
     file were made from the same force constants without the Born charges:
-    then 1050 of the 15625 points of a 25^3 mesh have imaginary modes (down
-    to -0.68 THz), and the weight below 5 meV of Th is 2.9 times that of
-    the calculation with Born charges (which has no imaginary mode). The
-    harmonic entropy at 298.15 K is 188.84 (file) and 184.83 (proposed)
-    J/(K mol Th3N4), against 182.8 +- 2.1 recommended by Konings et al.
-    (2010) (source of the value unclear) and 155.7 derived by Ono et al.
-    (1973) from formation data. The msd at 293 K go down by 23% (Th) and
-    18% (N).
+    then 1050 of the modes at the 15625 points of a 25^3 mesh are
+    imaginary (below -0.05 THz, down to -0.68 THz), and the weight below
+    5 meV of Th is 2.1 times that of the calculation with Born charges
+    (4.69% against 2.21%), which has no imaginary mode. The harmonic
+    entropy at 298.15 K is 188.84 (file) and 184.83 (proposed) J/(K mol
+    Th3N4), against 182.8 +- 2.1 recommended by Konings et al. (2010)
+    (source of the value unclear) and 155.7 derived by Ono et al. (1973)
+    from formation data. Both are calculated at the PBEsol cell of
+    phonondb, 2.6% smaller in volume than the measured one, which lowers
+    their entropies by about 5 J/(K mol), more than the 4.0 between them.
+    So the entropy supports the proposed curves only weakly, and the
+    choice rests on the stability of the force constants with Born
+    charges. The msd at 293 K go down by 23% (Th) and 18% (N).
   - shapes of the anisotropic displacements (uij) of all four sites from
     the same calculation at 293 K (anisotropy 0.33, 0.16, 0.26 and 0.01:
     NCrystal takes uij for all sites of an element or none, and N at
@@ -36,11 +41,12 @@
   curves are kept).
 - The data are scarce: no phonon, Raman, infrared or neutron scattering
   measurements and no cross sections of Th3N4 were found. The only value
-  that tells the candidates apart is the entropy at 298.15 K recommended
-  by Konings et al. 2010, whose source is unclear (the caption of their
-  table names the IAEA reviews of Chiotti et al. 1981 and Holley et al.
-  1984, the text Rand 1975, and it mentions low temperature calorimetry
-  of Th3N4 without naming it). The other value, 155.7 J/(K mol) of Ono et
+  that bears on the choice is the entropy at 298.15 K recommended by
+  Konings et al. 2010, and only weakly (see Heat capacity and entropy).
+  Its source is unclear (the caption of their table names the IAEA
+  reviews of Chiotti et al. 1981 and Holley et al. 1984, the text Rand
+  1975, and it mentions low temperature calorimetry of Th3N4 without
+  naming it). The other value, 155.7 J/(K mol) of Ono et
   al. 1973 from formation data, is 15% lower and below every harmonic
   candidate by 18 to 21%: it would need phonon energies 23% higher on
   average than the proposed ones, which no calculation gives. The heat
@@ -65,11 +71,12 @@ version of phonondb mp-467, grids from 3.5 meV (Th) and 5.5 meV (N) to
 of the NIMS entry without Born charges (largest difference 1e-13 THz on a
 9^3 mesh), and its `phonopy.conf` has only `DIM` and `PRIMITIVE_AXIS`, no
 non-analytical correction. Without it these force constants are unstable
-near Gamma: imaginary modes at 1050 of the 15625 points of a 25^3 mesh,
-down to -0.68 THz, and the msd of phonopy does not converge with the mesh
+near Gamma: 1050 imaginary modes (below -0.05 THz) at the 15625 points
+of a 25^3 mesh, down to -0.68 THz, and the msd of phonopy does not converge with the mesh
 (Th 0.00616 to 0.00688 Aa^2 from mesh 15 to 37). The curves of the file
-have the extra low energy modes this gives (weight below 5 meV: Th 4.7%,
-N 0.29%, against 1.6% and 0.09% with Born charges).
+have the extra low energy modes this gives (weight below 5 meV, E^2
+below the grid included: Th 4.69%, N 0.30%, against 2.21% and 0.12% with
+Born charges).
 
 Header:
 
@@ -196,15 +203,15 @@ uij from a 25^3 mesh at 293 K):
 
 | candidate | imaginary (25^3 mesh) | msd Th / N at 293 K, VDOS [Aa^2] | S(298.15 K) [J/(K mol)] |
 | --- | --- | --- | --- |
-| NCrystal 4.4.6 (OCLIMAX, no Born charges) | (1050 points, -0.68 THz) | 0.00616 / 0.01025 | 188.84 |
+| NCrystal 4.4.6 (OCLIMAX, no Born charges) | (1050 modes, -0.68 THz) | 0.00616 / 0.01025 | 188.84 |
 | phonondb with Born charges (proposed) | none | 0.00476 / 0.00844 | 184.83 |
 | Materials Project (pheasy, with Born charges) | none | 0.00487 / 0.00859 | 185.21 |
 
 Mean energies agree within 3% for all (Th 14.4 to 14.8 meV, N 48.3 to
 48.6 meV), so the candidates differ only at low energies (plot of VDOS/E^2):
 the file has about twice the low energy density of the proposed curves
-(weight of Th below 5 meV 4.7% against 1.6%), the Materials Project
-nearly the same (1.7%). The Born charges of Th3N4 (an ionic compound)
+(weight of Th below 5 meV 4.69% against 2.21%, of N 0.30% against
+0.12%), the Materials Project nearly the same (2.28% and 0.12%). The Born charges of Th3N4 (an ionic compound)
 make the force constants of phonondb and of the Materials Project stable:
 with them the lowest branches near Gamma are real along all directions
 (lowest frequency at 0.002 of a* 0.012 THz in both). The msd of phonopy with Born charges still changes by up to 6%
@@ -229,11 +236,28 @@ factors of the file agree with an independent sum over the sites within
 - Entropy at 298.15 K: Konings et al. 2010 recommend 182.8 +- 2.1
   J/(K mol Th3N4) (provenance unclear, see Sources). Harmonic: file 188.84
   (+3.3%, 2.9 standard deviations), proposed 184.83 (+1.1%, 1.0),
-  Materials Project 185.21 (+1.3%, 1.1). Thermal expansion adds less than
-  1.2 J/(K mol) to the measured value (Cp - Cv = T V beta^2 K, with beta
-  = 1.98e-5 /K from Benz and Balog, V of the data file and the Reuss bulk
-  modulus of mp-467, 137.9 GPa), which would favour the proposed curves
-  slightly more. Ono et al. 1973 give 155.7 J/(K mol), from formation
+  Materials Project 185.21 (+1.3%, 1.1). Two effects move these numbers.
+  Thermal
+  expansion adds at most 1.15 J/(K mol) to the measured value (the
+  integral of (Cp - Cv)/T with Cp - Cv = T V beta^2 K and beta constant,
+  beta = 1.98e-5 /K from Benz and Balog, V of the data file and the
+  Reuss bulk modulus of mp-467, 137.9 GPa): without it every candidate is
+  further off (proposed 1.5, file 3.4 standard deviations). And the
+  calculations are made at compressed cells: that of phonondb is 2.6%
+  smaller in volume than the measured one (a -0.5%, c -1.7%), that of the
+  phonons of the Materials Project 2.7%. With the thermodynamic Grueneisen
+  parameter beta K V / Cv = 1.34 (same inputs, harmonic Cv of the
+  proposed curves), the harmonic entropies at the measured volume would
+  be about 5.1 J/(K mol) higher (dS = Cv gamma dlnV): proposed about 190
+  (3.4 standard deviations above 182.8), file about 194. The shift is
+  alike for all candidates, so their order stays, but it is larger than
+  the 4.0 J/(K mol) between the file and the proposed curves, and the
+  agreement of the proposed curves within one standard deviation owes
+  much to the compressed cell. So the entropy supports the proposed
+  curves only weakly. The case for them is the stability of the force
+  constants with Born charges (no imaginary modes, against 1050 without),
+  confirmed by the independent force constants of the Materials Project.
+  Ono et al. 1973 give 155.7 J/(K mol), from formation
   data: file +21.3%, proposed +18.7%, Materials Project +19.0%. Their value
   would need phonon energies 23% higher on average than the proposed
   curves (the scale of all their energies that gives this entropy), while
@@ -265,8 +289,9 @@ Bowman and Arnold refined one overall B = 0.9 +- 0.2 Aa^2 for all atoms
 (temperature not stated, room temperature assumed). The b^2-weighted mean
 of 8 pi^2 msd at 293 K is 0.655 (file), 0.528 (proposed) and 0.539 Aa^2
 (Materials Project): all below, the proposed curves by 1.9 standard
-deviations. An overall B of a powder refinement (no absorption correction
-stated, R = 0.090) also takes up static disorder and systematic errors,
+deviations. An overall B of a powder refinement (R = 0.090, absorption
+modelled by a transmission factor) also takes up static disorder and
+systematic errors,
 and Th3N4 easily loses some nitrogen, so this is weak evidence, but it is
 the one measurement that favours softer curves. It is not shown on the
 validation page (an overall B can not be compared per element).

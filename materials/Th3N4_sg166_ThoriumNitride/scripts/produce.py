@@ -140,9 +140,9 @@ uij_note = """
 The shapes of the anisotropic displacements (uij) of the sites were
 calculated with Phonopy for 293K from the same phonon calculation. Only the
 shapes are used, the magnitudes of the displacements follow from the VDOS
-curves. The largest and smallest displacements differ by {th1:.0f}% (Th at
-0,0,0), {th2:.0f}% (Th at 0,0,0.2221), {n1:.0f}% (N at 0,0,0.132) and
-{n2:.0f}% (N at 0,0,0.3766).
+curves. The largest and smallest displacements differ by {th1:.0f}% of
+their mean (Th at 0,0,0), {th2:.0f}% (Th at 0,0,0.2221), {n1:.0f}% (N at
+0,0,0.132) and {n2:.0f}% (N at 0,0,0.3766).
 """
 
 noaniso_note = """

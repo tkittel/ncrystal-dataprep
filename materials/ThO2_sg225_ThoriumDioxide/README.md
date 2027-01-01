@@ -19,7 +19,16 @@ header alone (`output/ThO2_sg225_ThoriumDioxide_oclimax.ncmat`).
   heat capacity (Osborne and Westrum 1953): +0.6% at 21K, +1.3% at 31K,
   +0.7% at 50K, +1.2% at 100K, where the curves of NCrystal 4.4.6 give
   +16.4%, +12.0%, +5.8% and +2.6%. Entropy within 0.8% from 50 to 300K
-  (NCrystal 4.4.6: +9.1% at 50K, +2.0% at 298K). msd at 293K Th 0.0028,
+  (NCrystal 4.4.6: +9.1% at 50K, +2.0% at 298K). These curves still fail
+  the check Cv <= Cp beyond the uncertainty: from 20 to 150K their Cv is
+  0.6 to 1.3% above every measured Cp (probable error 0.1% above 25K), and
+  0.6 to 1.6% above the Cv expected from it (Cp less Cp - Cv). Their
+  entropy is 0.6 to 1.1% above the measured one less that of thermal
+  expansion from 100 to 298K (probable error 0.1%). So their phonon
+  energies are 0.4 to 1.1% too low on average, and none of the candidates
+  calculated here agrees with the calorimetry within its uncertainty from
+  20 to 150K (the
+  Materials Project: Cv 0.4 to 1.5% above the expected Cv). msd at 293K Th 0.0028,
   O 0.0053 Aa^2: +10% and +12% from Willis 1963 (NCrystal 4.4.6: Th
   0.0031, +23%). The Materials Project force constants and Born charges
   (mp-643, pheasy) give nearly the same curves
@@ -27,10 +36,20 @@ header alone (`output/ThO2_sg225_ThoriumDioxide_oclimax.ncmat`).
   (-30.2% and -8.6% against -34.0% and -10.9%) and in entropy (within
   0.7% against 0.8%), further at 21K (+1.1% against +0.6%) and in the msd
   of Th (+11.0% against +9.8%).
-- **Shell model** of Clausen et al. 1987 (`scripts/shellmodel.py`,
-  `output/ThO2_sg225_ThoriumDioxide_clausen.ncmat`), fitted to the
-  measured dispersion: too stiff acoustic phonons (Cv -13.6% at 21K, -3.9%
-  at 50K, entropy -1.6% at 298K). Not preferred.
+- **Shell model** of Clausen et al. 1987, fitted to the measured
+  dispersion, as rebuilt here from the parameters of its Table 1
+  (`scripts/shellmodel.py`,
+  `output/ThO2_sg225_ThoriumDioxide_clausen.ncmat`): Cv -13.6% at 21K,
+  -3.9% at 50K, entropy -1.6% at 298K. The rebuild is stiffer than the
+  published model near the zone centre (elastic constants c11, c12, c44 of
+  392, 156, 97 GPa against 377, 146, 89 GPa in Table 1, Debye temperatures
+  at 0K 440.0 and 427.4K), so these numbers are of the rebuild, not of
+  the published model, whose heat capacity is not known here. The
+  published model is judged by its Table 1: its elastic constants are
+  above those measured by Macedo et al. 1964 (367, 106, 79.7 GPa), by 3%,
+  38% and 12%, while those of phonondb are within 1%, 11% and 0%
+  (370, 117, 80 GPa). Not preferred on that ground, with less weight than
+  a heat capacity would carry.
 - **Header alone** (`output/ThO2_sg225_ThoriumDioxide_oclimax.ncmat`, data
   lines of NCrystal 4.4.6 kept as they are): title spelt right with the
   names thoria and thorianite, phase range 0 to 3643K (melting point
@@ -113,7 +132,10 @@ Triage (`triage.json`) and this review:
   fused ThO2 (I: 20 to 1020 C, J: 20 to 890 C), single crystal neutron
   diffraction (two-axis, no separation of thermal diffuse scattering),
   extinction corrected with g adjusted to the room temperature values of
-  part I. B comes from fits without relaxation of the O atoms. Only the
+  part I (B. T. M. Willis, Proc. R. Soc. Lond. A 274 (1963) 122, doi
+  10.1098/rspa.1963.0117, used as quoted in Table 5), so the 20 C rows of
+  the two crystals are one value, shown once. B comes from fits without
+  relaxation of the O atoms. Only the
   delta column (relaxation along <111> at high temperature) comes from
   the fit with relaxation. The bracketed errors are taken as standard
   deviations, as the paper states for its Tables 2 and 4. He derives a
@@ -128,8 +150,8 @@ Triage (`triage.json`) and this review:
   0.797(8) x 1e11 N/m^2, in `input/macedo1964_text.csv`. Their Reuss
   bound of the shear modulus of the aggregate, printed 0.956 x 1e11
   N/m^2, is 0.944 from their constants (5/(4/(c11 - c12) + 3/c44)). No
-  density is given: the velocities give the constants with 10.00 g/cm^3,
-  that of the cell of the file.
+  density is given: the velocities give the constants with 9.994 to
+  10.003 g/cm^3 (the cell of the file: 9.988 g/cm^3).
 - The tables of Osborne and Westrum (I, II), Willis (5) and Clausen et
   al. (1) were transcribed independently from the page images and are in
   `input/` as written by `scripts/fetch.py` (provenance in
@@ -182,7 +204,12 @@ Candidates:
    eps_inf 4.095 (4.12), eps_0 18.2 (18.5), shell charges 7.05 (7.1) and
    2.52 (2.4) e, but its elastic constants from the acoustic slopes, c11
    39.2, c12 15.6, c44 9.66 (1e10 N/m^2), are 4 to 9% above those of
-   Table 1 (37.7, 14.6, 8.9). Table 1 parameters do not satisfy static
+   Table 1 (37.7, 14.6, 8.9), and its Debye temperature at 0K is 440.0K,
+   against 427.4K from the constants of Table 1. So the rebuild is
+   stiffer near the zone centre than the published model, and its heat
+   capacity and entropy below are not those of the published model (which
+   Fig. 1 of Clausen et al. draws with "parameters close to those given in
+   table 1"). Table 1 parameters do not satisfy static
    equilibrium (1.5 B1 + 1.5 B2 + 3 B3 + 6 B4 = -9.69 against -11.64 from
    the Madelung energy), which may explain that difference. Unit
    conventions other than e^2/v, or other shell assignments, give unstable
@@ -198,15 +225,25 @@ Cv/Cp - 1 against Table I of Osborne and Westrum:
 | NCrystal 4.4.6 | -15.0% | +7.8% | +16.4% | +12.0% | +5.8% | +2.6% | +1.7% | +0.7% | -0.6% |
 | phonondb (proposed) | -34.0% | -10.9% | +0.6% | +1.3% | +0.7% | +1.2% | +0.8% | +0.1% | -1.0% |
 | Materials Project | -30.2% | -8.6% | +1.1% | +1.0% | +0.4% | +1.0% | +0.7% | +0.0% | -1.0% |
-| shell model | -42.2% | -23.0% | -13.6% | -10.1% | -3.9% | +0.5% | -0.5% | -1.5% | -2.3% |
+| shell model (rebuilt) | -42.2% | -23.0% | -13.6% | -10.1% | -3.9% | +0.5% | -0.5% | -1.5% | -2.3% |
 
 Cp - Cv (T V beta^2 K, beta from Hoch and Momin, K = 202 GPa from the
 phonondb sound velocities) is 0.24% at 100K, 0.55% at 150K and 1.65% at
-298K. At 10 and 15K the measured Cp is above every candidate: it implies a
+298K. From 20 to 150K the measured Cp has a probable error of 0.1% above
+25K (Table I within 0.21% of the smoothed values), and the harmonic Cv can
+only be below it, by Cp - Cv. The proposed curves are 0.6 to 1.3% above
+every point of Table I there (0.6 to 1.6% above Cp less Cp - Cv), the
+Materials Project 0.4 to 1.3% (0.4 to 1.5%): by the rule of
+docs/process.md both are too soft, by a lower bound of about 1%. This is
+small for neutron scattering, but none of the candidates calculated here
+meets the rule from 20 to 150K.
+
+At 10 and 15K the measured Cp is above every candidate: it implies a
 Debye temperature of 351K at 10K. The elastic constants measured by Macedo
 et al. 1964 at 25 C give 421.1K (Christoffel equation, mean 1/v^3 over
 directions, at the cell of the file), against 417.4K for phonondb, 405.4K
-for the Materials Project and 440.0K for the shell model. The sound
+for the Materials Project, 427.4K for the elastic constants of Table 1 of
+Clausen et al. and 440.0K for the shell model as rebuilt. The sound
 velocities along [110] against those measured:
 
 | | L | T [001] | T [1-10] | c11, c12, c44 [GPa] | Debye limit [K] |
@@ -214,11 +251,13 @@ velocities along [110] against those measured:
 | Macedo et al. 1964 [m/s] | 5624 | 2824 | 3612 | 367, 106, 79.7 | 421.1 |
 | phonondb (proposed) | +0.1% | -1.0% | -2.7% | 370, 117, 80 | 417.4 |
 | Materials Project | +1.8% | -4.5% | -5.4% | 380, 141, 74 | 405.4 |
-| shell model | +8.3% | +10.1% | -4.9% | 392, 156, 97 | 440.0 |
+| Clausen et al. 1987, Table 1 | | | | 377, 146, 89 | 427.4 |
+| shell model (rebuilt) | +8.3% | +10.1% | -4.9% | 392, 156, 97 | 440.0 |
 
 (phonondb and the Materials Project at their relaxed cells, 0.7% below
 the measured one). The acoustic branches of phonondb thus agree with the
-measured elastic constants, the shell model is too stiff in c12 and c44.
+measured elastic constants. The published shell model is too stiff in
+c12 and c44 (+38% and +12%), the rebuild more so (+48% and +21%).
 The elastic constants rise on cooling, so the Debye temperature at 0K is,
 if anything, above 421K. The Cp measured at 10 and 15K (probable error 3%
 and 1%) is therefore the doubtful side: a Debye temperature of 351K would
@@ -236,14 +275,26 @@ S/S(Table II) - 1:
 | NCrystal 4.4.6 | +9.1% | +5.0% | +3.7% | +3.0% | +2.4% | +2.0% |
 | phonondb (proposed) | -0.2% | +0.5% | +0.8% | +0.7% | +0.5% | +0.3% |
 | Materials Project | -0.2% | +0.4% | +0.6% | +0.6% | +0.4% | +0.2% |
-| shell model | -9.1% | -3.0% | -1.6% | -1.5% | -1.5% | -1.6% |
+| shell model (rebuilt) | -9.1% | -3.0% | -1.6% | -1.5% | -1.5% | -1.6% |
+
+The probable error of these entropies is 0.2% at 50K and 0.1% above. The
+measured entropy also holds that of thermal expansion (the integral of
+(Cp - Cv)/T, 0.11% of S at 100K, 0.69% at 298K), which a harmonic
+entropy lacks. Without it the proposed curves are +0.65, +1.02, +1.08,
++1.07 and +1.01% from 100 to 298K, the Materials Project +0.52 to
++0.97%: the energies of the proposed curves would have to be 0.40%
+(100K) to 1.08% (298K) higher on average to match (compare.softening),
+those of the Materials Project 0.32 to 0.98%.
 
 ![Displacements](results/plots/msd.svg)
 
 msd calculated / measured - 1 against Willis 1963 Table 5 (B/8pi^2), at
-293K (both crystals, 0.00253 Th and 0.00469 Aa^2 O): NCrystal 4.4.6
-+22.6% and +12.0%, phonondb +9.8% and +12.3%, Materials Project +11.0%
-and +12.1%, shell model -2.1% and +23.6%. At 1293K (crystal I): +1.2%
+293K (0.00253 Th and 0.00469 Aa^2 O): NCrystal 4.4.6 +22.6% and +12.0%,
+phonondb +9.8% and +12.3%, Materials Project +11.0% and +12.1%, shell
+model (rebuilt) -2.1% and +23.6%. The 293K rows of the two crystals in
+Table 5 are one value: the extinction correction was adjusted to give the
+values at 20 C of part I of the study (p. 136), so they are shown once
+(with the esd of crystal I). At 1293K (crystal I): +1.2%
 and -7.1%, -9.6% and -6.8%, -8.6% and -7.0%, -19.5% and +4.3%. Willis did
 not separate thermal diffuse scattering (two-axis instrument), which lowers
 B, and the extinction correction is tied to the room temperature values of
@@ -252,11 +303,13 @@ an unknown amount. The harmonic candidates fall below the measured values
 at high temperature, as expected from thermal expansion. The O values
 above room temperature also carry the static relaxation along <111>. The
 msd does not separate phonondb and the Materials Project. The shell model
-fits Th at 293K but not O, and is 20% low for Th at 1293K.
+(rebuilt) fits Th at 293K but not O, and is 20% low for Th at 1293K.
 
 ![Dispersion](results/plots/dispersion.svg)
 
-phonondb against the shell model: lowest mode at X 14.4 against 15.2 meV
+phonondb against the shell model as rebuilt (stiffer than the published
+model near the zone centre, so the comparison at the zone boundary is
+indicative only): lowest mode at X 14.4 against 15.2 meV
 (-5.8%), at L 12.0 against 12.2 meV (-1.6%), TO 35.1 against 33.5 meV,
 Raman 56.0 against 57.9 meV (Bryan et al.: 57.65 meV, phonondb -2.9%),
 LO 70.6 against 70.7 meV. The shell model LO branch rises to 92 meV at X
@@ -278,17 +331,25 @@ extinction or texture in these coarse samples. Without Bragg scattering
 the candidates differ from NCrystal 4.4.6 by -0.6 to -0.8% at 293K below
 6.4 Aa.
 
-Choice: phonondb with phonopy is proposed. It is within 1.3% of the heat
-capacity from 20 to 150K and 0.8% of the entropy from 50 to 300K, which
-NCrystal 4.4.6 misses by up to 16% and 9%. The Materials Project is
-nearly equivalent on all thermal data: closer at 10 and 15K (3.8 and 2.3
-points) and in entropy (up to 0.1 point), further at 21K (0.5 point), and
-1.2 points further in the msd of Th at 293K. The shell model
-is fitted to the measured dispersion but its acoustic branches are too
-stiff, so it fails the heat capacity below 50K. No candidate agrees with
-the heat capacity at 10 and 15K. Curves spliced or adjusted by hand were
-not made: there is no measured spectrum or tabulated dispersion to adjust
-them to.
+Choice: phonondb with phonopy is proposed as the best candidate, though
+none of the candidates calculated here meets the rule of docs/process.md. It is 0.6 to 1.3% above
+the measured heat capacity from 20 to 150K and 0.6 to 1.1% above the
+measured entropy less that of thermal expansion from 100 to 298K, beyond
+their probable error of 0.1%: its phonon energies are 0.4 to 1.1% too low
+on average. NCrystal 4.4.6 misses the heat capacity by up to 16% and the
+entropy by up to 9%. The Materials Project is nearly equivalent on all
+thermal data and fails the same check (Cv up to 1.5% above the expected
+Cv): closer at 10 and 15K (3.8 and 2.3 points) and in entropy (up to 0.1
+point), further at 21K (0.5 point), and 1.2 points further in the msd of
+Th at 293K. The shell model of Clausen et al. is fitted to the measured
+dispersion, but its rebuild here is stiffer than the published model, so
+its heat capacity does not judge the published model. As published, its
+elastic constants exceed the measured ones by 38% (c12) and 12% (c44),
+where phonondb is within 11% and 0%. No candidate agrees with the heat
+capacity at 10 and 15K. Curves spliced or adjusted by hand (e.g. phonondb
+stiffened by 1%) were not made: there is no measured spectrum or
+tabulated dispersion to adjust them to, and the excess is small for
+neutron scattering.
 
 ## Own calculation
 
@@ -302,14 +363,17 @@ file as the data file of the material, final:
 - heat capacity: Osborne and Westrum Table I (10 to 150K), per mol of
   ThO2 (divide_by 3).
 - entropy: Osborne and Westrum Table II (50 to 300K).
-- msd of Th and O: Willis 1963 Table 5 (B, two crystals).
+- msd of Th and O: Willis 1963 Table 5 (B, the value at 20 C of part I
+  once, then the two crystals).
 - phonon dispersion: Raman energy of Bryan et al., branches of phonondb
   (tied to the proposed file), of the shell model and of the Materials
   Project (tied to their data files).
 - total cross sections: Hu et al. (literature, per ThO2 with O-16 added
   back), Beshai 20161002 and 20161005 (extra).
 - the VDOS (no measured spectrum).
-- the shell model and the Materials Project as extra data files.
+- the shell model as rebuilt (labelled so, with its elastic constants
+  against those of Table 1) and the Materials Project as extra data
+  files.
 
 ## Open issues
 

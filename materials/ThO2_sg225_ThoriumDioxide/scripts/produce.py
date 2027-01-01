@@ -72,13 +72,24 @@ def osborne():
         [ c for _, c in r ] )
 
 def willis():
-    # [(T (K), {element: (msd, esd)} (Aa^2))] from B of Table 5 of Willis
-    # (1963), neutron diffraction on two single crystals (I and J), in the
-    # order of the table.
-    return [ ( float( x['T_C'] ) + 273.15, x['crystal'], {
-        el : ( float( x[f'B_{el}'] ) / ( 8 * np.pi**2 ),
-               float( x[f'B_{el}_esd'] ) / ( 8 * np.pi**2 ) )
-        for el in elements } ) for x in rows( 'willis1963_table5.csv' ) ]
+    # [(T (K), crystal, {element: (msd, esd)} (Aa^2))] from B of Table 5 of
+    # Willis (1963), neutron diffraction on two single crystals (I and J), in
+    # the order of the table. The extinction correction was adjusted to give
+    # the values at 20 C of part I of the study (p. 136), which Table 5
+    # repeats for both crystals: they are one value, kept once (with the esd
+    # of crystal I) as crystal 'part I'.
+    out = []
+    for x in rows( 'willis1963_table5.csv' ):
+        cr = x['crystal']
+        if x['T_C'] == '20':
+            if cr != 'I':
+                continue
+            cr = 'part I'
+        out.append( ( float( x['T_C'] ) + 273.15, cr, {
+            el : ( float( x[f'B_{el}'] ) / ( 8 * np.pi**2 ),
+                   float( x[f'B_{el}_esd'] ) / ( 8 * np.pi**2 ) )
+            for el in elements } ) )
+    return out
 
 def phonopy( key = 'phonondb' ):
     # Results of scripts/phonons.py ('phonondb' or 'mp').
@@ -91,9 +102,8 @@ def shellmodel():
                        .read_text() )
 
 def ratios( curves ):
-    # Harmonic Cv/Cp - 1 at about 20, 50 and 100 K (the nearest measured
-    # points of Osborne and Westrum), and the msd at 293 K against the
-    # room temperature values of Willis (1963), of curves.
+    # Harmonic Cv/Cp - 1 at about 21, 50 and 100 K (the nearest measured
+    # points of Osborne and Westrum) of curves.
     T, c = osborne()
     E_g = { el : compare.full_curve( *curves[el] ) for el in elements }
 
@@ -101,7 +111,7 @@ def ratios( curves ):
         return 3 * sum( fractions[el] * compare.cv( *E_g[el], t )
                         for el in elements )
     out = {}
-    for t in ( 20, 50, 100 ):
+    for t in ( 21, 50, 100 ):
         i = int( np.argmin( abs( T - t ) ) )
         out[f't{t}'] = T[i]
         out[f'cv{t}'] = cv( T[i] ) / c[i] - 1
@@ -152,8 +162,8 @@ vdos_oclimax = """
 The VDOS curves were calculated by K. Ramic (ESS Spallation Physics group)
 with OCLIMAX [8] from the phonopy [2] files of phonondb [3]. They start at
 9.5meV (Th) and 10.5meV (O), and NCrystal extends them below as E^2. Their
-harmonic heat capacity is {cv20}, {cv50} and {cv100} from the one measured
-[4] at {t20:g}, {t50:g} and {t100:g}K. Their mean squared displacements at
+harmonic heat capacity is {cv21}, {cv50} and {cv100} from the one measured
+[4] at {t21:g}, {t50:g} and {t100:g}K. Their mean squared displacements at
 293K are Th {mth} and O {mo}Aa^2, while neutron diffraction on single
 crystals at room temperature gives {wth} and {wo}Aa^2 [5].
 """
@@ -162,9 +172,12 @@ vdos_clausen = """
 The VDOS curves were calculated from the shell model of [6], which was
 fitted to the phonon dispersion measured at 293K by inelastic neutron
 scattering on a single crystal and to the optical zone centre energies,
-with the parameters of its Table 1 and the cell of room temperature. Its
-harmonic heat capacity is {cv20}, {cv50} and {cv100} from the one measured
-[4] at {t20:g}, {t50:g} and {t100:g}K. Its mean squared displacements at
+with the parameters of its Table 1 and the cell of room temperature. The
+elastic constants of this calculation (c11, c12 and c44 of {e11}, {e12} and
+{e44}GPa) are above those of Table 1 ({p11}, {p12} and {p44}GPa), so its
+acoustic phonons are stiffer than those of the published model. Its
+harmonic heat capacity is {cv21}, {cv50} and {cv100} from the one measured
+[4] at {t21:g}, {t50:g} and {t100:g}K. Its mean squared displacements at
 293K are Th {mth} and O {mo}Aa^2, while neutron diffraction on single
 crystals at room temperature gives {wth} and {wo}Aa^2 [5].
 """
@@ -172,26 +185,32 @@ crystals at room temperature gives {wth} and {wo}Aa^2 [5].
 vdos_phonondb = """
 The VDOS curves were calculated with phonopy [2] from the PBEsol phonon
 calculation of mp-643 (with Born charges) in phonondb [3], at its relaxed
-cell (a={cell:.4f}Aa). Their harmonic heat capacity is {cv20}, {cv50} and
-{cv100} from the one measured [4] at {t20:g}, {t50:g} and {t100:g}K.
-Their mean squared displacements at 293K are Th {mth} and O {mo}Aa^2, while
-neutron diffraction on single crystals at room temperature gives {wth} and
-{wo}Aa^2 [5]. The lowest phonon energies at X and L are {dx} and {dl} from
-those of the shell model [6] fitted to the dispersion measured by inelastic
-neutron scattering at 293K.
+cell (a={cell:.4f}Aa). Their harmonic heat capacity is {cv21}, {cv50} and
+{cv100} from the one measured [4] at {t21:g}, {t50:g} and {t100:g}K. Above
+25K the measured heat capacity has a probable error of 0.1%, and a harmonic
+heat capacity can only be below it: the phonon energies are somewhat too
+low. Their mean squared displacements at 293K are Th {mth} and O {mo}Aa^2,
+while neutron diffraction on single crystals at room temperature gives
+{wth} and {wo}Aa^2 [5]. The lowest phonon energies at X and L are {dx} and
+{dl} from those of the shell model [6], fitted to the dispersion measured
+by inelastic neutron scattering at 293K, as calculated here from its Table
+1 (stiffer than the published model near the zone centre).
 """
 
 vdos_mp = """
 The VDOS curves were calculated with phonopy [2] from the force constants
 and Born charges of the Materials Project entry mp-643 [3] (pheasy, so
 with the LO-TO splitting), at its relaxed cell (a={cell:.4f}Aa). Their
-harmonic heat capacity is {cv20}, {cv50} and {cv100} from the one
-measured [4] at {t20:g}, {t50:g} and {t100:g}K. Their mean squared
-displacements at 293K are Th {mth} and O {mo}Aa^2, while neutron
+harmonic heat capacity is {cv21}, {cv50} and {cv100} from the one
+measured [4] at {t21:g}, {t50:g} and {t100:g}K. Above 25K the measured
+heat capacity has a probable error of 0.1%, and a harmonic heat capacity
+can only be below it: the phonon energies are somewhat too low. Their mean
+squared displacements at 293K are Th {mth} and O {mo}Aa^2, while neutron
 diffraction on single crystals at room temperature gives {wth} and
 {wo}Aa^2 [5]. The lowest phonon energies at X and L are {dx} and {dl}
-from those of the shell model [6] fitted to the dispersion measured by
-inelastic neutron scattering at 293K.
+from those of the shell model [6], fitted to the dispersion measured by
+inelastic neutron scattering at 293K, as calculated here from its Table 1
+(stiffer than the published model near the zone centre).
 """
 
 TEXTS = { 'oclimax' : vdos_oclimax, 'clausen' : vdos_clausen,
@@ -279,9 +298,13 @@ def text( key, curves ):
         dx, dl = ( pct( min( y[-1] for y in b[d]['branches'] )
                         / min( y[-1] for y in sm[d]['branches'] ) - 1 )
                    for d in ( 'Gamma-X', 'Gamma-L' ) )
+    sm = shellmodel()
+    el = { f'e{k[1:]}' : f'{v:.0f}' for k, v in sm['elastic_GPa'].items() }
+    el.update( { f'p{k[1:]}' : f'{10 * sm["derived"][k][1]:.0f}'
+                 for k in ( 'c11', 'c12', 'c44' ) } )
     s = ( top + fill( TEXTS[key].format(
         mth = m['Th'], mo = m['O'], wth = f'{w["Th"][0]:.4f}',
-        wo = f'{w["O"][0]:.4f}', cell = cell, dx = dx, dl = dl,
+        wo = f'{w["O"][0]:.4f}', cell = cell, dx = dx, dl = dl, **el,
         **{ k : v for k, v in r.items() if k.startswith( 't' ) },
         **{ k : pct( v ) for k, v in r.items() if k.startswith( 'cv' ) } ) )
           + refs.format( oclimax = ref_oclimax if key == 'oclimax' else '',

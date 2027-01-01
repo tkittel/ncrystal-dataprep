@@ -93,12 +93,12 @@ def rand_temperatures():
     return np.array( [ T_REF, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0,
                        1000.0 ] )
 
-def cp_minus_cv( T ):
-    # Estimate of Cp - Cv = T V beta^2 K (J/(K mol Th3N4)), see the README:
-    # volume expansion near room temperature from the lattice parameters of
-    # Benz and Balog 1971 (Table 6 of Peterson and Curtis 1973), the molar
-    # volume of the data file and the bulk modulus (Reuss) of the elastic
-    # tensor of mp-467.
+def expansion():
+    # Volume expansion near room temperature (1/K) from the lattice
+    # parameters of Benz and Balog 1971 (Table 6 of Peterson and Curtis
+    # 1973), bulk modulus (Reuss, Pa) of the elastic tensor of mp-467 and
+    # molar volume (m^3 per mol Th3N4, 3 formula units per hexagonal cell) of
+    # the data file.
     b = measured()['benz_balog1971']
     dt = b['t_C'][1] - b['t_C'][0]
     beta = ( 2 * ( b['a_AA'][1] / b['a_AA'][0] - 1 )
@@ -106,9 +106,35 @@ def cp_minus_cv( T ):
     k = json.loads( ( matutils.subdir( 'input' ) / 'mp-467_elasticity.json' )
                     .read_text() )['bulk_modulus_GPa']['reuss'] * 1e9
     info = NC.createInfo( str( files()[0][1] ) )
-    # molar volume (m^3 per mol Th3N4), 3 formula units per hexagonal cell
     vm = info.structure_info['volume'] * 1e-30 * 6.02214076e23 / 3
+    return beta, k, vm
+
+def cp_minus_cv( T ):
+    # Estimate of Cp - Cv = T V beta^2 K (J/(K mol Th3N4)), see the README.
+    beta, k, vm = expansion()
     return np.asarray( T, dtype = float ) * vm * beta**2 * k
+
+def volume_shift():
+    # Estimated change of the harmonic entropy at 298.15 K of the proposed
+    # curves (J/(K mol Th3N4)) from the cell of phonondb to the measured one:
+    # dS = Cv gamma dlnV (S depends on the phonon energies E as a function of
+    # T/E, so dS/dlnE = -Cv), with the thermodynamic Grueneisen parameter
+    # gamma = beta K V / Cv. Returns gamma, the relative volume of the cell of
+    # phonondb and dS.
+    beta, k, vm = expansion()
+    cv = NAT * compare.cv_file( files()[1][1], [ T_REF ] )[0]
+    gamma = beta * k * vm / cv
+    vdft = abs( np.linalg.det( phonons_json()['phonondb']['cell'] ) )
+    vexp = NC.createInfo( str( files()[0][1] ) ).structure_info['volume']
+    return gamma, vdft / vexp - 1, cv * gamma * np.log( vexp / vdft )
+
+def low_weight( f, el, emax = 0.005 ):
+    # Fraction of the VDOS of element el of data file f below emax (eV), with
+    # the E^2 law below the first point.
+    E, g = compare.full_vdos( f, el )
+    Ef = np.union1d( E, [ emax ] )
+    sel = Ef <= emax
+    return float( np.trapezoid( np.interp( Ef, E, g )[sel], Ef[sel] ) )
 
 def msd_at( f, t ):
     info = NC.createInfo( f'{f};temp={t}K' )
@@ -375,6 +401,11 @@ def plot_thermo( plt ):
                f' {", ".join( f"{100 * x:+.1f}%" for x in n["cv_rand"][:4] )},'
                f' Cv at 10, 20, 50, 100 K:'
                f' {", ".join( f"{x:.2f}" for x in n["cv_low"] )}' )
+    g, dv, ds = volume_shift()
+    print( f'Cell of phonondb against the measured one: volume'
+           f' {100 * dv:+.2f}%, Grueneisen parameter beta K V / Cv {g:.2f},'
+           f' estimated harmonic entropy at 298.15 K at the measured volume'
+           f' {ds:+.2f} J/(K mol Th3N4)' )
     print( 'Estimated Cp-Cv at 298.15, 500, 800 K:',
            ', '.join( f'{x:.2f}' for x in cp_minus_cv( [ T_REF, 500, 800 ] ) ),
            'J/(K mol Th3N4)' )
@@ -433,6 +464,7 @@ def validation():
     msd = [ msd_at( f, 293 ) for _, f in vf ]
     To = ono_temperatures()
     dcp = cp_minus_cv( [ T_REF, To[0], To[-1] ] )
+    g, dv, dsv = volume_shift()
     spread = max( abs( n[lm]['cv_ono'] - n[lp]['cv_ono'] ).max(),
                   abs( n[lo]['cv_ono'] - n[lp]['cv_ono'] ).max() )
     dev = lambda s, ref: f'{100 * ( s / ref - 1 ):+.1f}%' # noqa: E731
@@ -463,8 +495,14 @@ def validation():
         f' {fn} at 298.15 K is {n[lp]["s298"]:.2f} J/(K mol Th3N4),'
         f' {dev( n[lp]["s298"], s298 )} from the first and'
         f' {dev( n[lp]["s298"], so298 )} from the second. Thermal expansion'
-        f' adds less than {dcp[0]:.1f} J/(K mol Th3N4) to the measured'
-        ' entropy at 298.15 K. A harmonic entropy as low as that of Ono et'
+        f' adds at most {dcp[0]:.1f} J/(K mol Th3N4) to the measured'
+        ' entropy at 298.15 K. The phonon calculation is made at a cell'
+        f' {-100 * dv:.1f}% smaller in volume than the measured one: at the'
+        ' measured volume its harmonic entropy would be about'
+        f' {dsv:.0f} J/(K mol Th3N4) higher (estimated with the'
+        f' thermodynamic Grueneisen parameter, {g:.2f}), alike for the'
+        ' phonons of the Materials Project. A harmonic entropy as low as'
+        ' that of Ono et'
         ' al. would need phonon energies about'
         f' {100 * ds:.0f}% higher on'
         f' average than those of {fn}.' )
@@ -621,6 +659,10 @@ def main():
            f' without: mean {100 * md:.2f}%, largest {100 * mx:.1f}%' )
     print( 'check_uij (largest relative deviation of |F|^2):', check_uij() )
     plot_vdos( plt )
+    for lbl, f in vdos_files():
+        print( f'{lbl}: weight below 5 meV Th'
+               f' {100 * low_weight( f, "Th" ):.2f}%, N'
+               f' {100 * low_weight( f, "N" ):.2f}%' )
     plot_branches( plt )
     plot_msd( plt )
     for lbl, f in vdos_files():

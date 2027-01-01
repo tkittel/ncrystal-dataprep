@@ -7,19 +7,24 @@
   "year": 1963,
   "doi": "10.1098/rspa.1963.0118"
  },
- "origin": "Isotropic temperature factor B of Th in ThO2 (Table 5 of the publication, refined for the fluorite structure without relaxation of the O atoms), from neutron diffraction on two single crystals of fused ThO2 (I: 20 to 1020 C, J: 20 to 890 C, one series each). Extinction affected all reflexions with contributions of O and was corrected, with the correction adjusted to give the room temperature values of part I of the study. No correction for thermal diffuse scattering. Above room temperature the O atoms are also displaced along <111>, which this refinement takes up in B of O.",
+ "origin": "Isotropic temperature factor B of Th in ThO2 (Table 5 of the publication, refined for the fluorite structure without relaxation of the O atoms), from neutron diffraction on two single crystals of fused ThO2. Three series: the value at 20 C, then crystal I (298 to 1020 C) and crystal J (137 to 890 C). Extinction affected all reflexions with contributions of O and was corrected, with the correction adjusted to give the values at 20 C of part I of the study (B.T.M.Willis, Proceedings of the Royal Society of London A 274 (1963) 122-133, doi:10.1098/rspa.1963.0117), which Table 5 repeats for both crystals: so they are one value, shown once, with the error of crystal I. No correction for thermal diffuse scattering. Above room temperature the O atoms are also displaced along <111>, which this refinement takes up in B of O.",
  "terms": "publication-values",
  "quantity": "debye_waller_b",
  "series": [
   {
-   "temperatures_K": [293.15, 571.15, 846.15, 1054.15, 1293.15],
-   "b_AA2": [0.2, 0.39, 0.65, 0.81, 1.05],
-   "b_err_AA2": [0.03, 0.04, 0.03, 0.06, 0.06]
+   "temperatures_K": [293.15],
+   "b_AA2": [0.2],
+   "b_err_AA2": [0.03]
   },
   {
-   "temperatures_K": [293.15, 410.15, 715.15, 1163.15],
-   "b_AA2": [0.2, 0.26, 0.55, 0.99],
-   "b_err_AA2": [0.04, 0.04, 0.06, 0.07]
+   "temperatures_K": [571.15, 846.15, 1054.15, 1293.15],
+   "b_AA2": [0.39, 0.65, 0.81, 1.05],
+   "b_err_AA2": [0.04, 0.03, 0.06, 0.06]
+  },
+  {
+   "temperatures_K": [410.15, 715.15, 1163.15],
+   "b_AA2": [0.26, 0.55, 0.99],
+   "b_err_AA2": [0.04, 0.06, 0.07]
   }
  ]
 }

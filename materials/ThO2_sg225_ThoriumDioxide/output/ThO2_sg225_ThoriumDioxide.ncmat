@@ -23,13 +23,16 @@ NCMAT v8
 #
 # The VDOS curves were calculated with phonopy [2] from the PBEsol phonon
 # calculation of mp-643 (with Born charges) in phonondb [3], at its relaxed
-# cell (a=5.5615Aa). Their harmonic heat capacity is -0.8%, +0.7% and +1.2%
-# from the one measured [4] at 19.14, 50.49 and 99.61K. Their mean squared
-# displacements at 293K are Th 0.0028 and O 0.0053Aa^2, while neutron
+# cell (a=5.5615Aa). Their harmonic heat capacity is +0.6%, +0.7% and +1.2%
+# from the one measured [4] at 21.18, 50.49 and 99.61K. Above 25K the measured
+# heat capacity has a probable error of 0.1%, and a harmonic heat capacity can
+# only be below it: the phonon energies are somewhat too low. Their mean
+# squared displacements at 293K are Th 0.0028 and O 0.0053Aa^2, while neutron
 # diffraction on single crystals at room temperature gives 0.0025 and
 # 0.0047Aa^2 [5]. The lowest phonon energies at X and L are -5.8% and -1.6%
-# from those of the shell model [6] fitted to the dispersion measured by
-# inelastic neutron scattering at 293K.
+# from those of the shell model [6], fitted to the dispersion measured by
+# inelastic neutron scattering at 293K, as calculated here from its Table 1
+# (stiffer than the published model near the zone centre).
 #
 # Both sites are cubic (m-3m and -43m), so their displacements are isotropic
 # (no uij).

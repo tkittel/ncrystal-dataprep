@@ -51,7 +51,8 @@ from ncdataprep import compare, matutils, plots, review
 
 OLD = compare.old( 'phonondb 2018 and OCLIMAX (Ramic)' )
 NEW = compare.proposed( 'phonondb mp-643 (PBEsol), phonopy' )
-SM = compare.candidate( 'shell model of Clausen et al. 1987' )
+SM = compare.candidate( 'shell model of Clausen et al. 1987, rebuilt from'
+                        ' Table 1' )
 MP = compare.candidate( 'Materials Project mp-643 (pheasy), phonopy' )
 THz_meV = 4.135667696
 MOLAR_MASS = 264.04 # g/mol of ThO2 (NCrystal masses: 232.0377 + 2 x 15.999)
@@ -127,6 +128,12 @@ def macedo():
     return ( { k : 100 * r[k] for k in ( 'c11', 'c12', 'c44' ) },
              [ r['v_L_110'], r['v_T_110_pol_001'], r['v_T_110_pol_1-10'] ] )
 
+def table1_elastic():
+    # Elastic constants (GPa) printed in Table 1 of Clausen et al. 1987 for
+    # their shell model.
+    d = shellmodel()['derived']
+    return { k : 10 * d[k][1] for k in ( 'c11', 'c12', 'c44' ) }
+
 def debye_elastic( c, cell, n = 2000 ):
     # Limiting Debye temperature (K) of cubic elastic constants c (GPa),
     # from the sound velocities in n directions, at the cubic cell (Aa) of
@@ -147,6 +154,9 @@ def elastic_check():
     print( f'Macedo et al. 1964: c11, c12, c44 {c} GPa, Debye temperature'
            f' {debye_elastic( c, a ):.1f} K at a={a} Aa, [110] velocities'
            f' {v} m/s' )
+    t1 = table1_elastic()
+    print( f'Clausen et al. 1987, Table 1: c11, c12, c44 {t1} GPa, Debye'
+           f' temperature {debye_elastic( t1, a ):.1f} K at a={a} Aa' )
     for lbl, snd in ( ( 'phonondb', phonopy()['sound'] ),
                       ( 'Materials Project', phonopy( 'mp' )['sound'] ),
                       ( 'shell model', shellmodel()['sound'] ) ):
@@ -167,6 +177,41 @@ def cp_minus_cv( T ):
     beta = b298 * cv / cv298
     V = NA * ( a * 1e-10 )**3 / 4
     return T * V * beta**2 * bulk_modulus()[0] * 1e9
+
+def cv_excess( f, tmin = 20.0, tmax = 150.0 ):
+    # Harmonic Cv of data file f against the measured Cp of Table I of
+    # Osborne and Westrum from tmin to tmax: the smallest and largest Cv/Cp
+    # - 1, and the same against the expected Cv (Cp less the estimated Cp -
+    # Cv), which a harmonic Cv can not exceed.
+    T, cp = osborne()
+    sel = ( tmin <= T ) & ( tmax >= T )
+    T, cp = T[sel], cp[sel]
+    cv = 3 * compare.cv_file( f, T )
+    r, rx = cv / cp - 1, cv / ( cp - cp_minus_cv( T ) ) - 1
+    return r.min(), r.max(), rx.min(), rx.max()
+
+def energy_scale( f, T = ( 100.0, 150.0, 200.0, 250.0, 298.16 ) ):
+    # Relative change of all phonon energies of data file f that gives its
+    # harmonic entropy equal to that of Table II of Osborne and Westrum less
+    # the entropy of thermal expansion, at T.
+    t2 = osborne_table2()
+    S = np.array( [ t2[t][1] for t in T ] )
+    return compare.softening_file( f, T, ( S - s_expansion( T ) ) / 3 )
+
+def sm_elastic( table1 = False ):
+    # c11, c12 and c44 of the shell model as calculated here (or as printed
+    # in Table 1 of Clausen et al.), as text.
+    c = table1_elastic() if table1 else shellmodel()['elastic_GPa']
+    return f'{c["c11"]:.0f}, {c["c12"]:.0f} and {c["c44"]:.0f} GPa'
+
+def s_expansion( T ):
+    # Entropy (J/(K mol ThO2)) from thermal expansion at T: the integral of
+    # (Cp - Cv)/T (cp_minus_cv) from 5 K, which the harmonic entropy lacks.
+    out = []
+    for t in np.atleast_1d( T ):
+        x = np.linspace( 5.0, t, 400 )
+        out.append( np.trapezoid( cp_minus_cv( x ) / x, x ) )
+    return np.array( out )
 
 def plot_heatcapacity():
     # Cv of the candidates against Cp of Osborne and Westrum (10 to 305 K),
@@ -208,6 +253,11 @@ def plot_heatcapacity():
     print( f'phonondb elastic constants c11 {c11:.1f}, c12 {c12:.1f}, c44 '
            f'{c44:.1f} GPa, bulk modulus {K:.1f} GPa' )
     elastic_check()
+    for lbl, f in dyn():
+        r0, r1, x0, x1 = cv_excess( f )
+        print( f'{lbl}: from 20 to 150 K Cv/Cp-1 {100 * r0:+.2f} to'
+               f' {100 * r1:+.2f}%, Cv/(Cp-(Cp-Cv))-1 {100 * x0:+.2f} to'
+               f' {100 * x1:+.2f}%' )
     tt = np.array( [ 50, 100, 150, 200, 250, 298.15 ] )
     print( '(Cp-Cv)/Cp (estimated): ' + ', '.join(
         f'{t:g}K {100 * x:.2f}%' for t, x in zip(
@@ -235,6 +285,21 @@ def plot_entropy():
                      **{ **st, 'ls' : 'none' } )
         print( f'{lbl}: S/S(Osborne and Westrum)-1 ' + ', '.join(
             f'{t:g}K {100 * x:+.2f}%' for t, x in zip( T, r, strict = True ) ) )
+    # Phonon energies implied by the measured entropy less that of thermal
+    # expansion: the relative change of all energies of each candidate that
+    # gives its harmonic entropy.
+    sx = S - s_expansion( T )
+    print( 'Entropy of thermal expansion / S: ' + ', '.join(
+        f'{t:g}K {100 * x:.2f}%' for t, x in zip( T, sx / S - 1,
+                                                 strict = True ) ) )
+    for lbl, f in dyn():
+        x = compare.softening_file( f, T, sx / 3 )
+        print( f'{lbl}: S/(S-S_expansion)-1 ' + ', '.join(
+            f'{t:g}K {100 * y:+.2f}%' for t, y in zip(
+                T, 3 * compare.entropy_file( f, T ) / sx - 1,
+                strict = True ) ) + '; energy scale for it ' + ', '.join(
+                    f'{t:g}K {100 * y:+.2f}%' for t, y in zip(
+                        T, x, strict = True ) ) )
     axs[0].plot( T, S, 'ko', ms = 3, mfc = 'none', label = compare.measured(
         'Osborne and Westrum 1953 (Table II)' ) )
     axs[0].set_ylabel( 'Entropy [J/(K mol ThO2)]' )
@@ -246,8 +311,9 @@ def plot_entropy():
     plots.save( fig, 'entropy.svg' )
 
 def plot_msd():
-    # msd of the candidates against all rows of Table 5 of Willis (1963),
-    # crystals I (circles) and J (squares), with their standard deviations.
+    # msd of the candidates against Table 5 of Willis (1963): the value at
+    # 20 C of part I (triangle), crystals I (circles) and J (squares) above,
+    # with their standard deviations.
     plt = plots.plt()
     w = willis()
     T = np.linspace( 5, 1400, 80 )
@@ -260,13 +326,14 @@ def plot_msd():
                 [ lb for lb, _ in files ] ), strict = True ):
             ax.plot( T, [ v[e] for v in m ], label = lbl if k else None,
                      **st )
-        for cr, mk in ( ( 'I', 'o' ), ( 'J', 's' ) ):
+        for cr, mk in ( ( 'part I', '^' ), ( 'I', 'o' ), ( 'J', 's' ) ):
             pts = [ ( t, u[e] ) for t, c, u in w if c == cr ]
             ax.errorbar( [ t for t, _ in pts ], [ v for _, ( v, _ ) in pts ],
                          [ s for _, ( _, s ) in pts ], fmt = mk, ms = 4,
                          mfc = 'none', color = 'k', capsize = 2, label =
-                         compare.measured( f'Willis 1963, crystal {cr}' )
-                         if k else None )
+                         compare.measured( 'Willis 1963, ' + (
+                             '20 C of part I' if cr == 'part I'
+                             else f'crystal {cr}' ) ) if k else None )
         ax.set_title( e, loc = 'left' )
         ax.set_xlabel( 'Temperature [K]' )
         ax.set_xlim( 0, 1400 )
@@ -276,7 +343,7 @@ def plot_msd():
                 fontsize = 6 )
     plots.save( fig, 'msd.svg' )
     for t, cr, u in w:
-        print( f'Willis 1963 crystal {cr}, {t:g}K: ' + ', '.join(
+        print( f'Willis 1963 ({cr}), {t:g}K: ' + ', '.join(
             f'{e} {u[e][0]:.5f}({1e5 * u[e][1]:.0f}) ' + ' '.join(
                 f'{v[e] / u[e][0] - 1:+.1%}' for v in
                 ( review.msd_at( f, t ) for _, f in files ) )
@@ -566,7 +633,7 @@ def export_msd():
     w = willis()
     for el, name in ( ( 'Th', 'Th' ), ( 'O', 'O' ) ):
         series = []
-        for cr in ( 'I', 'J' ):
+        for cr in ( 'part I', 'I', 'J' ):
             pts = [ ( t, u[el] ) for t, c, u in w if c == cr ]
             series.append( {
                 'temperatures_K' : [ round( t, 2 ) for t, _ in pts ],
@@ -579,13 +646,18 @@ def export_msd():
             f'Isotropic temperature factor B of {name} in ThO2 (Table 5 of the'
             ' publication, refined for the fluorite structure without'
             ' relaxation of the O atoms), from neutron diffraction on two'
-            ' single crystals of fused ThO2 (I: 20 to 1020 C, J: 20 to 890 C,'
-            ' one series each). Extinction affected all reflexions with'
-            ' contributions of O and was corrected, with the correction'
-            ' adjusted to give the room temperature values of part I of the'
-            ' study. No correction for thermal diffuse scattering. Above room'
-            ' temperature the O atoms are also displaced along <111>, which'
-            ' this refinement takes up in B of O.', 'debye_waller_b', series )
+            ' single crystals of fused ThO2. Three series: the value at 20 C,'
+            ' then crystal I (298 to 1020 C) and crystal J (137 to 890 C).'
+            ' Extinction affected all reflexions with contributions of O and'
+            ' was corrected, with the correction adjusted to give the values'
+            ' at 20 C of part I of the study (B.T.M.Willis, Proceedings of the'
+            ' Royal Society of London A 274 (1963) 122-133,'
+            ' doi:10.1098/rspa.1963.0117), which Table 5 repeats for both'
+            ' crystals: so they are one value, shown once, with the error of'
+            ' crystal I. No correction for thermal diffuse scattering. Above'
+            ' room temperature the O atoms are also displaced along <111>,'
+            ' which this refinement takes up in B of O.', 'debye_waller_b',
+            series )
 
 def export_xs():
     series = []
@@ -646,7 +718,11 @@ def export_dispersion():
               ' where the LO modes were too weak to observe, and to optical'
               ' zone centre energies), with the cell of room temperature'
               f' (a = {a} Aa) and the masses of NCrystal, the same calculation'
-              f' as the phonon spectra of {fn_of( "clausen" )},', {} ) ):
+              f' as the phonon spectra of {fn_of( "clausen" )}. Its elastic'
+              f' constants c11, c12 and c44 ({sm_elastic()}) are above those'
+              ' of Table 1'
+              f' ({sm_elastic( True )}), so its acoustic branches are steeper'
+              ' than those of the published model. Branches', {} ) ):
         b = branches( key )
         compare.export_literature(
             ident, reference, text + common, 'dispersion',
@@ -701,6 +777,19 @@ def comments():
     zb = { key : zone_boundary( key ) for key in ( 'phonondb', 'clausen',
                                                    'mp' ) }
     raman = RAMAN_INVCM * 0.1239842
+    ex = { key : cv_excess( f ) for key, ( _, f ) in zip(
+        ( 'old', 'new', 'sm', 'mp' ), dyn(), strict = True ) }
+    es = { key : energy_scale( f ) for key, f in zip(
+        ( 'new', 'mp' ), ( out( fn ), out( fn_of( 'mp' ) ) ), strict = True ) }
+    t1 = table1_elastic()
+    th_sm, th_t1 = sm['debye0'], debye_elastic( t1, a )
+    t2 = osborne_table2()
+    Ts = np.array( [ 100.0, 150.0, 200.0, 250.0, 298.16 ] )
+    S2 = np.array( [ t2[t][1] for t in Ts ] )
+    sx = s_expansion( Ts ) / S2
+    sxr = { key : 3 * compare.entropy_file( f, Ts ) / ( S2 * ( 1 - sx ) ) - 1
+            for key, f in ( ( 'new', out( fn ) ),
+                            ( 'mp', out( fn_of( 'mp' ) ) ) ) }
 
     def cvs( x ):
         return ( f'{pc( x["cv10.19"] )} at 10 K, {pc( x["cv15.15"] )} at 15 K,'
@@ -709,13 +798,20 @@ def comments():
                  ' at 100 K' )
     i10 = int( np.argmin( abs( T - 10.19 ) ) )
     th10 = T[i10] * ( 3 * 12 * np.pi**4 / 5 * 8.314462618 / cp[i10] )**( 1 / 3 )
-    mid = [ abs( p[f'cv{t:g}'] ) for t in SEL if 20 < t < 150 ]
     c_cp = (
         'Heat capacity of ThO2 powder from 10 to 305 K (Osborne and Westrum'
         f' 1953, probable error of their smoothed values 0.1% above 25 K and'
         f' 3% at 10 K). {fn} is'
-        f' {cvs( p )} from it, within {100 * max( mid ):.1f}% from 20 to 150'
-        ' K. At 10 and 15 K the measured values are above all calculations'
+        f' {cvs( p )} from it. From 20 to 150 K it is'
+        f' {100 * ex["new"][0]:.1f} to {100 * ex["new"][1]:.1f}% above every'
+        f' measured point, and {100 * ex["new"][2]:.1f} to'
+        f' {100 * ex["new"][3]:.1f}% above the Cv expected from them (Cp less'
+        ' Cp - Cv), which a harmonic heat capacity can not exceed: more than'
+        ' the uncertainty, so its phonon energies are somewhat too low (by'
+        f' {100 * es["new"].min():.1f} to {100 * es["new"].max():.1f}% on'
+        ' average, from the entropy). No calculation shown agrees with the'
+        ' measurements within their uncertainty from 20 to 150 K. At 10 and'
+        ' 15 K the measured values are above all calculations'
         f' shown: at 10 K they give a Debye temperature of {th10:.0f} K,'
         f' while the phonons of {fn} give {ph["debye0"]:.0f} K at low'
         ' temperatures and the elastic constants measured at 25 C by Macedo'
@@ -723,12 +819,19 @@ def comments():
         f' and {cm["c44"]:.1f} GPa) {debye_elastic( cm, a ):.0f} K, so the'
         ' acoustic phonons of the calculation agree with the measured ones'
         ' and the heat capacity measured below 15 K is the doubtful side.'
-        f' The shell model of Clausen et al. 1987 is {cvs( s )}: its'
-        ' acoustic phonons are too stiff, with elastic constants c11, c12 and'
-        f' c44 of {sm["elastic_GPa"]["c11"]:.0f},'
-        f' {sm["elastic_GPa"]["c12"]:.0f} and {sm["elastic_GPa"]["c44"]:.0f}'
-        f' GPa, against {c11:.0f}, {c12:.0f} and {c44:.0f} GPa from the'
-        f' phonons of {fn}. The Materials Project is {cvs( m )}. Cp - Cv,'
+        ' The shell model of Clausen et al. 1987 as calculated here from'
+        f' their Table 1 is {cvs( s )}. This calculation is stiffer than the'
+        ' published model: elastic constants c11, c12 and c44 of'
+        f' {sm_elastic()} against'
+        f' {sm_elastic( True )} in Table 1 (Debye temperatures at 0 K'
+        f' {th_sm:.0f} and {th_t1:.0f} K), so the published model would be'
+        ' less far below at low temperatures, and its heat capacity is not'
+        ' known here. The elastic constants of both are above the measured'
+        ' ones, most in c12 and c44, while those of the phonons of'
+        f' {fn} are {c11:.0f}, {c12:.0f} and {c44:.0f} GPa. The Materials'
+        f' Project is {cvs( m )}, {100 * ex["mp"][2]:.1f} to'
+        f' {100 * ex["mp"][3]:.1f}% above the expected Cv from 20 to 150 K.'
+        ' Cp - Cv,'
         ' estimated as T V beta^2 K with the thermal expansion of Hoch and'
         ' Momin (as given by Fink et al. 1977) and the bulk modulus from the'
         f' phonons of {fn} ({K:.0f} GPa), is {100 * d150:.1f}% of Cp at 150 K'
@@ -736,11 +839,22 @@ def comments():
         ' between the curves there, so the plot ends at 150 K.' )
     c_s = (
         'Entropy from the measured heat capacity (Osborne and Westrum 1953,'
-        f' Table II). {fn} is {pc( p["s100"], 1 )} from it at 100 K and'
-        f' {pc( p["s298"], 1 )} at 298 K, the shell model of Clausen et al.'
-        f' {pc( s["s100"], 1 )} and {pc( s["s298"], 1 )}, the Materials'
-        f' Project {pc( m["s100"], 1 )} and {pc( m["s298"], 1 )}. A harmonic'
-        ' entropy above the measured one means phonon energies too low.' )
+        ' Table II, probable error 0.2% at 50 K and 0.1% above). A harmonic'
+        ' entropy above the measured one means phonon energies too low. The'
+        ' measured entropy also holds that of thermal expansion, which a'
+        f' harmonic entropy lacks: {100 * sx[0]:.1f}% of it at 100 K and'
+        f' {100 * sx[-1]:.1f}% at 298 K (from the Cp - Cv of the heat'
+        f' capacity plot). {fn} is {pc( p["s100"], 1 )} from it at 100 K and'
+        f' {pc( p["s298"], 1 )} at 298 K, {pc( sxr["new"].min(), 1 )} to'
+        f' {pc( sxr["new"].max(), 1 )} from 100 to 298 K without the part of'
+        ' thermal expansion, as if its phonon energies were'
+        f' {100 * es["new"].min():.1f} to {100 * es["new"].max():.1f}% too'
+        ' low. The Materials Project is'
+        f' {pc( m["s100"], 1 )} and {pc( m["s298"], 1 )}'
+        f' ({pc( sxr["mp"].min(), 1 )} to {pc( sxr["mp"].max(), 1 )}), the'
+        ' shell model of Clausen et al. as calculated here from their Table 1'
+        f' (stiffer than the published model) {pc( s["s100"], 1 )} and'
+        f' {pc( s["s298"], 1 )}.' )
 
     rt = [ ( t, cr, u ) for t, cr, u in w if t < 300 ]
     hot = max( w, key = lambda x: x[0] )
@@ -756,13 +870,15 @@ def comments():
     th, ch, uh = hot
     c_msd = (
         'Neutron diffraction on two single crystals of fused ThO2 (Willis'
-        ' 1963, Table 5), corrected for extinction (scaled to the room'
-        ' temperature values of part I of the study) but not for thermal'
-        ' diffuse scattering, which lowers the B refined. At room temperature'
-        f' (both crystals) {vals( "Th" )} Aa^2 for Th and'
+        ' 1963, Table 5), corrected for extinction but not for thermal'
+        ' diffuse scattering, which lowers the B refined. The extinction'
+        ' correction was adjusted to give the values at 20 C of part I of the'
+        ' study, which Table 5 repeats for both crystals, so they are shown'
+        f' once: {vals( "Th" )} Aa^2 for Th and'
         f' {vals( "O" )} Aa^2 for O. {fn} is {rat( "new", "Th" )} (Th) and'
         f' {rat( "new", "O" )} (O) from these, the shell model of Clausen'
-        f' et al. 1987 {rat( "sm", "Th" )} and {rat( "sm", "O" )}, the'
+        f' et al. 1987 as calculated here {rat( "sm", "Th" )} and'
+        f' {rat( "sm", "O" )}, the'
         f' Materials Project {rat( "mp", "Th" )} and {rat( "mp", "O" )}. At'
         f' {th - 273.15:.0f} C the measured values are'
         f' {100 * ( uh["Th"][0] / n["new"]["msd"][th, ch]["Th"] - 1 ):.0f}%'
@@ -786,7 +902,9 @@ def comments():
         f' which the phonon spectra of {fn} come, are'
         f' {below( zb["phonondb"]["X"][0], zb["clausen"]["X"][0] )} and'
         f' {below( zb["phonondb"]["L"][0], zb["clausen"]["L"][0] )} those of'
-        ' the shell model, its TO, Raman and LO energies at the zone centre'
+        ' the shell model as calculated here from Table 1 of Clausen et al.'
+        ' (stiffer than the published model near the zone centre), its TO,'
+        ' Raman and LO energies at the zone centre'
         f' {g["phonondb"]["TO"]:.1f}, {g["phonondb"]["Raman"]:.1f} and'
         f' {g["phonondb"]["LO"]:.1f} meV against'
         f' {g["clausen"]["TO"]:.1f}, {g["clausen"]["Raman"]:.1f} and'
@@ -843,14 +961,20 @@ def comments():
         ' capture). The phonon spectra of the other candidates change the'
         f' cross section by at most {100 * dold:.1f}% from 2 meV to 4 eV.' )
     reason_sm = (
-        'VDOS of the shell model of Clausen et al. 1987 (Table 1 of the'
-        ' publication), fitted to the phonon dispersion measured at 293 K and'
-        ' to optical zone centre energies. Heat capacity'
-        f' {cvs( s )} from the measured one ({fn} {cvs( p )}). Its acoustic'
-        ' phonons are too stiff near the zone centre (elastic constants c11,'
-        f' c12, c44 of {sm["elastic_GPa"]["c11"]:.0f},'
-        f' {sm["elastic_GPa"]["c12"]:.0f} and {sm["elastic_GPa"]["c44"]:.0f}'
-        ' GPa), and its LO branch rises to'
+        'VDOS of the shell model of Clausen et al. 1987, fitted to the phonon'
+        ' dispersion measured at 293 K and to optical zone centre energies,'
+        ' as calculated here from the parameters of their Table 1. This'
+        ' calculation is stiffer near the zone centre than the published'
+        ' model: elastic constants c11, c12 and c44 of'
+        f' {sm_elastic()} against'
+        f' {sm_elastic( True )} in Table 1 (Debye temperatures at 0 K'
+        f' {th_sm:.0f} and {th_t1:.0f} K). So its heat capacity,'
+        f' {cvs( s )} from the measured one ({fn} {cvs( p )}), is that of'
+        ' this calculation, not of the published model, which would be less'
+        ' far below at low temperatures. The elastic constants of Table 1'
+        f' are also above those measured by Macedo et al. 1964'
+        f' ({cm["c11"]:.0f}, {cm["c12"]:.0f} and {cm["c44"]:.1f} GPa), most'
+        ' in c12 and c44. Its LO branch rises to'
         f' {zb["clausen"]["X"][-1]:.0f} meV at X, which no measurement'
         ' constrains. Mean squared displacements at 293 K'
         f' {pc( dm( "sm", "Th" ) )} (Th) and {pc( dm( "sm", "O" ) )}'
@@ -884,7 +1008,7 @@ def validation_text():
 
 [[datafile]]
 file = "{fn_of( 'clausen' )}"
-label = "shell model, Clausen et al. 1987"
+label = "shell model of Clausen et al. 1987, rebuilt from Table 1"
 reason = {q( c['reason_sm'] )}
 extra = true
 
@@ -995,16 +1119,17 @@ no_data_reason = {q( NO_DATA )}
 def write_summary():
     # results/summary.md: the text at the top of the validation page.
     n = numbers()
-    p, sm, mp = n['new'], n['sm'], n['mp']
+    p, sm = n['new'], n['sm']
     assert sm['cv21.18'] < 0 and sm['cv50.49'] < 0
     t0, c0, u = willis()[0]
     m = p['msd'][t0, c0]
-    dth = mp['msd'][t0, c0]['Th'] / m['Th'] - 1
-    assert mp['cv21.18'] > p['cv21.18'] and dth > 0
-    T2 = sorted( t for t, v in osborne_table2().items() if v[1] and t >= 50 )
-    s = [ abs( 3 * compare.entropy_file( out( fn ), [ t ] )[0]
-               / osborne_table2()[t][1] - 1 ) for t in T2 ]
-    mid = [ abs( p[f'cv{t:g}'] ) for t in SEL if 20 < t < 150 ]
+    T2 = [ 100.0, 150.0, 200.0, 250.0 ]
+    s = [ 3 * compare.entropy_file( out( fn ), [ t ] )[0]
+          / osborne_table2()[t][1] - 1 for t in T2 ]
+    ex = cv_excess( out( fn ) )
+    es = energy_scale( out( fn ) )
+    exm = cv_excess( out( fn_of( 'mp' ) ) )
+    assert ex[0] > 0.001 and min( s ) > 0.001
     hu_r = [ xs_ratios( e, y, 293.15 ) for _, e, y, _ in hu() ]
     lo = min( r[1] for r in hu_r )
     hi = max( r[1] for r in hu_r )
@@ -1012,18 +1137,18 @@ def write_summary():
     wa = waschkowski()
     paras = (
         f'Thoria (ThO2, fluorite structure), a = {a} Aa as at room'
-        ' temperature. The phonon spectra come'
-        ' from a PBEsol calculation with phonopy (phonondb, mp-643, with Born'
-        ' charges). Their harmonic heat capacity is within'
-        f' {100 * max( mid ):.1f}% of the measured one from 20 to 150 K'
-        ' (Osborne and Westrum 1953) and their entropy within'
-        f' {100 * max( s ):.1f}% from 50 to 300 K. Of the extra data files,'
-        ' the shell model of Clausen et al. (1987), fitted to the measured'
-        f' dispersion, is {-100 * sm["cv21.18"]:.0f}% and'
-        f' {-100 * sm["cv50.49"]:.0f}% below it at 21 and 50 K, the'
-        f' Materials Project phonons {pc( mp["cv21.18"], 1 )} at 21 K'
-        f' (phonondb {pc( p["cv21.18"], 1 )})'
-        f' and {100 * dth:.0f}% larger Th displacements. The msd at 293 K, Th'
+        ' temperature. The phonon spectra are from phonondb (PBEsol, mp-643,'
+        ' with Born charges). Their harmonic heat capacity is'
+        f' {100 * ex[0]:.1f} to {100 * ex[1]:.1f}% above the measured one'
+        ' from 20 to 150 K (Osborne and Westrum 1953, probable error'
+        ' 0.1%), where it should be slightly below,'
+        f' and their entropy up to {100 * max( s ):.1f}%'
+        f' above: the phonon energies are about {100 * es.min():.1f} to'
+        f' {100 * es.max():.1f}% too low. The Materials Project phonons are'
+        f' {100 * exm[0]:.1f} to {100 * exm[1]:.1f}% above.'
+        ' The shell model of Clausen et al.'
+        ' (1987), rebuilt from its Table 1, stiffer than published, is'
+        f' {-100 * sm["cv21.18"]:.0f}% below at 21 K. The msd at 293 K, Th'
         f' {m["Th"]:.4f} and O {m["O"]:.4f} Aa^2, are'
         f' {pc( m["Th"] / u["Th"][0] - 1 )} and'
         f' {pc( m["O"] / u["O"][0] - 1 )} from single crystal neutron'

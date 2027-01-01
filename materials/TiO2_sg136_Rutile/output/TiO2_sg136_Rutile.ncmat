@@ -32,8 +32,14 @@ NCMAT v8
 # measured 9.14meV). The transverse acoustic modes are still too soft, as in
 # other harmonic calculations of rutile [4]: measured at 20K at 12.99meV (Z)
 # and 9.14meV (1/2,1/2,1/4) [4], 12.11meV and 8.57meV in these curves. The
-# mean squared displacements at 293K are 0.0073Aa^2 (Ti) and 0.0051Aa^2 (O),
-# while neutron diffraction [5] gives 0.0061Aa^2 and 0.0046Aa^2.
+# agreement at (1/2,1/2,1/4) is partly by chance: the interpolation of the
+# curves lifts the mode by 0.8meV, a denser k-point mesh (6x6x9) lowers the
+# DFPT value to 6.8meV, and the LDA calculation of [4] (another code, a cell
+# 0.9% below the measured volume against 2.7% here) gives about 4.5meV there:
+# this mode is very sensitive to the volume and to the details of the
+# calculation. The mean squared displacements at 293K are 0.0073Aa^2 (Ti) and
+# 0.0051Aa^2 (O), while neutron diffraction [5] gives 0.0061Aa^2 and
+# 0.0046Aa^2.
 #
 # References:
 #  [1]: "First principles phonon calculations in materials science",

@@ -42,9 +42,9 @@ NCMAT v8
 # The shapes of the anisotropic displacements (uij) of the sites were
 # calculated with Phonopy for 293K from the same phonon calculation. Only the
 # shapes are used, the magnitudes of the displacements follow from the VDOS
-# curves. The largest and smallest displacements differ by 33% (Th at
-# 0,0,0), 16% (Th at 0,0,0.2221), 26% (N at 0,0,0.132) and
-# 1% (N at 0,0,0.3766).
+# curves. The largest and smallest displacements differ by 33% of
+# their mean (Th at 0,0,0), 16% (Th at 0,0,0.2221), 26% (N at
+# 0,0,0.132) and 1% (N at 0,0,0.3766).
 #
 @CELL
   lengths 3.875 !! 27.39

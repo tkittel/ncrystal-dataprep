@@ -1,11 +1,11 @@
 Thoria (ThO2, fluorite structure), a = 5.5997 Aa as at room temperature. The
-phonon spectra come from a PBEsol calculation with phonopy (phonondb,
-mp-643, with Born charges). Their harmonic heat capacity is within 1.3% of
-the measured one from 20 to 150 K (Osborne and Westrum 1953) and their
-entropy within 0.8% from 50 to 300 K. Of the extra data files, the shell
-model of Clausen et al. (1987), fitted to the measured dispersion, is 14%
-and 4% below it at 21 and 50 K, the Materials Project phonons +1.1% at 21 K
-(phonondb +0.6%) and 1% larger Th displacements. The msd at 293 K, Th 0.0028
+phonon spectra are from phonondb (PBEsol, mp-643, with Born charges). Their
+harmonic heat capacity is 0.6 to 1.3% above the measured one from 20 to 150
+K (Osborne and Westrum 1953, probable error 0.1%), where it should be
+slightly below, and their entropy up to 0.8% above: the phonon energies are
+about 0.4 to 1.1% too low. The Materials Project phonons are 0.4 to 1.3%
+above. The shell model of Clausen et al. (1987), rebuilt from its Table 1,
+stiffer than published, is 14% below at 21 K. The msd at 293 K, Th 0.0028
 and O 0.0053 Aa^2, are +10% and +12% from single crystal neutron diffraction
 (Willis 1963, no correction for thermal diffuse scattering).
 

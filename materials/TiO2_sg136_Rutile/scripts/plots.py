@@ -1318,7 +1318,8 @@ with the machine-learned potential MACE-MP-0b3: the transverse acoustic \
 energies and the displacements of Ti agree with the measured ones without \
 a fit, but the optical modes are 4% too soft, so the displacements of O \
 are 10 to 26% above the measured ones and the heat capacity 5 to 10% \
-above it from 100 to 300K."
+above the Cp of Mitsuhashi and Takahashi 1980 from 100 to 300K (5 to 12% \
+above that of Shomate 1947)."
 extra = true
 
 [[plot]]
@@ -1333,7 +1334,9 @@ average from 52 to 70, 70 to 100 and 100 to 150K, and 1.5% from 250 to \
 300K: its transverse acoustic modes are too soft (Cv can not exceed Cp). \
 Against the laser-flash calorimetry of Mitsuhashi and Takahashi 1980 \
 (reproducibility 0.5%, 1 to 2% above Shomate below 130K) it is 3.7% above \
-at 80K, 3.1% at 100K, 1.4% at 300K and 1.6% at 550K. NIST-JANAF agrees with \
+at 80K, 3.1% at 100K and 1.4% at 300K, and 0.9% below at 550K, where the \
+expected Cv is 2.1% below Cp (so 1.3% above the expected Cv). NIST-JANAF \
+agrees with \
 Mitsuhashi and Takahashi within 0.7% from 200 to 1100K."
 xmin = 20
 xmax = 600
@@ -1383,8 +1386,9 @@ cfg = [""]
 comment = "Ueq of Ti from diffraction, 0.0052 (Burdett et al.) to 0.0066 \
 Aa^2 (Seki et al.) at room temperature. {fn} is 20% above Howard et al. \
 and Swope et al., and 24 to 31% above Seki et al. from 520 to 1280K: its \
-transverse acoustic energies are 10 to 23% below those measured at 300K \
-(phonon dispersion), and these modes set the displacements of Ti (raising \
+transverse acoustic energies are 10% (X) and 21% (Z) below those \
+measured at 300K at the zone boundary, and up to 27% along M-A at 295K (phonon \
+dispersion), and these modes set the displacements of Ti (raising \
 them by 1.5 in the phonondb curves halves them). The value of Burdett et al. \
 at 15K is below the zero-point motion of all calculations (0.0018 Aa^2 or \
 more): Ti scatters neutrons weakly. The PBEsol calculation of phonondb gives \
@@ -1516,7 +1520,11 @@ calculation behind {fn}, of phonondb (mp-{mpid}, PBEsol) and of phonondb \
 with the map of energies of {fn.replace( '.ncmat', '_tascaled.ncmat' )}. \
 The transverse acoustic energies of {fn} are too low: at the zone boundary \
 10% (X) and 21% (Z) below the neutron energies at 300K, and 7% at Z and 6% \
-at (1/2,1/2,1/4) (M-A at xi 0.25) below the X-ray energies at 20K. These \
+at (1/2,1/2,1/4) (M-A at xi 0.25) below the X-ray energies at 20K. LDA \
+was chosen over PBEsol by this soft mode (PBEsol 2.8 meV), and the \
+agreement there is partly by chance: the DFPT at that wave vector gives 7.8 \
+meV (the interpolation lifts it by 0.8 meV), 6.8 meV with a denser \
+k-grid, and the relaxed LDA cell is 2.7% smaller than the measured one. These \
 modes are anharmonic and stiffen with temperature, which a harmonic \
 calculation cannot follow. At the zone centre (start of the path) the \
 Raman-active modes are within 6% (B1g, Eg, A1g, B2g at 16.6, 57.6, 75.9 \

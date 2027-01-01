@@ -7,7 +7,7 @@
   "year": 1987,
   "doi": "10.1039/F29878301109"
  },
- "origin": "Phonon branches of ThO2 calculated from the shell model of the publication (parameters of its Table 1, fitted to the dispersion measured at 293 K by inelastic neutron scattering, where the LO modes were too weak to observe, and to optical zone centre energies), with the cell of room temperature (a = 5.5997 Aa) and the masses of NCrystal, the same calculation as the phonon spectra of ThO2_sg225_ThoriumDioxide_clausen.ncmat, along (xi,0,0) (Gamma-X), (xi,xi,0) (Gamma-K-X) and (xi,xi,xi) (Gamma-L) in units of 2 pi/a of the cubic cell, xi in steps of 0.01, one series per branch, followed through crossings by the overlap of the eigenvectors at neighbouring wave vectors.",
+ "origin": "Phonon branches of ThO2 calculated from the shell model of the publication (parameters of its Table 1, fitted to the dispersion measured at 293 K by inelastic neutron scattering, where the LO modes were too weak to observe, and to optical zone centre energies), with the cell of room temperature (a = 5.5997 Aa) and the masses of NCrystal, the same calculation as the phonon spectra of ThO2_sg225_ThoriumDioxide_clausen.ncmat. Its elastic constants c11, c12 and c44 (392, 156 and 97 GPa) are above those of Table 1 (377, 146 and 89 GPa), so its acoustic branches are steeper than those of the published model. Branches along (xi,0,0) (Gamma-X), (xi,xi,0) (Gamma-K-X) and (xi,xi,xi) (Gamma-L) in units of 2 pi/a of the cubic cell, xi in steps of 0.01, one series per branch, followed through crossings by the overlap of the eigenvectors at neighbouring wave vectors.",
  "terms": "publication-values",
  "quantity": "dispersion",
  "calculated": true,

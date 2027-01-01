@@ -349,7 +349,13 @@ is closer to the one measured at 20K [4] (by DFPT at that wave vector
 {p0:.1f}meV against {p1:.1f}meV, measured 9.14meV). The transverse
 acoustic modes are still too soft, as in other harmonic calculations of
 rutile [4]: measured at 20K at 12.99meV (Z) and 9.14meV (1/2,1/2,1/4)
-[4], {z:.2f}meV and {p:.2f}meV in these curves. The mean squared
+[4], {z:.2f}meV and {p:.2f}meV in these curves. The agreement at
+(1/2,1/2,1/4) is partly by chance: the interpolation of the curves lifts
+the mode by {dp:.1f}meV, a denser k-point mesh ({k2}) lowers the DFPT value
+to {pk:.1f}meV, and the LDA calculation of [4] (another code, a cell
+{dw:.1%} below the measured volume against {dv:.1%} here) gives about 4.5meV
+there: this mode is very sensitive to the volume and to the details of the
+calculation. The mean squared
 displacements at 293K are {mti}Aa^2 (Ti) and {mo}Aa^2 (O), while neutron
 diffraction [5] gives 0.0061Aa^2 and 0.0046Aa^2.
 
@@ -389,6 +395,10 @@ def write_dfpt():
     c = curves( 'dfpt' )
     m = msd( with_curves( composer( '', res = d ), c ) )
     v15 = 4.58666**2 * 2.95407 # Burdett et al. 1987, Table I
+    # LDA cell of Wehinger et al. 2016 (p. 2), TA at (1/2,1/2,1/4) about
+    # 4.5 meV (Fig. 5a)
+    vw = 4.574**2 * 2.944
+    kg = s['tests']['LDA_kgrid']
     comp = with_curves( composer( text( rewrapped( dyn_dfpt.format(
         qe = s['code'].split()[-1], fu = s['functional'], e0 = s['ecut_ry'][0],
         e1 = s['ecut_ry'][1], a = s['a'], c = s['c'],
@@ -397,7 +407,10 @@ def write_dfpt():
         q = 'x'.join( str( n ) for n in s['qgrid'] ),
         p0 = s['tests'][s['functional']]['ta_meV']['P'],
         p1 = s['tests']['PBEsol']['ta_meV']['P'], z = d['ta_meV']['Z'],
-        p = d['ta_meV']['P'], mti = m['Ti'], mo = m['O'] ) ), uij_dfpt ),
+        p = d['ta_meV']['P'], mti = m['Ti'], mo = m['O'],
+        dp = d['check_off_grid']['P']['max_abs_difference_meV'],
+        k2 = 'x'.join( str( n ) for n in kg['kgrid'] ),
+        pk = kg['frequencies_meV']['P'][0], dw = 1 - vw / v15 ) ), uij_dfpt ),
                                   res = d ), c )
     matutils.write_ncmat( comp, fn, where = 'output' )
 
