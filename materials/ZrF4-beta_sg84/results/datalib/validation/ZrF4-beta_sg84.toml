@@ -1,7 +1,7 @@
 summary = """
 Zirconium tetrafluoride in its tetragonal alpha form (despite the file name), which is metastable: it turns irreversibly into the stable monoclinic beta form when heated above about 780K. The structure is the single crystal X-ray refinement of Papiernik et al. (1982). The VDOS curves and the shapes of the anisotropic displacements were calculated with Phonopy from the DFT force constants of the Materials Project (mp-561384), which have no imaginary modes.
 
-At 293K the curves give mean squared displacements 26% (Zr) and 8% (F) above the X-ray Ueq. The heat capacity was only measured on beta-ZrF4, where the same kind of calculation is 32% too high at 20K, so the lowest modes are probably too soft. The PBEsol calculation of phonondb is unstable (1.9% imaginary modes) and gives 2.7 (Zr) and 1.4 (F) times the Ueq. No measured total cross sections of ZrF4 were found.
+At 293K the curves give mean squared displacements 26% (Zr) and 8% (F) above the X-ray Ueq, and 11% and 3% above it with the absorption correction the refinement left out (estimated). The heat capacity was only measured on beta-ZrF4, where the same kind of calculation is 32% too high at 20K, so the lowest modes are probably too soft. The PBEsol calculation of phonondb is unstable (1.9% imaginary modes) and gives 2.7 (Zr) and 1.4 (F) times the Ueq. No measured total cross sections of ZrF4 were found.
 """
 summary_ncrystal = "4.4.7"
 
@@ -53,7 +53,7 @@ note = "monoclinic beta-ZrF4"
 kind = "msd"
 title = "displacements of Zr"
 cfg = [""]
-comment = "Ueq of Zr from the single crystal X-ray diffraction of Papiernik et al. 1982 at room temperature (taken as 293 K, as in COD 2108041), from Beq of Tableau 1 of the publication: 0.00291(13) Aa^2. At 293 K ZrF4-beta_sg84.ncmat gives 0.0037 Aa^2 (+26%), phonondb 0.0079 Aa^2 (+172%). The refinement made no absorption correction (muR = 0.6) and no correction for thermal diffuse scattering, which both lower refined displacements. Its anisotropic displacements were deposited, not published."
+comment = "Ueq of Zr from the single crystal X-ray diffraction of Papiernik et al. 1982 at room temperature (taken as 293 K, as in COD 2108041), from Beq of Tableau 1 of the publication: 0.00291(13) Aa^2. At 293 K ZrF4-beta_sg84.ncmat gives 0.0037 Aa^2 (+26%), phonondb 0.0079 Aa^2 (+172%). The refinement made no absorption correction (muR = 0.6), which lowers refined displacements: the transmission of a sphere with this muR, over the measured range of theta (1 to 40 deg), gives U low by 0.0004 Aa^2. With it, Ueq is 0.0033 Aa^2, and ZrF4-beta_sg84.ncmat is +11% from it, phonondb +139%. Thermal diffuse scattering, not corrected either, lowers refined displacements further. The anisotropic displacements were deposited, not published."
 xmin = 5
 xmax = 700
 
@@ -65,7 +65,7 @@ element = "Zr"
 kind = "msd"
 title = "displacements of F"
 cfg = [""]
-comment = "Ueq of F from the single crystal X-ray diffraction of Papiernik et al. 1982 at room temperature (taken as 293 K, as in COD 2108041), from Beq of Tableau 1 of the publication: 0.00861(20) Aa^2 (the average over the six sites of F, weighted by their multiplicities, of Ueq from 0.0074 to 0.0106 Aa^2). At 293 K ZrF4-beta_sg84.ncmat gives 0.0093 Aa^2 (+8%), phonondb 0.0123 Aa^2 (+43%). The refinement made no absorption correction (muR = 0.6) and no correction for thermal diffuse scattering, which both lower refined displacements. Its anisotropic displacements were deposited, not published."
+comment = "Ueq of F from the single crystal X-ray diffraction of Papiernik et al. 1982 at room temperature (taken as 293 K, as in COD 2108041), from Beq of Tableau 1 of the publication: 0.00861(20) Aa^2 (the average over the six sites of F, weighted by their multiplicities, of Ueq from 0.0074 to 0.0106 Aa^2). At 293 K ZrF4-beta_sg84.ncmat gives 0.0093 Aa^2 (+8%), phonondb 0.0123 Aa^2 (+43%). The refinement made no absorption correction (muR = 0.6), which lowers refined displacements: the transmission of a sphere with this muR, over the measured range of theta (1 to 40 deg), gives U low by 0.0004 Aa^2. With it, Ueq is 0.0090 Aa^2, and ZrF4-beta_sg84.ncmat is +3% from it, phonondb +36%. Thermal diffuse scattering, not corrected either, lowers refined displacements further. The anisotropic displacements were deposited, not published."
 xmin = 5
 xmax = 700
 

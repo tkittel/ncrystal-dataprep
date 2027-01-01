@@ -23,7 +23,8 @@
 
 
 # Fetches the input files: the data file as it was, CIF files of the
-# structures compared, a pseudopotential for own DFT, the heat capacity from
+# structures compared, the force constants of the phonons of the Materials
+# Project (mp-79), a pseudopotential for own DFT, the heat capacity from
 # the NIST-JANAF tables, and measured cross sections from EXFOR, and writes
 # the values of tables of publications (heat capacity of NBS Monograph 21
 # and of Cetas et al. 1969, phonon frequencies of Almqvist and Stedman
@@ -649,6 +650,9 @@ def main():
     for c in ( 9011599, 9012435 ):
         fetch.cod_cif( p, c )
     fetch.mp_cif( p, 79 )
+    fetch.mp_force_constants( p, 79, note = ( 'DFT (VASP, pheasy), at its'
+                                              ' relaxed cell, VDOS'
+                                              ' candidate' ) )
     fetch.sg15( p, 'Zn' )
     fetch.janaf( p, 'Zn-001', note = 'Cp of crystalline Zn' )
     fetch.exfor( p, [ '11732005', '30547002', '30217002', '30528005' ] )

@@ -17,8 +17,10 @@
   phonons of mp-561384 (VASP and pheasy, DFT, 2x2x2 supercell, with its Born
   charges and dielectric tensor, no imaginary modes), at the representative
   positions of COD 2108041. msd at 293K: Zr 0.00367, F 0.00931 Aa^2, i.e.
-  1.26 and 1.08 times the X-ray Ueq (0.00291, 0.00861 Aa^2). The released
-  curves give 0.00814 and 0.01216 Aa^2 (2.79 and 1.41 times).
+  1.26 and 1.08 times the X-ray Ueq (0.00291, 0.00861 Aa^2), and 1.11 and
+  1.03 times the Ueq with the absorption correction the refinement left out
+  (estimated, +0.00041 Aa^2). The released curves give 0.00814 and 0.01216
+  Aa^2 (2.79 and 1.41 times, 2.45 and 1.35 times with absorption).
 - Effect of the proposal at 293.15K: Bragg cross section x1.65 at 0.5 Aa,
   x1.26 at 1 Aa, x1.05 at 2.5 Aa, total cross section -1.8 to -2.6% from 4
   to 12 Aa, within 0.2% below 2.5 Aa.
@@ -29,8 +31,9 @@
 - Heat capacity: only measured on monoclinic beta-ZrF4 (Westrum 1965). The
   Materials Project phonons of beta (mp-1194272) exceed it by 32%, 10% and
   5.5% at 20, 50 and 100K: the calculation puts the lowest modes too low,
-  so the proposed curves are probably still somewhat too soft (as the Zr
-  msd, 26% above the Ueq, also suggests).
+  so the proposed curves are probably still somewhat too soft. The Zr msd,
+  11% above the Ueq corrected for absorption, is in line with this, but
+  is no strong evidence on its own (below).
 
 ## Review of the existing file
 
@@ -61,7 +64,7 @@ The triage findings were checked:
   not follow E^2 (slope 0.9 for Zr, 0.7 for F, against 2.2 for the
   proposed curves), and 28% (Zr) and 15% (F) of their msd at 293K come from
   below the grid start (1.75 and 2.25 meV), where NCrystal extends them as
-  E^2 (proposed curves: 6.0% and 2.4%).
+  E^2 (proposed curves: 6.1% and 2.4%).
 - All sites are anisotropic in both phonon calculations (anisotropy 0.21
   to 1.22 in the Materials Project phonons), but the file gives no uij.
 
@@ -178,9 +181,22 @@ Bragg intensities.
 **Measured displacements.** One X-ray refinement, at room temperature,
 without absorption or thermal diffuse scattering corrections (both lower
 refined displacements). The Materials Project curves are 26% (Zr) and 8%
-(F) above, the others 172 to 179% (Zr) and 41 to 43% (F) above. X-ray
-values of F next to Zr are less reliable than those of Zr, but the Zr gap
-alone decides.
+(F) above, the others 172 to 179% (Zr) and 41 to 43% (F) above.
+
+Size of the absorption left out (`absorption()` in `scripts/plots.py`):
+the crystal is a regular prism of mean radius 0.14 mm, with mu(Mo Ka) =
+44 1/cm, theta from 1 to 40 deg (Papiernik et al. 1982, p. 2348). For a
+sphere of that radius the transmission rises from 0.409 to 0.431 over
+this range, and the slope of its logarithm against (sin(theta)/lambda)^2
+(reflections weighted as uniform in reciprocal space) makes the refined B
+low by 0.032 Aa^2, U by 0.00041 Aa^2. Corrected, Ueq is 0.00332 (Zr) and
+0.00902 Aa^2 (F). The Materials Project curves are then 11% (Zr) and 3%
+(F) above, the others 139 to 145% (Zr) and 35 to 36% (F) above. The
+correction for thermal diffuse scattering would shrink the remaining gap
+further, so it is within what phonon energies a few percent too low would
+give, and does not show on its own that the proposed curves are too soft.
+X-ray values of F next to Zr are less reliable than those of Zr, but the
+Zr gap between the candidates alone decides.
 
 **Heat capacity.** Westrum 1965 measured beta-ZrF4, which differs from
 alpha: the Materials Project phonons give beta a Cv 71%, 31%, 8.1% and
@@ -189,8 +205,8 @@ ZrF4) above at 298.15K. So the calorimetry does not test the alpha curves
 directly. It tests the method: the Materials Project phonons of beta are
 32%, 17%, 9.7% and 5.5% above the measured Cp at 20, 30, 50 and 100K, and
 their entropy implies phonon energies 3.8% too low at 298.15K. If the
-calculation of alpha errs alike, its lowest modes are too soft too, as
-the Zr msd suggests. The released curves are 51% above the Cp of beta at
+calculation of alpha errs alike, its lowest modes are too soft too, in
+line with the Zr msd (11% above the Ueq corrected for absorption). The released curves are 51% above the Cp of beta at
 20K and 15% at 30K, and the entropy of beta implies phonon energies 46%
 above theirs at 20K and 21% at 30K, although alpha has fewer low energy
 modes than beta in the calculation: their soft and imaginary modes give

@@ -23,12 +23,14 @@
 
 
 # Plots for the README: VDOS curves (old file, the same scaled by 0.977, own
-# DFPT, also per principal axis of the displacements), msd, U11 and U33
+# DFPT, also per principal axis of the displacements, and the phonons of the
+# Materials Project, mp-79), msd, U11 and U33
 # against the measured values of Nuss et al. 2010, Skelton and Katz 1968
 # and Merisalo and Larsen 1977 (and the model of Sears and Shelley 1991),
 # heat capacity and entropy against NBS Monograph 21, Cetas et al. 1969 and
 # NIST-JANAF (less the electronic part and Cp - Cv), the dispersion of own
-# DFPT against Almqvist and Stedman 1971 (80 K) and McDonald et al. 1969
+# DFPT and of mp-79 against Almqvist and Stedman 1971 (80 K) and McDonald et
+# al. 1969
 # (room temperature), sound velocities and Debye temperatures against the
 # elastic constants at 300 K, and total cross sections against EXFOR data.
 # Also the cell against that measured by Nuss et al.
@@ -43,7 +45,7 @@ import NCrystal as NC
 import numpy as np
 import produce
 
-from ncdataprep import compare, matutils, plots, qe, review, tools
+from ncdataprep import compare, matutils, phonons, plots, qe, review, tools
 
 fn = 'Zn_sg194.ncmat'
 OLD = compare.old( 'Landolt-Boernstein VDOS (kept), uij shape of '
@@ -53,6 +55,8 @@ ALT1 = compare.candidate( 'own DFPT (PBE, unstable at qz=c*/2)' )
 # NIST-JANAF at 298.15K, less gamma T, implies phonons 2.3% softer.
 SCALE = 0.977
 ALT2 = compare.candidate( f'VDOS of NCrystal 4.4.6 scaled by {SCALE}' )
+ALT3 = compare.candidate( 'Materials Project mp-79 (PBE, pheasy), uij '
+                          'shape of Nuss 2010' )
 # R. J. Corruccini and J. J. Gniewek, NBS Monograph 21 (1960), Table 4
 # (input/corruccini1960_zinc.csv): smoothed Cp per gram (atomic weight
 # 65.38), and Table 3: the electronic part gamma T and the Debye temperature
@@ -147,11 +151,14 @@ def files():
              ( 'new file (old VDOS, measured uij)',
                matutils.subdir( 'results' ) / fn ),
              ( 'own DFPT (unstable, not proposed)',
-               matutils.subdir( 'output' ) / fn ) )
+               matutils.subdir( 'output' ) / fn ),
+             ( 'Materials Project mp-79 (candidate)',
+               matutils.subdir( 'output' ) / produce.fn_mp ) )
 
 def dyn():
     return ( ( OLD, matutils.subdir( 'results' ) / fn ), ( ALT2, scaled() ),
-             ( ALT1, matutils.subdir( 'output' ) / fn ) )
+             ( ALT1, matutils.subdir( 'output' ) / fn ),
+             ( ALT3, matutils.subdir( 'output' ) / produce.fn_mp ) )
 
 def uij_at( f, t ):
     # (U11, U33, msd) in Aa^2 of a data file with uij at temperature t.
@@ -542,18 +549,15 @@ def mcdonald():
     return out
 
 def print_mcdonald():
-    # Own DFPT and Almqvist and Stedman (80 K, the nearest measured
+    # Own DFPT, mp-79 and Almqvist and Stedman (80 K, the nearest measured
     # frequency at the same q) against McDonald et al., per axis and branch
     # as printed, (calculated or 80 K - room temperature)/room temperature.
     # Pairs with Almqvist and Stedman more than 25% apart are left out
     # (and counted): there the branch is not in their table at that q.
     rows = mcdonald()
-    nu = dfpt_frequencies( [ r[4] for r in rows ] )
     al = almqvist()
-    res, low, out = {}, {}, []
-    for ( ax, q, br, src, p, f, _ ), n in zip( rows, nu, strict = True ):
-        res.setdefault( br, [] ).append(
-            ( n[np.argmin( np.abs( n - f ) )] - f ) / f )
+    low, out = {}, []
+    for ax, q, br, src, p, f, _ in rows:
         same = [ a[4] for a in al if np.allclose( a[3], p ) ]
         if same:
             g = min( same, key = lambda x, f = f: abs( x - f ) )
@@ -563,13 +567,20 @@ def print_mcdonald():
                 out.append( f'{br} {q:g} ({src})' )
     print( f'left out of the comparison with {ALMQVIST}: ' + ', '.join(
         out ) )
-    print( f'Own DFPT against {MCDONALD} (all sources):' )
-    print( '| branch | points | rms | mean |' )
-    for b, v in [ *res.items(), ( 'all', np.concatenate(
-            list( res.values() ) ) ) ]:
-        x = np.array( v )
-        print( f'| {b} | {len( x )} | {100 * np.sqrt( ( x**2 ).mean() ):.1f}%'
-               f' | {spct( x.mean() )} |' )
+    for name, freq in calculated():
+        nu = freq( [ r[4] for r in rows ] )
+        res = {}
+        for ( _, _, br, _, _, f, _ ), n in zip( rows, nu, strict = True ):
+            res.setdefault( br, [] ).append(
+                ( n[np.argmin( np.abs( n - f ) )] - f ) / f )
+        print( f'{name} against {MCDONALD} (all sources):' )
+        print( '| branch | points | rms | mean |' )
+        for b, v in [ *res.items(), ( 'all', np.concatenate(
+                list( res.values() ) ) ) ]:
+            x = np.array( v )
+            print( f'| {b} | {len( x )} |'
+                   f' {100 * np.sqrt( ( x**2 ).mean() ):.1f}%'
+                   f' | {spct( x.mean() )} |' )
     for ax, v in [ *low.items(), ( 'all', np.concatenate(
             list( low.values() ) ) ) ]:
         x = np.array( v )
@@ -598,31 +609,38 @@ def christoffel( C, rho, n ):
 
 def print_elastic():
     # Sound velocities along [100] (Gamma-M) and [001] (Gamma-A) of the
-    # elastic constants at 300 K and of own DFPT (wave vectors of 0.01 of
-    # the reciprocal cell vectors), the Debye temperature at 0 K of these
-    # elastic constants (1/v^3 averaged over 4000 directions) against that
-    # of the VDOS of the file.
+    # elastic constants at 300 K and of own DFPT and mp-79 (wave vectors of
+    # 0.01 of the reciprocal cell vectors of each cell), the Debye
+    # temperature at 0 K of these elastic constants (1/v^3 averaged over 4000
+    # directions) against that of the VDOS of the file and of mp-79.
     C, rho, vat = elastic()
     th = compare.debye_from_sound( christoffel(
         C, rho, compare.sphere_directions( 4000 ) ), 1 / ( vat * 1e-30 ) )
-    a, c = produce.cell['a'], produce.cell['c']
     meas = { 'Gamma-M' : christoffel( C, rho, np.array( [ [ 1.0, 0, 0 ] ] )
                                       )[0],
              'Gamma-A' : christoffel( C, rho, np.array( [ [ 0, 0, 1.0 ] ] )
                                       )[0] }
-    nu = dfpt_frequencies( [ [ 0.01, 0, 0 ], [ 0, 0, 0.01 ] ] )
-    qlen = { 'Gamma-M' : 0.01 * 2 / ( np.sqrt( 3 ) * a ), 'Gamma-A' : 0.01 / c }
-    for k, ( d, vv ) in enumerate( meas.items() ):
-        vd = np.sort( nu[k] )[:3] * 1e12 / ( qlen[d] * 1e10 )
-        print( f'{d}: sound velocities of the elastic constants at 300 K '
-               + ', '.join( f'{x:.0f}' for x in vv ) + ' m/s, own DFPT '
-               + ', '.join( f'{x:.0f} ({100 * ( x / y - 1 ):+.0f}%)'
-                            for x, y in zip( vd, vv, strict = True ) ) )
+    lmp = np.linalg.norm( mp_phonopy().primitive.cell, axis = 1 )
+    cells = { 'Own DFPT' : ( produce.cell['a'], produce.cell['c'] ),
+              'mp-79' : ( lmp[0], lmp[2] ) }
+    for name, freq in calculated():
+        a, c = cells[name]
+        nu = freq( [ [ 0.01, 0, 0 ], [ 0, 0, 0.01 ] ] )
+        qlen = { 'Gamma-M' : 0.01 * 2 / ( np.sqrt( 3 ) * a ),
+                 'Gamma-A' : 0.01 / c }
+        for k, ( d, vv ) in enumerate( meas.items() ):
+            vd = np.sort( nu[k] )[:3] * 1e12 / ( qlen[d] * 1e10 )
+            print( f'{d}: sound velocities of the elastic constants at 300 K '
+                   + ', '.join( f'{x:.0f}' for x in vv ) + f' m/s, {name} '
+                   + ', '.join( f'{x:.0f} ({100 * ( x / y - 1 ):+.0f}%)'
+                                for x, y in zip( vd, vv, strict = True ) ) )
     E, g = compare.full_vdos( matutils.subdir( 'results' ) / fn )
+    Em, gm = compare.full_vdos( matutils.subdir( 'output' ) / produce.fn_mp )
     print( f'Debye temperature at 0 K of the elastic constants at 300 K'
            f' (density {rho:.0f} kg/m^3): {th:.1f} K; VDOS of the file'
            f' {compare.theta0( E, g ):.1f} K, scaled'
-           f' {SCALE * compare.theta0( E, g ):.1f} K' )
+           f' {SCALE * compare.theta0( E, g ):.1f} K, mp-79'
+           f' {compare.theta0( Em, gm ):.1f} K' )
 
 def dfpt_frequencies( qpoints ):
     # Frequencies (THz, 6 per point, imaginary ones negative) of own DFPT at
@@ -643,29 +661,87 @@ def dfpt_frequencies( qpoints ):
     ph.run_qpoints( np.asarray( qpoints ) )
     return ph.get_qpoints_dict()['frequencies']
 
+def mp_phonopy():
+    # Phonopy object of the force constants of mp-79 (at its relaxed cell).
+    return phonons.load_mp( matutils.subdir( 'input' )
+                            / 'mp-79_force_constants.json.xz' )
+
+def mp_frequencies( qpoints ):
+    # Frequencies (THz, 6 per point) of mp-79 at points of the reciprocal
+    # cell (the same fractions as for the data file).
+    ph = mp_phonopy()
+    ph.run_qpoints( np.asarray( qpoints ) )
+    return ph.qpoints.frequencies
+
+def print_mp():
+    # mp-79: the lowest mode at wave vectors of 0.005 to 0.05 of |b1| in
+    # 2000 directions (the share of directions where it is imaginary, their
+    # angles from c, and the lowest sound velocity), and the msd and uij of
+    # phonopy at 293 K (output/phonons_mp.json, mesh sum without the modes
+    # below 0.05 THz, and the msd on coarser and finer meshes) against the
+    # candidate file.
+    ph = mp_phonopy()
+    L = ph.primitive.cell
+    b1 = np.linalg.norm( np.linalg.inv( L )[:, 0] )
+    d = compare.sphere_directions( 2000 )
+    ang = np.degrees( np.arccos( np.abs( d[:, 2] ) ) )
+    for eps in ( 0.005, 0.01, 0.02, 0.05 ):
+        ph.run_qpoints( eps * b1 * d @ L.T )
+        lo = ph.qpoints.frequencies[:, 0]
+        neg = lo < 0
+        txt = ( f', {ang[neg].min():.0f} to {ang[neg].max():.0f} deg from c'
+                if neg.any() else '' )
+        v = max( lo.min(), 0 ) * 1e12 / ( eps * b1 * 1e10 )
+        print( f'mp-79, lowest mode at {eps:g} |b1|: {lo.min():.4f} THz,'
+               f' imaginary in {neg.mean():.1%} of the directions{txt},'
+               f' lowest sound velocity {v:.0f} m/s' )
+    r = json.loads( ( matutils.subdir( 'output' ) / 'phonons_mp.json' )
+                    .read_text() )
+    u, a, c = r['sites']['Zn']['uij'], r['cell'][0], r['cell'][2]
+    f = matutils.subdir( 'output' ) / produce.fn_mp
+    print( f'mp-79, phonopy at 293 K (mesh {r["mesh"]}): msd'
+           f' {r["elements"]["Zn"]["msd"]:.5f} Aa^2, U11 {u[0]:.5f}, U33'
+           f' {u[2]:.5f} (U33/U11 {u[2] / u[0]:.2f}); candidate file'
+           f' {uij_at( f, 293 )[2]:.5f} Aa^2; cell a {a:.4f}, c {c:.4f} Aa'
+           f' ({a / produce.cell["a"] - 1:+.1%},'
+           f' {c / produce.cell["c"] - 1:+.1%} against the file)' )
+    for m in ( ( 21, 21, 11 ), ( 51, 51, 25 ) ):
+        ph.run_mesh( m, is_mesh_symmetry = False, with_eigenvectors = True,
+                     is_gamma_center = True )
+        ph.run_thermal_displacement_matrices( temperatures = [ 293.0 ],
+                                              freq_min = 0.05 )
+        U = ph.thermal_displacement_matrices.thermal_displacement_matrices
+        print( f'mp-79, phonopy msd at 293 K on mesh {m}:'
+               f' {np.trace( U[0][0] ) / 3:.5f} Aa^2' )
+
+def calculated():
+    # Label and frequency function of each calculation compared.
+    return ( ( 'Own DFPT', dfpt_frequencies ), ( 'mp-79', mp_frequencies ) )
+
 def print_dispersion():
     # Own DFPT against Table 1 of Almqvist and Stedman: each measured
     # frequency against the nearest mode at its q, (measured - DFPT)/measured,
     # rms and mean per branch, and the mean over all points.
     rows = almqvist()
-    nu = dfpt_frequencies( [ r[3] for r in rows ] )
-    res = {}
-    for ( ax, _, br, _, f, _ ), n in zip( rows, nu, strict = True ):
-        res.setdefault( f'{br} ({ax})', [] ).append(
-            ( f - n[np.argmin( np.abs( n - f ) )] ) / f )
-    print( f'Own DFPT against {ALMQVIST}, lowest mode at the points of '
-           f'Table 1: {nu.min():.2f} THz' )
-    print( '| branch | points | rms | mean |' )
-    for b, v in [ *res.items(), ( 'all', np.concatenate(
-            list( res.values() ) ) ) ]:
-        x = np.array( v )
-        print( f'| {b} | {len( x )} | {100 * np.sqrt( ( x**2 ).mean() ):.1f}%'
-               f' | {spct( x.mean() )} |' )
-    return rows, nu
+    for name, freq in calculated():
+        nu = freq( [ r[3] for r in rows ] )
+        res = {}
+        for ( ax, _, br, _, f, _ ), n in zip( rows, nu, strict = True ):
+            res.setdefault( f'{br} ({ax})', [] ).append(
+                ( f - n[np.argmin( np.abs( n - f ) )] ) / f )
+        print( f'{name} against {ALMQVIST}, lowest mode at the points of '
+               f'Table 1: {nu.min():.2f} THz' )
+        print( '| branch | points | rms | mean |' )
+        for b, v in [ *res.items(), ( 'all', np.concatenate(
+                list( res.values() ) ) ) ]:
+            x = np.array( v )
+            print( f'| {b} | {len( x )} |'
+                   f' {100 * np.sqrt( ( x**2 ).mean() ):.1f}%'
+                   f' | {spct( x.mean() )} |' )
 
 def plot_dispersion( plt ):
-    # Own DFPT along Gamma-K-M-Gamma-A and A-H-L-A (as in Table 1) against
-    # the measured frequencies.
+    # Own DFPT and mp-79 along Gamma-K-M-Gamma-A and A-H-L-A (as in Table 1)
+    # against the measured frequencies.
     rows = almqvist()
     legs = ( ( 'Gamma', np.zeros( 3 ), 'K', K_RED, ( 'qx', 0, 1, 'T' ) ),
              ( 'K', K_RED, 'M', 1.5 * K_RED, ( 'qx', 1, 1.5, 'T' ) ),
@@ -679,12 +755,14 @@ def plot_dispersion( plt ):
     qs = np.concatenate( [ p0 + s[:, None] * ( p1 - p0 )
                            for _, p0, _, p1, _ in legs ] )
     nu = dfpt_frequencies( qs ).reshape( len( legs ), len( s ), -1 )
+    nm = mp_frequencies( qs ).reshape( len( legs ), len( s ), -1 )
     fig, axs = plt.subplots( 1, len( legs ), figsize = ( 6.4, 3.6 ),
                              sharey = True, layout = 'constrained',
                              gridspec_kw = { 'wspace' : 0 } )
-    for ax, ( l0, _, _, _, ( axis, q0, q1, br ) ), n in zip(
-            axs, legs, nu, strict = True ):
+    for ax, ( l0, _, _, _, ( axis, q0, q1, br ) ), n, m in zip(
+            axs, legs, nu, nm, strict = True ):
         ax.plot( s, n, color = 'C3', lw = 1 )
+        ax.plot( s, m, color = 'C2', lw = 1, ls = '--' )
         for a, q, b, _, f, e in rows:
             lo, hi = sorted( ( q0, q1 ) )
             if a == axis and b.startswith( br ) and lo <= q <= hi:
@@ -711,6 +789,7 @@ def plot_dispersion( plt ):
                              [ e or 0 ], fmt = 's', ms = 2.2, color = '0.5',
                              mfc = 'none', lw = 0.5 )
     axs[0].plot( [], [], color = 'C3', label = ALT1 )
+    axs[0].plot( [], [], color = 'C2', ls = '--', label = ALT3 )
     axs[0].errorbar( [], [], [], fmt = 'o', ms = 2.5, mfc = 'none',
                      color = 'k', label = compare.measured(
                          f'{ALMQVIST}, Table 1 (80 K)' ) )
@@ -763,7 +842,8 @@ def plot_xs( plt ):
     e, x, _ = compare.exfor( '30528005' )
     axs[1].plot( e, x, 'o', ms = 3, color = 'C2',
                  label = 'Grabcev et al., single crystal (EXFOR 30528005)' )
-    for ( lbl, f ), ls in zip( files(), ( '--', '-', ':' ), strict = True ):
+    for ( lbl, f ), ls in zip( files(), ( '--', '-', ':', '-.' ),
+                               strict = True ):
         m = NC.load( f'{f};temp=293.15K' )
         axs[0].plot( E, compare.total_xs( m, NC.ekin2wl( E ) ), ls,
                      color = 'k', lw = 1, label = lbl )
@@ -791,6 +871,7 @@ def main():
     print_dispersion()
     print_mcdonald()
     print_elastic()
+    print_mp()
     plot_dispersion( plt )
     print_extension()
     plot_xs( plt )

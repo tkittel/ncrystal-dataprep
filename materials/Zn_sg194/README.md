@@ -35,6 +35,14 @@ and Skelton and Katz 1968 (300K) give:
   at room temperature of McDonald et al. 1969 (sound waves along c twice
   too fast): not proposed. Its curves and uij are in
   `output/Zn_sg194.ncmat`, for comparison.
+- The phonons of the Materials Project (mp-79, pheasy, in
+  `output/Zn_sg194_mp.ncmat` with the measured uij shape) are closer than
+  own DFPT to the measured dispersion (6.0% rms at 80K, 7.8% at room
+  temperature), and closer than the file to Cetas et al. from 8 to 25K,
+  but their msd is 14 to 17% below the
+  measured values near room temperature, their entropy implies phonons
+  4.1 to 5.0% too stiff at 298K, and their shear sound velocity vanishes
+  near 37 deg from c: not proposed (section "Materials Project mp-79").
 - The cell of the file (Wyckoff 1963) is within 0.05% of the 300K cell
   of Nuss et al. (a as measured at 343K, c at 303K): kept.
 
@@ -113,6 +121,11 @@ and Skelton and Katz 1968 (300K) give:
   N/m^2 (Table 4, average of static measurements, used as K_T for Cp - Cv),
   and the recommended Debye temperature at 0K, 328K from elastic constants
   (322K calorimetric, after Garland and Silverman 1961, p. 1198).
+- Materials Project mp-79,
+  https://www.materialsproject.org/materials/mp-79: force constants of the
+  phonons (VASP, PBE, pheasy) at its relaxed cell (a=2.6229, c=4.7458 Aa,
+  1.6% and 4.1% shorter than the cell of the file), analysed with phonopy
+  by `scripts/phonons.py`. Compared.
 - NIST-JANAF table Zn-001: Cp and S from 100K, compared.
 - EXFOR: total cross sections (see the plot below).
 
@@ -137,26 +150,26 @@ site 2c). NCrystal scales it to the msd of the VDOS.
 
 msd (2U11+U33)/3 of the VDOS of the file against the measurements:
 
-| T [K] | measured msd [Aa^2] | file | Sears model |
-| --- | --- | --- | --- |
-| 40 | 0.0047 (Nuss) | -31% | -38% |
-| 100 | 0.0066 (Nuss) | -15% | -18% |
-| 200 | 0.0112 (Nuss) | -7% | -10% |
-| 295 | 0.0162 (Merisalo, neutrons, all three models) | -7% | -10% |
-| 300 | 0.0163, 0.0167 (Nuss), 0.0161 (Skelton) | -6, -8, -5% | -9, -11, -8% |
-| 400 | 0.0230 (Nuss) | -12% | -15% |
-| 500 | 0.0299 (Nuss) | -15% | -18% |
+| T [K] | measured msd [Aa^2] | file | Sears model | mp-79 |
+| --- | --- | --- | --- | --- |
+| 40 | 0.0047 (Nuss) | -31% | -38% | -36% |
+| 100 | 0.0066 (Nuss) | -15% | -18% | -23% |
+| 200 | 0.0112 (Nuss) | -7% | -10% | -16% |
+| 295 | 0.0162 (Merisalo, neutrons, all three models) | -7% | -10% | -16% |
+| 300 | 0.0163, 0.0167 (Nuss), 0.0161 (Skelton) | -6, -8, -5% | -9, -11, -8% | -15, -17, -14% |
+| 400 | 0.0230 (Nuss) | -12% | -15% | -20% |
+| 500 | 0.0299 (Nuss) | -15% | -18% | -24% |
 
 Near room temperature the file is 5-8% low. The neutron values of
 Merisalo and Larsen 1977 at 295K, by another method (no X-ray form
 factors, corrected for thermal diffuse scattering), confirm the X-ray
 values (files at 295K):
 
-| Merisalo and Larsen | U11 | U33 [Aa^2] | msd | file | scaled x0.977 | own DFPT |
-| --- | --- | --- | --- | --- | --- | --- |
-| harmonic | 0.0107(3) | 0.0273(5) | 0.01623 | -7.1% (U11 -5%, U33 -9%) | -2.8% (0%, -5%) | +28.6% (-24%, +70%) |
-| anharmonic 1 | 0.0113(3) | 0.0260(5) | 0.01620 | -7.0% (-10%, -4%) | -2.6% (-6%, 0%) | +28.9% (-28%, +78%) |
-| anharmonic 2 | 0.0114(3) | 0.0257(5) | 0.01617 | -6.8% (-11%, -3%) | -2.4% (-7%, +1%) | +29.2% (-29%, +80%) |
+| Merisalo and Larsen | U11 | U33 [Aa^2] | msd | file | scaled x0.977 | own DFPT | mp-79 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| harmonic | 0.0107(3) | 0.0273(5) | 0.01623 | -7.1% (U11 -5%, U33 -9%) | -2.8% (0%, -5%) | +28.6% (-24%, +70%) | -16.3% (-14%, -18%) |
+| anharmonic 1 | 0.0113(3) | 0.0260(5) | 0.01620 | -7.0% (-10%, -4%) | -2.6% (-6%, 0%) | +28.9% (-28%, +78%) | -16.1% (-19%, -14%) |
+| anharmonic 2 | 0.0114(3) | 0.0257(5) | 0.01617 | -6.8% (-11%, -3%) | -2.4% (-7%, +1%) | +29.2% (-29%, +80%) | -15.9% (-20%, -13%) |
 
 The mean msd is the same in the three models (0.0162 Aa^2, within
 0.0005 Aa^2 of the X-ray values at 300K: 0.0161 of Skelton and Katz,
@@ -184,7 +197,8 @@ capacity and the rise of the measured msd speak against it (section
 
 The measured msd rises from 100 to 300K by 4.91e-5 Aa^2/K (Nuss et al.,
 first series, linear fit), the file by 4.86e-5 (ratio 0.99), the curve
-scaled by 0.977 by 5.10e-5 (1.04), own DFPT by 6.83e-5 (1.39). The
+scaled by 0.977 by 5.10e-5 (1.04), own DFPT by 6.83e-5 (1.39), mp-79 by
+4.36e-5 (0.89). The
 measured values less those of the file are 0.00101, 0.00082 and 0.00098
 Aa^2 at 100, 200 and 300K (0.0015 at 40K): a nearly constant offset, as
 from static disorder or a systematic error of the refinements, rather than
@@ -209,6 +223,7 @@ about 12% of itself, so the heat capacity tests the curves only below.
 | NCrystal 4.4.6 (Landolt-Boernstein) | +83 to +132% | +32 to +136% | +8 to +23% | -1.5 to +0.7% | +0.1 to +1.6% | +0.4 to +0.8% |
 | scaled by 0.977 | +97 to +149% | +44 to +154% | +13 to +32% | +1.1 to +5.2% | +1.3 to +2.8% | +0.8 to +1.1% |
 | own DFPT (unstable) | +719 to +923% | +143 to +663% | +7 to +44% | -1.0 to +0.2% | +0.8 to +2.1% | +0.6 to +0.9% |
+| mp-79 | +54 to +93% | -1.1 to +84% | -2.5 to +2.4% | -5.7 to -3.1% | -1.5 to +0.6% | +0.1 to +0.7% |
 
 Against Cetas et al. 1969, less a1 T (643.3 microJ/(K^2 mol)), smallest
 and largest Cv/(Cp - a1 T) - 1 in each range (Cp - Cv is below 0.2% of Cp
@@ -220,6 +235,7 @@ there):
 | NCrystal 4.4.6 | 228K | +160 to +186% | +120 to +160% | +61 to +120% | +30 to +61% | +18 to +30% | +11 to +18% | +6 to +11% |
 | scaled by 0.977 | 223K | +179 to +207% | +136 to +179% | +75 to +136% | +41 to +75% | +27 to +41% | +18 to +27% | +12 to +18% |
 | own DFPT (unstable) | 139K | +1031 to +1180% | +702 to +1031% | +296 to +702% | +89 to +296% | +33 to +89% | +14 to +33% | +6 to +14% |
+| mp-79 | 242K | +116 to +140% | +75 to +116% | +22 to +75% | -1.5 to +22% | -4.5 to -1.5% | -5.1 to -4.5% | -4.9 to -3.7% |
 
 Debye temperatures from Cv (K) at 1, 4, 10, 15, 20 and 25K: Cetas et al.
 (Cp - a1 T) 324, 306, 236, 209, 203, 205, file 228, 228, 211, 196, 196,
@@ -236,12 +252,12 @@ scaled curve +0.5 to +5.1%. NIST-JANAF (from 100K) has a Cp 1.5% above NBS
 Monograph 21 at 100K, 0.2% below at 200K. Against it, less gamma T and Cp
 - Cv, the file is 0.0% at 100K and the scaled curve +1.1%.
 
-| | NCrystal 4.4.6 | scaled by 0.977 | own DFPT | measured |
-| --- | --- | --- | --- | --- |
-| Debye temperature at 0K | 228K | 223K | 139K | 325.4(3.5)K (Cetas et al. 1969), 300K (NBS Monograph 21), 328K (elastic, Ledbetter 1977) |
-| phonon energies from S at 100, 200, 298K (NBS Monograph 21) | +1.1, 0.0, -1.4% | +3.5, +2.3, +0.9% | +2.5, +1.3, -0.1% | |
-| same (NIST-JANAF) | +0.7, -0.8, -2.3% | +3.0, +1.5, 0.0% | +2.1, +0.5, -1.0% | |
-| msd rise 100 to 300K / measured | 0.99 | 1.04 | 1.39 | Nuss et al. 2010 |
+| | NCrystal 4.4.6 | scaled by 0.977 | own DFPT | mp-79 | measured |
+| --- | --- | --- | --- | --- | --- |
+| Debye temperature at 0K | 228K | 223K | 139K | 242K | 325.4(3.5)K (Cetas et al. 1969), 300K (NBS Monograph 21), 328K (elastic, Ledbetter 1977) |
+| phonon energies from S at 100, 200, 298K (NBS Monograph 21) | +1.1, 0.0, -1.4% | +3.5, +2.3, +0.9% | +2.5, +1.3, -0.1% | -1.9, -2.8, -4.1% | |
+| same (NIST-JANAF) | +0.7, -0.8, -2.3% | +3.0, +1.5, 0.0% | +2.1, +0.5, -1.0% | -2.3, -3.6, -5.0% | |
+| msd rise 100 to 300K / measured | 0.99 | 1.04 | 1.39 | 0.89 | Nuss et al. 2010 |
 
 (Phonon energies from the entropy: the relative change of all phonon
 energies of the curve that would give the measured entropy, less gamma T.)
@@ -274,36 +290,37 @@ imaginary modes left out, is worse (139K).
 
 ### Dispersion
 
-Own DFPT against Table 1 of Almqvist and Stedman 1971 (80K), each measured
-frequency against the nearest mode of the DFPT at its q (force constants
-from the dynamical matrices of `output/dfpt_dyn.tar.xz`, q2r.x and
-phonopy), (measured - DFPT)/measured (`results/plots/dispersion.svg`):
+Own DFPT and mp-79 against Table 1 of Almqvist and Stedman 1971 (80K),
+each measured frequency against the nearest mode of the calculation at its
+q (own DFPT: force constants from the dynamical matrices of
+`output/dfpt_dyn.tar.xz`, q2r.x and phonopy), (measured -
+calculated)/measured (`results/plots/dispersion.svg`):
 
-| branch | points | rms | mean |
-| --- | --- | --- | --- |
-| T1, T1' lower (qx) | 13 | 7.6% | +6.3% |
-| T1, T1' upper (qx) | 14 | 6.1% | +4.8% |
-| T2 (qx) | 13 | 8.9% | +7.3% |
-| T3 (qx) | 14 | 22.2% | +18.5% |
-| T4, T4' lower (qx) | 14 | 4.2% | -0.3% |
-| T4, T4' upper (qx) | 13 | 5.4% | +3.4% |
-| S1, S1' lower (qx, qz=1) | 7 | 62.1% | -47.2% |
-| S1, S1' middle (qx, qz=1) | 3 | 5.1% | +5.1% |
-| S1, S1' upper (qx, qz=1) | 6 | 8.4% | +7.5% |
-| Sigma1 lower (qy) | 10 | 4.2% | +1.2% |
-| Sigma1 upper (qy) | 11 | 8.1% | +7.2% |
-| Sigma3 lower (qy) | 10 | 22.0% | +15.0% |
-| Sigma3 upper (qy) | 11 | 12.1% | -1.2% |
-| Sigma4 lower (qy) | 9 | 4.0% | +3.0% |
-| Sigma4 upper (qy) | 9 | 7.3% | +3.6% |
-| R1+R3 lower (qy, qz=1) | 4 | 18.2% | -6.7% |
-| R1+R3 upper (qy, qz=1) | 4 | 9.5% | +8.3% |
-| Delta1 (qz) | 8 | 26.3% | -5.7% |
-| Delta2 (qz) | 9 | 11.5% | +1.9% |
-| Delta5 (qz) | 9 | 6.9% | +0.4% |
-| Delta6 (qz) | 8 | 46.3% | -33.1% |
-| U1, U2, P3, P1+P3 (qz=0.5) | 4 | 0.3 to 25.7% | |
-| all | 203 | 18.9% | +1.1% |
+| branch | points | rms | mean | mp-79 rms | mp-79 mean |
+| --- | --- | --- | --- | --- | --- |
+| T1, T1' lower (qx) | 13 | 7.6% | +6.3% | 4.2% | +0.0% |
+| T1, T1' upper (qx) | 14 | 6.1% | +4.8% | 2.1% | +1.2% |
+| T2 (qx) | 13 | 8.9% | +7.3% | 7.5% | -3.7% |
+| T3 (qx) | 14 | 22.2% | +18.5% | 7.5% | -2.1% |
+| T4, T4' lower (qx) | 14 | 4.2% | -0.3% | 7.0% | -4.6% |
+| T4, T4' upper (qx) | 13 | 5.4% | +3.4% | 4.4% | +1.3% |
+| S1, S1' lower (qx, qz=1) | 7 | 62.1% | -47.2% | 10.2% | -6.9% |
+| S1, S1' middle (qx, qz=1) | 3 | 5.1% | +5.1% | 3.9% | -2.5% |
+| S1, S1' upper (qx, qz=1) | 6 | 8.4% | +7.5% | 3.9% | -2.9% |
+| Sigma1 lower (qy) | 10 | 4.2% | +1.2% | 3.3% | +0.7% |
+| Sigma1 upper (qy) | 11 | 8.1% | +7.2% | 4.5% | +3.0% |
+| Sigma3 lower (qy) | 10 | 22.0% | +15.0% | 7.1% | -2.0% |
+| Sigma3 upper (qy) | 11 | 12.1% | -1.2% | 5.6% | -3.5% |
+| Sigma4 lower (qy) | 9 | 4.0% | +3.0% | 1.2% | -0.7% |
+| Sigma4 upper (qy) | 9 | 7.3% | +3.6% | 1.6% | -0.9% |
+| R1+R3 lower (qy, qz=1) | 4 | 18.2% | -6.7% | 3.4% | +3.1% |
+| R1+R3 upper (qy, qz=1) | 4 | 9.5% | +8.3% | 3.9% | -2.9% |
+| Delta1 (qz) | 8 | 26.3% | -5.7% | 10.3% | -3.1% |
+| Delta2 (qz) | 9 | 11.5% | +1.9% | 9.5% | -7.5% |
+| Delta5 (qz) | 9 | 6.9% | +0.4% | 1.0% | -0.9% |
+| Delta6 (qz) | 8 | 46.3% | -33.1% | 8.8% | +4.3% |
+| U1, U2, P3, P1+P3 (qz=0.5) | 4 | 0.3 to 25.7% | | 1.6 to 9.1% | |
+| all | 203 | 18.9% | +1.1% | 6.0% | -1.4% |
 
 In the plane qz=0 the branches of the DFPT are up to 7% too low on
 average (means -1.2 to +7.3%), and the lowest transverse branches T3 and
@@ -318,28 +335,28 @@ candidate VDOS is built from them.
 
 Against the phonons of McDonald et al. 1969 (room temperature, with
 those of Borgonovi et al. and Iyengar et al. printed beside them, grey in
-the plot), (DFPT - measured)/measured, nearest mode, branch names as
-printed:
+the plot), (calculated - measured)/measured, nearest mode, branch names
+as printed:
 
-| branch | points | rms | mean |
-| --- | --- | --- | --- |
-| Delta1(LA) | 22 | 31.6% | +9.2% |
-| Delta2(LO) | 13 | 19.6% | -8.5% |
-| Delta5(TA) | 8 | 42.8% | +26.4% |
-| Delta6(TO) | 12 | 9.1% | -0.2% |
-| Sigma1(LA) | 15 | 2.8% | -0.3% |
-| Sigma1(LO) | 17 | 4.8% | -3.8% |
-| Sigma3(TA_perp) | 28 | 21.8% | -11.2% |
-| Sigma3(TO_perp) | 16 | 12.6% | -8.3% |
-| Sigma4(TA_par) | 15 | 2.3% | -0.7% |
-| Sigma4(TO_par) | 22 | 6.2% | -4.6% |
-| T1(TA_par),T1'(A) | 13 | 4.9% | -1.7% |
-| T1(LO),T1'(O) | 10 | 3.2% | -1.6% |
-| T2(TO_perp),T2' | 12 | 13.1% | -11.3% |
-| T3(TA_perp),T3' | 10 | 14.3% | -9.1% |
-| T4(LA),T4'(A) | 14 | 4.2% | -2.8% |
-| T4(TO_par),T4'(O) | 11 | 4.3% | -3.5% |
-| all | 238 | 16.5% | -2.8% |
+| branch | points | rms | mean | mp-79 rms | mp-79 mean |
+| --- | --- | --- | --- | --- | --- |
+| Delta1(LA) | 22 | 31.6% | +9.2% | 13.9% | +4.6% |
+| Delta2(LO) | 13 | 19.6% | -8.5% | 11.2% | +9.4% |
+| Delta5(TA) | 8 | 42.8% | +26.4% | 8.1% | -2.0% |
+| Delta6(TO) | 12 | 9.1% | -0.2% | 5.7% | +3.7% |
+| Sigma1(LA) | 15 | 2.8% | -0.3% | 3.9% | +1.9% |
+| Sigma1(LO) | 17 | 4.8% | -3.8% | 2.5% | -0.4% |
+| Sigma3(TA_perp) | 28 | 21.8% | -11.2% | 8.7% | -1.2% |
+| Sigma3(TO_perp) | 16 | 12.6% | -8.3% | 8.3% | +3.4% |
+| Sigma4(TA_par) | 15 | 2.3% | -0.7% | 4.0% | +2.8% |
+| Sigma4(TO_par) | 22 | 6.2% | -4.6% | 4.8% | +3.6% |
+| T1(TA_par),T1'(A) | 13 | 4.9% | -1.7% | 7.0% | +5.4% |
+| T1(LO),T1'(O) | 10 | 3.2% | -1.6% | 3.0% | +0.7% |
+| T2(TO_perp),T2' | 12 | 13.1% | -11.3% | 9.9% | +6.5% |
+| T3(TA_perp),T3' | 10 | 14.3% | -9.1% | 10.1% | +7.9% |
+| T4(LA),T4'(A) | 14 | 4.2% | -2.8% | 4.7% | +1.1% |
+| T4(TO_par),T4'(O) | 11 | 4.3% | -3.5% | 2.4% | +0.0% |
+| all | 238 | 16.5% | -2.8% | 7.8% | +2.8% |
 
 The same picture as at 80K: the modes polarised in the basal plane are
 within a few per cent, those polarised along c (Sigma3, T2, T3) 8 to 11%
@@ -354,16 +371,16 @@ in Table 1 of Almqvist and Stedman) is left out.
 
 Sound velocities from the elastic constants at 300K (Alers and
 Neighbours 1958, as quoted by McDonald et al., density 7138 kg/m3 of the
-cell of the file) against own DFPT (wave vectors of 0.01 of the
-reciprocal cell vectors):
+cell of the file) against own DFPT and mp-79 (wave vectors of 0.01 of the
+reciprocal cell vectors of each cell):
 
-| direction | mode (elastic constant) | elastic constants [m/s] | own DFPT |
-| --- | --- | --- | --- |
-| Gamma-M | TA polarised along c (C44) | 2332 | 1468 (-37%) |
-| Gamma-M | TA in plane ((C11-C12)/2) | 2990 | 2722 (-9%) |
-| Gamma-M | LA (C11) | 4793 | 4326 (-10%) |
-| Gamma-A | TA (C44) | 2332 | 5075 (+118%) |
-| Gamma-A | LA (C33) | 2983 | 7817 (+162%) |
+| direction | mode (elastic constant) | elastic constants [m/s] | own DFPT | mp-79 |
+| --- | --- | --- | --- | --- |
+| Gamma-M | TA polarised along c (C44) | 2332 | 1468 (-37%) | 1978 (-15%) |
+| Gamma-M | TA in plane ((C11-C12)/2) | 2990 | 2722 (-9%) | 2938 (-2%) |
+| Gamma-M | LA (C11) | 4793 | 4326 (-10%) | 4436 (-7%) |
+| Gamma-A | TA (C44) | 2332 | 5075 (+118%) | 1979 (-15%) |
+| Gamma-A | LA (C33) | 2983 | 7817 (+162%) | 2473 (-17%) |
 
 These elastic constants give a Debye temperature at 0K of 306.7K (1/v^3
 averaged over 4000 directions), a lower bound, as the elastic constants
@@ -376,6 +393,47 @@ DFPT gives 139K, from its soft TA mode along Gamma-M. The lowest
 measured frequencies, 0.59 THz (T3 at qx=0.1) and 0.74 THz (Delta6 at
 qz=0.3), lie well below 5.55 meV (1.34 THz), where the curve of the file
 starts.
+
+## Materials Project mp-79
+
+The force constants of the phonons of mp-79 (VASP, PBE, pheasy, at its
+relaxed cell, 1.6% shorter in a and 4.1% in c than the cell of the file)
+are analysed with phonopy by `scripts/phonons.py` (no imaginary modes on
+its 35x35x17 mesh). `output/Zn_sg194_mp.ncmat` holds their VDOS from
+2 meV (NCrystal extends it below as E^2) with the uij shape of Nuss et al.
+The calculation alone gives U33/U11 2.39 at 293K, near the measured 2.45.
+
+- Dispersion: 6.0% rms off the 203 frequencies of Almqvist and Stedman
+  at 80K (1.4% above them on average) and 7.8% off the 238 of McDonald et
+  al. at room temperature (2.8% above), against 18.9% and 16.5% for own
+  DFPT. No branch is off by more than 10.3% rms at 80K.
+- Long waves: the sound velocities along Gamma-M and Gamma-A are 2 to
+  17% below those of the elastic constants at 300K. The lowest shear
+  velocity vanishes near 37 deg from c: the lowest mode is imaginary
+  (down to -0.003 THz) at wave vectors of 0.005 and 0.01 of |b1| in 4.1%
+  and 2.4% of the directions (35 to 39 deg from c), and its velocity is
+  179 m/s at 0.02 |b1| and 524 m/s at 0.05 |b1|. The measured elastic
+  constants give no such soft direction. So the low energy part of mp-79
+  is not physical either, and its msd depends on how it is sampled: at
+  293K 0.0135 Aa^2 from the VDOS of the candidate file, 0.0133, 0.0140
+  and 0.0143 from the mesh sums of phonopy on meshes of 21x21x11, 35x35x17
+  and 51x51x25 (without the modes below 0.05 THz). All lie well below
+  the measured 0.0161 to 0.0167 Aa^2 at 295 to 300K.
+- msd: the candidate file is 14 to 17% below the measured values near
+  room temperature, and its msd rises from 100 to 300K at 0.89 times the
+  measured rate (file 0.99).
+- Heat capacity: against Cetas et al. it is -5.1 to +22% from 8 to 25K,
+  where the file is +6 to +61%, but still +116 to +140% at 1 to 3K (Debye
+  temperature at 0K of its E^2 extension 242K). Against NBS Monograph 21
+  it is 3.1 to 5.7% below from 30 to 60K and within -1.5 to +0.7% from 70
+  to 300K. Its entropy implies phonons 4.1% (NBS Monograph 21) to 5.0%
+  (NIST-JANAF) softer than mp-79 at 298K, against 1.4 to 2.3% for the
+  file.
+
+So mp-79 matches the measured dispersion better than own DFPT, and the
+heat capacity from 8 to 25K better than the file, but it is too stiff
+overall near room temperature (msd, entropy) and unstable for long shear
+waves near 37 deg from c: not proposed.
 
 ## Own DFPT calculation
 
@@ -409,9 +467,10 @@ rerunning DFPT.
 - The E^2 extension below 5.55 meV is too soft (heat capacity 6 to 186%
   above Cetas et al. 1969 at 1 to 25K). Stated in the header. A better low energy part
   needs measured dispersion or a stable calculation.
-- Materials Project mp-79 phonons (pheasy, no imaginary modes, msd 3%
-  below the file at 293K according to the triage) are not yet compared:
-  fetching them needs the Materials Project key.
+- Materials Project mp-79 phonons: compared (section "Materials Project
+  mp-79"), not proposed. Their soft long shear waves near 37 deg from c
+  make their low energy part unusable as a replacement for the E^2
+  extension.
 - Own DFPT, possible causes of the instability, not yet tested: the
   measured cell is not in equilibrium for PBE (the stress may drive the
   instability), too coarse k-points or too much smearing for the Fermi
@@ -420,12 +479,12 @@ rerunning DFPT.
 - Measured data to judge further candidate curves: the U11, U33, heat
   capacities and entropies (msd.svg, thermo.svg), and the phonon dispersion
   at 80K of Almqvist and Stedman 1971 and at room temperature of
-  McDonald et al. 1969 (dispersion.svg, compared with own DFPT only, as
-  the curve of the file has no dispersion), and the elastic constants at
-  300K (sound velocities, Debye temperature). A Born-von Karman fit to
-  these tables, constrained by the elastic constants, made with the hcp
-  models of `ncdataprep.bvk`, would give a candidate with the measured
-  low energy part (not made). The fit of McDonald et al. does not
+  McDonald et al. 1969 (dispersion.svg, compared with own DFPT and mp-79
+  only, as the curve of the file has no dispersion), and the elastic
+  constants at 300K (sound velocities, Debye temperature). A Born-von
+  Karman fit to these tables, constrained by the elastic constants, made
+  with the hcp models of `ncdataprep.bvk`, would give a candidate with the
+  measured low energy part (not made). The fit of McDonald et al. does not
   reproduce the elastic constants and is not usable as it stands.
 - The neutron U11, U33 of Merisalo and Larsen 1977 confirm the X-ray
   values at 295K (file 7% low in msd). The low temperature offset of the
@@ -436,9 +495,8 @@ rerunning DFPT.
 
 ## Validation
 
-Total cross sections of the file of NCrystal 4.4.6, of `results/` (uij)
-and of our DFPT
-against EXFOR data:
+Total cross sections of the file of NCrystal 4.4.6, of `results/` (uij),
+of our DFPT and of mp-79 against EXFOR data:
 
 ![Cross sections](results/plots/xs.svg)
 

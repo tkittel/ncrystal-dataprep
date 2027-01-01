@@ -85,6 +85,31 @@ def papiernik():
                   sum( ( n * du )**2 for n, _, du in s )**0.5 / w )
     return site, el
 
+def absorption():
+    # Change of U (Aa^2) from leaving out the absorption correction in the
+    # refinement of Papiernik et al. 1982 (p. 2348: sphere-like crystal of
+    # mean radius 0.14 mm, mu(Mo Ka) = 44 1/cm, theta 1 to 40 deg): the
+    # transmission of a sphere (mean over a grid of points inside it of the
+    # attenuation along the paths in and out) rises with theta, so the
+    # refined B is low by half the slope of ln(transmission) against
+    # (sin(theta)/lambda)^2, fitted with weights for reflections uniform in
+    # reciprocal space.
+    mur, lam = 44.0 * 0.014, 0.71073
+    x = np.linspace( -1, 1, 81 )[:-1] + 1 / 80
+    p = np.stack( np.meshgrid( x, x, x ), -1 ).reshape( -1, 3 )
+    p = p[( p * p ).sum( 1 ) < 1]
+    def path( d ):
+        b = p @ d
+        return -b + np.sqrt( b * b - ( p * p ).sum( 1 ) + 1 )
+    th = np.radians( np.linspace( 1, 40, 40 ) )
+    a = [ np.mean( np.exp( -mur * ( path( np.array( [ -1.0, 0, 0 ] ) )
+          + path( np.array( [ np.cos( 2 * t ), np.sin( 2 * t ), 0 ] ) ) ) ) )
+          for t in th ]
+    w = np.sin( th )**2 * np.cos( th )
+    slope = np.polyfit( ( np.sin( th ) / lam )**2, np.log( a ), 1,
+                        w = np.sqrt( w ) )[0]
+    return slope / 2 * B2U
+
 def msd_at( f, t ):
     return review.msd_at( f, t )
 
@@ -310,10 +335,16 @@ def summary():
         f'{k} {u:.5f}({1e5 * d:.0f})' for k, ( _, u, d ) in site.items() ) )
     print( 'Papiernik et al. 1982, Ueq per element: ' + ', '.join(
         f'{k} {u:.5f}({1e5 * d:.0f})' for k, ( u, d ) in el.items() ) )
+    du = absorption()
+    print( f'Absorption left out by Papiernik et al. 1982: U low by {du:.5f}'
+           ' Aa^2, Ueq with it: ' + ', '.join(
+               f'{e} {el[e][0] + du:.5f}' for e in elements ) )
     for lbl, f in files():
         m = msd_at( f, 293 )
         print( f'{lbl}: msd at 293K over Ueq: ' + ', '.join(
-            f'{e} {m[e] / el[e][0]:.2f}' for e in elements ) )
+            f'{e} {m[e] / el[e][0]:.3f}' for e in elements )
+               + ', over Ueq with absorption: ' + ', '.join(
+            f'{e} {m[e] / ( el[e][0] + du ):.3f}' for e in elements ) )
     print( 'Sites of the file and of COD 2108041:', list( sites ) )
 
 def pct( x ):
@@ -379,6 +410,7 @@ def validation():
         f' {pct( cmp_[1][at[298.15]] )}'
         f' {"above" if cmp_[1][at[298.15]] > 0 else "below"} those of {fn}'
         ' at 298.15 K.' )
+    du = absorption()
     def msd_comment( e ):
         rng = { 'Zr' : '', 'F' : ( ' (the average over the six sites of F,'
                                    ' weighted by their multiplicities, of'
@@ -390,10 +422,14 @@ def validation():
             f' {el[e][0]:.5f}({1e5 * el[e][1]:.0f}) Aa^2{rng}. At 293 K'
             f' {fn} gives {m[e]:.4f} Aa^2 ({rel( m[e], el[e][0] )}), phonondb'
             f' {mpd[e]:.4f} Aa^2 ({rel( mpd[e], el[e][0] )}). The refinement'
-            ' made no absorption correction (muR = 0.6) and no correction for'
-            ' thermal diffuse scattering, which both lower refined'
-            ' displacements. Its anisotropic displacements were deposited,'
-            ' not published.' )
+            ' made no absorption correction (muR = 0.6), which lowers refined'
+            ' displacements: the transmission of a sphere with this muR, over'
+            ' the measured range of theta (1 to 40 deg), gives U low by'
+            f' {du:.4f} Aa^2. With it, Ueq is {el[e][0] + du:.4f} Aa^2, and'
+            f' {fn} is {rel( m[e], el[e][0] + du )} from it, phonondb'
+            f' {rel( mpd[e], el[e][0] + du )}. Thermal diffuse scattering,'
+            ' not corrected either, lowers refined displacements further.'
+            ' The anisotropic displacements were deposited, not published.' )
     plots_msd = ''.join( f'''\
 [[plot]]
 kind = "msd"

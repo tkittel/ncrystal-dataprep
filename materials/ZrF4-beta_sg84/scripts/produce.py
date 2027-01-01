@@ -96,12 +96,14 @@ imaginary modes. Only the shapes of the uij are used, the magnitudes of
 the displacements follow from the VDOS curves. At 293K these give mean
 squared displacements of {mzr}Aa^2 (Zr) and {mf}Aa^2 (F), while single
 crystal X-ray diffraction at room temperature [S] gives Ueq of 0.0029Aa^2
-(Zr) and 0.0074 to 0.0106Aa^2 (F, mean 0.0086Aa^2). The heat capacity of
-alpha-ZrF4 has not been measured. For monoclinic beta-ZrF4 the same kind
-of calculation (mp-1194272) gives a harmonic heat capacity {b20:.0f}%,
-{b50:.0f}% and {b100:.0f}% above the one measured [3] at 20, 50 and 100K, so
-the low energy modes of these curves are probably too soft as well. A
-PBEsol calculation of phonondb (mp-561384, 1x1x2 supercell) is unstable.
+(Zr) and 0.0074 to 0.0106Aa^2 (F, mean 0.0086Aa^2), without absorption
+correction, which would raise them by about 0.0004Aa^2. The heat
+capacity of alpha-ZrF4 has not been measured. For monoclinic beta-ZrF4 the
+same kind of calculation (mp-1194272) gives a harmonic heat capacity
+{b20:.0f}%, {b50:.0f}% and {b100:.0f}% above the one measured [3] at 20, 50 and
+100K, so the low energy modes of these curves are probably too soft as
+well. A PBEsol calculation of phonondb (mp-561384, 1x1x2 supercell) is
+unstable.
 
 References:
  [1]: "First principles phonon calculations in materials science",
@@ -125,7 +127,8 @@ and are left out. Only the shapes of the uij are used, the magnitudes of
 the displacements follow from the VDOS curves. At 293K these give mean
 squared displacements of {mzr}Aa^2 (Zr) and {mf}Aa^2 (F), while single
 crystal X-ray diffraction at room temperature [S] gives Ueq of 0.0029Aa^2
-(Zr) and 0.0074 to 0.0106Aa^2 (F, mean 0.0086Aa^2).
+(Zr) and 0.0074 to 0.0106Aa^2 (F, mean 0.0086Aa^2), without absorption
+correction, which would raise them by about 0.0004Aa^2.
 
 References:
  [1]: "First principles phonon calculations in materials science",

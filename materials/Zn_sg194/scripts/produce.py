@@ -26,7 +26,9 @@
 # curve of the file in NCrystal 4.4.6, and the shape of the displacements
 # (uij) measured at 300K by Nuss et al. (2010). Also output/ with the VDOS
 # and uij of own DFPT calculation (scripts/dft.py) instead, for comparisons
-# only (unstable, not proposed).
+# only (unstable, not proposed), and Zn_sg194_mp.ncmat with the VDOS of the
+# Materials Project phonons of mp-79 (scripts/phonons.py) and the uij shape
+# of Nuss et al., a candidate.
 
 import json
 
@@ -35,6 +37,7 @@ import NCrystal as NC
 from ncdataprep import matutils, phonons
 
 fn = 'Zn_sg194.ncmat'
+fn_mp = 'Zn_sg194_mp.ncmat'
 cell = { 'a' : 2.6648, 'b' : 2.6648, 'c' : 4.9467, 'alpha' : 90,
          'beta' : 90, 'gamma' : 120 }
 # U11 and U33 (Aa^2) at 300K of Nuss et al. 2010 (Table 2, first series),
@@ -59,6 +62,7 @@ This crystal structure is also compatible with structure obtained from:
 
    https://www.crystallography.net/cod/9012435.html
    https://www.crystallography.net/cod/9011599.html
+   https://www.materialsproject.org/materials/mp-79
 
 Its cell is within 0.05% of the one measured at 300K in [1].
 
@@ -109,6 +113,15 @@ pseudopotential at 80 Ry, measured cell, {k} k-points, {q} q-point
 grid, Phonopy). Unstable at qz=c*/2: for comparisons only.
 """
 
+mp_header = """
+As the stdlib file, with the VDOS curve of the phonons of the Materials
+Project (mp-79, VASP and pheasy, DFT, at its relaxed cell a={a:.4f}Aa,
+c={c:.4f}Aa, no imaginary modes, Phonopy). The shape of the displacements
+(uij) is that measured at 300K by J. Nuss et al., Z. Anorg. Allg. Chem. 636
+(2010) 309, https://doi.org/10.1002/zaac.200900460, as in Zn_sg194.ncmat.
+A candidate, for comparisons.
+"""
+
 def composer( text, uij ):
     c = NC.NCMATComposer()
     c.add_comments( [ '<<disableautotitle>>', '',
@@ -133,6 +146,11 @@ def main():
                        for x in ph['sites']['Zn']['uij'] ] )
     c.set_dyninfo_vdos( 'Zn', *phonons.ncmat_vdos( out / 'vdos_qe.txt' ) )
     matutils.write_ncmat( c, fn, where = 'output' )
+    mp = json.loads( ( out / 'phonons_mp.json' ).read_text() )
+    c = composer( mp_header.format( a = mp['cell'][0], c = mp['cell'][2] ),
+                  [ U11, U11, U33, U11 / 2, 0.0, 0.0 ] )
+    c.set_dyninfo_vdos( 'Zn', *phonons.ncmat_vdos( out / 'vdos_mp.txt' ) )
+    matutils.write_ncmat( c, fn_mp, where = 'output' )
 
 if __name__ == '__main__':
     main()
