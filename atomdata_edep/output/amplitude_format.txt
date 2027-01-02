@@ -1,0 +1,19 @@
+286 nuclides with resonance parameters of 291. Largest errors:
+
+(with 5876 s-wave and 1204 other resonances below 1000 eV)
+
+scattering         0.001-5 eV   median 0.000%, 90% 0.01%, largest 0.34%, above 0.1%: 3, above 1%: 0
+scattering         5-100 eV     median 0.001%, 90% 0.01%, largest 0.95%, above 0.1%: 9, above 1%: 0
+scattering         100-1000 eV  median 0.002%, 90% 0.03%, largest 10.03%, above 0.1%: 9, above 1%: 5
+b                  0.001-5 eV   median 0.001%, 90% 0.01%, largest 0.35%, above 0.1%: 2, above 1%: 0
+b                  5-100 eV     median 0.000%, 90% 0.01%, largest 1.01%, above 0.1%: 5, above 1%: 1
+b                  100-1000 eV  median 0.004%, 90% 0.02%, largest 4.90%, above 0.1%: 5, above 1%: 2
+absorption from b  0.001-5 eV   median 22.311%, 90% 279.09%, largest 25013.96%, above 0.1%: 265, above 1%: 239
+absorption from b  5-100 eV     median 87.518%, 90% 558.68%, largest 24213.09%, above 0.1%: 263, above 1%: 240
+absorption from b  100-1000 eV  median 99.951%, 90% 1085.37%, largest 37800.17%, above 0.1%: 254, above 1%: 238
+
+Worst in 0.001-5 eV (scattering, b): Gd157 0.34% 0.35%, Sn117 0.04% 0.27%, Li7 0.15% 0.00%, Ca43 0.15% 0.00%, He3 0.07% 0.01%, Gd152 0.01% 0.05%, Sm149 0.04% 0.03%, Gd155 0.04% 0.03%, Dy164 0.03% 0.03%, Os186 0.03% 0.02%, Hf178 0.03% 0.01%, N15 0.03% 0.00%
+
+Worst in 5-100 eV (scattering, b): Gd152 0.83% 1.01%, Gd157 0.95% 0.42%, Sn117 0.17% 0.85%, Li7 0.48% 0.00%, Sn124 0.38% 0.00%, Mo95 0.28% 0.01%, Ca43 0.26% 0.00%, Nd143 0.01% 0.17%, Sm149 0.11% 0.14%, N15 0.10% 0.00%, Sm150 0.03% 0.09%, He3 0.07% 0.00%
+
+Worst in 100-1000 eV (scattering, b): Sn117 10.03% 4.90%, Ca43 2.90% 0.00%, Zr96 1.86% 0.00%, Gd152 1.39% 1.41%, Gd157 1.27% 0.41%, Dy164 0.06% 0.68%, Li7 0.51% 0.00%, Mo98 0.31% 0.01%, Nd143 0.05% 0.19%, Rb87 0.15% 0.01%, Sm149 0.11% 0.03%, He3 0.09% 0.00%

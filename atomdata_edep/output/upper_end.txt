@@ -1,0 +1,22 @@
+Averages over half octaves relative to ENDF (87 natural elements), as factor by
+which they are wrong: median / 90% / largest
+
+absorption
+    707- 1000 eV  1.03 / 1.62 / 4.09   (Fe 4.09, Rb 3.44, Mn 2.85, Zr 2.84)
+   1000- 1414 eV  1.06 / 1.79 / 23.9   (Zr 23.86, Fe 5.66, O 3.55, Ne 2.85)
+   1414- 2000 eV  1.06 / 1.45 / 3.57   (O 3.57, Cr 3.36, Sr 3.20, Bi 2.41)
+   2000- 2828 eV  1.08 / 1.59 / 11.3   (Y 11.28, Ce 9.73, O 3.58, Zn 2.67)
+   2828- 4000 eV  1.05 / 1.52 / 7.82   (Cl 7.82, Zn 7.16, Pb 5.64, O 3.59)
+   4000- 5657 eV  1.05 / 1.39 / 8.35   (Cl 8.35, Si 6.31, Al 3.68, O 3.62)
+   5657- 8000 eV  1.04 / 1.39 / 6.44   (Al 6.44, O 3.68, Cl 2.29, Pb 1.87)
+  largest step at 707 eV, 1 keV or 100 keV: 1.4e-09 of the value, and 1.1e-03 of the slope
+
+scattering
+    707- 1000 eV  1.02 / 1.23 / 1.58   (Mn 1.58, Nd 1.53, Pd 1.50, La 1.35)
+   1000- 1414 eV  1.07 / 1.36 / 2.89   (Pr 2.89, La 1.77, Mn 1.60, Nd 1.56)
+   1414- 2000 eV  1.06 / 1.35 / 2.91   (Kr 2.91, Se 2.41, La 2.26, Cu 2.09)
+   2000- 2828 eV  1.06 / 1.23 / 3.96   (Zn 3.96, Cu 1.72, Kr 1.63, Bi 1.59)
+   2828- 4000 eV  1.05 / 1.21 / 4.35   (Zn 4.35, Co 2.21, Sc 1.81, Cu 1.52)
+   4000- 5657 eV  1.05 / 1.24 / 1.57   (K 1.57, Ge 1.43, Al 1.43, Zn 1.40)
+   5657- 8000 eV  1.04 / 1.29 / 2.18   (K 2.18, Sc 1.63, Co 1.48, Ge 1.43)
+  largest step at 707 eV, 1 keV or 100 keV: 4.4e-10 of the value, and 6.3e-03 of the slope

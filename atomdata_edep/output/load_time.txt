@@ -1,0 +1,26 @@
+Extra loading time of 128 solids and liquids
+
+                                        median     90% largest
+Effective temperatures                    0.70    5.22   13.54 ms
+Absorption                                0.36    2.70    6.27 ms
+Both                                      1.52    5.86   14.19 ms
+Both, relative to loading everything      0.69    2.34    4.27 %
+(Loading everything, no resonances)     214.95  364.18  723.95 ms
+
+Largest (ms):
+  Na4Si3Al3O12Cl_sg218_Sodalite.ncmat              13.54    0.66
+  UF6_sg62_UraniumHexaflouride.ncmat                5.99    5.26
+  KOH_sg4_PotassiumHydroxide.ncmat                  8.28    0.48
+  CaO2H2_sg164_CalciumHydroxide.ncmat               8.12    0.49
+  HfO2_sg14_HafniumOxide.ncmat                      4.65    3.70
+  Dy2O3_sg206_DysprosiumOxide.ncmat                 1.88    6.27
+  NaI_sg225_SodiumIodide.ncmat                      5.55    2.14
+  TlBr_sg221_ThaliumBromide.ncmat                   5.68    1.45
+
+Gases (ms):
+  Ar_Gas_STP.ncmat                                  0.01    0.13
+  He_Gas_STP.ncmat                                  0.00    0.09
+  Kr_Gas_STP.ncmat                                  0.03    0.61
+  Ne_Gas_STP.ncmat                                  0.01    0.13
+  Xe_Gas_STP.ncmat                                  0.08    1.88
+  void.ncmat                                        0.01    0.00

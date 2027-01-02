@@ -1,0 +1,61 @@
+Largest change at strong resonances of 87 natural elements: median and largest
+
+          0-1 eV                                    1-10 eV                                   10-1000 eV
+factor    0.58% Sm 4.4%, Lu 3.5%, Cd 3.1%           1.02% Ru 20.2%, Os 10.3%, Te 6.1%         1.06% Ru 20.2%, Ce 17.8%, Os 10.3%
+limited   0.32% Sm 2.4%, Lu 1.9%, Cd 1.7%           0.56% Ru 11.2%, Os 5.7%, Te 3.4%          0.59% Ru 11.2%, Ce 9.8%, Os 5.7%
+shared    0.16% Lu 4.7%, Sm 4.5%, Cd 3.1%           0.33% Ru 28.2%, Te 7.3%, Tm 5.8%          0.10% Ru 29.5%, Ga 10.7%, Xe 8.1%
+
+factor   all of them: median 1.06%, largest 20.2%, above 5%: 8 of 64
+limited  all of them: median 0.59%, largest 11.2%, above 5%: 3 of 64
+shared   all of them: median 0.41%, largest 29.5%, above 5%: 6 of 64
+
+Energies where the last rule gives nothing or less: 0
+Levels removed by it: 0, and for single isotopes: 0
+
+Elements with a mismatch above 2%: NCrystal/ENDF at 2200 m/s, largest change at
+strong resonances with the last rule, and where absorption at 2200 m/s comes from
+
+P   0.603                       100% 1/v
+O   0.688                       100% 1/v
+S   0.719                       100% 1/v
+Ru  0.798  -29.5% at 10.2 eV    22% -93.4 eV, 20% 10 eV, 12% -345 eV, 5% 1/v
+Ce  1.178    0.6% at 68.5 eV    73% -19 eV, 11% -79.1 eV, 13% 1/v
+Be  0.885                       100% 1/v
+Os  0.897   -4.0% at 8.96 eV    34% -1.38 eV, 19% -1.91 eV, 7% -92.9 eV
+C   0.910                       100% 1/v
+Ni  1.090                       96% 1/v
+Cr  0.926                       100% 1/v
+Ba  0.927   -2.4% at 21 eV      33% -26 eV, 24% -178 eV, 20% -46.2 eV
+Ga  0.940  -10.7% at 287 eV     31% 287 eV, 18% -1.09e+03 eV, 15% -587 eV
+Te  1.061    7.3% at 2.33 eV    83% 2.33 eV, 7% -36.3 eV
+Xe  0.946   -8.1% at 14.4 eV    55% 14.4 eV, 20% -26.6 eV, 13% -21.5 eV
+Si  0.947                       100% 1/v
+Ti  0.950                       99% 1/v
+Dy  1.052    0.7% at 1.56 eV    79% -1.88 eV, 11% -2.5 eV, 5% 5.44 eV
+Tm  0.952   -5.8% at 3.91 eV    76% 3.91 eV, 21% -20.1 eV
+Zn  1.050    2.9% at 670 eV     17% 516 eV, 13% -244 eV, 10% 448 eV, 56% 1/v
+Sm  1.044    4.5% at 0.097 eV   97% 0.0973 eV
+Sr  1.043    5.5% at 3.53 eV    72% 3.53 eV, 19% -50 eV, 8% 588 eV
+Lu  0.965   -4.7% at 0.141 eV   70% 0.141 eV, 10% -18 eV
+Mn  0.966   -4.5% at 341 eV     58% 341 eV, 12% -757 eV, 30% 1/v
+Cd  1.031    3.1% at 0.18 eV    100% 0.179 eV
+Sn  1.031    0.4% at 111 eV     32% -8 eV, 31% -10 eV, 11% -81 eV
+Pd  0.971   -3.2% at 33.1 eV    29% -29.6 eV, 29% -15.8 eV, 27% 33.1 eV
+Rb  0.976   -1.3% at 527 eV     24% 527 eV, 7% 377 eV, 63% 1/v
+Ca  0.976                       97% 1/v
+Br  1.023    2.8% at 35.8 eV    37% -30 eV, 30% 35.8 eV, 7% 136 eV
+Gd  1.023                       81% 0.0312 eV, 19% 0.0268 eV
+Nd  1.021    0.3% at 4.56 eV    79% -6.5 eV, 10% -19.2 eV, 6% -23.4 eV
+Zr  0.980   -0.6% at 352 eV     42% -271 eV, 18% -1.18e+03 eV, 8% 292 eV, 28% 1/v
+
+Isotopes with a mismatch above 25%: NCrystal/ENDF at 2200 m/s, and abundance
+
+Mo94 0.0441 (0.092), Hg204 0.0516 (0.068), Sr88 14.3 (0.83), S33 0.105 (0.0075),
+Mo92 0.238 (0.15), Cd111 3.5 (0.13), Ba130 3.46 (0.0011), Te126 2.35 (0.19),
+Sm144 0.429 (0.031), Sn117 2.15 (0.077), S36 0.476 (0.0001), Mo100 2.01 (0.097),
+Sn115 0.517 (0.0034), Ca43 0.532 (0.0014), Pd102 1.86 (0.01), O16 0.539 (1),
+Gd160 0.546 (0.22), P31 0.603 (1), Yb172 0.61 (0.22), Pb208 1.57 (0.52),
+Os192 0.642 (0.41), Er170 0.655 (0.15), Ba138 0.669 (0.72), Te130 1.49 (0.34),
+Os184 0.736 (0.0002), V50 1.34 (0.0025), S32 0.745 (0.95), Kr78 1.34 (0.0036),
+Ba134 1.33 (0.024), Ga71 0.763 (0.4), Ge74 0.771 (0.37), Ga69 1.26 (0.6),
+Pt196 1.26 (0.25), Tl205 0.797 (0.7)

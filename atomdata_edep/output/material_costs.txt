@@ -1,0 +1,165 @@
+Resonances up to 10 eV, 293 K
+=============================
+
+128 solids and liquids, median / 75% / 90% / largest:
+  loading time without resonances (ms)  225 / 292 / 378 / 718
+  extra with resonances (ms)            0.20 / 0.40 / 0.74 / 6.28
+  extra (%)                             0.11 / 0.20 / 0.46 / 1.92
+  number with extra below 1%: 125, 1-2%: 3, 2-5%: 0, above 5%: 0
+
+5 gases, median / 75% / 90% / largest:
+  loading time without resonances (ms)  0.3 / 0.3 / 0.3 / 0.3
+  extra with resonances (ms)            0.10 / 0.23 / 0.42 / 0.55
+  extra (%)                             33.33 / 76.67 / 140.67 / 183.33
+  number with extra below 1%: 0, 1-2%: 0, 2-5%: 0, above 5%: 5
+
+Longest extra loading time: Lu2SiO5 6.3 ms on 428 (1.5%),
+  HfO2 5.6 ms on 292 (1.9%),
+  UO2 1.9 ms on 185 (1.0%),
+  UF6 1.8 ms on 366 (0.5%),
+  Dy2O3 1.7 ms on 261 (0.7%),
+  Lu2O3 1.2 ms on 252 (0.5%),
+  ZrO2 1.0 ms on 258 (0.4%),
+  Y2SiO5 1.0 ms on 415 (0.2%),
+  Th3N4 1.0 ms on 227 (0.4%),
+  Ho2O3 0.9 ms on 265 (0.3%)
+
+Total scattering:
+- 46 materials have no change
+- 43 only have a common factor for all planes in Bragg diffraction, above 5 eV
+- 10 have Bragg diffraction with several terms
+- 47 change by less than 0.001% below 5 eV, and 46 of these have the same table there
+- 11 change by more than 10% below 5 eV
+- 30 change by more than 1% below 5 eV
+- 61 change by more than 0.1% below 5 eV
+
+Median / 75% / 90% / largest, without and with resonances:
+  points in table                 1.18e+03 / 3.18e+03 / 6.68e+03 / 2.18e+05 1.43e+03 / 3.24e+03 / 7.34e+03 / 2.19e+05
+      below 5 eV                  1.13e+03 / 3.14e+03 / 6.61e+03 / 2.18e+05 1.38e+03 / 3.14e+03 / 7.3e+03 / 2.19e+05
+  cross section below 5 eV (ns)   9.2 / 10 / 10.7 / 20.4                 9.1 / 9.8 / 10.6 / 22
+      at all energies             9 / 9.6 / 10.4 / 21.8                  8.9 / 9.5 / 10.3 / 20.9
+  scattering below 5 eV (ns)      207 / 232 / 262 / 392                  217 / 243 / 284 / 493
+  Bragg scattering, several terms 33 / 38.2 / 48.5 / 53                  120 / 126 / 186 / 198
+
+Resonances up to 100 eV, 293 K
+==============================
+
+128 solids and liquids, median / 75% / 90% / largest:
+  loading time without resonances (ms)  224 / 287 / 374 / 742
+  extra with resonances (ms)            0.25 / 0.53 / 1.04 / 8.27
+  extra (%)                             0.12 / 0.23 / 0.71 / 2.89
+  number with extra below 1%: 119, 1-2%: 7, 2-5%: 2, above 5%: 0
+
+5 gases, median / 75% / 90% / largest:
+  loading time without resonances (ms)  0.3 / 0.3 / 0.3 / 0.3
+  extra with resonances (ms)            0.10 / 0.39 / 0.65 / 0.82
+  extra (%)                             50.00 / 130.00 / 216.00 / 273.33
+  number with extra below 1%: 0, 1-2%: 0, 2-5%: 0, above 5%: 5
+
+Longest extra loading time: HfO2 8.3 ms on 286 (2.9%),
+  Lu2SiO5 7.9 ms on 424 (1.9%),
+  UO2 4.0 ms on 178 (2.2%),
+  UF6 3.9 ms on 368 (1.1%),
+  CaSiO3 3.0 ms on 405 (0.7%),
+  Dy2O3 3.0 ms on 261 (1.1%),
+  Lu2O3 2.5 ms on 252 (1.0%),
+  Ho2O3 1.6 ms on 264 (0.6%),
+  Th3N4 1.6 ms on 223 (0.7%),
+  AgBr 1.4 ms on 240 (0.6%)
+
+Total scattering:
+- 42 materials have no change
+- 47 only have a common factor for all planes in Bragg diffraction, above 5 eV
+- 10 have Bragg diffraction with several terms
+- 44 change by less than 0.001% below 5 eV, and 42 of these have the same table there
+- 11 change by more than 10% below 5 eV
+- 30 change by more than 1% below 5 eV
+- 61 change by more than 0.1% below 5 eV
+
+Median / 75% / 90% / largest, without and with resonances:
+  points in table                 1.18e+03 / 3.18e+03 / 6.68e+03 / 2.18e+05 1.56e+03 / 3.25e+03 / 7.34e+03 / 2.19e+05
+      below 5 eV                  1.13e+03 / 3.14e+03 / 6.61e+03 / 2.18e+05 1.42e+03 / 3.14e+03 / 7.3e+03 / 2.19e+05
+  cross section below 5 eV (ns)   9.2 / 10 / 10.7 / 22.3                 8.8 / 9.8 / 10.6 / 22.3
+      at all energies             8.8 / 9.5 / 10.1 / 19.7                8.6 / 9.2 / 9.8 / 20.4
+  scattering below 5 eV (ns)      207 / 231 / 260 / 386                  216 / 245 / 278 / 470
+  Bragg scattering, several terms 33 / 38.2 / 48.5 / 53                  119 / 123 / 186 / 194
+
+Resonances up to 1000 eV, 293 K
+===============================
+
+128 solids and liquids, median / 75% / 90% / largest:
+  loading time without resonances (ms)  223 / 288 / 368 / 759
+  extra with resonances (ms)            0.53 / 1.24 / 3.56 / 10.75
+  extra (%)                             0.23 / 0.57 / 2.34 / 4.41
+  number with extra below 1%: 106, 1-2%: 5, 2-5%: 17, above 5%: 0
+
+5 gases, median / 75% / 90% / largest:
+  loading time without resonances (ms)  0.3 / 0.3 / 0.3 / 0.3
+  extra with resonances (ms)            0.15 / 0.73 / 1.81 / 2.53
+  extra (%)                             50.00 / 243.33 / 603.33 / 843.33
+  number with extra below 1%: 0, 1-2%: 0, 2-5%: 0, above 5%: 5
+
+Longest extra loading time: HfO2 10.8 ms on 297 (3.6%),
+  Lu2SiO5 10.1 ms on 427 (2.4%),
+  Dy2O3 9.1 ms on 261 (3.5%),
+  UO2 7.5 ms on 177 (4.2%),
+  UF6 7.3 ms on 364 (2.0%),
+  Ho2O3 6.0 ms on 266 (2.2%),
+  AgBr 5.5 ms on 238 (2.3%),
+  Th3N4 5.2 ms on 220 (2.4%),
+  ThO2 5.0 ms on 196 (2.6%),
+  Lu2O3 4.5 ms on 255 (1.8%)
+
+Total scattering:
+- 0 materials have no change
+- 81 only have a common factor for all planes in Bragg diffraction, above 5 eV
+- 10 have Bragg diffraction with several terms
+- 38 change by less than 0.001% below 5 eV, and 17 of these have the same table there
+- 11 change by more than 10% below 5 eV
+- 30 change by more than 1% below 5 eV
+- 61 change by more than 0.1% below 5 eV
+
+Median / 75% / 90% / largest, without and with resonances:
+  points in table                 1.18e+03 / 3.18e+03 / 6.68e+03 / 2.18e+05 2.04e+03 / 4.23e+03 / 8.91e+03 / 2.19e+05
+      below 5 eV                  1.13e+03 / 3.14e+03 / 6.61e+03 / 2.18e+05 1.56e+03 / 3.53e+03 / 7.3e+03 / 2.19e+05
+  cross section below 5 eV (ns)   9.1 / 9.9 / 10.7 / 21.5                10.1 / 11 / 12 / 23
+      at all energies             9.5 / 10.2 / 10.7 / 18.5               8.7 / 9.2 / 9.7 / 20.2
+  scattering below 5 eV (ns)      209 / 231 / 260 / 403                  221 / 249 / 294 / 497
+  Bragg scattering, several terms 33 / 38.2 / 48.5 / 53                  118 / 123 / 188 / 195
+
+Resonances up to 1000 eV, 20 K
+==============================
+
+126 solids and liquids, median / 75% / 90% / largest:
+  loading time without resonances (ms)  177 / 223 / 288 / 576
+  extra with resonances (ms)            0.58 / 1.84 / 4.69 / 15.17
+  extra (%)                             0.33 / 0.97 / 3.35 / 6.19
+  number with extra below 1%: 95, 1-2%: 10, 2-5%: 14, above 5%: 7
+
+Longest extra loading time: HfO2 15.2 ms on 254 (6.0%),
+  Lu2SiO5 14.9 ms on 484 (3.1%),
+  UF6 14.2 ms on 278 (5.1%),
+  Dy2O3 11.1 ms on 239 (4.7%),
+  UO2 8.0 ms on 156 (5.1%),
+  Th3N4 7.6 ms on 192 (3.9%),
+  Ho2O3 7.1 ms on 238 (3.0%),
+  AgBr 6.5 ms on 180 (3.6%),
+  ThO2 5.9 ms on 173 (3.4%),
+  Th 5.7 ms on 92 (6.2%)
+
+Total scattering:
+- 0 materials have no change
+- 72 only have a common factor for all planes in Bragg diffraction, above 5 eV
+- 17 have Bragg diffraction with several terms
+- 37 change by less than 0.001% below 5 eV, and 14 of these have the same table there
+- 10 change by more than 10% below 5 eV
+- 29 change by more than 1% below 5 eV
+- 58 change by more than 0.1% below 5 eV
+
+Median / 75% / 90% / largest, without and with resonances:
+  points in table                 2.22e+03 / 7.6e+03 / 4.11e+04 / 6.25e+05 4.2e+03 / 1e+04 / 4.3e+04 / 6.26e+05
+      below 5 eV                  2.16e+03 / 7.52e+03 / 4.11e+04 / 6.25e+05 2.5e+03 / 8.6e+03 / 4.22e+04 / 6.25e+05
+  cross section below 5 eV (ns)   9.8 / 10.5 / 12.7 / 32.7               10.3 / 11.4 / 13.6 / 36.8
+      at all energies             10.5 / 11 / 12.2 / 26.8                8.8 / 9.6 / 11.7 / 33.1
+  scattering below 5 eV (ns)      154 / 171 / 204 / 436                  170 / 194 / 244 / 625
+  Bragg scattering, several terms 34 / 40 / 59 / 99                      131 / 157 / 213 / 341
