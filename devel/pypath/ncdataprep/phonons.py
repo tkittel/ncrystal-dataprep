@@ -172,9 +172,355 @@ def match_setting( ph, info, tol = 0.03 ):
                           f'{best[0]:.3f})' )
     return best[1], best[2]
 
+_FMIN_FINE = 1e-3 # THz
+
+def _points( b ):
+    # Integer points g with |g_i| <= b_i (rows).
+    return np.stack( np.meshgrid( *( np.arange( -n, n + 1 ) for n in b ),
+                                  indexing = 'ij' ), -1 ).reshape( -1, 3 )
+
+def _oddceil( x ):
+    return 2 * np.ceil( ( np.asarray( x ) - 1 ) / 2 ).astype( int ) + 1
+
+def _dmat( ph, f, ev, w, temperature, fmin ):
+    # Sum of the cartesian displacement matrices (Aa^2) of the atoms of the
+    # primitive cell over q-points with frequencies f (THz, q by band),
+    # eigenvectors ev (as phonopy's) and weights w, modes above fmin only.
+    ev = ev.reshape( len( f ), len( ph.primitive ), 3, -1 )
+    good = f > fmin
+    E = np.where( good, f * THZ2EV, 1.0 )
+    x = np.where( good, w[:, None] / E
+                  / np.tanh( E / ( 2 * _kB * temperature ) ), 0.0 )
+    return _hbar2_2amu / np.asarray( ph.masses )[:, None, None] * np.einsum(
+        'qb,qkib,qkjb->kij', x, ev, ev.conj(), optimize = True ).real
+
+def _step( ph ):
+    # q-points per part (eigenvectors of about 2e6 numbers).
+    return max( 1, int( 2e6 / 9 / len( ph.primitive )**2 ) )
+
+def _qsum( ph, q, w, temperature, fmin ):
+    # _dmat over the q-points q (reduced coordinates, rows) with weights w,
+    # and the numbers of modes below -_FMIN_FINE and below -fmin THz.
+    U = np.zeros( ( len( ph.primitive ), 3, 3 ) )
+    nimag = nbad = 0
+    step = _step( ph )
+    for i in range( 0, len( q ), step ):
+        ph.run_qpoints( q[i:i+step], with_eigenvectors = True )
+        f = ph.qpoints.frequencies
+        nimag += int( ( f < -_FMIN_FINE ).sum() )
+        nbad += int( ( f < -fmin ).sum() )
+        U += _dmat( ph, f, ph.qpoints.eigenvectors, w[i:i+step], temperature,
+                    fmin )
+    return U, nimag, nbad
+
+def _symmetrised( ph, U, grids ):
+    # Displacement matrices U (cartesian, per atom of the primitive cell)
+    # averaged over the operations of the space group of the primitive cell
+    # which map each grid of q-points (points per reciprocal lattice vector
+    # along each axis, rows of grids) onto itself.
+    ops = ph.primitive_symmetry.symmetry_operations
+    L = ph.primitive.cell.T
+    x = ph.primitive.scaled_positions
+    K = np.asarray( grids, dtype = float )
+    out = np.zeros_like( U )
+    n = 0
+    for r, t in zip( ops['rotations'], ops['translations'], strict = True ):
+        Rq = np.linalg.inv( r ).T
+        Rk = K[:, :, None] * Rq[None] / K[:, None, :]
+        if np.abs( Rk - np.rint( Rk ) ).max() > 1e-6:
+            continue
+        n += 1
+        R = L @ r @ np.linalg.inv( L )
+        d = ( x @ r.T + t )[:, None, :] - x[None, :, :]
+        d -= np.rint( d )
+        out[np.argmin( np.linalg.norm( d, axis = 2 ), axis = 1 )] \
+            += R @ U @ R.T
+    return out / n
+
+def gamma_plan( ph, mesh, *, block = 2, refine = 5, levels = 3 ):
+    # The grids of gamma_correction for a Gamma-centred mesh: per level
+    # (b, r), integer arrays per axis, for the 2b+1 cells around Gamma of
+    # the grid before (the mesh at the first level) along each axis, each
+    # divided into r. The cells are scaled per axis by the frequencies of
+    # the three lowest modes (a branch each, in order) one cell from Gamma
+    # along each axis, from their slopes next to Gamma (a step of 1/(n
+    # refine) along each axis, n the largest of the mesh). For each branch,
+    # b is raised where the cells are short for it, to (block+1/2)s/s_i-1/2
+    # at the first level and s/(2s_i)-1/2 after (s_i: the frequency along
+    # axis i, s: the largest), and r lowered, to the smallest odd number not
+    # below refine s_i/(1.25 s). Per axis, the largest b (at most what the
+    # grid before holds) and r of the branches are taken. A level with r
+    # below refine along an axis is not counted in levels, and the next
+    # level starts from block again, up to levels+3 levels in all (so fewer
+    # than levels full levels if the cells stay anisotropic: gamma_correction
+    # reports the number). Isotropic cells (e.g. cubic crystals) give b =
+    # block at the first level and 0 after, r = refine.
+    N = np.asarray( mesh )
+    dq = 1.0 / ( N.max() * refine )
+    ph.run_qpoints( np.eye( 3 ) * dq )
+    s = np.sort( np.abs( ph.qpoints.frequencies ), axis = 1 )[:, :3].T / N
+    s = np.maximum( s, 1e-6 * s.max() + 1e-12 )
+    plan, cap, base, full = [], ( N - 1 ) // 2, block, 0
+    while full < levels and len( plan ) < levels + 3:
+        rel = s / s.max( axis = 1, keepdims = True )
+        r = _oddceil( refine * rel / 1.25 ).max( axis = 0 )
+        b = np.minimum( cap, np.rint( ( base + 0.5 ) / rel - 0.5 )
+                        .astype( int ).max( axis = 0 ) )
+        plan.append( ( b, r ) )
+        cap, s = ( ( 2 * b + 1 ) * r - 1 ) // 2, s / r
+        if np.all( r == refine ):
+            full, base = full + 1, 0
+    return plan
+
+def _count( plan ):
+    # Number of q-points of the finer grids of a plan (gamma_plan).
+    return sum( int( np.prod( ( 2 * b + 1 ) * r ) ) - 1
+                + ( int( np.prod( 2 * b + 1 ) ) - 1 if i else 0 )
+                for i, ( b, r ) in enumerate( plan ) )
+
+def _refined( ph, N, plan, temperature, fmin ):
+    # Sum over the grids of a plan (gamma_plan) for a mesh of N, less the
+    # points of the grid before of each level after the first, with the
+    # weights of that mesh (modes above fmin THz). Returns the sum, the
+    # number of modes below -_FMIN_FINE THz on the grids, the numbers below
+    # -fmin THz per level, and the number of q-points.
+    N = np.asarray( N )
+    nq = int( np.prod( N ) )
+    add, sub = [], []
+    M = np.ones( 3, dtype = int )
+    for lev, ( b, r ) in enumerate( plan ):
+        if lev:
+            p = _points( b )
+            sub.append( ( p[np.any( p != 0, axis = 1 )] / ( N * M ),
+                          1.0 / ( nq * M.prod() ) ) )
+        M = M * r
+        g = _points( ( ( 2 * b + 1 ) * r - 1 ) // 2 )
+        add.append( ( g[np.any( g != 0, axis = 1 )] / ( N * M ),
+                      1.0 / ( nq * M.prod() ) ) )
+    U = np.zeros( ( len( ph.primitive ), 3, 3 ) )
+    nimag, nbad, n = 0, [], 0
+    for sign, parts in ( ( 1, add ), ( -1, sub ) ):
+        for q, w in parts:
+            u, ni, nb = _qsum( ph, q, np.full( len( q ), w ), temperature,
+                               fmin )
+            U += sign * u
+            n += len( q )
+            if sign > 0:
+                nimag += ni
+                nbad.append( nb )
+    return U, nimag, nbad, n
+
+def _grids( meshes ):
+    # Points per reciprocal lattice vector along each axis of the grids of
+    # (mesh, plan) pairs, for _symmetrised.
+    K = []
+    for n, plan in meshes:
+        K.append( np.asarray( n ) )
+        for _, r in plan:
+            K.append( K[-1] * r )
+    return K
+
+def _joint( plan, N, N2 ):
+    # Plans for a mesh N and a coarser mesh N2 with the same cells around
+    # Gamma, from a plan for N: per level and axis, the same b where the
+    # cells hold at most half of the region of the level before on the
+    # coarser mesh (b lowered to that), or the whole region on both where
+    # it is whole on N.
+    pN, p2 = [], []
+    LN, L2 = np.asarray( N ), np.asarray( N2 )
+    for b, r in plan:
+        whole = 2 * b + 1 >= LN
+        bs = np.maximum( 0, np.minimum( b, ( L2 // 2 - 1 ) // 2 ) )
+        bN = np.where( whole, ( LN - 1 ) // 2, bs )
+        b2 = np.where( whole, ( L2 - 1 ) // 2, bs )
+        pN.append( ( bN, r ) )
+        p2.append( ( b2, r ) )
+        LN, L2 = ( 2 * bN + 1 ) * r, ( 2 * b2 + 1 ) * r
+    return pN, p2
+
+def _coarser( N, nmin ):
+    # An odd mesh about half of N with nearly the same ratio along each
+    # axis, or None if it would have fewer than nmin points along an axis.
+    N = np.asarray( N )
+    best = None
+    for rho in np.linspace( 1.6, 2.4, 81 ):
+        N2 = 2 * np.rint( ( N / rho - 1 ) / 2 ).astype( int ) + 1
+        if N2.min() < nmin:
+            continue
+        lr = np.log( N / N2 )
+        key = ( round( lr.max() - lr.min(), 6 ), abs( rho - 2 ) )
+        if best is None or key < best[0]:
+            best = ( key, N2 )
+    return None if best is None else best[1]
+
+def gamma_correction( ph, temperature, *, freq_min = 0.05, fmin_fine = None,
+                      block = None, refine = 5, levels = 3,
+                      richardson = True, richardson_nmin = 9,
+                      umesh = None ):
+    # Correction to the cartesian displacement matrices (Aa^2, per atom of
+    # the primitive cell) of phonopy on the current mesh of ph (run_mesh
+    # Gamma-centred, odd, without symmetry, modes above freq_min THz). The
+    # mesh samples the 1/E of the acoustic modes poorly next to Gamma and
+    # leaves them out at Gamma: an error of order 1/n in the msd for a mesh
+    # of n (a few per cent at room temperature for a mesh of 80 Aa).
+    # The cells around Gamma are sampled again on finer grids (gamma_plan
+    # with block, refine and levels, without q = 0, modes above fmin_fine),
+    # less the terms of the mesh in them. This alone leaves a share of the
+    # error of the mesh, still of order 1/n: for Si and MgO at 293 K, 8.5%
+    # with block 2 and 11% with block 1 (Si on a mesh of 25: -0.21% instead
+    # of -2.47%, against a mesh of 201 extrapolated to infinity). With
+    # richardson, the same is done for a mesh about half as fine (_coarser,
+    # at least richardson_nmin points along each axis, else left out), with
+    # the same cells around Gamma on both (_joint: cells that would hold
+    # more than half of the coarser mesh, or of the region before, are cut
+    # down to that on both), and the two corrected results are extrapolated
+    # as c + a/n. This takes the error for Si on a mesh of 25 to -0.009%
+    # (MgO on 33: below 0.001%, Al2O3 on 13 and 21: -0.015% to 0). At 10 K,
+    # where the error is not quite of order 1/n, it is +0.024% instead of
+    # -0.030%. Large cells at a mesh of 80 Aa (n below about 17) get no
+    # step: CaSiO3 (30 atoms) on 11 keeps -0.59% to -0.08% per diagonal
+    # component (-5.7% to -1.1% without any correction). A coarser mesh of
+    # 5 or 7 does not help there: the cells that fit in half of it are too
+    # few, and the step fails the test below. The step is not taken
+    # (richardson None, the reason in richardson_skipped) if its grids have
+    # imaginary modes, or if it would change a component of the matrix of
+    # an atom by more than a quarter of the correction of that component
+    # (plus 1% of the largest, both averaged as below), as it would outside
+    # the range where the error goes as 1/n. umesh: the displacement
+    # matrices of the mesh, if at hand (else computed again): they must
+    # come from the current mesh of ph, the same temperature and freq_min
+    # (only the shape is checked). The
+    # correction is averaged over the operations of the space group that
+    # map the mesh and the finer grids onto themselves, as the cells are not
+    # a symmetric region. Modes below -fmin_fine are left out like the
+    # others below fmin_fine, and counted per level (n_below_cut). On the
+    # first finer grid, whose spacing is still on the scale of the mesh,
+    # they mean an instability (as for PbS from the Materials Project): the
+    # msd is not well defined and the correction would be arbitrary, so it
+    # is not applied (zero, applied False, the reason in skipped). On the
+    # deeper levels they are a small pocket at Gamma, such as a slight
+    # breach of the acoustic sum rule, of small weight: the correction is
+    # applied, without the Richardson step.
+    # block: by default 2, or 1 if the finer grids of 2 would have more than
+    # twice the q-points of the mesh and more than 40000/(atoms of the
+    # primitive cell), as for large cells (phonopy takes a time per q-point
+    # that grows with the cell). For isotropic cells the finer grids have
+    # 15872 q-points with 2 and 3622 with 1, whatever the mesh.
+    # fmin_fine: by default 1e-3 THz, or freq_min if raised above 0.05 (so
+    # that modes left out of the mesh are left out near Gamma too).
+    # Returns the correction and a dict: plan (the grids, [b, r] per level),
+    # full_levels (levels refined along all axes, see gamma_plan), qpoints
+    # (number of q-points computed), n_imaginary (number of modes below
+    # -1e-3 THz on the finer grids: if not 0, the msd is not well defined),
+    # n_below_cut, applied, skipped, richardson (the coarser mesh, or None) and
+    # richardson_skipped.
+    if int( refine ) != refine or refine < 1 or refine % 2 == 0:
+        raise ValueError( f'refine must be a positive odd integer: {refine}' )
+    if int( levels ) != levels or levels < 1:
+        raise ValueError( f'levels must be an integer of at least 1: {levels}' )
+    if block is not None and ( int( block ) != block or block < 0 ):
+        raise ValueError( f'block must be a non-negative integer: {block}' )
+    N = np.asarray( ph.mesh.mesh_numbers )
+    nq = int( np.prod( N ) )
+    if umesh is not None and np.shape( umesh ) != ( len( ph.primitive ), 3,
+                                                    3 ):
+        raise ValueError( 'umesh must have the shape (atoms of the primitive '
+                          f'cell, 3, 3): {np.shape( umesh )}' )
+    g = ph.mesh.qpoints * N
+    if ( np.any( N % 2 == 0 ) or len( g ) != nq
+         or np.abs( g - np.rint( g ) ).max() > 1e-6
+         or np.any( ph.mesh.weights != 1 ) ):
+        raise ValueError( 'gamma_correction needs an odd Gamma-centred mesh '
+                          'without symmetry (weights 1/nq)' )
+    if fmin_fine is None:
+        fmin_fine = _FMIN_FINE if freq_min <= 0.05 else freq_min
+    plan = gamma_plan( ph, N, block = 2 if block is None else block,
+                       refine = refine, levels = levels )
+    if block is None and _count( plan ) > max( 2 * nq,
+                                               4e4 / len( ph.primitive ) ):
+        plan = gamma_plan( ph, N, block = 1, refine = refine,
+                           levels = levels )
+    g = np.rint( g )
+    g -= N * np.rint( g / N )
+    zero = np.zeros( ( len( ph.primitive ), 3, 3 ) )
+
+    def corrected( plan ):
+        # correction of the mesh with a plan, numbers of modes below
+        # -_FMIN_FINE and -fmin_fine THz, q-points
+        U, nimag, nbad, n = _refined( ph, N, plan, temperature, fmin_fine )
+        sel = np.all( np.abs( g ) <= plan[0][0], axis = 1 )
+        return U - _dmat( ph, ph.mesh.frequencies[sel],
+                          ph.mesh.eigenvectors[sel],
+                          np.full( sel.sum(), 1.0 / nq ), temperature,
+                          freq_min ), nimag, nbad, n
+
+    def described( plan ):
+        return [ [ [ int( x ) for x in b ], [ int( x ) for x in r ] ]
+                 for b, r in plan ]
+
+    dU, nimag, nbad, nqf = corrected( plan )
+    info = { 'plan' : described( plan ),
+             'full_levels' : sum( bool( np.all( r == refine ) )
+                                  for _, r in plan ),
+             'qpoints' : nqf, 'n_imaginary' : nimag, 'applied' : True,
+             'skipped' : None, 'richardson' : None,
+             'richardson_skipped' : None }
+    info['n_below_cut'] = nbad
+    if nbad[0]:
+        info.update( applied = False, skipped = f'{nbad[0]} modes below '
+                     f'-{fmin_fine:g} THz on the first finer grid' )
+        return zero, info
+    N2 = _coarser( N, richardson_nmin ) if richardson else None
+    if richardson and N2 is None:
+        info['richardson_skipped'] = 'mesh too coarse'
+    grids = [ ( N, plan ) ]
+    if N2 is not None:
+        pN, p2 = _joint( plan, N, N2 )
+        dN, nbadN = dU, [ 0 ]
+        if any( np.any( x[0] != y[0] )
+                for x, y in zip( pN, plan, strict = True ) ):
+            dN, _, nbadN, n = corrected( pN )
+            info['qpoints'] += n
+        # the corrected result on the coarser mesh:
+        p = _points( ( N2 - 1 ) // 2 )
+        p = p[np.any( np.abs( p ) > p2[0][0], axis = 1 )]
+        U2, _, _ = _qsum( ph, p / N2, np.full( len( p ), 1.0
+                                               / np.prod( N2 ) ),
+                          temperature, freq_min )
+        R2, _, nbadR, n = _refined( ph, N2, p2, temperature, fmin_fine )
+        info['qpoints'] += len( p ) + n
+        if umesh is None:
+            umesh = zero.copy()
+            step = _step( ph )
+            for i in range( 0, nq, step ):
+                f = ph.mesh.frequencies[i:i+step]
+                umesh += _dmat( ph, f, ph.mesh.eigenvectors[i:i+step],
+                                np.full( len( f ), 1.0 / nq ), temperature,
+                                freq_min )
+        rho = ( nq / np.prod( N2 ) )**( 1 / 3 )
+        K = _grids( [ ( N, pN ), ( N2, p2 ) ] )
+        step = _symmetrised( ph, umesh + dN - U2 - R2, K ) / ( rho - 1 )
+        sN = _symmetrised( ph, dN, K )
+        tol = 0.25 * np.abs( sN ) + 0.01 * np.abs( sN ).max( axis = ( 1, 2 ),
+                                                           keepdims = True )
+        if sum( nbad ) or sum( nbadN ) or sum( nbadR ):
+            info['richardson_skipped'] = 'modes below -fmin_fine on the ' \
+                'finer grids'
+        elif np.any( np.abs( step ) > tol ):
+            info['richardson_skipped'] = 'step larger than a quarter of the ' \
+                'correction'
+        else:
+            dU = dN + step
+            info.update( plan = described( pN ),
+                         richardson = [ int( x ) for x in N2 ] )
+            grids = [ ( N, pN ), ( N2, p2 ) ]
+    return _symmetrised( ph, dU, _grids( grids ) ), info
+
 def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
              rotation = None, cell = None, length = 80.0, de = 0.0005,
-             sigma_thz = 0.08, dos_qmax = 3e6, freq_min = 0.05 ):
+             sigma_thz = 0.08, dos_qmax = 3e6, freq_min = 0.05,
+             gamma_refine = True, gamma_block = None, freq_min_fine = None,
+             gamma_richardson = True ):
     # Analyses phonons on a mesh (see mesh_numbers). sites maps labels to
     # fractional positions of the sites to analyse, which rotated and plus
     # shift are positions in the unit cell of phonopy (rotation: as from
@@ -191,7 +537,14 @@ def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
     # use a denser symmetry-reduced mesh (up to dos_qmax q-points times atoms),
     # as the low energy part matters for the msd. Modes below freq_min (THz)
     # are left out (raise it if phonopy's thermal displacements fail for an
-    # unstable calculation).
+    # unstable calculation). With gamma_refine, the displacements (uij, msd
+    # per element and per axis) include gamma_correction of the cells around
+    # Gamma (with freq_min, block gamma_block, fmin_fine freq_min_fine and
+    # richardson gamma_richardson), the curves do not. Then msd_mesh of each
+    # element is the msd without it, and gamma the dict of gamma_correction
+    # (None without it). A line is printed if gamma_correction finds
+    # imaginary modes (gamma n_imaginary, the msd is not well defined then),
+    # and says if the correction was not applied for them.
     labels = labels or {}
     mesh = mesh_numbers( ph, length )
     ph.run_mesh( mesh, with_eigenvectors = True, is_mesh_symmetry = False,
@@ -206,6 +559,19 @@ def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
                                           freq_min = freq_min )
     Ucart = ph.thermal_displacement_matrices.thermal_displacement_matrices[0]
     prim, uc = ph.primitive, ph.unitcell
+    dU, gam = np.zeros( ( len( prim ), 3, 3 ) ), None
+    if gamma_refine:
+        dU, gam = gamma_correction( ph, temperature, freq_min = freq_min,
+                                    fmin_fine = freq_min_fine,
+                                    block = gamma_block,
+                                    richardson = gamma_richardson,
+                                    umesh = Ucart )
+        if gam['n_imaginary']:
+            print( f'phonons.analyse: {gam["n_imaginary"]} imaginary modes '
+                   'near Gamma, the msd is not well defined'
+                   + ( '' if gam['applied'] else
+                       ' (gamma correction not applied)' ) )
+    Umesh, Ucart = Ucart, Ucart + dU
     syms = [ labels.get( s, s ) for s in prim.symbols ]
     kT = _kB * temperature
     good = f > freq_min
@@ -213,7 +579,8 @@ def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
     def msd_along( k, v ):
         w = np.abs( np.einsum( 'a,qab->qb', v, ev[:, 3*k:3*k+3, :] ) )**2
         return w, float( _hbar2_2amu / ph.masses[k] * (
-            w[good] / nq / E[good] / np.tanh( E[good] / ( 2 * kT ) ) ).sum() )
+            w[good] / nq / E[good] / np.tanh( E[good] / ( 2 * kT ) ) ).sum()
+                         + v @ dU[k] @ v )
 
     nat = len( syms )
     dl = length * ( dos_qmax / nat / np.prod( mesh ) )**( 1 / 3 )
@@ -229,7 +596,8 @@ def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
             'dos_mesh' : [ int( x ) for x in ph.mesh.mesh_numbers ],
             'temperature' : temperature,
             'n_imaginary' : int( ( f < -0.05 ).sum() ),
-            'min_frequency_THz' : float( f.min() ), 'elements' : {},
+            'min_frequency_THz' : float( f.min() ), 'gamma' : gam,
+            'elements' : {},
             'sites' : {}, 'curves' : { 'egrid' : egrid } }
     for el in dict.fromkeys( syms ):
         ks = [ k for k, s in enumerate( syms ) if s == el ]
@@ -240,6 +608,8 @@ def analyse( ph, *, temperature, sites, labels = None, shift = ( 0, 0, 0 ),
         msd = np.mean( [ np.trace( Ucart[k] ) / 3 for k in ks ] )
         res['elements'][el] = {
             'msd' : float( msd ),
+            'msd_mesh' : float( np.mean( [ np.trace( Umesh[k] ) / 3
+                                           for k in ks ] ) ),
             'mean_energy' : float( np.trapezoid( egrid * g, egrid ) ) }
     A = uc.cell.T if cell is None else np.asarray( cell ).T
     if rotation is not None:
