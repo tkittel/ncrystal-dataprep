@@ -1,0 +1,914 @@
+% Note on energy dependent scattering lengths in NCrystal. The figures are made
+% by figures.py. Numbers in the text are from the files in ../output/.
+\documentclass[a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\im}{\mathrm{i}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\title{Energy dependent scattering lengths in NCrystal}
+\author{Draft}
+\date{}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+NCrystal describes the interaction of a neutron with each kind of atom by three
+constants: a coherent scattering length, an incoherent cross section, and an
+absorption cross section at 2200\,m/s which scales with the inverse velocity. This
+fails for elements with resonances at low energy, such as Cd, Sm, Eu, Gd, Dy, Er,
+Lu, Hf and Ir. This note describes an approach where the constants are replaced
+by functions of energy, for all elements and isotopes and for all
+physics processes. The functions are derived from one complex scattering length
+per spin state of the nucleus, stored as a smooth background and a sum over
+resonances. This form does not depend on temperature, needs 327\,kB for
+292 nuclides, and includes Doppler broadening analytically. Bragg diffraction
+remains exact, also in compounds. In a prototype based on the processes of
+NCrystal, with all resonances up to 1\,keV, the time to load a material increases
+by 0.2\% for the median material of the standard data library, and by less
+than 1\% for 106 of the 128 solids and liquids. The use of
+the functions in the processes of NCrystal is not implemented there, and points still under
+discussion are listed at the end.
+\end{abstract}
+
+\section{Introduction}
+
+NCrystal~\cite{ncrystal,elastic} models the scattering and absorption of thermal
+neutrons in crystals and other materials. The properties of the nuclei enter through
+the bound coherent scattering length $b$, the bound incoherent cross section
+$\sigma_\text{inc}$, and the absorption cross section $\sigma_\text{a}$ at the
+velocity 2200\,m/s ($E_0=25.3$\,meV)~\cite{sears}. The first two are constant, and
+$\sigma_\text{a}$ is proportional to $1/\sqrt{E}$.
+
+This is a good approximation below about 5\,eV for most elements, but not for
+those with resonances at low energy. Figure~\ref{fig:b} shows three examples. The
+scattering length of Gd varies by a factor of seven, that of Sm changes sign, and the
+absorption of Cd falls by orders of magnitude above 0.4\,eV, which is what a Cd filter
+relies on. The aims are:
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item Good physics below 5\,eV, the main range of NCrystal, in all processes, and
+  sensible cross sections above it.
+\item All data is part of the library, and adds at most some hundreds of kB.
+\item The values at 2200\,m/s remain those NCrystal already has.
+\item Loading a material and simulating with it are not noticeably slower, in
+  particular for the many materials where resonances do not matter.
+\end{itemize}
+
+\begin{figure}
+\centering
+\includegraphics{fig_scattering_lengths}
+\caption{Real and imaginary part of the coherent scattering length of three natural
+elements at 293.15\,K, adjusted to the values of NCrystal at 2200\,m/s as described in
+section~\ref{sec:thermal}. In NCrystal without resonances, both parts are constant, with the
+values at 2200\,m/s.}
+\label{fig:b}
+\end{figure}
+
+\section{Physics}
+
+\subsection{Scattering lengths of the spin states}
+
+Below 1\,keV, scattering is nearly always in the s-wave. A nucleus with spin $I$ then
+has a separate scattering length for each total spin $J=I\pm1/2$, and only one
+if $I=0$. An element is a mixture of isotopes and spin states $i$ with weights
+$w_i$, each the abundance of the isotope times $(2J+1)/(2(2I+1))$. With
+bound complex scattering lengths $b_i(E)$,
+\begin{align}
+b &= \sum_i w_i b_i, &
+\sigma_\text{coh} &= 4\pi|b|^2, &
+\sigma_\text{s} &= 4\pi\sum_i w_i|b_i|^2+\sigma_\text{x}, &
+\sigma_\text{inc} &= \sigma_\text{s}-\sigma_\text{coh},
+\label{eq:xs}
+\end{align}
+where the small term $\sigma_\text{x}$ is the scattering which is not in the
+s-wave. Since everything follows from the same amplitudes, $\sigma_\text{inc}$
+cannot become negative, and it is known which part of the scattering is
+elastic (section~\ref{sec:doppler}). Near a resonance both are lost if
+$\sigma_\text{s}$ and $b$ are described by independent functions.
+
+The scattering lengths are described by a smooth background $\beta_i$ and a sum
+over resonances with energy $E_k$ and total width $\Gamma_k$,
+\begin{equation}
+b_i(E)=\beta_i(E)+\sum_k\frac{r_k}{p_k-E},\qquad p_k=E_k-\im\Gamma_k/2,
+\label{eq:poles}
+\end{equation}
+with a complex strength $r_k$. Absorption cannot be calculated from the
+scattering lengths, since it would be the small difference between large
+numbers. It is stored separately, as a smooth background and two numbers per
+resonance for $\sqrt{E}\,\sigma_\text{a}$: a symmetric peak and an antisymmetric
+term from interference. The imaginary part of $b$ then follows from the optical
+theorem,
+\begin{equation}
+-\Im b=\frac{k}{4\pi}\left[\sigma_\text{a}+\left(\frac{A}{A+1}\right)^{\!2}
+\sigma_\text{s}\right],
+\label{eq:optical}
+\end{equation}
+with the wavenumber $k$ of the neutron and the mass $A$ of the nucleus in neutron
+masses. NCrystal ignores the imaginary part up to version 4.4.6. For Gd at 2200\,m/s it is
+13.8\,fm, larger than the real part of 6.5\,fm, and raises the coherent cross
+section from 5 to 29\,barn. All scattering of Gd is then 180.3\,barn instead of 156.3\,barn. The
+published value~\cite{sears} is 180\,barn. For Eu, Cd and B the
+agreement improves as well.
+
+\subsection{Doppler broadening}
+\label{sec:doppler}
+
+The thermal motion of the atoms broadens the resonances. The average over the motion is
+that of a free gas. With $v=\sqrt{E}$, $s_k=\sqrt{p_k}$ and $a=k_\text{B}T_\text{eff}/A$, each term
+in eq.~\eqref{eq:poles} is a sum of $1/(s_k-v)$ and $1/(s_k+v)$. Averaged over the Gaussian
+distribution of $v$ with variance $a/2$, the former becomes
+\begin{equation}
+G_k(v)=\im\sqrt{\frac{\pi}{a}}\;w\!\left(\frac{v-s_k}{\sqrt{a}}\right),
+\end{equation}
+where $w(z)$ is the Faddeeva function, for which a rational expansion~\cite{weideman}
+is used. The averages for $\sqrt{E}\,\sigma_\text{a}$ and for $\sigma_\text{s}$ are then
+\begin{equation}
+\left\langle\frac{1}{p_k-E}\right\rangle_{\!\text{a}}=\frac{G_k(v)-G_k(-v)}{2v},\qquad
+\left\langle\frac{1}{p_k-E}\right\rangle_{\!\text{s}}=\frac{s_k\left[G_k(v)+G_k(-v)\right]/2-1}{E+a/2}.
+\label{eq:doppler}
+\end{equation}
+So the stored numbers do not depend on temperature. The two differ because collisions are more
+frequent with atoms which move towards the neutron. The second is relative to the average for a constant cross
+section, whose increase at low energy is part of the thermal scattering which NCrystal already has.
+
+Often, the energy is simply given a Gaussian distribution with the Doppler width
+$\sqrt{4k_\text{B}T_\text{eff}E/A}$. On the flanks of strong resonances this is wrong by up to 0.9\% at
+293.15\,K and 3.2\% at 1200\,K. With eq.~\eqref{eq:doppler}, absorption and scattering agree with
+NJOY~\cite{njoy} within 0.015\% around 14 strong resonances at 20 and 293.15\,K, and within 0.03\% at 1200\,K. NJOY has
+a tolerance of 0.003\% itself.
+
+In solids, $T_\text{eff}$ is the effective temperature of the atom, i.e.\ its mean kinetic
+energy including zero-point motion divided by $3k_\text{B}/2$~\cite{lamb}. NCrystal
+already calculates it from the phonon density of states of each atom.
+
+The product of two resonances is itself a sum of the same two terms,
+\begin{equation}
+\frac{1}{(p_j^*-E)(p_k-E)}=\frac{1}{p_j^*-p_k}\left[\frac{1}{p_k-E}-
+\frac{1}{p_j^*-E}\right],
+\label{eq:product}
+\end{equation}
+so $|b_i|^2$ has the form of eq.~\eqref{eq:poles} with other strengths,
+\begin{equation}
+|b_i|^2=|\beta_i|^2+2\Re\sum_k\frac{r_k}{p_k-E}\Big[\beta_i^*+
+\sum_j\frac{r_j^*}{p_j^*-p_k}\Big],
+\label{eq:square}
+\end{equation}
+and is broadened in the same way. Smooth curves such as $\beta_i$ are evaluated at the average relative
+speed instead, i.e.\ at $E+a$ for absorption and at $E+2a$ for scattering. In $|b_i|^2$, the small change of $\beta_i$
+within the Doppler width, relative to its value there, is included to first order. The scattering lengths get the same average as $|b_i|^2$, which
+ensures that $\sigma_\text{inc}$ stays positive. A coherent wave does not count collisions, so the first average in
+eq.~\eqref{eq:doppler} would be more correct for $b$. The difference is at most 0.5\% at 293.15\,K and 2\% at 1200\,K
+($^{149}$Sm), which is less than the dependence on the scattering angle described below.
+
+The average of $|b_i|^2$ over the motion of the atom is larger than the square
+of the average amplitude. For an atom in a harmonic crystal, elastic
+scattering leaves the state of the crystal unchanged, so it has the averaged
+amplitude $\avg{b_i}$ and the usual Debye-Waller factor, while all scattering has
+$\avg{|b_i|^2}$. The difference
+\begin{equation}
+4\pi\sum_i w_i\left(\avg{|b_i|^2}-|\avg{b_i}|^2\right)
+\label{eq:rest}
+\end{equation}
+is therefore inelastic. Counting it as elastic would misplace up to 5.5\% of all
+scattering in Re and 4\% in W and Ir below 5\,eV at room temperature, and up to
+9\% at 20\,K. In coherent scattering each atom has its own $\avg{b(E)}$ inside
+the structure factor, broadened with its own effective temperature.
+
+The broadening of the elastic amplitude also depends slightly on the
+scattering angle, which is ignored here. The largest resulting error in the division between
+elastic and inelastic scattering below 5\,eV, relative to all scattering of the
+element, is 3\% (Ir) at 293\,K and 7\% (Rh) at 20\,K, on the flanks of the
+resonances. It is below 0.2\% at 293\,K for 14 of the 18 elements tested, and the sum of elastic and
+inelastic scattering is not affected.
+
+\subsection{Agreement with the values at 2200\,m/s}
+\label{sec:thermal}
+
+The values of NCrystal at 2200\,m/s are mostly from dedicated measurements, and
+better than those of evaluated nuclear data files, in particular for the
+scattering lengths. So only the energy dependence is taken from the latter, and
+the curves are adjusted to agree with NCrystal at $E_0$ and 293.15\,K, its default temperature, for elements and
+isotopes alike. Three principles apply. The adjusted quantities must stay consistent with each
+other, i.e.\ all follow from eq.~\eqref{eq:xs} and the optical theorem. No cross section can become
+negative. And a disagreement at 2200\,m/s must not change resonances which
+have nothing to do with it.
+
+The adjustments are the same at all energies. An alternative is to move gradually to the
+values of the evaluation at higher energy. This would create an artificial slope,
+and measurements at 1--20\,eV often support the values of NCrystal. The price is a
+step for some elements in simulation programs which change to their own data at 5\,eV.
+
+\paragraph{Scattering length.} The same real constant is added to all $b_i$, so
+that $\Re b(E_0)$ is the scattering length of NCrystal. The comparison with
+published energy dependent scattering lengths of the rare
+earths~\cite{lynnseeger} supports this: the real parts mostly differ by a
+constant.
+
+\paragraph{Imaginary part.} At $E_0$ it is calculated from the absorption of NCrystal alone, as in
+published tables. So the scattering at $E_0$ is subtracted from that in eq.~\eqref{eq:optical}:
+\begin{equation}
+-\Im b=\frac{k}{4\pi}\left[\sigma_\text{a}+\left(\frac{A}{A+1}\right)^{\!2}
+\max\!\left(0,\,\sigma_\text{s}(E)-\sigma_\text{s}(E_0)\right)\right].
+\label{eq:imag}
+\end{equation}
+An atom then has the same coherent and incoherent cross sections at $E_0$ with and without its
+resonances. What is left out changes all scattering by at most 0.1\% (Gd). The change of $\Im b$ compared with what the
+resonances give directly is added to all $b_i$, which does not affect incoherent scattering.
+
+\paragraph{Incoherent scattering.} The calculated incoherent cross section can be
+far from the one of NCrystal, e.g.\ 0.74\,barn instead of 0.16\,barn for Ga. The obvious
+solution is to multiply the curve by the ratio of the two. But this also applies to the strong resonances,
+where hardly anything of the cross section is related to the disagreement at 2200\,m/s. Figure~\ref{fig:incoherent} shows that
+the resonance of Ga at 287\,eV would lose almost 80\% of its
+incoherent scattering. Where a cross section must increase, a constant can be added instead,
+but subtracting one would make it negative between resonances.
+
+\begin{figure}
+\centering
+\includegraphics{fig_incoherent}
+\caption{Incoherent cross section of Ga at 293.15\,K, at low energy and at a strong resonance: from
+the evaluation with only the average scattering length adjusted, and in addition adjusted to
+the value of NCrystal at 2200\,m/s, by a factor or through the spread of the scattering
+lengths.}
+\label{fig:incoherent}
+\end{figure}
+
+The solution is to adjust the reason for the incoherent scattering, which is the spread between the
+scattering lengths of the spin states and isotopes. They are moved
+towards or away from their average,
+\begin{equation}
+b_i(E)\;\rightarrow\;b_i(E)+x\,\Re\!\left(b_i(E_0)-b(E_0)\right),
+\label{eq:spread}
+\end{equation}
+with one number $x$ per element. This changes the incoherent cross section at $E_0$ by
+$(2x+x^2)V$, where $V=4\pi\sum_iw_i[\Re(b_i(E_0)-b(E_0))]^2$, so $x$ follows directly from the
+value of NCrystal. The solution has the wanted properties:
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item The average of the constants is zero, so $b(E)$ and coherent scattering do not change.
+\item All scattering is still a sum of squares, so nothing can become negative.
+\item The constants are small compared with the scattering lengths in a strong
+  resonance, so its cross section hardly changes.
+\end{itemize}
+Table~\ref{tab:incoherent} compares the rules. Most of the remaining change comes from the adjustment of the
+average scattering length, which is part of all of them. Pm is special, since the published
+incoherent cross section of $^{147}$Pm is 1.3\,barn, but the evaluation gives 12.4\,barn.
+
+\begin{table}
+\centering
+\setlength\belowcaptionskip{6pt}
+\caption{Largest change of all scattering at the strong resonances (more than three times the
+scattering at 2200\,m/s) of 58 elements below 1\,keV, for different ways to agree with the incoherent
+cross section of NCrystal at 2200\,m/s.}
+\label{tab:incoherent}
+\begin{tabular}{lccc}
+\toprule
+Rule & Median & Largest & Elements above 10\% \\
+\midrule
+Factor to decrease, constant to increase & 4.3\% & 92\% (Ir) & 21 \\
+The same with a limited change, eq.~\eqref{eq:limited} & 1.7\% & 11\% & 1 \\
+Spread, eq.~\eqref{eq:spread} & 1.4\% & 37\% (Pm), 18\% (Eu) & 2 \\
+\midrule
+Only the average scattering length & 1.0\% & 18\% (Pm), 10\% (Ra) & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The spread is not always sufficient, and $x$ is limited to 3. In nine elements a constant cross section
+is added for what is missing. For H (80.2\,barn), Na (1.62\,barn), Be and P the evaluation has no
+difference between the spin states, so this is all of their incoherent
+cross section. In Li (0.90\,barn), N and Tc (0.4\,barn), B and Rh (at most
+0.06\,barn) the spread is too small. In He, C, F, Ir and Pb,
+at most 0.05\,barn too much remains without any spread. It is removed by a limited change:
+with $u=\sigma_\text{inc}(E)/\sigma_\text{inc}(E_0)$ and the difference $\delta$ at $E_0$,
+\begin{equation}
+\sigma_\text{inc}\;\rightarrow\;\sigma_\text{inc}+\delta\,h(u),\qquad
+h(u)=\begin{cases}u & u\le1\\ 2-1/u & u>1\end{cases}
+\label{eq:limited}
+\end{equation}
+This is a factor where $\sigma_\text{inc}$ is below its value at $E_0$, and at
+most $2\delta$ in resonances. The function and its slope are continuous.
+
+\paragraph{Absorption.} The values of NCrystal and the evaluation differ by less than 10\% for 80 of 87
+elements. A factor at all energies has the same problem as for incoherent scattering, since it
+changes all resonances, also those which contribute nothing to the absorption at $E_0$. The
+factor is e.g.\ 0.80 for Ru, 0.04 for $^{94}$Mo and 14 for $^{88}$Sr.
+
+The solution is once more to adjust the reason. The absorption is a sum,
+\begin{equation}
+\sqrt{E}\,\sigma_\text{a}(E)=\sum_kc_k(E),
+\end{equation}
+with one contribution from each level of the nuclei, and one for the rest, which varies like $1/v$ and
+includes what comes from levels above 1\,keV. Levels below zero energy contribute as well.
+Only their tail can be measured, and in the evaluations they are chosen to give the right
+absorption at low energy. The $c_k(E_0)$ are known, and each element has its own answer to where the absorption at $E_0$ comes from.
+For Cd it is the resonance at 0.18\,eV, for Dy mostly (79\%) a level at $-1.9$\,eV, for Ru many levels
+with at most 22\% each, and Li, B and He only have the $1/v$ part.
+
+The difference $\delta$ between $\sqrt{E_0}\,\sigma_\text{a}(E_0)$ in NCrystal and in the evaluation is shared between the
+contributions, in proportion to their size:
+\begin{equation}
+c_k(E)\;\rightarrow\;\left(1+\delta\,\frac{c_k(E_0)}{\sum_jc_j(E_0)^2}\right)c_k(E).
+\label{eq:shared}
+\end{equation}
+This is the smallest change in the sense of least squares, if all contributions have the same relative
+uncertainty. That is the only assumption, and there is no free parameter. It has the wanted properties:
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item A resonance which provides most of the absorption at $E_0$ takes most of the change.
+\item The contribution of a resonance falls roughly as $1/E_k^2$, so those at high energy hardly change.
+\item Where there is only a $1/v$ part, the rule is the same as a factor.
+\item Only the strengths of the resonances and the background change, once when loading.
+\end{itemize}
+In principle a factor in eq.~\eqref{eq:shared} can become negative. The contribution would then be set to zero, and the
+rest shared between the others. This does not happen for any element or isotope in NCrystal, and absorption is
+positive at all energies for all elements.
+
+\begin{table}
+\centering
+\setlength\belowcaptionskip{6pt}
+\caption{Largest change of absorption at the strong resonances (more than three times
+$\sqrt{E}\,\sigma_\text{a}$ at 2200\,m/s) of 64 elements below 1\,keV, for different ways to agree with
+the absorption of NCrystal at 2200\,m/s.}
+\label{tab:absorption}
+\begin{tabular}{lccc}
+\toprule
+Rule & Median & Largest & Elements above 5\% \\
+\midrule
+Factor & 1.1\% & 20\% (Ru) & 8 \\
+Limited change, as in eq.~\eqref{eq:limited} & 0.6\% & 11\% (Ru) & 3 \\
+Shared, eq.~\eqref{eq:shared} & 0.4\% & 30\% (Ru) & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:absorption} compares the rules. With eq.~\eqref{eq:shared}, most changes above 5\% are at resonances which provide a large part of
+the absorption at $E_0$, e.g.\ Te at 2.3\,eV and Tm at 3.9\,eV. Ru is the weak spot. The difference is large (2.56\,barn in NCrystal and
+3.21\,barn in the evaluation) and no single level is responsible, so the resonances at 10--16\,eV get almost 30\% lower. This can
+be a sign that the value of NCrystal is too low.
+
+\subsection{The scattering and absorption processes}
+\label{sec:processes}
+
+\paragraph{No separate process for resonances.} A neutron is scattered once by a nucleus. The
+scattering length has an ordinary part and one from the resonances, which must be added before
+the sum is squared. So resonances change the existing processes and are not a process of their own. A good
+example is $^{186}$W, with a strong resonance at 18.8\,eV. According to the evaluation, its scattering length at
+2200\,m/s is the sum of
+\begin{center}
+\begin{tabular}{lrr}
+ & \multicolumn{1}{c}{$b$ (fm)} & \multicolumn{1}{c}{$4\pi b^2$ (barn)} \\
+\midrule
+Ordinary part & 9.1 & 10.4 \\
+Resonances & $-$9.9 & 12.3 \\
+\midrule
+Sum & $-$0.8 & 0.09 \\
+Published~\cite{sears} & $-$0.72 & 0.065 \\
+\end{tabular}
+\end{center}
+Two separate processes would give 22.7\,barn. A process for the resonances
+would need negative cross sections where they reduce the scattering, and its own Bragg
+diffraction and phonons. The values of NCrystal at 2200\,m/s also include the tails of all resonances, which
+would then be counted twice. For absorption, the contributions can simply be added, but the
+values of NCrystal include the tails there too. So there is still one absorption process, and only its curve
+changes.
+
+\paragraph{Absorption.} The absorption of a material is the sum over its atoms of their curves,
+each at the effective temperature of the atom and multiplied by the fraction of such atoms. This sum is exact in the
+format of section~\ref{sec:tables}, so there is one table per material, which takes the same time to evaluate for
+any number of atoms. The value at 2200\,m/s which NCrystal shows for a material stays the one of its atom data,
+while the absorption process at that energy depends slightly on the temperature near a resonance (Cd: 0.4\% lower at 20\,K).
+Some instrument simulation codes only take the value at 2200\,m/s and assume $1/v$. NCrystal warns if this is wrong by
+more than 5\% below 0.5\,eV.
+
+\paragraph{Incoherent and inelastic scattering.} The cross section of each element
+is multiplied by a function of the energy of the incoming neutron,
+$\sigma(E)/\sigma(E_0)$. The distributions of energy and angle are unchanged. For inelastic scattering this
+is an approximation, since the resonance is affected by the motion of the atom
+during the collision. The part in eq.~\eqref{eq:rest} is moved from elastic to
+inelastic scattering.
+
+\paragraph{Bragg diffraction.} For the plane $h$, let $A_j(h)$ be the sum over the
+atoms of element $j$ in the unit cell of phase and Debye-Waller factors. Averaged over
+the plane and the opposite one, which is exact for powders and for centrosymmetric
+crystals,
+\begin{equation}
+|F_h(E)|^2=\sum_{j,k}\Re\!\left(b_j(E)\,b_k^*(E)\right)S_{jk}(h),\qquad
+S_{jk}(h)=\Re\!\left(A_j(h)A_k^*(h)\right).
+\label{eq:bragg}
+\end{equation}
+The $S_{jk}$ do not depend on energy. So the cross section of a powder,
+\begin{equation}
+\sigma_\text{Bragg}(E)\propto\frac{1}{E}\sum_{j,k}\Re\!\left(b_j b_k^*\right)
+\sum_{d_h>\lambda/2}d_h\,S_{jk}(h),
+\end{equation}
+needs $K(K+1)/2$ cumulative sums for $K$ groups of elements instead of
+one, each multiplied by its own function of energy. All elements with constant $b$ form one group. One
+resonant element in a compound therefore needs three sums, and a material with one
+kind of atom only one. Interference between the elements is exact, and
+a plane is selected with the usual binary search, where each step combines the sums. A
+simple common factor instead would put up to 39\% of the intensity in the
+wrong planes in simple test crystals.
+
+Extra sums are only used for elements where the change of $b$ below 5\,eV changes
+more than 0.1\% of the scattering, 10 of the 133 materials in the standard
+library. At higher energy, where the neutron can be diffracted by a large
+number of planes, the interference between different elements averages out. The
+cross section is then multiplied by the common factor
+\begin{equation}
+\left.\sum_a\frac{|b_a(E)|^2}{\avg{u_a^2}}\right/\sum_a\frac{|b_a(E_0)|^2}{\avg{u_a^2}},
+\end{equation}
+where $a$ runs over the atoms in the unit cell and $\avg{u_a^2}$ is the mean square displacement. The transition
+is smooth, between 5 and 7.5\,eV in the prototype.
+
+\paragraph{Extinction} is not included, but the method leaves room for it. Extinction models need
+$|F_h|^2$ of each plane at the energy of the neutron, which eq.~\eqref{eq:bragg} provides from the
+few numbers $S_{jk}(h)$, or $|F_h(E_0)|^2$ times the common factor at higher energy. Planes with the
+same $d_h$ but different $S_{jk}$ must then be kept apart.\footnote{Large groups of planes
+with weak extinction can be recognised cheaply, since the largest $|F_h|^2$ of a group gives an
+upper limit of its extinction at each energy. In such groups, a plane can be selected as without
+extinction and accepted with its extinction factor as probability.}
+
+\begin{figure}
+\centering
+\includegraphics{fig_materials}
+\caption{Total scattering cross section of two powders of the standard data library
+with and without resonances, from the prototype. The upper limit for individual
+resonances is 1\,keV here.}
+\label{fig:materials}
+\end{figure}
+
+\section{Data}
+
+The parameters are derived from ENDF/B-VIII.1~\cite{endf}, for 292 nuclides: all in natural elements,
+and those which stand for Tc, Pm, Ra and Pa.
+
+\subsection{Resonances and tables in ENDF}
+\label{sec:tablesendf}
+
+An ENDF evaluation describes a cross section in two parts, which are added. The first is a list of
+resonances, with their energies and widths, and a nuclear radius which gives the scattering
+between them. For most nuclides, this part provides nearly all scattering and absorption at low energy. The
+second is a table of cross sections against energy, for everything not described by the
+first part. For most nuclides, the table is zero or a small correction at low energy. For some, such
+as Be, Na and P, there are no resonances in the list at low energy, and the table is all there is.
+
+The two parts are treated differently. The resonances are used as they are. The tables are used
+above 20\,eV, but below that they are replaced by a constant scattering cross section and $1/v$
+absorption, which continue from the table at 20\,eV. The values at 2200\,m/s are then adjusted
+as described in section~\ref{sec:thermal}. A limit of 5\,eV instead of 20\,eV gives practically the same results below 5\,eV.
+
+\paragraph{Reason.} The wavelength of a slow neutron is much longer than the size of a nucleus. The
+scattering length is then constant and absorption follows $1/v$, unless there is a resonance nearby, and
+the resonances are in the first part. For several elements, however, the tables also vary
+at low energy, where no resonance can explain it (table~\ref{tab:lowenergy}). NCrystal is mostly used at
+these energies, so its values should follow the known physics there.
+
+The most visible example is $^{88}$Sr (figure~\ref{fig:strontium}). The lowest resonance is at
+13.8\,keV, but scattering in ENDF/B-VIII.1 falls from 8.7 to 7.1\,barn between 0.1\,meV and 5\,eV. This is due to
+a term added to the resonances, which goes to infinity like $\log E$ at zero energy. The previous
+release, ENDF/B-VIII.0, does not have this term, and gives a constant scattering length. The other case where a comparison
+of releases shows what happened is Cr: the tables of $^{50}$Cr and $^{53}$Cr have one point per decade with straight lines
+between them in ENDF/B-VIII.1, but are zero at low energy in ENDF/B-VIII.0. For the other
+elements, no claim is made about the origin. The tables are just not used where they are not needed.
+
+\paragraph{Comparison with measurements.} For Na and Sr, the total cross section was measured with high
+precision at 1.26 and 5.19\,eV~\cite{koesterna,koestersr}. Table~\ref{tab:measured} shows that constant scattering agrees with
+the values for Na, and comes closer to those for Sr, while the scattering of ENDF is too low. What remains for Sr is already there
+at 1.26\,eV, and is related to the value at 2200\,m/s rather than to the energy dependence. The changes of absorption in
+table~\ref{tab:lowenergy} are too small for such a test, since they are at most 0.02\,barn.
+
+\begin{table}
+\centering
+\setlength\belowcaptionskip{6pt}
+\caption{Scattering cross section in barn of free atoms: measured total cross section~\cite{koesterna,koestersr}, from the EXFOR
+library~\cite{exfor}, minus absorption, and calculated from ENDF/B-VIII.1 with all its tables, and with the tables replaced below 20\,eV. Both calculations
+have the value of NCrystal at 2200\,m/s.}
+\label{tab:measured}
+\begin{tabular}{llccc}
+\toprule
+ & & Measured & All tables & Tables replaced \\
+\midrule
+Na & 1.26\,eV & $3.02\pm0.03$ & 2.89 & 3.01 \\
+ & 5.19\,eV & $3.02\pm0.03$ & 2.87 & 3.01 \\
+Sr & 1.26\,eV & $6.25\pm0.02$ & 5.72 & 6.10 \\
+ & 5.19\,eV & $6.45\pm0.06$ & 5.63 & 6.16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}
+\centering
+\includegraphics{fig_strontium}
+\caption{Scattering length of $^{88}$Sr, from the scattering cross section of two releases of
+ENDF/B, and as used here, i.e.\ without the additional term and adjusted to the published value~\cite{sears}.}
+\label{fig:strontium}
+\end{figure}
+
+\begin{table}
+\centering
+\setlength\belowcaptionskip{6pt}
+\caption{Largest change below 0.1 and 5\,eV when the tables of ENDF/B-VIII.1 are replaced, relative to the cross section of
+ENDF, and in barn for the latter. The values at 2200\,m/s are the same. All natural elements above 0.5\% are shown,
+with the responsible nuclides.}
+\label{tab:lowenergy}
+\begin{tabular}{llrrrl}
+\toprule
+ & & Below 0.1\,eV & Below 5\,eV & In barn & Nuclides \\
+\midrule
+Scattering & Sr & $-8.4$\% & $+9.0$\% & $+0.61$ & $^{88}$Sr \\
+ & Na & $-3.6$\% & $+4.9$\% & $+0.17$ & $^{23}$Na \\
+ & Li & 0 & $-1.8$\% & $-0.023$ & $^{7}$Li \\
+\midrule
+Absorption & S & $-1.4$\% & $-16.6$\% & $-0.0074$ & $^{32}$S, $^{33}$S \\
+ & P & $+1.9$\% & $+2.7$\% & $+0.00032$ & $^{31}$P \\
+ & Cr & $-1.6$\% & $-2.5$\% & $-0.006$ & $^{50}$Cr, $^{52}$Cr, $^{53}$Cr \\
+ & O & $-0.1$\% & $-2.2$\% & $-4.1\cdot10^{-7}$ & $^{16}$O \\
+ & Be & $-0.5$\% & $-2.0$\% & $-1.2\cdot10^{-5}$ & $^{9}$Be \\
+ & Mn & 0 & $-0.9$\% & $-0.009$ & $^{55}$Mn \\
+ & Ar & $-0.8$\% & $-0.8$\% & $-0.015$ & $^{36}$Ar \\
+ & Hg & 0 & $-0.7$\% & $-0.02$ & $^{204}$Hg \\
+ & Na & $-0.1$\% & $-0.5$\% & $-0.00021$ & $^{23}$Na \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Exceptions.} There are two:
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item $^{88}$Sr: the additional term described above belongs to the first part of the evaluation, and not to the
+  tables. It is the only term in the first parts which is left out.
+\item $^3$He, $^6$Li and $^{10}$B: the tables are kept. These nuclides have no resonances at
+low energy, but absorb so strongly that absorption falls slightly below $1/v$. From
+eqs.~\eqref{eq:xs} and~\eqref{eq:optical}, the relative reduction is $2k|\Im b_i|(A/(A+1))^2$ in each spin state. For $^3$He, this
+gives 0.3\% at 5\,eV, and the table has 0.34\%.
+\end{itemize}
+The rule can also remove a small real effect. Absorption of O is about 2\% above $1/v$ at 5\,eV in ENDF, which may be
+correct, but it is only $4\cdot10^{-7}$\,barn there. For S and P, the tables at 20\,eV are well above $1/v$. To agree with the
+absorption at 2200\,m/s, a $1/v$ part is subtracted, also at higher energy. At 20\,eV this lowers absorption by 28\% for S and
+40\% for P compared with ENDF, and at 700\,eV by 12\% and 8\%. It is never more than 0.008\,barn.
+
+\subsection{The parameters}
+
+The amplitudes are reconstructed from the
+resonance parameters with the R-matrix or Breit-Wigner formulas which each
+evaluation uses. The $p_k$ and $r_k$ are exact, from integrals around each
+resonance in the complex plane. Only the smooth backgrounds are fitted, and stored as cubic splines of $\sqrt{E}$
+through as few points as the precision allows. Absorption is
+described relative to cross sections made with NJOY~\cite{njoy}, since
+evaluations also contain absorption outside the resonance parameters. The part from levels below
+zero energy is calculated from their parameters, since a fit cannot tell it from the background. The same
+goes for the last resonances before the energy where the list of a nuclide ends, since a fit would use
+them to describe the step which ENDF has there. This step can even be in the middle of a peak. It is made
+smooth, over 10\% in energy on each side.
+
+Natural elements are combined from their isotopes when a material is loaded. The same data then serves enriched materials.
+
+\paragraph{Abundances.} The natural abundances are those published by IUPAC, from the table for 2024~\cite{iupac2024}.
+For H, Li, B, C, N, O, Mg, Si, S, Cl, Ar, Br, Tl and Pb, this only has ranges, since the composition varies in nature. For these, the
+representative values of the table for 2009~\cite{iupac2009} are used, and also for He, where the abundance of $^3$He in the
+table for 2024 only has a single digit. Tc, Pm and Ra do not occur with a natural composition, and consist of $^{99}$Tc, $^{147}$Pm and
+$^{226}$Ra in NCrystal.
+
+\paragraph{Elements and isotopes.} NCrystal has values for natural elements and for their isotopes, which should agree with
+each other. Masses of elements are calculated from those of the isotopes. The published scattering lengths and cross sections are
+kept for both, apart from the absorption of natural He, Li and B. It comes from a single isotope, so it depends directly on
+its abundance, and Li has 1.9 to 7.8\% $^6$Li in nature. So it is calculated from the isotopes, which gives 0.00715, 71.4
+and 763\,barn instead of the published 0.00747, 70.5 and 767\,barn.
+
+For many isotopes of Kr, Ru, Xe and Hg no scattering length is published, and those of the evaluation do not give the
+measured value of the element. So those of the evaluation are multiplied by one factor for each element: 0.867 for Kr, 0.911 for
+Ru, 0.972 for Xe and 1.242 for Hg. The scattering lengths of all elements are then within 0.1\,fm of the average over their isotopes. Absorption agrees within about 2\%, apart
+from Ru, for which the isotopes give 3.2\,barn and the element has 2.56\,barn, Os (17.1 and 16.0\,barn) and Xe (24.6 and 23.9\,barn). All
+scattering agrees within 10\%, apart from Xe (3.5 and 4.3\,barn). When an element is mixed from its isotopes, the values of the element at 2200\,m/s are
+used, as described in section~\ref{sec:thermal}.
+
+\paragraph{Tantalum.} Natural Ta has 0.012\% $^{180}$Ta. This is not in the ground state, which decays within hours, but
+in an excited state at 77\,keV, which is practically stable. The evaluation has a file for each of the two. The excited state absorbs so strongly
+that it is seen in the natural element: a resonance at 0.43\,eV provides 15\% of all absorption there. With the file for the
+excited state, capture agrees with a measurement~\cite{widder} within 3\% between 0.36 and
+0.52\,eV, but with the one for the ground state it is up to 15\% too low. The evaluation also has a resonance at
+0.2\,eV, which is not visible in the measurement, where the calculation is 7\% higher.
+
+\begin{table}
+\centering
+\setlength\belowcaptionskip{6pt}
+\caption{Errors of the finished curves (section~\ref{sec:fast}) compared with the numerically broadened
+evaluation, for 292 nuclides at 1, 20 and 293.15\,K: median, the value which
+90\% of the nuclides stay below, and the number of nuclides above the
+limit. The tables of the evaluation are replaced below 20\,eV (section~\ref{sec:tablesendf}). Energies near the end of the individual resonances are
+left out. Errors of absorption are relative to itself plus 1\% of the scattering, and those of scattering to all
+scattering.}
+\label{tab:data}
+\begin{tabular}{lccc}
+\toprule
+ & Below 5\,eV & 5--20\,eV & 20--500\,eV \\
+\midrule
+Limit & 0.01\% & 0.1\% & 1\% \\
+\midrule
+Absorption & 0.003\% / 0.004\% / 4 & 0.020\% / 0.033\% / 3 & 0.30\% / 0.45\% / 6 \\
+All scattering & 0.003\% / 0.005\% / 6 & 0.017\% / 0.046\% / 3 & 0.41\% / 0.52\% / 5 \\
+Incoherent scattering & 0.002\% / 0.004\% / 6 & 0.004\% / 0.027\% / 2 & 0.26\% / 0.32\% / 3 \\
+$\Re b$ & 0.001\% / 0.003\% / 2 & 0.008\% / 0.015\% / 0 & 0.13\% / 0.16\% / 0 \\
+$\Im b$ & 0.001\% / 0.001\% / 0 & 0.003\% / 0.014\% / 0 & 0.13\% / 0.19\% / 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Precision and size.} Table~\ref{tab:data} shows the precision. The limits are for all errors together. Half of each is for the
+parameters, and the other half for the calculation of the curves described in section~\ref{sec:fast}. In total, 24 nuclides are above a limit
+somewhere. Below 5\,eV the largest errors are 0.06\% ($^{234}$U) and 0.03\% ($^{178}$Hf), both in deep minima of their
+scattering. From 5 to 20\,eV they are 0.3\% ($^{150}$Sm) and 0.2\% ($^{33}$S), and above 4.4\% ($^{64}$Zn, at a step in its absorption) and 2.2\%
+($^{96}$Zr).
+
+Each resonance needs six numbers. The 8367 resonances take 201\,kB in single precision, the smooth
+backgrounds 64\,kB, and the curves above 1\,keV described below 55\,kB. Together with masses and weights of
+spin states, the data adds 327\,kB to the library. For 46 nuclides, the list of resonances in the evaluation ends below 1\,keV, and
+only averages are known above. The same is done on purpose for $^{235}$U, which has 1826 resonances below
+1\,keV. It would take 13\% of all data and dominate the loading time of uranium compounds. So
+only the 217 resonances up to 100\,eV are used, and above an average in steps of 25\%
+in energy. In natural uranium at 100--200\,eV, $^{235}$U provides 0.25\,barn of the absorption, and
+$^{238}$U 19\,barn.
+
+Above 1\,keV, absorption and scattering of each nuclide are smooth curves up to
+16\,MeV: cubic splines of $\log\sigma$ in $\log E$. They are fitted to averages of the
+evaluation over windows of energy, a factor of 2 and a factor of 1.19 wide, so each
+resonance counts with its area. The points are placed individually where they
+help most, and a curve gets another one only if it improves the fit enough. This
+gives 11 points on average and at most 26. Averages over a factor
+of 2 in energy are then wrong by 6\% for absorption and 4\% for scattering on average
+for natural elements, mostly around single strong resonances which a smooth curve cannot
+follow. Right above 1\,keV this matters most. The median error of averages over
+1--1.4\,keV is 6\% for absorption, but it is 6 times too low for Fe, whose resonance at 1.15\,keV is
+spread out, and 24 times too high for Zr.
+
+Simpler solutions are much worse. A $1/v$ law from the value at 2200\,m/s is wrong by an order of
+magnitude, since most absorption at high energy comes from resonances. The average over the resonances in 0.5--1\,keV is wrong by a factor of 4 for
+absorption, since it can be dominated by a single resonance, e.g.\ the one of Cu at 579\,eV.
+
+The curves take over gradually from the resonances between 707\,eV and 1\,keV, without steps
+in values or slopes. The division into coherent and incoherent scattering is that of
+an average around 750\,eV, with a weight which falls to half at 500\,eV and 1\,keV. If the weight is a Lorentzian, this is the same as
+calculating the sum over resonances once at 750\,eV, with 250\,eV added to $\Gamma_k/2$ in
+eq.~\eqref{eq:poles}. The division has little influence, since hardly any scattering is elastic at these energies.
+Scattering which excites the nucleus and $(n,2n)$ reactions are not included, although they matter in the MeV range: at
+2\,MeV, the scattering described for $^{238}$U is 3.6\,barn, but its total cross section is about 7\,barn.
+
+\subsection{Adjustment above 1\,keV}
+\label{sec:above}
+
+At 1\,keV, the smooth curves have to join the resonances, which are adjusted to NCrystal's values at 2200\,m/s
+(section~\ref{sec:thermal}). So absorption and scattering are multiplied there by the
+factors $f_1$ which the change of the $1/v$ absorption and of the scattering lengths gives at 1\,keV. The
+one for scattering is limited to at least 0.5. For 72 of 87 elements, both factors are within 10\% of 1. The
+largest are 1.70 (Sc), 0.70 (Ar), 0.76 (P) and 1.25 (Pm) for scattering, and 0.89 (Be) and
+0.90 (S) for absorption. The factor of Sc is large since its scattering at 1\,keV is only
+4.0\,barn, compared with 23.5\,barn at 2200\,m/s, so a small change of the scattering lengths matters more. Some isotopes
+need far larger factors, e.g.\ 10.8 for scattering of $^{49}$Ti and 12 for absorption of $^{88}$Sr.
+
+Above, the factors change gradually to 1, which they reach at 100\,keV:
+\begin{equation}
+f(E)=1+(f_1-1)\left(1-3x^2+2x^3\right),\qquad x=\frac{\ln(E/1\,\mathrm{keV})}{\ln(100)}.
+\label{eq:above}
+\end{equation}
+This gives no steps in values or slopes either. The reasons for the two energies are:
+\begin{itemize}
+\item \textbf{1\,keV} is the end of the individual resonances. The full factors are needed there, but not above.
+\item \textbf{Not much more than 100\,keV.} The adjustments come from the scattering lengths and absorption of
+  slow neutrons. A constant scattering length describes the scattering only if the
+  wavelength is much longer than the nucleus is large. The s-wave scattering of a hard sphere with the
+  size of a nucleus ($R=1.23A^{1/3}+0.8$\,fm) is 4\% ($A=45$) to 10\% ($A=200$) below that of slow neutrons at 100\,keV, but 36\% to 69\% below it at
+  1\,MeV, where other partial waves matter as well. So in the MeV range the factors have no
+  meaning, and the evaluation is used as it is.
+\item \textbf{Not much less than 100\,keV.} Up to there, the adjustments of most elements remain justified.
+  Figure~\ref{fig:adjustments} shows the factors which follow if the scattering
+  lengths are changed by the same amount at all energies. They are 1.12 for He at 1, 10 and 100\,keV, and 0.76, 0.79 and
+  0.71 for P. Sc is the main exception, with 1.05 at 10\,keV, since its resonances above 1\,keV provide most of the
+  scattering there. For the 27 elements with a factor for scattering more than 5\% from 1 at 1\,keV, those used
+  differ at 10\,keV from these factors by 9\% on average. It would be 14\% if they reached 1 at 10\,keV already.
+\end{itemize}
+The exact value of 100\,keV is a choice. The adjustment is right at low energy and has no meaning in the MeV
+range, without a sharp limit in between. The choice only affects the curves from 1\,keV to a few 100\,keV, for few
+elements by more than 10\%.
+
+\begin{figure}
+\centering
+\includegraphics{fig_adjustments}
+\caption{Factors for scattering above 1\,keV: those which the same change of the scattering lengths as at 1\,keV
+would give at all energies, the factor needed at 1\,keV, and what is used, eq.~\eqref{eq:above}.}
+\label{fig:adjustments}
+\end{figure}
+
+\section{Cross section tables}
+\label{sec:tables}
+
+NCrystal describes the cross section of a process, and of the sum of all processes in
+a material, by a table where in each interval of energy
+\begin{equation}
+E\,\sigma(E)=P(u)+\sqrt{E}\,Q(u),\qquad u=(E-E_i)/(E_{i+1}-E_i),
+\end{equation}
+with cubic polynomials $P$ and $Q$. This is exact for powder diffraction. The functions of energy from
+the previous sections are described by cubics as well, one per interval. Each
+process keeps the table it has without resonances. The products of tables and
+functions are only calculated when the processes of a material are added up:
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item The product of two cubics has degree six. It is replaced by the
+  cubic with the same values and slopes at both ends. The difference is
+  $u^2(1-u)^2q(u)$ with a known quadratic $q$, so the error is at most
+  $\max|q|/16$. Only if this is above a tolerance ($2\cdot10^{-5}$) is the interval halved.
+\item Where the function is constant there is no error and no extra interval, so
+  the tables are unchanged in all materials and energy ranges without
+  resonances. Bragg edges stay at their exact energies.
+\item A cross section is still found with a single lookup in one table.
+\end{itemize}
+Tables of Bragg diffraction can have 100 times more intervals than the others, so the
+others are added up first. All tables are passed through once, from the lowest to the
+highest energy, without searches.
+
+\section{Fast calculation of the curves}
+\label{sec:fast}
+
+The curves depend on the effective temperature, so they are calculated when a
+material is loaded. With hundreds of resonances per element and thousands of
+energies, a direct sum is far too slow. Four steps make it fast:
+\begin{enumerate}
+\setlength\itemsep{0pt}
+\item \emph{One sum for everything.} With eq.~\eqref{eq:square}, all
+  curves of an element ($\sqrt{E}\,\sigma_\text{a}$, $\Re b$, $\Im b$ and
+  $\sigma_\text{s}$) are linear sums over the same broadened resonances of
+  all its isotopes and spin states. In the strengths for $|b_i|^2$, the background is taken at
+  $p_k$. What this leaves out is smooth and is added to the background.
+\item \emph{Only close resonances one by one.} The energy range is divided into
+  windows. All resonances which are not close to a window are added up once,
+  as a polynomial with ten terms. Windows with many close resonances
+  are halved, and the polynomials are passed on.
+\item \emph{Energies without trial and error.} The error of a cubic which has
+  the right values and slopes at both ends of an interval of length $h$ is at
+  most $h^4\max|f''''|/384$. Upper bounds of the fourth derivatives come with the
+  sums at hardly any cost, and give the largest step to the next energy. So
+  nearly all evaluated energies are also used in the result. The tolerance
+  is half of the limits in table~\ref{tab:data}.
+\item \emph{Constant where possible.} From the lowest energy to where a curve has changed by half the
+  tolerance, it is exactly constant, with the value NCrystal has. If this is so at
+  all energies, the element is treated as without resonances. This step belongs to
+  the processes which use the curves. The curves themselves follow the
+  resonances at all energies.
+\end{enumerate}
+One element takes 0.5\,ms (median) at 293.15\,K for resonances up to
+1\,keV, and 3.4\,ms at the 90\% quantile. In addition, the strengths in
+eq.~\eqref{eq:square} are calculated once per isotope when the data is read, which takes at
+most 0.2\,ms, and 3\,ms for all 292 nuclides together.
+
+\section{Results}
+
+\paragraph{Effect.} In 30 materials of the standard library, resonances change
+the total scattering by more than 1\% below 5\,eV, and in 11 of them by more than
+10\%. Figure~\ref{fig:materials} shows two of the latter.
+
+\begin{table}
+\centering
+\setlength\belowcaptionskip{6pt}
+\caption{Extra loading time of the 128 solids and liquids in the standard data library at
+293\,K, with individual resonances up to the given energy, relative to loading
+them without resonances. The latter takes 225\,ms for the median material.}
+\label{tab:overhead}
+\begin{tabular}{lccc}
+\toprule
+ & 10\,eV & 100\,eV & 1\,keV \\
+\midrule
+Extra time (ms), median & 0.20 & 0.25 & 0.53 \\
+Extra time (ms), 90\% quantile & 0.74 & 1.04 & 3.56 \\
+Extra time (ms), largest & 6.3 & 8.3 & 10.8 \\
+Extra time (\%), median & 0.11 & 0.12 & 0.23 \\
+Extra time (\%), 90\% quantile & 0.46 & 0.71 & 2.34 \\
+Extra time (\%), largest & 1.92 & 2.89 & 4.41 \\
+\midrule
+Materials with extra time below 1\% & 125 & 119 & 106 \\
+Materials with extra time 1--2\% & 3 & 7 & 5 \\
+Materials with extra time 2--5\% & 0 & 2 & 17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}
+\centering
+\includegraphics{fig_overhead}
+\caption{Share of the solids and liquids in the standard data library where the extra
+loading time at 293\,K is below the value on the horizontal axis.}
+\label{fig:overhead}
+\end{figure}
+
+\paragraph{Loading time.} Table~\ref{tab:overhead} and figure~\ref{fig:overhead} show
+the extra time. It is measured with one processor core per material, as the shortest
+of five runs. It includes the curves, the additional terms in Bragg diffraction, and the additional work for the tables. It
+does not include reading the data, which is done once per isotope,
+splitting the structure factors into groups, and calculating the effective temperatures. The groups cost an extra
+0.3--1\,ms per 80\,000 planes, and the effective temperatures of a material 0.7\,ms (median),
+5\,ms (90\% quantile) and 14\,ms (largest). The largest relative increase is for
+Pd (4.4\%), W (4.3\%), Th and UO$_2$ (4.2\%). At 20\,K, where the list of
+planes is much longer, the median is 0.3\%, 95 of 126 materials stay below
+1\%, and the largest are Pd and Th (6.2\%). For gases, which load in 0.3\,ms, the extra time is
+0.1--2.5\,ms.
+
+\paragraph{Simulation time.} Looking up a cross section takes 10\,ns
+instead of 9\,ns below 5\,eV. Selecting and sampling a scattering there takes 221\,ns
+instead of 209\,ns (median), since there are more components to choose from. In compounds
+with several sums, selecting a plane takes 118\,ns instead of 33\,ns. The upper
+limit of the resonances has no influence on this. In 38 of the 133 materials, scattering changes
+by less than 0.001\% below 5\,eV. In 17 of these, the tables and processes of NCrystal are used as they are there.
+
+\paragraph{Precision.} Three comparisons were made:
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item The curves of 87 elements at 1, 20, 293.15 and 1200\,K against a direct sum over all
+  resonances, implemented separately: below 5\,eV, from 5 to 20\,eV and above, the largest errors of total scattering are 0.010\%, 0.010\% and 0.12\%, and those of absorption are 0.004\%, 0.022\% and 0.5\%.
+\item All materials against full calculations by NCrystal at single
+  energies, with its constants replaced by the values at that energy: above 5\,eV all are within 0.30\%, up to 16\,MeV and including absorption. Below 5\,eV, 117 of 133 are within 0.01\%. The others are compounds with up to 0.07\%, since small changes of scattering lengths are not in the sums of Bragg diffraction.
+\item Crystals of strongly resonant elements (Cd, Gd, Eu, Sm, Rh, Re and Ir, partly in
+  compounds) in the same way: all are within 0.01\% below 5\,eV and 0.64\% above.
+\end{itemize}
+
+\section{Atom data in NCrystal}
+
+The atom data of NCrystal provides the four curves of an atom for a given temperature. This works in
+the same way for all atoms:
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item Elements and isotopes of the internal database have the curves described here.
+\item If a user provides values at 2200\,m/s for an element or isotope, the same resonances are adjusted to
+  these values instead.
+\item The curves of a mixture are combined from those of its components at each energy, with the same
+  formulas as for the values at 2200\,m/s, i.e.\ eq.~\eqref{eq:xs} with the components instead of the isotopes.
+\item The keyword \texttt{constant} removes all energy dependence, for a single element or for the whole
+  material: scattering lengths and incoherent cross sections are then constant, and absorption follows $1/v$, with
+  the values at 2200\,m/s.
+\end{itemize}
+
+\section{Open points}
+\label{sec:open}
+
+The following is not decided:
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item \textbf{Energy limit of exact Bragg diffraction} in compounds, and the
+  thresholds for extra sums, which should follow the \texttt{elaslux} parameter of NCrystal.
+\item \textbf{Weak planes} are left out by NCrystal based on $|F_h|^2$. With energy dependent $b$ this
+  has to consider all relevant energies.
+\item \textbf{Processes.} The curves have to be used in the scattering processes of
+  NCrystal as described in sections~\ref{sec:processes} and~\ref{sec:tables}.
+\item \textbf{Corrections of existing values} at 2200\,m/s, where both ENDF and newer
+  measurements disagree with them. A later study could look into the elements and isotopes with the
+  largest differences in absorption, to find out whether the mistake is in the tabulated values or in ENDF.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\setlength\itemsep{0pt}
+\bibitem{ncrystal} X.-X.~Cai and T.~Kittelmann, NCrystal: A library for thermal neutron
+  transport, Comput. Phys. Commun. 246 (2020) 106851.
+\bibitem{elastic} T.~Kittelmann and X.-X.~Cai, Elastic neutron scattering models for
+  NCrystal, Comput. Phys. Commun. 267 (2021) 108082.
+\bibitem{sears} V.~F.~Sears, Neutron scattering lengths and cross sections, Neutron News 3
+  (1992) no.~3, 26--37.
+\bibitem{weideman} J.~A.~C.~Weideman, Computation of the complex error function, SIAM J.
+  Numer. Anal. 31 (1994) 1497--1518.
+\bibitem{lamb} W.~E.~Lamb, Capture of neutrons by atoms in a crystal, Phys. Rev. 55 (1939)
+  190--197.
+\bibitem{lynnseeger} J.~E.~Lynn and P.~A.~Seeger, Resonance effects in neutron scattering
+  lengths of rare-earth nuclides, At. Data Nucl. Data Tables 44 (1990) 191--207.
+\bibitem{endf} G.~P.~A.~Nobre et al., ENDF/B-VIII.1: Updated nuclear reaction data library for
+  science and applications, arXiv:2511.03564 (2025).
+\bibitem{iupac2024} CIAAW, Isotopic compositions of the elements 2024,
+  \url{https://www.ciaaw.org/isotopic-abundances.htm}.
+\bibitem{iupac2009} M.~Berglund and M.~E.~Wieser, Isotopic compositions of the elements 2009 (IUPAC
+  Technical Report), Pure Appl. Chem. 83 (2011) 397--410.
+\bibitem{exfor} N.~Otuka et al., Towards a more complete and accurate experimental nuclear reaction data
+  library (EXFOR), Nucl. Data Sheets 120 (2014) 272--276.
+\bibitem{koesterna} L.~Koester, K.~Knopf and W.~Waschkowski, Thermal neutron scattering parameters for
+  light nuclei (A=12 to 27), Z. Phys. A 292 (1979) 95--103.
+\bibitem{koestersr} L.~Koester, K.~Knopf and W.~Waschkowski, Slow neutron scattering parameters for stable
+  nuclei with nucleon numbers between A=79 and A=96, Z. Phys. A 301 (1981) 215--226.
+\bibitem{widder} F.~Widder, Neutron capture cross section measurements in the energy region from 0.01 to 10
+  electron volts, report 217, Eidg. Institut f\"ur Reaktorforschung, W\"urenlingen (1975). Values from
+  EXFOR~\cite{exfor}.
+\bibitem{njoy} R.~E.~MacFarlane, D.~W.~Muir, R.~M.~Boicourt, A.~C.~Kahler and J.~L.~Conlin, The
+  NJOY nuclear data processing system, version 2016, LA-UR-17-20093, Los Alamos National
+  Laboratory (2017).
+\end{thebibliography}
+
+\end{document}
